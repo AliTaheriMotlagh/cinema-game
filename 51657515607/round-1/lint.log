@@ -1,0 +1,1 @@
+/Users/runner/work/cinema-game/cinema-game/App/Platform/Device.swift:30:57: warning: Optional Data -> String Conversion Violation: Prefer failable `String(bytes:encoding:)` initializer when converting `Data` to `String` (optional_data_string_conversion)

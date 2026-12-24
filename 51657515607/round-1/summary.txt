@@ -2,3 +2,5 @@ e2e4ed7 Compare textures with MetalKit without blocking, and stop package tests 
 PASS package (91 s)
 ◇ Test run started.
 ✔ Test run with 87 tests in 25 suites passed after 15.095 seconds.
+swiftlint: 1 warnings, 0 errors. swiftformat would change 0 files.
+PASS lint (6 s)
