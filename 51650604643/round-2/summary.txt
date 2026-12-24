@@ -20,3 +20,4 @@ voices salt1: 5 lines, 2.0 4.1 1.2 2.5 1.0 seconds, 5 with word times
 frames: 20 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-large (789 s)
+SKIP tour-vision
