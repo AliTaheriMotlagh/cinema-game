@@ -11,3 +11,4 @@ Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' fail
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
 FAIL play-mac (167 s)
+PASS tv (95 s)
