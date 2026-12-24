@@ -1,0 +1,954 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test -project RollCredits.xcodeproj -scheme RollCredits -configuration Release -destination platform=macOS,arch=arm64 -derivedDataPath build -resultBundlePath out/3-play-mac.xcresult CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual COMPILER_INDEX_STORE_ENABLE=NO
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = -
+    CODE_SIGN_STYLE = Manual
+    COMPILER_INDEX_STORE_ENABLE = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  CinemaKit: /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit
+
+Writing result bundle at path:
+	/Users/runner/work/cinema-game/cinema-game/out/3-play-mac.xcresult
+
+note: Using codesigning identity override: -
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (14 targets)
+    Target 'RollCreditsUITests' in project 'RollCredits'
+        ➜ Explicit dependency on target 'RollCredits' in project 'RollCredits'
+        ➜ Explicit dependency on target 'StudioCore' in project 'CinemaKit'
+    Target 'RollCredits' in project 'RollCredits'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageEngine' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'SoundLab' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StudioCore' in project 'CinemaKit'
+    Target 'StudioCore' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StudioCore' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'SoundLab' in project 'CinemaKit'
+    Target 'StudioCore' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'SoundLab' in project 'CinemaKit'
+    Target 'SoundLab' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'SoundLab' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+    Target 'SoundLab' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+    Target 'StageEngine' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageEngine' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'CinemaKit_StageEngine' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageShared' in project 'CinemaKit'
+    Target 'StageEngine' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'CinemaKit_StageEngine' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageShared' in project 'CinemaKit'
+    Target 'StageShared' in project 'CinemaKit' (no dependencies)
+    Target 'CinemaKit_StageEngine' in project 'CinemaKit' (no dependencies)
+    Target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+    Target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+    Target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+    Target 'FilmScience' in project 'CinemaKit' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: efda9c0f2005e9a2f2530fe04056c1aa
+Build description path: /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/XCBuildData/efda9c0f2005e9a2f2530fe04056c1aa.xcbuilddata
+ClangStatCache /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk /Users/runner/work/cinema-game/cinema-game/build/SDKStatCaches.noindex/macosx26.2-25C58-dc75598d0054f22ec865fa860f139d723a7ae8a47380b252078bfe6190e59ef2.sdkstatcache
+    cd /Users/runner/work/cinema-game/cinema-game/RollCredits.xcodeproj
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -o /Users/runner/work/cinema-game/cinema-game/build/SDKStatCaches.noindex/macosx26.2-25C58-dc75598d0054f22ec865fa860f139d723a7ae8a47380b252078bfe6190e59ef2.sdkstatcache
+
+WriteAuxiliaryFile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/empty-RollCreditsUITests.plist (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    write-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/empty-RollCreditsUITests.plist
+
+WriteAuxiliaryFile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests.hmap (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    write-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests.hmap
+
+WriteAuxiliaryFile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests.DependencyStaticMetadataFileList (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    write-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests.DependencyMetadataFileList (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    write-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests-project-headers.hmap (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    write-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests-own-target-headers.hmap (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    write-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests-generated-files.hmap (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    write-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests-all-target-headers.hmap (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    write-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests-all-non-framework-target-headers.hmap (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    write-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/ProductTypeInfoPlistAdditions.plist (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    write-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests_const_extract_protocols.json (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    write-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.SwiftFileList (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    write-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.SwiftConstValuesFileList (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    write-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.LinkFileList (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    write-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests-OutputFileMap.json (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    write-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/DerivedSources/Entitlements.plist (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    write-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/DerivedSources/Entitlements.plist
+
+MkDir /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    /bin/mkdir -p /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest
+
+MkDir /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest/Contents (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    /bin/mkdir -p /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest/Contents
+
+MkDir /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest/Contents/MacOS (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    /bin/mkdir -p /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest/Contents/MacOS
+
+WriteAuxiliaryFile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits.build/DerivedSources/Entitlements.plist (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    write-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits.build/DerivedSources/Entitlements.plist
+
+MkDir /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/CinemaKit_StageEngine.bundle (in target 'CinemaKit_StageEngine' from project 'CinemaKit')
+    cd /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit
+    /bin/mkdir -p /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/CinemaKit_StageEngine.bundle
+
+ProcessInfoPlistFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/CinemaKit_StageEngine.bundle/Contents/Info.plist /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/CinemaKit_StageEngine.build/empty-CinemaKit_StageEngine.plist (in target 'CinemaKit_StageEngine' from project 'CinemaKit')
+    cd /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit
+    builtin-infoPlistUtility /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/CinemaKit_StageEngine.build/empty-CinemaKit_StageEngine.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/CinemaKit_StageEngine.bundle/Contents/Info.plist
+
+ProcessProductPackaging /Users/runner/work/cinema-game/cinema-game/App/Mac.entitlements /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits.build/RollCredits.app.xcent (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    
+    Entitlements:
+    
+    {
+    "com.apple.security.app-sandbox" = 1;
+    "com.apple.security.files.user-selected.read-write" = 1;
+    "com.apple.security.get-task-allow" = 1;
+    "com.apple.security.personal-information.photos-library" = 1;
+}
+    
+    builtin-productPackagingUtility /Users/runner/work/cinema-game/cinema-game/App/Mac.entitlements -entitlements -format xml -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits.build/RollCredits.app.xcent
+
+ProcessProductPackagingDER /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits.build/RollCredits.app.xcent /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits.build/RollCredits.app.xcent.der (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    /usr/bin/derq query -f xml -i /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits.build/RollCredits.app.xcent -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits.build/RollCredits.app.xcent.der --raw
+
+CodeSign /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/CinemaKit_StageEngine.bundle (in target 'CinemaKit_StageEngine' from project 'CinemaKit')
+    cd /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/CinemaKit_StageEngine.bundle
+
+ProcessProductPackaging "" /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests.xctest.xcent (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    
+    Entitlements:
+    
+    {
+    "com.apple.application-identifier" = "com.rollcredits.game.uitests.xctrunner";
+    "com.apple.security.app-sandbox" = 1;
+    "com.apple.security.get-task-allow" = 1;
+    "com.apple.security.network.client" = 1;
+    "com.apple.security.temporary-exception.files.absolute-path.read-only" =     (
+        "/"
+    );
+    "com.apple.security.temporary-exception.mach-lookup.global-name" =     (
+        "com.apple.testmanagerd",
+        "com.apple.dt.testmanagerd.runner",
+        "com.apple.coresymbolicationd",
+        "com.apple.coredevice.version",
+        "com.apple.coredevice.service",
+        "com.apple.remoted"
+    );
+    "com.apple.security.temporary-exception.mach-lookup.local-name" =     (
+        "com.apple.axserver"
+    );
+    "com.apple.security.temporary-exception.sbpl" =     (
+        "(allow hid-control)",
+        "(allow signal)"
+    );
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests.xctest.xcent
+
+ProcessProductPackagingDER /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests.xctest.xcent /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests.xctest.xcent.der (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    /usr/bin/derq query -f xml -i /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests.xctest.xcent -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests.xctest.xcent.der --raw
+
+RegisterExecutionPolicyException /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/CinemaKit_StageEngine.bundle (in target 'CinemaKit_StageEngine' from project 'CinemaKit')
+    cd /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit
+    builtin-RegisterExecutionPolicyException /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/CinemaKit_StageEngine.bundle
+
+SwiftDriver RollCreditsUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-SwiftDriver -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name RollCreditsUITests -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.SwiftFileList -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -target arm64-apple-macos14.0 -g -module-cache-path /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 6 -I /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release -Isystem /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/cinema-game/cinema-game/build/SDKStatCaches.noindex/macosx26.2-25C58-dc75598d0054f22ec865fa860f139d723a7ae8a47380b252078bfe6190e59ef2.sdkstatcache -output-file-map /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests-generated-files.hmap -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits-50939bb12bc038c023df6e08a9367b4b-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests-project-headers.hmap -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/include -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests-Swift.h -working-directory /Users/runner/work/cinema-game/cinema-game -no-emit-module-separately-wmo
+
+Touch /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/CinemaKit_StageEngine.bundle (in target 'CinemaKit_StageEngine' from project 'CinemaKit')
+    cd /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit
+    /usr/bin/touch -c /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/CinemaKit_StageEngine.bundle
+
+Ld /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app/Contents/MacOS/RollCredits normal (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos14.0 -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -Os -L/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release -L/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release -F/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release -F/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release -filelist /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits.build/Objects-normal/arm64/RollCredits.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -object_path_lto -Xlinker /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits.build/Objects-normal/arm64/RollCredits_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits.build/Objects-normal/arm64/RollCredits_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits.build/Objects-normal/arm64/RollCredits.swiftmodule @/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits.build/Objects-normal/arm64/RollCredits-linker-args.resp -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Xlinker -no_adhoc_codesign -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app/Contents/MacOS/RollCredits -Xlinker -add_ast_path -Xlinker /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/FilmScience.build/Objects-normal/arm64/FilmScience.swiftmodule @/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/FilmScience.build/Objects-normal/arm64/FilmScience-linker-args.resp -Xlinker -add_ast_path -Xlinker /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageModel.build/Objects-normal/arm64/StageModel.swiftmodule @/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageModel.build/Objects-normal/arm64/StageModel-linker-args.resp -Xlinker -add_ast_path -Xlinker /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/StageEngine.swiftmodule @/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/StageEngine-linker-args.resp -Xlinker -add_ast_path -Xlinker /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/SoundLab.swiftmodule @/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/SoundLab-linker-args.resp -Xlinker -add_ast_path -Xlinker /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StudioCore.build/Objects-normal/arm64/StudioCore.swiftmodule @/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StudioCore.build/Objects-normal/arm64/StudioCore-linker-args.resp
+
+Copy /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app/Contents/Resources/CinemaKit_StageEngine.bundle /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/CinemaKit_StageEngine.bundle (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/CinemaKit_StageEngine.bundle /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app/Contents/Resources
+
+ProcessInfoPlistFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app/Contents/Info.plist /Users/runner/work/cinema-game/cinema-game/App/Info.plist (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-infoPlistUtility /Users/runner/work/cinema-game/cinema-game/App/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app/Contents/PkgInfo -expandbuildsettings -platform macosx -additionalcontentfile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app/Contents/Resources/CinemaKit_StageEngine.bundle -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app/Contents/Info.plist
+
+GenerateDSYMFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app.dSYM /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app/Contents/MacOS/RollCredits (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app/Contents/MacOS/RollCredits -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app.dSYM
+
+ExtractAppIntentsMetadata (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.8b5plL/Metal.xctoolchain --module-name RollCredits --sdk-root /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk --xcode-version 17C529 --platform-family macOS --deployment-target 14.0 --bundle-identifier com.rollcredits.game --output /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app/Contents/Resources --target-triple arm64-apple-macos14.0 --binary-file /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app/Contents/MacOS/RollCredits --dependency-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits.build/Objects-normal/arm64/RollCredits_dependency_info.dat --stringsdata-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits.build/Objects-normal/arm64/RollCredits.SwiftFileList --metadata-file-list /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits.build/RollCredits.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits.build/RollCredits.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits.build/Objects-normal/arm64/RollCredits.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-24 20:45:26.591 appintentsmetadataprocessor[14086:42737] Starting appintentsmetadataprocessor export
+2026-12-24 20:45:26.594 appintentsmetadataprocessor[14086:42737] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app/Contents/MacOS/RollCredits --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app/Contents/Frameworks --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app/Contents/PlugIns --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app/Contents/Library/SystemExtensions --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app/Contents/Extensions --platform macosx --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.8b5plL/Metal.xctoolchain --toolchain /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app/Contents/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+
+CodeSign /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - -o runtime --entitlements /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits.build/RollCredits.app.xcent --timestamp\=none --generate-entitlement-der /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app
+
+SwiftDriver\ Compilation RollCreditsUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-Swift-Compilation -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name RollCreditsUITests -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.SwiftFileList -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -target arm64-apple-macos14.0 -g -module-cache-path /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 6 -I /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release -Isystem /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/cinema-game/cinema-game/build/SDKStatCaches.noindex/macosx26.2-25C58-dc75598d0054f22ec865fa860f139d723a7ae8a47380b252078bfe6190e59ef2.sdkstatcache -output-file-map /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests-generated-files.hmap -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits-50939bb12bc038c023df6e08a9367b4b-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests-project-headers.hmap -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/include -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests-Swift.h -working-directory /Users/runner/work/cinema-game/cinema-game -no-emit-module-separately-wmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-EAVUBYICH7FA0DZYXAZEN7PZM.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-3RT6MC7LNVOLJ.swiftmodule
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-DLWGDNC6Z4P4D99BNJVPYU7F1.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-O3I7P7HTW6Z5.swiftmodule
+
+Validate /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-validationUtility /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app -no-validate-extension -infoplist-subpath Contents/Info.plist
+
+RegisterWithLaunchServices /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCredits.app
+
+ProcessInfoPlistFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest/Contents/Info.plist /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/empty-RollCreditsUITests.plist (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-infoPlistUtility /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/empty-RollCreditsUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -platform macosx -additionalcontentfile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest/Contents/Info.plist
+
+SwiftCompile normal arm64 Compiling\ OtherDevicesUITests.swift,\ RollCreditsUITests.swift /Users/runner/work/cinema-game/cinema-game/AppUITests/OtherDevicesUITests.swift /Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/StudioCore.swiftmodule/arm64-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/CoreGraphics.swiftmodule/arm64e-apple-macos.swiftmodule /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-O3I7P7HTW6Z5.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/_Concurrency.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/Darwin.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/CoreData.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/Swift.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/simd.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/IOKit.swiftmodule/arm64e-apple-macos.swiftmodule /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/FilmScience.swiftmodule/arm64-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/os.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/AVFAudio.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/CoreImage.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/Combine.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/DataDetection.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/_StringProcessing.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/Dispatch.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/UniformTypeIdentifiers.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/DeveloperToolsSupport.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/_Builtin_float.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/System.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/Synchronization.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/XPC.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/CoreTransferable.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/AppKit.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/AudioToolbox.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/AVFoundation.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/CoreText.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/_DarwinFoundation3.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/_DarwinFoundation1.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/CoreMedia.swiftmodule/arm64e-apple-macos.swiftmodule /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/SoundLab.swiftmodule/arm64-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/Foundation.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/_DarwinFoundation2.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/ObjectiveC.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/Accessibility.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/Observation.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/CoreMIDI.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/CoreVideo.swiftmodule/arm64e-apple-macos.swiftmodule /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-3RT6MC7LNVOLJ.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/Symbols.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/OSLog.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/CoreAudio.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/QuartzCore.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/Metal.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/CoreFoundation.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.2/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftmodule /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/StageModel.swiftmodule/arm64-apple-macos.swiftmodule /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/CoreText-3TIM5GDJFF36PS2W0X842DQA.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/sys_types-1ORFHGIVL8OD0MQD77OYFK01J.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/_SwiftConcurrencyShims-7VZ48UXJ09HOIBOTKRQRN3EY3.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/AVFAudio-AE9LTZ56SD499MMUHHFZT82TW.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/Symbols-82IMDM3PCQ77ZFPUEHSORR1WC.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/_Builtin_stdbool-6A597HVQLZ1VVN271DOFFC8K9.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/_Builtin_intrinsics-CEW4BBI58ID2VMDY4UI4CO5ZW.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/_Builtin_stdarg-8HTRWMUW9WB4XITOTPWWOMFCA.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/IOSurface-1LKUTFVWG5R0726T1Q7VX94RI.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/_Builtin_stdatomic-58TMK7VFWFF7DGUVHM8TZUDAP.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/ObjectiveC-CJV2LG8743RL59H1U9KAFQ00.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/os_workgroup-C45S71APZZWEQLDML5ZS8TJ8J.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/DataDetection-CEQJB2XXFZ1S0BQRVR0QPW1N4.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/_Builtin_float-4RQ6TXQ9SLUI91WHALDRHG1QJ.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/os-C5JBYGFTTQ0MUDWLPIU8EQRWT.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/CoreAudioTypes-BFIYTVP2GJAM4LSWJY0S3XVCM.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/CoreTransferable-3AYFFEXQN37S2UMJOM4WSLJ72.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/ptrauth-4NJJSYOW7UU84RFFTOH14E2E9.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/CoreMedia-1NFANAWE5A5D9PQUV8P8BHKR6.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/CoreImage-DFP8CF53812H74JIMF16SNBPO.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/_DarwinFoundation2-8BSW470FH9G5NMO2NNZFGI6VG.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/AVFoundation-YH6JRA5TUT2YJAG451AORKEK.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/CoreVideo-BMLEHCV9UWH8AFW5GP8BPV9HL.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/_Builtin_stdint-9GFQSB9KCP5HQQVOIHB480K8Q.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/DiskArbitration-7DY2N9GOM4XW5AOXBFCE0TGRD.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/XPC-DB0LZEWWFAM8132OTEBA2HH82.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/CoreMIDI-3S385VPWNMBLZFEJY2MGIHPW7.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/AppKit-8560LM94GZJVX7NLB9148E8QH.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/DeveloperToolsSupport-5Z3OZQUHA5VORYQANC2CJITUP.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/SwiftUICore-7661UWP04TZ08L0VDY89W2RGC.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/CoreGraphics-9HQYM96XJBLNFA9MZH9G4P64.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/IOKit-RPVKJK91J2SIUY2VYAJNS6J2.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/Darwin-658UGWNJFWAV8YANSL5D3K4PJ.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/_DarwinFoundation1-60JKN5NDK62C0T9JGMRQIBZFA.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/ptrcheck-1D1PNXJB8YYANM0PAU5KU3J8R.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/CoreServices-1QZ8TLOBLZETJJKE6683K4VHN.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/_DarwinFoundation3-51C90Z0G7GAXRDP97PPQTK4S8.pcm /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-EAVUBYICH7FA0DZYXAZEN7PZM.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/os_object-17O7L0Y7Z4JSXL5CEDQH4QI6Z.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/Carbon-4943065UOYQ5ZH8UH8E6015F.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/UniformTypeIdentifiers-45352FYVLZY2TGD3J1DJD1CIL.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/ColorSync-3G1SI2P5EZXW2I7W1F0C0S6B.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/_Builtin_limits-DRJWM6VVFPBQOTA5R4CKIRFTR.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/ApplicationServices-2I9P6OI7W9CT277QL8OWH98VB.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/CoreFoundation-B4BH7RK7ZO9516KZRYGST0A59.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/ImageIO-9UKMIP8166EOUCN6ONG5ICNW4.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/Foundation-BYEOKK3YCSFHJ3VEQIPMLOBY3.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/OSLog-1QFIQV0W0517JH1QYOLRPQ22U.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/Accessibility-D37MTS5CSYDFNI2F5AKN4X5LS.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/MachO-6AVN3A9EQ657243YVK9ZMG4MK.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/_Builtin_inttypes-8F3NJIH7HD7GA7OI90OBWY5BK.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/CoreAudio-1UFUZCKGQIP6AH96OOL6WQ4BZ.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/_AvailabilityInternal-BM9IQ0RJ5AEYJET6776Y9BV0T.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/CFNetwork-31NXEY0LQ3GMWBCLAKM0E923Q.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/libDER-K4XWAVBOXDVQP2O2CKI3K3MR.pcm /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-DLWGDNC6Z4P4D99BNJVPYU7F1.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/SwiftShims-9W0V2KGMSY1WTMTPDCUUN1GBT.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/MediaToolbox-CQKL41ATYNAJ93G5I2H0J8JX4.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/CoreData-F0FYGGSZACFZJD7U5JWQAVWTA.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/AudioToolbox-7MK2H66LBL1ISK9S2B75CZ15M.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/simd-ADC4HBZGG6ANH6QF5XO674VA5.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/libkern-3RJ226498JDCW2XQ2VVVS7TUD.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/Security-AJV64KVQPTER8ACNIO5EYPCCY.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/Dispatch-3R3AJEPHZ3HJXENYEVBLJVX06.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/QuartzCore-AWC7DKBFPRI79WNJ9OQICWU4N.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/CUPS-V0BSV1H4E4WFNS3MQIBB8PE9.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/Metal-B4RYI75ZGVAET95A21Y7JVSOO.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/OpenGL-4AFDOLOJOPUZXV40EFR0H1IOB.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/_Builtin_stddef-F161DICXLZUFZ6GVJ4HEPFNO8.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/_Builtin_tgmath-7A3FC27I5TC3G5N05HPYEH0I8.pcm /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/launch-B32566P9WWMYOMGP09V35LXR.pcm /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests-dependencies-1.json (in target 'RollCreditsUITests' from project 'RollCredits')
+
+CompileSwift normal arm64 (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling OtherDevicesUITests.swift, RollCreditsUITests.swift (in target 'RollCreditsUITests' from project 'RollCredits')
+
+SwiftDriver\ Compilation\ Requirements RollCreditsUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name RollCreditsUITests -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.SwiftFileList -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -target arm64-apple-macos14.0 -g -module-cache-path /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 6 -I /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release -Isystem /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/cinema-game/cinema-game/build/SDKStatCaches.noindex/macosx26.2-25C58-dc75598d0054f22ec865fa860f139d723a7ae8a47380b252078bfe6190e59ef2.sdkstatcache -output-file-map /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests-generated-files.hmap -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCredits-50939bb12bc038c023df6e08a9367b4b-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests-project-headers.hmap -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/include -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests-Swift.h -working-directory /Users/runner/work/cinema-game/cinema-game -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/DerivedSources/RollCreditsUITests-Swift.h /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests-Swift.h (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests-Swift.h -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/DerivedSources/RollCreditsUITests-Swift.h
+
+Copy /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests.swiftmodule/arm64-apple-macos.swiftmodule /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftmodule (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftmodule /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests.swiftmodule/arm64-apple-macos.swiftdoc /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftdoc (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftdoc /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests.swiftmodule/arm64-apple-macos.abi.json /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.abi.json (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.abi.json /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests.swiftmodule/arm64-apple-macos.abi.json
+
+Copy /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftsourceinfo (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftsourceinfo /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+Ld /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest/Contents/MacOS/RollCreditsUITests normal (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos14.0 -bundle -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -Os -L/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release -L/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release -L/Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release -F/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release -iframework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -filelist /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/../Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -object_path_lto -Xlinker /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftmodule @/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests-linker-args.resp -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -Xlinker -no_adhoc_codesign -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest/Contents/MacOS/RollCreditsUITests -Xlinker -add_ast_path -Xlinker /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StudioCore.build/Objects-normal/arm64/StudioCore.swiftmodule @/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StudioCore.build/Objects-normal/arm64/StudioCore-linker-args.resp -Xlinker -add_ast_path -Xlinker /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/FilmScience.build/Objects-normal/arm64/FilmScience.swiftmodule @/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/FilmScience.build/Objects-normal/arm64/FilmScience-linker-args.resp -Xlinker -add_ast_path -Xlinker /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageModel.build/Objects-normal/arm64/StageModel.swiftmodule @/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageModel.build/Objects-normal/arm64/StageModel-linker-args.resp -Xlinker -add_ast_path -Xlinker /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/SoundLab.swiftmodule @/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/SoundLab-linker-args.resp
+
+GenerateDSYMFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest.dSYM /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest/Contents/MacOS/RollCreditsUITests (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest/Contents/MacOS/RollCreditsUITests -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest.dSYM
+
+ExtractAppIntentsMetadata (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.8b5plL/Metal.xctoolchain --module-name RollCreditsUITests --sdk-root /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk --xcode-version 17C529 --platform-family macOS --deployment-target 14.0 --bundle-identifier com.rollcredits.game.uitests --output /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest/Contents/Resources --target-triple arm64-apple-macos14.0 --binary-file /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest/Contents/MacOS/RollCreditsUITests --dependency-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests_dependency_info.dat --stringsdata-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.SwiftFileList --metadata-file-list /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-24 20:45:32.503 appintentsmetadataprocessor[14705:44269] Starting appintentsmetadataprocessor export
+2026-12-24 20:45:32.508 appintentsmetadataprocessor[14705:44269] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest/Contents/MacOS/RollCreditsUITests --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest/Contents/Frameworks --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest/Contents/PlugIns --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest/Contents/Library/SystemExtensions --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest/Contents/Extensions --platform macosx --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.8b5plL/Metal.xctoolchain --toolchain /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest/Contents/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+
+MkDir /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    /bin/mkdir -p /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app
+
+CopyPlistFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Info.plist /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Contents/Info.plist (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME RollCreditsUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.rollcredits.game.uitests.xctrunner --macro-expansion TESTPRODUCTNAME RollCreditsUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.rollcredits.game.uitests --copy-value UIDeviceFamily /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest/Contents/Info.plist --outdir /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents -- /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Contents/Info.plist
+
+CopyAndPreserveArchs /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/MacOS/RollCreditsUITests-Runner (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Contents/MacOS/XCTRunner -output /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/MacOS/RollCreditsUITests-Runner -extract arm64
+
+Copy /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PkgInfo /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Contents/PkgInfo (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Contents/PkgInfo /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents
+
+Copy /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks
+
+Copy /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCUnit.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks
+
+Copy /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks
+
+Copy /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCTestSupport.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks
+
+Copy /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCTestCore.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks
+
+Copy /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCTest.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks
+
+Copy /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks
+
+Copy /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/Testing.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks
+
+CodeSign /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/libXCTestSwiftSupport.dylib (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --preserve-metadata\=identifier,entitlements,flags --generate-entitlement-der /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/libXCTestSwiftSupport.dylib
+/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/libXCTestSwiftSupport.dylib: replacing existing signature
+
+CodeSign /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCUnit.framework (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --preserve-metadata\=identifier,entitlements,flags --generate-entitlement-der /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCUnit.framework
+/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCUnit.framework: replacing existing signature
+
+CodeSign /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCUIAutomation.framework (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --preserve-metadata\=identifier,entitlements,flags --generate-entitlement-der /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCUIAutomation.framework
+/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCUIAutomation.framework: replacing existing signature
+
+CodeSign /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCTestSupport.framework (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --preserve-metadata\=identifier,entitlements,flags --generate-entitlement-der /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCTestSupport.framework
+/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCTestSupport.framework: replacing existing signature
+
+CodeSign /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCTestCore.framework (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --preserve-metadata\=identifier,entitlements,flags --generate-entitlement-der /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCTestCore.framework
+/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCTestCore.framework: replacing existing signature
+
+CodeSign /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCTest.framework (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --preserve-metadata\=identifier,entitlements,flags --generate-entitlement-der /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCTest.framework
+/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCTest.framework: replacing existing signature
+
+CodeSign /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCTAutomationSupport.framework (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --preserve-metadata\=identifier,entitlements,flags --generate-entitlement-der /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCTAutomationSupport.framework
+/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/XCTAutomationSupport.framework: replacing existing signature
+
+CodeSign /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/Testing.framework (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --preserve-metadata\=identifier,entitlements,flags --generate-entitlement-der /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/Testing.framework
+/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/Frameworks/Testing.framework: replacing existing signature
+
+CodeSign /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --entitlements /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests.xctest.xcent --timestamp\=none --generate-entitlement-der /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest
+
+CodeSign /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --entitlements /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release/RollCreditsUITests.build/RollCreditsUITests.xctest.xcent --timestamp\=none --generate-entitlement-der /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app
+/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app: replacing existing signature
+
+RegisterExecutionPolicyException /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-RegisterExecutionPolicyException /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest
+
+Touch /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    /usr/bin/touch -c /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/RollCreditsUITests-Runner.app/Contents/PlugIns/RollCreditsUITests.xctest
+
+2026-12-24 20:45:36.242253+0000 RollCreditsUITests-Runner[14866:44744] [Default] Running tests...
+Test Suite 'All tests' started at 2026-12-24 20:45:36.744.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-24 20:45:36.745.
+Test Suite 'OtherDevicesUITests' started at 2026-12-24 20:45:36.745.
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' started.
+    t =     0.00s Start Test at 2026-12-24 20:45:36.747
+    t =     1.08s Set Up
+    t =     1.09s Open com.rollcredits.game
+    t =     1.09s     Launch com.rollcredits.game
+    t =     2.51s         Wait for accessibility to load
+    t =     2.68s         Setting up automation session
+    t =     2.71s         Wait for com.rollcredits.game to idle
+    t =     2.72s Waiting 40.0s for "start" Any to exist
+    t =     3.80s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     3.80s         Checking existence of `"start" Any`
+    t =     4.06s         Capturing element debug description
+    t =     4.78s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     4.78s         Checking existence of `"start" Any`
+    t =     4.85s         Capturing element debug description
+    t =     5.76s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     5.77s         Checking existence of `"start" Any`
+    t =     5.84s         Capturing element debug description
+    t =     6.78s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     6.78s         Checking existence of `"start" Any`
+    t =     6.83s         Capturing element debug description
+    t =     7.76s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     7.76s         Checking existence of `"start" Any`
+    t =     7.81s         Capturing element debug description
+    t =     8.74s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     8.74s         Checking existence of `"start" Any`
+    t =     8.80s         Capturing element debug description
+    t =     9.72s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     9.73s         Checking existence of `"start" Any`
+    t =     9.79s         Capturing element debug description
+    t =    10.72s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    10.73s         Checking existence of `"start" Any`
+    t =    10.81s         Capturing element debug description
+    t =    11.74s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    11.74s         Checking existence of `"start" Any`
+    t =    11.79s         Capturing element debug description
+    t =    12.73s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    12.73s         Checking existence of `"start" Any`
+    t =    12.79s         Capturing element debug description
+    t =    13.72s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    13.72s         Checking existence of `"start" Any`
+    t =    13.79s         Capturing element debug description
+    t =    14.73s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    14.73s         Checking existence of `"start" Any`
+    t =    14.80s         Capturing element debug description
+    t =    15.73s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    15.73s         Checking existence of `"start" Any`
+    t =    15.79s         Capturing element debug description
+    t =    16.72s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    16.72s         Checking existence of `"start" Any`
+    t =    16.78s         Capturing element debug description
+    t =    17.81s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    17.81s         Checking existence of `"start" Any`
+    t =    17.87s         Capturing element debug description
+    t =    18.80s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    18.80s         Checking existence of `"start" Any`
+    t =    18.86s         Capturing element debug description
+    t =    19.81s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    19.81s         Checking existence of `"start" Any`
+    t =    19.86s         Capturing element debug description
+    t =    20.80s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    20.80s         Checking existence of `"start" Any`
+    t =    20.85s         Capturing element debug description
+    t =    21.77s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    21.78s         Checking existence of `"start" Any`
+    t =    21.83s         Capturing element debug description
+    t =    22.77s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    22.77s         Checking existence of `"start" Any`
+    t =    22.82s         Capturing element debug description
+    t =    23.76s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    23.76s         Checking existence of `"start" Any`
+    t =    23.81s         Capturing element debug description
+    t =    24.73s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    24.73s         Checking existence of `"start" Any`
+    t =    24.81s         Capturing element debug description
+    t =    25.74s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    25.74s         Checking existence of `"start" Any`
+    t =    25.80s         Capturing element debug description
+    t =    26.73s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    26.73s         Checking existence of `"start" Any`
+    t =    26.80s         Capturing element debug description
+    t =    27.72s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    27.72s         Checking existence of `"start" Any`
+    t =    27.83s         Capturing element debug description
+    t =    28.76s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    28.76s         Checking existence of `"start" Any`
+    t =    28.82s         Capturing element debug description
+    t =    29.76s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    29.76s         Checking existence of `"start" Any`
+    t =    29.82s         Capturing element debug description
+    t =    30.75s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    30.75s         Checking existence of `"start" Any`
+    t =    30.81s         Capturing element debug description
+    t =    31.74s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    31.74s         Checking existence of `"start" Any`
+    t =    31.81s         Capturing element debug description
+    t =    32.75s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    32.75s         Checking existence of `"start" Any`
+    t =    32.81s         Capturing element debug description
+    t =    33.74s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    33.75s         Checking existence of `"start" Any`
+    t =    33.82s         Capturing element debug description
+    t =    34.75s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    34.75s         Checking existence of `"start" Any`
+    t =    34.79s         Capturing element debug description
+    t =    35.73s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    35.74s         Checking existence of `"start" Any`
+    t =    35.81s         Capturing element debug description
+    t =    36.73s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    36.73s         Checking existence of `"start" Any`
+    t =    36.80s         Capturing element debug description
+    t =    37.73s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    37.73s         Checking existence of `"start" Any`
+    t =    37.79s         Capturing element debug description
+    t =    38.72s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    38.72s         Checking existence of `"start" Any`
+    t =    38.79s         Capturing element debug description
+    t =    39.81s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    39.82s         Checking existence of `"start" Any`
+    t =    39.87s         Capturing element debug description
+    t =    40.80s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    40.80s         Checking existence of `"start" Any`
+    t =    40.86s         Capturing element debug description
+    t =    41.79s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    41.79s         Checking existence of `"start" Any`
+    t =    41.85s         Capturing element debug description
+    t =    42.73s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    42.73s         Checking existence of `"start" Any`
+    t =    42.78s         Capturing element debug description
+    t =    42.78s     Checking existence of `"start" Any`
+    t =    42.82s Collecting debug information to assist test failure triage
+    t =    42.82s     Requesting snapshot of accessibility hierarchy for app with pid 14890
+/Users/runner/work/cinema-game/cinema-game/AppUITests/OtherDevicesUITests.swift:103: error: -[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn] : XCTAssertTrue failed - start never appeared
+    t =    43.18s Tear Down
+2026-12-24 20:46:19.962004+0000 RollCreditsUITests-Runner[14866:44744] [general] *** Assertion failure in -[RollCreditsUITests.OtherDevicesUITests _caughtUnhandledDeveloperExceptionPermittingControlFlowInterruptions:caughtInterruptionException:whileExecutingBlock:], XCTestCase+IssueHandling.m:273
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' failed (43.229 seconds).
+2026-12-24 20:46:19.975773+0000 RollCreditsUITests-Runner[14866:44744] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-24 20:46:19.976014+0000 RollCreditsUITests-Runner[14866:44805] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-24 20:46:20.899109+0000 RollCreditsUITests-Runner[16216:48085] [Default] Running tests...
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-24 20:46:21.055.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-24 20:46:21.055.
+Test Suite 'OtherDevicesUITests' started at 2026-12-24 20:46:21.056.
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' started.
+    t =     0.00s Start Test at 2026-12-24 20:46:21.056
+    t =     0.11s Set Up
+    t =     0.12s Open com.rollcredits.game
+    t =     0.12s     Launch com.rollcredits.game
+    t =     0.68s         Wait for accessibility to load
+    t =     0.75s         Setting up automation session
+    t =     0.76s         Wait for com.rollcredits.game to idle
+    t =     0.77s Waiting 40.0s for "premiere" Any to exist
+    t =     1.81s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =     1.81s         Checking existence of `"premiere" Any`
+    t =     1.90s         Capturing element debug description
+    t =     2.84s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =     2.84s         Checking existence of `"premiere" Any`
+    t =     2.89s         Capturing element debug description
+    t =     3.82s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =     3.82s         Checking existence of `"premiere" Any`
+    t =     3.88s         Capturing element debug description
+    t =     4.81s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =     4.81s         Checking existence of `"premiere" Any`
+    t =     4.87s         Capturing element debug description
+    t =     5.80s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =     5.81s         Checking existence of `"premiere" Any`
+    t =     5.85s         Capturing element debug description
+    t =     6.77s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =     6.77s         Checking existence of `"premiere" Any`
+    t =     6.81s         Capturing element debug description
+    t =     7.85s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =     7.85s         Checking existence of `"premiere" Any`
+    t =     7.91s         Capturing element debug description
+    t =     8.84s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =     8.84s         Checking existence of `"premiere" Any`
+    t =     8.88s         Capturing element debug description
+    t =     9.81s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =     9.81s         Checking existence of `"premiere" Any`
+    t =     9.88s         Capturing element debug description
+    t =    10.80s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    10.80s         Checking existence of `"premiere" Any`
+    t =    10.88s         Capturing element debug description
+    t =    11.81s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    11.81s         Checking existence of `"premiere" Any`
+    t =    11.88s         Capturing element debug description
+    t =    12.80s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    12.81s         Checking existence of `"premiere" Any`
+    t =    12.86s         Capturing element debug description
+    t =    13.79s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    13.79s         Checking existence of `"premiere" Any`
+    t =    13.85s         Capturing element debug description
+    t =    14.78s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    14.78s         Checking existence of `"premiere" Any`
+    t =    14.85s         Capturing element debug description
+    t =    15.77s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    15.77s         Checking existence of `"premiere" Any`
+    t =    15.84s         Capturing element debug description
+    t =    16.77s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    16.77s         Checking existence of `"premiere" Any`
+    t =    16.84s         Capturing element debug description
+    t =    17.86s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    17.86s         Checking existence of `"premiere" Any`
+    t =    17.92s         Capturing element debug description
+    t =    18.84s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    18.84s         Checking existence of `"premiere" Any`
+    t =    18.91s         Capturing element debug description
+    t =    19.83s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    19.83s         Checking existence of `"premiere" Any`
+    t =    19.88s         Capturing element debug description
+    t =    20.81s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    20.81s         Checking existence of `"premiere" Any`
+    t =    20.87s         Capturing element debug description
+    t =    21.80s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    21.80s         Checking existence of `"premiere" Any`
+    t =    21.88s         Capturing element debug description
+    t =    22.81s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    22.81s         Checking existence of `"premiere" Any`
+    t =    22.87s         Capturing element debug description
+    t =    23.79s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    23.79s         Checking existence of `"premiere" Any`
+    t =    23.87s         Capturing element debug description
+    t =    24.80s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    24.80s         Checking existence of `"premiere" Any`
+    t =    24.85s         Capturing element debug description
+    t =    25.78s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    25.78s         Checking existence of `"premiere" Any`
+    t =    25.85s         Capturing element debug description
+    t =    26.78s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    26.78s         Checking existence of `"premiere" Any`
+    t =    26.84s         Capturing element debug description
+    t =    27.77s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    27.77s         Checking existence of `"premiere" Any`
+    t =    27.84s         Capturing element debug description
+    t =    28.77s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    28.77s         Checking existence of `"premiere" Any`
+    t =    28.82s         Capturing element debug description
+    t =    29.85s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    29.85s         Checking existence of `"premiere" Any`
+    t =    29.91s         Capturing element debug description
+    t =    30.82s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    30.82s         Checking existence of `"premiere" Any`
+    t =    30.88s         Capturing element debug description
+    t =    31.81s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    31.81s         Checking existence of `"premiere" Any`
+    t =    31.87s         Capturing element debug description
+    t =    32.80s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    32.81s         Checking existence of `"premiere" Any`
+    t =    32.87s         Capturing element debug description
+    t =    33.79s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    33.79s         Checking existence of `"premiere" Any`
+    t =    33.85s         Capturing element debug description
+    t =    34.78s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    34.78s         Checking existence of `"premiere" Any`
+    t =    34.84s         Capturing element debug description
+    t =    35.77s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    35.77s         Checking existence of `"premiere" Any`
+    t =    35.82s         Capturing element debug description
+    t =    36.85s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    36.86s         Checking existence of `"premiere" Any`
+    t =    36.91s         Capturing element debug description
+    t =    37.84s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    37.84s         Checking existence of `"premiere" Any`
+    t =    37.91s         Capturing element debug description
+    t =    38.85s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    38.85s         Checking existence of `"premiere" Any`
+    t =    38.92s         Capturing element debug description
+    t =    39.85s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    39.85s         Checking existence of `"premiere" Any`
+    t =    39.89s         Capturing element debug description
+    t =    40.78s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    40.78s         Checking existence of `"premiere" Any`
+    t =    40.85s         Capturing element debug description
+    t =    40.85s     Checking existence of `"premiere" Any`
+    t =    40.89s Collecting debug information to assist test failure triage
+    t =    40.89s     Requesting snapshot of accessibility hierarchy for app with pid 16217
+/Users/runner/work/cinema-game/cinema-game/AppUITests/OtherDevicesUITests.swift:123: error: -[RollCreditsUITests.OtherDevicesUITests testFilmToReviews] : XCTAssertTrue failed - premiere never appeared
+    t =    41.07s Tear Down
+2026-12-24 20:47:02.131127+0000 RollCreditsUITests-Runner[16216:48085] [general] *** Assertion failure in -[RollCreditsUITests.OtherDevicesUITests _caughtUnhandledDeveloperExceptionPermittingControlFlowInterruptions:caughtInterruptionException:whileExecutingBlock:], XCTestCase+IssueHandling.m:273
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' failed (41.078 seconds).
+2026-12-24 20:47:02.134362+0000 RollCreditsUITests-Runner[16216:48085] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-24 20:47:02.134500+0000 RollCreditsUITests-Runner[16216:48104] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-24 20:47:02.815104+0000 RollCreditsUITests-Runner[18201:52761] [Default] Running tests...
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-24 20:47:02.878.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-24 20:47:02.879.
+Test Suite 'OtherDevicesUITests' started at 2026-12-24 20:47:02.879.
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' started.
+    t =     0.00s Start Test at 2026-12-24 20:47:02.879
+    t =     0.06s Set Up
+    t =     0.07s Open com.rollcredits.game
+    t =     0.07s     Launch com.rollcredits.game
+    t =     0.42s         Wait for accessibility to load
+    t =     0.48s         Setting up automation session
+    t =     0.48s         Wait for com.rollcredits.game to idle
+    t =     0.49s Waiting 40.0s for "start" Any to exist
+    t =     1.53s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     1.53s         Checking existence of `"start" Any`
+    t =     1.63s         Capturing element debug description
+    t =     2.57s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     2.57s         Checking existence of `"start" Any`
+    t =     2.63s         Capturing element debug description
+    t =     3.56s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     3.56s         Checking existence of `"start" Any`
+    t =     3.62s         Capturing element debug description
+    t =     4.55s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     4.55s         Checking existence of `"start" Any`
+    t =     4.62s         Capturing element debug description
+    t =     5.56s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     5.56s         Checking existence of `"start" Any`
+    t =     5.64s         Capturing element debug description
+    t =     6.57s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     6.57s         Checking existence of `"start" Any`
+    t =     6.62s         Capturing element debug description
+    t =     7.56s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     7.56s         Checking existence of `"start" Any`
+    t =     7.63s         Capturing element debug description
+    t =     8.57s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     8.57s         Checking existence of `"start" Any`
+    t =     8.62s         Capturing element debug description
+    t =     9.55s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     9.55s         Checking existence of `"start" Any`
+    t =     9.61s         Capturing element debug description
+    t =    10.54s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    10.54s         Checking existence of `"start" Any`
+    t =    10.60s         Capturing element debug description
+    t =    11.53s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    11.54s         Checking existence of `"start" Any`
+    t =    11.62s         Capturing element debug description
+    t =    12.55s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    12.55s         Checking existence of `"start" Any`
+    t =    12.60s         Capturing element debug description
+    t =    13.53s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    13.53s         Checking existence of `"start" Any`
+    t =    13.61s         Capturing element debug description
+    t =    14.53s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    14.53s         Checking existence of `"start" Any`
+    t =    14.60s         Capturing element debug description
+    t =    15.54s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    15.54s         Checking existence of `"start" Any`
+    t =    15.63s         Capturing element debug description
+    t =    16.56s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    16.56s         Checking existence of `"start" Any`
+    t =    16.64s         Capturing element debug description
+    t =    17.58s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    17.58s         Checking existence of `"start" Any`
+    t =    17.65s         Capturing element debug description
+    t =    18.58s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    18.58s         Checking existence of `"start" Any`
+    t =    18.67s         Capturing element debug description
+    t =    19.49s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    19.49s         Checking existence of `"start" Any`
+    t =    19.54s         Capturing element debug description
+    t =    20.58s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    20.58s         Checking existence of `"start" Any`
+    t =    20.63s         Capturing element debug description
+    t =    21.57s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    21.57s         Checking existence of `"start" Any`
+    t =    21.62s         Capturing element debug description
+    t =    22.55s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    22.55s         Checking existence of `"start" Any`
+    t =    22.60s         Capturing element debug description
+    t =    23.53s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    23.53s         Checking existence of `"start" Any`
+    t =    23.59s         Capturing element debug description
+    t =    24.52s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    24.52s         Checking existence of `"start" Any`
+    t =    24.56s         Capturing element debug description
+    t =    25.49s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    25.49s         Checking existence of `"start" Any`
+    t =    25.56s         Capturing element debug description
+    t =    26.51s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    26.51s         Checking existence of `"start" Any`
+    t =    26.57s         Capturing element debug description
+    t =    27.50s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    27.50s         Checking existence of `"start" Any`
+    t =    27.56s         Capturing element debug description
+    t =    28.49s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    28.50s         Checking existence of `"start" Any`
+    t =    28.57s         Capturing element debug description
+    t =    29.51s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    29.51s         Checking existence of `"start" Any`
+    t =    29.58s         Capturing element debug description
+    t =    30.50s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    30.50s         Checking existence of `"start" Any`
+    t =    30.56s         Capturing element debug description
+    t =    31.58s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    31.58s         Checking existence of `"start" Any`
+    t =    31.63s         Capturing element debug description
+    t =    32.57s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    32.58s         Checking existence of `"start" Any`
+    t =    32.64s         Capturing element debug description
+    t =    33.57s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    33.57s         Checking existence of `"start" Any`
+    t =    33.63s         Capturing element debug description
+    t =    34.57s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    34.57s         Checking existence of `"start" Any`
+    t =    34.61s         Capturing element debug description
+    t =    35.53s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    35.53s         Checking existence of `"start" Any`
+    t =    35.60s         Capturing element debug description
+    t =    36.53s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    36.53s         Checking existence of `"start" Any`
+    t =    36.58s         Capturing element debug description
+    t =    37.51s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    37.51s         Checking existence of `"start" Any`
+    t =    37.57s         Capturing element debug description
+    t =    38.51s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    38.51s         Checking existence of `"start" Any`
+    t =    38.58s         Capturing element debug description
+    t =    39.53s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    39.54s         Checking existence of `"start" Any`
+    t =    39.59s         Capturing element debug description
+    t =    40.50s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    40.50s         Checking existence of `"start" Any`
+    t =    40.56s         Capturing element debug description
+    t =    40.56s     Checking existence of `"start" Any`
+    t =    40.60s Collecting debug information to assist test failure triage
+    t =    40.60s     Requesting snapshot of accessibility hierarchy for app with pid 18206
+/Users/runner/work/cinema-game/cinema-game/AppUITests/OtherDevicesUITests.swift:89: error: -[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered] : XCTAssertTrue failed - start never appeared
+    t =    40.77s Tear Down
+2026-12-24 20:47:43.671826+0000 RollCreditsUITests-Runner[18201:52761] [general] *** Assertion failure in -[RollCreditsUITests.OtherDevicesUITests _caughtUnhandledDeveloperExceptionPermittingControlFlowInterruptions:caughtInterruptionException:whileExecutingBlock:], XCTestCase+IssueHandling.m:273
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' failed (40.798 seconds).
+2026-12-24 20:47:43.676910+0000 RollCreditsUITests-Runner[18201:52761] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-24 20:47:43.677092+0000 RollCreditsUITests-Runner[18201:52778] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-24 20:47:44.427817+0000 RollCreditsUITests-Runner[19141:54965] [Default] Running tests...
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-24 20:47:44.691.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-24 20:47:44.692.
+Test Suite 'OtherDevicesUITests' started at 2026-12-24 20:47:44.692.
+Test Suite 'OtherDevicesUITests' passed at 2026-12-24 20:47:44.692.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-24 20:47:44.693.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 20:47:44.694.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+2026-12-24 20:47:48.340 xcodebuild[13507:41118] [MT] IDETestOperationsObserverDebug: 134.716 elapsed -- Testing started completed.
+2026-12-24 20:47:48.341 xcodebuild[13507:41118] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 20:47:48.341 xcodebuild[13507:41118] [MT] IDETestOperationsObserverDebug: 134.716 sec, +134.716 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/3-play-mac.xcresult
+
+** TEST FAILED **
+
+Testing started

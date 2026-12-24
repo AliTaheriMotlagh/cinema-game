@@ -1,2 +1,13 @@
 8a4201c Say how to photograph takes and films [skip ci] [again mac play-mac tv play-tv]
 PASS mac (116 s)
+play-mac on mac
+AppUITests/OtherDevicesUITests.swift:103: error: -[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn] : XCTAssertTrue failed - start never appeared
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' failed (43.229 seconds).
+AppUITests/OtherDevicesUITests.swift:123: error: -[RollCreditsUITests.OtherDevicesUITests testFilmToReviews] : XCTAssertTrue failed - premiere never appeared
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' failed (41.078 seconds).
+AppUITests/OtherDevicesUITests.swift:89: error: -[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered] : XCTAssertTrue failed - start never appeared
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' failed (40.798 seconds).
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+FAIL play-mac (167 s)
