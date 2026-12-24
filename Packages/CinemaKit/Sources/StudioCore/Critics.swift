@@ -43,8 +43,9 @@ public enum Critics {
         default: (40, 0.7, 0.55, 0.55)
         }
         let years = Double(max(member.playingAge.lowerBound - age, age - member.playingAge.upperBound, 0))
-        let temper = (abs(member.warmth - warmth) + abs(member.menace - menace) + abs(member.stillness - stillness)) / 3
-        return max(0, 1 - years / 25) * 0.5 + max(0, 1 - temper * 2.2) * 0.5
+        let distances: [Double] = [abs(member.warmth - warmth), abs(member.menace - menace), abs(member.stillness - stillness)]
+        let temper = distances.reduce(0, +) / 3, byAge: Double = max(0, 1 - years / 25), byTemper: Double = max(0, 1 - temper * 2.2)
+        return byAge * 0.5 + byTemper * 0.5
     }
 
     struct CameraMarks { var framing = 0.0, focus = 0.0, steadiness = 0.0, count = 0.0 }

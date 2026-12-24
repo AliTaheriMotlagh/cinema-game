@@ -222,7 +222,8 @@ public enum Scoring {
 
     public static func stage(_ results: [Goal.Result]) -> Int {
         guard !results.isEmpty else { return 0 }
-        return Int((results.map(\.closeness).reduce(0, +) / Double(results.count) * 100).rounded(.down))
+        let total: Double = results.map(\.closeness).reduce(0, +)
+        return Int((total / Double(results.count) * 100).rounded(.down))
     }
 
     public struct Hit: Hashable, Sendable {
@@ -235,7 +236,9 @@ public enum Scoring {
     public static func hits(taps: [Double], moments: [Double], tolerance: Double) -> (hits: [Hit], stray: Int) {
         var free = Set(taps.indices)
         var result = moments.map { Hit(moment: $0, error: nil) }
-        let pairs = moments.indices.flatMap { m in taps.indices.map { (m, $0, abs(taps[$0] - moments[m])) } }.filter { $0.2 <= tolerance }.sorted { $0.2 < $1.2 }
+        var pairs: [(moment: Int, tap: Int, distance: Double)] = []
+        for m in moments.indices { for t in taps.indices where abs(taps[t] - moments[m]) <= tolerance { pairs.append((m, t, abs(taps[t] - moments[m]))) } }
+        pairs.sort { $0.distance < $1.distance }
         for (m, t, _) in pairs where result[m].error == nil && free.contains(t) {
             result[m].error = taps[t] - moments[m]
             free.remove(t)
@@ -249,7 +252,8 @@ public enum Scoring {
         // A perfect third of the window earns full marks, then the score falls to 40% at the edge.
         let total = hits.reduce(0.0) { sum, hit in
             guard let e = hit.error else { return sum }
-            return sum + 1 - 0.6 * max(0, abs(e) / tolerance - 0.34) / 0.66
+            let beyond: Double = max(0, abs(e) / tolerance - 0.34) / 0.66
+            return sum + 1 - 0.6 * beyond
         }
         return max(0, Int((total / Double(moments.count) * 100).rounded()) - stray * 4)
     }
@@ -268,8 +272,9 @@ public enum Scoring {
         guard !readings.isEmpty else { return 0 }
         let total = readings.reduce(0.0) { sum, r in
             if r.isMet { return sum + 1 }
-            let miss = r.value < r.target.lowerBound ? r.target.lowerBound - r.value : r.value - r.target.upperBound
-            return sum + max(0, 0.8 - miss / max(r.target.upperBound - r.target.lowerBound, 1e-6) * 0.5)
+            let miss: Double = r.value < r.target.lowerBound ? r.target.lowerBound - r.value : r.value - r.target.upperBound
+            let window: Double = max(r.target.upperBound - r.target.lowerBound, 1e-6)
+            return sum + max(0, 0.8 - miss / window * 0.5)
         }
         return Int((total / Double(readings.count) * 100).rounded(.down))
     }

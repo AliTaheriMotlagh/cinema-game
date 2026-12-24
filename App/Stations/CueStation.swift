@@ -116,7 +116,9 @@ struct CueStation: View {
             return t < answer - 0.1 ? take(.closeA) : take(.overB)
         case "track":
             // Every push adds its share of the way in.
-            let share = Double(taps.reduce(0.0) { $0 + min(max((t - $1) / 1.6, 0), 1) }) / Double(max(moments.count, 1))
+            var pushed = 0.0
+            for tap in taps { pushed += min(max((t - tap) / 1.6, 0), 1) }
+            let share = pushed / Double(max(moments.count, 1))
             return take(.insert).mixed(with: take(.closeB), min(share, 1) * 0.85)
         case "step":
             var c = take(.master)
@@ -170,7 +172,8 @@ struct CueStation: View {
         Task {
             for i in 0 ... 40 {
                 let t = Double(i) / 40
-                floor.setup.state.atmosphere.haze = min(1, calm + 0.75 * sin(t * .pi) * (1 - t * 0.4))
+                let puff: Double = 0.75 * sin(t * .pi) * (1 - t * 0.4)
+                floor.setup.state.atmosphere.haze = min(1, calm + puff)
                 try? await Task.sleep(for: .milliseconds(45))
             }
             floor.setup.state.atmosphere.haze = calm

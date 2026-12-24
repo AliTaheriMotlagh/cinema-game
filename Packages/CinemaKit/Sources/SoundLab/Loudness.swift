@@ -34,7 +34,10 @@ public enum Loudness {
             start += hop
         }
         guard sums.count >= 4 else { return [] }
-        return (0 ... sums.count - 4).map { sums[$0 ..< $0 + 4].reduce(0, +) / Double(block) }
+        return (0 ... sums.count - 4).map { first -> Double in
+            let four: Double = sums[first ..< first + 4].reduce(0, +)
+            return four / Double(block)
+        }
     }
 
     /// Moves a programme to a target loudness, then holds its peaks under a ceiling.

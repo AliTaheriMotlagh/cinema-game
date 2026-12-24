@@ -72,7 +72,7 @@ public enum Review {
 
     public static func follow(_ control: FollowLesson.Control, samples: [Double], helps: Int) -> [ReviewNote] {
         guard !samples.isEmpty else { return [ReviewNote("The take stopped before anything was recorded.", isGood: false)] }
-        let held = Int((Double(samples.count { $0 >= 0.8 }) / Double(samples.count) * 100).rounded())
+        let steady = Double(samples.count { $0 >= 0.8 }), held = Int((steady / Double(samples.count) * 100).rounded())
         let (good, bad): (String, String) = switch control {
         case .focus: ("The eyes stay sharp, so the audience stays with them.", "When the eyes go soft the audience stops listening. Learn the distances before the take.")
         case .pan: ("The frame leads and the actor follows it.", "The frame chases the actor. Start the pan with the first step, not after it.")

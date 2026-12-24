@@ -227,9 +227,8 @@ public struct ActorTrack: Codable, Hashable, Sendable {
         let mood = mood(at: time)
         let previous = mood.previous ?? mood.current
         let breath = Float(0.9 + 0.1 * sin(time * 0.8 + seed) + 0.08 * sin(time * 2.3 + seed * 3))
-        var expression = zip(previous.emotion.face, mood.current.emotion.face).map { a, b in
-            min(1, (a * previous.strength * (1 - mood.mix) + b * mood.current.strength * mood.mix) * breath)
-        }
+        let leaving: Float = previous.strength * (1 - mood.mix) * breath, arriving: Float = mood.current.strength * mood.mix * breath
+        var expression = zip(previous.emotion.face, mood.current.emotion.face).map { a, b -> Float in min(1, a * leaving + b * arriving) }
         var visemes = [Float](repeating: 0, count: Viseme.allCases.count)
         for line in lines where time > line.time - 0.15 && time < line.time + line.duration + 0.2 {
             visemes = LipSync.weights(line.visemes, at: time - line.time, strength: 0.85 + 0.15 * min(1.4, mood.current.strength))

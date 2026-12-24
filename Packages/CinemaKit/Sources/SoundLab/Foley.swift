@@ -186,7 +186,8 @@ public enum Ambience {
         let f = Double(frequency)
         let samples = (0 ..< Int(0.09 * Audio.rate)).map { i -> Float in
             let t = Double(i) / Audio.rate
-            return Float(sin(2 * .pi * f * t * (1 + t * 5)) * exp(-t / 0.014) * min(1, t / 0.0008))
+            let tone: Double = sin(2 * .pi * f * t * (1 + t * 5)), shape: Double = exp(-t / 0.014) * min(1, t / 0.0008)
+            return Float(tone * shape)
         }
         return Audio(mono: samples, pan: Double(seed % 200) / 100 - 1)
     }
@@ -206,10 +207,12 @@ public enum Ambience {
 
     private static func tick(_ isTick: Bool) -> Audio {
         let f = isTick ? 2300.0 : 1850
-        return Room.living.apply(Audio(mono: (0 ..< Int(0.05 * Audio.rate)).map { i in
-            let t = Double(i) / Audio.rate
-            return Float((sin(2 * .pi * f * t) + 0.5 * sin(2 * .pi * f * 1.71 * t)) * exp(-t / 0.004))
-        }, pan: -0.5), tail: 0.3)
+        let samples = (0 ..< Int(0.05 * Audio.rate)).map { i -> Float in
+            let t = Double(i) / Audio.rate, turn: Double = 2 * .pi * f * t
+            let tone: Double = sin(turn) + 0.5 * sin(turn * 1.71)
+            return Float(tone * exp(-t / 0.004))
+        }
+        return Room.living.apply(Audio(mono: samples, pan: -0.5), tail: 0.3)
     }
 
     private static func bird(seed: UInt64) -> Audio {
