@@ -1,0 +1,17 @@
+a098ad3 Give every lesson its own declaration, and publish what the Mac finds [skip ci]
+FAIL ios (92 s)
+App/Stations/BoardStation.swift:1:8: error: Unable to find module dependency: 'StudioCore'
+AppUITests/RollCreditsUITests.swift:1:8: error: Unable to find module dependency: 'StudioCore'
+Packages/CinemaKit/Sources/StudioCore/CurriculumPeople.swift:120:24: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+error: lstat(build/Build/Intermediates.noindex/CinemaKit.build/Release-iphonesimulator/StudioCore.build/Objects-normal/arm64/StudioCore.abi.json): No such file or directory (2) (in target 'StudioCore' from project 'CinemaKit')
+error: lstat(build/Build/Intermediates.noindex/CinemaKit.build/Release-iphonesimulator/StudioCore.build/Objects-normal/arm64/StudioCore.swiftdoc): No such file or directory (2) (in target 'StudioCore' from project 'CinemaKit')
+error: lstat(build/Build/Intermediates.noindex/CinemaKit.build/Release-iphonesimulator/StudioCore.build/Objects-normal/arm64/StudioCore.swiftmodule): No such file or directory (2) (in target 'StudioCore' from project 'CinemaKit')
+error: lstat(build/Build/Intermediates.noindex/CinemaKit.build/Release-iphonesimulator/StudioCore.build/Objects-normal/arm64/StudioCore.swiftsourceinfo): No such file or directory (2) (in target 'StudioCore' from project 'CinemaKit')
+error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RollCredits.abi.json): No such file or directory (2) (in target 'RollCredits' from project 'RollCredits')
+error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RollCredits.swiftdoc): No such file or directory (2) (in target 'RollCredits' from project 'RollCredits')
+error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RollCredits.swiftmodule): No such file or directory (2) (in target 'RollCredits' from project 'RollCredits')
+error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RollCredits.swiftsourceinfo): No such file or directory (2) (in target 'RollCredits' from project 'RollCredits')
+error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.abi.json): No such file or directory (2) (in target 'RollCreditsUITests' from project 'RollCredits')
+error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftdoc): No such file or directory (2) (in target 'RollCreditsUITests' from project 'RollCredits')
+error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftmodule): No such file or directory (2) (in target 'RollCreditsUITests' from project 'RollCredits')
+error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftsourceinfo): No such file or directory (2) (in target 'RollCreditsUITests' from project 'RollCredits')
