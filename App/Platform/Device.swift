@@ -27,7 +27,7 @@ nonisolated enum Device {
         #else
         var info = utsname()
         uname(&info)
-        let model = withUnsafeBytes(of: info.machine) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
+        let model = withUnsafeBytes(of: info.machine) { String(bytes: $0.prefix { $0 != 0 }, encoding: .utf8) ?? "" }
         #endif
         return model.hasPrefix("iPad") ? 1.18 : 1
     }()
