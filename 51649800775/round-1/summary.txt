@@ -25,3 +25,10 @@ voices reel1: 6 lines, 1.9 1.9 1.0 1.8 2.7 3.8 seconds, 6 with word times
 voices reel2: 3 lines, 1.3 1.9 4.6 seconds, 3 with word times
 frames: 15 a second on average, 0 at worst
 PASS tour-vision (790 s)
+FAIL tv (91 s)
+App/Stations/CueStation.swift:68:10: error: 'keyboardShortcut(_:modifiers:)' is unavailable in tvOS
+error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-appletvsimulator/RollCredits.build/Objects-normal/arm64/RollCredits.abi.json): No such file or directory (2) (in target 'RollCredits' from project 'RollCredits')
+error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-appletvsimulator/RollCredits.build/Objects-normal/arm64/RollCredits.swiftdoc): No such file or directory (2) (in target 'RollCredits' from project 'RollCredits')
+error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-appletvsimulator/RollCredits.build/Objects-normal/arm64/RollCredits.swiftmodule): No such file or directory (2) (in target 'RollCredits' from project 'RollCredits')
+error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-appletvsimulator/RollCredits.build/Objects-normal/arm64/RollCredits.swiftsourceinfo): No such file or directory (2) (in target 'RollCredits' from project 'RollCredits')
+error: the following command failed with exit code 1 but produced no further output
