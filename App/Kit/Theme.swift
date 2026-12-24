@@ -104,7 +104,7 @@ struct QuietButton: View {
                 Text(title).lineLimit(1).minimumScaleFactor(0.7)
             }
             .font(.label(16)).foregroundStyle(.white).padding(.horizontal, px(15)).frame(minHeight: px(44))
-            .overlay(RoundedRectangle(cornerRadius: px(5)).stroke(Theme.line))
+            .background(.black.opacity(0.4), in: .rect(cornerRadius: px(5))).overlay(RoundedRectangle(cornerRadius: px(5)).stroke(Theme.line))
             .contentShape(.rect)
         }
         .buttonStyle(Press())
