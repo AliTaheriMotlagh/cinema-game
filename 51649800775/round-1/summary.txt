@@ -1,0 +1,2 @@
+2974d0d Leave each platform to the Mac that builds it [skip ci]
+PASS mac (150 s)
