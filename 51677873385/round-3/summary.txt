@@ -9,3 +9,4 @@ Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' pass
 	 Executed 4 tests, with 0 failures (0 unexpected) in 208.160 (208.234) seconds
 	 Executed 4 tests, with 0 failures (0 unexpected) in 208.160 (208.236) seconds
 PASS play-tv (236 s)
+PASS pictures (122 s)
