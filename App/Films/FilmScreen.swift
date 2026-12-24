@@ -62,11 +62,40 @@ struct FilmScreen: View {
 
     private func board(_ film: FilmProject) -> some View {
         VStack(spacing: px(5)) {
+            RuleStrip(film: film)
             ForEach(FilmProject.Job.allCases) { job in
                 Strip(film: film, job: job)
             }
         }
         .frame(maxWidth: px(620))
+    }
+}
+
+/// What the film forbids itself, chosen before anybody starts to work.
+private struct RuleStrip: View {
+    @Environment(Game.self) private var game
+    var film: FilmProject
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: px(6)) {
+            Text("A rule for this film").font(.label(16))
+            Choices(options: [(nil, "None")] + Rule.allCases.map { ($0, $0.name) }, selection: Binding(get: { film.rule }, set: { rule in
+                var new = film
+                new.obey(rule)
+                game.store(new)
+            }))
+            Text(film.rule?.note ?? "Everything is allowed. That is not always a help.").font(.script(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("rule")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, px(8))
+    }
+}
+
+/// A reminder of the rule, at the place where it hurts.
+struct RuleNote: View {
+    var text: String
+
+    var body: some View {
+        Label(text, systemImage: "hand.raised").font(.label(13)).foregroundStyle(Theme.lamp).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("ruleNote")
     }
 }
 
@@ -151,7 +180,9 @@ extension FilmProject {
             return struck + painted == 0 ? "As it was found" : "\(count(painted, "surface", "surfaces")) painted, \(count(struck, "piece", "pieces")) struck"
         case .direction:
             let level = scenes.map(\.intensity).reduce(0, +) / Double(max(scenes.count, 1))
-            return level < 0.85 ? "Played quietly" : level > 1.15 ? "Played big" : "Played as written"
+            let names = scenes.map { work in work.eyes.flatMap { cast[$0] }.map { CastMember.named($0).name.components(separatedBy: " ")[0] } ?? "nobody" }
+            let side = Set(names).count == 1 ? names[0] == "nobody" ? ", on nobody’s side" : ", on \(names[0])’s side" : ""
+            return (level < 0.85 ? "Played quietly" : level > 1.15 ? "Played big" : "Played as written") + side
         case .lighting:
             let lamps = scenes.map(\.state.lights.count).reduce(0, +)
             return scenes.contains(where: \.needsLight) ? "Not lit yet" : lamps == 0 ? "Daylight" : count(lamps, "lamp", "lamps")

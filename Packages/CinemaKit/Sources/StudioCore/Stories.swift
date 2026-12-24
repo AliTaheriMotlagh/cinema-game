@@ -14,6 +14,8 @@ public struct ScriptScene: Codable, Hashable, Identifiable, Sendable {
     /// Mark names for parts a and b.
     public var marks: [String: String]
     public var beats: [Beat]
+    /// The part it happens to, as the writer sees it.
+    public var eyes = "a"
 
     public struct Beat: Codable, Hashable, Sendable {
         public enum Kind: Codable, Hashable, Sendable {
@@ -54,6 +56,11 @@ public struct ScriptScene: Codable, Hashable, Identifiable, Sendable {
         }
     }
 
+    /// Pieces of the set that are not in this script: a theatre has no green screen.
+    public var struck: Set<String> { isTheatre ? ["green screen"] : [] }
+    public var practicals: [String: PracticalSetting] { isTheatre ? ["screen": .init(isOn: false)] : [:] }
+    private var isTheatre: Bool { self.set == "stage" }
+
     public func atmosphere() -> Atmosphere {
         Atmosphere(hour: hour, cloud: mood == .day ? 0.25 : 0.35, haze: mood == .night || mood == .tense ? 0.45 : 0.1, wetness: set == "alley" ? 0.85 : 0)
     }
@@ -75,6 +82,10 @@ public struct Story: Codable, Hashable, Identifiable, Sendable {
               parts: ["a": "Nell, the elder", "b": "Danny, the one who stayed away"], scenes: [inventoryRoom], look: "meadow"),
         Story(id: "salt", title: "Salt Road", logline: "Two strangers, one covered car, forty kilometres of nothing.", genre: "Thriller",
               parts: ["a": "June, driver", "b": "Cole, says he is a mechanic"], scenes: [saltDay, saltDusk], look: "postcard"),
+        Story(id: "notes", title: "Dead Man, With Notes", logline: "An actor gets the smallest part in the play. He has some questions about it.", genre: "Comedy",
+              parts: ["a": "Pip, plays the corpse", "b": "Baum, directs"], scenes: [notesStage], look: "meadow"),
+        Story(id: "chair", title: "The Reading Chair", logline: "She moved in in September. He died in March. They cannot agree about a chair.", genre: "Ghost story",
+              parts: ["a": "Ada, the new tenant", "b": "Mister Linden, the old one"], scenes: [chairNight, chairMorning], look: "harbour"),
     ]
 
     public static func named(_ id: String) -> Story { all.first { $0.id == id } ?? all[0] }
@@ -112,7 +123,7 @@ public struct Story: Codable, Hashable, Identifiable, Sendable {
             l("b", "Is the tape on the list? Her voice, on the machine?", .tender), p("a", 1.0, .sad),
             l("a", "I erased it. I thought it was full.", .sad),
             l("b", "It was full.", .tender),
-        ]
+        ], eyes: "b"
     )
     static let saltDay = ScriptScene(
         id: "salt1", set: "desert", heading: "EXT. SALT ROAD — AFTERNOON", action: "Heat. A car under a tarpaulin. JUNE has the keys in her fist. COLE has his hands where she can see them.",
@@ -133,6 +144,36 @@ public struct Story: Codable, Hashable, Identifiable, Sendable {
             l("b", "We have until morning.", .tender),
         ]
     )
+    static let notesStage = ScriptScene(
+        id: "notes1", set: "stage", heading: "INT. REHEARSAL STAGE — AFTERNOON", action: "Bare boards. BAUM has a schedule. PIP has read all of Act Two, including the parts that are not his.",
+        hour: 15, mood: .day, marks: ["a": "b", "b": "c"], beats: [
+            l("b", "You play the dead man, Pip. You lie there.", .determined),
+            l("a", "Good. And what does he want?", .warm), p("b", 0.9, .suspicious),
+            l("b", "Nothing. He is dead.", .neutral),
+            l("a", "Nobody wants nothing. I think he wants to get up.", .determined),
+            l("b", "He does not get up!", .angry), p("a", 0.8, .neutral),
+            l("a", "There. Now we have a play.", .amused),
+        ]
+    )
+    static let chairNight = ScriptScene(
+        id: "chair1", set: "living", heading: "INT. APARTMENT, THIRD FLOOR — NIGHT", action: "One lamp. ADA has stopped in the middle of the room. MISTER LINDEN is standing where the armchair used to be.",
+        hour: 23.5, mood: .night, marks: ["a": "centre", "b": "sofa"], beats: [
+            l("a", "Who let you in?", .afraid),
+            l("b", "I was going to ask you the same.", .neutral),
+            l("a", "I have lived here since September.", .determined), p("b", 0.7, .sad),
+            l("b", "And I have been dead since March. You keep moving my chair.", .tender), p("a", 1.2, .afraid),
+            l("a", "It was in the light.", .nervous),
+            l("b", "Yes. That is where I read.", .warm),
+        ]
+    )
+    static let chairMorning = ScriptScene(
+        id: "chair2", set: "living", heading: "INT. APARTMENT, THIRD FLOOR — MORNING", action: "The chair is back in the light. ADA stands beside it with two cups.",
+        hour: 9, mood: .day, marks: ["a": "chair"], beats: [
+            l("a", "I have put it back.", .tender), p("a", 1.5, .nervous),
+            l("a", "You could say something.", .nervous), p("a", 1.8, .sad),
+            l("a", "No. You are right. It is early.", .warm),
+        ]
+    )
 }
 
 public extension ScriptScene {
@@ -141,6 +182,6 @@ public extension ScriptScene {
     /// Parts as first cast, for lessons and quick starts.
     static let defaultCast: [String: [String: String]] = [
         "reel1": ["a": "walter", "b": "ines"], "reel2": ["a": "walter", "b": "ines"], "inventory1": ["a": "mara", "b": "sam"],
-        "salt1": ["a": "ruth", "b": "otis"], "salt2": ["a": "ruth", "b": "otis"],
+        "salt1": ["a": "ruth", "b": "otis"], "salt2": ["a": "ruth", "b": "otis"], "notes1": ["a": "sam", "b": "otis"], "chair1": ["a": "mara", "b": "walter"], "chair2": ["a": "mara", "b": "walter"],
     ]
 }

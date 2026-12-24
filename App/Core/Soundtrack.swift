@@ -19,11 +19,14 @@ enum Soundtrack {
         var duration: Double
         var pictures: ClosedRange<Double>
         var music: ScoreSettings?
+        /// Some films keep their music for the credits.
+        var scoresPictures = true
         var mix: MixSettings
     }
 
+    /// With `hasMusic` left open, the film's own rule decides.
     @MainActor
-    static func plan(_ film: FilmProject, company: Company, only: Int? = nil, hasMusic: Bool = true) async throws -> Plan {
+    static func plan(_ film: FilmProject, company: Company, only: Int? = nil, hasMusic: Bool? = nil) async throws -> Plan {
         var scenes: [Plan.Scene] = []
         for (i, work) in film.scenes.enumerated() where only == nil || only == i {
             let call = try company.call(work), voices = await company.record(work, manifest: call.manifest)
@@ -33,8 +36,9 @@ enum Soundtrack {
                 isNight: !(6.5 ... 18.5).contains(work.state.atmosphere.hour), voices: lines.compactMap { item in voices[item.line.index].map { (item.line.time, $0.audio) } }, steps: call.foley(work)
             ))
         }
+        let scores = hasMusic ?? (film.rule != .noMusic)
         let total = only == nil ? film.length : scenes.first.map(\.range.upperBound) ?? 1
-        return Plan(scenes: scenes, duration: total, pictures: only == nil ? 0 ... (FilmProject.titleLength + film.picturesLength) : 0 ... total, music: hasMusic ? film.music : nil, mix: film.mix)
+        return Plan(scenes: scenes, duration: total, pictures: only == nil ? 0 ... (FilmProject.titleLength + film.picturesLength) : 0 ... total, music: scores || hasMusic == nil ? film.music : nil, scoresPictures: scores, mix: film.mix)
     }
 
     nonisolated static func reel(_ plan: Plan) -> Reel {
@@ -53,7 +57,7 @@ enum Soundtrack {
             for step in scene.steps { place(room.apply(Foley.footstep(surface, seed: step.seed), tail: 0.5), on: .foley, at: step.time) }
         }
         if let music = plan.music {
-            reel.place(Score.render(music, seconds: plan.pictures.upperBound), on: .music, at: 0)
+            if plan.scoresPictures { reel.place(Score.render(music, seconds: plan.pictures.upperBound), on: .music, at: 0) }
             // The credits get the theme back, a little brighter.
             let left = plan.duration - plan.pictures.upperBound
             if left > 4 {

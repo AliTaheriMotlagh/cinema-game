@@ -94,3 +94,104 @@ import simd
         #expect(mix.model([7, 3, 8])[1].value == 0)
     }
 }
+
+@Suite("Whose film is it") struct ViewpointTests {
+    /// Two people, five lines and a long silence, covered from every angle.
+    static func scene() -> SceneWork {
+        var work = SceneWork(scene: "reel1", state: StageState(set: "office", actors: [ActorState(id: "a", cast: "walter", position: .zero, facing: 0), ActorState(id: "b", cast: "ines", position: SIMD3(0, 0, 2), facing: .pi)]))
+        let cues = [SceneCue("b", .speak("One.")), SceneCue("a", .speak("Two.")), SceneCue("a", .pause(1.5)), SceneCue("b", .speak("Three.")), SceneCue("a", .speak("Four.")), SceneCue("b", .speak("Five."))]
+        work.performance = PerformanceBuilder(actors: work.state.actors, isFemale: [:], recordings: [0: .init(duration: 3.4), 1: .init(duration: 3.4), 3: .init(duration: 3.4), 4: .init(duration: 3.4), 5: .init(duration: 3.4)]).build(cues)
+        work.shots = AutoCrew.Angle.allCases.map { angle in
+            var camera = CameraState()
+            camera.focalLength = angle == .closeA ? 75 : 40
+            return Shot(id: angle.rawValue, name: angle.name, angle: angle, take: CameraTake(locked: camera, duration: 24), isPlayers: false)
+        }
+        return work
+    }
+
+    private func told(_ cuts: [(Double, AutoCrew.Angle)], through eyes: String) -> Double {
+        var work = Self.scene()
+        work.viewpoint = eyes
+        work.cuts = cuts.map { Cut(time: $0.0, shot: $0.1.rawValue) }
+        return Critics.judgeTelling(work).score
+    }
+
+    @Test("The company cuts a scene from the side of the one it belongs to", arguments: ["a", "b"])
+    func company(eyes: String) {
+        var work = Self.scene()
+        work.viewpoint = eyes
+        work.cuts = AutoCrew.edit(work)
+        #expect(Critics.judgeTelling(work).score > 0.85)
+        work.viewpoint = eyes == "a" ? "b" : "a"
+        let other = Critics.judgeTelling(work).score
+        work.viewpoint = eyes
+        #expect(Critics.judgeTelling(work).score > other)
+    }
+
+    @Test("Staying on the wrong face, coming close too early and cutting into a silence all cost")
+    func faults() {
+        let silence = Self.scene().performance?.silences.first
+        guard let silence else { Issue.record("There is no silence"); return }
+        let good: [(Double, AutoCrew.Angle)] = [(0.4, .master), (4.4, .overA), (silence.upperBound - 0.3, .overB), (13.2, .closeA)]
+        let best = told(good, through: "a")
+        #expect(best > 0.85)
+        #expect(told([(0.4, .master), (4.4, .overB), (13.2, .closeB)], through: "a") < best - 0.2)
+        #expect(told([(0.4, .closeA), (4.4, .overB), (13.2, .closeA)], through: "a") < best)
+        #expect(told([(0.4, .master), (4.4, .overA), (silence.lowerBound + 0.6, .overB), (13.2, .closeA)], through: "a") < best - 0.1)
+        #expect(told([(0.4, .master)], through: "a") < 0.7)
+    }
+
+    @Test("Nobody’s scene is shared fairly")
+    func outside() {
+        #expect(told([(0.4, .master), (4.4, .overA), (9.5, .overB), (13.2, .closeA)], through: SceneWork.nobody) > told([(0.4, .master), (4.4, .overA), (13.2, .closeA)], through: SceneWork.nobody))
+    }
+
+    @Test("A rule reaches the camera team, the editor and the press")
+    func rules() {
+        var film = FilmProject(story: .named("reel")) { _ in nil }
+        film.scenes = [Self.scene()]
+        film.scenes[0].cuts = AutoCrew.edit(film.scenes[0])
+        let before = film.scenes[0].cuts.count
+        #expect(before > 4 && !film.keeps(.threeCuts) && !film.keeps(.oneLens) && film.keeps(.noMusic))
+        film.obey(.threeCuts)
+        #expect(film.rule == .threeCuts && film.scenes[0].cuts.isEmpty && film.scenes[0].shots.count == 6)
+        film.scenes[0].cuts = AutoCrew.edit(film.scenes[0])
+        #expect((3 ... 4).contains(film.scenes[0].cuts.count) && film.keeps(.threeCuts))
+        // Another lens means other shots. What the player filmed stays.
+        film.scenes[0].add(CameraTake(locked: CameraState(), duration: 24), angle: .closeB)
+        film.obey(.oneLens)
+        #expect(film.scenes[0].shots.count == 1 && film.scenes[0].shots[0].isPlayers)
+        film.obey(nil)
+        #expect(film.rule == nil)
+    }
+
+    @Test("An editor who has cut the film keeps the cut when the rule or the side changes")
+    func playersCut() {
+        var film = FilmProject(story: .named("reel")) { _ in nil }
+        film.scenes = [Self.scene()]
+        film.scenes[0].cuts = AutoCrew.edit(film.scenes[0])
+        film.finish(.editing)
+        let mine = film.scenes[0].cuts
+        film.obey(.threeCuts)
+        film.tell(0, through: "b")
+        #expect(film.scenes[0].cuts == mine && film.scenes[0].eyes == "b" && !film.keeps(.threeCuts))
+    }
+
+    @Test("Trimming keeps the opening and never repeats a shot")
+    func trimming() {
+        let cuts = [(0.4, "wide"), (3.0, "one"), (3.5, "two"), (6.0, "one"), (8.0, "two"), (12.0, "one")].map { Cut(time: $0.0, shot: $0.1) }
+        let kept = AutoCrew.trimmed(cuts, to: 3, until: 15)
+        #expect(kept.count <= 4 && kept[0] == cuts[0])
+        #expect(zip(kept, kept.dropFirst()).allSatisfy { $0.shot != $1.shot })
+        #expect(AutoCrew.trimmed(cuts, to: 9, until: 15) == cuts)
+    }
+
+    @Test("Films saved before there were rules still open")
+    func oldFiles() throws {
+        var film = FilmProject(story: .named("salt")) { _ in nil }
+        film.scenes = [SceneWork(scene: "salt1", state: StageState(set: "desert"))]
+        let data = try JSONEncoder().encode(film), text = String(decoding: data, as: UTF8.self)
+        #expect(!text.contains("viewpoint") && !text.contains("\"rule\""))
+        #expect(try JSONDecoder().decode(FilmProject.self, from: data) == film && film.scenes[0].eyes == "a")
+    }
+}

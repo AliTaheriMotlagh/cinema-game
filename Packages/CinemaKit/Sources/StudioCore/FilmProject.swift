@@ -50,6 +50,10 @@ public struct SceneWork: Codable, Hashable, Identifiable, Sendable {
     /// Seconds of the performance that made it into the film.
     public var start = 0.4
     public var end: Double?
+    /// The part through whom the scene is told. Nil leaves it to the script. See `eyes`.
+    public var viewpoint: String?
+    /// What the whole film has forbidden itself.
+    public var rule: Rule?
 
     public init(scene: String, state: StageState) {
         self.scene = scene
@@ -191,8 +195,7 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
         scenes = []
         scenes = story.scenes.compactMap { scene in
             guard let manifest = manifests(scene.set) else { return nil }
-            var state = StageState(set: scene.set, camera: AutoCrew.stock(for: scene), actors: scene.actors(cast: cast, manifest: manifest), atmosphere: scene.atmosphere())
-            state.practicals = [:]
+            let state = StageState(set: scene.set, camera: AutoCrew.stock(for: scene), actors: scene.actors(cast: cast, manifest: manifest), practicals: scene.practicals, atmosphere: scene.atmosphere(), struck: scene.struck)
             return SceneWork(scene: scene.id, state: state)
         }
     }
@@ -256,7 +259,7 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
         return t < creditsLength ? .credits(t) : .end
     }
 
-    public var isShot: Bool { !scenes.isEmpty && scenes.allSatisfy { !$0.cuts.isEmpty && $0.performance != nil } }
+    public var isShot: Bool { !scenes.isEmpty && scenes.allSatisfy { scene in !scene.cuts.isEmpty && scene.performance != nil && scene.cuts.allSatisfy { scene.shot($0.shot) != nil } } }
 
     /// Two columns for the end titles: the job, and who did it.
     public func credits(player: String, earned: Set<String>) -> [(role: Role, name: String)] {
@@ -312,11 +315,11 @@ public extension AutoCrew {
     }
 
     /// Shoots an angle for the whole scene: stands the camera, then follows the actors with a calm hand.
-    static func shoot(_ angle: Angle, state: StageState, performance: Performance, manifest: SetManifest, people: (Double) -> People) -> Shot {
+    static func shoot(_ angle: Angle, state: StageState, performance: Performance, manifest: SetManifest, lens: Double? = nil, people: (Double) -> People) -> Shot {
         let first = people(0)
         // Choose the side of the line once, and stay there.
         let side: Float? = if let a = first["a"], let b = first["b"] { self.side(a, b, manifest) } else { nil }
-        var c = camera(angle, base: state.camera, people: first, manifest: manifest, side: side)
+        var c = camera(angle, base: state.camera, people: first, manifest: manifest, side: side, lens: lens)
         let isStill = performance.tracks.values.allSatisfy(\.moves.isEmpty)
         var take = CameraTake(base: c)
         let step = 1 / CameraTake.sampleRate, count = Int((performance.duration * CameraTake.sampleRate).rounded(.up))
@@ -325,7 +328,7 @@ public extension AutoCrew {
             // Follow at ten readings a second; the smoothing hides the steps.
             if i.isMultiple(of: 3) {
                 let now = people(t)
-                let wanted = camera(angle, base: state.camera, people: now, manifest: manifest, side: side)
+                let wanted = camera(angle, base: state.camera, people: now, manifest: manifest, side: side, lens: lens)
                 let hand: Float = isStill ? 0.035 : 0.14
                 var turn = (wanted.yaw - c.yaw).remainder(dividingBy: 2 * .pi)
                 if !turn.isFinite { turn = 0 }
@@ -349,7 +352,8 @@ public extension AutoCrew {
         return Shot(id: "auto.\(angle.rawValue)", name: angle.name, angle: angle, take: take, isPlayers: false)
     }
 
-    /// A plain, honest edit: establish, then favour whoever carries the moment, with reactions on the heavy lines.
+    /// A plain, honest edit: establish, then favour whoever carries the moment. The one whose scene it is also has the
+    /// moments in which somebody else is talking.
     static func edit(_ work: SceneWork) -> [Cut] {
         guard let play = work.performance, !work.shots.isEmpty else { return [] }
         func pick(_ part: String?, tight: Bool, not previous: String?) -> Shot? {
@@ -365,10 +369,15 @@ public extension AutoCrew {
             let isLate = Double(i) >= Double(lines.count) * 0.55, isHeavy = item.line.duration > 3.2
             // Come in just before the line: the audience sees the thought first.
             let time = item.line.time - 0.3
+            // The last thing they are told lands on the face it is meant for.
+            if isLate, let eyes = work.eyes, item.actor != eyes, i == lines.lastIndex(where: { $0.actor != eyes }), let last = cuts.last, time - last.time > 1.3, i > 0, let shot = pick(eyes, tight: true, not: nil) {
+                if shot.id != last.shot { cuts.append(Cut(time: time, shot: shot.id)) }
+                continue
+            }
             if let last = cuts.last, time - last.time > 1.3 || i == 0 && time - last.time > 0.9, let shot = pick(item.actor, tight: isLate, not: last.shot) {
                 cuts.append(Cut(time: time, shot: shot.id))
             }
-            if isHeavy, let other = play.tracks.keys.first(where: { $0 != item.actor }), let last = cuts.last, let shot = pick(other, tight: isLate, not: last.shot) {
+            if isHeavy, work.eyes != item.actor, let other = play.tracks.keys.first(where: { $0 != item.actor }), let last = cuts.last, let shot = pick(other, tight: isLate, not: last.shot) {
                 let reaction = item.line.time + item.line.duration * 0.62
                 if reaction - last.time > 1.3 { cuts.append(Cut(time: reaction, shot: shot.id)) }
             }
@@ -377,6 +386,7 @@ public extension AutoCrew {
         if let last = lines.last, work.range.upperBound - (last.line.time + last.line.duration) > 1.4, let shot = pick(nil, tight: false, not: cuts.last?.shot) {
             cuts.append(Cut(time: last.line.time + last.line.duration + 0.5, shot: shot.id))
         }
-        return cuts.filter { work.range.contains($0.time) }
+        cuts = cuts.filter { work.range.contains($0.time) }
+        return work.rule?.cuts.map { trimmed(cuts, to: $0, until: work.range.upperBound) } ?? cuts
     }
 }

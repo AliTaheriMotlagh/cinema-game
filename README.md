@@ -3,9 +3,11 @@
 A cinema simulation for iPhone, iPad, Mac, Apple TV and Apple Vision Pro. Pick any job on a film crew, learn it by doing
 it on a live set, then make a whole film with every job at once.
 
-- **Learn:** 29 jobs and 75 lessons: camera, focus, light, grip, sound, editing, design, colour, directing and more. Pass
-  every lesson of a job and your name appears in the credits.
-- **Make a film:** three scripts and ten jobs, from casting to release. The company does every job you leave open.
+- **Learn:** 31 jobs and 108 lessons, from the first idea to letting the film go: story, writing, directing, camera, focus,
+  light, grip, sound, editing, archive pictures, design, colour and more. Pass every lesson of a job and your name appears
+  in the credits.
+- **Make a film:** five scripts and ten jobs, from casting to release. The company does every job you leave open. Decide
+  whose scene it is, and give the film a rule of its own: one lens, no music, or three cuts a scene.
 - **Premiere:** the film plays with its titles and rolling credits, the papers review what they could measure, and the
   film can be saved as a movie file.
 
@@ -47,8 +49,8 @@ xcodebuild test -project RollCredits.xcodeproj -scheme RollCredits -destination 
 The same command plays the game with a mouse on `platform=macOS`, with a remote on
 `platform=tvOS Simulator,name=Apple TV 4K (3rd generation)`, and with a pinch on `platform=visionOS Simulator,name=Apple Vision Pro`.
 
-`swift run -c release stageshot takes <folder>` photographs the lessons that need a steady hand, and `stageshot film <folder>`
-every cut of the films the company makes.
+`swift run -c release stageshot takes <folder>` photographs the lessons that need a steady hand, `stageshot stills <folder>`
+every picture that belongs to a question, and `stageshot film <folder>` every cut of the films the company makes.
 
 `Tools/tour.sh <simulator> <RollCredits.app> <folder>` lets the game walk through its screens and photographs each one. The launch arguments it uses are listed in
 `App/Core/LaunchPlan.swift`.

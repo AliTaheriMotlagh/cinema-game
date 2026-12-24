@@ -12,7 +12,7 @@ extension Stage {
     }
 
     /// Stands the camera where the crew would for an angle, and leaves the exposure alone.
-    func look(from angle: AutoCrew.Angle) { setup.camera = AutoCrew.camera(angle, base: setup.camera, people: people, manifest: manifest) }
+    func look(from angle: AutoCrew.Angle, lens: Double? = nil) { setup.camera = AutoCrew.camera(angle, base: setup.camera, people: people, manifest: manifest, lens: lens) }
 }
 
 /// Angles to look at the set from.
@@ -20,9 +20,10 @@ struct AngleRow: View {
     @Environment(Stage.self) private var stage
     @Binding var angle: AutoCrew.Angle
     var angles: [AutoCrew.Angle] = [.master, .closeA, .closeB]
+    var lens: Double?
 
     var body: some View {
-        Choices(options: angles.map { ($0, name($0)) }, selection: Binding(get: { angle }, set: { angle = $0; stage.look(from: $0) }))
+        Choices(options: angles.map { ($0, name($0)) }, selection: Binding(get: { angle }, set: { angle = $0; stage.look(from: $0, lens: lens) }))
     }
 
     private func name(_ angle: AutoCrew.Angle) -> String {
@@ -117,6 +118,7 @@ struct DirectionJob: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: px(12)) {
                         script
+                        if bench.work.state.actors.count > 1 { eyes }
                         BlockingPanel()
                         Fader(title: "How big they play it", value: $intensity, range: 0.5 ... 1.6, label: { $0 < 0.8 ? "A whisper" : $0 < 1.2 ? "As written" : $0 < 1.4 ? "Big" : "To the back row" })
                         if bench.work.hasPlayersShots, hasNews {
@@ -141,6 +143,17 @@ struct DirectionJob: View {
         .onAppear { open() }
         .onChange(of: bench.scene) { old, _ in stopWatching(); collect(old); open() }
         .onDisappear { job?.cancel(); player?.stop() }
+    }
+
+    /// Whose scene it is. The company cuts it from that side, and the press will ask.
+    private var eyes: some View {
+        VStack(alignment: .leading, spacing: px(5)) {
+            Text("Whose scene is it?").font(.label(15))
+            Choices(options: bench.work.state.actors.map { ($0.id, CastMember.named($0.cast).name.components(separatedBy: " ")[0]) } + [(SceneWork.nobody, "Nobody’s")], selection: Binding(
+                get: { bench.work.eyes ?? SceneWork.nobody }, set: { bench.film.tell(bench.scene, through: $0) }
+            ))
+            Text(bench.work.eyes == nil ? "We watch from outside, and take no side." : "We stay with this face, most of all when the other one is talking.").font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
+        }
     }
 
     private var script: some View {

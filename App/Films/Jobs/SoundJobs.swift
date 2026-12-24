@@ -11,6 +11,8 @@ private struct Desk<Side: View>: View {
     var title: String
     var controls: [MixLesson.Control]
     @Binding var values: [Double]
+    /// Whoever writes the music has to hear it, whatever the film has promised.
+    var hasMusic: Bool?
     var leave: (Bool) -> Void
     @ViewBuilder var side: (Reel.Report?) -> Side
     @State private var player: FilmPlayer?
@@ -49,7 +51,7 @@ private struct Desk<Side: View>: View {
         new.seek(0)
         new.onEnd = { [weak new] in new?.play(from: 0) }
         remix = Task {
-            await new.prepare()
+            await new.prepare(hasMusic: hasMusic)
             if !Task.isCancelled { new.play(from: 0) }
         }
     }
@@ -62,7 +64,7 @@ private struct Desk<Side: View>: View {
         remix = Task {
             try? await Task.sleep(for: .milliseconds(180))
             guard !Task.isCancelled else { return }
-            await player.prepare()
+            await player.prepare(hasMusic: hasMusic)
             if !Task.isCancelled, player.isPlaying { player.play(from: player.time) }
         }
     }
@@ -106,9 +108,10 @@ struct MusicJob: View {
 
     var body: some View {
         let music = bench.film.music
-        Desk(title: "Music", controls: Self.controls, values: Binding(get: { [music.tempo, music.minor, music.tension, music.density] }, set: { bench.film.music = ScoreSettings(tempo: $0[0], minor: $0[1], tension: $0[2], density: $0[3], seed: music.seed) }), leave: leave) { _ in
+        Desk(title: "Music", controls: Self.controls, values: Binding(get: { [music.tempo, music.minor, music.tension, music.density] }, set: { bench.film.music = ScoreSettings(tempo: $0[0], minor: $0[1], tension: $0[2], density: $0[3], seed: music.seed) }), hasMusic: true, leave: leave) { _ in
             VStack(alignment: .leading, spacing: px(10)) {
                 Canvas { context, size in MixPicture.score(music, context, size) }.frame(minHeight: px(70), maxHeight: px(150)).accessibilityHidden(true)
+                if bench.film.rule == .noMusic { RuleNote(text: "This film does without music. What you write here waits for the credits.") }
                 QuietButton(title: "Another theme", symbol: "dice") { bench.film.music.seed = bench.film.music.seed % 40 + 1; Haptics.click() }.accessibilityIdentifier("theme")
             }
             .monitorPanel()

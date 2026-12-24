@@ -26,6 +26,12 @@ extension Curriculum {
         }
     }
 
+    static func emptied(_ setup: Setup, _ items: String...) -> Setup {
+        var s = setup
+        s.state.struck.formUnion(items)
+        return s
+    }
+
     // MARK: Telling with the camera
 
     static let telling: [Lesson] = [
@@ -59,7 +65,7 @@ extension Curriculum {
     private static let genres: [SpotLesson.Still] = {
         let harlan: [(String, String, Float, Float, Float)] = [("a", "walter", -0.3, 0.7, 0)]
         return [
-            .init(setup("office", harlan, haze: 0.05, camera: camera(4, wb: 4300, lens: 32, aspect: .academy), look: "meadow"), .neutral, frame: all(frame(7.5, 0, lens: 32, eyes: SIMD2(0.5, 0.42)), lamp("key", "Key", "book", 12, 22, 2.4, 0.5, kelvin: 4300), lamp("fill", "Fill", "book", -35, 15, 2.6, -0.2, kelvin: 4300))),
+            .init(setup("office", harlan, haze: 0.05, camera: camera(4, wb: 4300, lens: 32, aspect: .academy), look: "meadow"), .neutral, frame: all(frame(7.5, 0, lens: 32, eyes: SIMD2(0.5, 0.42)), lamp("key", "Key", "book", 12, 22, 2.4, 0, kelvin: 4300), lamp("fill", "Fill", "book", -35, 15, 2.6, -0.8, kelvin: 4300), shine("walls", "book", -0.4, 2.5, 2.2, at: SIMD3(0, 1.5, -2.5), -0.4, kelvin: 4300))),
             .init(setup("office", harlan, haze: 0.4, camera: camera(1.6, wb: 3800, lens: 85, aspect: .academy), look: "ember"), .tender, frame: all(frame(2.3, 28, lens: 85, eyes: SIMD2(0.42, 0.38)), lamp("key", "Key", "softbox", 50, 22, 1.8, 0, kelvin: 3000), lamp("rim", "Rim", "fresnel650", 150, 40, 2.2, 0.9, kelvin: 2900, beam: 30))),
             .init(setup("office", harlan, haze: 0.55, camera: camera(2.8, wb: 3600, lens: 25, aspect: .academy), look: "harbour"), .suspicious, frame: all(frame(4.6, -24, raise: -0.6, lens: 25, eyes: SIMD2(0.62, 0.34)), lamp("key", "Key", "fresnel650", 96, 18, 2, 0.2, beam: 22), lamp("back", "Back", "fresnel650", 170, 50, 2.4, 0.4, kelvin: 5600, beam: 34))),
         ]
@@ -90,7 +96,7 @@ extension Curriculum {
         id: "di.rhyme", role: "director", title: "First and last", principle: "The first picture asks something, and the last one answers it. When both share a place or a frame, we see at one glance how far we have come. Often it is enough to show the same picture with one thing missing.",
         steps: ["Look at the first picture of the film.", "Choose the last one that answers it."], activity: .spot(SpotLesson(rounds: [
             .init(question: "Salt Road begins like this. How does it end?", first: .init(salt([("a", "ruth", 1.35, -1.75, -20)], hour: 15.5, nd: 6), frame: stand(0.2, 1.5, 3.6, at: SIMD3(1.9, 1.2, -2.6), lens: 32)), caption: "First picture", pictures: [
-                .init(salt([("a", "ruth", -0.9, 0.2, 40)], hour: 18.1, nd: 0), .amused, frame: all(frame(2, 12, lens: 65), lamp("key", "Key", "softbox", 40, 20, 1.8, 0, kelvin: 3000))),
+                .init(salt([("a", "ruth", -0.9, 0.2, 40)], hour: 18.1, nd: 2), .amused, frame: all(frame(2, 12, lens: 65), lamp("key", "Key", "softbox", 40, 20, 1.8, 0, kelvin: 3000))),
                 .init(salt([], hour: 15.5, nd: 6, without: ["covered car"]), frame: stand(0.2, 1.5, 3.6, at: SIMD3(1.9, 1.2, -2.6), lens: 32)),
                 .init(salt([], hour: 17.6, nd: 3), frame: stand(1.5, 1.3, 1.5, at: SIMD3(-6, 2.2, -9), lens: 32)),
             ], options: [
@@ -211,9 +217,9 @@ extension Curriculum {
     ]
 
     private static let neighbours: [SpotLesson.Still] = [
-        .init(setup("living", [], hour: 10, haze: 0.12, camera: camera(4, wb: 5200, nd: 1, lens: 40, aspect: .academy), look: "meadow"), frame: all(stand(0.6, 1.15, 3.2, at: SIMD3(-1.7, 0.75, 0.9), lens: 40), shine("key", "softbox", 1.4, 2.2, 2.8, at: SIMD3(-1.7, 0.7, 0.9), -0.6, kelvin: 5600))),
+        .init(emptied(setup("living", [], hour: 10, haze: 0.12, camera: camera(5.6, wb: 5200, nd: 3, lens: 40, aspect: .academy), look: "meadow"), "moving boxes"), frame: all(stand(0.6, 1.15, 3.2, at: SIMD3(-1.7, 0.75, 0.9), lens: 40), shine("key", "softbox", 1.4, 2.2, 2.8, at: SIMD3(-1.7, 0.7, 0.9), -0.8, kelvin: 5600))),
         .init(setup("desert", [], hour: 17.7, haze: 0.2, camera: camera(4, wb: 5600, ei: 400, nd: 2, lens: 40, aspect: .academy), look: "harbour"), frame: stand(-0.2, 1.3, 0.8, at: SIMD3(2.9, 0.7, -3.2), lens: 40)),
-        .init(setup("desert", [("a", "ruth", -0.9, 0.2, 40)], hour: 18.1, haze: 0.15, camera: camera(2, wb: 4300, lens: 65, aspect: .academy), look: "ember"), .warm, frame: all(frame(2.2, 14, lens: 65), lamp("key", "Key", "softbox", 38, 18, 1.8, 0.1, kelvin: 3000))),
+        .init(setup("desert", [("a", "ruth", -0.9, 0.2, 40)], hour: 18.1, haze: 0.15, camera: camera(4, wb: 4600, ei: 400, nd: 3, lens: 65, aspect: .academy), look: "ember"), .warm, frame: all(frame(2.2, 14, lens: 65), lamp("key", "Key", "softbox", 38, 18, 1.8, 0.1, kelvin: 3000))),
     ]
     private static let sameFace = SpotLesson.Still(
         setup("office", [("a", "walter", 0.55, -1.75, 0)], haze: 0.35, camera: camera(2.8, lens: 75, aspect: .academy), look: "ember"), frame: all(lamp("key", "Key", "panel", 45, 30, 1.6, 0.1, kelvin: 3400), frame(1.9, 12, lens: 75))

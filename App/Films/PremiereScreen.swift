@@ -162,6 +162,22 @@ struct Marquee: View {
     }
 }
 
+/// The rule the film gave itself, and whether it held.
+private struct PromiseLine: View {
+    var promise: FilmReport.Promise
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: px(10)) {
+            Image(systemName: promise.isKept ? "hand.raised.fill" : "hand.raised.slash").font(.symbol(15)).foregroundStyle(promise.isKept ? Theme.good : Theme.record)
+            VStack(alignment: .leading, spacing: px(2)) {
+                Text("\(promise.name): \(promise.isKept ? "kept" : "broken")").font(.label(16))
+                Text(promise.note).font(.script(14)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .accessibilityElement(children: .combine).accessibilityIdentifier("promise")
+    }
+}
+
 /// The morning after: what the papers said, what it won, and what to do with the film.
 private struct Papers: View {
     @Environment(\.room) private var room
@@ -192,6 +208,7 @@ private struct Papers: View {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: px(230)), spacing: px(12), alignment: .top)], spacing: px(12)) {
                         ForEach(report.reviews, id: \.self) { review in Clipping(review: review).readByRemote() }
                     }
+                    if let promise = report.promise { PromiseLine(promise: promise).readByRemote() }
                     VStack(spacing: px(8)) { ForEach(report.crafts) { CraftLine(craft: $0) } }.readByRemote()
                     actions
                 }

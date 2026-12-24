@@ -85,7 +85,7 @@ public struct CrewCall: Sendable {
         let step = 0.1, count = Int((play.duration / step).rounded(.up)) + 1
         let all = (0 ... count).map { people(state, play, at: Double($0) * step) }
         for angle in AutoCrew.Angle.allCases where !work.shots.contains(where: { $0.angle == angle && !$0.isPlayers }) {
-            work.shots.append(AutoCrew.shoot(angle, state: state, performance: play, manifest: manifest) { all[min(count, Int(($0 / step).rounded()))] })
+            work.shots.append(AutoCrew.shoot(angle, state: state, performance: play, manifest: manifest, lens: work.rule?.lens) { all[min(count, Int(($0 / step).rounded()))] })
         }
     }
 

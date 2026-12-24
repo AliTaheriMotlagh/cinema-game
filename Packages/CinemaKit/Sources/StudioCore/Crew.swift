@@ -121,7 +121,8 @@ public enum AutoCrew {
     }
 
     /// Stands a camera for an angle. All angles stay on the same side of the line between the actors.
-    public static func camera(_ angle: Angle, base: CameraState, people: People, manifest: SetManifest?, side: Float? = nil) -> CameraState {
+    /// With a `lens` given there is no other one: a wall that stops the camera makes the picture tighter.
+    public static func camera(_ angle: Angle, base: CameraState, people: People, manifest: SetManifest?, side: Float? = nil, lens: Double? = nil) -> CameraState {
         var c = base
         guard let a = people["a"] else { return c }
         guard let b = people["b"] else {
@@ -131,16 +132,16 @@ public enum AutoCrew {
             case .insert: 5.5
             default: 3.4
             }
-            c.focalLength = heads < 3 ? 65 : heads < 6 ? 40 : 29
+            c.focalLength = lens ?? (heads < 3 ? 65 : heads < 6 ? 40 : 29)
             Operator.frame(&c, on: a, heads: heads, angle: angle == .insert ? 70 : 28, raise: 0)
-            return keepInside(c, manifest)
+            return keepInside(c, manifest, lens: lens)
         }
         let middle = (a.eyes + b.eyes) / 2, outward = across(a, b) * (side ?? self.side(a, b, manifest))
         let line = Double(simd_distance(SIMD2(a.eyes.x, a.eyes.z), SIMD2(b.eyes.x, b.eyes.z)))
         switch angle {
         case .master, .insert:
             let isWide = angle == .master
-            c.focalLength = isWide ? 28 : 50
+            c.focalLength = lens ?? (isWide ? 28 : 50)
             let distance = Float(max((line + (isWide ? 2.2 : 1.1)) / (2 * tan(c.horizontalFieldOfView / 2)), 1.6))
             // Swing round until the room is deep enough, but never across the line.
             var best = SIMD3<Float>.zero, bestMiss = Float.infinity
@@ -150,7 +151,7 @@ public enum AutoCrew {
                 let miss = simd_distance(place, inside(place, manifest)) + Float(abs(degrees)) * 0.004 + Float([a, b].count { isBlocked(from: inside(place, manifest), to: $0.eyes, manifest) }) * 1.5
                 if miss < bestMiss { (best, bestMiss) = (place, miss) }
             }
-            stand(&c, at: best, target: middle, manifest)
+            stand(&c, at: best, target: middle, manifest, lens: lens)
             Operator.compose(&c, on: middle, at: SIMD2(0.5, isWide ? 0.34 : 0.4))
             c.focusDistance = Operator.focusDistance(c, to: middle)
         case .overA, .overB, .closeA, .closeB:
@@ -159,14 +160,14 @@ public enum AutoCrew {
             let isOver = angle == .overA || angle == .overB
             let place: SIMD3<Float>
             if isOver {
-                c.focalLength = 50
+                c.focalLength = lens ?? 50
                 place = back.eyes + away * 0.75 + outward * 0.42 + SIMD3(0, 0.06, 0)
             } else {
-                c.focalLength = 75
+                c.focalLength = lens ?? 75
                 let height = Double(simd_distance(face.headTop, face.chin))
                 place = face.eyes + simd_normalize(away * 0.86 + outward * 0.5) * Float(height * 2.1 / (2 * tan(c.verticalFieldOfView / 2)))
             }
-            stand(&c, at: place, target: face.eyes, manifest)
+            stand(&c, at: place, target: face.eyes, manifest, lens: lens)
             // Looking room: the partner stands on the far side of the lens from the open side, so leave space there.
             var aimed = c
             aimed.aim(at: face.eyes)
@@ -226,18 +227,19 @@ public enum AutoCrew {
     }
 
     /// Stands the camera, and fits a shorter lens when a wall stops it early.
-    private static func stand(_ c: inout CameraState, at place: SIMD3<Float>, target: SIMD3<Float>, _ manifest: SetManifest?) {
+    private static func stand(_ c: inout CameraState, at place: SIMD3<Float>, target: SIMD3<Float>, _ manifest: SetManifest?, lens: Double?) {
         c.position = inside(place, manifest)
+        guard lens == nil else { return }
         let wanted = Double(simd_distance(place, target)), got = Double(simd_distance(c.position, target))
         if got < wanted * 0.97 { c.focalLength = max(18, c.focalLength * got / wanted) }
     }
 
-    private static func keepInside(_ camera: CameraState, _ manifest: SetManifest?) -> CameraState {
+    private static func keepInside(_ camera: CameraState, _ manifest: SetManifest?, lens: Double?) -> CameraState {
         guard let m = manifest else { return camera }
         var c = camera
         let target = c.position + c.forward * Float(c.focusDistance), eyes = CameraGeometry(c).project(target)?.frame ?? SIMD2(0.5, 0.5)
         guard simd_distance(inside(c.position, m), c.position) > 0.01 else { return c }
-        stand(&c, at: c.position, target: target, m)
+        stand(&c, at: c.position, target: target, m, lens: lens)
         Operator.compose(&c, on: target, at: eyes)
         c.focusDistance = max(c.family.closestFocus, Double(simd_distance(c.position, target)))
         return c

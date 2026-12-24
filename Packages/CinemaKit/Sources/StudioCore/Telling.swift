@@ -1,0 +1,152 @@
+import FilmScience
+import Foundation
+import StageModel
+import simd
+
+/// Something the filmmakers forbid themselves before the first day. What is left has to work harder.
+public enum Rule: String, Codable, CaseIterable, Identifiable, Sendable {
+    case oneLens, noMusic, threeCuts
+
+    public var id: String { rawValue }
+    public var name: String {
+        switch self {
+        case .oneLens: "One lens"
+        case .noMusic: "No music"
+        case .threeCuts: "Three cuts a scene"
+        }
+    }
+
+    public var note: String {
+        switch self {
+        case .oneLens: "Every shot on the same 40. To see more, walk back."
+        case .noMusic: "Nothing tells us what to feel until the credits roll."
+        case .threeCuts: "Four shots a scene at most. Each has to earn its place."
+        }
+    }
+
+    /// The only lens on the truck.
+    public var lens: Double? { self == .oneLens ? 40 : nil }
+    /// The most cuts a scene may have.
+    public var cuts: Int? { self == .threeCuts ? 3 : nil }
+}
+
+/// Whose scene it is.
+public extension SceneWork {
+    /// Stands for watching from outside, on nobody's side.
+    static let nobody = "nobody"
+
+    /// The part whose side we are on, or nil when the scene belongs to nobody.
+    var eyes: String? {
+        let part = viewpoint ?? script.eyes
+        return part == Self.nobody ? nil : part
+    }
+}
+
+public extension FilmProject {
+    /// The rule of the film. Every scene carries it, so whoever works on a scene knows it.
+    var rule: Rule? { scenes.first?.rule }
+
+    /// Takes on a rule, or gives it up. The company shoots and cuts its own part of the work again.
+    mutating func obey(_ rule: Rule?) {
+        guard rule != self.rule else { return }
+        let hasNewLens = rule?.lens != self.rule?.lens
+        for i in scenes.indices {
+            scenes[i].rule = rule
+            if hasNewLens { scenes[i].shots.removeAll { !$0.isPlayers } }
+            if !isPlayers(.editing) { scenes[i].cuts = [] }
+        }
+        premiere = nil
+    }
+
+    /// Decides whose scene it is. Only the cutting depends on it, so the shots stay.
+    mutating func tell(_ scene: Int, through part: String) {
+        guard scenes.indices.contains(scene), scenes[scene].viewpoint ?? scenes[scene].script.eyes != part else { return }
+        scenes[scene].viewpoint = part
+        if !isPlayers(.editing) { scenes[scene].cuts = [] }
+        premiere = nil
+    }
+
+    /// Whether the finished film did what it promised.
+    func keeps(_ rule: Rule) -> Bool {
+        switch rule {
+        case .oneLens:
+            let lenses = scenes.flatMap { work in work.cuts.compactMap { cut in work.shot(cut.shot)?.take.camera(at: cut.time).focalLength } }
+            return (lenses.max() ?? 0) - (lenses.min() ?? 0) < 0.5
+        case .noMusic: return true
+        case .threeCuts: return scenes.allSatisfy { $0.cuts.count <= 4 }
+        }
+    }
+}
+
+public extension AutoCrew {
+    /// Takes cuts out until a scene has no more than it may have. The shortest shot is the one we miss least, and the
+    /// opening always stays.
+    static func trimmed(_ cuts: [Cut], to most: Int, until end: Double) -> [Cut] {
+        var kept = cuts
+        while kept.count > most + 1 {
+            let lengths = kept.indices.map { ($0 + 1 < kept.count ? kept[$0 + 1].time : end) - kept[$0].time }
+            guard let weakest = kept.indices.dropFirst().min(by: { lengths[$0] < lengths[$1] }) else { break }
+            kept.remove(at: weakest)
+            // The shots on both sides may now be the same one.
+            kept = kept.enumerated().filter { $0.offset == 0 || kept[$0.offset - 1].shot != $0.element.shot }.map(\.element)
+        }
+        return kept
+    }
+}
+
+public extension FilmReport {
+    /// What became of the rule.
+    struct Promise: Codable, Hashable, Sendable {
+        public var name: String
+        public var isKept: Bool
+        public var note: String
+    }
+}
+
+public extension Critics {
+    /// How a scene is told, 0 to 1: whose side we are on, when we come close, what is done with silence, and how it ends.
+    static func judgeTelling(_ work: SceneWork) -> (score: Double, note: String) {
+        guard let play = work.performance, !work.cuts.isEmpty else { return (0, "Nobody has told it yet.") }
+        let end = work.range.upperBound
+        func length(_ i: Int) -> Double { (i + 1 < work.cuts.count ? work.cuts[i + 1].time : end) - work.cuts[i].time }
+        func angle(_ i: Int) -> AutoCrew.Angle? { work.shot(work.cuts[i].shot)?.angle }
+        var faces: [String: Double] = [:]
+        for i in work.cuts.indices { if let part = angle(i)?.favours { faces[part, default: 0] += length(i) } }
+        let total = faces.values.reduce(0, +)
+
+        var marks: [(score: Double, weight: Double, good: String, poor: String)] = []
+        if work.state.actors.count > 1 {
+            let share = total > 0 ? (faces[work.eyes ?? "a"] ?? 0) / total : 0
+            // Even on somebody's side we want to see what they see.
+            let held = total == 0 ? 0.35 : Composition.falloff(share, inside: work.eyes == nil ? 0.36 ... 0.64 : 0.5 ... 0.84, softness: 0.4)
+            marks.append((held, 0.4, work.eyes == nil ? "It takes nobody’s side, and lets us choose." : "We know whose story this is, and we never leave them.", total == 0 ? "It never comes near enough to be on anybody’s side." : work.eyes == nil ? "It says it takes no side, and then it does." : "It forgets whose story this is."))
+        }
+        let firstClose = work.cuts.indices.first { angle($0) == .closeA || angle($0) == .closeB }
+        let earned = firstClose.map { Composition.falloff((work.cuts[$0].time - work.range.lowerBound) / work.length, inside: 0.3 ... 1, softness: 0.35) } ?? 0.5
+        marks.append((earned, 0.2, "It waits before it comes close, and then it means it.", firstClose == nil ? "It never dares a close-up." : "It spends its close-ups before we know these people."))
+        // A cut may end a silence, but not break it.
+        let silences = play.silences.filter { $0.upperBound < play.duration && work.range.contains($0.lowerBound) }
+        let kept = silences.count { gap in !work.cuts.dropFirst().contains { $0.time > gap.lowerBound + 0.1 && $0.time < gap.upperBound - 0.45 } }
+        if !silences.isEmpty { marks.append((Double(kept) / Double(silences.count), 0.2, "It is not afraid of silence.", "It cuts into its silences, as if they were mistakes.")) }
+        if let last = play.lines.last?.line {
+            let rest = end - (last.time + last.duration)
+            marks.append((Composition.falloff(rest, inside: 0.45 ... 4, softness: rest < 0.45 ? 0.8 : 4), 0.2, "The last word is given time to land.", rest < 0.45 ? "It leaves the room before the last word has landed." : "It ends, and then it goes on."))
+        }
+        let score = marks.reduce(0) { $0 + $1.score * $1.weight } / marks.reduce(0) { $0 + $1.weight }
+        guard let worst = marks.min(by: { $0.score < $1.score }) else { return (score, "") }
+        // Of the things that went well, every scene is praised for another one.
+        let good = marks.filter { $0.score > 0.85 }.map(\.good)
+        return (score, worst.score < 0.6 || good.isEmpty ? worst.poor : good[play.lines.count % good.count])
+    }
+
+    /// What the press says about a promise.
+    static func judge(_ rule: Rule, in film: FilmProject) -> FilmReport.Promise {
+        let isKept = film.keeps(rule)
+        let note = switch rule {
+        case .oneLens: isKept ? "One lens from first to last. After a while it feels like one pair of eyes." : "It promised one lens, and could not resist the others."
+        case .noMusic: isKept ? "No music tells us what to feel. We have to find out for ourselves." : "There is music in it after all."
+        case .threeCuts: isKept ? "So few cuts that every one of them is news." : "It promised few cuts, and lost its nerve."
+        }
+        return .init(name: rule.name, isKept: isKept, note: note)
+    }
+}

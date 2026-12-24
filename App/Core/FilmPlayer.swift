@@ -43,7 +43,7 @@ final class FilmPlayer {
     func update(_ film: FilmProject) { self.film = film }
 
     /// Mixes the soundtrack for what is on the bench now.
-    func prepare(hasMusic: Bool = true) async {
+    func prepare(hasMusic: Bool? = nil) async {
         isPreparing = true
         defer { isPreparing = false }
         guard let plan = try? await Soundtrack.plan(film, company: game.company, only: only, hasMusic: hasMusic) else { return }

@@ -25,6 +25,7 @@ public struct FilmReport: Codable, Hashable, Sendable {
     public var awards: [String]
     public var audience: Int
     public var tickets: Int
+    public var promise: Promise?
 
     public var score: Int { crafts.isEmpty ? 0 : crafts.map(\.score).reduce(0, +) / crafts.count }
     /// 1 to 5.
@@ -40,6 +41,10 @@ public enum Critics {
         case ("inventory", "a"): (35, 0.5, 0.45, 0.9)
         case ("inventory", _): (28, 0.75, 0.2, 0.35)
         case ("salt", "a"): (30, 0.6, 0.35, 0.55)
+        case ("notes", "a"): (26, 0.7, 0.3, 0.2)
+        case ("notes", _): (42, 0.7, 0.5, 0.55)
+        case ("chair", "a"): (33, 0.5, 0.45, 0.9)
+        case ("chair", _): (64, 0.5, 0.65, 0.9)
         default: (40, 0.7, 0.55, 0.55)
         }
         let years = Double(max(member.playingAge.lowerBound - age, age - member.playingAge.upperBound, 0))
@@ -108,6 +113,8 @@ public enum Critics {
     /// Writes the reviews. `people` returns where everybody is in a scene at a time.
     public static func judge(_ film: FilmProject, sound: Reel.Report?, people: (Int, Double) -> People) -> FilmReport {
         var camera = CameraMarks(), cutScore = 0.0, cutNote = ""
+        let told = film.scenes.map(judgeTelling), telling = told.map(\.score).reduce(0, +) / Double(max(told.count, 1))
+        let toldNote = (telling >= 0.7 ? told.max { $0.score < $1.score } : told.min { $0.score < $1.score })?.note ?? ""
         var light: [Double] = [], contrasts: [Double] = []
         for (i, work) in film.scenes.enumerated() {
             let m = watch(work, people: { people(i, $0) })
@@ -146,6 +153,7 @@ public enum Critics {
             return .init(name: name, score: s, note: s >= 70 ? good : poor)
         }
         let crafts = [
+            craft("Story", telling, toldNote, toldNote),
             craft("Direction", direction, "The cast belong in these rooms.", "The casting fights the script."),
             craft("Camera", framing * 0.6 + focus * 0.4, focus < 0.75 ? "Handsome frames, not always sharp." : "Every frame knows where to look.", focus < 0.6 ? "Eyes keep slipping out of focus." : "Heads drift to the edges and stay there."),
             craft("Light", lighting, "The light has an opinion.", mean(light, 1) < 0.5 ? "Faces are lost: too dark or burnt away." : "Evenly lit, and evenly dull."),
@@ -161,8 +169,13 @@ public enum Critics {
             .init(paper: "Reel Monthly", quote: worst.score >= 70 ? "We looked for the weak department and could not find it. \(worst.note)" : "\(worst.note) Fix that, and there is a real film here.", stars: max(1, worst.score >= 70 ? stars : stars - 1)),
             .init(paper: "Row F", quote: cutScore > 0.72 ? "I forgot to look at my watch." : cutScore > 0.5 ? "Good scenes. I could feel the scissors." : "I looked at my watch. It had stopped too.", stars: max(1, min(5, Int((cutScore * 5).rounded())))),
         ]
-        let prizes = ["Direction": "Best Direction", "Camera": "Best Cinematography", "Light": "The Golden Gel for Lighting", "Editing": "Best Editing", "Sound": "Best Sound", "Colour": "Best Colour"]
+        let prizes = ["Story": "Best Storytelling", "Direction": "Best Direction", "Camera": "Best Cinematography", "Light": "The Golden Gel for Lighting", "Editing": "Best Editing", "Sound": "Best Sound", "Colour": "Best Colour"]
         report.awards = crafts.filter { $0.score >= 88 }.compactMap { prizes[$0.name] }
+        if let rule = film.rule {
+            let promise = judge(rule, in: film)
+            report.promise = promise
+            if promise.isKept, report.score >= 70 { report.awards.append("Prize for Courage: \(rule.name)") }
+        }
         if report.score >= 85 { report.awards.insert("Best Short Film", at: 0) }
         let reach = switch film.campaign {
         case .festival: 0.5 + Double(report.score) / 100

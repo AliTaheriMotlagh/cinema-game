@@ -5,7 +5,7 @@ import StudioCore
 ///
 /// One process sees every screen, one after another, the way a long evening of play would.
 enum Tour {
-    private static let samples = ["op.closeup", "dp.nd", "gf.three", "pd.palette", "vx.key", "cl.balance", "di.block", "op.pan", "fp.rack", "so.boom", "op.zolly", "gr.dolly", "ac.clap", "fo.steps", "ad.day", "pr.budget", "sd.mix", "cm.score", "st.fall", "wr.subtext", "sc.continuity", "ca.read"]
+    private static let samples = ["op.closeup", "dp.nd", "gf.three", "pd.palette", "vx.key", "cl.balance", "di.block", "op.pan", "fp.rack", "so.boom", "op.zolly", "gr.dolly", "ac.clap", "fo.steps", "ad.day", "pr.budget", "sd.mix", "cm.score", "st.fall", "wr.subtext", "sc.continuity", "ca.read", "di.eyes", "di.rhyme", "ed.join", "ar.caption", "wr.secret", "ac.small", "id.pitch", "op.moment", "ed.hold"]
 
     static func run(_ game: Game, isFull: Bool) async {
         try? await Task.sleep(for: .seconds(3))
@@ -17,9 +17,12 @@ enum Tour {
         await visit(game, "03-role", [.career, .role("dp")])
         await visit(game, "04-brief", [.career, .lesson("op.closeup")], seconds: 3)
         game.skipsBriefs = true
-        for id in isFull ? Curriculum.all.map(\.id) : samples { await visit(game, "lesson-\(id)", [.career, .lesson(id)], seconds: isTimed(id) ? 9 : 3) }
+        for id in isFull ? Curriculum.all.map(\.id) : samples { await visit(game, "lesson-\(id)", [.career, .lesson(id)], seconds: isTimed(id) ? 9 : isPictured(id) ? 6 : 3) }
 
-        let film = game.newFilm(.named("inventory")), id = film.id
+        var film = game.newFilm(.named("inventory"))
+        let id = film.id
+        film.obey(.oneLens)
+        game.store(film)
         await visit(game, "10-films", [.films])
         await visit(game, "11-board", [.films, .film(id)])
         for job in FilmProject.Job.allCases {
@@ -70,6 +73,12 @@ enum Tour {
         case .cue, .follow, .mix: true
         default: false
         }
+    }
+
+    /// Questions with pictures wait for the lab.
+    private static func isPictured(_ id: String) -> Bool {
+        if case let .spot(spot) = Lesson.named(id)?.activity { return spot.rounds.contains { !$0.stills.isEmpty } }
+        return false
     }
 
     private static func visit(_ game: Game, _ name: String, _ path: [Route], seconds: Double = 2) async {

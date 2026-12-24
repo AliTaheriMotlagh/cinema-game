@@ -82,18 +82,19 @@ public extension FilmProject {
             wardrobe = [:]
             for i in scenes.indices {
                 scenes[i].state.paint = [:]
-                scenes[i].state.struck = []
+                scenes[i].state.struck = scenes[i].script.struck
             }
         case .direction:
             for i in scenes.indices {
                 scenes[i].intensity = 1
+                scenes[i].viewpoint = nil
                 scenes[i].restage()
             }
         case .lighting:
             for i in scenes.indices {
                 scenes[i].isLitByPlayer = false
                 scenes[i].state.lights = []
-                scenes[i].state.practicals = [:]
+                scenes[i].state.practicals = scenes[i].script.practicals
                 scenes[i].state.atmosphere = scenes[i].script.atmosphere()
                 let stock = AutoCrew.stock(for: scenes[i].script)
                 scenes[i].expose(stock.exposure, whiteBalance: stock.whiteBalance)
@@ -118,6 +119,8 @@ public extension FilmProject {
         switch story {
         case "inventory": ScoreSettings(tempo: 62, minor: 0.3, tension: 0.05, density: 0.35, seed: 4)
         case "salt": ScoreSettings(tempo: 74, minor: 0.9, tension: 0.6, density: 0.2, seed: 9)
+        case "notes": ScoreSettings(tempo: 104, minor: 0.05, tension: 0, density: 0.45, seed: 12)
+        case "chair": ScoreSettings(tempo: 56, minor: 0.7, tension: 0.35, density: 0.2, seed: 21)
         default: ScoreSettings(tempo: 64, minor: 0.9, tension: 0.4, density: 0.3, seed: 2)
         }
     }

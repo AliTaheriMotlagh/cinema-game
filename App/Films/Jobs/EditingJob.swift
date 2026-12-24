@@ -16,7 +16,9 @@ struct EditingJob: View {
 
     var body: some View {
         SetScreen { _ in EmptyView() } top: {
-            JobBar(title: "Editing") { player?.stop(); leave($0) }
+            JobBar(title: "Editing") { player?.stop(); leave($0) } middle: {
+                if let most = bench.film.rule?.cuts { RuleNote(text: "\(max(bench.work.cuts.count - 1, 0)) of \(most) cuts").monitorPanel(7) }
+            }
         } leading: { EmptyView() } trailing: { EmptyView() } bottom: {
             VStack(spacing: px(7)) {
                 angles

@@ -57,11 +57,13 @@ struct CameraJob: View {
     private var duration: Double { bench.work.performance?.duration ?? 1 }
 
     private var isTight: Bool { room.isShallow }
+    /// A film with one lens leaves nothing to choose.
+    private var tools: [Tool] { (bench.film.rule?.lens == nil ? [.lens] : []) + (hasPuller ? [] : [.focus]) + [.height, .roll, .support] }
 
     var body: some View {
         SetScreen(canLook: phase == .framing || phase == .rolling, showsThirds: phase == .framing, isRolling: phase == .rolling) { _ in EmptyView() } top: {
             JobBar(title: "Camera") { leave($0) } middle: {
-                if !isTight { if phase != .rolling { TakeInfo() } } else if phase == .framing { AngleRow(angle: $angle, angles: AutoCrew.Angle.allCases) }
+                if !isTight { if phase != .rolling { TakeInfo() } } else if phase == .framing { AngleRow(angle: $angle, angles: AutoCrew.Angle.allCases, lens: bench.film.rule?.lens) }
             }
             .disabled(phase == .slate || phase == .rolling)
         } leading: {
@@ -77,8 +79,8 @@ struct CameraJob: View {
                 if phase == .rolling || phase == .watching {
                     ProgressView(value: recorder.progress).tint(Theme.record).frame(maxWidth: px(520)).opacity(phase == .rolling ? 1 : 0)
                 } else {
-                    if !isTight { AngleRow(angle: $angle, angles: AutoCrew.Angle.allCases) }
-                    ToolRow(tools: hasPuller ? [.lens, .height, .roll, .support] : [.lens, .focus, .height, .roll, .support], selection: $tool)
+                    if !isTight { AngleRow(angle: $angle, angles: AutoCrew.Angle.allCases, lens: bench.film.rule?.lens) }
+                    ToolRow(tools: tools, selection: $tool)
                     ToolControl(tool: tool).frame(maxWidth: px(640))
                 }
             }
@@ -93,10 +95,11 @@ struct CameraJob: View {
     /// The takes in the can for this scene.
     private var list: some View {
         VStack(alignment: .leading, spacing: px(6)) {
-            Button { hasPuller.toggle(); if hasPuller, tool == .focus { tool = .lens } } label: {
+            Button { hasPuller.toggle(); if !tools.contains(tool) { tool = tools[0] } } label: {
                 Label(hasPuller ? "Focus puller on" : "You pull focus", systemImage: "scope").font(.label(14)).foregroundStyle(.white).frame(minHeight: px(40))
             }
             .buttonStyle(Press()).accessibilityIdentifier("puller")
+            if let lens = bench.film.rule?.lens { RuleNote(text: "One lens: \(Int(lens)) mm. Walk instead.") }
             if mine.isEmpty {
                 Text("The company films every angle you leave.").font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
             } else {
@@ -142,7 +145,8 @@ struct CameraJob: View {
         stage.open(Setup(state: work.state, grade: bench.film.grade), performance: work.performance)
         stage.hidesGear = true
         stage.seek(0.2)
-        stage.look(from: angle)
+        stage.look(from: angle, lens: bench.film.rule?.lens)
+        if !tools.contains(tool) { tool = tools[0] }
         shown = nil
         phase = .framing
         focus()
