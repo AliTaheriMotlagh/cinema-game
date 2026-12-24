@@ -1,0 +1,4 @@
+e2e4ed7 Compare textures with MetalKit without blocking, and stop package tests that hang [skip ci]
+PASS package (91 s)
+◇ Test run started.
+✔ Test run with 87 tests in 25 suites passed after 15.095 seconds.
