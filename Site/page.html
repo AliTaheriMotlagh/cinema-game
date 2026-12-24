@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="$lang" dir="$dir">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roll Credits: $title_tail</title>
+<meta name="description" content="$lead">
+<meta property="og:title" content="Roll Credits">
+<meta property="og:description" content="$lead">
+<meta property="og:image" content="$site/pictures/desert.jpg">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="$root/pictures/icon.png">
+<link rel="stylesheet" href="$root/style.css">
+</head>
+<body>
+<header class="shot">
+  <img src="$root/pictures/desert.jpg" alt="$hero_alt" width="1920" height="804">
+  <nav><a class="name" href="#top">Roll Credits</a><a href="#install">$nav_install</a><a href="#new">$nav_new</a><a href="#tested">$nav_tested</a><a class="tongue" href="$other_href" lang="$other_lang">$other_name</a></nav>
+</header>
+<main id="top">
+  <section class="title">
+    <h1 lang="en" dir="ltr">Roll Credits</h1>
+    <p class="lead">$lead</p>
+    <p class="ask">$download</p>
+    <p class="small">$build_line</p>
+  </section>
+
+  <section class="frames" aria-label="$pictures_label">
+    $pictures
+  </section>
+
+  <section id="install">
+    <h2>$install_title</h2>
+    <p>$install_lead</p>
+    $sheets
+  </section>
+
+  <section id="new">
+    <h2>$new_title</h2>
+    <p>$new_lead</p>
+    <div class="credits" dir="ltr">$history</div>
+  </section>
+
+  <section id="tested">
+    <h2>$tested_title</h2>
+    <p>$tested_lead</p>
+    <table><thead><tr><th>$col_device</th><th>$col_what</th><th>$col_when</th></tr></thead><tbody>$tests</tbody></table>
+    <p class="small">$untested</p>
+  </section>
+</main>
+<footer>$footer</footer>
+</body>
+</html>

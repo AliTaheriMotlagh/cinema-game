@@ -1,0 +1,40 @@
+name: Page
+
+# The download page, made again after every release and whenever its own words change. No Mac needed.
+on:
+  push:
+    branches: [main]
+    paths: ["Site/**", ".github/workflows/page.yml"]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  page:
+    name: Put the page online
+    runs-on: ubuntu-latest
+    concurrency: page
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m unittest discover -s Site
+      - name: Read the builds that passed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir builds
+          for tag in $(gh release list --limit 10 --exclude-drafts --json tagName --jq '.[].tagName | select(startswith("build-"))'); do
+              gh release download "$tag" --pattern build.json --dir "builds/$tag"
+          done
+          python3 Site/make.py "$GITHUB_REPOSITORY" public builds
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v4

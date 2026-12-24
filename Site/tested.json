@@ -1,0 +1,9 @@
+{
+  "every_build": [
+    {"phase": "package", "device": {"fa": "موتور بازی روی مک", "en": "The engine on a Mac"}, "what": {"fa": "{count} آزمون: علم فیلم، درس‌ها، فیلم‌ها، تصویر و صدا", "en": "{count} tests: film science, lessons, films, picture and sound"}},
+    {"phase": "play-mac", "device": {"fa": "مک", "en": "Mac"}, "what": {"fa": "{count} آزمون با ماوس: درس، سؤال‌ها، و فیلم کامل تا ساخت فایل", "en": "{count} runs with a mouse: a lesson, questions, and a whole film up to its movie file"}},
+    {"phase": "pack", "device": {"fa": "فایل دانلود مک", "en": "The Mac download"}, "what": {"fa": "از حالت فشرده باز شد، اجرا شد و درس اول را نشان داد", "en": "Unpacked, opened, and showed its first lesson"}},
+    {"phase": "play-small", "device": {"fa": "آیفون (شبیه‌ساز)", "en": "iPhone (simulator)"}, "what": {"fa": "{count} آزمون لمسی: از اولین اجرا تا درس تمام‌شده، چیدن تخته، و فیلم تا نقدها", "en": "{count} runs by touch: first launch to a finished lesson, a solved board, and a film up to its reviews"}}
+  ],
+  "by_hand": []
+}

@@ -1,0 +1,79 @@
+:root {
+  --night: #0b0b0c; --lamp: #f3b04a; --screen: #efe9df; --dim: #a39d93; --line: #2a2927; --ink: #1c1a17;
+  --blue: #cfe0ea; --pink: #efd0d2; --yellow: #f0e3ae; --green: #cfe3cb;
+  --latin: Futura, "Futura PT", "Century Gothic", "Trebuchet MS", sans-serif;
+  --text: system-ui, -apple-system, "SF Arabic", "Segoe UI", Vazirmatn, Tahoma, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--night); }
+body { margin: 0; font: 1.0625rem/1.75 var(--text); color: var(--screen); }
+html[lang="en"] body { line-height: 1.6; }
+a { color: var(--lamp); text-underline-offset: .2em; }
+a:focus-visible, .button:focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; }
+main, footer { max-width: 60rem; margin-inline: auto; padding-inline: max(1.25rem, env(safe-area-inset-left)); }
+h2 { font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.3; margin: 0 0 .75rem; text-wrap: balance; }
+h3 { font-size: 1.25rem; line-height: 1.4; margin: 0 0 .25rem; }
+p { margin: 0 0 1rem; max-width: 42rem; }
+section { padding-block: 3rem; }
+.small { color: var(--dim); font-size: .9375rem; }
+
+.shot { position: relative; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 2.39; object-fit: cover; }
+nav { position: absolute; inset-block-start: 0; inset-inline: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; padding: 1rem max(1.25rem, env(safe-area-inset-left)); background: linear-gradient(#000a, #0000); }
+nav a { color: #fff; text-decoration: none; font-size: .9375rem; padding-block: .35rem; }
+nav a:hover { text-decoration: underline; }
+nav .name { font: 1.125rem var(--latin); }
+nav .tongue { margin-inline-start: auto; }
+
+.title { padding-block: 2.5rem 1rem; }
+h1 { font: 500 clamp(2.75rem, 11vw, 5.5rem)/1 var(--latin); margin: 0 0 1.25rem; text-align: start; }
+[dir="rtl"] h1 { text-align: right; }
+.lead { font-size: clamp(1.125rem, 2.6vw, 1.375rem); }
+.ask { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; margin-block: 1.75rem .75rem; }
+.button { display: inline-block; background: var(--lamp); color: var(--ink); font-weight: 600; text-decoration: none; padding: .8rem 1.6rem; border-radius: 6px; }
+.button:hover { background: #ffc566; }
+
+.frames { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; padding-block: 2rem 1rem; }
+.frames figure { margin: 0; }
+.frames img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.frames figcaption { color: var(--dim); font-size: .9375rem; padding-block: .4rem 0; }
+
+/* The game prints each department on its own colour of paper. So does this page, for each device. */
+.sheet { color: var(--ink); background: var(--paper); border-radius: 4px; padding: 1.5rem clamp(1.25rem, 4vw, 2.25rem) 1.75rem; margin-block: 1.25rem; }
+.sheet a { color: #7a3b00; }
+.sheet p { margin-block-end: .75rem; }
+.sheet .need { color: #4b463f; font-size: .9375rem; }
+.sheet ol { margin: 0; padding-inline-start: 1.6rem; }
+.sheet li { padding-inline-start: .35rem; margin-block: .55rem; max-width: 42rem; }
+.sheet li::marker { font-weight: 700; }
+.sheet b { font-weight: 650; }
+/* Names of menus stay in their own order, also where a line breaks inside one. */
+[dir="rtl"] .sheet b { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] .sheet ol { list-style-type: persian; }
+.blue { --paper: var(--blue); } .pink { --paper: var(--pink); } .yellow { --paper: var(--yellow); }
+pre { direction: ltr; text-align: left; background: #14120f; color: #f3ede2; font: .875rem/1.6 ui-monospace, "Courier New", monospace; padding: .8rem 1rem; border-radius: 4px; margin: .5rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+bdi, code { unicode-bidi: isolate; }
+
+/* What changed runs like the credits at the end of a film. */
+.credits { display: grid; grid-template-columns: minmax(6.5rem, 1fr) 2fr; gap: 1.5rem; font-family: var(--latin); line-height: 1.55; }
+.credits dt, .credits .when { text-align: end; color: var(--dim); }
+.credits ul { list-style: none; margin: 0; padding: 0; }
+.credits li { margin-block-end: .35rem; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: start; vertical-align: top; padding: .7rem .75rem .7rem 0; border-block-end: 1px solid var(--line); }
+[dir="rtl"] th, [dir="rtl"] td { padding: .7rem 0 .7rem .75rem; }
+th { color: var(--dim); font-weight: 500; font-size: .9375rem; }
+#tested table + p { margin-block-start: 1.25rem; }
+
+footer { color: var(--dim); font-size: .9375rem; border-block-start: 1px solid var(--line); padding-block: 1.75rem 3rem; }
+@media (max-width: 40rem) {
+  .frames { grid-template-columns: 1fr; }
+  nav { position: static; background: none; }
+  .shot { display: flex; flex-direction: column-reverse; }
+  .credits { grid-template-columns: 1fr; gap: .35rem; }
+  .credits .when { text-align: start; margin-block-start: 1rem; }
+  table, tbody, tr, td { display: block; } thead { display: none; }
+  td { border: 0; padding: 0 !important; } tr { border-block-end: 1px solid var(--line); padding-block: .8rem; } td:first-child { font-weight: 600; } td:last-child { color: var(--dim); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

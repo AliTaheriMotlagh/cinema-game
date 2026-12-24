@@ -1,21 +1,18 @@
 name: Check
 
-# One Mac per push: the package tests, then the game played by itself on a phone. Macs are scarce and slow to come, so
-# the iPad joins only when somebody asks, and a newer push replaces an older one.
+# One Mac per push: the package tests, the game played by itself on a Mac and on a phone, and the download. What passes
+# everything is released, and the page with it. A failure leaves the last good download where it is. Macs are scarce, so
+# the iPad joins only when somebody asks, and a newer push replaces an older one that still runs.
 on:
   push:
     branches: [main]
-    paths-ignore: ["**.md", "Docs/**", "Tools/Icon/**", ".github/workflows/workshop.yml"]
+    paths-ignore: ["**.md", "Docs/**", "Site/**", "Tools/Icon/**", "Tools/AssetPipeline/**", ".github/workflows/workshop.yml", ".github/workflows/page.yml"]
   workflow_dispatch:
     inputs:
       pad:
         description: Play it on an iPad too
         type: boolean
         default: true
-
-concurrency:
-  group: check-${{ github.ref }}
-  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -25,10 +22,13 @@ jobs:
     name: Test and play
     runs-on: macos-26
     timeout-minutes: 90
+    concurrency:
+      group: check-${{ github.ref }}
+      cancel-in-progress: true
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
       HOMEBREW_NO_INSTALL_CLEANUP: 1
-      PHASES: package ios play-small ${{ inputs.pad && 'play-pad' || '' }}
+      PHASES: package mac play-mac ios play-small ${{ inputs.pad && 'play-pad' || '' }} pack
       # One round: a failure is reported, not waited on.
       ROUND: 30
     steps:
@@ -43,3 +43,35 @@ jobs:
             out/round-*
             !out/**/*.xcresult
           retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: download
+          path: out/pack
+          compression-level: 0
+          retention-days: 3
+
+  release:
+    name: Release the Mac version
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: download
+          path: download
+      - run: python3 Site/release.py "$GITHUB_REPOSITORY" "$GITHUB_SHA" "$GITHUB_RUN_NUMBER" download
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  page:
+    needs: release
+    uses: ./.github/workflows/page.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

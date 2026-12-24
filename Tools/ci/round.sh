@@ -158,6 +158,25 @@ for phase in $left; do
         good=0
         for platform in iOS tvOS visionOS; do build "$platform" "$out/device-$platform.log" build && good=$((good + 1)) || say "$platform does not build for real devices"; problems "$out/device-$platform.log" 40 | tee -a "$out/summary.txt"; done
         [ $good = 3 ] && passed devices || failed devices;;
+    pack)
+        # The download: whole, zipped, and then opened from the zip the way somebody finds it.
+        rm -rf out/pack out/found; mkdir -p out/pack out/found
+        app="Roll Credits.app"
+        xcodebuild build -project RollCredits.xcodeproj -scheme RollCredits -configuration Release -destination "platform=macOS,arch=arm64" -derivedDataPath build ARCHS=arm64 \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- CURRENT_PROJECT_VERSION="${GITHUB_RUN_NUMBER:-1}" COMPILER_INDEX_STORE_ENABLE=NO -quiet > "$out/pack.log" 2>&1 &&
+            ditto build/Build/Products/Release/RollCredits.app "out/found/$app" && ditto -c -k --sequesterRsrc --keepParent "out/found/$app" out/pack/RollCredits-mac.zip &&
+            rm -rf "out/found/$app" && ditto -x -k out/pack/RollCredits-mac.zip out/found && codesign --verify --deep --strict "out/found/$app"
+        whole=$?
+        "out/found/$app/Contents/MacOS/RollCredits" -freshStart YES -openLesson op.closeup -walkOn YES -log > "$out/pack-game.txt" 2> /dev/null & game=$!
+        for _ in $(seq 1 30); do sleep 2; grep -q "^frames" "$out/pack-game.txt" && break; done
+        screencapture -x -t jpg "$out/pack.jpg"; kill $game 2> /dev/null; rm -rf out/found
+        python3 -c "
+import json, plistlib, subprocess
+run = lambda *a: subprocess.run(a, capture_output=True, text=True).stdout.split()
+print(json.dumps({'version': plistlib.load(open('build/Build/Products/Release/RollCredits.app/Contents/Info.plist', 'rb'))['CFBundleShortVersionString'],
+                  'system': 'macOS ' + run('sw_vers', '-productVersion')[0] + ', Xcode ' + run('xcodebuild', '-version')[1]}))" > out/pack/facts.json
+        [ $whole = 0 ] && grep "^frames" "$out/pack-game.txt" | head -1 | tee -a "$out/summary.txt" | grep -q . && passed pack || failed pack
+        cp "$out/summary.txt" out/pack/;;
     install)
         # What somebody does at home: a fresh copy, the script, the game in Applications, and later a newer version.
         home=$PWD/out/home; rm -rf "$home"; git clone -q "file://$PWD" "$home"
