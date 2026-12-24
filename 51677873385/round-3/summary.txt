@@ -1,0 +1,2 @@
+443f66b The remote's test knows a wide button that is lit; large pictures of the sets [skip ci] [again pictures]
+play-tv on Apple TV 4K (4th generation), tvOS-27-2
