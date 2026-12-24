@@ -74,7 +74,7 @@ final class SoundStage {
             guard !Task.isCancelled, let b = beds[key], prepare() else { return }
             bed.stop()
             bed.volume = gain
-            bed.scheduleBuffer(b, at: nil, options: .loops)
+            bed.scheduleBuffer(b, at: nil, options: .loops, completionHandler: nil)
             bed.play()
         }
     }

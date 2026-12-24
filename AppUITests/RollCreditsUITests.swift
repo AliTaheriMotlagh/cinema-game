@@ -2,10 +2,11 @@ import StudioCore
 import XCTest
 
 /// Plays the game the way a person does: by touch, on the real screens.
+@MainActor
 final class RollCreditsUITests: XCTestCase {
     private var app: XCUIApplication!
 
-    override func setUp() {
+    override func setUp() async throws {
         continueAfterFailure = false
         app = XCUIApplication()
     }

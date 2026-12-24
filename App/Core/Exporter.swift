@@ -33,11 +33,14 @@ final class Exporter {
 
     /// Smaller files where the machine has the encoder for it. Everything can write H.264.
     private static let codec: AVVideoCodecType = {
-        let query = [kVTVideoEncoderSpecification_RequireHardwareAcceleratedVideoEncoder: true] as CFDictionary
+        #if targetEnvironment(simulator)
+        return .h264
+        #else
         var session: VTCompressionSession?
-        let status = VTCompressionSessionCreate(allocator: nil, width: 1920, height: 1080, codecType: kCMVideoCodecType_HEVC, encoderSpecification: query, imageBufferAttributes: nil, compressedDataAllocator: nil, outputCallback: nil, refcon: nil, compressionSessionOut: &session)
+        let status = VTCompressionSessionCreate(allocator: nil, width: 1920, height: 1080, codecType: kCMVideoCodecType_HEVC, encoderSpecification: nil, imageBufferAttributes: nil, compressedDataAllocator: nil, outputCallback: nil, refcon: nil, compressionSessionOut: &session)
         if let session { VTCompressionSessionInvalidate(session) }
         return status == noErr ? .hevc : .h264
+        #endif
     }()
 
     func start(_ film: FilmProject, game: Game, soundtrack: Audio, height: Int, samples: Int) {
