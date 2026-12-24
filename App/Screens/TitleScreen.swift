@@ -48,7 +48,9 @@ struct TitleScreen: View {
             Text("Whose name goes in the credits?").font(.label(16))
             HStack(spacing: px(12)) {
                 TextField("Your name", text: $name).font(.title(20)).namesOnly().focused($isTyping).submitLabel(.done)
-                    .padding(.horizontal, px(14)).frame(width: px(260), height: px(46)).background(.black.opacity(0.5), in: .rect(cornerRadius: px(5))).overlay(RoundedRectangle(cornerRadius: px(5)).stroke(.white.opacity(0.4))).onSubmit(begin).accessibilityIdentifier("name")
+                    .padding(.horizontal, px(Device.canPoint ? 14 : 0)).frame(width: px(260), height: px(46)).background(.black.opacity(0.5), in: .rect(cornerRadius: px(5)))
+                    // A television draws its own field.
+                    .overlay(RoundedRectangle(cornerRadius: px(5)).stroke(.white.opacity(Device.canPoint ? 0.4 : 0))).onSubmit(begin).accessibilityIdentifier("name")
                 ActionButton(title: "Begin", action: begin).disabled(name.trimmingCharacters(in: .whitespaces).isEmpty).opacity(name.trimmingCharacters(in: .whitespaces).isEmpty ? 0.4 : 1).accessibilityIdentifier("begin")
             }
         }
