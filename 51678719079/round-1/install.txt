@@ -1,0 +1,12 @@
+This is the newest version.
+The project is ready.
+First time: choose your team under Signing & Capabilities.
+This is the newest version.
+The project is ready.
+Team: ABCDE12345
+This is the newest version.
+Building. This takes a few minutes.
+Done: /Applications/Roll Credits.app
+You have changes of your own in this folder, so I leave the files as they are.
+Building. This takes a few minutes.
+Done: /Applications/Roll Credits.app

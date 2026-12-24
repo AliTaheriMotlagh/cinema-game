@@ -1,0 +1,19 @@
+7c58e17 One script gets the game ready for your own devices [skip ci]
+without a team: com.rollcredits.game
+with a team: com.rollcredits.ABCDE12345
+first: the game is open
+second: the game is open
+This is the newest version.
+The project is ready.
+First time: choose your team under Signing & Capabilities.
+This is the newest version.
+The project is ready.
+Team: ABCDE12345
+This is the newest version.
+Building. This takes a few minutes.
+Done: /Applications/Roll Credits.app
+You have changes of your own in this folder, so I leave the files as they are.
+Building. This takes a few minutes.
+Done: /Applications/Roll Credits.app
+a build for a phone takes 417 MB, the game itself 196 MB, the copy of the project 320 MB
+PASS install (473 s)
