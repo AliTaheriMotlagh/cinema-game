@@ -399,3 +399,283 @@ Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' star
     t =    54.90s Waiting 40.0s for "take" Any to exist
     t =    55.94s     Checking `Expect predicate `existsNoRetry == 1` for object "take" Any`
     t =    55.94s         Checking existence of `"take" Any`
+    t =    56.26s Find the Target Application 'com.rollcredits.game'
+    t =    56.37s Pressing Right button
+    t =    56.60s Find the Target Application 'com.rollcredits.game'
+    t =    56.69s Pressing Right button
+    t =    56.92s Find the Target Application 'com.rollcredits.game'
+    t =    57.03s Pressing Up button
+    t =    57.26s Find the Target Application 'com.rollcredits.game'
+    t =    57.35s Pressing Up button
+    t =    57.58s Find the Target Application 'com.rollcredits.game'
+    t =    57.74s Pressing Up button
+    t =    57.97s Find the Target Application 'com.rollcredits.game'
+    t =    58.06s Pressing Up button
+    t =    58.29s Find the Target Application 'com.rollcredits.game'
+    t =    58.38s Pressing Up button
+    t =    58.60s Find the Target Application 'com.rollcredits.game'
+    t =    58.73s Pressing Up button
+    t =    58.96s Find the Target Application 'com.rollcredits.game'
+    t =    59.06s Pressing Up button
+    t =    59.28s Find the Target Application 'com.rollcredits.game'
+    t =    59.39s Pressing Up button
+    t =    59.62s Find the Target Application 'com.rollcredits.game'
+    t =    59.71s Pressing Up button
+    t =    59.94s Find the Target Application 'com.rollcredits.game'
+    t =    60.05s Pressing Up button
+    t =    60.27s Find the Target Application 'com.rollcredits.game'
+    t =    60.38s Pressing Up button
+    t =    60.61s Find the Target Application 'com.rollcredits.game'
+    t =    60.69s Pressing Up button
+    t =    60.91s Find the Target Application 'com.rollcredits.game'
+    t =    61.01s Pressing Up button
+    t =    61.24s Find the Target Application 'com.rollcredits.game'
+    t =    61.33s Pressing Up button
+    t =    61.55s Find the Target Application 'com.rollcredits.game'
+    t =    61.82s Pressing Up button
+    t =    62.05s Find the Target Application 'com.rollcredits.game'
+    t =    62.12s Pressing Up button
+    t =    62.36s Find the Target Application 'com.rollcredits.game'
+    t =    62.44s Pressing Up button
+    t =    62.68s Find the Target Application 'com.rollcredits.game'
+    t =    62.82s Pressing Up button
+    t =    63.04s Find the Target Application 'com.rollcredits.game'
+    t =    63.15s Pressing Up button
+    t =    63.39s Find the Target Application 'com.rollcredits.game'
+    t =    63.50s Pressing Up button
+    t =    63.72s Find the Target Application 'com.rollcredits.game'
+    t =    63.86s Pressing Up button
+    t =    64.10s Find the Target Application 'com.rollcredits.game'
+    t =    64.20s Pressing Up button
+    t =    64.44s Find the Target Application 'com.rollcredits.game'
+    t =    64.54s Pressing Up button
+    t =    64.77s Find the Target Application 'com.rollcredits.game'
+    t =    64.85s Pressing Up button
+    t =    65.08s Find the Target Application 'com.rollcredits.game'
+    t =    65.23s Pressing Up button
+    t =    65.45s Find the Target Application 'com.rollcredits.game'
+    t =    65.59s Pressing Up button
+    t =    65.82s Find the Target Application 'com.rollcredits.game'
+    t =    65.96s Pressing Up button
+    t =    66.19s Find the Target Application 'com.rollcredits.game'
+    t =    66.31s Pressing Up button
+/Users/runner/work/cinema-game/cinema-game/AppUITests/OtherDevicesUITests.swift:118: error: -[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn] : XCTAssertTrue failed - The remote cannot reach take
+    t =    66.95s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' failed (70.743 seconds).
+2026-12-24 21:35:58.934691+0000 RollCreditsUITests-Runner[9595:32269] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-24 21:35:58.994667+0000 RollCreditsUITests-Runner[9595:32677] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-24 21:36:02.904748+0000 RollCreditsUITests-Runner[11142:36739] [Default] Running tests...
+2026-12-24 21:36:03.004707+0000 RollCreditsUITests-Runner[11142:36842] [assertions] failed to observe with mask <BLSXPCBacklightProxyObserverMask: 0x60000000c700; didUpdateToState: YES; eventsArray: YES> error:<XPC error received on message reply handler (3:BSServiceConnectionErrorDomain) "The operation couldn’t be completed. XPC error received on message reply handler">
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-24 21:36:04.023.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-24 21:36:04.025.
+Test Suite 'OtherDevicesUITests' started at 2026-12-24 21:36:04.025.
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' started.
+    t =     0.03s Start Test at 2026-12-24 21:36:04.056
+    t =     0.07s Set Up
+    t =     0.09s Open com.rollcredits.game
+    t =     0.09s     Launch com.rollcredits.game
+2026-12-24 21:36:04.327 xcodebuild[7609:26760] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 21:36:04.327 xcodebuild[7609:26760] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.72s         Setting up automation session
+    t =     3.19s         Wait for com.rollcredits.game to idle
+    t =     8.52s Waiting 40.0s for "premiere" Any to exist
+    t =     9.52s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =     9.53s         Checking existence of `"premiere" Any`
+    t =     9.64s Find the Target Application 'com.rollcredits.game'
+    t =     9.79s Pressing Left button
+    t =    10.02s Find the Target Application 'com.rollcredits.game'
+    t =    10.09s Pressing Down button
+    t =    10.36s Find the Target Application 'com.rollcredits.game'
+    t =    10.44s Pressing Left button
+    t =    10.66s Find the Target Application 'com.rollcredits.game'
+    t =    10.78s Pressing Down button
+    t =    11.01s Find the Target Application 'com.rollcredits.game'
+    t =    11.08s Pressing Left button
+    t =    11.30s Find the Target Application 'com.rollcredits.game'
+    t =    11.38s Pressing Down button
+    t =    11.63s Find the Target Application 'com.rollcredits.game'
+    t =    11.74s Pressing Left button
+    t =    11.97s Find the Target Application 'com.rollcredits.game'
+    t =    12.06s Pressing Down button
+    t =    12.29s Find the Target Application 'com.rollcredits.game'
+    t =    12.40s Pressing Left button
+    t =    12.63s Find the Target Application 'com.rollcredits.game'
+    t =    12.74s Pressing Down button
+    t =    12.97s Find the Target Application 'com.rollcredits.game'
+    t =    13.05s Pressing Left button
+    t =    13.40s Find the Target Application 'com.rollcredits.game'
+    t =    13.60s Pressing Down button
+    t =    13.82s Find the Target Application 'com.rollcredits.game'
+    t =    14.02s Pressing Select button
+    t =    14.25s Waiting 400.0s for "toReviews" Any to exist
+    t =    15.30s     Checking `Expect predicate `existsNoRetry == 1` for object "toReviews" Any`
+    t =    15.30s         Checking existence of `"toReviews" Any`
+    t =    15.36s         Capturing element debug description
+    t =    16.30s     Checking `Expect predicate `existsNoRetry == 1` for object "toReviews" Any`
+    t =    16.30s         Checking existence of `"toReviews" Any`
+    t =    16.66s         Capturing element debug description
+    t =    17.31s     Checking `Expect predicate `existsNoRetry == 1` for object "toReviews" Any`
+    t =    17.31s         Checking existence of `"toReviews" Any`
+    t =    17.51s         Capturing element debug description
+    t =    18.32s     Checking `Expect predicate `existsNoRetry == 1` for object "toReviews" Any`
+    t =    18.33s         Checking existence of `"toReviews" Any`
+    t =    19.46s         Capturing element debug description
+    t =    20.28s     Checking `Expect predicate `existsNoRetry == 1` for object "toReviews" Any`
+    t =    20.29s         Checking existence of `"toReviews" Any`
+    t =    20.65s         Capturing element debug description
+    t =    21.27s     Checking `Expect predicate `existsNoRetry == 1` for object "toReviews" Any`
+    t =    21.27s         Checking existence of `"toReviews" Any`
+    t =    21.84s         Capturing element debug description
+<unknown>:0: warning: -[RollCreditsUITests.OtherDevicesUITests testFilmToReviews] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    22.27s     Checking `Expect predicate `existsNoRetry == 1` for object "toReviews" Any`
+    t =    22.27s         Checking existence of `"toReviews" Any`
+    t =    29.44s Find the Target Application 'com.rollcredits.game'
+    t =    30.69s Added attachment named 'The film'
+    t =    30.71s Waiting 40.0s for "toReviews" Any to exist
+    t =    31.77s     Checking `Expect predicate `existsNoRetry == 1` for object "toReviews" Any`
+    t =    31.77s         Checking existence of `"toReviews" Any`
+    t =    32.41s Find the Target Application 'com.rollcredits.game'
+    t =    32.64s Pressing Right button
+    t =    32.87s Find the Target Application 'com.rollcredits.game'
+    t =    32.93s Pressing Up button
+    t =    33.17s Find the Target Application 'com.rollcredits.game'
+    t =    33.29s Pressing Right button
+    t =    33.52s Find the Target Application 'com.rollcredits.game'
+    t =    33.61s Pressing Select button
+    t =    33.85s Waiting 120.0s for "reviews" Any to exist
+    t =    34.91s     Checking `Expect predicate `existsNoRetry == 1` for object "reviews" Any`
+    t =    34.91s         Checking existence of `"reviews" Any`
+    t =    34.96s Find the Target Application 'com.rollcredits.game'
+    t =    35.38s Added attachment named 'Reviews'
+    t =    35.38s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' passed (35.895 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' started.
+    t =     0.00s Start Test at 2026-12-24 21:36:39.951
+    t =     0.04s Set Up
+    t =     0.05s Open com.rollcredits.game
+    t =     0.05s     Launch com.rollcredits.game
+    t =     0.05s         Terminate com.rollcredits.game:11202
+2026-12-24 21:36:41.009 xcodebuild[7609:26760] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 21:36:41.010 xcodebuild[7609:26760] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.79s         Setting up automation session
+    t =     3.89s         Wait for com.rollcredits.game to idle
+    t =     5.58s Waiting 40.0s for "start" Any to exist
+<unknown>:0: warning: -[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =     6.66s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     6.66s         Checking existence of `"start" Any`
+    t =     6.85s Find the Target Application 'com.rollcredits.game'
+    t =     6.88s Pressing Select button
+    t =     7.11s Waiting 40.0s for "option.1" Any to exist
+    t =     8.15s     Checking `Expect predicate `existsNoRetry == 1` for object "option.1" Any`
+    t =     8.16s         Checking existence of `"option.1" Any`
+    t =     8.22s Find the Target Application 'com.rollcredits.game'
+    t =     8.26s Pressing Down button
+    t =     8.50s Find the Target Application 'com.rollcredits.game'
+    t =     8.53s Pressing Select button
+    t =     8.75s Waiting 40.0s for "advance" Any to exist
+    t =     9.76s     Checking `Expect predicate `existsNoRetry == 1` for object "advance" Any`
+    t =     9.77s         Checking existence of `"advance" Any`
+    t =     9.84s Find the Target Application 'com.rollcredits.game'
+    t =     9.87s Pressing Left button
+    t =    10.09s Find the Target Application 'com.rollcredits.game'
+    t =    10.11s Pressing Down button
+    t =    10.34s Find the Target Application 'com.rollcredits.game'
+    t =    10.36s Pressing Select button
+    t =    10.59s Waiting 40.0s for "option.1" Any to exist
+    t =    11.63s     Checking `Expect predicate `existsNoRetry == 1` for object "option.1" Any`
+    t =    11.64s         Checking existence of `"option.1" Any`
+    t =    11.70s Find the Target Application 'com.rollcredits.game'
+    t =    11.72s Pressing Down button
+    t =    11.94s Find the Target Application 'com.rollcredits.game'
+    t =    11.96s Pressing Left button
+    t =    12.19s Find the Target Application 'com.rollcredits.game'
+    t =    12.21s Pressing Left button
+    t =    12.44s Find the Target Application 'com.rollcredits.game'
+    t =    12.45s Pressing Left button
+    t =    12.68s Find the Target Application 'com.rollcredits.game'
+    t =    12.70s Pressing Left button
+    t =    12.92s Find the Target Application 'com.rollcredits.game'
+    t =    12.94s Pressing Left button
+    t =    13.16s Find the Target Application 'com.rollcredits.game'
+    t =    13.17s Pressing Left button
+    t =    13.39s Find the Target Application 'com.rollcredits.game'
+    t =    13.41s Pressing Left button
+    t =    13.64s Find the Target Application 'com.rollcredits.game'
+    t =    13.65s Pressing Left button
+    t =    13.87s Find the Target Application 'com.rollcredits.game'
+    t =    13.90s Pressing Left button
+    t =    14.12s Find the Target Application 'com.rollcredits.game'
+    t =    14.14s Pressing Left button
+    t =    14.36s Find the Target Application 'com.rollcredits.game'
+    t =    14.37s Pressing Left button
+    t =    14.61s Find the Target Application 'com.rollcredits.game'
+    t =    14.64s Pressing Left button
+    t =    14.86s Find the Target Application 'com.rollcredits.game'
+    t =    14.88s Pressing Left button
+    t =    15.10s Find the Target Application 'com.rollcredits.game'
+    t =    15.13s Pressing Left button
+    t =    15.35s Find the Target Application 'com.rollcredits.game'
+    t =    15.36s Pressing Left button
+    t =    15.59s Find the Target Application 'com.rollcredits.game'
+    t =    15.62s Pressing Left button
+    t =    15.85s Find the Target Application 'com.rollcredits.game'
+    t =    15.89s Pressing Left button
+    t =    16.13s Find the Target Application 'com.rollcredits.game'
+    t =    16.15s Pressing Left button
+    t =    16.38s Find the Target Application 'com.rollcredits.game'
+    t =    16.40s Pressing Left button
+    t =    16.62s Find the Target Application 'com.rollcredits.game'
+    t =    16.64s Pressing Left button
+    t =    16.87s Find the Target Application 'com.rollcredits.game'
+    t =    16.90s Pressing Left button
+    t =    17.13s Find the Target Application 'com.rollcredits.game'
+    t =    17.20s Pressing Left button
+    t =    17.42s Find the Target Application 'com.rollcredits.game'
+    t =    17.45s Pressing Left button
+    t =    17.68s Find the Target Application 'com.rollcredits.game'
+    t =    17.69s Pressing Left button
+    t =    17.91s Find the Target Application 'com.rollcredits.game'
+    t =    17.93s Pressing Left button
+    t =    18.16s Find the Target Application 'com.rollcredits.game'
+    t =    18.18s Pressing Left button
+    t =    18.41s Find the Target Application 'com.rollcredits.game'
+    t =    18.44s Pressing Left button
+    t =    18.67s Find the Target Application 'com.rollcredits.game'
+    t =    18.69s Pressing Left button
+    t =    18.92s Find the Target Application 'com.rollcredits.game'
+    t =    18.94s Pressing Left button
+/Users/runner/work/cinema-game/cinema-game/AppUITests/OtherDevicesUITests.swift:97: error: -[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered] : XCTAssertTrue failed - The remote cannot reach option.1
+    t =    19.20s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' failed (19.281 seconds).
+2026-12-24 21:36:59.233002+0000 RollCreditsUITests-Runner[11142:36739] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-24 21:36:59.235534+0000 RollCreditsUITests-Runner[11142:40063] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-24 21:37:02.958872+0000 RollCreditsUITests-Runner[13251:42779] [Default] Running tests...
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-24 21:37:03.734.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-24 21:37:03.734.
+Test Suite 'OtherDevicesUITests' started at 2026-12-24 21:37:03.735.
+Test Suite 'OtherDevicesUITests' passed at 2026-12-24 21:37:03.735.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-24 21:37:03.735.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 21:37:03.735.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+2026-12-24 21:37:44.771 xcodebuild[7609:26760] [MT] IDETestOperationsObserverDebug: 195.799 elapsed -- Testing started completed.
+2026-12-24 21:37:44.772 xcodebuild[7609:26760] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 21:37:44.772 xcodebuild[7609:26760] [MT] IDETestOperationsObserverDebug: 195.799 sec, +195.799 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-play-tv.xcresult
+
+Failing tests:
+	OtherDevicesUITests.testExposureDialledIn()
+	OtherDevicesUITests.testQuestionsAnswered()
+
+** TEST FAILED **
+
+Testing started
