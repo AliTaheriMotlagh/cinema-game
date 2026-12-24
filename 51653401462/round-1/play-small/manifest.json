@@ -1,0 +1,16 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E0512A00-C77B-4564-9BF2-EE24E6EBFC23",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "1BB9B10B-8885-4791-8111-CE49EB3C5C75.ips",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "Crash Log 2026-12-24 at 08.00.38 PM.ips",
+        "timestamp" : 1798142438.546
+      }
+    ],
+    "testIdentifier" : "RollCreditsUITests-Runner (25872) encountered an error"
+  }
+]
