@@ -30,7 +30,8 @@ enum Soundtrack {
             let lines = work.performance?.lines ?? []
             scenes.append(.init(
                 start: only == nil ? film.start(ofScene: i) : 0, range: only == nil ? work.range : 0 ... (work.performance?.duration ?? 1), set: work.state.set,
-                isNight: !(6.5 ... 18.5).contains(work.state.atmosphere.hour), voices: lines.compactMap { item in voices[item.line.index].map { (item.line.time, $0.audio) } }, steps: call.foley(work)))
+                isNight: !(6.5 ... 18.5).contains(work.state.atmosphere.hour), voices: lines.compactMap { item in voices[item.line.index].map { (item.line.time, $0.audio) } }, steps: call.foley(work)
+            ))
         }
         let total = only == nil ? film.length : scenes.first.map(\.range.upperBound) ?? 1
         return Plan(scenes: scenes, duration: total, pictures: only == nil ? 0 ... (FilmProject.titleLength + film.picturesLength) : 0 ... total, music: hasMusic ? film.music : nil, mix: film.mix)

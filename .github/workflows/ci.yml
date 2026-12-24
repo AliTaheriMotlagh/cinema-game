@@ -1,15 +1,17 @@
 name: Check
 
+# One Mac per push: the package tests, then the game played by itself on a phone. Macs are scarce and slow to come, so
+# the iPad joins only when somebody asks, and a newer push replaces an older one.
 on:
   push:
     branches: [main]
-    paths-ignore: ["**.md", "Docs/**"]
+    paths-ignore: ["**.md", "Docs/**", "Tools/Icon/**", ".github/workflows/workshop.yml"]
   workflow_dispatch:
     inputs:
-      tour:
-        description: Photograph every screen on every platform
+      pad:
+        description: Play it on an iPad too
         type: boolean
-        default: false
+        default: true
 
 concurrency:
   group: check-${{ github.ref }}
@@ -18,52 +20,26 @@ concurrency:
 permissions:
   contents: read
 
-env:
-  HOMEBREW_NO_AUTO_UPDATE: 1
-  HOMEBREW_NO_INSTALL_CLEANUP: 1
-
 jobs:
-  package:
-    name: CinemaKit tests
-    runs-on: xcode-27
-    timeout-minutes: 40
-    defaults:
-      run:
-        working-directory: Packages/CinemaKit
+  check:
+    name: Test and play
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+      PHASES: package ios play-small ${{ inputs.pad && 'play-pad' || '' }}
+      # One round: a failure is reported, not waited on.
+      ROUND: 30
     steps:
       - uses: actions/checkout@v5
-      - run: swift build -c release --build-tests
-      - run: swift test -c release --skip-build
-
-  app:
-    name: Play it on ${{ matrix.device }}
-    runs-on: xcode-27
-    timeout-minutes: 75
-    strategy:
-      fail-fast: false
-      matrix:
-        device: [iPhone 17e, iPad Pro 11-inch (M5)]
-    steps:
-      - uses: actions/checkout@v5
-      - name: Project
-        run: brew install --quiet xcodegen && xcodegen generate
-      - name: Build
-        run: |
-          set -o pipefail
-          xcodebuild build-for-testing -project RollCredits.xcodeproj -scheme RollCredits -destination "platform=iOS Simulator,name=${{ matrix.device }}" \
-            -derivedDataPath build CODE_SIGNING_ALLOWED=NO | xcbeautify --quieter --renderer github-actions
-      - name: Play
-        run: |
-          set -o pipefail
-          xcodebuild test-without-building -project RollCredits.xcodeproj -scheme RollCredits -destination "platform=iOS Simulator,name=${{ matrix.device }}" \
-            -derivedDataPath build -resultBundlePath play.xcresult | xcbeautify --renderer github-actions
-      - name: Pictures
-        if: always()
-        run: xcrun xcresulttool export attachments --path play.xcresult --output-path pictures || true
+      - run: Tools/ci/prepare.sh
+      - run: Tools/ci/round.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: play-${{ matrix.device }}
-          path: pictures
+          name: results
+          path: |
+            out/round-*
+            !out/**/*.xcresult
           retention-days: 7
-          if-no-files-found: ignore

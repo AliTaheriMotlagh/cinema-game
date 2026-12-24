@@ -118,7 +118,8 @@ extension StageRenderer {
         let exposed = p.camera.matteBox ? 0.6 : 1.5
         var flareUniforms = FlareUniforms(
             streak: isThroughLens ? Float(family.streak * 0.9) : 0, ghosts: isThroughLens ? Float(family.flare * exposed) : 0, threshold: 4,
-            aspect: Float(t.width) / Float(t.height))
+            aspect: Float(t.width) / Float(t.height)
+        )
         try pass("flare", to: t.flare, commands: commands) { encoder in
             encoder.setFragmentBytes(&flareUniforms, length: MemoryLayout<FlareUniforms>.stride, index: 0)
             encoder.setFragmentTexture(t.bloom[1], index: 0)
@@ -139,9 +140,11 @@ extension StageRenderer {
         let isThroughLens = p.frame.viewer == nil
         var u = LabUniforms()
         let balance = ColorScience.whiteBalance(
-            kelvin: isThroughLens ? camera.whiteBalance : 5000, tint: isThroughLens ? camera.tint : 0)
+            kelvin: isThroughLens ? camera.whiteBalance : 5000, tint: isThroughLens ? camera.tint : 0
+        )
         u.whiteBalance = simd_float4x4(columns: (
-            SIMD4(SIMD3<Float>(balance.columns.0), 0), SIMD4(SIMD3<Float>(balance.columns.1), 0), SIMD4(SIMD3<Float>(balance.columns.2), 0), SIMD4(0, 0, 0, 1)))
+            SIMD4(SIMD3<Float>(balance.columns.0), 0), SIMD4(SIMD3<Float>(balance.columns.1), 0), SIMD4(SIMD3<Float>(balance.columns.2), 0), SIMD4(0, 0, 0, 1)
+        ))
         u.lift = SIMD4(SIMD3<Float>(grade.lift), 0)
         u.gamma = SIMD4(SIMD3<Float>(grade.gamma), 0)
         u.gain = SIMD4(SIMD3<Float>(grade.gain), 0)
@@ -248,7 +251,8 @@ extension StageRenderer {
         for (i, texture) in [scopeTarget.log, scopeTarget.graded].enumerated() {
             blit.copy(
                 from: texture, sourceSlice: 0, sourceLevel: 0, sourceOrigin: MTLOrigin(), sourceSize: MTLSize(width: ScopeImage.width, height: height, depth: 1),
-                to: buffer, destinationOffset: i * bytes, destinationBytesPerRow: ScopeImage.width * 4, destinationBytesPerImage: bytes)
+                to: buffer, destinationOffset: i * bytes, destinationBytesPerRow: ScopeImage.width * 4, destinationBytesPerImage: bytes
+            )
         }
         blit.endEncoding()
         return buffer
@@ -261,7 +265,8 @@ extension StageRenderer {
         guard let commands = queue.makeCommandBuffer(), let blit = commands.makeBlitCommandEncoder() else { throw StageError.noGPU }
         blit.copy(
             from: source, sourceSlice: 0, sourceLevel: 0, sourceOrigin: MTLOrigin(), sourceSize: MTLSize(width: min(source.width, target.width - origin.x), height: min(source.height, target.height - origin.y), depth: 1),
-            to: target, destinationSlice: 0, destinationLevel: 0, destinationOrigin: origin)
+            to: target, destinationSlice: 0, destinationLevel: 0, destinationOrigin: origin
+        )
         blit.endEncoding()
         commands.commit()
         commands.waitUntilCompleted()
@@ -296,7 +301,8 @@ extension StageRenderer {
         guard let commands = queue.makeCommandBuffer(), let blit = commands.makeBlitCommandEncoder() else { throw StageError.noGPU }
         blit.copy(
             from: target, sourceSlice: 0, sourceLevel: 0, sourceOrigin: MTLOrigin(), sourceSize: MTLSize(width: width, height: height, depth: 1),
-            to: buffer, destinationOffset: 0, destinationBytesPerRow: width * 4, destinationBytesPerImage: width * height * 4)
+            to: buffer, destinationOffset: 0, destinationBytesPerRow: width * 4, destinationBytesPerImage: width * height * 4
+        )
         blit.endEncoding()
         commands.commit()
         commands.waitUntilCompleted()
@@ -306,7 +312,8 @@ extension StageRenderer {
         guard let provider = CGDataProvider(data: data as CFData), let space = CGColorSpace(name: CGColorSpace.sRGB),
               let image = CGImage(
                   width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: width * 4, space: space, bitmapInfo: info,
-                  provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
+                  provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent
+              )
         else { throw StageError.allocationFailed("picture") }
         return image
     }

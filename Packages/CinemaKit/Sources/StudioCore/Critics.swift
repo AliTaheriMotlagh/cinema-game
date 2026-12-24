@@ -34,7 +34,7 @@ public struct FilmReport: Codable, Hashable, Sendable {
 public enum Critics {
     /// How well someone suits a part, 0 to 1, from the needs of the part.
     public static func fit(_ member: CastMember, story: String, part: String) -> Double {
-        let (age, warmth, menace, stillness): (Int, Double, Double, Double) = switch (story, part) {
+        let (age, warmth, menace, stillness) = switch (story, part) {
         case ("reel", "a"): (60, 0.45, 0.6, 0.9)
         case ("reel", _): (34, 0.35, 0.7, 0.7)
         case ("inventory", "a"): (35, 0.5, 0.45, 0.9)
@@ -164,7 +164,7 @@ public enum Critics {
         let prizes = ["Direction": "Best Direction", "Camera": "Best Cinematography", "Light": "The Golden Gel for Lighting", "Editing": "Best Editing", "Sound": "Best Sound", "Colour": "Best Colour"]
         report.awards = crafts.filter { $0.score >= 88 }.compactMap { prizes[$0.name] }
         if report.score >= 85 { report.awards.insert("Best Short Film", at: 0) }
-        let reach: Double = switch film.campaign {
+        let reach = switch film.campaign {
         case .festival: 0.5 + Double(report.score) / 100
         case .internet: 0.6 + colour * 0.8
         case .cinemas: 0.4 + min(soundScore, framing) * 1.2

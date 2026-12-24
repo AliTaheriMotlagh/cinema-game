@@ -49,12 +49,12 @@ struct ColourWheel: View {
             }
             .frame(width: size, height: size).frame(maxWidth: .infinity, maxHeight: .infinity)
             #if !os(tvOS)
-                .contentShape(.rect)
-                .gesture(DragGesture(minimumDistance: 0).onChanged { touch in
-                    let x = touch.location.x - g.size.width / 2, y = touch.location.y - g.size.height / 2
-                    let hue = (atan2(y, x) * 180 / .pi + 360).truncatingRemainder(dividingBy: 360)
-                    colour = ColorScience.rgb(hue: hue, saturation: min(1, hypot(x, y) / r), value: max(hsv.value, darkest))
-                })
+            .contentShape(.rect)
+            .gesture(DragGesture(minimumDistance: 0).onChanged { touch in
+                let x = touch.location.x - g.size.width / 2, y = touch.location.y - g.size.height / 2
+                let hue = (atan2(y, x) * 180 / .pi + 360).truncatingRemainder(dividingBy: 360)
+                colour = ColorScience.rgb(hue: hue, saturation: min(1, hypot(x, y) / r), value: max(hsv.value, darkest))
+            })
             #endif
         }
         .aspectRatio(1, contentMode: .fit).frame(maxHeight: px(170))

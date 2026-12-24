@@ -37,7 +37,7 @@ final class ShaderLibrary {
             let options = MTLCompileOptions()
             options.languageVersion = .version3_0
             for name in Self.sources {
-                fromSource.append(try device.makeLibrary(source: Self.expand("\(name).metal"), options: options))
+                try fromSource.append(device.makeLibrary(source: Self.expand("\(name).metal"), options: options))
             }
         }
     }

@@ -134,7 +134,7 @@ public enum ColorScience {
         let c = value * saturation
         let x = c * (1 - abs(h.truncatingRemainder(dividingBy: 2) - 1))
         let m = value - c
-        let rgb: RGB = switch Int(h) {
+        let rgb = switch Int(h) {
         case 0: RGB(c, x, 0)
         case 1: RGB(x, c, 0)
         case 2: RGB(0, c, x)

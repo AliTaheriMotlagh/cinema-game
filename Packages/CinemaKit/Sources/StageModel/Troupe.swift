@@ -62,7 +62,8 @@ public final class Troupe: Sendable {
         let look = look(track, time: time, heads: heads, own: own, seed: seed, walking: place.stride)
         return rig.pose(
             blends: blends, library: library, position: place.position, facing: place.facing, look: look,
-            morphs: track.face(at: time, seed: seed))
+            morphs: track.face(at: time, seed: seed)
+        )
     }
 
     private func look(
@@ -130,6 +131,7 @@ public extension Landmarks {
         let right = camera.orientation.act(SIMD3<Float>(1, 0, 0))
         return FrameSubject(
             headTop: top.frame, chin: chin.frame, eyes: eyes.frame, feet: feet,
-            gaze: Double(simd_dot(facing, right)), distance: eyes.depth)
+            gaze: Double(simd_dot(facing, right)), distance: eyes.depth
+        )
     }
 }

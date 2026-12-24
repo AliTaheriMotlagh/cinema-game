@@ -89,7 +89,7 @@ public final class StageBench {
     }
 
     public func call(_ work: SceneWork) throws -> CrewCall {
-        CrewCall(troupe: try troupe(work.state.actors.map(\.cast)), manifest: try content.manifest(work.state.set))
+        try CrewCall(troupe: troupe(work.state.actors.map(\.cast)), manifest: content.manifest(work.state.set))
     }
 
     /// A scene with its first cast, rehearsed and ready to play.

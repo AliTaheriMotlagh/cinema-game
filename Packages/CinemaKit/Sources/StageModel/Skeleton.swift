@@ -72,7 +72,8 @@ public final class ClipLibrary: Sendable {
     public convenience init(folder: URL) throws {
         try self.init(
             index: Data(contentsOf: folder.appending(path: "clips.json")),
-            data: Data(contentsOf: folder.appending(path: "clips.bin"), options: .mappedIfSafe))
+            data: Data(contentsOf: folder.appending(path: "clips.bin"), options: .mappedIfSafe)
+        )
     }
 
     public func duration(_ name: String) -> Double {
@@ -291,7 +292,8 @@ public final class ActorRig: Sendable {
             mouth: base + turn.act(SIMD3(0, 0.025, 0.1)), nose: base + turn.act(SIMD3(0, 0.07, 0.115)),
             chest: pose.positions[chest], hips: pose.positions[pelvis],
             feet: (pose.positions[leftFoot] + pose.positions[rightFoot]) / 2 - SIMD3(0, 0.09, 0),
-            facing: simd_normalize(turn.act(SIMD3(0, 0, 1))), leftHand: pose.positions[leftHand], rightHand: pose.positions[rightHand])
+            facing: simd_normalize(turn.act(SIMD3(0, 0, 1))), leftHand: pose.positions[leftHand], rightHand: pose.positions[rightHand]
+        )
     }
 }
 

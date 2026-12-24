@@ -74,13 +74,13 @@ import Testing
         }
         // The timeline has no holes: title, every scene, credits, end.
         #expect(film.moment(at: 0) == .title(0) && film.moment(at: film.length + 1) == .end)
-        for (i, _) in film.scenes.enumerated() {
+        for i in film.scenes.indices {
             guard case let .scene(index, _, _, isCut) = film.moment(at: film.start(ofScene: i) + 0.001) else { Issue.record("Scene \(i) is missing"); continue }
             #expect(index == i && isCut)
         }
         let report = try bench.judge(film)
         #expect(report.score >= 65, "\(id): \(report.crafts.map { "\($0.name) \($0.score)" })")
-        #expect(report.crafts.first { $0.name == "Camera" }!.score >= 75)
+        #expect(try #require(report.crafts.first { $0.name == "Camera" }?.score) >= 75)
         #expect(report.reviews.count == 3 && report.reviews.allSatisfy { (1 ... 5).contains($0.stars) })
         let saved = try JSONDecoder().decode(FilmProject.self, from: JSONEncoder().encode(film))
         #expect(saved == film)
@@ -132,12 +132,12 @@ import Testing
     }
 
     @Test("A role is earned only when all its lessons are passed")
-    func earned() {
+    func earned() throws {
         var p = Progress()
         let lessons = Lesson.lessons(for: "gaffer")
         for l in lessons.dropLast() { p.record(l.id, score: 90) }
         #expect(!p.hasEarned("gaffer"))
-        p.record(lessons.last!.id, score: 60)
+        try p.record(#require(lessons.last?.id), score: 60)
         #expect(p.hasEarned("gaffer") && p.earned == ["gaffer"] && p.next != nil)
     }
 

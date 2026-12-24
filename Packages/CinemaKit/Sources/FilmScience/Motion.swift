@@ -98,7 +98,7 @@ public struct SunModel: Codable, Hashable, Sendable {
     /// Light from the blue sky on level ground, in lux.
     public static func skyIlluminance(altitude: Double) -> Double {
         if altitude < 0 { return 400 * pow(10, altitude / 3) }
-        return 800 + 15_500 * sin(altitude * .pi / 180).squareRoot()
+        return 800 + 15500 * sin(altitude * .pi / 180).squareRoot()
     }
 
     public static func sunKelvin(altitude: Double) -> Double {

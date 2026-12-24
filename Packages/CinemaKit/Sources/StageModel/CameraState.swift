@@ -269,13 +269,15 @@ public struct CameraState: Codable, Hashable, Sendable {
 
     public var depthOfField: (near: Double, far: Double) {
         Optics.depthOfField(
-            focalLength: focalLength, stop: exposure.tStop, focus: focusDistance, acceptableBlur: format.acceptableBlur)
+            focalLength: focalLength, stop: exposure.tStop, focus: focusDistance, acceptableBlur: format.acceptableBlur
+        )
     }
 
     /// Blur of a point at `distance`, as a multiple of what the eye accepts as sharp. Below 1 is in focus.
     public func softness(at distance: Double) -> Double {
         Optics.blurDiameter(
-            focalLength: focalLength, stop: exposure.tStop, focus: focusDistance, distance: distance)
+            focalLength: focalLength, stop: exposure.tStop, focus: focusDistance, distance: distance
+        )
             / format.acceptableBlur
     }
 }

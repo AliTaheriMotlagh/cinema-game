@@ -66,10 +66,10 @@ public struct Vault: Sendable {
 
     public static func standard() -> Vault {
         #if os(tvOS)
-            // An Apple TV app has no folder of its own that is never emptied. The career is small enough to keep twice.
-            let place = FileManager.SearchPathDirectory.cachesDirectory, copyName: String? = "progress"
+        // An Apple TV app has no folder of its own that is never emptied. The career is small enough to keep twice.
+        let place = FileManager.SearchPathDirectory.cachesDirectory, copyName: String? = "progress"
         #else
-            let place = FileManager.SearchPathDirectory.applicationSupportDirectory, copyName: String? = nil
+        let place = FileManager.SearchPathDirectory.applicationSupportDirectory, copyName: String? = nil
         #endif
         let base = FileManager.default.urls(for: place, in: .userDomainMask).first ?? FileManager.default.temporaryDirectory
         return Vault(folder: base.appending(path: "RollCredits", directoryHint: .isDirectory), copyName: copyName)

@@ -23,7 +23,7 @@ private struct Desk<Side: View>: View {
             JobBar(title: title) { player?.stop(); leave($0) } middle: {
                 MonitorButton(symbol: player?.isPlaying == true ? "pause.fill" : "play.fill", label: player?.isPlaying == true ? "Pause" : "Play") {
                     guard let player else { return }
-                    player.isPlaying ? player.pause() : player.play()
+                    if player.isPlaying { player.pause() } else { player.play() }
                 }
                 .accessibilityIdentifier("play")
                 if player?.isPreparing == true { ProgressView().tint(.white).accessibilityLabel("Mixing") }

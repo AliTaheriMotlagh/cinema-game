@@ -51,7 +51,7 @@ import Testing
     }
 
     @Test("Board notes name each demand and every extra check")
-    func board() throws {
+    func board() {
         for lesson in Curriculum.all {
             guard case let .board(board) = lesson.activity else { continue }
             let solved = Review.board(board, board.solution, checks: 1, helps: 0)

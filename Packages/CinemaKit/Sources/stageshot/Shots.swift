@@ -23,7 +23,8 @@ struct Shot {
                     FilmLight(id: "key", name: "Key", fixture: "softbox", position: SIMD3(-1.6, 2.2, 1.5), target: SIMD3(0, 1.6, 0), dimmer: 0.12, kelvin: 4300),
                     FilmLight(id: "back", name: "Back", fixture: "fresnel650", position: SIMD3(1.4, 2.5, -1.6), target: SIMD3(0, 1.6, 0), dimmer: 0.1),
                 ],
-                actors: [ActorState(id: "a", cast: "theo", position: .zero, facing: 0.1)], atmosphere: Atmosphere(hour: 23, haze: 0)))
+                actors: [ActorState(id: "a", cast: "theo", position: .zero, facing: 0.1)], atmosphere: Atmosphere(hour: 23, haze: 0)
+            ))
         },
         "face": {
             var camera = CameraState(position: SIMD3(0.15, 1.68, 1.0), focalLength: 65, exposure: ExposureSettings(tStop: 4), whiteBalance: 5600, aspect: .wide)
@@ -36,8 +37,9 @@ struct Shot {
                     FilmLight(id: "fill", name: "Fill", fixture: "book", position: SIMD3(1.8, 1.7, 1.6), target: SIMD3(0, 1.6, 0), dimmer: 0.03, kelvin: 5600),
                     FilmLight(id: "back", name: "Back", fixture: "fresnel650", position: SIMD3(1.4, 2.5, -1.6), target: SIMD3(0, 1.6, 0), dimmer: 0.1),
                 ],
-                actors: [ActorState(id: "a", cast: "theo", position: .zero, facing: 0.1)], atmosphere: Atmosphere(hour: 23, haze: 0))
-                , grade: Grade(look: "neutral"))
+                actors: [ActorState(id: "a", cast: "theo", position: .zero, facing: 0.1)], atmosphere: Atmosphere(hour: 23, haze: 0)
+            ),
+            grade: Grade(look: "neutral"))
         },
         "body": {
             var camera = CameraState(position: SIMD3(0.4, 1.3, 4.6), focalLength: 40, exposure: ExposureSettings(tStop: 2.8), whiteBalance: 5000, aspect: .academy)
@@ -49,8 +51,9 @@ struct Shot {
                     FilmLight(id: "key", name: "Key", fixture: "softbox", position: SIMD3(-2, 2.6, 2.4), target: SIMD3(0, 1.2, 0), dimmer: 0.3, kelvin: 5600),
                     FilmLight(id: "back", name: "Back", fixture: "daylight1200", position: SIMD3(2, 3, -2.4), target: SIMD3(0, 1.4, 0), dimmer: 0.06),
                 ],
-                actors: [ActorState(id: "a", cast: "theo", position: .zero, facing: 0.3)], atmosphere: Atmosphere(hour: 23, haze: 0.2))
-                , grade: Grade(look: "neutral"))
+                actors: [ActorState(id: "a", cast: "theo", position: .zero, facing: 0.3)], atmosphere: Atmosphere(hour: 23, haze: 0.2)
+            ),
+            grade: Grade(look: "neutral"))
         },
         "office": {
             var camera = CameraState(position: SIMD3(0.2, 1.5, 4.6), family: .modern, focalLength: 32, exposure: ExposureSettings(tStop: 2.8, exposureIndex: 800, neutralDensity: 0), whiteBalance: 3400, aspect: .scope)
@@ -93,15 +96,15 @@ struct Shot {
             camera.aim(at: SIMD3(0.2, 1.5, -3))
             camera.focusDistance = 6.5
             return Shot(state: StageState(set: "desert", camera: camera, lights: [],
-                actors: [ActorState(id: "a", cast: "ruth", position: SIMD3(0.7, 0, 0.5), facing: -0.3), ActorState(id: "b", cast: "otis", position: SIMD3(-0.9, 0, 0.2), facing: 0.7)],
-                atmosphere: Atmosphere(hour: 17.4, cloud: 0.3, haze: 0.15)), grade: Grade(look: "meadow"))
+                                          actors: [ActorState(id: "a", cast: "ruth", position: SIMD3(0.7, 0, 0.5), facing: -0.3), ActorState(id: "b", cast: "otis", position: SIMD3(-0.9, 0, 0.2), facing: 0.7)],
+                                          atmosphere: Atmosphere(hour: 17.4, cloud: 0.3, haze: 0.15)), grade: Grade(look: "meadow"))
         },
         "stage": {
             var camera = CameraState(position: SIMD3(0.5, 1.6, 6), family: .modern, focalLength: 28, exposure: ExposureSettings(tStop: 2.8, exposureIndex: 800, neutralDensity: 0), whiteBalance: 4800, aspect: .wide)
             camera.aim(at: SIMD3(0, 1.6, 0))
             camera.focusDistance = 5.5
             return Shot(state: StageState(set: "stage", camera: camera, lights: [],
-                actors: [ActorState(id: "a", cast: "julian", position: SIMD3(0, 0, 0.6), facing: 0)], atmosphere: Atmosphere(hour: 12, haze: 0)), grade: Grade(look: "neutral"))
+                                          actors: [ActorState(id: "a", cast: "julian", position: SIMD3(0, 0, 0.6), facing: 0)], atmosphere: Atmosphere(hour: 12, haze: 0)), grade: Grade(look: "neutral"))
         },
         // Clean background plates for the compositing lessons: no actors, deep focus.
         "plate_desert": {
@@ -115,8 +118,8 @@ struct Shot {
             camera.aim(at: SIMD3(0, 1.8, -4))
             camera.focusDistance = 7
             return Shot(state: StageState(set: "alley", camera: camera, lights: [
-                    FilmLight(id: "moonlight", name: "Moon", fixture: "daylight4k", position: SIMD3(1.5, 9, 6), target: SIMD3(0, 0, -4), dimmer: 0.05),
-                ], actors: [], atmosphere: Atmosphere(hour: 23, haze: 0.4, wetness: 0.9)), grade: Grade(look: "neutral"))
+                FilmLight(id: "moonlight", name: "Moon", fixture: "daylight4k", position: SIMD3(1.5, 9, 6), target: SIMD3(0, 0, -4), dimmer: 0.05),
+            ], actors: [], atmosphere: Atmosphere(hour: 23, haze: 0.4, wetness: 0.9)), grade: Grade(look: "neutral"))
         },
     ]
 }

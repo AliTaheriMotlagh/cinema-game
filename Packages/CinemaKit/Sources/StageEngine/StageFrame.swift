@@ -17,14 +17,18 @@ public struct RenderQuality: Hashable, Sendable {
     public var hasReflections: Bool
 
     public static let light = RenderQuality(
-        maxHeight: 540, shadowSize: 768, shadowTaps: 8, focusTaps: 32, hazeSteps: 8, hasReflections: false)
+        maxHeight: 540, shadowSize: 768, shadowTaps: 8, focusTaps: 32, hazeSteps: 8, hasReflections: false
+    )
     public static let balanced = RenderQuality(
-        maxHeight: 720, shadowSize: 1024, shadowTaps: 12, focusTaps: 48, hazeSteps: 12, hasReflections: true)
+        maxHeight: 720, shadowSize: 1024, shadowTaps: 12, focusTaps: 48, hazeSteps: 12, hasReflections: true
+    )
     public static let fine = RenderQuality(
-        maxHeight: 900, shadowSize: 1024, shadowTaps: 16, focusTaps: 72, hazeSteps: 16, hasReflections: true)
+        maxHeight: 900, shadowSize: 1024, shadowTaps: 16, focusTaps: 72, hazeSteps: 16, hasReflections: true
+    )
     /// For finished films and stills, where time does not matter.
     public static let master = RenderQuality(
-        maxHeight: 2160, shadowSize: 1536, shadowTaps: 16, focusTaps: 72, hazeSteps: 20, hasReflections: true)
+        maxHeight: 2160, shadowSize: 1536, shadowTaps: 16, focusTaps: 72, hazeSteps: 20, hasReflections: true
+    )
 
     /// A sensible starting point; the renderer lowers its resolution if frames take too long.
     public static func suggested(for device: MTLDevice) -> RenderQuality {

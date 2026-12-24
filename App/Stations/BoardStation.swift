@@ -143,7 +143,7 @@ struct BoardStation: View {
     private func cell(_ card: BoardLesson.Card) -> some View {
         Button { tap(card.id) } label: { BoardCard(card: card, unit: board.unit, isPicked: picked == card.id).frame(height: cardHeight) }
             .buttonStyle(Press()).opacity(drag?.id == card.id ? 0.25 : 1)
-        #if !os(tvOS)
+            #if !os(tvOS)
             .simultaneousGesture(DragGesture(minimumDistance: 7, coordinateSpace: .named(Self.space)).onChanged { g in
                 if drag == nil { Haptics.click(); picked = nil }
                 drag = (card.id, g.location)
@@ -151,7 +151,7 @@ struct BoardStation: View {
                 drag = nil
                 drop(card.id, at: g.location)
             })
-        #endif
+            #endif
             .accessibilityLabel("\(card.title). \(card.detail)\(board.unit.isEmpty ? "" : ". \(card.size.formatted()) \(board.unit)")").accessibilityAddTraits(picked == card.id ? .isSelected : []).accessibilityIdentifier("card.\(card.id)")
             .accessibilityActions { ForEach(board.slots) { slot in Button("Move to \(slot.title)") { put(card.id, in: slot.id, at: placed[slot.id]?.count ?? 0) } } }
     }

@@ -63,7 +63,7 @@ struct CameraJob: View {
             JobBar(title: "Camera") { leave($0) } middle: {
                 if !isTight { if phase != .rolling { TakeInfo() } } else if phase == .framing { AngleRow(angle: $angle, angles: AutoCrew.Angle.allCases) }
             }
-                .disabled(phase == .slate || phase == .rolling)
+            .disabled(phase == .slate || phase == .rolling)
         } leading: {
             VStack { Spacer(); if phase != .watching { WalkControl() } }
         } trailing: {

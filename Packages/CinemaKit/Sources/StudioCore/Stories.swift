@@ -92,7 +92,8 @@ public struct Story: Codable, Hashable, Identifiable, Sendable {
             l("a", "It is a very quiet wall.", .amused), p("b", 0.7, .suspicious),
             l("b", "Reel five was never in the fire.", .determined),
             l("a", "No. It was in my coat.", .sad),
-        ])
+        ]
+    )
     static let reelAlley = ScriptScene(
         id: "reel2", set: "alley", heading: "EXT. ALLEY BEHIND THE CINEMA — NIGHT", action: "After rain. VERA waits by the shutter. HARLAN comes out of the dark and into the lamp.",
         hour: 23.5, mood: .tense, marks: ["a": "deep", "b": "shutter"], beats: [
@@ -100,7 +101,8 @@ public struct Story: Codable, Hashable, Identifiable, Sendable {
             l("b", "You came. I had money on it.", .neutral),
             l("a", "Forty years I showed people endings. I never once stayed to watch.", .sad), p("a", 0.5, .sad),
             l("b", "Then watch this one.", .tender),
-        ])
+        ]
+    )
     static let inventoryRoom = ScriptScene(
         id: "inventory1", set: "living", heading: "INT. MOTHER’S APARTMENT — MORNING", action: "Boxes, half filled. NELL reads from a list. DANNY picks up nothing.",
         hour: 10, mood: .day, marks: ["a": "sofa", "b": "chair"], beats: [
@@ -110,7 +112,8 @@ public struct Story: Codable, Hashable, Identifiable, Sendable {
             l("b", "Is the tape on the list? Her voice, on the machine?", .tender), p("a", 1.0, .sad),
             l("a", "I erased it. I thought it was full.", .sad),
             l("b", "It was full.", .tender),
-        ])
+        ]
+    )
     static let saltDay = ScriptScene(
         id: "salt1", set: "desert", heading: "EXT. SALT ROAD — AFTERNOON", action: "Heat. A car under a tarpaulin. JUNE has the keys in her fist. COLE has his hands where she can see them.",
         hour: 15.5, mood: .day, marks: ["a": "car", "b": "open"], beats: [
@@ -119,7 +122,8 @@ public struct Story: Codable, Hashable, Identifiable, Sendable {
             l("b", "Lucky for you. I fix cars.", .warm),
             l("a", "Lucky for you, you say. There is no garage for forty kilometres.", .determined), p("b", 0.7, .nervous),
             l("b", "Then who covered it?", .suspicious),
-        ])
+        ]
+    )
     static let saltDusk = ScriptScene(
         id: "salt2", set: "desert", heading: "EXT. SALT ROAD — DUSK", action: "The fire is lit. Neither of them has moved the tarpaulin.",
         hour: 18.1, mood: .warm, marks: ["a": "fire", "b": "open"], beats: [
@@ -127,7 +131,8 @@ public struct Story: Codable, Hashable, Identifiable, Sendable {
             l("b", "You never asked how I got here without a car.", .neutral), p("a", 1.1, .afraid),
             l("a", "Sit down, Cole. It is a long story.", .determined),
             l("b", "We have until morning.", .tender),
-        ])
+        ]
+    )
 }
 
 public extension ScriptScene {

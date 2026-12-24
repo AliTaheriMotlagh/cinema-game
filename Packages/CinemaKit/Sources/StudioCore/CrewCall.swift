@@ -32,7 +32,8 @@ public struct CrewCall: Sendable {
     /// Plays the script. Recorded lines set their own length.
     public func rehearse(_ work: SceneWork, recordings: [Int: PerformanceBuilder.Recording] = [:]) -> Performance {
         let builder = PerformanceBuilder(
-            actors: work.state.actors, isFemale: Dictionary(CastMember.all.map { ($0.id, $0.isFemale) }, uniquingKeysWith: { a, _ in a }), recordings: recordings, intensity: Float(work.intensity))
+            actors: work.state.actors, isFemale: Dictionary(CastMember.all.map { ($0.id, $0.isFemale) }, uniquingKeysWith: { a, _ in a }), recordings: recordings, intensity: Float(work.intensity)
+        )
         return builder.build(work.script.cues(manifest: manifest))
     }
 

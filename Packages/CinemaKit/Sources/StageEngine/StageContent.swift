@@ -45,7 +45,8 @@ public final class StageContent {
             try Limbo.build(content: self)
         } else {
             try SetAsset(
-                manifest: manifest(id), data: Data(contentsOf: folder.appending(path: "sets/\(id).bin"), options: .mappedIfSafe), content: self)
+                manifest: manifest(id), data: Data(contentsOf: folder.appending(path: "sets/\(id).bin"), options: .mappedIfSafe), content: self
+            )
         }
         // One set is on stage at a time; let go of the last one so small devices keep memory free.
         let kept = Set(asset.textureNames).union(actors.values.flatMap(\.textureNames))
@@ -142,7 +143,8 @@ public final class SetAsset {
             }
             return try (
                 content.buffer(.init(rebasing: bytes[0 ..< vertexBytes]), label: "\(id) vertices"),
-                content.buffer(.init(rebasing: bytes[vertexBytes ..< vertexBytes + indexBytes]), label: "\(id) indices"), surfels, hits)
+                content.buffer(.init(rebasing: bytes[vertexBytes ..< vertexBytes + indexBytes]), label: "\(id) indices"), surfels, hits
+            )
         }
         var names: [String] = []
         materials = try manifest.materials.map { m in
@@ -166,13 +168,15 @@ public final class SetAsset {
             let base = try load(m.base, MAP_BASE), normal = try load(m.normal, MAP_NORMAL), surface = try load(m.surface, MAP_SURFACE)
             return SurfaceMaterial(
                 uniforms: u, base: base, normal: normal, surface: surface, isDoubleSided: m.doubleSided ?? false,
-                isAlphaTested: (m.cutoff ?? 0) > 0, isGlass: m.model == "glass", paint: m.paint, practical: m.practical)
+                isAlphaTested: (m.cutoff ?? 0) > 0, isGlass: m.model == "glass", paint: m.paint, practical: m.practical
+            )
         }
         textureNames = names
         transforms = manifest.instances.map { instance in
             let t = instance.transform
             return simd_float4x4(columns: (
-                SIMD4(t[0], t[1], t[2], t[3]), SIMD4(t[4], t[5], t[6], t[7]), SIMD4(t[8], t[9], t[10], t[11]), SIMD4(t[12], t[13], t[14], t[15])))
+                SIMD4(t[0], t[1], t[2], t[3]), SIMD4(t[4], t[5], t[6], t[7]), SIMD4(t[8], t[9], t[10], t[11]), SIMD4(t[12], t[13], t[14], t[15])
+            ))
         }
     }
 }
@@ -195,7 +199,8 @@ public enum Limbo {
             meshes: [.init(material: 0, vertexStart: 0, indexStart: 0, indexCount: floor.indices.count, low: SIMD3(-r, 0, -r), high: SIMD3(r, 0, r))],
             instances: [.init(mesh: 0, transform: identity, item: "floor")],
             marks: [Mark(id: "centre", label: "Centre", position: .zero, facing: 0)], practicals: [],
-            vertexCount: floor.vertices.count, indexCount: floor.indices.count)
+            vertexCount: floor.vertices.count, indexCount: floor.indices.count
+        )
         let data = floor.vertices.withUnsafeBytes { Data($0) } + floor.indices.withUnsafeBytes { Data($0) }
         return try SetAsset(manifest: manifest, data: data, content: content)
     }
@@ -221,7 +226,8 @@ final class ActorAsset {
             let shapes = bytes[(vertexBytes + indexBytes)...].withMemoryRebound(to: Float16.self) { $0.map { Float($0) } }
             return try (
                 content.buffer(.init(rebasing: bytes[0 ..< vertexBytes]), label: "\(id) body"),
-                content.buffer(.init(rebasing: bytes[vertexBytes ..< vertexBytes + indexBytes]), label: "\(id) indices"), shapes)
+                content.buffer(.init(rebasing: bytes[vertexBytes ..< vertexBytes + indexBytes]), label: "\(id) indices"), shapes
+            )
         }
         var names: [String] = []
         materials = try manifest.submeshes.map { part in

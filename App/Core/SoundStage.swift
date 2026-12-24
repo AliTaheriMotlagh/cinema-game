@@ -40,7 +40,7 @@ final class SoundStage {
     }
 
     private func buffer(_ audio: Audio) -> AVAudioPCMBuffer? {
-        guard audio.count > 0, let b = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(audio.count)), let channels = b.floatChannelData else { return nil }
+        guard !audio.left.isEmpty, let b = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(audio.count)), let channels = b.floatChannelData else { return nil }
         b.frameLength = AVAudioFrameCount(audio.count)
         audio.left.withUnsafeBufferPointer { channels[0].update(from: $0.baseAddress!, count: audio.count) }
         audio.right.withUnsafeBufferPointer { channels[1].update(from: $0.baseAddress!, count: audio.count) }

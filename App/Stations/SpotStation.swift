@@ -141,7 +141,7 @@ struct SpotStation: View {
     private func choose(_ i: Int) {
         chosen.insert(i)
         last = i
-        now.options[i].isRight ? Haptics.success() : Haptics.failure()
+        if now.options[i].isRight { Haptics.success() } else { Haptics.failure() }
     }
 
     private func advance() {

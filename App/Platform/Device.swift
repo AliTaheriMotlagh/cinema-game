@@ -2,10 +2,12 @@ import SwiftUI
 
 #if canImport(UIKit)
 import UIKit
+
 typealias PlatformFont = UIFont
 typealias PlatformColor = UIColor
 #else
 import AppKit
+
 typealias PlatformFont = NSFont
 typealias PlatformColor = NSColor
 #endif
@@ -47,14 +49,9 @@ nonisolated enum Device {
 /// Points on a phone, scaled for the machine.
 nonisolated func px(_ points: CGFloat) -> CGFloat { points * Device.scale }
 
-/// The space a screen has. Measured once, at the root, so a screen that wants more than it has cannot fool itself.
-private nonisolated struct RoomKey: EnvironmentKey { static let defaultValue = CGSize(width: 844, height: 390) }
-/// Something is lying over the set, so its controls stay out of sight.
-private nonisolated struct CoverKey: EnvironmentKey { static let defaultValue = false }
-
 extension EnvironmentValues {
-    var room: CGSize { get { self[RoomKey.self] } set { self[RoomKey.self] = newValue } }
-    var isCovered: Bool { get { self[CoverKey.self] } set { self[CoverKey.self] = newValue } }
+    @Entry var room: CGSize = .init(width: 844, height: 390)
+    @Entry var isCovered: Bool = false
 }
 
 extension CGSize {

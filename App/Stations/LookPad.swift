@@ -26,9 +26,9 @@ struct LookPad: View {
                     Button("Pull out") { stage.push(-0.25) }
                 }
             }
-        #if os(macOS)
+            #if os(macOS)
             .onScroll { move in if isEnabled { stage.push(Float(move.height) * 0.012) } }
-        #endif
+            #endif
         #endif
     }
 

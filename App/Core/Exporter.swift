@@ -5,7 +5,7 @@ import FilmScience
 import Observation
 import Metal
 #if !os(tvOS)
-    import Photos
+import Photos
 #endif
 import SoundLab
 import StageEngine
@@ -188,7 +188,8 @@ final class Exporter {
     private static func sampleBuffer(_ audio: Audio, from: Int, count: Int) -> CMSampleBuffer? {
         var description = AudioStreamBasicDescription(
             mSampleRate: Audio.rate, mFormatID: kAudioFormatLinearPCM, mFormatFlags: kAudioFormatFlagIsFloat | kAudioFormatFlagIsPacked, mBytesPerPacket: 8, mFramesPerPacket: 1, mBytesPerFrame: 8,
-            mChannelsPerFrame: 2, mBitsPerChannel: 32, mReserved: 0)
+            mChannelsPerFrame: 2, mBitsPerChannel: 32, mReserved: 0
+        )
         var format: CMAudioFormatDescription?
         CMAudioFormatDescriptionCreate(allocator: nil, asbd: &description, layoutSize: 0, layout: nil, magicCookieSize: 0, magicCookie: nil, extensions: nil, formatDescriptionOut: &format)
         var samples = [Float](repeating: 0, count: count * 2)
@@ -203,27 +204,32 @@ final class Exporter {
         CMBlockBufferReplaceDataBytes(with: samples, blockBuffer: block, offsetIntoDestination: 0, dataLength: bytes)
         var out: CMSampleBuffer?
         CMAudioSampleBufferCreateReadyWithPacketDescriptions(
-            allocator: nil, dataBuffer: block, formatDescription: format, sampleCount: count, presentationTimeStamp: CMTime(value: CMTimeValue(from), timescale: CMTimeScale(Audio.rate)), packetDescriptions: nil, sampleBufferOut: &out)
+            allocator: nil, dataBuffer: block, formatDescription: format, sampleCount: count, presentationTimeStamp: CMTime(value: CMTimeValue(from), timescale: CMTimeScale(Audio.rate)), packetDescriptions: nil, sampleBufferOut: &out
+        )
         return out
     }
 
     /// A television has no photo library to save to.
     static let canSaveToPhotos: Bool = {
         #if os(tvOS)
-            false
+        false
         #else
-            true
+        true
         #endif
     }()
 
     static func saveToPhotos(_ url: URL) async -> Bool {
         #if os(tvOS)
-            return false
+        return false
         #else
-            guard await PHPhotoLibrary.requestAuthorization(for: .addOnly) == .authorized else { return false }
-            return await withCheckedContinuation { done in
-                PHPhotoLibrary.shared().performChanges({ @Sendable in PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: url) }, completionHandler: { @Sendable ok, _ in done.resume(returning: ok) })
+        guard await PHPhotoLibrary.requestAuthorization(for: .addOnly) == .authorized else { return false }
+        return await withCheckedContinuation { done in
+            PHPhotoLibrary.shared().performChanges {
+                @Sendable in PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: url)
+            } completionHandler: {
+                @Sendable ok, _ in done.resume(returning: ok)
             }
+        }
         #endif
     }
 }
@@ -240,7 +246,8 @@ struct TitleCards {
         defer { CVPixelBufferUnlockBaseAddress(pixels, []) }
         let info = CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
         guard let context = CGContext(
-            data: CVPixelBufferGetBaseAddress(pixels), width: width, height: height, bitsPerComponent: 8, bytesPerRow: CVPixelBufferGetBytesPerRow(pixels), space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: info)
+            data: CVPixelBufferGetBaseAddress(pixels), width: width, height: height, bitsPerComponent: 8, bytesPerRow: CVPixelBufferGetBytesPerRow(pixels), space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: info
+        )
         else { return }
         context.setFillColor(CGColor(red: 0, green: 0, blue: 0, alpha: 1))
         context.fill(CGRect(x: 0, y: 0, width: width, height: height))

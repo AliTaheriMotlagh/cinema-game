@@ -117,7 +117,7 @@ struct Fader: View {
         }
     }
 
-    @ViewBuilder private var track: some View {
+    private var track: some View {
         #if os(tvOS)
         HStack(spacing: px(6)) {
             step(-1, "minus")

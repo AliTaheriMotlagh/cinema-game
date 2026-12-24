@@ -78,7 +78,8 @@ public enum Gaffer {
         let offset = SIMD3(Float(sin(round) * cos(up)), Float(sin(up)), Float(cos(round) * cos(up))) * Float(distance)
         var light = FilmLight(
             id: id, name: name, fixture: fixture, position: person.eyes + offset, target: person.eyes, kelvin: kelvin, beam: beam, diffusion: diffusion,
-            hasGrid: hasGrid)
+            hasGrid: hasGrid
+        )
         let reach = Double(simd_distance(light.facePosition, person.eyes))
         light.dimmer = min(1, max(0.002, lux(stops: stops, camera: camera) / max(light.illuminance(at: reach), 1e-3)))
         return light
@@ -261,14 +262,16 @@ public enum AutoCrew {
             let side: Double = cross > 0 ? -1 : 1
             var key = Gaffer.lamp(
                 "auto.key.\(id)", "Key \(id.uppercased())", "panel", on: person, azimuth: 42 * side, elevation: 32, distance: 1.9, stops: mood == .tense ? -0.4 : 0.1,
-                camera: camera, kelvin: kelvin, hasGrid: true)
+                camera: camera, kelvin: kelvin, hasGrid: true
+            )
             key.position = simd_clamp(key.position, manifest.low, manifest.high)
             key.aim(at: person.eyes)
             lights.append(key)
             if lights.count < 4 {
                 var back = Gaffer.lamp(
                     "auto.back.\(id)", "Back \(id.uppercased())", "fresnel650", on: person, azimuth: 150 * side, elevation: 56, distance: 2.2,
-                    stops: mood == .day ? -0.8 : -0.1, camera: camera, beam: 18)
+                    stops: mood == .day ? -0.8 : -0.1, camera: camera, beam: 18
+                )
                 back.position = simd_clamp(back.position, manifest.low, manifest.high)
                 back.aim(at: person.eyes)
                 lights.append(back)
@@ -276,7 +279,8 @@ public enum AutoCrew {
         }
         var fill = FilmLight(
             id: "auto.fill", name: "Fill", fixture: "book", position: simd_clamp(middle + front * 2.8 + SIMD3(0, 0.7, 0), manifest.low, manifest.high),
-            target: middle, kelvin: kelvin)
+            target: middle, kelvin: kelvin
+        )
         let reach = Double(simd_distance(fill.position, middle))
         fill.dimmer = min(1, Gaffer.lux(stops: ratio, camera: camera) / max(fill.illuminance(at: reach), 1e-3))
         lights.append(fill)

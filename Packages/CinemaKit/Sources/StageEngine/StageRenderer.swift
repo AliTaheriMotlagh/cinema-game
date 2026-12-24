@@ -317,14 +317,16 @@ public final class StageRenderer {
                     let perLight = withUnsafeBytes(of: &r.perLight) { Array($0.bindMemory(to: Float.self)) }
                     readings[id] = MeterResult(
                         direct: RGB(SIMD3(r.direct.x, r.direct.y, r.direct.z)), bounce: RGB(SIMD3(r.bounce.x, r.bounce.y, r.bounce.z)),
-                        perLight: Dictionary(zip(lightIDs, perLight.map(Double.init)), uniquingKeysWith: +))
+                        perLight: Dictionary(zip(lightIDs, perLight.map(Double.init)), uniquingKeysWith: +)
+                    )
                 }
             }
             var scope: ScopeImage?, adapted: Float?
             if let buffer = raw.scopes, height > 0 {
                 let size = ScopeImage.width * height * 4, base = buffer.contents().assumingMemoryBound(to: UInt8.self)
                 let image = ScopeImage(
-                    height: height, log: Array(UnsafeBufferPointer(start: base, count: size)), graded: Array(UnsafeBufferPointer(start: base + size, count: size)))
+                    height: height, log: Array(UnsafeBufferPointer(start: base, count: size)), graded: Array(UnsafeBufferPointer(start: base + size, count: size))
+                )
                 scope = image
                 if adapting { adapted = Self.adapt(exposure, to: image) }
             }
@@ -461,7 +463,8 @@ public final class StageRenderer {
         let prepared = Prepared(
             frame: frame, uniforms: u, uniformSlice: arena.upload(u), lights: arena.upload(plan.lights.isEmpty ? [LightUniforms()] : plan.lights),
             plan: plan, solid: solid, movers: movers, glass: glass, viewProjection: viewProjection, jitter: jitter, exposure: exposure,
-            exposureRatio: ratio, camera: camera, delta: delta, isMaster: isMaster)
+            exposureRatio: ratio, camera: camera, delta: delta, isMaster: isMaster
+        )
         previousViewProjection = steadyViewProjection
         previousExposure = exposure
         previousTime = time
@@ -518,7 +521,8 @@ public final class StageRenderer {
                 blit.copy(
                     from: zero, sourceOffset: 0, sourceBytesPerRow: t.width * 8, sourceBytesPerImage: t.width * t.height * 8,
                     sourceSize: MTLSize(width: t.width, height: t.height, depth: t.depth), to: t, destinationSlice: 0, destinationLevel: 0,
-                    destinationOrigin: MTLOrigin())
+                    destinationOrigin: MTLOrigin()
+                )
             }
         }
         blit.endEncoding()
@@ -549,7 +553,8 @@ public final class StageRenderer {
                 previous: set.vertices, previousOffset: mesh.vertexStart * MemoryLayout<StageVertex>.stride,
                 indices: set.indices, indexOffset: mesh.indexStart * 4, indexCount: mesh.indexCount, material: set.materials[mesh.material],
                 instances: buffer, instanceOffset: i * MemoryLayout<InstanceUniforms>.stride, low: low, high: high,
-                castsShadow: instance.castsShadow ?? true))
+                castsShadow: instance.castsShadow ?? true
+            ))
         }
         // Cut-out materials go last: they switch off the GPU's early depth test.
         return drawables.filter { !$0.material.isAlphaTested } + drawables.filter(\.material.isAlphaTested)
@@ -597,7 +602,8 @@ public final class StageRenderer {
                 solid.append(Drawable(
                     vertices: body.buffers[body.current], previous: body.buffers[body.previous], indices: body.asset.indices,
                     indexOffset: part.indexStart * 4, indexCount: part.indexCount, material: material, instances: slice.buffer,
-                    instanceOffset: slice.offset, low: low, high: high))
+                    instanceOffset: slice.offset, low: low, high: high
+                ))
             }
         }
         self.bodies = bodies
@@ -619,7 +625,8 @@ public final class StageRenderer {
                 list.append(Drawable(
                     vertices: part.vertices, previous: part.vertices, indices: part.indices, indexCount: part.indexCount, material: material,
                     instances: slice.buffer, instanceOffset: slice.offset, low: p - radius, high: p + radius,
-                    castsShadow: part.finish != .glow, owner: owner))
+                    castsShadow: part.finish != .glow, owner: owner
+                ))
             }
         }
         func stand(under position: SIMD3<Float>, id: String, owner: String) {
@@ -699,7 +706,7 @@ public final class StageRenderer {
         let key = hasher.finalize()
         if key != skyKey {
             skyKey = key
-            encoder.setComputePipelineState(try library.kernel("paintSky"))
+            try encoder.setComputePipelineState(library.kernel("paintSky"))
             encoder.setBytes(&skyUniforms, length: MemoryLayout<SkyUniforms>.stride, index: 0)
             encoder.setTexture(sky, index: 0)
             dispatch(encoder, width: sky.width, height: sky.height)
@@ -763,7 +770,7 @@ public final class StageRenderer {
         for tested in [false, true] {
             let group = items.filter { $0.material.isAlphaTested == tested }
             guard !group.isEmpty else { continue }
-            encoder.setRenderPipelineState(try library.shadow(alphaTested: tested))
+            try encoder.setRenderPipelineState(library.shadow(alphaTested: tested))
             for item in group {
                 encoder.setVertexBuffer(item.vertices, offset: item.vertexOffset, index: 0)
                 encoder.setVertexBuffer(item.instances, offset: item.instanceOffset, index: 2)
@@ -859,7 +866,7 @@ public final class StageRenderer {
         }
         guard let encoder = commands.makeComputeCommandEncoder() else { return }
         encoder.label = "blur reflections"
-        encoder.setComputePipelineState(try library.kernel("prefilterReflections"))
+        try encoder.setComputePipelineState(library.kernel("prefilterReflections"))
         encoder.setTexture(captured, index: 0)
         for (mip, views) in filteredViews.enumerated() {
             let size = 128 >> mip, r = Float(mip) / Float(STAGE_REFLECTION_MIPS - 1)
@@ -904,7 +911,7 @@ public final class StageRenderer {
         pass.depthAttachment.storeAction = .dontCare
         guard let encoder = commands.makeRenderCommandEncoder(descriptor: pass) else { return }
         encoder.label = "reflection face \(face)"
-        encoder.setRenderPipelineState(try library.screen("captureSkyFragment", format: .rgba16Float, depth: .depth32Float))
+        try encoder.setRenderPipelineState(library.screen("captureSkyFragment", format: .rgba16Float, depth: .depth32Float))
         encoder.setFragmentBuffer(slice.buffer, offset: slice.offset, index: 3)
         encoder.setFragmentTexture(sky, index: 7)
         encoder.setDepthStencilState(alwaysPass)
@@ -945,7 +952,7 @@ public final class StageRenderer {
             var v = variant
             v.alphaTested = item.material.isAlphaTested
             if v != bound {
-                encoder.setRenderPipelineState(try library.surface(v, colors: colors))
+                try encoder.setRenderPipelineState(library.surface(v, colors: colors))
                 bound = v
             }
             encoder.setCullMode(item.material.isDoubleSided || variant.glass ? .none : .back)
@@ -1079,7 +1086,7 @@ public final class StageRenderer {
         descriptor.colorAttachments[0].storeAction = .store
         guard let encoder = commands.makeRenderCommandEncoder(descriptor: descriptor) else { return }
         encoder.label = name
-        encoder.setRenderPipelineState(try library.screen(name, format: target.pixelFormat, blend: blend))
+        try encoder.setRenderPipelineState(library.screen(name, format: target.pixelFormat, blend: blend))
         encoder.setBlendColor(red: blendAmount, green: blendAmount, blue: blendAmount, alpha: blendAmount)
         configure(encoder)
         encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)

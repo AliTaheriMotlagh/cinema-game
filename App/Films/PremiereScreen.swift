@@ -204,7 +204,7 @@ private struct Papers: View {
         .onDisappear { exporter.cancel() }
     }
 
-    @ViewBuilder private var actions: some View {
+    private var actions: some View {
         VStack(alignment: .leading, spacing: px(12)) {
             Flow(spacing: px(10)) {
                 ActionButton(title: "Watch again", symbol: "play.fill", action: watch).accessibilityIdentifier("watchAgain")

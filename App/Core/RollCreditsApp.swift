@@ -21,7 +21,7 @@ struct RollCreditsApp: App {
             .cinema()
             .tint(.white)
             #if os(macOS)
-                .frame(minWidth: 900, minHeight: 540)
+            .frame(minWidth: 900, minHeight: 540)
             #endif
         }
         #if os(macOS)

@@ -26,7 +26,7 @@ final class Company {
         return made
     }
 
-    func call(_ work: SceneWork) throws -> CrewCall { CrewCall(troupe: try troupe(work.state.actors.map(\.cast)), manifest: try content.manifest(work.state.set)) }
+    func call(_ work: SceneWork) throws -> CrewCall { try CrewCall(troupe: troupe(work.state.actors.map(\.cast)), manifest: content.manifest(work.state.set)) }
 
     private func key(_ work: SceneWork) -> String { work.scene + work.state.actors.map { "\($0.id)\($0.cast)" }.joined() + "\(Int(work.intensity * 10))" }
 
@@ -43,7 +43,8 @@ final class Company {
             // Older actors speak lower and slower; big playing speeds up and lifts.
             let age = Double(member.playingAge.lowerBound + member.playingAge.upperBound) / 2
             let request = VoiceRequest(
-                id: index, text: text, isFemale: member.isFemale, part: part, pace: cue.emotion.pace * (1.06 - (age - 30) * 0.003), pitch: cue.emotion.pitch * (1.1 - (age - 24) * 0.0075))
+                id: index, text: text, isFemale: member.isFemale, part: part, pace: cue.emotion.pace * (1.06 - (age - 30) * 0.003), pitch: cue.emotion.pitch * (1.1 - (age - 24) * 0.0075)
+            )
             out[index] = await booth.record(request)
         }
         recordings[key] = out

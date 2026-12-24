@@ -333,7 +333,8 @@ public struct PerformanceBuilder: Sendable {
         var tracks: [String: ActorTrack] = [:]
         for actor in actors {
             var track = ActorTrack(
-                start: actor.position, facing: actor.facing, posture: actor.posture, isFemale: isFemale[actor.cast] ?? false)
+                start: actor.position, facing: actor.facing, posture: actor.posture, isFemale: isFemale[actor.cast] ?? false
+            )
             let opening = cues.first { $0.actor == actor.id }?.emotion ?? .neutral
             track.moods = [.init(time: 0, emotion: opening, strength: intensity * 0.7)]
             track.clips = [cue(at: 0, for: actor.id, opening, .idle, in: track)]
@@ -378,7 +379,8 @@ public struct PerformanceBuilder: Sendable {
                 let start = max(clock, track.moves.last?.end ?? 0)
                 let duration = max(0.7, distance / Self.speed(gait) + 0.35)
                 track.moves.append(.init(
-                    start: start, end: start + duration, from: from, to: mark.position, finalFacing: mark.facing, gait: gait))
+                    start: start, end: start + duration, from: from, to: mark.position, finalFacing: mark.facing, gait: gait
+                ))
                 track.posture = mark.posture
                 track.clips.append(cue(at: start + duration - 0.25, for: item.actor, item.emotion, .idle, in: track))
                 track.moods.append(.init(time: start, emotion: item.emotion, strength: intensity * 0.8))

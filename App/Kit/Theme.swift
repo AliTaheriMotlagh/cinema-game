@@ -158,12 +158,12 @@ struct Press: ButtonStyle {
                 .scaleEffect(configuration.isPressed ? 0.97 : isLit ? 1.05 : 1)
                 .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
                 .animation(.easeOut(duration: 0.15), value: isLit)
-            #if os(macOS)
+                #if os(macOS)
                 .onHover { isUnderPointer = $0 }
-            #endif
-            #if os(visionOS)
+                #endif
+                #if os(visionOS)
                 .hoverEffect(.highlight)
-            #endif
+                #endif
         }
     }
 }

@@ -106,12 +106,12 @@ publish "$out"
 # One more round when new code comes. "[again tour-small mac]" in a commit message repeats phases that had passed, and
 # "[enough]" sends the Mac home.
 before=$(git rev-parse HEAD)
-for _ in $(seq 1 60); do
+for _ in $([ "$ROUND" -lt 30 ] && seq 1 60); do
     git fetch -q origin main && [ "$(git rev-parse FETCH_HEAD)" != "$before" ] && break
     sleep 10
 done
 news=$(git log --format=%B "$before..FETCH_HEAD" 2> /dev/null)
-if [ "$(git rev-parse FETCH_HEAD)" != "$before" ] && [[ $news != *"[enough]"* ]] && [ "$ROUND" -lt 30 ]; then
+if [ "$ROUND" -lt 30 ] && [ "$(git rev-parse FETCH_HEAD)" != "$before" ] && [[ $news != *"[enough]"* ]]; then
     git reset -q --hard FETCH_HEAD
     for phase in $(echo "$news" | sed -n 's/.*\[again \([^]]*\)\].*/\1/p'); do rm -f "$state/$phase"; [[ " $PHASES " == *" $phase "* ]] || PHASES="$PHASES $phase"; done
     exec env ROUND=$((ROUND + 1)) PHASES="$PHASES" "$0"

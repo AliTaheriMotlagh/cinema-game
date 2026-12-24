@@ -316,13 +316,13 @@ struct GradeBall: View {
             }
             .frame(width: r * 2, height: r * 2).frame(maxWidth: .infinity, maxHeight: .infinity)
             #if !os(tvOS)
-                .contentShape(.rect)
-                .gesture(DragGesture(minimumDistance: 0).onChanged { touch in
-                    var v = SIMD2((touch.location.x - g.size.width / 2) / r, (touch.location.y - g.size.height / 2) / r)
-                    let length = simd_length(v)
-                    if length > 1 { v /= length }
-                    offset = RGB(simd_dot(v, Self.axes[0]), simd_dot(v, Self.axes[1]), simd_dot(v, Self.axes[2])) * Self.reach
-                })
+            .contentShape(.rect)
+            .gesture(DragGesture(minimumDistance: 0).onChanged { touch in
+                var v = SIMD2((touch.location.x - g.size.width / 2) / r, (touch.location.y - g.size.height / 2) / r)
+                let length = simd_length(v)
+                if length > 1 { v /= length }
+                offset = RGB(simd_dot(v, Self.axes[0]), simd_dot(v, Self.axes[1]), simd_dot(v, Self.axes[2])) * Self.reach
+            })
             #endif
         }
         .frame(height: px(112))

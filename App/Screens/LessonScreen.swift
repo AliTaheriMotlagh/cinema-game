@@ -50,7 +50,7 @@ struct LessonScreen: View {
     private func finish(_ take: Take) {
         hasEarnedCredit = game.finish(lesson, score: take.score)
         self.take = take
-        take.score >= Scoring.pass ? Haptics.success() : Haptics.failure()
+        if take.score >= Scoring.pass { Haptics.success() } else { Haptics.failure() }
     }
 
     private var role: Role { .named(lesson.role) }

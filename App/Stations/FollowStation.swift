@@ -123,7 +123,7 @@ struct FollowStation: View {
             made.onEnd = { wrap() }
             await made.prepare(hasMusic: false)
             guard !Task.isCancelled else { return }
-            floor.monitor.peaking = { if case .focus = follow.control { true } else { false } }()
+            floor.monitor.peaking = if case .focus = follow.control { true } else { false }
             self.hand = hand
             made.seek(0)
             player = made

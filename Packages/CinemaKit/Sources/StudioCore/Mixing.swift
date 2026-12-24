@@ -32,7 +32,8 @@ public extension Setup {
         }
         out.state.atmosphere = Atmosphere(
             hour: Self.mix(state.atmosphere.hour, other.state.atmosphere.hour, t), cloud: Self.mix(state.atmosphere.cloud, other.state.atmosphere.cloud, t),
-            haze: Self.mix(state.atmosphere.haze, other.state.atmosphere.haze, t), wetness: Self.mix(state.atmosphere.wetness, other.state.atmosphere.wetness, t))
+            haze: Self.mix(state.atmosphere.haze, other.state.atmosphere.haze, t), wetness: Self.mix(state.atmosphere.wetness, other.state.atmosphere.wetness, t)
+        )
         for group in Set(state.paint.keys).union(other.state.paint.keys) {
             let a = state.paint[group] ?? .one, b = other.state.paint[group] ?? .one
             out.state.paint[group] = a + (b - a) * t

@@ -63,14 +63,14 @@ struct SetPlan: View {
             let place: (SIMD3<Float>) -> CGPoint = { CGPoint(x: origin.x + CGFloat($0.x - low.x) * scale, y: origin.y + CGFloat($0.z - low.y) * scale) }
             Canvas { context, _ in draw(context, place: place, scale: scale, low: low, high: high) }
                 .contentShape(.rect)
-            #if !os(tvOS)
+                #if !os(tvOS)
                 .gesture(DragGesture(minimumDistance: 0).onChanged { g in
                     if held == nil { held = nearest(to: g.startLocation, place: place); if let held { selection = held; Haptics.click() } }
                     guard let held, abs(g.translation.width) + abs(g.translation.height) > 3 else { return }
                     let spot = SIMD2(Float((g.location.x - origin.x) / scale) + low.x, Float((g.location.y - origin.y) / scale) + low.y)
                     move(held, to: simd_clamp(spot, low, high))
                 }.onEnded { _ in held = nil })
-            #endif
+                #endif
         }
         .aspectRatio(CGFloat(span.x / span.y), contentMode: .fit)
         .background(Color(red: 0.07, green: 0.13, blue: 0.22), in: .rect(cornerRadius: 5))
@@ -149,7 +149,7 @@ struct SetPlan: View {
             context.fill(Path { $0.move(to: nose); $0.addLine(to: CGPoint(x: p.x + CGFloat(cos(actor.facing)) * 8, y: p.y - CGFloat(sin(actor.facing)) * 8)); $0.addLine(to: CGPoint(x: p.x - CGFloat(cos(actor.facing)) * 8, y: p.y + CGFloat(sin(actor.facing)) * 8)); $0.closeSubpath() }, with: .color(.white))
             context.fill(Path(ellipseIn: CGRect(x: p.x - 9, y: p.y - 9, width: 18, height: 18)), with: .color(.white))
             context.draw(Text(CastMember.named(actor.cast).name.prefix(1)).font(.gear(14)).foregroundStyle(Theme.black), at: p)
-            if isPicked && movesActors { context.stroke(Path(ellipseIn: CGRect(x: p.x - 13, y: p.y - 13, width: 26, height: 26)), with: .color(Theme.lamp), lineWidth: 2) }
+            if isPicked, movesActors { context.stroke(Path(ellipseIn: CGRect(x: p.x - 13, y: p.y - 13, width: 26, height: 26)), with: .color(Theme.lamp), lineWidth: 2) }
         }
     }
 }

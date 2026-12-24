@@ -174,10 +174,10 @@ struct ToolControl: View {
                 case .aspect: Choices(options: FrameAspect.allCases.map { ($0, $0.name) }, selection: $stage.setup.camera.aspect)
                 case .support: Choices(options: CameraSupport.allCases.map { ($0, $0.name) }, selection: $stage.setup.camera.support)
                 case .family: Choices(options: LensFamily.allCases.map { ($0, $0.name) }, selection: Binding(get: { stage.setup.camera.family }, set: { family in
-                    stage.setup.camera.family = family
-                    stage.setup.camera.focalLength = family.focalLengths.min { abs($0 - stage.setup.camera.focalLength) < abs($1 - stage.setup.camera.focalLength) } ?? 50
-                    stage.setup.camera.exposure.tStop = max(stage.setup.camera.exposure.tStop, family.widestStop)
-                }))
+                        stage.setup.camera.family = family
+                        stage.setup.camera.focalLength = family.focalLengths.min { abs($0 - stage.setup.camera.focalLength) < abs($1 - stage.setup.camera.focalLength) } ?? 50
+                        stage.setup.camera.exposure.tStop = max(stage.setup.camera.exposure.tStop, family.widestStop)
+                    }))
                 case .move: Text(Self.moveHelp).font(.label(14)).foregroundStyle(Theme.dim).multilineTextAlignment(.center).frame(minHeight: px(44))
                 default: EmptyView()
                 }

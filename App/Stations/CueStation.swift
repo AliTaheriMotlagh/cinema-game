@@ -172,7 +172,7 @@ struct CueStation: View {
         Task {
             for i in 0 ... 40 {
                 let t = Double(i) / 40
-                let puff: Double = 0.75 * sin(t * .pi) * (1 - t * 0.4)
+                let puff = 0.75 * sin(t * .pi) * (1 - t * 0.4)
                 floor.setup.state.atmosphere.haze = min(1, calm + puff)
                 try? await Task.sleep(for: .milliseconds(45))
             }

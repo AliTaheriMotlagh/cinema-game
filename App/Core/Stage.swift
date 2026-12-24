@@ -307,7 +307,8 @@ final class Stage {
         if viewer == nil {
             let size = view.bounds.size, picture = pictureFrame(in: size)
             frame.window = FrameWindow(
-                origin: SIMD2(Float(picture.minX / size.width), Float(picture.minY / size.height)), size: SIMD2(Float(picture.width / size.width), Float(picture.height / size.height)))
+                origin: SIMD2(Float(picture.minX / size.width), Float(picture.minY / size.height)), size: SIMD2(Float(picture.width / size.width), Float(picture.height / size.height))
+            )
         }
         guard let drawable = view.currentDrawable else { return }
         countFrame(at: now)

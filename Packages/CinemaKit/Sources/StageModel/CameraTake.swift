@@ -73,6 +73,7 @@ public struct CameraTake: Codable, Hashable, Sendable {
         let cameras = (0 ..< sampleCount).map { camera(at: Double($0) / Self.sampleRate) }
         return MoveAnalysis(
             positions: cameras.map { SIMD3<Double>($0.position) }, aims: cameras.map { SIMD3<Double>($0.forward) },
-            sampleRate: Self.sampleRate)
+            sampleRate: Self.sampleRate
+        )
     }
 }

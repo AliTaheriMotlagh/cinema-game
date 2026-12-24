@@ -165,7 +165,8 @@ public enum Metric: Hashable, Sendable {
         case let .angleFrom(reference, a):
             guard let p = r.people[a] else { return nil }
             return Coverage.angleBetween(
-                SIMD2(Double(camera.position.x), Double(camera.position.z)), SIMD2<Double>(reference), subject: SIMD2(Double(p.eyes.x), Double(p.eyes.z)))
+                SIMD2(Double(camera.position.x), Double(camera.position.z)), SIMD2<Double>(reference), subject: SIMD2(Double(p.eyes.x), Double(p.eyes.z))
+            )
         case let .sizeRatio(a, heads): return r.framed(a).map { 1 / $0.headHeight / heads }
         case let .inFrame(a): return r.framed(a).map { $0.isFramed ? 1 : 0 } ?? 0
         case let .flicker(mains):
@@ -230,7 +231,8 @@ public enum Metric: Hashable, Sendable {
         let cosine = simd_dot(simd_normalize(flat), simd_normalize(face))
         return (
             Double(acos(min(max(cosine, -1), 1))) * 180 / .pi, Double(atan2(direction.y, simd_length(flat))) * 180 / .pi,
-            Photometry.apparentSize(width: width, distance: Double(simd_length(direction))) * 180 / .pi)
+            Photometry.apparentSize(width: width, distance: Double(simd_length(direction))) * 180 / .pi
+        )
     }
 
     /// The value the way a crew would say it.

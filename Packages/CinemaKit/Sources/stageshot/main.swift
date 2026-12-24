@@ -80,7 +80,7 @@ let poses = troupe.poses(shot.state.actors, performance: performance, time: shot
 var frame = StageFrame(state: shot.state, poses: poses, time: shot.time)
 frame.grade = shot.grade
 frame.viewer = shot.viewer
-if let name = option("view"), let view = Monitor.View.allCases.first(where: { "\($0)" == name }) { frame.monitor.view = view }
+if let name = option("view"), let view = Monitor.View.allCases.first(where: { name == "\($0)" }) { frame.monitor.view = view }
 if let actor = shot.state.actors.first, let pose = poses[actor.id], let rig = troupe.rigs[actor.cast] {
     let face = rig.landmarks(pose)
     frame.meters = [MeterRequest(id: "face", position: face.nose + face.facing * 0.03, normal: face.facing)]

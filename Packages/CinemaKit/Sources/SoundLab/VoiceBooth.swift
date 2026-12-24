@@ -37,7 +37,7 @@ public final class VoiceBooth: NSObject {
 
     /// Best English voices on this device, one list for each gender: premium first, then by name.
     static func voices(isFemale: Bool) -> [AVSpeechSynthesisVoice] {
-        let odd: Set<String> = ["Albert", "Bad News", "Bahh", "Bells", "Boing", "Bubbles", "Cellos", "Good News", "Jester", "Junior", "Organ", "Superstar", "Trinoids", "Whisper", "Wobble", "Zarvox", "Fred", "Ralph", "Kathy"]
+        let odd: Set = ["Albert", "Bad News", "Bahh", "Bells", "Boing", "Bubbles", "Cellos", "Good News", "Jester", "Junior", "Organ", "Superstar", "Trinoids", "Whisper", "Wobble", "Zarvox", "Fred", "Ralph", "Kathy"]
         let all = AVSpeechSynthesisVoice.speechVoices().filter { $0.language.hasPrefix("en") && !odd.contains($0.name) && !$0.identifier.contains("eloquence") }
         let match = all.filter { $0.gender == (isFemale ? .female : .male) }
         return (match.isEmpty ? all : match).sorted { ($0.quality.rawValue, $1.name) > ($1.quality.rawValue, $0.name) }

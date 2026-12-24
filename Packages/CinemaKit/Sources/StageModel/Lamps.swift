@@ -36,7 +36,7 @@ public struct Fixture: Codable, Hashable, Identifiable, Sendable {
                 shape: .spot, width: 0.2, height: 0.2, lumens: 70000, beam: 8...50, kelvin: 5600...5600,
                 isFullColour: false, watts: 1200, dayRate: 160),
         Fixture(id: "daylight4k", name: "4 kW Daylight", note: "Fakes the sun through a window or a moon over a street.",
-                shape: .spot, width: 0.32, height: 0.32, lumens: 320000, beam: 10...55, kelvin: 5600...5600,
+                shape: .spot, width: 0.32, height: 0.32, lumens: 320_000, beam: 10...55, kelvin: 5600...5600,
                 isFullColour: false, watts: 4000, dayRate: 420),
         Fixture(id: "panel", name: "1×1 LED panel", note: "Small soft source. Dial any white from candle to skylight.",
                 shape: .panel, width: 0.3, height: 0.3, lumens: 6000, beam: 110...110, kelvin: 2700...6500,

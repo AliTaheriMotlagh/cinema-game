@@ -34,7 +34,7 @@ import Testing
     func calibrated(fixture: String) throws {
         let light = lamp(3, fixture: fixture)
         let expected = light.illuminance(at: Double(simd_distance(light.facePosition, SIMD3(0, 1.5, 0))))
-        let measured = ColorScience.luminance(try meter([light]).direct)
+        let measured = try ColorScience.luminance(meter([light]).direct)
         #expect(abs(log2(measured / expected)) < 0.35, "\(fixture): \(measured) lux, data sheet \(expected)")
     }
 
@@ -59,7 +59,7 @@ import Testing
             light.aim(at: .zero)
             light.dimmer = 0.03
             _ = try meter([light], camera: c)
-            return PictureStatistics(try #require(bench.renderer.scope)).averageStops
+            return try PictureStatistics(#require(bench.renderer.scope)).averageStops
         }
         let open = try grey(4), closed = try grey(5.6)
         #expect(abs(open - closed - 1) < 0.12)
@@ -75,15 +75,15 @@ import Testing
         let state = StageState(set: id, camera: c, atmosphere: Atmosphere(hour: id == "office" || id == "alley" ? 23 : 15))
         let image = try bench.photograph(Setup(state: state), people: [:], poses: [:], width: 320)
         #expect(image.width == 320)
-        let s = PictureStatistics(try #require(bench.renderer.scope))
+        let s = try PictureStatistics(#require(bench.renderer.scope))
         #expect(s.averageStops > -7 && s.averageStops < 3 && s.spread > 1, "\(s)")
     }
 
     @Test("The same frame renders the same way twice")
     func repeatable() throws {
         guard case let .stage(lesson)? = Lesson.named("op.closeup")?.activity else { return }
-        let a = try bench.rehearse(lesson, solved: true, width: 320), statsA = PictureStatistics(try #require(bench.renderer.scope))
-        let b = try bench.rehearse(lesson, solved: true, width: 320), statsB = PictureStatistics(try #require(bench.renderer.scope))
+        let a = try bench.rehearse(lesson, solved: true, width: 320), statsA = try PictureStatistics(#require(bench.renderer.scope))
+        let b = try bench.rehearse(lesson, solved: true, width: 320), statsB = try PictureStatistics(#require(bench.renderer.scope))
         #expect(a.isWon && b.isWon)
         // Film grain and sample jitter differ between frames; the exposure may not.
         #expect(abs(statsA.averageStops - statsB.averageStops) < 0.06)
@@ -108,7 +108,7 @@ import Testing
         }
         for lesson in Curriculum.all {
             guard case let .stage(stage) = lesson.activity else { continue }
-            let items = Set(try bench.content.manifest(stage.start.state.set).instances.map(\.item))
+            let items = try Set(bench.content.manifest(stage.start.state.set).instances.map(\.item))
             for goal in stage.goals { if case let .struck(item) = goal.metric { #expect(items.contains(item), "\(lesson.id) strikes \(item)") } }
             if let plate = stage.start.plate { #expect(FileManager.default.fileExists(atPath: bench.content.folder.appending(path: "textures/\(plate).ktx").path)) }
         }
