@@ -15,7 +15,7 @@ final class OtherDevicesUITests: XCTestCase {
     // MARK: Hands
 
     private func launch(_ arguments: String...) {
-        app.launchArguments = ["-freshStart"] + arguments
+        app.launchArguments = ["-ApplePersistenceIgnoreState", "YES", "-freshStart", "YES"] + arguments
         app.launch()
     }
 

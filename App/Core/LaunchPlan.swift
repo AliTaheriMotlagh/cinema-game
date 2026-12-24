@@ -12,6 +12,9 @@ import StudioCore
 ///     -draftExport         exports small and fast
 ///     -tour                walks through every kind of screen, and -fullTour through every lesson too
 ///     -log                 prints the frame rate, the recorded voices and the loudness of mixes
+///
+/// macOS reads the command line in pairs and takes what is left over for a file to open, and then no window comes. So on
+/// a Mac a switch in front of another one gets a value: -freshStart YES -openLesson op.closeup.
 struct LaunchPlan {
     var startsFresh = false, opensCareer = false, opensFilms = false, opensPremiere = false, skipsBrief = false, exportsDraft = false, logs = false, tours = false, toursFully = false
     var role: String?, lesson: String?, film: String?
