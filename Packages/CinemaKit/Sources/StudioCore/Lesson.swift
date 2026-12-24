@@ -138,6 +138,14 @@ public struct MixLesson: Sendable {
         public var range: ClosedRange<Double>
         public var start: Double
         public var unit: String
+
+        public init(id: String, title: String, range: ClosedRange<Double>, start: Double, unit: String) {
+            self.id = id
+            self.title = title
+            self.range = range
+            self.start = start
+            self.unit = unit
+        }
     }
 
     public struct Reading: Hashable, Sendable {
@@ -146,6 +154,13 @@ public struct MixLesson: Sendable {
         public var target: ClosedRange<Double>
         public var unit: String
         public var isMet: Bool { target.contains(value) }
+
+        public init(label: String, value: Double, target: ClosedRange<Double>, unit: String) {
+            self.label = label
+            self.value = value
+            self.target = target
+            self.unit = unit
+        }
     }
 
     /// What the speakers play while the player works.

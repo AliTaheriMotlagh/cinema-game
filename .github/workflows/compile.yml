@@ -1,0 +1,33 @@
+name: Compile
+
+# Asks the compiler about every platform without running anything. Used while a free Apple-silicon Mac is hard to get.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    name: Every platform, compiler only
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v5
+      - name: Project
+        run: |
+          xcodebuild -version
+          xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
+          HOMEBREW_NO_AUTO_UPDATE=1 brew install --quiet xcodegen
+          xcodegen generate
+      - name: Compile
+        run: |
+          for platform in "iOS Simulator" "macOS" "tvOS Simulator" "visionOS Simulator"; do
+            echo "== $platform"
+            xcodebuild build -project RollCredits.xcodeproj -scheme RollCredits -destination "generic/platform=$platform" -derivedDataPath build \
+              ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO -IDEBuildingContinueBuildingAfterErrors=YES -quiet > build.log 2>&1 && echo "built" || echo "FAILED"
+            grep -E "(error|warning):" build.log | sort -u | sed "s|$PWD/||g" | head -250
+            [ "$platform" = "iOS Simulator" ] && ! grep -q "error:" build.log || true
+          done

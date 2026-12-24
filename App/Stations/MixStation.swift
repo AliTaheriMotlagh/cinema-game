@@ -220,7 +220,7 @@ struct MixPicture: View {
             case "st.fall": jump(context, size)
             case "pr.budget", "mk.release": purse(context, size)
             case "so.level": level(context, size)
-            case "cm.score": score(context, size)
+            case "cm.score": Self.score(ScoreSettings(tempo: values[0], minor: values[1], tension: values[2], density: values[3], seed: 2), context, size)
             default: meters(context, size)
             }
         }
@@ -286,8 +286,8 @@ struct MixPicture: View {
     }
 
     /// The notes themselves, on a roll.
-    private func score(_ context: GraphicsContext, _ size: CGSize) {
-        let seconds = 18.0, notes = Score.compose(ScoreSettings(tempo: values[0], minor: values[1], tension: values[2], density: values[3], seed: 2), seconds: seconds)
+    static func score(_ settings: ScoreSettings, seconds: Double = 18, _ context: GraphicsContext, _ size: CGSize) {
+        let notes = Score.compose(settings, seconds: seconds)
         for note in notes where (28 ... 90).contains(note.pitch) {
             let colour: Color = switch note.voice {
             case .piano: .white

@@ -1,0 +1,272 @@
+import SoundLab
+import StageModel
+import StudioCore
+import SwiftUI
+
+/// Lights down. The crew finishes what is open, the film plays with its credits, and then the papers arrive.
+struct PremiereScreen: View {
+    @Environment(Game.self) private var game
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var film: FilmProject
+    @State private var crew = CrewRoom()
+    @State private var player: FilmPlayer?
+    @State private var phase = Phase.preparing
+    @State private var showsControls = false
+    @State private var isTight = false
+
+    private enum Phase { case preparing, playing, judging, reviews }
+
+    init(film: FilmProject) { _film = State(initialValue: film) }
+
+    var body: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+            switch phase {
+            case .preparing, .judging: curtain
+            case .playing: if let player { screening(player) }
+            case .reviews: if let report = film.premiere { Papers(film: film, report: report, player: player, watch: watch) }
+            }
+        }
+        .animation(.easeInOut(duration: 0.4), value: phase)
+        .task { await prepare() }
+        .onDisappear { player?.stop(); game.sound.silence() }
+        .onChange(of: scenePhase) { if scenePhase != .active, phase == .playing { player?.pause(); showsControls = true } }
+    }
+
+    private var curtain: some View {
+        VStack(spacing: px(20)) {
+            Text(film.title).font(.title(38)).multilineTextAlignment(.center).accessibilityAddTraits(.isHeader)
+            Working(text: phase == .judging ? "The papers go to print" : crew.note.isEmpty ? "The house fills up" : crew.note, share: phase == .judging ? nil : crew.share)
+        }
+        .padding(px(24)).frame(maxWidth: .infinity, maxHeight: .infinity)
+        .overlay(alignment: .topLeading) { BackButton(symbol: "xmark").padding(px(16)) }
+    }
+
+    // MARK: The screening
+
+    private func screening(_ player: FilmPlayer) -> some View {
+        ZStack {
+            StageView().ignoresSafeArea().accessibilityHidden(true)
+            Marquee(film: film, moment: player.moment, credits: film.credits(player: game.playerName, earned: game.progress.earned))
+            #if !os(tvOS)
+            Color.clear.contentShape(.rect).onTapGesture { withAnimation(.easeOut(duration: 0.2)) { showsControls.toggle() } }
+                .accessibilityElement().accessibilityLabel("The film").accessibilityHint("Shows the controls").accessibilityAddTraits(.isButton).accessibilityIdentifier("screen")
+            #endif
+            if showsControls || !Device.canPoint { controls(player).transition(.opacity) }
+        }
+    }
+
+    private func controls(_ player: FilmPlayer) -> some View {
+        VStack {
+            HStack {
+                BackButton(symbol: "xmark")
+                Spacer()
+                QuietButton(title: "To the reviews", symbol: "newspaper") { finish() }.accessibilityIdentifier("toReviews")
+            }
+            Spacer()
+            HStack(spacing: px(12)) {
+                MonitorButton(symbol: player.isPlaying ? "pause.fill" : "play.fill", label: player.isPlaying ? "Pause" : "Play") { player.isPlaying ? player.pause() : player.play() }.accessibilityIdentifier("play")
+                #if !os(tvOS)
+                Slider(value: Binding(get: { player.time }, set: { player.seek($0) }), in: 0 ... max(player.duration, 1)).tint(.white).accessibilityLabel("Place in the film")
+                #else
+                ProgressView(value: min(player.time, player.duration), total: max(player.duration, 1)).tint(.white)
+                #endif
+                Text("\(clock(player.time)) / \(clock(player.duration))").font(.gear(17)).monospacedDigit()
+            }
+            .monitorPanel(8)
+        }
+        .padding(px(16))
+    }
+
+    private func clock(_ t: Double) -> String { String(format: "%d:%02d", Int(t) / 60, Int(t) % 60) }
+
+    // MARK: Work
+
+    private func prepare() async {
+        guard player == nil else { return }
+        do {
+            film = try await crew.prepare(film, for: .shots, game: game)
+        } catch is CancellationError { return } catch {
+            game.problem = "The film could not be finished. \(error.localizedDescription)"
+            if !game.path.isEmpty { game.path.removeLast() }
+            return
+        }
+        game.store(film)
+        let new = FilmPlayer(game: game, film: film)
+        new.onEnd = { finish() }
+        await new.prepare()
+        guard !Task.isCancelled else { return }
+        player = new
+        if film.premiere == nil { watch() } else { phase = .reviews }
+    }
+
+    private func watch() {
+        guard let player else { return }
+        showsControls = false
+        phase = .playing
+        game.stage.insets = EdgeInsets()
+        player.play(from: 0)
+    }
+
+    private func finish() {
+        player?.stop()
+        guard film.premiere == nil, let player else { phase = .reviews; return }
+        phase = .judging
+        Task {
+            film.premiere = await crew.judge(film, player: player, game: game)
+            game.store(film)
+            phase = .reviews
+            Haptics.success()
+        }
+    }
+}
+
+/// The title card and the rolling credits, over a black screen.
+struct Marquee: View {
+    var film: FilmProject
+    var moment: FilmProject.Moment
+    var credits: [(role: Role, name: String)]
+
+    var body: some View {
+        GeometryReader { g in
+            // The same proportions as in the exported file: a 16:9 card in the middle of the screen.
+            let h = min(g.size.height, g.size.width * 9 / 16), unit = h / 1080
+            ZStack {
+                switch moment {
+                case let .title(t):
+                    Color.black
+                    Text(film.title).font(.custom("Futura-Medium", size: 88 * unit)).kerning(2 * unit).multilineTextAlignment(.center).opacity(min(1, t / 0.8) * min(1, max(0, (FilmProject.titleLength - 0.4 - t) / 0.6)))
+                case let .credits(t):
+                    Color.black
+                    let y = CreditsLayout.scroll(at: t, length: film.creditsLength, rows: credits.count)
+                    ZStack {
+                        Text(film.title).font(.custom("Futura-Medium", size: 60 * unit)).position(x: g.size.width / 2, y: h * y)
+                        ForEach(Array(credits.enumerated()), id: \.offset) { i, credit in
+                            let row = h * (y + CreditsLayout.head + Double(i) * CreditsLayout.row)
+                            if row > -80, row < h + 80 {
+                                HStack(spacing: 48 * unit) {
+                                    Text(credit.role.credit).foregroundStyle(.white.opacity(0.68)).frame(maxWidth: .infinity, alignment: .trailing)
+                                    Text(credit.name).frame(maxWidth: .infinity, alignment: .leading)
+                                }
+                                .font(.custom("Futura-Medium", size: 30 * unit)).lineLimit(1).position(x: g.size.width / 2, y: row)
+                            }
+                        }
+                    }
+                    .frame(height: h).clipped()
+                case .black, .end: Color.black
+                case .scene: EmptyView()
+                }
+            }
+            .foregroundStyle(.white).frame(width: g.size.width, height: g.size.height)
+        }
+        .ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true)
+    }
+}
+
+/// The morning after: what the papers said, what it won, and what to do with the film.
+private struct Papers: View {
+    @Environment(Game.self) private var game
+    var film: FilmProject
+    var report: FilmReport
+    var player: FilmPlayer?
+    var watch: () -> Void
+    @State private var exporter = Exporter()
+    @State private var note: String?
+    @State private var isTight = false
+
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: px(20)) {
+                    HStack(alignment: .top, spacing: px(20)) {
+                        if !isTight { Poster(film: film).frame(width: px(150), height: px(225)) }
+                        VStack(alignment: .leading, spacing: px(8)) {
+                            Text(film.title).font(.title(32)).accessibilityAddTraits(.isHeader).accessibilityIdentifier("reviews")
+                            HStack(spacing: px(4)) { ForEach(0 ..< 5, id: \.self) { Image(systemName: $0 < report.stars ? "star.fill" : "star").font(.symbol(18)).foregroundStyle($0 < report.stars ? Theme.lamp : .white.opacity(0.3)) } }
+                                .accessibilityElement().accessibilityLabel("\(report.stars) of 5 stars")
+                            Text("\(report.tickets.formatted()) tickets. \(report.audience)% of the audience would see it again.").font(.label(16)).foregroundStyle(Theme.dim)
+                            ForEach(report.awards, id: \.self) { award in Label(award, systemImage: "laurel.leading").font(.label(16)).foregroundStyle(Theme.lamp) }
+                        }
+                    }
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: px(230)), spacing: px(12), alignment: .top)], spacing: px(12)) {
+                        ForEach(report.reviews, id: \.self) { review in Clipping(review: review) }
+                    }
+                    VStack(spacing: px(8)) { ForEach(report.crafts) { CraftLine(craft: $0) } }
+                    actions
+                }
+                .frame(maxWidth: px(760)).padding(px(20)).padding(.leading, px(54)).frame(maxWidth: .infinity)
+            }
+            BackButton().padding(px(16))
+        }
+        .background(Theme.black)
+        .onGeometryChange(for: Bool.self) { $0.size.width < px(620) } action: { isTight = $0 }
+        .onDisappear { exporter.cancel() }
+    }
+
+    @ViewBuilder private var actions: some View {
+        VStack(alignment: .leading, spacing: px(12)) {
+            Flow(spacing: px(10)) {
+                ActionButton(title: "Watch again", symbol: "play.fill", action: watch).accessibilityIdentifier("watchAgain")
+                switch exporter.state {
+                case .idle, .failed: QuietButton(title: "Make a movie file", symbol: "square.and.arrow.down") { export() }.accessibilityIdentifier("export")
+                case .working: QuietButton(title: "Stop", symbol: "xmark") { exporter.cancel() }.accessibilityIdentifier("stopExport")
+                case let .done(url):
+                    #if !os(tvOS)
+                    ShareLink(item: url, preview: SharePreview(film.title)) {
+                        HStack(spacing: px(7)) { Image(systemName: "square.and.arrow.up"); Text("Share") }.font(.label(16)).foregroundStyle(.white).padding(.horizontal, px(15)).frame(minHeight: px(44)).overlay(RoundedRectangle(cornerRadius: px(5)).stroke(Theme.line)).contentShape(.rect)
+                    }
+                    .buttonStyle(Press()).accessibilityIdentifier("share")
+                    #endif
+                    if Exporter.canSaveToPhotos {
+                        QuietButton(title: "Save to Photos", symbol: "photo") { Task { note = await Exporter.saveToPhotos(url) ? "The film is in Photos." : "Photos did not take the film. Allow Roll Credits to add to your library in Settings." } }.accessibilityIdentifier("savePhotos")
+                    }
+                }
+            }
+            switch exporter.state {
+            case let .working(share):
+                VStack(alignment: .leading, spacing: px(5)) {
+                    ProgressView(value: share).tint(Theme.lamp)
+                    Text("The lab prints every frame: \(Int(share * 100))%. Keep the game open.").font(.label(14)).foregroundStyle(Theme.dim)
+                }
+                .accessibilityElement(children: .combine).accessibilityIdentifier("exporting")
+            case let .failed(why): Text("The lab stopped. \(why)").font(.label(15)).foregroundStyle(Theme.record).fixedSize(horizontal: false, vertical: true)
+            case .done: Text(note ?? "The movie file is ready.").font(.label(15)).foregroundStyle(Theme.good).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("exported")
+            case .idle: EmptyView()
+            }
+        }
+    }
+
+    private func export() {
+        guard let sound = player?.soundtrack else { return }
+        exporter.start(film, game: game, soundtrack: sound, height: 1080, samples: 6)
+    }
+}
+
+/// A review torn out of a paper.
+private struct Clipping: View {
+    var review: FilmReport.Review
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: px(8)) {
+            Text(review.paper).font(.title(16)).foregroundStyle(Theme.ink)
+            Rectangle().fill(Theme.ink.opacity(0.35)).frame(height: 1)
+            Text("“\(review.quote)”").font(.script(14)).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: px(2)) { ForEach(0 ..< 5, id: \.self) { Image(systemName: $0 < review.stars ? "star.fill" : "star").font(.symbol(11)).foregroundStyle(Theme.ink.opacity($0 < review.stars ? 0.9 : 0.3)) } }
+        }
+        .padding(px(14)).frame(maxWidth: .infinity, alignment: .leading).background(Color(red: 0.93, green: 0.91, blue: 0.86), in: .rect(cornerRadius: px(1)))
+        .accessibilityElement(children: .ignore).accessibilityLabel("\(review.paper): \(review.quote) \(review.stars) of 5 stars")
+    }
+}
+
+private struct CraftLine: View {
+    var craft: FilmReport.Craft
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: px(14)) {
+            Text(craft.name).font(.label(16)).frame(width: px(90), alignment: .leading)
+            Text("\(craft.score)").font(.gear(22)).foregroundStyle(craft.score >= 70 ? Theme.good : craft.score >= 50 ? Theme.lamp : Theme.record).frame(width: px(36), alignment: .trailing)
+            Text(craft.note).font(.label(14)).foregroundStyle(Theme.dim).frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
