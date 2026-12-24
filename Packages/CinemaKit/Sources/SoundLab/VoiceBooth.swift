@@ -32,6 +32,8 @@ public final class VoiceBooth: NSObject {
     }
 
     private var ready: [VoiceRequest: Recording] = [:]
+    /// The first line of all may wait for the device to load its voices.
+    private var patience = 20.0
 
     public override init() { super.init() }
 
@@ -52,7 +54,8 @@ public final class VoiceBooth: NSObject {
         utterance.rate = min(max(AVSpeechUtteranceDefaultSpeechRate * Float(0.94 * request.pace), 0.3), 0.62)
         utterance.pitchMultiplier = Float(min(max(request.pitch, 0.6), 1.5))
         let taker = Taker()
-        let result = await taker.take(utterance)
+        let result = await taker.take(utterance, patience: patience)
+        patience = 8
         guard let result else { return nil }
         let recording = Self.trimmed(result.samples, rate: result.rate, words: result.words, text: request.text)
         ready[request] = recording
@@ -94,7 +97,7 @@ private final class Taker: NSObject, AVSpeechSynthesizerDelegate, @unchecked Sen
     private var continuation: CheckedContinuation<(samples: [Float], rate: Double, words: [(NSRange, Double)])?, Never>?
 
     @MainActor
-    func take(_ utterance: AVSpeechUtterance) async -> (samples: [Float], rate: Double, words: [(NSRange, Double)])? {
+    func take(_ utterance: AVSpeechUtterance, patience: Double) async -> (samples: [Float], rate: Double, words: [(NSRange, Double)])? {
         synthesizer.delegate = self
         return await withCheckedContinuation { done in
             continuation = done
@@ -107,7 +110,7 @@ private final class Taker: NSObject, AVSpeechSynthesizerDelegate, @unchecked Sen
             }
             // A voice that never answers must not stop the film.
             Task { @MainActor [self] in
-                try? await Task.sleep(for: .seconds(8))
+                try? await Task.sleep(for: .seconds(patience))
                 finish()
             }
         }

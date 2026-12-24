@@ -13,6 +13,9 @@ final class Company {
     @ObservationIgnored private let booth = VoiceBooth()
     /// Recorded voices by scene, cast and intensity, then by cue.
     @ObservationIgnored private var recordings: [String: [Int: VoiceBooth.Recording]] = [:]
+    /// Scenes with lines still missing, and when to ask for them again.
+    @ObservationIgnored private var unfinished: Set<String> = []
+    @ObservationIgnored private var silentUntil = Date.distantPast
 
     init(content: StageContent) { self.content = content }
 
@@ -35,8 +38,9 @@ final class Company {
     /// Records every line of a scene, once.
     func record(_ work: SceneWork, manifest: SetManifest) async -> [Int: VoiceBooth.Recording] {
         let key = key(work)
-        if let done = recordings[key] { return done }
+        if let done = recordings[key], !unfinished.contains(key) || Date() < silentUntil { return done }
         var out: [Int: VoiceBooth.Recording] = [:]
+        unfinished.remove(key)
         for (index, cue) in work.script.cues(manifest: manifest).enumerated() {
             guard case let .speak(text) = cue.action, let member = work.state.actor(cue.actor).map({ CastMember.named($0.cast) }) else { continue }
             let peers = CastMember.all.filter { $0.isFemale == member.isFemale }, part = peers.firstIndex { $0.id == member.id } ?? 0
@@ -46,6 +50,12 @@ final class Company {
                 id: index, text: text, isFemale: member.isFemale, part: part, pace: cue.emotion.pace * (1.06 - (age - 30) * 0.003), pitch: cue.emotion.pitch * (1.1 - (age - 24) * 0.0075)
             )
             out[index] = await booth.record(request)
+            if out[index] == nil {
+                // The voices are not there, or still loading. The scene plays on without them, and asks again later.
+                unfinished.insert(key)
+                silentUntil = Date().addingTimeInterval(30)
+                break
+            }
         }
         recordings[key] = out
         LaunchPlan.log("voices \(work.scene): \(out.count) lines, \(out.values.map { String(format: "%.1f", $0.audio.duration) }.joined(separator: " ")) seconds, \(out.values.count { !$0.words.isEmpty }) with word times")
