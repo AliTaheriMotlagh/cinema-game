@@ -74,9 +74,15 @@ for phase in $left; do
         case "$made $PHASES " in Release-iphone*" ios "* | Release\ *" mac "* | Release-apple*" tv "* | Release-xr*" vision "*) failed "$phase";; *) say "SKIP $phase"; touch "$state/$phase";; esac
         continue
     fi
+    # A tour shows the newest code, so what an earlier round built is built again. xcodebuild test does that by itself.
+    if [[ $phase = tour-* ]] && [ "$(cat "$state/made-$made" 2> /dev/null)" != "$(git rev-parse HEAD)" ]; then
+        case $made in Release) platform=macOS action=build;; *apple*) platform="tvOS Simulator" action=build;; *xr*) platform="visionOS Simulator" action=build;; *) platform="iOS Simulator" action=build-for-testing;; esac
+        if ! build "$platform" "$out/again-$made.log" "$action"; then problems "$out/again-$made.log" | tee -a "$out/summary.txt"; failed "$phase"; continue; fi
+        git rev-parse HEAD > "$state/made-$made"; say "built for $platform ($((SECONDS - began)) s)"
+    fi
     case $phase in
     ios)
-        if build "iOS Simulator" "$out/ios.log" build-for-testing; then passed ios; else failed ios; fi
+        if build "iOS Simulator" "$out/ios.log" build-for-testing; then passed ios; git rev-parse HEAD > "$state/made-Release-iphonesimulator"; else failed ios; fi
         problems "$out/ios.log" | tee -a "$out/summary.txt"
         [ -f "$state/ios" ] || break;;
     lint)
@@ -97,14 +103,14 @@ for phase in $left; do
         done
         wait $tests && passed package || failed package
         grep -E "error:|✘|recorded an issue|Test run|warning:" "$out/package.log" | sed "s|$PWD/||g" | head -60 | tee -a "$out/summary.txt";;
-    mac) build "macOS" "$out/mac.log" build && passed mac || failed mac; problems "$out/mac.log" 60 | tee -a "$out/summary.txt";;
-    tv) build "tvOS Simulator" "$out/tv.log" build && passed tv || failed tv; problems "$out/tv.log" 60 | tee -a "$out/summary.txt";;
+    mac) build "macOS" "$out/mac.log" build && passed mac && git rev-parse HEAD > "$state/made-Release" || failed mac; problems "$out/mac.log" 60 | tee -a "$out/summary.txt";;
+    tv) build "tvOS Simulator" "$out/tv.log" build && passed tv && git rev-parse HEAD > "$state/made-Release-appletvsimulator" || failed tv; problems "$out/tv.log" 60 | tee -a "$out/summary.txt";;
     devices)
         # Real hardware compiles code that simulators never see.
         good=0
         for platform in iOS tvOS visionOS; do build "$platform" "$out/device-$platform.log" build && good=$((good + 1)) || say "$platform does not build for real devices"; problems "$out/device-$platform.log" 40 | tee -a "$out/summary.txt"; done
         [ $good = 3 ] && passed devices || failed devices;;
-    vision) build "visionOS Simulator" "$out/vision.log" build && passed vision || failed vision; problems "$out/vision.log" 60 | tee -a "$out/summary.txt";;
+    vision) build "visionOS Simulator" "$out/vision.log" build && passed vision && git rev-parse HEAD > "$state/made-Release-xrsimulator" || failed vision; problems "$out/vision.log" 60 | tee -a "$out/summary.txt";;
     tour-small) tour tour-small Release-iphonesimulator short "iPhone 1[6-9]e" "iPhone SE" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
     tour-large) tour tour-large Release-iphonesimulator full "iPhone 1[78] Pro Max" "Pro Max" && passed "$phase" || failed "$phase";;
     tour-pad) tour tour-pad Release-iphonesimulator short "iPad Pro 11" "iPad Pro" && passed "$phase" || failed "$phase";;
