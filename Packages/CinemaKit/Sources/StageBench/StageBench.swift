@@ -1,0 +1,129 @@
+import CoreGraphics
+import FilmScience
+import Foundation
+import Metal
+import SoundLab
+import StageEngine
+import StageModel
+import StudioCore
+
+/// Photographs lessons and scenes on a Mac, exactly as the app does on a phone. Used by `stageshot` and the tests.
+public final class StageBench {
+    public let content: StageContent
+    public let renderer: StageRenderer
+    private var troupes: [Set<String>: Troupe] = [:]
+
+    public struct Report {
+        public var setup: Setup
+        public var reading: StageReading
+        public var results: [(goal: Goal, result: Goal.Result)]
+        public var image: CGImage
+        public var isWon: Bool { results.allSatisfy(\.result.isMet) }
+    }
+
+    public init(quality: RenderQuality = .balanced) throws {
+        guard let device = MTLCreateSystemDefaultDevice() else { throw CocoaError(.featureUnsupported) }
+        content = StageContent(device: device, folder: StageContent.locate())
+        renderer = try StageRenderer(content: content, quality: quality)
+    }
+
+    public func troupe(_ cast: [String]) throws -> Troupe {
+        let key = Set(cast)
+        if let ready = troupes[key] { return ready }
+        let made = try Troupe(content: content.folder, cast: Array(key))
+        troupes[key] = made
+        return made
+    }
+
+    public func poses(_ actors: [ActorState], performance: Performance? = nil, time: Double = 2) throws -> [String: BodyPose] {
+        let play = performance ?? .waiting(actors, isFemale: { CastMember.named($0).isFemale })
+        return try troupe(actors.map(\.cast)).poses(actors, performance: play, time: time)
+    }
+
+    public func people(_ actors: [ActorState], poses: [String: BodyPose]) throws -> People {
+        let rigs = try troupe(actors.map(\.cast)).rigs
+        var people: People = [:]
+        for actor in actors { if let rig = rigs[actor.cast], let pose = poses[actor.id] { people[actor.id] = rig.landmarks(pose) } }
+        return people
+    }
+
+    public func open(_ lesson: StageLesson, solved: Bool) throws -> (Setup, People, [String: BodyPose]) {
+        var setup = lesson.start
+        var poses = try poses(setup.state.actors)
+        var people = try people(setup.state.actors, poses: poses)
+        lesson.prepare(&setup, people)
+        if solved {
+            lesson.solve(&setup, people)
+            poses = try self.poses(setup.state.actors)
+            people = try self.people(setup.state.actors, poses: poses)
+        }
+        return (setup, people, poses)
+    }
+
+    public func rehearse(_ lesson: StageLesson, solved: Bool, width: Int = 480, view: Monitor.View = .graded) throws -> Report {
+        let (setup, people, poses) = try open(lesson, solved: solved)
+        let image = try photograph(setup, people: people, poses: poses, width: width, view: view)
+        var reading = StageReading(state: setup.state, people: people, meters: renderer.meters, scope: renderer.scope)
+        reading.grade = setup.grade
+        reading.key = setup.key
+        reading.practicals = try content.manifest(setup.state.set).practicals
+        return Report(setup: setup, reading: reading, results: lesson.goals.map { ($0, $0.check(reading)) }, image: image)
+    }
+
+    public func photograph(_ setup: Setup, people: People, poses: [String: BodyPose], time: Double = 2, width: Int = 480, view: Monitor.View = .graded, samples: Int = 1, hidesGear: Bool = false) throws -> CGImage {
+        var frame = StageFrame(state: setup.state, poses: poses, time: time)
+        frame.grade = setup.grade
+        frame.key = setup.key
+        frame.plate = setup.plate
+        frame.meters = StageReading.meterRequests(people)
+        frame.monitor.view = view
+        frame.hidesGear = hidesGear
+        let height = Int((Double(width) / setup.camera.aspect.rawValue / 2).rounded()) * 2
+        return try renderer.still(frame, width: width, height: height, samples: samples)
+    }
+
+    /// Meters on the real set.
+    public func meter(_ setup: Setup, _ poses: [String: BodyPose], _ people: People) -> [String: MeterResult] {
+        _ = try? photograph(setup, people: people, poses: poses, width: 192)
+        return renderer.meters
+    }
+
+    public func call(_ work: SceneWork) throws -> CrewCall {
+        CrewCall(troupe: try troupe(work.state.actors.map(\.cast)), manifest: try content.manifest(work.state.set))
+    }
+
+    /// A scene with its first cast, rehearsed and ready to play.
+    public func scene(_ id: String) throws -> (call: CrewCall, work: SceneWork, performance: Performance) {
+        let script = ScriptScene.named(id), manifest = try content.manifest(script.set)
+        let actors = script.actors(cast: ScriptScene.defaultCast[id] ?? [:], manifest: manifest)
+        var work = SceneWork(scene: id, state: StageState(set: script.set, camera: AutoCrew.stock(for: script), actors: actors, atmosphere: script.atmosphere()))
+        let call = try self.call(work), play = call.rehearse(work)
+        work.performance = play
+        return (call, work, play)
+    }
+
+    /// A film made entirely by the crew.
+    public func film(_ story: Story) throws -> FilmProject {
+        var film = FilmProject(story: story) { try? self.content.manifest($0) }
+        for i in film.scenes.indices {
+            let crew = try call(film.scenes[i])
+            crew.complete(&film.scenes[i], meter: { self.meter($0, $1, $2) })
+        }
+        return film
+    }
+
+    /// One frame of a film as the audience sees it, or nil when there is no picture.
+    public func frame(_ film: FilmProject, at time: Double, width: Int = 480) throws -> CGImage? {
+        guard case let .scene(index, t, shotID, _) = film.moment(at: time), let shot = film.scenes[index].shot(shotID), let play = film.scenes[index].performance else { return nil }
+        let work = film.scenes[index], call = try self.call(work)
+        var setup = Setup(state: work.state, grade: film.grade)
+        setup.camera = shot.take.camera(at: t)
+        let poses = call.poses(work.state, play, at: t)
+        return try photograph(setup, people: call.people(work.state, poses), poses: poses, time: t, width: width, hidesGear: true)
+    }
+
+    public func judge(_ film: FilmProject, sound: SoundLab.Reel.Report? = nil) throws -> FilmReport {
+        let calls = try film.scenes.map { try self.call($0) }
+        return Critics.judge(film, sound: sound) { i, t in calls[i].people(film.scenes[i].state, film.scenes[i].performance!, at: t) }
+    }
+}

@@ -1,0 +1,97 @@
+import FilmScience
+import Metal
+import Observation
+import SoundLab
+import StageEngine
+import StageModel
+import StudioCore
+import SwiftUI
+
+enum Route: Hashable {
+    case career
+    case role(String)
+    case lesson(String)
+    case films
+    case film(UUID)
+    case job(UUID, FilmProject.Job)
+    case premiere(UUID)
+}
+
+/// The game's memory and its one set of heavy machinery: a renderer, a sound stage and the acting company.
+@Observable
+final class Game {
+    private let vault: Vault
+    private(set) var progress: StudioCore.Progress
+    private(set) var films: [FilmProject]
+    var path: [Route] = []
+
+    @ObservationIgnored let content: StageContent
+    @ObservationIgnored let renderer: StageRenderer
+    @ObservationIgnored let sound = SoundStage()
+    @ObservationIgnored let company: Company
+    let stage: Stage
+    var problem: String?
+
+    static func start() -> Game? {
+        guard let device = MTLCreateSystemDefaultDevice() else { return nil }
+        let arguments = ProcessInfo.processInfo.arguments
+        var vault = Vault.standard()
+        if arguments.contains("-freshStart") {
+            vault = Vault(folder: FileManager.default.temporaryDirectory.appending(path: "RollCredits-\(UUID().uuidString)"))
+        }
+        return try? Game(device: device, vault: vault)
+    }
+
+    private init(device: MTLDevice, vault: Vault) throws {
+        self.vault = vault
+        progress = vault.loadProgress()
+        films = vault.loadFilms()
+        content = StageContent(device: device, folder: StageContent.locate())
+        renderer = try StageRenderer(content: content)
+        renderer.adaptsResolution = true
+        company = Company(content: content)
+        stage = Stage(content: content, renderer: renderer, company: company)
+    }
+
+    // MARK: Progress
+
+    func setName(_ name: String) {
+        progress.name = String(name.trimmingCharacters(in: .whitespacesAndNewlines).prefix(40))
+        progress.hasSeenWelcome = true
+        save()
+    }
+
+    @discardableResult
+    func finish(_ lesson: Lesson, score: Int) -> Bool {
+        let had = progress.hasEarned(lesson.role)
+        progress.record(lesson.id, score: score)
+        save()
+        return !had && progress.hasEarned(lesson.role)
+    }
+
+    var playerName: String { progress.name.isEmpty ? "You" : progress.name }
+
+    private func save() {
+        do { try vault.save(progress) } catch { problem = "Your progress could not be saved. \(error.localizedDescription)" }
+    }
+
+    // MARK: Films
+
+    func newFilm(_ story: Story) -> FilmProject {
+        let film = FilmProject(story: story) { try? self.content.manifest($0) }
+        store(film)
+        return film
+    }
+
+    func film(_ id: UUID) -> FilmProject? { films.first { $0.id == id } }
+
+    func store(_ film: FilmProject) {
+        if let i = films.firstIndex(where: { $0.id == film.id }) { films[i] = film } else { films.insert(film, at: 0) }
+        do { try vault.save(film) } catch { problem = "The film could not be saved. \(error.localizedDescription)" }
+    }
+
+    func delete(_ film: FilmProject) {
+        films.removeAll { $0.id == film.id }
+        do { try vault.delete(film) } catch { problem = "The film could not be deleted. \(error.localizedDescription)" }
+    }
+}

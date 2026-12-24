@@ -1,0 +1,257 @@
+import AVFoundation
+import CoreVideo
+import FilmScience
+import Observation
+import Photos
+import SoundLab
+import StageEngine
+import StageModel
+import StudioCore
+import UIKit
+
+/// Renders a film to a movie file: 24 frames a second, each frame averaged over the time the shutter was open.
+@Observable
+final class Exporter {
+    enum State: Equatable {
+        case idle
+        case working(Double)
+        case done(URL)
+        case failed(String)
+    }
+
+    private(set) var state = State.idle
+    @ObservationIgnored private var task: Task<Void, Never>?
+
+    func cancel() {
+        task?.cancel()
+        state = .idle
+    }
+
+    func start(_ film: FilmProject, game: Game, soundtrack: Audio, height: Int, samples: Int) {
+        guard task == nil || state != .working(0) else { return }
+        state = .working(0)
+        let url = URL.temporaryDirectory.appending(path: "\(film.title.replacing("/", with: "-")).mov")
+        task = Task {
+            do {
+                try await render(film, game: game, soundtrack: soundtrack, height: height, samples: samples, to: url)
+                state = Task.isCancelled ? .idle : .done(url)
+            } catch is CancellationError {
+                state = .idle
+            } catch {
+                state = .failed(error.localizedDescription)
+            }
+            task = nil
+        }
+    }
+
+    private func render(_ film: FilmProject, game: Game, soundtrack: Audio, height: Int, samples: Int, to url: URL) async throws {
+        try? FileManager.default.removeItem(at: url)
+        let aspect = film.scenes.first?.shots.first?.take.base.aspect.rawValue ?? 2.39
+        let width = Int((Double(height) * 16 / 9 / 2).rounded()) * 2, picture = Int((Double(width) / aspect / 2).rounded()) * 2
+        let writer = try AVAssetWriter(outputURL: url, fileType: .mov)
+        let video = AVAssetWriterInput(mediaType: .video, outputSettings: [
+            AVVideoCodecKey: AVVideoCodecType.hevc, AVVideoWidthKey: width, AVVideoHeightKey: height,
+            AVVideoColorPropertiesKey: [AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2, AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2, AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2],
+            AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: height >= 1080 ? 18_000_000 : 9_000_000],
+        ])
+        video.expectsMediaDataInRealTime = false
+        let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: video, sourcePixelBufferAttributes: [
+            kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA, kCVPixelBufferWidthKey as String: width, kCVPixelBufferHeightKey as String: height,
+            kCVPixelBufferMetalCompatibilityKey as String: true, kCVPixelBufferIOSurfacePropertiesKey as String: [:] as [String: Any],
+        ])
+        let sound = AVAssetWriterInput(mediaType: .audio, outputSettings: [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: Audio.rate, AVNumberOfChannelsKey: 2, AVEncoderBitRateKey: 192_000])
+        sound.expectsMediaDataInRealTime = false
+        writer.add(video)
+        writer.add(sound)
+        guard writer.startWriting() else { throw writer.error ?? CocoaError(.fileWriteUnknown) }
+        writer.startSession(atSourceTime: .zero)
+
+        var cache: CVMetalTextureCache?
+        CVMetalTextureCacheCreate(nil, nil, game.renderer.device, nil, &cache)
+        guard let cache, let pool = adaptor.pixelBufferPool else { throw CocoaError(.fileWriteUnknown) }
+        // The picture is drawn at its own shape, then laid into the 16:9 file with black above and below.
+        let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: width, height: picture, mipmapped: false)
+        descriptor.usage = [.renderTarget, .shaderRead]
+        descriptor.storageMode = .private
+        guard let target = game.renderer.device.makeTexture(descriptor: descriptor) else { throw CocoaError(.fileWriteUnknown) }
+
+        let oldQuality = game.renderer.quality, oldAdapts = game.renderer.adaptsResolution
+        game.renderer.adaptsResolution = false
+        game.renderer.quality = .master
+        defer {
+            game.renderer.waitUntilIdle()
+            game.renderer.quality = oldQuality
+            game.renderer.adaptsResolution = oldAdapts
+            game.stage.cut()
+        }
+
+        let calls = try film.scenes.map { try game.company.call($0) }
+        let titles = TitleCards(film: film, credits: film.credits(player: game.playerName, earned: game.progress.earned), width: width, height: height)
+        let frames = Int((film.length * 24).rounded(.up))
+        var audioPlace = 0, isCut = true, lastShot = ""
+
+        for n in 0 ..< frames {
+            try Task.checkCancellation()
+            // Sound and picture are fed side by side; the writer wants them interleaved.
+            while audioPlace < soundtrack.count, Double(audioPlace) / Audio.rate < Double(n) / 24 + 1, sound.isReadyForMoreMediaData {
+                let count = min(48000, soundtrack.count - audioPlace)
+                if let buffer = Self.sampleBuffer(soundtrack, from: audioPlace, count: count) { sound.append(buffer) }
+                audioPlace += count
+            }
+            while !video.isReadyForMoreMediaData {
+                try await Task.sleep(for: .milliseconds(4))
+                try Task.checkCancellation()
+            }
+            var pixels: CVPixelBuffer?
+            CVPixelBufferPoolCreatePixelBuffer(nil, pool, &pixels)
+            guard let pixels else { throw CocoaError(.fileWriteUnknown) }
+            let time = Double(n) / 24
+            switch film.moment(at: time) {
+            case let .scene(index, at, shotID, _):
+                let work = film.scenes[index]
+                guard let shot = work.shot(shotID), let play = work.performance else { break }
+                isCut = shotID != lastShot
+                lastShot = shotID
+                let first = shot.take.camera(at: at), open = first.exposure.exposureTime
+                let moments = (0 ..< samples).map { i -> StageFrame in
+                    let t = at + open * (Double(i) + 0.5) / Double(samples)
+                    var state = work.state
+                    state.camera = shot.take.camera(at: t)
+                    var frame = StageFrame(state: state, poses: calls[index].poses(work.state, play, at: t), time: t)
+                    frame.grade = film.grade
+                    frame.hidesGear = true
+                    frame.isCut = isCut && i == 0
+                    return frame
+                }
+                if isCut {
+                    // Let bounce light and reflections settle before the first frame of a shot.
+                    for i in 0 ..< 4 {
+                        var warm = moments[0]
+                        warm.isCut = i == 0
+                        try game.renderer.draw(warm, to: target)
+                        game.renderer.waitUntilIdle()
+                    }
+                }
+                try game.renderer.master(moments, to: target)
+                try Self.copy(target, into: pixels, cache: cache, device: game.renderer)
+            case let moment:
+                lastShot = ""
+                titles.draw(moment, into: pixels)
+            }
+            if !adaptor.append(pixels, withPresentationTime: CMTime(value: CMTimeValue(n), timescale: 24)) { throw writer.error ?? CocoaError(.fileWriteUnknown) }
+            if n.isMultiple(of: 6) {
+                state = .working(Double(n) / Double(frames))
+                await Task.yield()
+            }
+        }
+        while audioPlace < soundtrack.count {
+            try Task.checkCancellation()
+            guard sound.isReadyForMoreMediaData else { try await Task.sleep(for: .milliseconds(4)); continue }
+            let count = min(48000, soundtrack.count - audioPlace)
+            if let buffer = Self.sampleBuffer(soundtrack, from: audioPlace, count: count) { sound.append(buffer) }
+            audioPlace += count
+        }
+        video.markAsFinished()
+        sound.markAsFinished()
+        await writer.finishWriting()
+        if writer.status != .completed { throw writer.error ?? CocoaError(.fileWriteUnknown) }
+    }
+
+    private static func copy(_ source: MTLTexture, into pixels: CVPixelBuffer, cache: CVMetalTextureCache, device renderer: StageRenderer) throws {
+        let width = CVPixelBufferGetWidth(pixels), height = CVPixelBufferGetHeight(pixels)
+        CVPixelBufferLockBaseAddress(pixels, [])
+        if let base = CVPixelBufferGetBaseAddress(pixels) { memset(base, 0, CVPixelBufferGetBytesPerRow(pixels) * height) }
+        CVPixelBufferUnlockBaseAddress(pixels, [])
+        var wrapped: CVMetalTexture?
+        CVMetalTextureCacheCreateTextureFromImage(nil, cache, pixels, nil, .bgra8Unorm, width, height, 0, &wrapped)
+        guard let wrapped, let texture = CVMetalTextureGetTexture(wrapped) else { throw CocoaError(.fileWriteUnknown) }
+        try renderer.lay(source, into: texture, at: MTLOrigin(x: 0, y: (height - source.height) / 2, z: 0))
+    }
+
+    private static func sampleBuffer(_ audio: Audio, from: Int, count: Int) -> CMSampleBuffer? {
+        var description = AudioStreamBasicDescription(
+            mSampleRate: Audio.rate, mFormatID: kAudioFormatLinearPCM, mFormatFlags: kAudioFormatFlagIsFloat | kAudioFormatFlagIsPacked, mBytesPerPacket: 8, mFramesPerPacket: 1, mBytesPerFrame: 8,
+            mChannelsPerFrame: 2, mBitsPerChannel: 32, mReserved: 0)
+        var format: CMAudioFormatDescription?
+        CMAudioFormatDescriptionCreate(allocator: nil, asbd: &description, layoutSize: 0, layout: nil, magicCookieSize: 0, magicCookie: nil, extensions: nil, formatDescriptionOut: &format)
+        var samples = [Float](repeating: 0, count: count * 2)
+        for i in 0 ..< count {
+            samples[i * 2] = audio.left[from + i]
+            samples[i * 2 + 1] = audio.right[from + i]
+        }
+        var block: CMBlockBuffer?
+        let bytes = samples.count * 4
+        CMBlockBufferCreateWithMemoryBlock(allocator: nil, memoryBlock: nil, blockLength: bytes, blockAllocator: nil, customBlockSource: nil, offsetToData: 0, dataLength: bytes, flags: 0, blockBufferOut: &block)
+        guard let format, let block else { return nil }
+        CMBlockBufferReplaceDataBytes(with: samples, blockBuffer: block, offsetIntoDestination: 0, dataLength: bytes)
+        var out: CMSampleBuffer?
+        CMAudioSampleBufferCreateReadyWithPacketDescriptions(
+            allocator: nil, dataBuffer: block, formatDescription: format, sampleCount: count, presentationTimeStamp: CMTime(value: CMTimeValue(from), timescale: CMTimeScale(Audio.rate)), packetDescriptions: nil, sampleBufferOut: &out)
+        return out
+    }
+
+    static func saveToPhotos(_ url: URL) async -> Bool {
+        guard await PHPhotoLibrary.requestAuthorization(for: .addOnly) == .authorized else { return false }
+        return await withCheckedContinuation { done in
+            PHPhotoLibrary.shared().performChanges({ @Sendable in PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: url) }, completionHandler: { @Sendable ok, _ in done.resume(returning: ok) })
+        }
+    }
+}
+
+/// Draws the title card and the rolling credits into video frames, the same design as on screen.
+struct TitleCards {
+    var film: FilmProject
+    var credits: [(role: Role, name: String)]
+    var width: Int
+    var height: Int
+
+    func draw(_ moment: FilmProject.Moment, into pixels: CVPixelBuffer) {
+        CVPixelBufferLockBaseAddress(pixels, [])
+        defer { CVPixelBufferUnlockBaseAddress(pixels, []) }
+        let info = CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
+        guard let context = CGContext(
+            data: CVPixelBufferGetBaseAddress(pixels), width: width, height: height, bitsPerComponent: 8, bytesPerRow: CVPixelBufferGetBytesPerRow(pixels), space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: info)
+        else { return }
+        context.setFillColor(UIColor.black.cgColor)
+        context.fill(CGRect(x: 0, y: 0, width: width, height: height))
+        context.translateBy(x: 0, y: CGFloat(height))
+        context.scaleBy(x: 1, y: -1)
+        UIGraphicsPushContext(context)
+        defer { UIGraphicsPopContext() }
+        let unit = CGFloat(height) / 1080, w = CGFloat(width), h = CGFloat(height)
+        func text(_ s: String, _ font: String, _ size: CGFloat, x: CGFloat, y: CGFloat, align: NSTextAlignment, alpha: CGFloat = 1, tracking: CGFloat = 0) {
+            let style = NSMutableParagraphStyle()
+            style.alignment = align
+            let string = NSAttributedString(string: s, attributes: [
+                .font: UIFont(name: font, size: size * unit) ?? .systemFont(ofSize: size * unit), .foregroundColor: UIColor.white.withAlphaComponent(alpha), .paragraphStyle: style, .kern: tracking * unit])
+            let box = string.size()
+            let left = align == .center ? x - box.width / 2 : align == .right ? x - box.width : x
+            string.draw(at: CGPoint(x: left, y: y - box.height / 2))
+        }
+        switch moment {
+        case let .title(t):
+            text(film.title, "Futura-Medium", 88, x: w / 2, y: h / 2, align: .center, alpha: min(1, t / 0.8) * min(1, max(0, (FilmProject.titleLength - 0.4 - t) / 0.6)), tracking: 2)
+        case let .credits(t):
+            let y = CreditsLayout.scroll(at: t, length: film.creditsLength, rows: credits.count)
+            text(film.title, "Futura-Medium", 60, x: w / 2, y: h * y, align: .center)
+            for (i, credit) in credits.enumerated() {
+                let row = h * (y + CreditsLayout.head + Double(i) * CreditsLayout.row)
+                guard row > -80, row < h + 80 else { continue }
+                text(credit.role.credit, "Futura-Medium", 30, x: w / 2 - 24 * unit, y: row, align: .right, alpha: 0.68)
+                text(credit.name, "Futura-Medium", 30, x: w / 2 + 24 * unit, y: row, align: .left)
+            }
+        default: break
+        }
+    }
+}
+
+/// One set of numbers for the rolling credits, on screen and in the file.
+enum CreditsLayout {
+    static let head = 0.16
+    static let row = 0.062
+    /// Height of the film title, as a share of the screen, at a time in the credits.
+    static func scroll(at t: Double, length: Double, rows: Int) -> Double {
+        let travel = 1.05 + head + Double(rows) * row + 0.05
+        return 1.05 - travel * min(1, t / max(length - 1, 1))
+    }
+}

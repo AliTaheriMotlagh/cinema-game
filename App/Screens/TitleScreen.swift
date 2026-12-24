@@ -1,0 +1,85 @@
+import FilmScience
+import simd
+import StageModel
+import StudioCore
+import SwiftUI
+
+/// Opens on a lit set, with the camera already moving.
+struct TitleScreen: View {
+    @Environment(Game.self) private var game
+    @Environment(Stage.self) private var stage
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var name = ""
+    @FocusState private var isTyping: Bool
+
+    var body: some View {
+        ZStack(alignment: .bottomLeading) {
+            StageView().ignoresSafeArea().accessibilityHidden(true)
+            LinearGradient(colors: [.black.opacity(0.85), .black.opacity(0.0)], startPoint: .bottomLeading, endPoint: .center).ignoresSafeArea().allowsHitTesting(false)
+            VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Roll Credits").font(.title(52)).kerning(1).accessibilityAddTraits(.isHeader)
+                    Text("Learn every job on a film. Earn your name at the end of it.").font(.label(18)).foregroundStyle(Theme.dim)
+                }
+                if game.progress.hasSeenWelcome { menu } else { welcome }
+            }
+            .padding(.horizontal, 28).padding(.bottom, 24)
+        }
+        .onAppear(perform: open)
+    }
+
+    private var menu: some View {
+        HStack(spacing: 12) {
+            if let next = game.progress.next {
+                ActionButton(title: game.progress.records.isEmpty ? "Start learning" : "Continue: \(next.title)", symbol: "play.fill") { game.path = [.career, .lesson(next.id)] }.accessibilityIdentifier("continue")
+            }
+            QuietButton(title: "The crew", symbol: "list.bullet") { game.path = [.career] }.accessibilityIdentifier("career")
+            QuietButton(title: "Make a film", symbol: "film") { game.path = [.films] }.accessibilityIdentifier("films")
+        }
+    }
+
+    private var welcome: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Whose name goes in the credits?").font(.label(16))
+            HStack(spacing: 12) {
+                TextField("Your name", text: $name).font(.title(20)).textInputAutocapitalization(.words).autocorrectionDisabled().focused($isTyping).submitLabel(.done)
+                    .padding(.horizontal, 14).frame(width: 260, height: 46).background(.white.opacity(0.12), in: .rect(cornerRadius: 5)).onSubmit(begin).accessibilityIdentifier("name")
+                ActionButton(title: "Begin", action: begin).disabled(name.trimmingCharacters(in: .whitespaces).isEmpty).opacity(name.trimmingCharacters(in: .whitespaces).isEmpty ? 0.4 : 1).accessibilityIdentifier("begin")
+            }
+        }
+    }
+
+    private func begin() {
+        guard !name.trimmingCharacters(in: .whitespaces).isEmpty else { return }
+        isTyping = false
+        game.setName(name)
+        if let first = Curriculum.path.first { game.path = [.career, .lesson(first.id)] }
+    }
+
+    private func open() {
+        let script = ScriptScene.named("reel1")
+        guard let manifest = try? game.content.manifest(script.set) else { return }
+        var state = StageState(set: script.set, camera: AutoCrew.stock(for: script), actors: script.actors(cast: ScriptScene.defaultCast[script.id]!, manifest: manifest), atmosphere: script.atmosphere())
+        state.camera.focalLength = 32
+        state.camera.position = SIMD3(-1.35, 1.35, 3.6)
+        state.camera.aim(at: SIMD3(-0.15, 1.3, -1.2))
+        state.camera.focusDistance = 5
+        stage.open(Setup(state: state, grade: Grade(look: "ember", lookStrength: 1)))
+        AutoCrew.light(&stage.setup.state, people: stage.people, manifest: manifest, mood: .night)
+        stage.hidesGear = true
+        stage.allowsCamera = false
+        // Fill the screen: this is a window on the set, not a film frame.
+        stage.setup.camera.aspect = .wide
+        stage.insets = EdgeInsets(top: -60, leading: -60, bottom: -60, trailing: -60)
+        let from = stage.setup.camera, still = reduceMotion
+        let started = CACurrentMediaTime()
+        stage.pilot = { _, _ in
+            var c = from
+            let t = still ? 0 : Float(sin((CACurrentMediaTime() - started) / 14))
+            c.position += SIMD3(t * 0.55, 0, -abs(t) * 0.35)
+            c.aim(at: SIMD3(-0.15, 1.3, -1.2))
+            return (c, false)
+        }
+        game.sound.ambience(set: "office", isNight: true, gain: 0.7)
+    }
+}

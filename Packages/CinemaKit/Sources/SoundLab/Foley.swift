@@ -1,0 +1,235 @@
+import Foundation
+
+/// Sounds made by hand: steps, cloth, clicks and gusts, built from filtered noise and short resonances.
+public enum Foley {
+    public enum Surface: String, Codable, CaseIterable, Sendable {
+        case wood, concrete, wet, sand
+
+        public static func of(set: String) -> Surface {
+            switch set {
+            case "alley": .wet
+            case "desert": .sand
+            case "stage": .concrete
+            default: .wood
+            }
+        }
+    }
+
+    private static func burst(_ seconds: Double, attack: Double, decay: Double, seed: UInt64, filter: Biquad, gain: Float) -> [Float] {
+        var dice = Dice(seed), f = filter
+        return (0 ..< Int(seconds * Audio.rate)).map { i in
+            let t = Double(i) / Audio.rate
+            return f.process(dice.noise()) * Float(min(1, t / attack) * exp(-t / decay)) * gain
+        }
+    }
+
+    private static func ring(_ seconds: Double, _ partials: [(frequency: Double, decay: Double, gain: Double)]) -> [Float] {
+        (0 ..< Int(seconds * Audio.rate)).map { i in
+            let t = Double(i) / Audio.rate
+            return Float(partials.reduce(0) { $0 + sin(2 * .pi * $1.frequency * t) * exp(-t / $1.decay) * $1.gain } * min(1, t / 0.0006))
+        }
+    }
+
+    static func sum(_ parts: [(sound: [Float], at: Double)]) -> [Float] {
+        var out = [Float](repeating: 0, count: parts.map { Int($0.at * Audio.rate) + $0.sound.count }.max() ?? 0)
+        for p in parts {
+            let start = Int(p.at * Audio.rate)
+            for i in p.sound.indices { out[start + i] += p.sound[i] }
+        }
+        return out
+    }
+
+    /// Heel, then sole. Every seed is a slightly different step.
+    public static func footstep(_ surface: Surface, seed: UInt64) -> Audio {
+        var dice = Dice(seed &+ 77)
+        let pitch = Double(dice.pick(0.9 ... 1.12)), hard = dice.pick(0.8 ... 1.1), roll = Double(dice.pick(0.07 ... 0.11))
+        var parts: [(sound: [Float], at: Double)]
+        switch surface {
+        case .wood:
+            parts = [(ring(0.22, [(96 * pitch, 0.05, 0.5), (182 * pitch, 0.035, 0.3), (410 * pitch, 0.016, 0.16)]), 0),
+                     (burst(0.06, attack: 0.0006, decay: 0.009, seed: seed, filter: .bandPass(1700 * pitch, q: 0.8), gain: 0.8 * hard), 0),
+                     (burst(0.09, attack: 0.004, decay: 0.02, seed: seed &+ 1, filter: .bandPass(900 * pitch, q: 0.7), gain: 0.32), roll)]
+        case .concrete, .wet:
+            parts = [(ring(0.12, [(120 * pitch, 0.02, 0.3), (240 * pitch, 0.014, 0.2)]), 0),
+                     (burst(0.06, attack: 0.0004, decay: 0.007, seed: seed, filter: .bandPass(2600 * pitch, q: 0.7), gain: 0.9 * hard), 0),
+                     (burst(0.12, attack: 0.006, decay: 0.028, seed: seed &+ 1, filter: .bandPass(3200 * pitch, q: 0.6), gain: 0.22), roll)]
+            if surface == .wet {
+                parts.append((burst(0.28, attack: 0.008, decay: 0.05, seed: seed &+ 2, filter: .bandPass(4300 * pitch, q: 0.9), gain: 0.4), 0.012))
+                parts.append((ring(0.09, [(1250 * pitch, 0.012, 0.06), (1900 * pitch, 0.009, 0.05)]), 0.05 + roll * 0.4))
+            }
+        case .sand:
+            parts = [(ring(0.1, [(78 * pitch, 0.03, 0.28)]), 0), (burst(0.3, attack: 0.018, decay: 0.055, seed: seed, filter: .bandPass(2300 * pitch, q: 0.5), gain: 0.5 * hard), 0),
+                     (burst(0.26, attack: 0.03, decay: 0.05, seed: seed &+ 1, filter: .bandPass(3400 * pitch, q: 0.5), gain: 0.3), roll)]
+        }
+        return Audio(mono: sum(parts).map { $0 * 0.42 })
+    }
+
+    /// Two sticks of a slate meeting.
+    public static func clap(seed: UInt64 = 1) -> Audio {
+        Room.stage.apply(Audio(mono: sum([
+            (ring(0.16, [(760, 0.016, 0.5), (1430, 0.011, 0.4), (2210, 0.008, 0.25)]), 0),
+            (burst(0.05, attack: 0.0003, decay: 0.005, seed: seed, filter: .bandPass(3100, q: 0.6), gain: 1.4), 0),
+        ]).map { $0 * 0.6 }), tail: 0.8)
+    }
+
+    /// An editor's cut: a soft mechanical tick.
+    public static func cut() -> Audio {
+        Audio(mono: sum([(ring(0.07, [(1900, 0.006, 0.3), (3100, 0.004, 0.2)]), 0), (burst(0.03, attack: 0.0004, decay: 0.004, seed: 5, filter: .highPass(2500), gain: 0.35), 0.028)]))
+    }
+
+    /// Wind machine: a gust that swells and dies.
+    public static func gust(seconds: Double = 2.4, seed: UInt64 = 3) -> Audio {
+        let n = Int(seconds * Audio.rate)
+        var dice = Dice(seed), l1: Float = 0, l2: Float = 0, r1: Float = 0
+        var out = Audio(seconds: seconds)
+        for i in 0 ..< n {
+            let t = Double(i) / Double(n), swell = Float(pow(sin(t * .pi), 1.5)), k = 0.012 + 0.06 * swell
+            l1 += (dice.noise() - l1) * k
+            l2 += (l1 - l2) * k * 2
+            r1 += (dice.noise() - r1) * k
+            out.left[i] = (l2 * 0.7 + l1 * 0.6) * swell * 1.6
+            out.right[i] = (l2 * 0.7 + r1 * 0.6) * swell * 1.6
+        }
+        return out
+    }
+
+    /// The breath before a line.
+    public static func breath() -> Audio {
+        Audio(mono: burst(0.4, attack: 0.14, decay: 0.09, seed: 21, filter: .bandPass(1700, q: 0.5), gain: 0.25))
+    }
+
+    /// Dolly wheels on track.
+    public static func track() -> Audio {
+        Audio(mono: sum([(burst(0.7, attack: 0.2, decay: 0.2, seed: 4, filter: .bandPass(240, q: 0.8), gain: 0.9), 0), (ring(0.2, [(330, 0.03, 0.05)]), 0.3)]))
+    }
+
+    public static func thump() -> Audio { Audio(mono: ring(0.5, [(52, 0.12, 0.8), (88, 0.07, 0.35)])) }
+
+    public static func named(_ name: String, surface: Surface = .wood, seed: UInt64 = 1) -> Audio {
+        switch name {
+        case "clap": clap(seed: seed)
+        case "cut": cut()
+        case "gust": gust(seed: seed)
+        case "breath": breath()
+        case "track": track()
+        case "step": footstep(surface, seed: seed)
+        default: thump()
+        }
+    }
+}
+
+/// The sound of a place when nobody speaks. Never silence.
+public enum Ambience {
+    public static func bed(set: String, isNight: Bool, seconds: Double = 24) -> Audio {
+        let n = Int(seconds * Audio.rate)
+        var out = Audio(seconds: seconds)
+        func pour(_ filterL: Biquad, _ filterR: Biquad, gain: Float, seed: UInt64, swing: Double = 0, period: Double = 9) {
+            var l = filterL, r = filterR, dice = Dice(seed)
+            for i in 0 ..< n {
+                let t = Double(i) / Audio.rate
+                let g = swing == 0 ? gain : gain * Float(1 + swing * (sin(2 * .pi * t / period) * 0.6 + sin(2 * .pi * t / period * 2.37 + 1) * 0.4))
+                out.left[i] += l.process(dice.noise()) * g
+                out.right[i] += r.process(dice.noise()) * g
+            }
+        }
+        func hum(_ frequency: Double, gain: Double) {
+            for i in 0 ..< n {
+                let t = Double(i) / Audio.rate, s = Float((sin(2 * .pi * frequency * t) + 0.4 * sin(4 * .pi * frequency * t) + 0.15 * sin(6 * .pi * frequency * t)) * gain)
+                out.left[i] += s
+                out.right[i] += s
+            }
+        }
+        func sprinkle(every: Double, seed: UInt64, _ make: (inout Dice) -> (Audio, Float)) {
+            var dice = Dice(seed), t = Double(dice.next()) * every
+            while t < seconds - 1 {
+                let (sound, gain) = make(&dice)
+                out.add(sound, at: t, gain: gain)
+                t += every * Double(dice.pick(0.4 ... 1.8))
+            }
+        }
+        func rain(_ gain: Float) {
+            pour(.bandPass(3800, q: 0.35), .bandPass(4100, q: 0.35), gain: 0.05 * gain, seed: 41, swing: 0.15, period: 13)
+            pour(.lowPass(420), .lowPass(400), gain: 0.05 * gain, seed: 42)
+            sprinkle(every: 0.09, seed: 43) { dice in (drop(dice.pick(900 ... 2600), seed: UInt64(dice.next() * 9999)), dice.pick(0.02 ... 0.09) * gain) }
+        }
+        switch set {
+        case "office":
+            pour(.lowPass(170), .lowPass(160), gain: 0.05, seed: 1)
+            hum(50, gain: 0.0024)
+            rain(0.55)
+            sprinkle(every: 9, seed: 5) { dice in (car(seconds: 4.5, seed: UInt64(dice.next() * 999)), dice.pick(0.12 ... 0.26)) }
+        case "living":
+            pour(.lowPass(260), .lowPass(240), gain: 0.032, seed: 11)
+            for i in stride(from: 0.0, to: seconds - 0.2, by: 1) { out.add(tick(Int(i).isMultiple(of: 2)), at: i, gain: 0.07) }
+            sprinkle(every: 2.8, seed: 14) { dice in (bird(seed: UInt64(dice.next() * 9999)), dice.pick(0.014 ... 0.04)) }
+        case "alley":
+            pour(.lowPass(140), .lowPass(150), gain: 0.09, seed: 21, swing: 0.2, period: 17)
+            pour(.bandPass(620, q: 0.5), .bandPass(560, q: 0.5), gain: 0.009, seed: 22)
+            hum(100, gain: 0.0022)
+            sprinkle(every: 0.9, seed: 23) { dice in (drop(dice.pick(700 ... 1900), seed: UInt64(dice.next() * 9999)), dice.pick(0.08 ... 0.25)) }
+            sprinkle(every: 11, seed: 24) { dice in (car(seconds: 5, seed: UInt64(dice.next() * 999)), dice.pick(0.18 ... 0.34)) }
+            out = Room(seconds: 1.6, size: 1.6, brightness: 0.4, wet: 0.2).apply(out)
+        case "desert":
+            pour(.bandPass(330, q: 0.5), .bandPass(300, q: 0.5), gain: 0.05, seed: 31, swing: 0.65, period: 8.3)
+            pour(.bandPass(1250, q: 1.4), .bandPass(1120, q: 1.4), gain: 0.011, seed: 32, swing: 0.9, period: 5.9)
+            if isNight { sprinkle(every: 0.7, seed: 33) { dice in (cricket(seed: UInt64(dice.next() * 99)), dice.pick(0.012 ... 0.03)) } }
+        default:
+            pour(.lowPass(200), .lowPass(190), gain: 0.04, seed: 51)
+            hum(60, gain: 0.0018)
+        }
+        return out
+    }
+
+    private static func drop(_ frequency: Float, seed: UInt64) -> Audio {
+        let f = Double(frequency)
+        let samples = (0 ..< Int(0.09 * Audio.rate)).map { i -> Float in
+            let t = Double(i) / Audio.rate
+            return Float(sin(2 * .pi * f * t * (1 + t * 5)) * exp(-t / 0.014) * min(1, t / 0.0008))
+        }
+        return Audio(mono: samples, pan: Double(seed % 200) / 100 - 1)
+    }
+
+    private static func car(seconds: Double, seed: UInt64) -> Audio {
+        var dice = Dice(seed), low = Biquad.lowPass(480), body = Biquad.lowPass(150)
+        let n = Int(seconds * Audio.rate)
+        var out = Audio(seconds: seconds)
+        for i in 0 ..< n {
+            let t = Double(i) / Double(n), x = dice.noise(), swell = Float(exp(-pow((t - 0.5) / 0.2, 2)))
+            let s = (low.process(x) * 0.5 + body.process(x) * 1.6) * swell
+            out.left[i] = s * Float(1.2 - t)
+            out.right[i] = s * Float(0.2 + t)
+        }
+        return out
+    }
+
+    private static func tick(_ isTick: Bool) -> Audio {
+        let f = isTick ? 2300.0 : 1850
+        return Room.living.apply(Audio(mono: (0 ..< Int(0.05 * Audio.rate)).map { i in
+            let t = Double(i) / Audio.rate
+            return Float((sin(2 * .pi * f * t) + 0.5 * sin(2 * .pi * f * 1.71 * t)) * exp(-t / 0.004))
+        }, pan: -0.5), tail: 0.3)
+    }
+
+    private static func bird(seed: UInt64) -> Audio {
+        var dice = Dice(seed)
+        let notes = 2 + Int(dice.next() * 4), base = Double(dice.pick(2700 ... 4300))
+        var samples: [Float] = []
+        for _ in 0 ..< notes {
+            let f = base * Double(dice.pick(0.85 ... 1.25)), bend = Double(dice.pick(-0.25 ... 0.3)), length = Double(dice.pick(0.05 ... 0.12))
+            samples += (0 ..< Int(length * Audio.rate)).map { i in
+                let t = Double(i) / Audio.rate, u = t / length
+                return Float(sin(2 * .pi * f * t * (1 + bend * u)) * pow(sin(u * .pi), 1.3))
+            }
+            samples += [Float](repeating: 0, count: Int(Double(dice.pick(0.02 ... 0.09)) * Audio.rate))
+        }
+        return Room(seconds: 0.7, size: 1.5, brightness: 0.6, wet: 0.3).apply(Audio(mono: samples, pan: Double(dice.noise()) * 0.8), tail: 0.5)
+    }
+
+    private static func cricket(seed: UInt64) -> Audio {
+        let f = 4100.0 + Double(seed % 7) * 60
+        return Audio(mono: (0 ..< Int(0.36 * Audio.rate)).map { i in
+            let t = Double(i) / Audio.rate
+            return Float(sin(2 * .pi * f * t) * max(0, sin(2 * .pi * 28 * t)) * sin(min(1, t / 0.36) * .pi))
+        }, pan: Double(seed % 21) / 10 - 1)
+    }
+}

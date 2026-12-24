@@ -1,0 +1,118 @@
+"""Helpers shared by the Blender scripts: axes, vertex packing and texture compression.
+
+The game is Y-up and works in metres. Blender is Z-up, so (x, y, z) becomes (x, z, -y).
+"""
+import json
+import pathlib
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
+from mathutils import Matrix
+
+AXES = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
+AXES3 = np.array(((1, 0, 0), (0, 0, 1), (0, -1, 0)), dtype=np.float32)
+
+
+def to_game(points):
+    return np.asarray(points, dtype=np.float32) @ AXES3.T
+
+
+def pack_direction(vectors, sign=None):
+    """Unit vectors to 10:10:10:2 unsigned integers, matching packDirection in Common.h."""
+    v = np.clip(np.asarray(vectors, dtype=np.float64) * 0.5 + 0.5, 0, 1)
+    q = np.rint(v * 1023).astype(np.uint32)
+    packed = q[:, 0] | (q[:, 1] << 10) | (q[:, 2] << 20)
+    if sign is not None:
+        packed |= np.where(np.asarray(sign) < 0, 0, 3).astype(np.uint32) << 30
+    return packed
+
+
+def normalize(v):
+    length = np.linalg.norm(v, axis=1, keepdims=True)
+    return v / np.maximum(length, 1e-9)
+
+
+def mesh_corners(mesh):
+    """Per-corner arrays of a triangulated copy of a mesh: vertex index, normal, tangent, sign, uv, material."""
+    if not mesh.uv_layers:
+        mesh.uv_layers.new(name="uv")
+    mesh.calc_loop_triangles()
+    count = len(mesh.loops)
+    vertex = np.empty(count, np.int32)
+    mesh.loops.foreach_get("vertex_index", vertex)
+    normal = np.empty(count * 3, np.float32)
+    mesh.corner_normals.foreach_get("vector", normal)
+    uv = np.empty(count * 2, np.float32)
+    mesh.uv_layers.active.data.foreach_get("uv", uv)
+    normal, uv = normal.reshape(-1, 3), uv.reshape(-1, 2)
+
+    triangles = np.empty(len(mesh.loop_triangles) * 3, np.int32)
+    mesh.loop_triangles.foreach_get("loops", triangles)
+    material = np.empty(len(mesh.loop_triangles), np.int32)
+    mesh.loop_triangles.foreach_get("material_index", material)
+    position = np.empty(len(mesh.vertices) * 3, np.float32)
+    mesh.vertices.foreach_get("co", position)
+    position = position.reshape(-1, 3)
+    tangent, sign = tangents(position[vertex], normal, uv, triangles.reshape(-1, 3))
+    return vertex, position, normal, tangent, sign, uv, triangles.reshape(-1, 3), material
+
+
+def tangents(position, normal, uv, triangles):
+    """Tangents averaged over triangles, for tangent-space normal maps."""
+    a, b, c = triangles[:, 0], triangles[:, 1], triangles[:, 2]
+    e1, e2 = position[b] - position[a], position[c] - position[a]
+    d1, d2 = uv[b] - uv[a], uv[c] - uv[a]
+    determinant = d1[:, 0] * d2[:, 1] - d2[:, 0] * d1[:, 1]
+    r = np.where(np.abs(determinant) > 1e-12, 1.0 / np.where(determinant == 0, 1, determinant), 0)[:, None]
+    along = (e1 * d2[:, 1:2] - e2 * d1[:, 1:2]) * r
+    across = (e2 * d1[:, 0:1] - e1 * d2[:, 0:1]) * r
+    tangent, bitangent = np.zeros_like(position), np.zeros_like(position)
+    for corner in (a, b, c):
+        np.add.at(tangent, corner, along)
+        np.add.at(bitangent, corner, across)
+    tangent = tangent - normal * np.sum(tangent * normal, axis=1, keepdims=True)
+    missing = np.linalg.norm(tangent, axis=1) < 1e-8
+    if missing.any():
+        helper = np.where(np.abs(normal[missing, 2:3]) < 0.9, [[0, 0, 1]], [[1, 0, 0]])
+        tangent[missing] = np.cross(helper, normal[missing])
+    tangent = normalize(tangent)
+    sign = np.where(np.sum(np.cross(normal, tangent) * bitangent, axis=1) < 0, -1.0, 1.0)
+    return tangent, sign
+
+
+def unique_rows(columns):
+    """Collapse identical corners. Returns (first corner of each unique vertex, corner -> vertex)."""
+    table = np.concatenate([np.ascontiguousarray(c).reshape(len(c), -1).astype(np.float32) for c in columns], axis=1)
+    table = np.round(table, 5) + 0.0
+    view = np.ascontiguousarray(table).view(np.dtype((np.void, table.dtype.itemsize * table.shape[1]))).ravel()
+    _, first, inverse = np.unique(view, return_index=True, return_inverse=True)
+    return first, inverse.ravel()
+
+
+def compress_texture(source, target, kind, quality="ASTC6x6", size=None):
+    """One image to a mip-mapped ASTC texture. kind is 'color', 'data' or 'normal'."""
+    if target.exists() and target.stat().st_mtime > source.stat().st_mtime:
+        return
+    target.parent.mkdir(parents=True, exist_ok=True)
+    command = ["xcrun", "TextureConverter", f"--compression_format={quality}", "--file_format=KTX",
+               "--compression_quality=Production", "--disable_annotation", "--wrap_mode=Repeat"]
+    if kind == "color":
+        command += ["--gamma_in=sRGB", "--gamma_out=sRGB", "--srgb_format"]
+    if kind == "normal":
+        command += ["--normal_map"]
+    if size:
+        command += [f"--max_extent={size}"]
+    result = subprocess.run([*command, f"--output={target}", str(source)], capture_output=True, text=True, check=False)
+    if result.returncode != 0 or not target.exists():
+        raise RuntimeError(f"{source.name}: {result.stdout[-400:]}{result.stderr[-400:]}")
+
+
+def compress_all(jobs):
+    # The converter is itself multithreaded; two at a time keeps an 8 GB Mac responsive.
+    with ThreadPoolExecutor(2) as pool:
+        list(pool.map(lambda job: compress_texture(*job[0], **job[1]), jobs))
+
+
+def write_json(path, value):
+    pathlib.Path(path).write_text(json.dumps(value, separators=(",", ":")))

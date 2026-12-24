@@ -1,0 +1,116 @@
+import CoreGraphics
+import FilmScience
+import Foundation
+import simd
+import StageBench
+import StageEngine
+import StageModel
+import StudioCore
+import Testing
+
+@Suite("Renderer", .serialized) struct RendererTests {
+    let bench: StageBench
+
+    init() throws { bench = try StageBench(quality: .fine) }
+
+    func meter(_ lights: [FilmLight], at position: SIMD3<Float> = SIMD3(0, 1.5, 0), normal: SIMD3<Float> = SIMD3(0, 0, 1), camera: CameraState = CameraState()) throws -> MeterResult {
+        var frame = StageFrame(state: StageState(set: Limbo.id, camera: camera, lights: lights, atmosphere: Atmosphere(hour: 0, haze: 0)), poses: [:], time: 0)
+        frame.meters = [MeterRequest(id: "m", position: position, normal: normal)]
+        _ = try bench.renderer.still(frame, width: 192, height: 108)
+        return try #require(bench.renderer.meters["m"])
+    }
+
+    func lamp(_ distance: Float, fixture: String = "daylight1200") -> FilmLight {
+        FilmLight(id: "key", name: "Key", fixture: fixture, position: SIMD3(0, 1.5, distance), target: SIMD3(0, 1.5, 0), beam: 30)
+    }
+
+    @Test("The set obeys the inverse square law")
+    func inverseSquare() throws {
+        let near = try meter([lamp(2)]).direct.y, far = try meter([lamp(4)]).direct.y
+        #expect(abs(near / far - 4) < 0.35, "ratio \(near / far)")
+    }
+
+    @Test("The meter agrees with the lamp's own data sheet", arguments: ["daylight1200", "fresnel650", "panel", "softbox"])
+    func calibrated(fixture: String) throws {
+        let light = lamp(3, fixture: fixture)
+        let expected = light.illuminance(at: Double(simd_distance(light.facePosition, SIMD3(0, 1.5, 0))))
+        let measured = ColorScience.luminance(try meter([light]).direct)
+        #expect(abs(log2(measured / expected)) < 0.35, "\(fixture): \(measured) lux, data sheet \(expected)")
+    }
+
+    @Test("Two lamps add up, and a lamp that is off gives nothing")
+    func adds() throws {
+        var other = lamp(3)
+        other.id = "two"
+        let one = try meter([lamp(3)]).lux, both = try meter([lamp(3), other]).lux
+        #expect(abs(both / one - 2) < 0.05)
+        other.isOn = false
+        let dark = try meter([other]).lux
+        #expect(dark < 0.01)
+    }
+
+    @Test("One stop of iris is one stop of picture")
+    func exposure() throws {
+        func grey(_ t: Double) throws -> Double {
+            var c = CameraState(position: SIMD3(0, 3, 0.01), exposure: ExposureSettings(tStop: t))
+            c.aim(at: .zero)
+            var light = lamp(3)
+            light.position = SIMD3(1, 3.5, 1)
+            light.aim(at: .zero)
+            light.dimmer = 0.03
+            _ = try meter([light], camera: c)
+            return PictureStatistics(try #require(bench.renderer.scope)).averageStops
+        }
+        let open = try grey(4), closed = try grey(5.6)
+        #expect(abs(open - closed - 1) < 0.12)
+    }
+
+    @Test("Every set renders a picture with something in it", arguments: ["office", "living", "alley", "desert", "stage"])
+    func sets(id: String) throws {
+        let manifest = try bench.content.manifest(id)
+        #expect(manifest.marks.count >= 4)
+        var c = CameraState(position: SIMD3(0.3, 1.5, 4), focalLength: 28)
+        c.aim(at: SIMD3(0, 1.3, -1))
+        c.exposure = ExposureSettings(tStop: 4, exposureIndex: 800, neutralDensity: id == "desert" ? 5 : id == "living" ? 2 : 0)
+        let state = StageState(set: id, camera: c, atmosphere: Atmosphere(hour: id == "office" || id == "alley" ? 23 : 15))
+        let image = try bench.photograph(Setup(state: state), people: [:], poses: [:], width: 320)
+        #expect(image.width == 320)
+        let s = PictureStatistics(try #require(bench.renderer.scope))
+        #expect(s.averageStops > -7 && s.averageStops < 3 && s.spread > 1, "\(s)")
+    }
+
+    @Test("The same frame renders the same way twice")
+    func repeatable() throws {
+        guard case let .stage(lesson)? = Lesson.named("op.closeup")?.activity else { return }
+        let a = try bench.rehearse(lesson, solved: true, width: 320), statsA = PictureStatistics(try #require(bench.renderer.scope))
+        let b = try bench.rehearse(lesson, solved: true, width: 320), statsB = PictureStatistics(try #require(bench.renderer.scope))
+        #expect(a.isWon && b.isWon)
+        // Film grain and sample jitter differ between frames; the exposure may not.
+        #expect(abs(statsA.averageStops - statsB.averageStops) < 0.06)
+    }
+}
+
+@Suite("Content") struct ContentTests {
+    @Test("Every actor, texture and mark that data refers to exists")
+    func references() throws {
+        let bench = try StageBench()
+        for member in CastMember.all {
+            let troupe = try bench.troupe([member.id])
+            #expect(troupe.rigs[member.id] != nil)
+        }
+        for story in Story.all {
+            for scene in story.scenes {
+                let manifest = try bench.content.manifest(scene.set)
+                for mark in scene.marks.values { #expect(manifest.mark(mark) != nil, "\(scene.id) needs \(mark)") }
+                for beat in scene.beats { if case let .walk(name) = beat.kind { #expect(manifest.mark(name) != nil) } }
+                #expect(ScriptScene.defaultCast[scene.id] != nil)
+            }
+        }
+        for lesson in Curriculum.all {
+            guard case let .stage(stage) = lesson.activity else { continue }
+            let items = Set(try bench.content.manifest(stage.start.state.set).instances.map(\.item))
+            for goal in stage.goals { if case let .struck(item) = goal.metric { #expect(items.contains(item), "\(lesson.id) strikes \(item)") } }
+            if let plate = stage.start.plate { #expect(FileManager.default.fileExists(atPath: bench.content.folder.appending(path: "textures/\(plate).ktx").path)) }
+        }
+    }
+}

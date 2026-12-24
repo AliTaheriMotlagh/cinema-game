@@ -1,0 +1,384 @@
+import FilmScience
+import Foundation
+import SoundLab
+import StageModel
+import simd
+
+/// One camera setup, shot for the length of its scene. Every take of a scene shares one performance, so any two cut together.
+public struct Shot: Codable, Hashable, Identifiable, Sendable {
+    public var id: String
+    public var name: String
+    public var angle: AutoCrew.Angle?
+    public var take: CameraTake
+    public var isPlayers: Bool
+    /// Light on the favoured face when the shot was made, in stops from middle grey.
+    public var faceStops: Double?
+    public var contrast: Double?
+
+    public init(id: String = UUID().uuidString, name: String, angle: AutoCrew.Angle?, take: CameraTake, isPlayers: Bool, faceStops: Double? = nil, contrast: Double? = nil) {
+        self.id = id
+        self.name = name
+        self.angle = angle
+        self.take = take
+        self.isPlayers = isPlayers
+        self.faceStops = faceStops
+        self.contrast = contrast
+    }
+}
+
+/// From `time` on, the film shows this shot.
+public struct Cut: Codable, Hashable, Sendable {
+    public var time: Double
+    public var shot: String
+
+    public init(time: Double, shot: String) {
+        self.time = time
+        self.shot = shot
+    }
+}
+
+public struct SceneWork: Codable, Hashable, Identifiable, Sendable {
+    public var id: String { scene }
+    public var scene: String
+    /// The dressed and lit set.
+    public var state: StageState
+    public var performance: Performance?
+    public var intensity: Double = 1
+    public var isLitByPlayer = false
+    public var shots: [Shot] = []
+    public var cuts: [Cut] = []
+    /// Seconds of the performance that made it into the film.
+    public var start = 0.4
+    public var end: Double?
+
+    public init(scene: String, state: StageState) {
+        self.scene = scene
+        self.state = state
+    }
+
+    public var script: ScriptScene { .named(scene) }
+    public var range: ClosedRange<Double> {
+        let last = performance?.duration ?? 1, from = min(start, last - 0.5)
+        return from ... max(from + 0.5, min(end ?? last, last))
+    }
+
+    public var length: Double { range.upperBound - range.lowerBound }
+    public func shot(_ id: String) -> Shot? { shots.first { $0.id == id } }
+
+    /// The cut on screen at a scene time.
+    public func cut(at time: Double) -> Cut? { cuts.last { $0.time <= time + 1e-6 } ?? cuts.first }
+
+    /// Inserts a cut. Cutting to the shot already on screen does nothing, and cuts that now repeat are removed.
+    public mutating func cut(to shot: String, at time: Double) {
+        guard self.shot(shot) != nil else { return }
+        let t = min(max(time, range.lowerBound), range.upperBound)
+        // A cut nearly on top of another replaces it.
+        cuts.removeAll { abs($0.time - t) < 0.2 }
+        cuts.append(Cut(time: cuts.isEmpty ? range.lowerBound : t, shot: shot))
+        tidy()
+    }
+
+    public mutating func moveCut(_ index: Int, to time: Double) {
+        guard cuts.indices.contains(index), index > 0 else { return }
+        let low = cuts[index - 1].time + 0.25, high = (index + 1 < cuts.count ? cuts[index + 1].time : range.upperBound) - 0.25
+        if low < high { cuts[index].time = min(max(time, low), high) }
+    }
+
+    public mutating func removeCut(_ index: Int) {
+        guard cuts.count > 1, cuts.indices.contains(index) else { return }
+        let from = cuts[index].time
+        cuts.remove(at: index)
+        if index == 0 { cuts[0].time = from }
+        tidy()
+    }
+
+    /// Deletes a shot and any cut that used it.
+    public mutating func removeShot(_ id: String) {
+        shots.removeAll { $0.id == id }
+        cuts.removeAll { $0.shot == id }
+        tidy()
+    }
+
+    private mutating func tidy() {
+        cuts.sort { $0.time < $1.time }
+        var kept: [Cut] = []
+        for c in cuts where kept.last?.shot != c.shot { kept.append(c) }
+        cuts = kept
+    }
+}
+
+/// A film in the making. Nothing here is a picture: it is every decision, from which the picture is made.
+public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
+    /// The jobs a film needs, in the order they happen.
+    public enum Job: String, Codable, CaseIterable, Identifiable, Sendable {
+        case casting, design, direction, lighting, camera, editing, sound, music, colour, release
+
+        public var id: String { rawValue }
+        public var title: String {
+            switch self {
+            case .casting: "Casting"
+            case .design: "Design"
+            case .direction: "Direction"
+            case .lighting: "Lighting"
+            case .camera: "Camera"
+            case .editing: "Editing"
+            case .sound: "Sound"
+            case .music: "Music"
+            case .colour: "Colour"
+            case .release: "Release"
+            }
+        }
+
+        /// The roles whose credit this job earns.
+        public var roles: [String] {
+            switch self {
+            case .casting: ["casting"]
+            case .design: ["designer", "props", "costume"]
+            case .direction: ["director"]
+            case .lighting: ["gaffer", "dp"]
+            case .camera: ["operator", "focus"]
+            case .editing: ["editor"]
+            case .sound: ["sounddesign", "foley"]
+            case .music: ["composer"]
+            case .colour: ["colorist"]
+            case .release: ["marketing", "producer"]
+            }
+        }
+    }
+
+    public var id: UUID
+    public var title: String
+    public var story: String
+    public var created: Date
+    public var cast: [String: String]
+    public var wardrobe: [String: RGB]
+    public var scenes: [SceneWork]
+    public var grade: Grade
+    public var music: ScoreSettings
+    public var mix: MixSettings
+    /// Jobs the player did in person. The rest went to the crew.
+    public var done: Set<Job>
+    public var campaign: Campaign
+    public var premiere: FilmReport?
+
+    public enum Campaign: String, Codable, CaseIterable, Sendable {
+        case festival, internet, cinemas
+
+        public var name: String { ["festival": "Festivals first", "internet": "Online trailer", "cinemas": "Wide in cinemas"][rawValue]! }
+        public var note: String {
+            switch self {
+            case .festival: "Slow and proud. Good reviews count double."
+            case .internet: "Fast and loud. A striking look counts double."
+            case .cinemas: "Expensive. Sound and picture must both hold up."
+            }
+        }
+    }
+
+    public init(story: Story, title: String? = nil, manifests: (String) -> SetManifest?) {
+        id = UUID()
+        self.title = title ?? story.title
+        self.story = story.id
+        created = Date()
+        cast = ScriptScene.defaultCast[story.scenes[0].id] ?? ["a": "walter", "b": "ines"]
+        wardrobe = [:]
+        grade = Grade(look: story.look, lookStrength: 0.85)
+        switch story.id {
+        case "inventory": music = ScoreSettings(tempo: 62, minor: 0.3, tension: 0.05, density: 0.35, seed: 4)
+        case "salt": music = ScoreSettings(tempo: 74, minor: 0.9, tension: 0.6, density: 0.2, seed: 9)
+        default: music = ScoreSettings(tempo: 64, minor: 0.9, tension: 0.4, density: 0.3, seed: 2)
+        }
+        mix = MixSettings()
+        done = []
+        campaign = .festival
+        scenes = []
+        scenes = story.scenes.compactMap { scene in
+            guard let manifest = manifests(scene.set) else { return nil }
+            var state = StageState(set: scene.set, camera: AutoCrew.stock(for: scene), actors: scene.actors(cast: cast, manifest: manifest), atmosphere: scene.atmosphere())
+            state.practicals = [:]
+            return SceneWork(scene: scene.id, state: state)
+        }
+    }
+
+    public var script: Story { .named(story) }
+
+    /// Gives a part to someone else, everywhere. Performances must be rehearsed again.
+    public mutating func recast(_ part: String, as member: String) {
+        guard cast[part] != member else { return }
+        cast[part] = member
+        for i in scenes.indices {
+            for k in scenes[i].state.actors.indices where scenes[i].state.actors[k].id == part { scenes[i].state.actors[k].cast = member }
+            scenes[i].performance = nil
+            scenes[i].shots = []
+            scenes[i].cuts = []
+        }
+        premiere = nil
+    }
+
+    public mutating func dress(_ part: String, in colour: RGB) {
+        wardrobe[part] = colour
+        for i in scenes.indices { for k in scenes[i].state.actors.indices where scenes[i].state.actors[k].id == part { scenes[i].state.actors[k].wardrobe = colour } }
+    }
+
+    // MARK: The film as a timeline
+
+    public static let titleLength = 4.0
+    public static let gapLength = 0.6
+
+    public enum Moment: Hashable, Sendable {
+        case title(Double)
+        case scene(index: Int, time: Double, shot: String, isCut: Bool)
+        case black
+        case credits(Double)
+        case end
+    }
+
+    public var creditsLength: Double { 16 + Double(Role.all.count) * 0.55 }
+    public var picturesLength: Double { scenes.map(\.length).reduce(0, +) + Double(scenes.count) * Self.gapLength }
+    public var length: Double { Self.titleLength + picturesLength + creditsLength }
+
+    /// Film time at which a scene starts.
+    public func start(ofScene index: Int) -> Double {
+        Self.titleLength + scenes.prefix(index).map { $0.length + Self.gapLength }.reduce(0, +)
+    }
+
+    /// What is on screen at a film time.
+    public func moment(at time: Double) -> Moment {
+        if time < Self.titleLength { return .title(max(0, time)) }
+        var t = time - Self.titleLength
+        for (i, scene) in scenes.enumerated() {
+            if t < scene.length {
+                let at = scene.range.lowerBound + t
+                guard let cut = scene.cut(at: at) else { return .black }
+                return .scene(index: i, time: at, shot: cut.shot, isCut: at - max(cut.time, scene.range.lowerBound) < 1.0 / 24)
+            }
+            t -= scene.length
+            if t < Self.gapLength { return .black }
+            t -= Self.gapLength
+        }
+        return t < creditsLength ? .credits(t) : .end
+    }
+
+    public var isShot: Bool { !scenes.isEmpty && scenes.allSatisfy { !$0.cuts.isEmpty && $0.performance != nil } }
+
+    /// Two columns for the end titles: the job, and who did it.
+    public func credits(player: String, earned: Set<String>) -> [(role: Role, name: String)] {
+        let byPlayer = Set(done.flatMap(\.roles))
+        return Role.all.map { role in
+            if role.id == "actor" { return (role, ["a", "b"].compactMap { cast[$0] }.map { CastMember.named($0).name }.joined(separator: ", ")) }
+            return (role, byPlayer.contains(role.id) || (earned.contains(role.id) && Self.crewRoles.contains(role.id)) ? player : "The Company")
+        }
+    }
+
+    /// Jobs without their own page in the film builder: whoever has learned them does them.
+    static let crewRoles: Set<String> = {
+        let covered = Set(Job.allCases.flatMap(\.roles))
+        return Set(Role.all.map(\.id)).subtracting(covered).subtracting(["actor"])
+    }()
+}
+
+public extension AutoCrew {
+    /// Lens, stop and filters a camera team would load for a scene.
+    static func stock(for scene: ScriptScene) -> CameraState {
+        var c = CameraState(focalLength: 40, whiteBalance: 3600, aspect: .scope)
+        c.exposure = ExposureSettings(tStop: 2.8, exposureIndex: 800, neutralDensity: 0)
+        switch scene.set {
+        case "living":
+            c.exposure = ExposureSettings(tStop: 4, exposureIndex: 800, neutralDensity: 2)
+            c.whiteBalance = 5400
+        case "desert":
+            c.exposure = ExposureSettings(tStop: 4, exposureIndex: 400, neutralDensity: scene.hour > 18 ? 1 : 7)
+            c.whiteBalance = scene.hour > 18 ? 4600 : 5600
+        case "alley": c.exposure.tStop = 2
+        default: break
+        }
+        return c
+    }
+
+    /// Corrects the exposure after a meter reading: glass first, then iris, then sensitivity.
+    static func expose(_ e: ExposureSettings, faceStops: Double, target: Double = -0.1) -> ExposureSettings {
+        var out = e
+        var off = faceStops - target
+        guard abs(off) > 0.15 else { return e }
+        if off > 0 {
+            let glass = min(7 - out.neutralDensity, off.rounded(.down))
+            if glass > 0 { out.neutralDensity += glass; off -= glass }
+            out.tStop = min(16, out.tStop * pow(2, off / 2))
+        } else {
+            let glass = min(out.neutralDensity, (-off).rounded(.up))
+            if glass > 0 { out.neutralDensity -= glass; off += glass }
+            let open = min(2 * log2(out.tStop / 1.8), max(0, -off))
+            if open > 0 { out.tStop /= pow(2, open / 2); off += open }
+            if off > 0 { out.tStop = min(16, out.tStop * pow(2, off / 2)) } else { out.exposureIndex = min(3200, out.exposureIndex * pow(2, -off)) }
+        }
+        return out
+    }
+
+    /// Shoots an angle for the whole scene: stands the camera, then follows the actors with a calm hand.
+    static func shoot(_ angle: Angle, state: StageState, performance: Performance, manifest: SetManifest, people: (Double) -> People) -> Shot {
+        let first = people(0)
+        // Choose the side of the line once, and stay there.
+        let side: Float? = if let a = first["a"], let b = first["b"] { self.side(a, b, manifest) } else { nil }
+        var c = camera(angle, base: state.camera, people: first, manifest: manifest, side: side)
+        let isStill = performance.tracks.values.allSatisfy(\.moves.isEmpty)
+        var take = CameraTake(base: c)
+        let step = 1 / CameraTake.sampleRate, count = Int((performance.duration * CameraTake.sampleRate).rounded(.up))
+        for i in 0 ... count {
+            let t = Double(i) * step
+            // Follow at ten readings a second; the smoothing hides the steps.
+            if i.isMultiple(of: 3) {
+                let now = people(t)
+                let wanted = camera(angle, base: state.camera, people: now, manifest: manifest, side: side)
+                let hand: Float = isStill ? 0.035 : 0.14
+                var turn = (wanted.yaw - c.yaw).remainder(dividingBy: 2 * .pi)
+                if !turn.isFinite { turn = 0 }
+                if isStill {
+                    // Locked legs, and just enough pan to keep the eyes placed.
+                    c.yaw += turn * hand
+                    c.pitch += (wanted.pitch - c.pitch) * hand
+                } else {
+                    c.position += (wanted.position - c.position) * hand
+                    c.yaw += turn * hand
+                    c.pitch += (wanted.pitch - c.pitch) * hand
+                    c.focalLength += (wanted.focalLength - c.focalLength) * Double(hand)
+                }
+                if let id = angle.favours ?? (now["a"] == nil ? now.keys.first : "a"), let p = now[id] {
+                    let sharp = angle == .master || angle == .insert ? wanted.focusDistance : Operator.focusDistance(c, to: p.eyes)
+                    c.focusDistance += (sharp - c.focusDistance) * 0.4
+                }
+            }
+            take.record(c)
+        }
+        return Shot(id: "auto.\(angle.rawValue)", name: angle.name, angle: angle, take: take, isPlayers: false)
+    }
+
+    /// A plain, honest edit: establish, then favour whoever carries the moment, with reactions on the heavy lines.
+    static func edit(_ work: SceneWork) -> [Cut] {
+        guard let play = work.performance, !work.shots.isEmpty else { return [] }
+        func pick(_ part: String?, tight: Bool, not previous: String?) -> Shot? {
+            let mine = work.shots.filter { $0.isPlayers }
+            func fits(_ s: Shot) -> Bool { s.id != previous && s.angle?.favours == part && (part == nil || ((s.angle == .closeA || s.angle == .closeB) == tight)) }
+            return mine.first(where: fits) ?? work.shots.first(where: fits) ?? work.shots.first { $0.id != previous && $0.angle?.favours == part }
+        }
+        var cuts: [Cut] = []
+        let opening = pick(nil, tight: false, not: nil) ?? work.shots[0]
+        cuts.append(Cut(time: work.range.lowerBound, shot: opening.id))
+        let lines = play.lines
+        for (i, item) in lines.enumerated() {
+            let isLate = Double(i) >= Double(lines.count) * 0.55, isHeavy = item.line.duration > 3.2
+            // Come in just before the line: the audience sees the thought first.
+            let time = item.line.time - 0.3
+            if let last = cuts.last, time - last.time > 1.3 || i == 0 && time - last.time > 0.9, let shot = pick(item.actor, tight: isLate, not: last.shot) {
+                cuts.append(Cut(time: time, shot: shot.id))
+            }
+            if isHeavy, let other = play.tracks.keys.first(where: { $0 != item.actor }), let last = cuts.last, let shot = pick(other, tight: isLate, not: last.shot) {
+                let reaction = item.line.time + item.line.duration * 0.62
+                if reaction - last.time > 1.3 { cuts.append(Cut(time: reaction, shot: shot.id)) }
+            }
+        }
+        // Leave wide when there is time to breathe.
+        if let last = lines.last, work.range.upperBound - (last.line.time + last.line.duration) > 1.4, let shot = pick(nil, tight: false, not: cuts.last?.shot) {
+            cuts.append(Cut(time: last.line.time + last.line.duration + 0.5, shot: shot.id))
+        }
+        return cuts.filter { work.range.contains($0.time) }
+    }
+}

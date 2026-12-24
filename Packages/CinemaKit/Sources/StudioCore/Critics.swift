@@ -1,0 +1,175 @@
+import FilmScience
+import Foundation
+import SoundLab
+import StageModel
+import simd
+
+/// What the press made of a film, from things that were measured and nothing else.
+public struct FilmReport: Codable, Hashable, Sendable {
+    public struct Craft: Codable, Hashable, Identifiable, Sendable {
+        public var id: String { name }
+        public var name: String
+        /// 0 to 100.
+        public var score: Int
+        public var note: String
+    }
+
+    public struct Review: Codable, Hashable, Sendable {
+        public var paper: String
+        public var quote: String
+        public var stars: Int
+    }
+
+    public var crafts: [Craft]
+    public var reviews: [Review]
+    public var awards: [String]
+    public var audience: Int
+    public var tickets: Int
+
+    public var score: Int { crafts.isEmpty ? 0 : crafts.map(\.score).reduce(0, +) / crafts.count }
+    /// 1 to 5.
+    public var stars: Int { max(1, min(5, Int((Double(score) / 20).rounded()))) }
+}
+
+public enum Critics {
+    /// How well someone suits a part, 0 to 1, from the needs of the part.
+    public static func fit(_ member: CastMember, story: String, part: String) -> Double {
+        let (age, warmth, menace, stillness): (Int, Double, Double, Double) = switch (story, part) {
+        case ("reel", "a"): (60, 0.45, 0.6, 0.9)
+        case ("reel", _): (34, 0.35, 0.7, 0.7)
+        case ("inventory", "a"): (35, 0.5, 0.45, 0.9)
+        case ("inventory", _): (28, 0.75, 0.2, 0.35)
+        case ("salt", "a"): (30, 0.6, 0.35, 0.55)
+        default: (40, 0.7, 0.55, 0.55)
+        }
+        let years = Double(max(member.playingAge.lowerBound - age, age - member.playingAge.upperBound, 0))
+        let temper = (abs(member.warmth - warmth) + abs(member.menace - menace) + abs(member.stillness - stillness)) / 3
+        return max(0, 1 - years / 25) * 0.5 + max(0, 1 - temper * 2.2) * 0.5
+    }
+
+    struct CameraMarks { var framing = 0.0, focus = 0.0, steadiness = 0.0, count = 0.0 }
+
+    /// Samples what the audience sees twice a second and marks framing and focus on whoever matters.
+    static func watch(_ work: SceneWork, people: (Double) -> People) -> CameraMarks {
+        var marks = CameraMarks()
+        guard let play = work.performance else { return marks }
+        for t in stride(from: work.range.lowerBound + 0.1, to: work.range.upperBound, by: 0.5) {
+            guard let cut = work.cut(at: t), let shot = work.shot(cut.shot) else { continue }
+            let camera = shot.take.camera(at: t), now = people(t)
+            let speaker = play.speaker(around: t)
+            // A listener in close-up is as good as a speaker: take whoever is best placed.
+            let seen = now.compactMap { id, p -> (score: Double, soft: Double, isSpeaker: Bool)? in
+                guard let f = p.framed(by: camera), f.isFramed else { return nil }
+                let isTiny = f.shotSize == .extremeWide
+                let score = Composition.headroom(f) * 0.45 + Composition.leadRoom(f) * 0.35 + (isTiny ? 0.2 : Composition.falloff(abs(f.eyes.y - 0.36), inside: 0 ... 0.09, softness: 0.3) * 0.2)
+                return (score, camera.softness(at: f.distance), id == speaker)
+            }
+            marks.count += 1
+            guard !seen.isEmpty else { continue }
+            marks.framing += seen.map(\.score).max() ?? 0
+            marks.focus += Composition.falloff(seen.map(\.soft).min() ?? 99, inside: 0 ... 1.3, softness: 6)
+            marks.steadiness += 1
+        }
+        return marks
+    }
+
+    /// Rhythm, variety and geography of a scene's cuts, 0 to 1, and the worst thing about it.
+    static func judgeEdit(_ work: SceneWork, people: (Double) -> People) -> (score: Double, note: String) {
+        guard let play = work.performance, !work.cuts.isEmpty else { return (0, "Nothing was cut together.") }
+        let count = Double(work.cuts.count), average = work.length / count
+        let rhythm = Composition.falloff(average, inside: 2.2 ... 5.5, softness: work.cuts.count == 1 ? 14 : 5)
+        let variety = min(1, Double(Set(work.cuts.map(\.shot)).count) / 3)
+        // Line jumps and jump cuts.
+        var faults = 0, note = ""
+        for (one, two) in zip(work.cuts, work.cuts.dropFirst()) {
+            guard let a = work.shot(one.shot), let b = work.shot(two.shot) else { continue }
+            let c1 = a.take.camera(at: two.time), c2 = b.take.camera(at: two.time), now = people(two.time)
+            func flat(_ v: SIMD3<Float>) -> SIMD2<Double> { SIMD2(Double(v.x), Double(v.z)) }
+            if let p = now["a"], let q = now["b"] {
+                let s1 = Coverage.side(ofLineFrom: flat(p.eyes), to: flat(q.eyes), camera: flat(c1.position)), s2 = Coverage.side(ofLineFrom: flat(p.eyes), to: flat(q.eyes), camera: flat(c2.position))
+                if s1 * s2 < 0 { faults += 1; note = "A cut crosses the line, and for a second nobody knows where anybody is." }
+            }
+            if let p = now[a.angle?.favours ?? "a"], let f1 = p.framed(by: c1), let f2 = p.framed(by: c2),
+               Coverage.isJumpCut(angle: Coverage.angleBetween(flat(c1.position), flat(c2.position), subject: flat(p.eyes)), from: f1.shotSize, to: f2.shotSize) {
+                faults += 1
+                note = "Two shots are nearly the same, so the cut hiccups."
+            }
+        }
+        // Cuts that land just before or on a line feel motivated.
+        let starts = play.lines.map(\.line.time)
+        let motivated = work.cuts.dropFirst().filter { c in starts.contains { (-0.9 ... 0.35).contains(c.time - $0) } }.count
+        let sense = work.cuts.count < 2 ? 0.4 : 0.55 + 0.45 * Double(motivated) / Double(work.cuts.count - 1)
+        let clean = max(0, 1 - Double(faults) / count * 1.5)
+        if note.isEmpty { note = average > 9 ? "It holds its shots so long that the room goes cold." : average < 1.6 ? "It cuts as if afraid of the actors." : variety < 0.6 ? "It needs more angles to breathe." : "The cuts land on thoughts, not on words." }
+        return (rhythm * 0.25 + variety * 0.2 + sense * 0.25 + clean * 0.3, note)
+    }
+
+    /// Writes the reviews. `people` returns where everybody is in a scene at a time.
+    public static func judge(_ film: FilmProject, sound: Reel.Report?, people: (Int, Double) -> People) -> FilmReport {
+        var camera = CameraMarks(), cutScore = 0.0, cutNote = ""
+        var light: [Double] = [], contrasts: [Double] = []
+        for (i, work) in film.scenes.enumerated() {
+            let m = watch(work, people: { people(i, $0) })
+            camera.framing += m.framing
+            camera.focus += m.focus
+            camera.steadiness += m.steadiness
+            camera.count += m.count
+            let e = judgeEdit(work, people: { people(i, $0) })
+            cutScore += e.score / Double(film.scenes.count)
+            if cutNote.isEmpty || e.score < cutScore { cutNote = e.note }
+            for id in Set(work.cuts.map(\.shot)) {
+                guard let shot = work.shot(id) else { continue }
+                let isDark = work.script.mood == .night || work.script.mood == .tense
+                if let s = shot.faceStops { light.append(Composition.falloff(s, inside: isDark ? -2 ... 0.6 : -0.9 ... 0.9, softness: 2.5)) }
+                if let c = shot.contrast { contrasts.append(isDark ? Composition.falloff(c, inside: 3 ... 40, softness: 3) : Composition.falloff(c, inside: 1.3 ... 6, softness: 8)) }
+            }
+        }
+        func mean(_ v: [Double], _ none: Double) -> Double { v.isEmpty ? none : v.reduce(0, +) / Double(v.count) }
+        let n = max(camera.count, 1), framing = camera.framing / n, focus = camera.focus / n
+        let lighting = mean(light, 0.55) * 0.65 + mean(contrasts, 0.55) * 0.35
+        let casting = mean(film.cast.map { fit(CastMember.named($1), story: film.story, part: $0) }, 0.5)
+        let direction = casting * 0.7 + 0.3 * mean(film.scenes.map { Composition.falloff($0.intensity, inside: 0.8 ... 1.15, softness: 0.5) }, 1)
+
+        var soundScore = 0.45, soundNote = "There is no soundtrack to speak of."
+        if let s = sound {
+            let balance = s.voiceOverMusic.map { Composition.falloff($0, inside: 8 ... 22, softness: 12) } ?? (s.voices > -80 ? 0.8 : 0.4)
+            soundScore = 0.35 + 0.65 * balance
+            soundNote = (s.voiceOverMusic ?? 15) < 6 ? "The music sits on top of the words." : (s.voiceOverMusic ?? 15) > 24 ? "The music is so shy it may have left." : "Every word lands, and the room is alive under it."
+        }
+        let story = Story.named(film.story)
+        let look = film.grade.lookStrength * (film.grade.look == story.look ? 1 : 0.85)
+        let colour = Composition.falloff(look, inside: 0.55 ... 1, softness: 0.7) * Composition.falloff(film.grade.contrast, inside: 0.92 ... 1.28, softness: 0.5) * Composition.falloff(film.grade.saturation, inside: 0.6 ... 1.25, softness: 0.7)
+
+        func craft(_ name: String, _ v: Double, _ good: String, _ poor: String) -> FilmReport.Craft {
+            let s = Int((min(max(v, 0), 1) * 100).rounded())
+            return .init(name: name, score: s, note: s >= 70 ? good : poor)
+        }
+        let crafts = [
+            craft("Direction", direction, "The cast belong in these rooms.", "The casting fights the script."),
+            craft("Camera", framing * 0.6 + focus * 0.4, focus < 0.75 ? "Handsome frames, not always sharp." : "Every frame knows where to look.", focus < 0.6 ? "Eyes keep slipping out of focus." : "Heads drift to the edges and stay there."),
+            craft("Light", lighting, "The light has an opinion.", mean(light, 1) < 0.5 ? "Faces are lost: too dark or burnt away." : "Evenly lit, and evenly dull."),
+            craft("Editing", cutScore, cutNote, cutNote),
+            craft("Sound", soundScore, soundNote, soundNote),
+            craft("Colour", colour, "One mood from first frame to last.", "The colour never makes up its mind."),
+        ]
+        let sorted = crafts.sorted { $0.score > $1.score }, best = sorted[0], worst = sorted[sorted.count - 1]
+        var report = FilmReport(crafts: crafts, reviews: [], awards: [], audience: 0, tickets: 0)
+        let stars = report.stars
+        report.reviews = [
+            .init(paper: "The Evening Frame", quote: best.score >= 80 ? "\(best.note) “\(film.title)” is a film by someone who has learned to see." : "\(best.note) The rest is still looking for itself.", stars: min(5, stars + (best.score > 88 ? 1 : 0))),
+            .init(paper: "Reel Monthly", quote: worst.score >= 70 ? "We looked for the weak department and could not find it. \(worst.note)" : "\(worst.note) Fix that, and there is a real film here.", stars: max(1, worst.score >= 70 ? stars : stars - 1)),
+            .init(paper: "Row F", quote: cutScore > 0.72 ? "I forgot to look at my watch." : cutScore > 0.5 ? "Good scenes. I could feel the scissors." : "I looked at my watch. It had stopped too.", stars: max(1, min(5, Int((cutScore * 5).rounded())))),
+        ]
+        let prizes = ["Direction": "Best Direction", "Camera": "Best Cinematography", "Light": "The Golden Gel for Lighting", "Editing": "Best Editing", "Sound": "Best Sound", "Colour": "Best Colour"]
+        report.awards = crafts.filter { $0.score >= 88 }.compactMap { prizes[$0.name] }
+        if report.score >= 85 { report.awards.insert("Best Short Film", at: 0) }
+        let reach: Double = switch film.campaign {
+        case .festival: 0.5 + Double(report.score) / 100
+        case .internet: 0.6 + colour * 0.8
+        case .cinemas: 0.4 + min(soundScore, framing) * 1.2
+        }
+        report.audience = min(99, Int(Double(report.score) * 0.7 + reach * 20))
+        report.tickets = Int(pow(Double(max(report.score, 10)) / 100, 2.2) * reach * 48000)
+        return report
+    }
+}

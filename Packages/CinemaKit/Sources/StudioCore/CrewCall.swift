@@ -1,0 +1,111 @@
+import FilmScience
+import Foundation
+import SoundLab
+import StageModel
+import simd
+
+/// Reads light meters on a set. The renderer answers in the app; tests can answer by hand.
+public typealias MeterReader = (Setup, _ poses: [String: BodyPose], _ people: People) -> [String: MeterResult]
+
+/// The whole crew at work on one scene: rehearse, light, expose, cover and cut.
+public struct CrewCall {
+    public let troupe: Troupe
+    public let manifest: SetManifest
+
+    public init(troupe: Troupe, manifest: SetManifest) {
+        self.troupe = troupe
+        self.manifest = manifest
+    }
+
+    public func poses(_ state: StageState, _ performance: Performance, at time: Double) -> [String: BodyPose] {
+        troupe.poses(state.actors, performance: performance, time: time)
+    }
+
+    public func people(_ state: StageState, _ poses: [String: BodyPose]) -> People {
+        var out: People = [:]
+        for actor in state.actors { if let pose = poses[actor.id], let rig = troupe.rigs[actor.cast] { out[actor.id] = rig.landmarks(pose) } }
+        return out
+    }
+
+    public func people(_ state: StageState, _ performance: Performance, at time: Double) -> People { people(state, poses(state, performance, at: time)) }
+
+    /// Plays the script. Recorded lines set their own length.
+    public func rehearse(_ work: SceneWork, recordings: [Int: PerformanceBuilder.Recording] = [:]) -> Performance {
+        let builder = PerformanceBuilder(
+            actors: work.state.actors, isFemale: Dictionary(CastMember.all.map { ($0.id, $0.isFemale) }, uniquingKeysWith: { a, _ in a }), recordings: recordings, intensity: Float(work.intensity))
+        return builder.build(work.script.cues(manifest: manifest))
+    }
+
+    /// The moment a gaffer lights for: everyone has reached their last mark.
+    public func lightingMoment(_ performance: Performance) -> Double {
+        performance.tracks.values.flatMap(\.moves).map(\.end).max().map { min($0 + 0.3, performance.duration) } ?? min(1.5, performance.duration)
+    }
+
+    /// Lights the set for the scene's mood and sets the exposure from a meter.
+    public func light(_ work: inout SceneWork, meter: MeterReader) {
+        guard let play = work.performance else { return }
+        let time = lightingMoment(play), poses = poses(work.state, play, at: time), people = people(work.state, poses)
+        let isDay = manifest.isExterior && (6 ... 17.9).contains(work.state.atmosphere.hour)
+        work.state.lights = []
+        work.state.camera.exposure = AutoCrew.stock(for: work.script).exposure
+        func read() -> Double? {
+            let meters = meter(Setup(state: work.state), poses, people)
+            let reading = StageReading(state: work.state, people: people, meters: meters)
+            return Metric.faceStops("a").value(reading)
+        }
+        // Set the stop for the place first, then bring lamps that belong with it.
+        if isDay {
+            for _ in 0 ..< 2 { if let stops = read() { work.state.camera.exposure = AutoCrew.expose(work.state.camera.exposure, faceStops: stops, target: -0.3) } }
+        } else {
+            if work.script.mood == .day, let stops = read(), stops > -0.8 {
+                work.state.camera.exposure = AutoCrew.expose(work.state.camera.exposure, faceStops: stops, target: -0.9)
+            }
+            AutoCrew.light(&work.state, people: people, manifest: manifest, mood: work.script.mood)
+            if let stops = read(), stops > (manifest.isExterior ? -0.4 : 0.5) { work.state.camera.exposure = AutoCrew.expose(work.state.camera.exposure, faceStops: stops, target: manifest.isExterior && work.script.mood == .warm ? -0.6 : 0) }
+        }
+        work.isLitByPlayer = false
+    }
+
+    /// Everything from an empty stage to a scene that plays.
+    public func complete(_ work: inout SceneWork, meter: MeterReader) {
+        let play = work.performance ?? rehearse(work)
+        work.performance = play
+        if !work.isLitByPlayer, work.state.lights.isEmpty { light(&work, meter: meter) }
+        cover(&work)
+        if work.cuts.isEmpty { work.cuts = AutoCrew.edit(work) }
+        measure(&work, meter: meter)
+    }
+
+    /// Fills in the angles nobody has shot.
+    public func cover(_ work: inout SceneWork) {
+        guard let play = work.performance else { return }
+        let state = work.state
+        // One pass over the performance serves every angle.
+        let step = 0.1, count = Int((play.duration / step).rounded(.up)) + 1
+        let all = (0 ... count).map { people(state, play, at: Double($0) * step) }
+        for angle in AutoCrew.Angle.allCases where !work.shots.contains(where: { $0.angle == angle && !$0.isPlayers }) {
+            work.shots.append(AutoCrew.shoot(angle, state: state, performance: play, manifest: manifest) { all[min(count, Int(($0 / step).rounded()))] })
+        }
+    }
+
+    /// Reads the light on the faces each used shot favours.
+    public func measure(_ work: inout SceneWork, meter: MeterReader) {
+        guard let play = work.performance else { return }
+        for i in work.shots.indices where work.cuts.contains(where: { $0.shot == work.shots[i].id }) {
+            let time = work.cuts.filter { $0.shot == work.shots[i].id }.map(\.time).max().map { min($0 + 0.8, play.duration) } ?? 1
+            let poses = poses(work.state, play, at: time), people = people(work.state, poses)
+            var state = work.state
+            state.camera = work.shots[i].take.camera(at: time)
+            let reading = StageReading(state: state, people: people, meters: meter(Setup(state: state), poses, people))
+            let who = work.shots[i].angle?.favours ?? "a"
+            work.shots[i].faceStops = Metric.faceStops(who).value(reading)
+            work.shots[i].contrast = Metric.contrast(who).value(reading)
+        }
+    }
+
+    /// Steps, room and effects for a scene, placed where they happen.
+    public func foley(_ work: SceneWork) -> [(time: Double, seed: UInt64)] {
+        guard let play = work.performance else { return [] }
+        return play.tracks.values.flatMap { troupe.footsteps($0) }.sorted().enumerated().map { ($1, UInt64($0 + 1)) }
+    }
+}

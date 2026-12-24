@@ -1,0 +1,285 @@
+"""Turn a Rocketbox avatar into a game actor. Run inside Blender:
+
+    blender --background --factory-startup --disable-autoexec --python cook_actor.py -- RAW_DIR SOURCE_NAME ACTOR_ID OUT_DIR
+"""
+import glob
+import pathlib
+import sys
+
+import bpy
+import numpy as np
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import stagekit as kit  # noqa: E402
+
+VISEMES = ["AA_VI_00_Sil", "AA_VI_01_PP", "AA_VI_02_FF", "AA_VI_03_TH", "AA_VI_04_DD", "AA_VI_05_KK", "AA_VI_06_CH",
+           "AA_VI_07_SS", "AA_VI_08_nn", "AA_VI_09_RR", "AA_VI_10_aa", "AA_VI_11_E", "AA_VI_12_I", "AA_VI_13_O", "AA_VI_14_U"]
+EXPRESSIONS = ["AU_01_InnerBrowRaiser", "AU_02_OuterBrowRaiser", "AU_04_BrowLowerer", "AU_05_UpperLidRaiser",
+               "AU_06_CheekRaiser", "AU_07_LidTightener", "AU_09_NoseWrinkler", "AU_12_LipCornerPuller",
+               "AU_15_LipCornerDepressor", "AU_17_ChinRaiser", "AU_20_LipStretcher", "AU_23_LipTightener",
+               "AU_24_LipPressor", "AU_26_JawDrop", "AU_45_Blink"]
+SKIN_BONES = ("Hand", "Finger", "Forearm", "UpperArm", "Clavicle", "Neck", "Spine", "Thigh", "Calf", "Foot")
+
+
+def image(path):
+    loaded = bpy.data.images.load(str(path))
+    loaded.colorspace_settings.name = "Non-Color"
+    w, h = loaded.size
+    pixels = np.empty(w * h * 4, np.float32)
+    loaded.pixels.foreach_get(pixels)
+    bpy.data.images.remove(loaded)
+    return pixels.reshape(h, w, 4)  # bottom row first, like Blender's v coordinate
+
+
+def save_png(pixels, path):
+    h, w, _ = pixels.shape
+    out = bpy.data.images.new("out", w, h, alpha=True)
+    out.colorspace_settings.name = "Non-Color"
+    out.alpha_mode = "CHANNEL_PACKED"
+    out.pixels.foreach_set(np.ascontiguousarray(pixels, dtype=np.float32).ravel())
+    out.filepath_raw, out.file_format = str(path), "PNG"
+    out.save()
+    bpy.data.images.remove(out)
+
+
+def halve(pixels):
+    h, w, c = pixels.shape
+    return pixels.reshape(h // 2, 2, w // 2, 2, c).mean(axis=(1, 3))
+
+
+def sample(pixels, uv):
+    h, w, _ = pixels.shape
+    x = np.clip((uv[:, 0] % 1 * w).astype(int), 0, w - 1)
+    y = np.clip((uv[:, 1] % 1 * h).astype(int), 0, h - 1)
+    return pixels[y, x, :3]
+
+
+def refine(world, normal, tangent, sign, uv, triangles, vertex, joints, weights, deltas, chosen):
+    """Split the chosen triangles in four and pull the new points onto a smooth surface (Phong tessellation), so
+    heads and hands keep round outlines in close-up. Edges shared with untouched triangles stay straight."""
+    count, corners = len(world), len(vertex)
+    picked = triangles[chosen]
+    ends = np.stack([picked, np.roll(picked, -1, axis=1)], axis=2).reshape(-1, 2)  # corner pairs, three per triangle
+    pair = np.sort(vertex[ends], axis=1).astype(np.int64)
+    keys, edge = np.unique(pair[:, 0] * count + pair[:, 1], return_inverse=True)
+    edge = edge.ravel()
+    others = triangles[~chosen]
+    outside = np.sort(vertex[np.stack([others, np.roll(others, -1, axis=1)], axis=2).reshape(-1, 2)], axis=1).astype(np.int64)
+    straight = np.isin(keys, outside[:, 0] * count + outside[:, 1])
+
+    a, b = world[vertex[ends[:, 0]]], world[vertex[ends[:, 1]]]
+    na, nb = normal[ends[:, 0]], normal[ends[:, 1]]
+    middle = (a + b) / 2
+    on_a = middle - np.sum((middle - a) * na, axis=1, keepdims=True) * na
+    on_b = middle - np.sum((middle - b) * nb, axis=1, keepdims=True) * nb
+    shift = ((on_a + on_b) / 2 - middle) * 0.72
+    total, uses = np.zeros((len(keys), 3)), np.zeros(len(keys))
+    np.add.at(total, edge, shift)
+    np.add.at(uses, edge, 1)
+    total[straight] = 0
+    first, second = (keys // count).astype(np.int64), (keys % count).astype(np.int64)
+    new_world = (world[first] + world[second]) / 2 + (total / uses[:, None]).astype(np.float32)
+
+    # Blend bone weights of the two ends and keep the strongest four.
+    dense = np.zeros((len(keys), int(joints.max()) + 1))
+    rows = np.arange(len(keys))[:, None]
+    np.add.at(dense, (rows, joints[first]), weights[first] / 2)
+    np.add.at(dense, (rows, joints[second]), weights[second] / 2)
+    new_joints = np.argsort(-dense, axis=1)[:, :4].astype(np.uint32)
+    new_weights = np.take_along_axis(dense, new_joints.astype(np.int64), axis=1)
+    new_weights /= new_weights.sum(axis=1, keepdims=True)
+    new_joints[new_weights == 0] = 0
+    new_deltas = (deltas[:, first] + deltas[:, second]) / 2
+
+    middle_corner = corners + np.arange(len(ends)).reshape(-1, 3)
+    c, m = picked, middle_corner
+    split = np.stack([np.stack([c[:, 0], m[:, 0], m[:, 2]], 1), np.stack([m[:, 0], c[:, 1], m[:, 1]], 1),
+                      np.stack([m[:, 2], m[:, 1], c[:, 2]], 1), np.stack([m[:, 0], m[:, 1], m[:, 2]], 1)], axis=1)
+    return (
+        np.concatenate([world, new_world]),
+        np.concatenate([normal, kit.normalize(na + nb)]),
+        np.concatenate([tangent, kit.normalize(tangent[ends[:, 0]] + tangent[ends[:, 1]] + 1e-7)]),
+        np.concatenate([sign, sign[ends[:, 0]]]),
+        np.concatenate([uv, (uv[ends[:, 0]] + uv[ends[:, 1]]) / 2]),
+        np.concatenate([others, split.reshape(-1, 3)]),
+        np.concatenate([vertex, count + edge]),
+        np.concatenate([joints, new_joints]), np.concatenate([weights, new_weights]),
+        np.concatenate([deltas, new_deltas], axis=1))
+
+
+def main():
+    raw, source, actor, out = sys.argv[sys.argv.index("--") + 1:][:4]
+    raw, out = pathlib.Path(raw), pathlib.Path(out)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.wm.fbx_import(filepath=str(raw / f"{source}_facial.fbx"))
+    armature = next(o for o in bpy.data.objects if o.type == "ARMATURE")
+    body = next(o for o in bpy.data.objects if o.type == "MESH")
+    mesh = body.data
+
+    # Skeleton: parents first, positions in metres.
+    bones, index = [], {}
+    for bone in armature.data.bones:
+        world = kit.AXES @ (armature.matrix_world @ bone.matrix_local)
+        location, rotation, _ = world.decompose()
+        index[bone.name] = len(bones)
+        bones.append({
+            "name": bone.name.replace("Bip01 ", ""),
+            "parent": index[bone.parent.name] if bone.parent else -1,
+            "position": [round(v, 6) for v in location],
+            "rotation": [round(v, 7) for v in (rotation.x, rotation.y, rotation.z, rotation.w)],
+        })
+    parents = [b["parent"] for b in bones]
+    assert all(p < i for i, p in enumerate(parents))
+
+    vertex, position, normal, tangent, sign, uv, triangles, material = kit.mesh_corners(mesh)
+    to_world = np.array(body.matrix_world, dtype=np.float32)
+    turn = to_world[:3, :3] / np.linalg.norm(to_world[:3, 0])
+    world = kit.to_game(position @ to_world[:3, :3].T + to_world[:3, 3])
+    normal, tangent = kit.normalize(kit.to_game(normal @ turn.T)), kit.normalize(kit.to_game(tangent @ turn.T))
+
+    # Four strongest bones per vertex.
+    groups = [index.get(g.name, 0) for g in body.vertex_groups]
+    joints, weights = np.zeros((len(mesh.vertices), 4), np.uint32), np.zeros((len(mesh.vertices), 4), np.float64)
+    for v in mesh.vertices:
+        strongest = sorted(v.groups, key=lambda g: -g.weight)[:4]
+        for slot, g in enumerate(strongest):
+            joints[v.index, slot], weights[v.index, slot] = groups[g.group], g.weight
+    weights /= np.maximum(weights.sum(axis=1, keepdims=True), 1e-9)
+    strongest = joints[:, 0]
+
+    # Split the source materials into what they are made of.
+    names = [m.name for m in mesh.materials]
+    prefix = names[0].rsplit("_", 1)[0]
+    textures = {part: raw / f"{prefix}_{part}" for part in ("head", "body", "opacity")}
+    head_color = image(f"{textures['head']}_color.tga")
+    body_color = image(f"{textures['body']}_color.tga")
+    eyes = [index[n] for n in ("Bip01 LEye", "Bip01 REye")]
+    corner_vertex = vertex[triangles]
+    is_eye = np.isin(strongest[corner_vertex], eyes).all(axis=1)
+    head_index = next(i for i, n in enumerate(names) if n.endswith("head"))
+    body_index = next(i for i, n in enumerate(names) if n.endswith("body"))
+    centre_uv = uv[triangles].mean(axis=1)
+
+    skin_bones = [i for n, i in index.items() if any(key in n for key in SKIN_BONES)]
+    face_triangles = (material == head_index) & ~is_eye
+    face_colors = sample(head_color, centre_uv[face_triangles])
+    bright = face_colors[face_colors.sum(axis=1) > np.percentile(face_colors.sum(axis=1), 55)]
+    tone = np.median(bright, axis=0)
+    body_colors = sample(body_color, centre_uv)
+    chroma = body_colors / np.maximum(body_colors.sum(axis=1, keepdims=True), 1e-3)
+    close = np.linalg.norm(chroma - tone / tone.sum(), axis=1) < 0.034
+    close &= np.abs(body_colors.sum(axis=1) / tone.sum() - 1) < 0.42
+    hands = [i for n, i in index.items() if "Hand" in n or "Finger" in n]
+    is_hand = np.isin(strongest[corner_vertex], hands).all(axis=1)
+    is_skin = (material == body_index) & (is_hand | (np.isin(strongest[corner_vertex], skin_bones).any(axis=1) & close))
+
+    part = np.select(
+        [is_eye, material == head_index, is_skin, material == body_index], [0, 1, 2, 3], default=4)
+    parts = [("eye", "eye", "head"), ("face", "skin", "head"), ("skin", "skin", "body"),
+             ("wardrobe", "fabric", "body"), ("hair", "hair", "opacity")]
+
+    keys = {k.name: k for k in mesh.shape_keys.key_blocks}
+    basis = np.empty(len(mesh.vertices) * 3, np.float32)
+    mesh.shape_keys.reference_key.data.foreach_get("co", basis)
+    deltas = []
+    for name in VISEMES + EXPRESSIONS:
+        moved = np.empty_like(basis)
+        keys[name].data.foreach_get("co", moved)
+        deltas.append(kit.to_game((moved - basis).reshape(-1, 3) @ to_world[:3, :3].T))
+    deltas = np.stack(deltas)
+
+    smooth = np.isin(part, [1, 2, 4])
+    world, normal, tangent, sign, uv, triangles, vertex, joints, weights, deltas = refine(
+        world, normal, tangent, sign, uv, triangles, vertex, joints, weights, deltas, smooth)
+    part = np.concatenate([part[~smooth], np.repeat(part[smooth], 4)])
+
+    corners = triangles.reshape(-1)
+    corner_part = np.repeat(part, 3)
+    first, remap = kit.unique_rows([vertex[corners], normal[corners], uv[corners], sign[corners], corner_part])
+    kept = corners[first]
+
+    # Vertices that a face shape can move come first, so the GPU only looks at those.
+    movable = np.abs(deltas).max(axis=(0, 2)) > 2e-5
+    order = np.argsort(~movable[vertex[kept]], kind="stable")
+    place = np.empty_like(order)
+    place[order] = np.arange(len(order))
+    kept, remap = kept[order], place[remap]
+    morph_count = int(movable[vertex[kept]].sum())
+
+    source_vertex = vertex[kept]
+    count = len(kept)
+    packed = np.zeros(count, dtype=[("p", "<f4", 3), ("n", "<u4"), ("t", "<u4"), ("uv", "<f4", 2), ("j", "<u4"), ("w", "<u4")])
+    packed["p"], packed["n"] = world[source_vertex], kit.pack_direction(normal[kept])
+    packed["t"] = kit.pack_direction(tangent[kept], -sign[kept])  # the v axis is flipped below
+    packed["uv"] = np.stack([uv[kept][:, 0], 1 - uv[kept][:, 1]], axis=1)
+    j = joints[source_vertex]
+    q = np.rint(weights[source_vertex] * 255).astype(np.int64)
+    q[:, 0] += 255 - q.sum(axis=1)
+    q = q.astype(np.uint32)
+    packed["j"] = j[:, 0] | (j[:, 1] << 8) | (j[:, 2] << 16) | (j[:, 3] << 24)
+    packed["w"] = q[:, 0] | (q[:, 1] << 8) | (q[:, 2] << 16) | (q[:, 3] << 24)
+
+    indices, submeshes = [], []
+    faces = remap.reshape(-1, 3)
+    offset = 0
+    for number, (name, model, texture) in enumerate(parts):
+        chosen = faces[part == number]
+        if not len(chosen):
+            continue
+        submeshes.append({"name": name, "model": model, "texture": f"{actor}_{texture}",
+                          "indexStart": offset, "indexCount": int(chosen.size)})
+        indices.append(chosen.reshape(-1))
+        offset += chosen.size
+    indices = np.concatenate(indices).astype("<u4")
+    morphs = deltas[:, source_vertex[:morph_count]].astype("<f2")
+
+    folder = out / "actors"
+    folder.mkdir(parents=True, exist_ok=True)
+    blob = packed.tobytes() + indices.tobytes() + morphs.tobytes()
+    (folder / f"{actor}.bin").write_bytes(blob)
+    top = float(world[:, 1].max())
+    kit.write_json(folder / f"{actor}.json", {
+        "id": actor, "source": source, "height": round(top, 3), "bones": bones, "submeshes": submeshes,
+        "vertexCount": count, "indexCount": int(len(indices)), "morphCount": morph_count,
+        "morphNames": [n.split("_", 3 if n.startswith("AA") else 2)[-1] for n in VISEMES + EXPRESSIONS],
+        "skinTone": [round(float(v), 4) for v in tone],
+    })
+
+    # Textures: gloss maps become roughness, everything goes to ASTC.
+    temporary = pathlib.Path(bpy.app.tempdir)
+    jobs = []
+    for name, size in (("head", 2048), ("body", 2048), ("opacity", 1024)):
+        stem = str(textures[name])
+        if not pathlib.Path(f"{stem}_color.tga").exists():
+            continue  # some actors have modelled hair instead of a cut-out texture
+        color = {"head": head_color, "body": body_color}.get(name)
+        if color is None:
+            color = image(f"{stem}_color.tga")
+        if name != "opacity":
+            color[:, :, 3] = 1
+        else:
+            color = halve(color)
+        png = temporary / f"{actor}_{name}_base.png"
+        save_png(color, png)
+        quality = "ASTC5x5" if name == "opacity" else "ASTC6x6"
+        jobs.append(((png, out / "textures" / f"{actor}_{name}_base.ktx", "color"), {"quality": quality, "size": size}))
+        if name == "opacity":
+            continue
+        gloss = halve(image(f"{stem}_specular.tga"))[:, :, :3].mean(axis=2)
+        rough = np.clip(0.80 - 0.95 * gloss, 0.40, 0.84) if name == "head" else np.clip(0.93 - 1.5 * gloss, 0.22, 0.95)
+        surface = np.stack([np.ones_like(rough), rough, np.zeros_like(rough), np.ones_like(rough)], axis=2)
+        png = temporary / f"{actor}_{name}_surface.png"
+        save_png(surface, png)
+        jobs.append(((png, out / "textures" / f"{actor}_{name}_surface.ktx", "data"), {"quality": "ASTC8x8"}))
+        relief = image(glob.glob(f"{stem}_normal.tga")[0])
+        if name == "body":
+            relief = halve(relief)
+        png = temporary / f"{actor}_{name}_normal.png"
+        save_png(relief, png)
+        jobs.append(((png, out / "textures" / f"{actor}_{name}_normal.ktx", "normal"), {"quality": "ASTC6x6"}))
+    kit.compress_all(jobs)
+    print(f"COOKED {actor}: {count} vertices, {len(indices) // 3} triangles, {morph_count} moving, {len(blob) // 1024} KB, "
+          f"parts {[(s['name'], s['indexCount'] // 3) for s in submeshes]}, tone {np.round(tone, 2)}")
+
+
+main()

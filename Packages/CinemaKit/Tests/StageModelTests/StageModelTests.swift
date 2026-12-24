@@ -1,0 +1,110 @@
+import FilmScience
+import Foundation
+import simd
+import StageModel
+import Testing
+
+@Suite("Camera") struct CameraTests {
+    @Test("Aiming puts the target in the middle of the frame")
+    func aim() throws {
+        var c = CameraState(position: SIMD3(2, 1.6, 4))
+        let target = SIMD3<Float>(-1, 1.2, -2)
+        c.aim(at: target)
+        let p = try #require(CameraGeometry(c).project(target))
+        #expect(simd_distance(p.frame, SIMD2(0.5, 0.5)) < 1e-3)
+        #expect(CameraGeometry(c).project(c.position - c.forward) == nil)
+    }
+
+    @Test("A take plays back what was recorded")
+    func take() {
+        var c = CameraState(position: SIMD3(0, 1.6, 3))
+        var take = CameraTake(base: c)
+        for i in 0 ... 60 {
+            c.position.x = Float(i) / 60
+            c.focalLength = 50 + Double(i)
+            take.record(c)
+        }
+        #expect(abs(take.duration - 2) < 1e-9)
+        let middle = take.camera(at: 1)
+        #expect(abs(middle.position.x - 0.5) < 0.01 && abs(middle.focalLength - 80) < 0.1)
+        #expect(take.camera(at: 99).position.x == 1)
+    }
+
+    @Test("Panning past south takes the short way round")
+    func wrap() {
+        var c = CameraState(), take = CameraTake(base: CameraState())
+        c.yaw = .pi - 0.05
+        take.record(c)
+        c.yaw = -.pi + 0.05
+        take.record(c)
+        #expect(abs(abs(take.camera(at: 0.5 / CameraTake.sampleRate).yaw) - .pi) < 0.01)
+    }
+
+    @Test("Takes survive being saved")
+    func codable() throws {
+        let take = CameraTake(locked: CameraState(position: SIMD3(1, 2, 3)), duration: 4)
+        let saved = try JSONDecoder().decode(CameraTake.self, from: JSONEncoder().encode(take))
+        #expect(saved == take)
+    }
+}
+
+@Suite("Lamps") struct LampTests {
+    @Test("Diffusion costs light and makes the source bigger")
+    func diffusion() {
+        var lamp = FilmLight(id: "a", name: "A", fixture: "fresnel650", position: SIMD3(0, 2, 0), target: SIMD3(0, 1, 3))
+        let hard = lamp.illuminance(at: 3), size = lamp.faceSize.x
+        lamp.diffusion = .full
+        #expect(lamp.illuminance(at: 3) < hard && lamp.faceSize.x > size * 3)
+    }
+
+    @Test("Every fixture gives light, and dimming takes it away", arguments: Fixture.all.map(\.id))
+    func fixtures(id: String) {
+        var lamp = FilmLight(id: "a", name: "A", fixture: id, position: .zero, target: SIMD3(0, 0, 1))
+        #expect(lamp.illuminance(at: 2) > 20)
+        lamp.dimmer = 0
+        #expect(lamp.illuminance(at: 2) < 1e-6)
+        #expect(simd_distance(lamp.direction, SIMD3(0, 0, 1)) < 1e-3)
+    }
+}
+
+@Suite("Speech") struct SpeechTests {
+    @Test("Mouth shapes stay inside the line and in order")
+    func visemes() {
+        let keys = LipSync.keys(for: "Reel five was never in the fire.", duration: 2)
+        #expect(keys.count > 10)
+        #expect(zip(keys, keys.dropFirst()).allSatisfy { $0.time <= $1.time })
+        #expect(keys.allSatisfy { $0.time >= 0 && $0.time <= 2.05 })
+        #expect(LipSync.weights(keys, at: 30).allSatisfy { abs($0) < 0.01 })
+    }
+
+    @Test("Longer lines take longer")
+    func duration() {
+        #expect(LipSync.estimatedDuration("It was full.") < LipSync.estimatedDuration("There is no garage for forty kilometres."))
+    }
+}
+
+@Suite("Performance") struct PerformanceTests {
+    let actors = [ActorState(id: "a", cast: "walter", position: .zero, facing: 0), ActorState(id: "b", cast: "ines", position: SIMD3(0, 0, 2), facing: .pi)]
+
+    @Test("Lines follow each other, and recorded lines keep their length")
+    func timing() throws {
+        let cues = [SceneCue("a", .speak("One line.")), SceneCue("b", .pause(1)), SceneCue("b", .speak("Another."))]
+        let play = PerformanceBuilder(actors: actors, isFemale: [:], recordings: [0: .init(duration: 3)]).build(cues)
+        let first = try #require(play.tracks["a"]?.lines.first), second = try #require(play.tracks["b"]?.lines.first)
+        #expect(first.duration == 3)
+        #expect(second.time >= first.time + first.duration + 1)
+        #expect(play.duration > second.time + second.duration)
+        #expect(play == PerformanceBuilder(actors: actors, isFemale: [:], recordings: [0: .init(duration: 3)]).build(cues))
+    }
+
+    @Test("Walking gets there and stops")
+    func walk() throws {
+        let mark = Mark(id: "m", label: "M", position: SIMD3(3, 0, 0), facing: 1)
+        let play = PerformanceBuilder(actors: actors, isFemale: [:]).build([SceneCue("a", .walk(to: mark, gait: .normal, overlaps: false))])
+        let track = try #require(play.tracks["a"])
+        #expect(simd_distance(track.place(at: play.duration).position, mark.position) < 0.01)
+        #expect(abs(track.place(at: play.duration).facing - 1) < 0.02)
+        // Never faster than a person walks.
+        for t in stride(from: 0.0, to: play.duration, by: 0.1) { #expect(simd_distance(track.place(at: t).position, track.place(at: t + 0.1).position) < 0.25) }
+    }
+}
