@@ -1,0 +1,22 @@
+[0/1] Planning build
+Building for production...
+[0/2] Write swift-version-1977FEB4D2752686.txt
+Build of product 'stageshot' complete! (0.26s)
+face 22509.5 lux, grey card +1.78 stops ["fire": 28.3, "sky.sun": 17416.1]
+gpu 13.8 ms
+face 171.0 lux, grey card +1.71 stops ["wall": 0.0, "security": 0.0, "sky.moon": 0.2, "back": 0.0, "moon": 167.7]
+gpu 26.3 ms
+face 866.3 lux, grey card +0.05 stops ["window": 0.0, "lamp": 2.5, "pendant": 5.2, "sky.sun": 0.0, "sun": 0.0]
+gpu 33.0 ms
+face 83.6 lux, grey card -0.30 stops ["sky.moon": 0.0, "desk": 70.6, "moon": 0.0, "street": 0.0, "window": 0.0]
+gpu 21.3 ms
+face 67.1 lux, grey card +0.36 stops ["street": 0.0, "window": 0.0, "sky.moon": 0.0, "key": 10.5, "desk": 47.7]
+gpu 25.7 ms
+face 104.8 lux, grey card +1.00 stops ["back": 0.0, "key": 104.8]
+gpu 5.5 ms
+face 233.0 lux, grey card +0.15 stops ["fill": 39.3, "key": 193.6, "back": 0.0]
+gpu 11.1 ms
+face 113.3 lux, grey card +0.14 stops ["key": 113.3, "back": 0.0]
+gpu 16.8 ms
+face 122.0 lux, grey card +0.25 stops ["sky.sun": 0.0, "screen": 0.0, "work": 31.8]
+gpu 15.1 ms
