@@ -1,2 +1,11 @@
 443f66b The remote's test knows a wide button that is lit; large pictures of the sets [skip ci] [again pictures]
 play-tv on Apple TV 4K (4th generation), tvOS-27-2
+2026-12-24 22:37:52.267066+0000 RollCreditsUITests-Runner[25826:73692] [assertions] failed to observe with mask <BLSXPCBacklightProxyObserverMask: 0x6000000094c0; didUpdateToState: YES; eventsArray: YES> error:<XPC error received on message reply handler (3:BSServiceConnectionErrorDomain) "The operation couldn’t be completed. XPC error received on message reply handler">
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testEveryButtonIsInReach]' passed (111.141 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' passed (44.966 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' passed (31.940 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' passed (20.113 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 208.160 (208.233) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 208.160 (208.234) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 208.160 (208.236) seconds
+PASS play-tv (236 s)

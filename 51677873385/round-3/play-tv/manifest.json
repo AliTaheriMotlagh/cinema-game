@@ -1,0 +1,56 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "EEECF6DF-0C98-4EC2-9E08-A61990AA4D94",
+        "deviceName" : "Apple TV 4K (4th generation)",
+        "exportedFileName" : "24A55CE1-18E1-4E61-B6BD-FA7E8A963583.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Goals met_0_7672BA00-AFBC-4C1F-AEB4-5EDA8891A246.png",
+        "timestamp" : 1798152020.3
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testExposureDialledIn()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testExposureDialledIn"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "EEECF6DF-0C98-4EC2-9E08-A61990AA4D94",
+        "deviceName" : "Apple TV 4K (4th generation)",
+        "exportedFileName" : "386F69AF-27EB-49BB-9E74-0FFD9DFFD684.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Reviews_0_57E15FB2-27E1-4FFF-8EE7-478E9323FD30.png",
+        "timestamp" : 1798152060.421
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "EEECF6DF-0C98-4EC2-9E08-A61990AA4D94",
+        "deviceName" : "Apple TV 4K (4th generation)",
+        "exportedFileName" : "0DADD16D-B203-4845-A67F-F26D455907EA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The film_0_508B8A3F-D8D7-4539-9C5F-9C30F248B440.png",
+        "timestamp" : 1798152055.573
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testFilmToReviews()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testFilmToReviews"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "EEECF6DF-0C98-4EC2-9E08-A61990AA4D94",
+        "deviceName" : "Apple TV 4K (4th generation)",
+        "exportedFileName" : "A14AB6CE-A814-4310-AE2F-9D7FF93C64D1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Questions answered_0_1994439D-6BD2-429D-898E-BF2DE22F6638.png",
+        "timestamp" : 1798152080.774
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testQuestionsAnswered()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testQuestionsAnswered"
+  }
+]
