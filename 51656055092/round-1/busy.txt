@@ -1,0 +1,14 @@
+ 6282  50832  31.3   00:27 /System/Library/PrivateFrameworks/StreamingZip.framework/Versions/A/XPCServices/com.apple.StreamingUnzipService.privileged.xpc/Contents/MacOS/com.apple.StreamingUnzipService.privileged
+  291 130016  24.4   05:27 /System/Library/CoreServices/Software Update.app/Contents/Resources/softwareupdated
+ 1022  42464  22.6   04:30 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd3260844607
+  135  32080  16.0   05:34 /usr/libexec/dasd
+ 7163  16880  10.8   00:01 cloudphotod
+  256  36912   9.1   05:29 /usr/libexec/nsurlsessiond
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4865.
+Pages active:                                 169405.
+Pages inactive:                               165323.
+Pages speculative:                              3948.
+Pages throttled:                                   0.
+Pages wired down:                              84785.
+Pages purgeable:                                4590.

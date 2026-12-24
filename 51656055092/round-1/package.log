@@ -1,0 +1,228 @@
+Building for production...
+[0/21] /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/arm64-apple-macosx/release/CinemaKitPackageTests.derived/runner.swift
+[1/21] Write sources
+[13/21] Copying Shaders
+[13/21] Write sources
+[15/21] Write swift-version-7974D3F7F03D5E95.txt
+[16/22] Compiling StageShared shared.c
+[18/22] Compiling FilmScience ColorScience.swift
+[19/25] Compiling FilmScienceTests FilmScienceTests.swift
+[20/25] Compiling SoundLab Audio.swift
+[21/26] Compiling SoundLabTests SoundLabTests.swift
+[22/26] Compiling StageModel CameraState.swift
+[23/29] Compiling StageModelTests StageModelTests.swift
+[24/29] Compiling StageEngine GearMeshes.swift
+[25/29] Compiling StudioCore Crew.swift
+[26/30] Compiling StageBench StageBench.swift
+[27/33] Compiling stageshot Shots.swift
+[27/33] Write Objects.LinkFileList
+[28/33] Linking stageshot
+[30/33] Compiling StudioCoreTests CurriculumTests.swift
+[31/33] Compiling StageEngineTests StageEngineTests.swift
+[32/34] Compiling CinemaKitPackageTests runner.swift
+[32/34] Write Objects.LinkFileList
+[33/34] Linking CinemaKitPackageTests
+Build complete! (57.98s)
+[0/1] Planning build
+Test Suite 'All tests' started at 2026-12-24 19:51:43.885.
+Test Suite 'All tests' passed at 2026-12-24 19:51:43.892.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.007) seconds
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Keeping something right" started.
+◇ Suite "Scoring" started.
+◇ Suite "The crew makes a film" started.
+◇ Suite "Colour" started.
+◇ Suite "Light and sun" started.
+◇ Suite "Composition and coverage" started.
+◇ Suite "Saving" started.
+◇ Suite "Exposure" started.
+◇ Suite "Optics" started.
+◇ Suite "Reviews" started.
+◇ Suite "Changing your mind in production" started.
+◇ Suite "Curriculum" started.
+◇ Suite "Film project" started.
+◇ Suite "Lessons on the set" started.
+◇ Suite "Performance" started.
+◇ Suite "Lamps" started.
+◇ Suite "Speech" started.
+◇ Suite "Camera" started.
+◇ Suite "Watching an answer being built" started.
+◇ Suite "Content" started.
+◇ Suite "Foley and rooms" started.
+◇ Suite "Renderer" started.
+◇ Suite "Mixing" started.
+◇ Suite "Loudness" started.
+◇ Suite "Score" started.
+◇ Test "Every second of a take counts, even when the pictures stutter or stop" started.
+◇ Test "Being close is worth more than being far" started.
+◇ Test "Stars follow the score" started.
+◇ Test "Each tap counts once and stray taps cost" started.
+◇ Test "Log and display curves undo themselves" started.
+◇ Test "White balance turns its own lamp neutral" started.
+◇ Test "A neutral grade changes nothing" started.
+◇ Test "Tungsten is redder than daylight" started.
+◇ Test "The sun rises in the east, stands south at noon, and warms as it sets" started.
+◇ Test "Hue, saturation and value survive a round trip" started.
+◇ Test "A smooth push scores above a shaky one" started.
+◇ Test "Twice as far is a quarter as bright" started.
+◇ Test "Each control moves exposure by the stops a camera team expects" started.
+◇ Test "Shot sizes cover every distance without gaps" started.
+◇ Test "Looking room belongs in front of the eyes" started.
+◇ Test "Crossing the line changes sides, and small moves are jump cuts" started.
+◇ Test "172.8 degrees removes 50 Hz flicker at 24 frames a second; 144 also works" started.
+◇ Test "A light meter and the picture agree on middle grey" started.
+◇ Test "Progress keeps the best score and counts attempts" started.
+◇ Test "A role is earned only when all its lessons are passed" started.
+◇ Test "A damaged file is set aside, not lost" started.
+◇ Test "Every story can be finished without the player, and the critics watch it" started.
+◇ Test "Points at the focus distance are sharp; blur grows either side" started.
+◇ Test "A dolly zoom keeps the subject the same height" started.
+◇ Test "A 50 mm lens on Super 35 sees about 28 degrees across" started.
+◇ Test "Depth of field widens when the iris closes and narrows on a longer lens" started.
+◇ Test "A new take of an angle replaces the player's old one and keeps its cuts" started.
+◇ Test "Jobs can be taken and handed back" started.
+◇ Test "New blocking throws away everything that was shot" started.
+◇ Test "The poster frame stays inside the picture" started.
+◇ Test "Trimming keeps the picture that was on screen, and the edit stays inside" started.
+◇ Test "Guessing is worth less each time" started.
+◇ Test "Meters print the way meters do" started.
+◇ Test "Board notes name each demand and every extra check" started.
+◇ Test "The stop is one decision for the whole scene" started.
+◇ Test "A take is worth what it held on average, and the notes talk about its worst moment" started.
+◇ Test "Every measured quality has something to say, both ways" started.
+◇ Test "Help costs points but never fails finished work" started.
+◇ Test "A lost stretch is named by where it happened" started.
+◇ Test "Early and late are told apart" started.
+◇ Test "Every lesson says why and how" started.
+◇ Test "Questions have exactly one right answer, and say why" started.
+◇ Test "Sliders start wrong and the known answer meets every reading" started.
+◇ Test "Exposure correction lands on target within the limits of the camera" started.
+◇ Test "Every role can be learned, and every lesson belongs to one" started.
+◇ Test "Boards start unsolved and their answers satisfy every rule" started.
+◇ Test "Every stage lesson starts unsolved and its reference solution wins" started.
+◇ Test "Cutting keeps the edit in order, without repeats" started.
+◇ Test "Walking gets there and stops" started.
+◇ Test "Lines follow each other, and recorded lines keep their length" started.
+◇ Test "Diffusion costs light and makes the source bigger" started.
+◇ Test "Aiming puts the target in the middle of the frame" started.
+◇ Test "Takes survive being saved" started.
+◇ Test "A take plays back what was recorded" started.
+◇ Test "Mouth shapes stay inside the line and in order" started.
+◇ Test "Longer lines take longer" started.
+◇ Test "Every fixture gives light, and dimming takes it away" started.
+◇ Test "Angles take the short way, glass moves in stops" started.
+◇ Test "Textures hold what MetalKit reads from the same files" started.
+◇ Test "Every actor, texture and mark that data refers to exists" started.
+◇ Test "Every texture reads to its last byte, and a damaged one is an error" started.
+◇ Test "Every place has a room tone, quieter than speech" started.
+◇ Test "Panning past south takes the short way round" started.
+◇ Test "Loops fill their length without a gap" started.
+◇ Test "It starts at one setup and ends exactly at the other" started.
+◇ Test "No two steps are the same, and the same step always is" started.
+◇ Test "Faders are in decibels" started.
+◇ Test "Reverberation dies away" started.
+◇ Test "Every sound is audible, finite and does not clip" started.
+◇ Test "The set obeys the inverse square law" started.
+◇ Test "Music ducks under a voice and comes back" started.
+◇ Test "Only the music under the words counts against them" started.
+◇ Test "A 1 kHz tone at −23 dBFS in both channels reads −23 LUFS (EBU Tech 3341, case 1)" started.
+◇ Test "Normalising hits the target and never clips" started.
+◇ Test "The same settings give the same piece; it fits its length and does not clip" started.
+◇ Test "Silence does not lower the reading" started.
+◇ Test "Settings change the music the way they say" started.
+◇ Test case passing 1 argument x → 0.001 to "Log and display curves undo themselves" started.
+◇ Test case passing 1 argument kelvin → 2700.0 to "White balance turns its own lamp neutral" started.
+◇ Test case passing 1 argument x → 0.02 to "Log and display curves undo themselves" started.
+◇ Test case passing 1 argument x → 0.18 to "Log and display curves undo themselves" started.
+◇ Test case passing 1 argument kelvin → 3200.0 to "White balance turns its own lamp neutral" started.
+◇ Test case passing 1 argument x → 1.0 to "Log and display curves undo themselves" started.
+◇ Test case passing 1 argument kelvin → 4300.0 to "White balance turns its own lamp neutral" started.
+◇ Test case passing 1 argument kelvin → 5600.0 to "White balance turns its own lamp neutral" started.
+◇ Test case passing 1 argument x → 8.0 to "Log and display curves undo themselves" started.
+◇ Test case passing 1 argument kelvin → 6500.0 to "White balance turns its own lamp neutral" started.
+◇ Test case passing 1 argument id → "reel" to "Every story can be finished without the player, and the critics watch it" started.
+◇ Test case passing 2 arguments tries → [1, 1], expected → 100 to "Guessing is worth less each time" started.
+◇ Test case passing 2 arguments tries → [2, 2], expected → 50 to "Guessing is worth less each time" started.
+◇ Test case passing 2 arguments tries → [1, 3], expected → 60 to "Guessing is worth less each time" started.
+◇ Test case passing 2 arguments tries → [4], expected → 0 to "Guessing is worth less each time" started.
+◇ Test case passing 2 arguments tries → [], expected → 0 to "Guessing is worth less each time" started.
+◇ Test case passing 3 arguments value → -23.4, unit → "LUFS", expected → "-23 LUFS" to "Meters print the way meters do" started.
+◇ Test case passing 3 arguments value → 4.25, unit → "dB", expected → "4.2 dB" to "Meters print the way meters do" started.
+◇ Test case passing 3 arguments value → 0.5, unit → "", expected → "50%" to "Meters print the way meters do" started.
+◇ Test case passing 3 arguments value → 38.0, unit → "%", expected → "38%" to "Meters print the way meters do" started.
+◇ Test case passing 1 argument control → .focus([]) to "A lost stretch is named by where it happened" started.
+◇ Test case passing 3 arguments value → 6.0, unit → "°", expected → "6°" to "Meters print the way meters do" started.
+◇ Test case passing 3 arguments score → 100, helps → 0, expected → 100 to "Help costs points but never fails finished work" started.
+◇ Test case passing 3 arguments score → 100, helps → 2, expected → 84 to "Help costs points but never fails finished work" started.
+◇ Test case passing 3 arguments score → 64, helps → 3, expected → 60 to "Help costs points but never fails finished work" started.
+◇ Test case passing 1 argument control → .pan("a", x: 0.5) to "A lost stretch is named by where it happened" started.
+◇ Test case passing 3 arguments score → 59, helps → 1, expected → 51 to "Help costs points but never fails finished work" started.
+◇ Test case passing 1 argument control → .boom to "A lost stretch is named by where it happened" started.
+◇ Test case passing 3 arguments score → 4, helps → 1, expected → 0 to "Help costs points but never fails finished work" started.
+◇ Test case passing 1 argument id → "dp.exposure" to "Every lesson says why and how" started.
+◇ Test case passing 3 arguments score → 90, helps → -2, expected → 90 to "Help costs points but never fails finished work" started.
+◇ Test case passing 1 argument id → "dp.nd" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument control → .dolly("a") to "A lost stretch is named by where it happened" started.
+◇ Test case passing 1 argument id → "dp.shutter" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "dp.sensitivity" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "dp.balance" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "dp.perspective" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "dp.shallow" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "dp.deep" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "dp.anamorphic" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument off → -6.0 to "Exposure correction lands on target within the limits of the camera" started.
+◇ Test case passing 1 argument id → "dp.contrast" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "op.closeup" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "op.leadroom" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument off → -3.0 to "Exposure correction lands on target within the limits of the camera" started.
+◇ Test case passing 1 argument id → "op.low" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "op.high" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "op.dutch" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument off → -1.0 to "Exposure correction lands on target within the limits of the camera" started.
+◇ Test case passing 1 argument id → "op.over" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "op.line" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "op.thirty" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument off → 0.05 to "Exposure correction lands on target within the limits of the camera" started.
+◇ Test case passing 1 argument id → "op.space" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "op.symmetry" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "op.pan" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "op.zolly" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument off → 1.0 to "Exposure correction lands on target within the limits of the camera" started.
+◇ Test case passing 1 argument id → "fp.measure" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "fp.rack" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "fp.walk" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument off → 2.5 to "Exposure correction lands on target within the limits of the camera" started.
+◇ Test case passing 1 argument id → "ac.slate" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "ac.clap" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "dit.backup" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "dit.clip" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument off → 5.0 to "Exposure correction lands on target within the limits of the camera" started.
+◇ Test case passing 1 argument id → "gf.pattern" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "gf.soft" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "gf.three" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument off → 8.0 to "Exposure correction lands on target within the limits of the camera" started.
+◇ Test case passing 1 argument id → "gf.square" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "gf.motivated" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "gf.window" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "gf.night" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "gr.negative" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "gr.silk" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "gr.dolly" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "gr.bounce" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "pd.palette" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "sd.evidence" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "co.separate" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "mu.shine" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "st.fall" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "co.days" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "fx.rain" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "fx.cue" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "vx.key" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "vx.match" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "ed.cut" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "ed.shape" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "cl.look" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "cl.balance" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "mk.trailer" to 
