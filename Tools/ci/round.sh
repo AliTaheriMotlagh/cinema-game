@@ -4,7 +4,12 @@
 state=out/state
 run=${GITHUB_RUN_ID:-local}
 
-limit() { perl -e 'alarm shift; exec @ARGV' "$@"; } # seconds, command: no simulator may keep the Mac waiting
+limit() { # seconds, command: no simulator may keep the Mac waiting
+    "${@:2}" & local work=$!
+    { sleep "$1"; kill -9 $work; } > /dev/null 2>&1 & local watch=$!
+    wait $work; local result=$?
+    kill $watch 2> /dev/null; return $result
+}
 unfinished() { for phase in $PHASES; do [ -f "$state/$phase" ] || echo "$phase"; done; }
 
 publish() { # folder: what somebody has to look at
@@ -76,7 +81,7 @@ play() { # phase, device names or mac
         wake "${found%%|*}"
     fi
     xcodebuild test -project RollCredits.xcodeproj -scheme RollCredits -configuration Release -destination "$target" -derivedDataPath build -resultBundlePath "out/$round-$phase.xcresult" \
-        -test-timeouts-enabled YES -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 900 \
+        -collect-test-diagnostics never -test-timeouts-enabled YES -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 900 \
         "$signing" CODE_SIGN_STYLE=Manual COMPILER_INDEX_STORE_ENABLE=NO > "$out/$phase.log" 2>&1 &
     # Every two minutes it shows how far it is and what is on the screen.
     local tests=$! beats=0
