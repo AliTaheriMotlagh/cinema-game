@@ -67,6 +67,12 @@ play() { # phase, device names
 for phase in $left; do
     [ "$phase" = "$(echo $left | cut -d' ' -f1)" ] || publish "$out"
     began=$SECONDS
+    # A request for a platform that another Mac builds is not for this one.
+    case $phase in tour-mac) made=Release;; tour-tv) made=Release-appletvsimulator;; tour-vision) made=Release-xrsimulator;; tour-* | play-*) made=Release-iphonesimulator;; *) made=;; esac
+    if [ -n "$made" ] && [ ! -d "build/Build/Products/$made/RollCredits.app" ]; then
+        case "$made $PHASES " in Release-iphone*" ios "* | Release\ *" mac "* | Release-apple*" tv "* | Release-xr*" vision "*) failed "$phase";; *) say "SKIP $phase"; touch "$state/$phase";; esac
+        continue
+    fi
     case $phase in
     ios)
         if build "iOS Simulator" "$out/ios.log" build-for-testing; then passed ios; else failed ios; fi
