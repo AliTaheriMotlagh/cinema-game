@@ -256,6 +256,11 @@ public enum Curriculum {
             Gaffer.lamp("walk.key", "Walk key", "panel", on: harlan, azimuth: -38, elevation: 34, distance: 2.4, stops: -0.7, camera: state.camera, kelvin: 3400),
             Gaffer.lamp("walk.back", "Walk back", "fresnel650", on: harlan, azimuth: 152, elevation: 48, distance: 2.4, stops: 0.5, camera: state.camera, beam: 40),
         ]
+        // Low from the side, half way: dark trousers and black shoes need an edge.
+        let halfWay = harlan.feet + SIMD3(-0.5, 0.35, 2.4)
+        var low = FilmLight(id: "walk.low", name: "Walk low", fixture: "fresnel650", position: SIMD3(2.3, 0.9, halfWay.z - 0.5), target: halfWay, kelvin: 3400, beam: 55)
+        low.dimmer = min(1, Gaffer.lux(stops: 1.4, camera: state.camera) / max(low.illuminance(at: Double(simd_distance(low.position, halfWay))), 1e-3))
+        state.lights.append(low)
     }
 
     private static let opPan: Lesson = .init(
