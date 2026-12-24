@@ -1,0 +1,271 @@
+frames 0 a second, slowest twentieth 5430 ms
+shoot 00-welcome
+frames 31 a second, slowest twentieth 65 ms
+frames 21 a second, slowest twentieth 200 ms
+frames 34 a second, slowest twentieth 67 ms
+frames 37 a second, slowest twentieth 50 ms
+frames 34 a second, slowest twentieth 58 ms
+frames 36 a second, slowest twentieth 50 ms
+frames 38 a second, slowest twentieth 54 ms
+frames 33 a second, slowest twentieth 67 ms
+frames 35 a second, slowest twentieth 63 ms
+frames 36 a second, slowest twentieth 56 ms
+frames 35 a second, slowest twentieth 50 ms
+frames 35 a second, slowest twentieth 57 ms
+frames 34 a second, slowest twentieth 54 ms
+shoot 01-title
+frames 33 a second, slowest twentieth 64 ms
+frames 31 a second, slowest twentieth 67 ms
+frames 33 a second, slowest twentieth 50 ms
+frames 33 a second, slowest twentieth 67 ms
+frames 38 a second, slowest twentieth 50 ms
+frames 37 a second, slowest twentieth 50 ms
+frames 34 a second, slowest twentieth 54 ms
+frames 38 a second, slowest twentieth 50 ms
+frames 35 a second, slowest twentieth 67 ms
+shoot 02-crew
+shoot 03-role
+frames 0 a second, slowest twentieth 19618 ms
+shoot 04-brief
+frames 23 a second, slowest twentieth 101 ms
+frames 23 a second, slowest twentieth 100 ms
+frames 29 a second, slowest twentieth 83 ms
+shoot lesson-op.closeup
+frames 28 a second, slowest twentieth 100 ms
+frames 32 a second, slowest twentieth 55 ms
+frames 30 a second, slowest twentieth 65 ms
+frames 31 a second, slowest twentieth 58 ms
+frames 32 a second, slowest twentieth 63 ms
+frames 32 a second, slowest twentieth 50 ms
+frames 30 a second, slowest twentieth 65 ms
+frames 4 a second, slowest twentieth 1535 ms
+shoot lesson-dp.nd
+frames 58 a second, slowest twentieth 18 ms
+frames 21 a second, slowest twentieth 64 ms
+shoot lesson-gf.three
+frames 47 a second, slowest twentieth 46 ms
+frames 13 a second, slowest twentieth 72 ms
+shoot lesson-pd.palette
+frames 13 a second, slowest twentieth 200 ms
+frames 31 a second, slowest twentieth 67 ms
+frames 20 a second, slowest twentieth 117 ms
+shoot lesson-vx.key
+frames 29 a second, slowest twentieth 75 ms
+frames 30 a second, slowest twentieth 83 ms
+frames 30 a second, slowest twentieth 67 ms
+frames 25 a second, slowest twentieth 88 ms
+frames 34 a second, slowest twentieth 67 ms
+frames 25 a second, slowest twentieth 92 ms
+frames 24 a second, slowest twentieth 137 ms
+frames 17 a second, slowest twentieth 207 ms
+frames 23 a second, slowest twentieth 97 ms
+frames 32 a second, slowest twentieth 69 ms
+frames 37 a second, slowest twentieth 50 ms
+frames 31 a second, slowest twentieth 67 ms
+frames 30 a second, slowest twentieth 83 ms
+shoot lesson-cl.balance
+frames 23 a second, slowest twentieth 105 ms
+frames 34 a second, slowest twentieth 66 ms
+frames 38 a second, slowest twentieth 51 ms
+frames 19 a second, slowest twentieth 200 ms
+frames 13 a second, slowest twentieth 177 ms
+shoot lesson-di.block
+frames 27 a second, slowest twentieth 66 ms
+frames 3 a second, slowest twentieth 5845 ms
+frames 23 a second, slowest twentieth 143 ms
+shoot lesson-op.pan
+frames 26 a second, slowest twentieth 74 ms
+frames 24 a second, slowest twentieth 84 ms
+frames 25 a second, slowest twentieth 67 ms
+frames 28 a second, slowest twentieth 67 ms
+frames 28 a second, slowest twentieth 67 ms
+frames 28 a second, slowest twentieth 67 ms
+frames 27 a second, slowest twentieth 75 ms
+frames 27 a second, slowest twentieth 67 ms
+frames 35 a second, slowest twentieth 43 ms
+frames 33 a second, slowest twentieth 48 ms
+voices reel2: 0 lines,  seconds, 0 with word times
+frames 10 a second, slowest twentieth 100 ms
+mix 18 s, -19.7 LUFS, peak -1.0 dB, voices over music 0.0 dB
+frames 1 a second, slowest twentieth 1970 ms
+frames 29 a second, slowest twentieth 105 ms
+frames 28 a second, slowest twentieth 115 ms
+frames 30 a second, slowest twentieth 83 ms
+shoot lesson-fp.rack
+frames 17 a second, slowest twentieth 195 ms
+frames 21 a second, slowest twentieth 123 ms
+frames 22 a second, slowest twentieth 122 ms
+frames 22 a second, slowest twentieth 100 ms
+frames 9 a second, slowest twentieth 1057 ms
+frames 20 a second, slowest twentieth 133 ms
+frames 20 a second, slowest twentieth 134 ms
+frames 32 a second, slowest twentieth 70 ms
+voices reel1: 4 lines, 1.8 2.6 2.0 1.9 seconds, 4 with word times
+frames 1 a second, slowest twentieth 2107 ms
+mix 19 s, -16.1 LUFS, peak -1.0 dB, voices over music 0.0 dB
+frames 0 a second, slowest twentieth 2614 ms
+frames 25 a second, slowest twentieth 140 ms
+frames 24 a second, slowest twentieth 100 ms
+frames 23 a second, slowest twentieth 94 ms
+shoot lesson-so.boom
+frames 24 a second, slowest twentieth 111 ms
+voices inventory1: 6 lines, 2.5 0.9 3.5 2.7 2.3 0.9 seconds, 6 with word times
+frames 5 a second, slowest twentieth 153 ms
+mix 18 s, -16.0 LUFS, peak -1.0 dB, voices over music 0.0 dB
+frames 0 a second, slowest twentieth 5681 ms
+frames 24 a second, slowest twentieth 119 ms
+frames 32 a second, slowest twentieth 52 ms
+frames 27 a second, slowest twentieth 100 ms
+frames 7 a second, slowest twentieth 851 ms
+frames 8 a second, slowest twentieth 135 ms
+mix 19 s, -16.1 LUFS, peak -1.0 dB, voices over music 0.0 dB
+frames 9 a second, slowest twentieth 1151 ms
+shoot lesson-op.zolly
+frames 34 a second, slowest twentieth 67 ms
+frames 36 a second, slowest twentieth 50 ms
+frames 32 a second, slowest twentieth 67 ms
+frames 31 a second, slowest twentieth 66 ms
+frames 28 a second, slowest twentieth 100 ms
+frames 33 a second, slowest twentieth 67 ms
+frames 34 a second, slowest twentieth 52 ms
+frames 33 a second, slowest twentieth 57 ms
+frames 33 a second, slowest twentieth 50 ms
+frames 33 a second, slowest twentieth 50 ms
+frames 35 a second, slowest twentieth 44 ms
+frames 35 a second, slowest twentieth 45 ms
+frames 14 a second, slowest twentieth 42 ms
+mix 18 s, -16.0 LUFS, peak -1.0 dB, voices over music 0.0 dB
+frames 1 a second, slowest twentieth 1922 ms
+shoot lesson-gr.dolly
+frames 23 a second, slowest twentieth 100 ms
+frames 30 a second, slowest twentieth 67 ms
+frames 29 a second, slowest twentieth 83 ms
+frames 25 a second, slowest twentieth 83 ms
+frames 33 a second, slowest twentieth 67 ms
+frames 28 a second, slowest twentieth 81 ms
+frames 28 a second, slowest twentieth 83 ms
+frames 34 a second, slowest twentieth 50 ms
+frames 23 a second, slowest twentieth 100 ms
+frames 31 a second, slowest twentieth 50 ms
+frames 29 a second, slowest twentieth 50 ms
+frames 21 a second, slowest twentieth 129 ms
+frames 6 a second, slowest twentieth 1983 ms
+mix 19 s, -16.1 LUFS, peak -1.0 dB, voices over music 0.0 dB
+frames 3 a second, slowest twentieth 1230 ms
+frames 27 a second, slowest twentieth 73 ms
+shoot lesson-ac.clap
+frames 26 a second, slowest twentieth 83 ms
+frames 31 a second, slowest twentieth 67 ms
+frames 28 a second, slowest twentieth 83 ms
+frames 30 a second, slowest twentieth 87 ms
+frames 32 a second, slowest twentieth 66 ms
+frames 33 a second, slowest twentieth 44 ms
+frames 32 a second, slowest twentieth 45 ms
+frames 33 a second, slowest twentieth 44 ms
+frames 29 a second, slowest twentieth 67 ms
+frames 31 a second, slowest twentieth 55 ms
+frames 26 a second, slowest twentieth 83 ms
+frames 10 a second, slowest twentieth 67 ms
+mix 18 s, -19.7 LUFS, peak -1.0 dB, voices over music 0.0 dB
+frames 3 a second, slowest twentieth 1532 ms
+frames 29 a second, slowest twentieth 67 ms
+shoot lesson-fo.steps
+frames 34 a second, slowest twentieth 66 ms
+frames 33 a second, slowest twentieth 67 ms
+shoot lesson-ad.day
+shoot lesson-pr.budget
+shoot lesson-sd.mix
+shoot lesson-cm.score
+shoot lesson-st.fall
+shoot lesson-wr.subtext
+shoot lesson-sc.continuity
+shoot lesson-ca.read
+shoot 10-films
+shoot 11-board
+shoot job-casting
+frames 0 a second, slowest twentieth 300 ms
+frames 21 a second, slowest twentieth 167 ms
+shoot job-design
+frames 35 a second, slowest twentieth 56 ms
+frames 35 a second, slowest twentieth 50 ms
+frames 28 a second, slowest twentieth 83 ms
+frames 27 a second, slowest twentieth 83 ms
+shoot job-direction
+frames 30 a second, slowest twentieth 58 ms
+frames 33 a second, slowest twentieth 50 ms
+frames 15 a second, slowest twentieth 325 ms
+frames 36 a second, slowest twentieth 53 ms
+frames 40 a second, slowest twentieth 50 ms
+shoot job-lighting
+frames 39 a second, slowest twentieth 50 ms
+frames 39 a second, slowest twentieth 50 ms
+frames 40 a second, slowest twentieth 53 ms
+frames 39 a second, slowest twentieth 50 ms
+frames 33 a second, slowest twentieth 67 ms
+frames 33 a second, slowest twentieth 75 ms
+shoot job-camera
+frames 38 a second, slowest twentieth 50 ms
+frames 44 a second, slowest twentieth 48 ms
+frames 40 a second, slowest twentieth 48 ms
+frames 48 a second, slowest twentieth 37 ms
+frames 43 a second, slowest twentieth 38 ms
+frames 44 a second, slowest twentieth 41 ms
+frames 43 a second, slowest twentieth 43 ms
+frames 43 a second, slowest twentieth 38 ms
+frames 51 a second, slowest twentieth 27 ms
+frames 38 a second, slowest twentieth 58 ms
+frames 40 a second, slowest twentieth 50 ms
+frames 43 a second, slowest twentieth 50 ms
+frames 41 a second, slowest twentieth 40 ms
+frames 20 a second, slowest twentieth 39 ms
+mix 18 s, -16.0 LUFS, peak -1.0 dB, voices over music 7.7 dB
+frames 13 a second, slowest twentieth 271 ms
+frames 33 a second, slowest twentieth 50 ms
+shoot job-editing
+frames 23 a second, slowest twentieth 101 ms
+frames 22 a second, slowest twentieth 83 ms
+frames 25 a second, slowest twentieth 83 ms
+frames 15 a second, slowest twentieth 133 ms
+mix 18 s, -16.0 LUFS, peak -1.0 dB, voices over music 7.7 dB
+frames 24 a second, slowest twentieth 116 ms
+shoot job-sound
+frames 27 a second, slowest twentieth 67 ms
+frames 27 a second, slowest twentieth 83 ms
+frames 36 a second, slowest twentieth 53 ms
+frames 37 a second, slowest twentieth 50 ms
+frames 34 a second, slowest twentieth 55 ms
+frames 38 a second, slowest twentieth 50 ms
+frames 25 a second, slowest twentieth 64 ms
+mix 18 s, -16.0 LUFS, peak -1.0 dB, voices over music 7.7 dB
+frames 29 a second, slowest twentieth 67 ms
+frames 33 a second, slowest twentieth 50 ms
+shoot job-music
+frames 36 a second, slowest twentieth 50 ms
+frames 36 a second, slowest twentieth 54 ms
+frames 33 a second, slowest twentieth 50 ms
+frames 38 a second, slowest twentieth 47 ms
+frames 29 a second, slowest twentieth 67 ms
+frames 27 a second, slowest twentieth 83 ms
+frames 32 a second, slowest twentieth 70 ms
+shoot job-colour
+frames 32 a second, slowest twentieth 67 ms
+frames 34 a second, slowest twentieth 54 ms
+frames 35 a second, slowest twentieth 50 ms
+frames 33 a second, slowest twentieth 57 ms
+frames 37 a second, slowest twentieth 50 ms
+frames 38 a second, slowest twentieth 53 ms
+frames 27 a second, slowest twentieth 58 ms
+shoot job-release
+mix 54 s, -16.0 LUFS, peak -2.2 dB, voices over music -2.0 dB
+frames 0 a second, slowest twentieth 8934 ms
+shoot 20-title
+frames 26 a second, slowest twentieth 82 ms
+frames 23 a second, slowest twentieth 100 ms
+frames 30 a second, slowest twentieth 50 ms
+frames 36 a second, slowest twentieth 50 ms
+frames 37 a second, slowest twentieth 50 ms
+shoot 21-screening
+frames 33 a second, slowest twentieth 50 ms
+shoot 22-poster
+shoot 23-notices
+tour over
