@@ -1,0 +1,161 @@
+[0/1] Planning build
+Building for production...
+[0/2] Write swift-version-1977FEB4D2752686.txt
+Build of product 'stageshot' complete! (0.54s)
+op.pan 0.1 s, presence 0.167
+op.pan 1.1 s, presence 0.170
+op.pan 2.0 s, presence 0.197
+op.pan 3.0 s, presence 0.157
+op.pan 4.0 s, presence 0.203
+op.pan 5.0 s, presence 0.117
+op.pan 6.0 s, presence 0.092
+op.pan 7.0 s, presence 0.091
+op.pan 8.1 s, presence 0.093
+op.pan 9.1 s, presence 0.089
+op.pan 10.1 s, presence 0.095
+op.pan 11.1 s, presence 0.137
+op.pan 12.1 s, presence 0.094
+op.pan 13.1 s, presence 0.092
+op.pan 14.1 s, presence 0.091
+op.pan 15.1 s, presence 0.090
+op.pan 16.1 s, presence 0.089
+op.pan 17.1 s, presence 0.089
+op.pan 18.1 s, presence 0.088
+op.zolly 0.1 s, presence 0.109
+op.zolly 1.1 s, presence 0.111
+op.zolly 2.0 s, presence 0.111
+op.zolly 3.0 s, presence 0.103
+op.zolly 4.0 s, presence 0.102
+op.zolly 5.0 s, presence 0.107
+op.zolly 6.0 s, presence 0.105
+op.zolly 7.0 s, presence 0.102
+op.zolly 8.1 s, presence 0.099
+op.zolly 9.1 s, presence 0.109
+op.zolly 10.1 s, presence 0.105
+op.zolly 11.1 s, presence 0.109
+op.zolly 12.1 s, presence 0.104
+op.zolly 13.1 s, presence 0.105
+op.zolly 14.1 s, presence 0.109
+op.zolly 15.1 s, presence 0.109
+op.zolly 16.1 s, presence 0.112
+op.zolly 17.1 s, presence 0.113
+op.zolly 18.1 s, presence 0.103
+op.zolly 19.1 s, presence 0.104
+op.zolly 20.1 s, presence 0.104
+fp.rack 0.1 s, presence 0.048
+fp.rack 1.1 s, presence 0.065
+fp.rack 2.0 s, presence 0.089
+fp.rack 3.0 s, presence 0.119
+fp.rack 4.0 s, presence 0.094
+fp.rack 5.0 s, presence 0.082
+fp.rack 6.0 s, presence 0.094
+fp.rack 7.0 s, presence 0.093
+fp.rack 8.1 s, presence 0.086
+fp.rack 9.1 s, presence 0.105
+fp.rack 10.1 s, presence 0.121
+fp.rack 11.1 s, presence 0.048
+fp.rack 12.1 s, presence 0.087
+fp.rack 13.1 s, presence 0.091
+fp.rack 14.1 s, presence 0.089
+fp.rack 15.1 s, presence 0.061
+fp.rack 16.1 s, presence 0.057
+fp.rack 17.1 s, presence 0.090
+fp.rack 18.1 s, presence 0.088
+fp.rack 19.1 s, presence 0.089
+fp.rack 20.1 s, presence 0.085
+fp.walk 0.1 s, presence 0.250
+fp.walk 1.1 s, presence 0.248
+fp.walk 2.0 s, presence 0.303
+fp.walk 3.0 s, presence 0.234
+fp.walk 4.0 s, presence 0.290
+fp.walk 5.0 s, presence 0.279
+fp.walk 6.0 s, presence 0.148
+fp.walk 7.0 s, presence 0.158
+fp.walk 8.1 s, presence 0.148
+fp.walk 9.1 s, presence 0.157
+fp.walk 10.1 s, presence 0.166
+fp.walk 11.1 s, presence 0.169
+fp.walk 12.1 s, presence 0.150
+fp.walk 13.1 s, presence 0.156
+fp.walk 14.1 s, presence 0.163
+fp.walk 15.1 s, presence 0.150
+fp.walk 16.1 s, presence 0.167
+fp.walk 17.1 s, presence 0.165
+fp.walk 18.1 s, presence 0.165
+so.boom 0.1 s, presence 0.061
+so.boom 1.1 s, presence 0.057
+so.boom 2.0 s, presence 0.053
+so.boom 3.0 s, presence 0.056
+so.boom 4.0 s, presence 0.055
+so.boom 5.0 s, presence 0.218
+so.boom 6.0 s, presence 0.198
+so.boom 7.0 s, presence 0.218
+so.boom 8.1 s, presence 0.061
+so.boom 9.1 s, presence 0.064
+so.boom 10.1 s, presence 0.232
+so.boom 11.1 s, presence 0.241
+so.boom 12.1 s, presence 0.234
+so.boom 13.1 s, presence 0.246
+so.boom 14.1 s, presence 0.209
+so.boom 15.1 s, presence 0.058
+so.boom 16.1 s, presence 0.059
+so.boom 17.1 s, presence 0.060
+so.boom 18.1 s, presence 0.075
+so.boom 19.1 s, presence 0.258
+so.boom 20.1 s, presence 0.237
+so.boom 21.1 s, presence 0.251
+fo.steps 1.4 s, presence 0.042
+fo.steps 1.9 s, presence 0.038
+fo.steps 2.4 s, presence 0.030
+fo.steps 3.0 s, presence 0.037
+fo.steps 3.5 s, presence 0.036
+fo.steps 4.1 s, presence 0.042
+fo.steps 4.6 s, presence 0.037
+fo.steps 5.1 s, presence 0.118
+fo.steps 5.6 s, presence 0.100
+reel1 20.5 s, T3.6 EI800 ND0
+    0.4 Wide master face 0.0 ratio 8.8
+    4.0 Over the shoulder, on A face 0.1 ratio 9.3
+    5.9 Close-up on A face 0.1 ratio 8.6
+    8.1 Over the shoulder, on B face -0.3 ratio 5.2
+   11.5 Over the shoulder, on A face 0.1 ratio 9.3
+   14.4 Close-up on B face -0.3 ratio 6.0
+   16.9 Close-up on A face 0.1 ratio 8.6
+reel2 17.7 s, T2.3 EI800 ND1
+    0.4 Wide master face 0.0 ratio 24.0
+    5.8 Over the shoulder, on B face 0.5 ratio 5.9
+    8.6 Over the shoulder, on A face -0.0 ratio 12.7
+   12.2 Over the shoulder, on B face 0.5 ratio 5.9
+   14.7 Close-up on B face 0.4 ratio 5.8
+The Last Reel 86 4 Direction 97, Camera 91, Light 100, Editing 85, Sound 45, Colour 100
+   5 The Evening Frame The light has an opinion. “The Last Reel” is a film by someone who has learned to see.
+   3 Reel Monthly There is no soundtrack to speak of. Fix that, and there is a real film here.
+   4 Row F I forgot to look at my watch.
+inventory1 20.8 s, T4.4 EI800 ND4
+    0.4 Wide master face -0.6 ratio 1.5
+    4.2 Over the shoulder, on B face -0.9 ratio 1.4
+    7.0 Over the shoulder, on A face -0.6 ratio 1.5
+    9.6 Over the shoulder, on B face -0.9 ratio 1.4
+   12.3 Over the shoulder, on A face -0.6 ratio 1.5
+   14.8 Close-up on A face -0.7 ratio 1.4
+   18.2 Close-up on B face -0.9 ratio 1.3
+Inventory 87 4 Direction 93, Camera 92, Light 100, Editing 92, Sound 45, Colour 100
+   5 The Evening Frame The light has an opinion. “Inventory” is a film by someone who has learned to see.
+   3 Reel Monthly There is no soundtrack to speak of. Fix that, and there is a real film here.
+   5 Row F I forgot to look at my watch.
+salt1 17.2 s, T4.0 EI400 ND7
+    0.4 Wide master face -0.2 ratio 4.4
+    3.9 Over the shoulder, on A face -0.2 ratio 4.4
+    5.8 Over the shoulder, on B face -1.1 ratio 2.6
+    8.5 Close-up on A face -0.2 ratio 4.4
+   11.7 Close-up on B face -1.1 ratio 2.6
+   14.3 Over the shoulder, on B face -1.1 ratio 2.6
+salt2 14.1 s, T4.5 EI400 ND3
+    0.4 Wide master face -0.6 ratio 1.2
+    3.2 Over the shoulder, on B face -0.7 ratio 1.3
+    7.7 Over the shoulder, on A face -0.6 ratio 1.2
+   10.9 Close-up on B face -0.7 ratio 1.3
+Salt Road 86 4 Direction 92, Camera 88, Light 100, Editing 95, Sound 45, Colour 100
+   5 The Evening Frame The light has an opinion. “Salt Road” is a film by someone who has learned to see.
+   3 Reel Monthly There is no soundtrack to speak of. Fix that, and there is a real film here.
+   5 Row F I forgot to look at my watch.
