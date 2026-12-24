@@ -1,3 +1,14 @@
 662f5a4 No waiting for a simulator that does not boot [skip ci]
 PASS tv (163 s)
 play-tv on Apple TV 4K (4th generation), tvOS-27-2
+2026-12-24 21:34:44.654360+0000 RollCreditsUITests-Runner[9595:32676] [assertions] failed to observe with mask <BLSXPCBacklightProxyObserverMask: 0x6000000043a0; didUpdateToState: YES; eventsArray: YES> error:<XPC error received on message reply handler (3:BSServiceConnectionErrorDomain) "The operation couldn’t be completed. XPC error received on message reply handler">
+AppUITests/OtherDevicesUITests.swift:118: error: -[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn] : XCTAssertTrue failed - The remote cannot reach take
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' failed (70.743 seconds).
+2026-12-24 21:36:03.004707+0000 RollCreditsUITests-Runner[11142:36842] [assertions] failed to observe with mask <BLSXPCBacklightProxyObserverMask: 0x60000000c700; didUpdateToState: YES; eventsArray: YES> error:<XPC error received on message reply handler (3:BSServiceConnectionErrorDomain) "The operation couldn’t be completed. XPC error received on message reply handler">
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' passed (35.895 seconds).
+AppUITests/OtherDevicesUITests.swift:97: error: -[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered] : XCTAssertTrue failed - The remote cannot reach option.1
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' failed (19.281 seconds).
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+FAIL play-tv (349 s)
