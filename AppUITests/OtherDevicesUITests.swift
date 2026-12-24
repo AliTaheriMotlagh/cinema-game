@@ -41,13 +41,17 @@ final class OtherDevicesUITests: XCTestCase {
     /// Walks the highlight towards something, one press at a time, the way a thumb would. Every step looks at the screen
     /// once, because each look takes a simulator a second or two.
     private func focus(_ id: String) -> Bool {
-        var last = CGRect.null, stuck = 0
+        var last = CGRect.null, stuck = 0, rest = CGRect.null
         for _ in 0 ..< 30 {
             guard let screen = try? app.snapshot() else { continue }
             let all = everything(on: screen)
             guard let target = all.first(where: { $0.identifier == id }) else { return false }
             // The highlight can sit on something inside the thing that has the name, or round it.
             let held = all.last { $0.hasFocus }
+            // A button that is redrawn all the time does not always say that it has the highlight. Then its size does:
+            // nothing else is lit, and it stands out by a tenth. The press that follows has to prove it.
+            if rest.isNull { rest = target.frame }
+            if held == nil, target.frame.width > rest.width * 1.08 { return true }
             if let held, everything(on: target).contains(where: \.hasFocus) || held.frame == target.frame { return true }
             XCTContext.runActivity(named: "On \(held.map { $0.identifier.isEmpty ? $0.label : $0.identifier } ?? "nothing") \(held?.frame ?? .null), going to \(id) \(target.frame)") { _ in }
             let from = held?.frame ?? screen.frame, across = target.frame.midX - from.midX, down = target.frame.midY - from.midY
