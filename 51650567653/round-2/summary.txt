@@ -1,0 +1,10 @@
+6841aa5 Read our own textures: MetalKit's loader locked up on machines with few cores [skip ci]
+play-pad on iPad Pro 11-inch (M5), iOS-26-5
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryStationFitsBothWays]' passed (265.491 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFilmBuilderToPremiere]' passed (59.779 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstLaunchToFinishedLesson]' passed (82.574 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testSolvedBoard]' passed (33.875 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 441.719 (441.726) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 441.719 (441.727) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 441.719 (441.728) seconds
+PASS play-pad (926 s)
