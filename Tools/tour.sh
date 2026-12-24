@@ -56,5 +56,6 @@ done
 echo "$(find "$out" -name "*.jpg" | wc -l | tr -d ' ') pictures"
 grep -E "^(voices|mix|problem)" "$log" | sort -u | head -20
 grep "^frames" "$log" | sed 's/[^0-9 ]//g' | awk '{n++; s+=$1; if (min == "" || $1 < min) min = $1} END {if (n) printf "frames: %.0f a second on average, %d at worst\n", s / n, min}'
+echo "graphics memory: $(sed -n 's/^frames.* \([0-9]*\) MB.*/\1/p' "$log" | sort -n | tail -1) MB at most"
 stop
 [ $state = over ]

@@ -328,13 +328,14 @@ final class Stage {
         }
     }
 
-    /// Says how fast the pictures come, for tests.
+    /// Says how fast the pictures come and what they take, for tests.
     private func countFrame(at now: Double) {
         guard LaunchPlan.current.logs else { return }
         frameTimes.append(now)
         guard let first = frameTimes.first, now - first >= 2 else { return }
         let gaps = zip(frameTimes.dropFirst(), frameTimes).map { $0 - $1 }.sorted()
-        LaunchPlan.log(String(format: "frames %.0f a second, slowest twentieth %.0f ms", Double(gaps.count) / (now - first), (gaps.isEmpty ? 0 : gaps[gaps.count * 19 / 20]) * 1000))
+        let slow = gaps.isEmpty ? 0 : gaps[gaps.count * 19 / 20]
+        LaunchPlan.log(String(format: "frames %.0f a second, slowest twentieth %.0f ms, %d MB of pictures", Double(gaps.count) / (now - first), slow * 1000, renderer.device.currentAllocatedSize >> 20))
         frameTimes = []
     }
 

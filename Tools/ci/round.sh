@@ -47,10 +47,16 @@ tour() { # phase, products folder, how long, device names
     local found=mac; [ "$1" = mac ] || found=$(device "$@"); local id=${found%%|*}
     say "$phase on ${found#*|}"
     [ "$id" = mac ] || { xcrun simctl boot "$id" 2> /dev/null; xcrun simctl bootstatus "$id" > /dev/null; }
-    Tools/tour.sh "$id" "build/Build/Products/$products/RollCredits.app" "$out/$phase" "$length" 2>&1 | tee -a "$out/summary.txt" | tee "$out/$phase.txt"
-    local over=${PIPESTATUS[0]}
+    local over; touch "$state/before-$phase"
+    for try in 1 2; do
+        Tools/tour.sh "$id" "build/Build/Products/$products/RollCredits.app" "$out/$phase" "$length" 2>&1 | tee -a "$out/summary.txt" | tee "$out/$phase.txt"
+        over=${PIPESTATUS[0]}
+        find "$HOME/Library/Logs/DiagnosticReports" -name "RollCredits*" -newer "$state/before-$phase" -exec cp {} "$out/$phase/" \; 2> /dev/null
+        # A game that crashed leaves a report. Without one, a simulator that was still waking up has closed it.
+        [ "$over" = 0 ] || [ $try = 2 ] || [ "$id" = mac ] || ls "$out/$phase"/*.ips > /dev/null 2>&1 && break
+        say "No crash report. Once more, now that the simulator is awake."; sleep 20
+    done
     [ "$id" = mac ] || xcrun simctl shutdown "$id"
-    find "$HOME/Library/Logs/DiagnosticReports" -name "RollCredits*" -newer "$out/summary.txt" -exec cp {} "$out/$phase/" \; 2> /dev/null
     [ "$over" = 0 ] && ! grep -q "CRASHED\|no picture\|^problem" "$out/$phase.txt"
 }
 play() { # phase, device names

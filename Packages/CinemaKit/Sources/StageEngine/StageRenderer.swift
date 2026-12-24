@@ -215,16 +215,18 @@ public final class StageRenderer {
     /// Draws one picture for the screen. `finish` runs just before the work is sent, to present a drawable.
     public func draw(_ frame: StageFrame, to target: MTLTexture, finish: (MTLCommandBuffer) -> Void = { _ in }) throws {
         guard let commands = try begin(label: "live") else { return }
-        let size = internalSize(for: target)
-        let targets = try self.targets(size.width, size.height)
-        let prepared = try prepare(frame, targets: targets, lensSample: nil, isMaster: false)
-        let meterSlice = try encodeScene(prepared, targets: targets, commands: commands, iterations: frame.isCut ? 4 : 1)
-        try encodeResolve(prepared, targets: targets, commands: commands)
-        let picture = try encodeLens(prepared, targets: targets, commands: commands)
-        try encodeLab(prepared, picture: picture, targets: targets, output: target, commands: commands)
-        let scopes = try encodeScopes(prepared, picture: picture, targets: targets, commands: commands)
-        finish(commands)
-        submit(commands, prepared: prepared, meters: meterSlice, scopes: scopes)
+        try holdingSlot {
+            let size = internalSize(for: target)
+            let targets = try self.targets(size.width, size.height)
+            let prepared = try prepare(frame, targets: targets, lensSample: nil, isMaster: false)
+            let meterSlice = try encodeScene(prepared, targets: targets, commands: commands, iterations: frame.isCut ? 4 : 1)
+            try encodeResolve(prepared, targets: targets, commands: commands)
+            let picture = try encodeLens(prepared, targets: targets, commands: commands)
+            try encodeLab(prepared, picture: picture, targets: targets, output: target, commands: commands)
+            let scopes = try encodeScopes(prepared, picture: picture, targets: targets, commands: commands)
+            finish(commands)
+            submit(commands, prepared: prepared, meters: meterSlice, scopes: scopes)
+        }
     }
 
     /// Averages many pictures taken across the shutter time and the lens opening. Slow, and close to what a real
@@ -235,28 +237,30 @@ public final class StageRenderer {
         let count = moments.count
         for (i, moment) in moments.enumerated() {
             guard let commands = try begin(label: "master \(i)") else { return }
-            let sample = LensSample(index: i, count: count)
-            let prepared = try prepare(moment, targets: targets, lensSample: sample, isMaster: true)
-            let meterSlice = try encodeScene(prepared, targets: targets, commands: commands, iterations: moment.isCut && i == 0 ? 8 : 1)
-            var weight = Float(1) / Float(count)
-            try pass("accumulate", to: targets.sum, commands: commands, load: i == 0 ? .clear : .load, blend: .add) { encoder in
-                encoder.setFragmentBytes(&weight, length: 4, index: 0)
-                encoder.setFragmentTexture(targets.color, index: 0)
+            try holdingSlot {
+                let sample = LensSample(index: i, count: count)
+                let prepared = try prepare(moment, targets: targets, lensSample: sample, isMaster: true)
+                let meterSlice = try encodeScene(prepared, targets: targets, commands: commands, iterations: moment.isCut && i == 0 ? 8 : 1)
+                var weight = Float(1) / Float(count)
+                try pass("accumulate", to: targets.sum, commands: commands, load: i == 0 ? .clear : .load, blend: .add) { encoder in
+                    encoder.setFragmentBytes(&weight, length: 4, index: 0)
+                    encoder.setFragmentTexture(targets.color, index: 0)
+                }
+                // Reflections on the floor look up the last picture.
+                try pass("copy", to: targets.history[historyIndex], commands: commands) { $0.setFragmentTexture(targets.color, index: 0) }
+                hasHistory = true
+                guard i == count - 1 else {
+                    submit(commands, prepared: prepared, meters: meterSlice, scopes: nil)
+                    return
+                }
+                var closing = prepared
+                closing.frame = last
+                try encodeGlow(closing, source: targets.sum, targets: targets, commands: commands)
+                try encodeLab(closing, picture: targets.sum, targets: targets, output: target, commands: commands)
+                let scopes = try encodeScopes(closing, picture: targets.sum, targets: targets, commands: commands)
+                finish(commands)
+                submit(commands, prepared: closing, meters: meterSlice, scopes: scopes)
             }
-            // Reflections on the floor look up the last picture.
-            try pass("copy", to: targets.history[historyIndex], commands: commands) { $0.setFragmentTexture(targets.color, index: 0) }
-            hasHistory = true
-            guard i == count - 1 else {
-                submit(commands, prepared: prepared, meters: meterSlice, scopes: nil)
-                continue
-            }
-            var closing = prepared
-            closing.frame = last
-            try encodeGlow(closing, source: targets.sum, targets: targets, commands: commands)
-            try encodeLab(closing, picture: targets.sum, targets: targets, output: target, commands: commands)
-            let scopes = try encodeScopes(closing, picture: targets.sum, targets: targets, commands: commands)
-            finish(commands)
-            submit(commands, prepared: closing, meters: meterSlice, scopes: scopes)
         }
     }
 
@@ -277,6 +281,14 @@ public final class StageRenderer {
         }
         commands.label = label
         return commands
+    }
+
+    /// A picture that fails before it is sent gives its place back. Otherwise a few failures would stop every later one.
+    private func holdingSlot(_ encode: () throws -> Void) rethrows {
+        do { try encode() } catch {
+            gate.signal()
+            throw error
+        }
     }
 
     private func collect() {

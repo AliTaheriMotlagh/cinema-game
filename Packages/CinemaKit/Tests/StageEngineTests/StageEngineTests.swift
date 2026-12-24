@@ -79,6 +79,13 @@ import Testing
         #expect(s.averageStops > -7 && s.averageStops < 3 && s.spread > 1, "\(s)")
     }
 
+    @Test("A picture that cannot be made is an error, and the next ones still come")
+    func recovers() throws {
+        let missing = StageFrame(state: StageState(set: "nowhere"), poses: [:], time: 0)
+        for _ in 0 ..< 5 { #expect(throws: (any Error).self) { try bench.renderer.still(missing, width: 192, height: 108) } }
+        #expect(try meter([lamp(2)]).direct.y > 0)
+    }
+
     @Test("The same frame renders the same way twice")
     func repeatable() throws {
         guard case let .stage(lesson)? = Lesson.named("op.closeup")?.activity else { return }
