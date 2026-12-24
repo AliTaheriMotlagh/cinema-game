@@ -32,3 +32,12 @@ error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-appletv
 error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-appletvsimulator/RollCredits.build/Objects-normal/arm64/RollCredits.swiftmodule): No such file or directory (2) (in target 'RollCredits' from project 'RollCredits')
 error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-appletvsimulator/RollCredits.build/Objects-normal/arm64/RollCredits.swiftsourceinfo): No such file or directory (2) (in target 'RollCredits' from project 'RollCredits')
 error: the following command failed with exit code 1 but produced no further output
+tour-tv on Apple TV 4K (3rd generation), tvOS-26-2
+An error was encountered processing the command (domain=IXUserPresentableErrorDomain, code=1):
+App installation failed: Unable to Install “Roll Credits”
+Please try again later.
+RollCredits.app is missing its bundle executable. Please check your build settings to make sure that a bundle executable is produced at the path "RollCredits.app/RollCredits".
+Underlying error (domain=IXUserPresentableErrorDomain, code=1):
+	Unable to Install “Roll Credits”
+	Please try again later.
+PASS tour-tv (65 s)

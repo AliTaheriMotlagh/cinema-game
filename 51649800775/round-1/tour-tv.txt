@@ -1,0 +1,7 @@
+An error was encountered processing the command (domain=IXUserPresentableErrorDomain, code=1):
+App installation failed: Unable to Install “Roll Credits”
+Please try again later.
+RollCredits.app is missing its bundle executable. Please check your build settings to make sure that a bundle executable is produced at the path "RollCredits.app/RollCredits".
+Underlying error (domain=IXUserPresentableErrorDomain, code=1):
+	Unable to Install “Roll Credits”
+	Please try again later.
