@@ -66,7 +66,7 @@ final class RollCreditsUITests: XCTestCase {
         // One stop of glass at a time until the face comes back.
         for _ in 0 ..< 9 where !take.label.hasPrefix("Take") {
             let from = dial.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-            from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: -14, dy: 0)), withVelocity: .slow, thenHoldForDuration: 0.1)
+            from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: -49, dy: 0)), withVelocity: .slow, thenHoldForDuration: 0.1)
             _ = take.wait(for: \.label, toEqual: "Take", timeout: 1.5)
         }
         if !take.label.hasPrefix("Take") {
@@ -105,18 +105,46 @@ final class RollCreditsUITests: XCTestCase {
         XCTAssertEqual(element("score").label, "Score 100 of 100")
     }
 
+    /// Turns the device while working. Every control has to stay on the glass and under a finger.
+    func testEveryStationFitsBothWays() {
+        let stations: [(lesson: String, controls: [String])] = [
+            ("op.closeup", ["back", "steps", "stick", "tool.lens", "dial.Focal length", "showMe", "take"]),
+            ("gf.three", ["back", "plan", "showMe", "take"]),
+            ("sd.mix", ["back", "print", "reading.Voices", "channel.voice"]),
+            ("ad.day", ["back", "check", "slot.d1"]),
+            ("ac.clap", ["back", "cue"]),
+        ]
+        let isPad = UIDevice.current.userInterfaceIdiom == .pad
+        defer { XCUIDevice.shared.orientation = isPad ? .portrait : .landscapeLeft }
+        for station in stations {
+            launch("-openLesson", station.lesson, "-walkOn")
+            XCTAssertTrue(element("back").waitForExistence(timeout: 30))
+            for way in [isPad ? UIDeviceOrientation.portrait : .landscapeRight, .landscapeLeft] {
+                XCUIDevice.shared.orientation = way
+                Thread.sleep(forTimeInterval: 2)
+                let glass = app.windows.firstMatch.frame
+                for id in station.controls {
+                    let control = element(id)
+                    XCTAssertTrue(control.waitForExistence(timeout: 10), "\(id) is missing in \(station.lesson)")
+                    XCTAssertTrue(glass.insetBy(dx: -1, dy: -1).contains(control.frame), "\(id) leaves the screen in \(station.lesson): \(control.frame) on \(glass)")
+                }
+                keep("\(station.lesson) \(way.isPortrait ? "standing" : "lying")")
+            }
+        }
+    }
+
     /// Recasts a film, leaves the rest to the company, and sits through the premiere.
     func testFilmBuilderToPremiere() {
         launch("-openFilm", "inventory", "-draftExport")
         XCTAssertTrue(element("job.casting").waitForExistence(timeout: 30))
         keep("Production board")
         tap("job.casting")
-        tap("cast.mara", timeout: 40)
+        tap("cast.ruth", timeout: 40)
         keep("Casting")
         tap("jobDone")
         XCTAssertTrue(element("job.casting").waitForExistence(timeout: 10))
         XCTAssertTrue(element("job.casting").label.contains("done by you"), element("job.casting").label)
-        XCTAssertTrue(element("job.casting").label.contains("Mara Voss"), element("job.casting").label)
+        XCTAssertTrue(element("job.casting").label.contains("Ruth Amsel"), element("job.casting").label)
 
         tap("premiere")
         let screen = element("screen")
