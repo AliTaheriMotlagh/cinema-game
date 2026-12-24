@@ -42,11 +42,15 @@ for want in sys.argv[1:]:
     if hits:
         r, d = max(hits, key=lambda h: [int(n) for n in re.findall(r'\d+', h[0].split('.')[-1])]); print(d['udid'] + '|' + d['name'] + ', ' + r.split('.')[-1]); break" "$@"
 }
+wake() { # simulator: a boot that fails would be waited for without end
+    local why; why=$(xcrun simctl boot "$1" 2>&1) || say "$why"
+    perl -e 'alarm shift; exec @ARGV' 420 xcrun simctl bootstatus "$1" > /dev/null || say "The simulator is not awake after seven minutes."
+}
 tour() { # phase, products folder, how long, device names
     local phase=$1 products=$2 length=$3; shift 3
     local found=mac; [ "$1" = mac ] || found=$(device "$@"); local id=${found%%|*}
     say "$phase on ${found#*|}"
-    [ "$id" = mac ] || { xcrun simctl boot "$id" 2> /dev/null; xcrun simctl bootstatus "$id" > /dev/null; }
+    [ "$id" = mac ] || wake "$id"
     local over; touch "$state/before-$phase"
     for try in 1 2; do
         Tools/tour.sh "$id" "build/Build/Products/$products/RollCredits.app" "$out/$phase" "$length" 2>&1 | tee -a "$out/summary.txt" | tee "$out/$phase.txt"
@@ -68,7 +72,7 @@ play() { # phase, device names or mac
         found=$(device "$@"); target="id=${found%%|*}"
         say "$phase on ${found#*|}"
         # A simulator that starts for the first time is too slow for the test runner to wait for.
-        xcrun simctl boot "${found%%|*}" 2> /dev/null; xcrun simctl bootstatus "${found%%|*}" > /dev/null
+        wake "${found%%|*}"
     fi
     xcodebuild test -project RollCredits.xcodeproj -scheme RollCredits -configuration Release -destination "$target" -derivedDataPath build -resultBundlePath "out/$round-$phase.xcresult" \
         -test-timeouts-enabled YES -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 900 \
