@@ -1,0 +1,34 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "Docs/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: CinemaKit tests
+    runs-on: xcode-27
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: Packages/CinemaKit
+    steps:
+      - uses: actions/checkout@v5
+      - name: Toolchain and GPU
+        run: |
+          xcodebuild -version
+          swift --version
+          system_profiler SPDisplaysDataType | head -20
+      - name: Build
+        run: swift build -c release --build-tests
+      - name: Test
+        run: swift test -c release --skip-build
