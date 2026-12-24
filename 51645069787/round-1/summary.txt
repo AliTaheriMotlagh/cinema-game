@@ -1,0 +1,3 @@
+c6558be Let two Macs publish at once [skip ci]
+swiftlint: 12 warnings, 1 errors. swiftformat would change 49 files.
+FAIL lint (13 s)
