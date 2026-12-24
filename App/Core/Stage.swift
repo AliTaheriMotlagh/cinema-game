@@ -347,7 +347,7 @@ final class Stage {
     }
 
     /// A finished picture of a setup, off screen.
-    func photograph(_ setup: Setup, frame prepare: (@Sendable (inout Setup, People) -> Void)? = nil, performance: Performance? = nil, time: Double = 2, width: Int = 640) -> CGImage? {
+    func photograph(_ setup: Setup, frame prepare: (@Sendable (inout Setup, People) -> Void)? = nil, performance: Performance? = nil, time: Double = 2, width: Int = 640, cut shape: Double? = nil) -> CGImage? {
         guard let troupe = try? company.troupe(setup.state.actors.map(\.cast)) else { return nil }
         var setup = setup
         let play = performance ?? .waiting(setup.state.actors, isFemale: { CastMember.named($0).isFemale })
@@ -362,7 +362,17 @@ final class Stage {
         frame.hidesGear = true
         frame.meters = StageReading.meterRequests(people)
         defer { isCut = true }
-        return try? renderer.still(frame, width: width, height: Int((Double(width) / setup.camera.aspect.rawValue / 2).rounded()) * 2)
+        guard let picture = try? renderer.still(frame, width: width, height: Int((Double(width) / setup.camera.aspect.rawValue / 2).rounded()) * 2) else { return nil }
+        guard let shape else { return picture }
+        // Whoever the focus puller holds is who the picture is about.
+        let geometry = CameraGeometry(setup.camera), focus = setup.camera.focusDistance
+        var middle = 0.5, nearest = Double.infinity
+        for face in people.values.compactMap({ geometry.project($0.eyes) }) where face.frame.x > 0 && face.frame.x < 1 && abs(face.depth - focus) < nearest {
+            (middle, nearest) = (face.frame.x, abs(face.depth - focus))
+        }
+        let wide = min(Double(picture.width), Double(picture.height) * shape)
+        let left = min(max(middle * Double(picture.width) - wide / 2, 0), Double(picture.width) - wide)
+        return picture.cropping(to: CGRect(x: left.rounded(), y: 0, width: wide.rounded(), height: Double(picture.height)))
     }
 
     /// Reads the meters of a setup without showing it.

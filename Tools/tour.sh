@@ -12,6 +12,9 @@ log="$PWD/$out/tour.log"
 : > "$log"
 xcrun simctl launch --terminate-running-process --stdout="$log" --stderr="$log.err" "$device" "$id" -freshStart $flag || { echo "The game did not launch"; exit 1; }
 
+notes=$(xcrun simctl get_app_container "$device" "$id" data)/tmp
+mkdir -p "$notes"
+
 seen=0 quiet=0
 while [ $quiet -lt 150 ]; do
     total=$(grep -c "" "$log")
@@ -19,7 +22,10 @@ while [ $quiet -lt 150 ]; do
         quiet=0
         while IFS= read -r line; do
             case $line in
-            "shoot "*) xcrun simctl io "$device" screenshot --type=jpeg "$out/${line#shoot }.jpg" > /dev/null 2>&1 || echo "${line#shoot } has no picture";;
+            "shoot "*)
+                name=${line#shoot }
+                xcrun simctl io "$device" screenshot --type=jpeg "$out/$name.jpg" > /dev/null 2>&1 || echo "$name has no picture"
+                touch "$notes/shot-$name";;
             "tour over"*) quiet=1000;;
             esac
         done < <(sed -n "$((seen + 1)),${total}p" "$log")

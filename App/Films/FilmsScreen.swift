@@ -110,7 +110,7 @@ struct Poster: View {
     private func develop() async {
         if let ready = game.posters[key] { picture = ready; return }
         try? await Task.sleep(for: .milliseconds(120))
-        guard !Task.isCancelled, let made = film.isShot ? game.frame(of: film, at: film.posterMoment, width: 760) : game.cameraTest(for: film, width: 760) else { return }
+        guard !Task.isCancelled, let made = film.isShot ? game.frame(of: film, at: film.posterMoment, width: 1600, cut: 2.0 / 3) : game.cameraTest(for: film, width: 1600, cut: 2.0 / 3) else { return }
         game.posters = [key: made].merging(game.posters) { a, _ in a }
         picture = made
     }
@@ -118,25 +118,25 @@ struct Poster: View {
 
 extension Game {
     /// A test shot of the lead on the first set, for a film nobody has filmed yet.
-    func cameraTest(for film: FilmProject, width: Int) -> CGImage? {
+    func cameraTest(for film: FilmProject, width: Int, cut shape: Double? = nil) -> CGImage? {
         guard let work = film.scenes.first, let manifest = try? content.manifest(work.state.set) else { return nil }
         let mood = work.script.mood
         return stage.photograph(Setup(state: work.state, grade: film.grade), frame: { setup, people in
             AutoCrew.light(&setup.state, people: people, manifest: manifest, mood: mood)
             setup.camera = AutoCrew.camera(.closeA, base: setup.camera, people: people, manifest: manifest)
-        }, width: width)
+        }, width: width, cut: shape)
     }
 
     /// One finished frame, or nil where the film has no picture.
-    func frame(of film: FilmProject, at time: Double, width: Int) -> CGImage? {
+    func frame(of film: FilmProject, at time: Double, width: Int, cut shape: Double? = nil) -> CGImage? {
         guard case let .scene(index, t, shotID, _) = film.moment(at: time), let shot = film.scenes[index].shot(shotID) else { return nil }
-        return still(film.scenes[index], shot: shot, at: t, grade: film.grade, width: width)
+        return still(film.scenes[index], shot: shot, at: t, grade: film.grade, width: width, cut: shape)
     }
 
     /// A shot of a scene at a scene time.
-    func still(_ work: SceneWork, shot: Shot, at time: Double, grade: Grade, width: Int) -> CGImage? {
+    func still(_ work: SceneWork, shot: Shot, at time: Double, grade: Grade, width: Int, cut shape: Double? = nil) -> CGImage? {
         var setup = Setup(state: work.state, grade: grade)
         setup.camera = shot.take.camera(at: time)
-        return stage.photograph(setup, performance: work.performance, time: time, width: width)
+        return stage.photograph(setup, performance: work.performance, time: time, width: width, cut: shape)
     }
 }

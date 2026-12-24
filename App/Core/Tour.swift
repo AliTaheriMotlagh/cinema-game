@@ -59,7 +59,9 @@ enum Tour {
     private static func stop(_ name: String, seconds: Double) async {
         try? await Task.sleep(for: .seconds(seconds))
         LaunchPlan.log("shoot \(name)")
-        try? await Task.sleep(for: .seconds(1.4))
+        // The photographer leaves a note when the picture is taken.
+        let note = FileManager.default.temporaryDirectory.appending(path: "shot-\(name)")
+        await until(25) { FileManager.default.fileExists(atPath: note.path) }
     }
 
     private static func until(_ seconds: Double, _ isReady: () -> Bool) async {
