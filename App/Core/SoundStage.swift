@@ -12,13 +12,17 @@ final class SoundStage {
     private let format = AVAudioFormat(standardFormatWithSampleRate: Audio.rate, channels: 2)!
     private var beds: [String: AVAudioPCMBuffer] = [:]
     private var programmeStart = 0.0
+    private var playing: Audio?
+    private var lastHeard = 0.0
     private var isPrepared = false
     private var bedTask: Task<Void, Never>?
 
     private func prepare() -> Bool {
         if !isPrepared {
-            try? AVAudioSession.sharedInstance().setCategory(.playback, options: .mixWithOthers)
+            #if !os(macOS)
+            try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
             try? AVAudioSession.sharedInstance().setActive(true)
+            #endif
             spots = (0 ..< 8).map { _ in AVAudioPlayerNode() }
             stems = (0 ..< 4).map { _ in AVAudioPlayerNode() }
             for node in spots + stems + [bed, programme] {
@@ -26,6 +30,10 @@ final class SoundStage {
                 engine.connect(node, to: engine.mainMixerNode, format: format)
             }
             isPrepared = true
+            // Headphones pulled out or a call taken: the engine stops, and whatever was playing carries on from there.
+            NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.resume() }
+            }
         }
         if !engine.isRunning { try? engine.start() }
         return engine.isRunning
@@ -77,6 +85,8 @@ final class SoundStage {
         stopProgramme()
         guard prepare(), let whole = buffer(audio) else { return }
         programmeStart = time
+        playing = audio
+        lastHeard = time
         let from = AVAudioFramePosition(time * Audio.rate)
         guard from < AVAudioFramePosition(whole.frameLength), let part = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: whole.frameLength - AVAudioFrameCount(from)) else { return }
         part.frameLength = part.frameCapacity
@@ -85,13 +95,31 @@ final class SoundStage {
         programme.play()
     }
 
-    /// Seconds into the programme, by the sound card's clock. Nil when nothing plays.
+    /// Seconds into the programme as the player hears it, by the sound card's clock. Nil when nothing plays.
     var programmeTime: Double? {
-        guard isPrepared, programme.isPlaying, let node = programme.lastRenderTime, let t = programme.playerTime(forNodeTime: node) else { return nil }
-        return programmeStart + max(0, Double(t.sampleTime) / t.sampleRate)
+        guard isPrepared, engine.isRunning, programme.isPlaying, let node = programme.lastRenderTime, node.isSampleTimeValid, let t = programme.playerTime(forNodeTime: node) else { return nil }
+        lastHeard = programmeStart + max(0, Double(t.sampleTime) / t.sampleRate - latency)
+        return lastHeard
     }
 
-    func stopProgramme() { if isPrepared { programme.stop() } }
+    /// Time between the sound card and the ear: small for a speaker, large for wireless headphones.
+    private var latency: Double {
+        #if os(macOS)
+        engine.outputNode.presentationLatency
+        #else
+        AVAudioSession.sharedInstance().outputLatency
+        #endif
+    }
+
+    func stopProgramme() {
+        playing = nil
+        if isPrepared { programme.stop() }
+    }
+
+    private func resume() {
+        guard let audio = playing else { return }
+        start(audio, from: lastHeard)
+    }
 
     // MARK: Live mixing: four looping stems with faders
 
@@ -110,6 +138,7 @@ final class SoundStage {
 
     func silence() {
         bedTask?.cancel()
+        playing = nil
         guard isPrepared else { return }
         ([bed, programme] + stems + spots).forEach { $0.stop() }
     }

@@ -1,13 +1,17 @@
 import AVFoundation
+import CoreText
 import CoreVideo
 import FilmScience
 import Observation
-import Photos
+import Metal
+#if !os(tvOS)
+    import Photos
+#endif
 import SoundLab
 import StageEngine
 import StageModel
 import StudioCore
-import UIKit
+import VideoToolbox
 
 /// Renders a film to a movie file: 24 frames a second, each frame averaged over the time the shutter was open.
 @Observable
@@ -27,8 +31,17 @@ final class Exporter {
         state = .idle
     }
 
+    /// Smaller files where the machine has the encoder for it. Everything can write H.264.
+    private static let codec: AVVideoCodecType = {
+        let query = [kVTVideoEncoderSpecification_RequireHardwareAcceleratedVideoEncoder: true] as CFDictionary
+        var session: VTCompressionSession?
+        let status = VTCompressionSessionCreate(allocator: nil, width: 1920, height: 1080, codecType: kCMVideoCodecType_HEVC, encoderSpecification: query, imageBufferAttributes: nil, compressedDataAllocator: nil, outputCallback: nil, refcon: nil, compressionSessionOut: &session)
+        if let session { VTCompressionSessionInvalidate(session) }
+        return status == noErr ? .hevc : .h264
+    }()
+
     func start(_ film: FilmProject, game: Game, soundtrack: Audio, height: Int, samples: Int) {
-        guard task == nil || state != .working(0) else { return }
+        guard task == nil else { return }
         state = .working(0)
         let url = URL.temporaryDirectory.appending(path: "\(film.title.replacing("/", with: "-")).mov")
         task = Task {
@@ -49,17 +62,18 @@ final class Exporter {
         let aspect = film.scenes.first?.shots.first?.take.base.aspect.rawValue ?? 2.39
         let width = Int((Double(height) * 16 / 9 / 2).rounded()) * 2, picture = Int((Double(width) / aspect / 2).rounded()) * 2
         let writer = try AVAssetWriter(outputURL: url, fileType: .mov)
-        let video = AVAssetWriterInput(mediaType: .video, outputSettings: [
-            AVVideoCodecKey: AVVideoCodecType.hevc, AVVideoWidthKey: width, AVVideoHeightKey: height,
-            AVVideoColorPropertiesKey: [AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2, AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2, AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2],
-            AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: height >= 1080 ? 18_000_000 : 9_000_000],
-        ])
+        let colour = [AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2, AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2, AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2]
+        let picture709: [String: Any] = [
+            AVVideoCodecKey: Self.codec, AVVideoWidthKey: width, AVVideoHeightKey: height, AVVideoColorPropertiesKey: colour,
+            AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: (height >= 1080 ? 18_000_000 : 9_000_000) * (Self.codec == .hevc ? 1 : 3) / 2],
+        ]
+        let video = AVAssetWriterInput(mediaType: .video, outputSettings: picture709)
         video.expectsMediaDataInRealTime = false
         let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: video, sourcePixelBufferAttributes: [
             kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA, kCVPixelBufferWidthKey as String: width, kCVPixelBufferHeightKey as String: height,
             kCVPixelBufferMetalCompatibilityKey as String: true, kCVPixelBufferIOSurfacePropertiesKey as String: [:] as [String: Any],
-        ])
-        let sound = AVAssetWriterInput(mediaType: .audio, outputSettings: [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: Audio.rate, AVNumberOfChannelsKey: 2, AVEncoderBitRateKey: 192_000])
+        ] as [String: Any])
+        let sound = AVAssetWriterInput(mediaType: .audio, outputSettings: [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: Audio.rate, AVNumberOfChannelsKey: 2, AVEncoderBitRateKey: 192_000] as [String: Any])
         sound.expectsMediaDataInRealTime = false
         writer.add(video)
         writer.add(sound)
@@ -190,11 +204,24 @@ final class Exporter {
         return out
     }
 
+    /// A television has no photo library to save to.
+    static let canSaveToPhotos: Bool = {
+        #if os(tvOS)
+            false
+        #else
+            true
+        #endif
+    }()
+
     static func saveToPhotos(_ url: URL) async -> Bool {
-        guard await PHPhotoLibrary.requestAuthorization(for: .addOnly) == .authorized else { return false }
-        return await withCheckedContinuation { done in
-            PHPhotoLibrary.shared().performChanges({ @Sendable in PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: url) }, completionHandler: { @Sendable ok, _ in done.resume(returning: ok) })
-        }
+        #if os(tvOS)
+            return false
+        #else
+            guard await PHPhotoLibrary.requestAuthorization(for: .addOnly) == .authorized else { return false }
+            return await withCheckedContinuation { done in
+                PHPhotoLibrary.shared().performChanges({ @Sendable in PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: url) }, completionHandler: { @Sendable ok, _ in done.resume(returning: ok) })
+            }
+        #endif
     }
 }
 
@@ -212,21 +239,22 @@ struct TitleCards {
         guard let context = CGContext(
             data: CVPixelBufferGetBaseAddress(pixels), width: width, height: height, bitsPerComponent: 8, bytesPerRow: CVPixelBufferGetBytesPerRow(pixels), space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: info)
         else { return }
-        context.setFillColor(UIColor.black.cgColor)
+        context.setFillColor(CGColor(red: 0, green: 0, blue: 0, alpha: 1))
         context.fill(CGRect(x: 0, y: 0, width: width, height: height))
-        context.translateBy(x: 0, y: CGFloat(height))
-        context.scaleBy(x: 1, y: -1)
-        UIGraphicsPushContext(context)
-        defer { UIGraphicsPopContext() }
         let unit = CGFloat(height) / 1080, w = CGFloat(width), h = CGFloat(height)
-        func text(_ s: String, _ font: String, _ size: CGFloat, x: CGFloat, y: CGFloat, align: NSTextAlignment, alpha: CGFloat = 1, tracking: CGFloat = 0) {
-            let style = NSMutableParagraphStyle()
-            style.alignment = align
-            let string = NSAttributedString(string: s, attributes: [
-                .font: UIFont(name: font, size: size * unit) ?? .systemFont(ofSize: size * unit), .foregroundColor: UIColor.white.withAlphaComponent(alpha), .paragraphStyle: style, .kern: tracking * unit])
-            let box = string.size()
-            let left = align == .center ? x - box.width / 2 : align == .right ? x - box.width : x
-            string.draw(at: CGPoint(x: left, y: y - box.height / 2))
+        /// Places a line by its middle, measured from the top of the frame.
+        func text(_ s: String, _ face: String, _ size: CGFloat, x: CGFloat, y: CGFloat, align: CTTextAlignment, alpha: CGFloat = 1, tracking: CGFloat = 0) {
+            let attributes: [CFString: Any] = [
+                kCTFontAttributeName: CTFontCreateWithName(face as CFString, size * unit, nil), kCTKernAttributeName: tracking * unit,
+                kCTForegroundColorAttributeName: CGColor(red: 1, green: 1, blue: 1, alpha: max(0, alpha)),
+            ]
+            guard let string = CFAttributedStringCreate(nil, s as CFString, attributes as CFDictionary) else { return }
+            let line = CTLineCreateWithAttributedString(string)
+            var ascent: CGFloat = 0, descent: CGFloat = 0
+            let wide = CTLineGetTypographicBounds(line, &ascent, &descent, nil)
+            let left = align == .center ? x - wide / 2 : align == .right ? x - wide : x
+            context.textPosition = CGPoint(x: left, y: h - y - (ascent - descent) / 2)
+            CTLineDraw(line, context)
         }
         switch moment {
         case let .title(t):

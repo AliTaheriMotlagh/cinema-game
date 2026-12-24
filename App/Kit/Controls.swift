@@ -1,0 +1,258 @@
+import StudioCore
+import SwiftUI
+
+/// A row of values on a ring, like the ring on a lens.
+struct DialSpec {
+    var title: String
+    var values: [Double]
+    var label: (Double) -> String
+    /// Values with a long mark and a number.
+    var isMajor: (Double) -> Bool = { _ in true }
+
+    func nearest(_ v: Double) -> Int { values.indices.min { abs(values[$0] - v) < abs(values[$1] - v) } ?? 0 }
+
+    /// The value a number of clicks away, staying on the ring.
+    func value(_ v: Double, movedBy clicks: Int) -> Double { values.isEmpty ? v : values[min(max(nearest(v) + clicks, 0), values.count - 1)] }
+}
+
+/// Drag to turn. Each value clicks under the finger. With a remote, buttons on either side turn it.
+struct Dial: View {
+    var spec: DialSpec
+    @Binding var value: Double
+    var spacing: CGFloat = 13
+    @State private var origin: Double?
+    @State private var place = 0.0
+
+    var body: some View {
+        VStack(spacing: px(3)) {
+            HStack(alignment: .firstTextBaseline, spacing: px(8)) {
+                Text(spec.title).font(.label(13)).foregroundStyle(Theme.dim)
+                Text(spec.label(value)).font(.gear(25)).foregroundStyle(.white).contentTransition(.numericText())
+            }
+            HStack(spacing: px(6)) {
+                if !Device.canPoint {
+                    step(-10, "backward.end.fill")
+                    step(-1, "chevron.left")
+                }
+                ring
+                if !Device.canPoint {
+                    step(1, "chevron.right")
+                    step(10, "forward.end.fill")
+                }
+            }
+        }
+        .onAppear { place = Double(spec.nearest(value)) }
+        .onChange(of: value) { if origin == nil { withAnimation(.snappy(duration: 0.15)) { place = Double(spec.nearest(value)) } } }
+        .onChange(of: spec.title) { place = Double(spec.nearest(value)) }
+        .accessibilityElement(children: Device.canPoint ? .ignore : .contain)
+        .accessibilityLabel(spec.title)
+        .accessibilityValue(spec.label(value))
+        .accessibilityIdentifier("dial.\(spec.title)")
+        .accessibilityAdjustableAction { turn($0 == .increment ? 1 : -1) }
+    }
+
+    private var ring: some View {
+        Canvas { context, size in
+            let middle = size.width / 2, gap = px(spacing)
+            for i in spec.values.indices {
+                let x = middle + (Double(i) - place) * gap
+                guard x > -40, x < size.width + 40 else { continue }
+                let fade = 1 - min(1, abs(x - middle) / middle), major = spec.isMajor(spec.values[i])
+                context.stroke(Path { $0.move(to: CGPoint(x: x, y: px(2))); $0.addLine(to: CGPoint(x: x, y: px(major ? 15 : 9))) }, with: .color(.white.opacity(0.25 + 0.7 * fade)), lineWidth: major ? px(1.6) : px(1))
+                if major { context.draw(Text(spec.label(spec.values[i])).font(.gear(13)).foregroundStyle(.white.opacity(0.15 + 0.7 * fade)), at: CGPoint(x: x, y: px(25))) }
+            }
+            context.fill(Path { $0.move(to: CGPoint(x: middle - px(5), y: px(36))); $0.addLine(to: CGPoint(x: middle + px(5), y: px(36))); $0.addLine(to: CGPoint(x: middle, y: 0)); $0.closeSubpath() }, with: .color(Theme.record.opacity(0.9)))
+        }
+        .frame(height: px(36))
+        .contentShape(.rect)
+        #if !os(tvOS)
+        .gesture(DragGesture(minimumDistance: 1).onChanged { g in
+            let from = origin ?? place
+            origin = from
+            place = min(max(from - g.translation.width / px(spacing), 0), Double(max(spec.values.count - 1, 0)))
+            guard !spec.values.isEmpty else { return }
+            let new = spec.values[Int(place.rounded())]
+            if new != value { value = new; Haptics.click() }
+        }.onEnded { _ in
+            origin = nil
+            withAnimation(.snappy(duration: 0.15)) { place = Double(spec.nearest(value)) }
+        })
+        #endif
+        #if os(macOS)
+        .onScroll { turn($0.height + $0.width > 0 ? 1 : -1) }
+        #endif
+    }
+
+    private func step(_ clicks: Int, _ symbol: String) -> some View {
+        Button { turn(clicks) } label: { Image(systemName: symbol).font(.symbol(13, .bold)).foregroundStyle(.white).frame(width: px(30), height: px(36)).background(.white.opacity(0.12), in: .rect(cornerRadius: px(5))) }
+            .buttonStyle(Press()).buttonRepeatBehavior(.enabled)
+            .accessibilityLabel("\(spec.title) \(clicks > 0 ? "up" : "down")").accessibilityIdentifier("dial.\(spec.title).\(clicks > 0 ? "up" : "down")\(abs(clicks) > 1 ? ".fast" : "")")
+    }
+
+    private func turn(_ clicks: Int) {
+        let new = spec.value(value, movedBy: clicks)
+        if new != value { value = new; Haptics.click() }
+    }
+}
+
+/// A fader with a title and a reading.
+struct Fader: View {
+    var title: String
+    @Binding var value: Double
+    var range: ClosedRange<Double> = 0 ... 1
+    var label: (Double) -> String = { String(format: "%.0f%%", $0 * 100) }
+    var onEnd: () -> Void = {}
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: px(2)) {
+            HStack {
+                Text(title).font(.label(13)).foregroundStyle(Theme.dim).lineLimit(1)
+                Spacer(minLength: px(6))
+                Text(label(value)).font(.gear(17)).foregroundStyle(.white)
+            }
+            .accessibilityHidden(true)
+            track
+        }
+    }
+
+    @ViewBuilder private var track: some View {
+        #if os(tvOS)
+        HStack(spacing: px(6)) {
+            step(-1, "minus")
+            GeometryReader { g in
+                let share = (value - range.lowerBound) / max(range.upperBound - range.lowerBound, 1e-9)
+                ZStack(alignment: .leading) {
+                    Capsule().fill(.white.opacity(0.2)).frame(height: px(4))
+                    Capsule().fill(.white).frame(width: max(px(4), g.size.width * min(max(share, 0), 1)), height: px(4))
+                }
+                .frame(maxHeight: .infinity)
+            }
+            step(1, "plus")
+        }
+        .frame(height: px(34)).accessibilityIdentifier("fader.\(title)")
+        #else
+        Slider(value: $value, in: range) { if !$0 { onEnd() } }
+            .labelsHidden().tint(.white).frame(minHeight: 34)
+            .accessibilityLabel(title).accessibilityValue(label(value)).accessibilityIdentifier("fader.\(title)")
+        #endif
+    }
+
+    private func step(_ way: Double, _ symbol: String) -> some View {
+        Button {
+            value = min(max(value + way * (range.upperBound - range.lowerBound) / 25, range.lowerBound), range.upperBound)
+            onEnd()
+        } label: { Image(systemName: symbol).font(.symbol(12, .bold)).foregroundStyle(.white).frame(width: px(28), height: px(28)).background(.white.opacity(0.14), in: .circle) }
+            .buttonStyle(Press(shape: .circle)).buttonRepeatBehavior(.enabled).accessibilityLabel("\(title) \(way > 0 ? "up" : "down")")
+    }
+}
+
+/// A small row of choices.
+struct Choices<Value: Hashable>: View {
+    var options: [(value: Value, name: String)]
+    @Binding var selection: Value
+
+    var body: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: px(6)) {
+                ForEach(options, id: \.value) { option in
+                    Button { selection = option.value; Haptics.click() } label: {
+                        Text(option.name).font(.label(14)).foregroundStyle(option.value == selection ? Theme.black : .white).lineLimit(1).padding(.horizontal, px(12)).frame(height: px(38))
+                            .background(option.value == selection ? .white : .white.opacity(0.1), in: .rect(cornerRadius: px(5))).frame(minHeight: px(44))
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(Press())
+                    .accessibilityAddTraits(option.value == selection ? .isSelected : [])
+                    .accessibilityIdentifier("choice.\(option.name)")
+                }
+            }
+            .padding(.horizontal, Device.canPoint ? 0 : px(6))
+        }
+        .scrollIndicators(.hidden)
+        .scrollClipDisabled(!Device.canPoint)
+    }
+}
+
+/// A switch drawn like a breaker on a lighting board.
+struct Breaker: View {
+    var title: String
+    @Binding var isOn: Bool
+
+    var body: some View {
+        Button { isOn.toggle(); Haptics.thump() } label: {
+            HStack(spacing: px(9)) {
+                ZStack(alignment: isOn ? .top : .bottom) {
+                    RoundedRectangle(cornerRadius: px(3)).fill(.white.opacity(0.14)).frame(width: px(16), height: px(28))
+                    RoundedRectangle(cornerRadius: px(2.5)).fill(isOn ? Theme.lamp : .white.opacity(0.5)).frame(width: px(12), height: px(12)).padding(px(2))
+                }
+                Text(title).font(.label(15)).foregroundStyle(isOn ? .white : Theme.dim).lineLimit(1)
+                Spacer(minLength: 0)
+            }
+            .frame(minHeight: px(44)).contentShape(.rect)
+        }
+        .buttonStyle(Press())
+        .accessibilityLabel(title).accessibilityValue(isOn ? "On" : "Off").accessibilityAddTraits(.isToggle).accessibilityIdentifier("breaker.\(title)")
+    }
+}
+
+/// Thumb stick for walking the camera across the floor.
+struct ThumbStick: View {
+    @Binding var vector: SIMD2<Float>
+    var size: CGFloat = 104
+
+    var body: some View {
+        ZStack {
+            Circle().fill(.black.opacity(0.35)).overlay(Circle().stroke(Theme.line, lineWidth: 1.5))
+            Image(systemName: "arrow.up.and.down.and.arrow.left.and.right").font(.system(size: 20, weight: .light)).foregroundStyle(.white.opacity(vector == .zero ? 0.5 : 0.15))
+            Circle().fill(.white.opacity(0.85)).frame(width: size * 0.38).offset(x: CGFloat(vector.x) * size * 0.32, y: CGFloat(-vector.y) * size * 0.32)
+                .opacity(vector == .zero ? 0.25 : 1)
+        }
+        .frame(width: size, height: size)
+        .contentShape(.circle)
+        #if !os(tvOS)
+        .gesture(DragGesture(minimumDistance: 0).onChanged { g in
+            var v = SIMD2(Float(g.location.x / size * 2 - 1), Float(1 - g.location.y / size * 2)) * 1.35
+            let length = (v.x * v.x + v.y * v.y).squareRoot()
+            if length > 1 { v /= length }
+            vector = v
+        }.onEnded { _ in vector = .zero })
+        #endif
+        .accessibilityElement()
+        .accessibilityLabel("Walk the camera")
+        .accessibilityHint("Drag to move the camera across the floor")
+        .accessibilityIdentifier("stick")
+        .accessibilityAction(named: "Step forward") { nudge(SIMD2(0, 1)) }
+        .accessibilityAction(named: "Step back") { nudge(SIMD2(0, -1)) }
+        .accessibilityAction(named: "Step left") { nudge(SIMD2(-1, 0)) }
+        .accessibilityAction(named: "Step right") { nudge(SIMD2(1, 0)) }
+    }
+
+    /// One step for players who cannot drag.
+    private func nudge(_ way: SIMD2<Float>) {
+        vector = way
+        Task { try? await Task.sleep(for: .milliseconds(450)); vector = .zero }
+    }
+}
+
+#if os(macOS)
+extension View {
+    /// Scroll wheel and two-finger scrolling while the pointer is over this view.
+    func onScroll(_ action: @escaping (CGSize) -> Void) -> some View { modifier(ScrollReader(action: action)) }
+}
+
+private struct ScrollReader: ViewModifier {
+    var action: (CGSize) -> Void
+    @State private var monitor: Any?
+
+    func body(content: Content) -> some View {
+        content.onHover { isInside in
+            if let monitor { NSEvent.removeMonitor(monitor) }
+            monitor = isInside ? NSEvent.addLocalMonitorForEvents(matching: .scrollWheel) { event in
+                let move = CGSize(width: event.scrollingDeltaX, height: event.scrollingDeltaY)
+                if abs(move.width) + abs(move.height) > 0.5 { MainActor.assumeIsolated { action(move) } }
+                return nil
+            } : nil
+        }
+        .onDisappear { if let monitor { NSEvent.removeMonitor(monitor) }; monitor = nil }
+    }
+}
+#endif

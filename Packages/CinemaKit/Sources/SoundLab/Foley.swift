@@ -26,7 +26,9 @@ public enum Foley {
     private static func ring(_ seconds: Double, _ partials: [(frequency: Double, decay: Double, gain: Double)]) -> [Float] {
         (0 ..< Int(seconds * Audio.rate)).map { i in
             let t = Double(i) / Audio.rate
-            return Float(partials.reduce(0) { $0 + sin(2 * .pi * $1.frequency * t) * exp(-t / $1.decay) * $1.gain } * min(1, t / 0.0006))
+            var level = 0.0
+            for p in partials { level += sin(2 * .pi * p.frequency * t) * exp(-t / p.decay) * p.gain }
+            return Float(level * min(1, t / 0.0006))
         }
     }
 

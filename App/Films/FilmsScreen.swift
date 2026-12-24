@@ -1,0 +1,133 @@
+import FilmScience
+import StageModel
+import StudioCore
+import SwiftUI
+
+/// Scripts waiting for a crew, and the films already in the works.
+struct FilmsScreen: View {
+    @Environment(Game.self) private var game
+
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: px(22)) {
+                    Text("Make a film").font(.title(34)).padding(.leading, px(58)).accessibilityAddTraits(.isHeader)
+                    if !game.films.isEmpty {
+                        Text("In the works").font(.label(16)).foregroundStyle(Theme.dim)
+                        ScrollView(.horizontal) {
+                            LazyHStack(spacing: px(14)) {
+                                ForEach(game.films) { film in
+                                    Button { game.path.append(.film(film.id)) } label: { FilmCard(film: film) }.buttonStyle(Press()).accessibilityIdentifier("film.\(film.story)")
+                                }
+                            }
+                        }
+                        .scrollIndicators(.hidden).scrollClipDisabled()
+                    }
+                    Text("Scripts").font(.label(16)).foregroundStyle(Theme.dim)
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: px(230)), spacing: px(14), alignment: .top)], spacing: px(14)) {
+                        ForEach(Story.all) { story in
+                            Button { begin(story) } label: { ScriptCover(story: story) }.buttonStyle(Press()).accessibilityIdentifier("story.\(story.id)")
+                        }
+                    }
+                }
+                .padding(.horizontal, px(20)).padding(.top, px(20)).padding(.bottom, px(40))
+            }
+            BackButton().padding(px(16))
+        }
+        .background(Theme.black)
+        .onAppear { game.sound.ambience(set: nil) }
+    }
+
+    private func begin(_ story: Story) {
+        let film = game.newFilm(story)
+        game.path.append(.film(film.id))
+    }
+}
+
+/// The front page of a script.
+private struct ScriptCover: View {
+    var story: Story
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: px(9)) {
+            Text(story.genre).font(.label(13)).opacity(0.6)
+            Text(story.title).font(.script(23, bold: true))
+            Text(story.logline).font(.script(14)).fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: px(6))
+            Text("\(story.scenes.count) \(story.scenes.count == 1 ? "scene" : "scenes"). \(story.parts.keys.sorted().compactMap { story.parts[$0]?.components(separatedBy: ",")[0] }.joined(separator: " and ")).").font(.script(12)).opacity(0.7)
+        }
+        .multilineTextAlignment(.leading).foregroundStyle(Theme.ink).padding(px(18)).frame(maxWidth: .infinity, minHeight: px(190), alignment: .topLeading)
+        .background(Theme.paper(.story), in: .rect(cornerRadius: px(3)))
+        .overlay(alignment: .leading) {
+            // Three brass fasteners.
+            VStack { ForEach(0 ..< 3, id: \.self) { _ in Circle().fill(Color(red: 0.72, green: 0.58, blue: 0.3)).frame(width: px(6), height: px(6)); Spacer() } }.padding(.vertical, px(22)).padding(.leading, px(5))
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+private struct FilmCard: View {
+    @Environment(Game.self) private var game
+    var film: FilmProject
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: px(6)) {
+            Poster(film: film).frame(width: px(132), height: px(198))
+            Text(film.title).font(.label(15)).lineLimit(1).frame(width: px(132), alignment: .leading)
+            if let report = film.premiere { Stars(count: min(3, (report.stars + 1) / 2)) } else { Text("\(film.done.count) of \(FilmProject.Job.allCases.count) jobs yours").font(.label(12)).foregroundStyle(Theme.dim) }
+        }
+        .foregroundStyle(.white).contentShape(.rect).accessibilityElement(children: .combine)
+    }
+}
+
+/// One frame of the film with its title set like a one-sheet.
+struct Poster: View {
+    @Environment(Game.self) private var game
+    var film: FilmProject
+    @State private var picture: CGImage?
+
+    var body: some View {
+        GeometryReader { g in
+            ZStack(alignment: .bottom) {
+                Color.black
+                if let picture { Image(decorative: picture, scale: 1).resizable().scaledToFill().frame(width: g.size.width, height: g.size.height).clipped() }
+                LinearGradient(colors: [.black.opacity(0.92), .black.opacity(0)], startPoint: .bottom, endPoint: .center)
+                VStack(spacing: g.size.height * 0.018) {
+                    Text(film.title.uppercased()).font(.custom("Futura-Medium", size: g.size.width * 0.115)).tracking(g.size.width * 0.012).multilineTextAlignment(.center).minimumScaleFactor(0.5).lineLimit(3)
+                    Text(film.cast.keys.sorted().compactMap { film.cast[$0].map { CastMember.named($0).name.uppercased() } }.joined(separator: "   ")).font(.custom("DINCondensed-Bold", size: g.size.width * 0.075)).foregroundStyle(.white.opacity(0.75)).lineLimit(1).minimumScaleFactor(0.5)
+                    if let line = film.premiere?.reviews.max(by: { $0.stars < $1.stars }) { Text(String(repeating: "★", count: line.stars) + "  " + line.paper).font(.custom("DINCondensed-Bold", size: g.size.width * 0.07)).foregroundStyle(Theme.lamp).lineLimit(1).minimumScaleFactor(0.5) }
+                }
+                .foregroundStyle(.white).padding(g.size.width * 0.07)
+            }
+        }
+        .clipShape(.rect(cornerRadius: px(3))).overlay(RoundedRectangle(cornerRadius: px(3)).stroke(Theme.line))
+        .task(id: key) { await develop() }
+        .accessibilityElement().accessibilityLabel("Poster for \(film.title)")
+    }
+
+    private var key: String { "\(film.id)\(film.posterMoment)\(film.grade.hashValue)\(film.isShot)" }
+
+    private func develop() async {
+        guard film.isShot else { picture = nil; return }
+        if let ready = game.posters[key] { picture = ready; return }
+        try? await Task.sleep(for: .milliseconds(120))
+        guard !Task.isCancelled, let made = game.frame(of: film, at: film.posterMoment, width: 760) else { return }
+        game.posters = [key: made].merging(game.posters) { a, _ in a }
+        picture = made
+    }
+}
+
+extension Game {
+    /// One finished frame, or nil where the film has no picture.
+    func frame(of film: FilmProject, at time: Double, width: Int) -> CGImage? {
+        guard case let .scene(index, t, shotID, _) = film.moment(at: time), let shot = film.scenes[index].shot(shotID) else { return nil }
+        return still(film.scenes[index], shot: shot, at: t, grade: film.grade, width: width)
+    }
+
+    /// A shot of a scene at a scene time.
+    func still(_ work: SceneWork, shot: Shot, at time: Double, grade: Grade, width: Int) -> CGImage? {
+        var setup = Setup(state: work.state, grade: grade)
+        setup.camera = shot.take.camera(at: time)
+        return stage.photograph(setup, performance: work.performance, time: time, width: width)
+    }
+}

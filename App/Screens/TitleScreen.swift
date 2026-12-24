@@ -1,4 +1,5 @@
 import FilmScience
+import QuartzCore
 import simd
 import StageModel
 import StudioCore
@@ -16,20 +17,20 @@ struct TitleScreen: View {
         ZStack(alignment: .bottomLeading) {
             StageView().ignoresSafeArea().accessibilityHidden(true)
             LinearGradient(colors: [.black.opacity(0.85), .black.opacity(0.0)], startPoint: .bottomLeading, endPoint: .center).ignoresSafeArea().allowsHitTesting(false)
-            VStack(alignment: .leading, spacing: 18) {
-                VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: px(18)) {
+                VStack(alignment: .leading, spacing: px(4)) {
                     Text("Roll Credits").font(.title(52)).kerning(1).accessibilityAddTraits(.isHeader)
                     Text("Learn every job on a film. Earn your name at the end of it.").font(.label(18)).foregroundStyle(Theme.dim)
                 }
                 if game.progress.hasSeenWelcome { menu } else { welcome }
             }
-            .padding(.horizontal, 28).padding(.bottom, 24)
+            .padding(.horizontal, px(28)).padding(.bottom, px(24))
         }
         .onAppear(perform: open)
     }
 
     private var menu: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: px(12)) {
             if let next = game.progress.next {
                 ActionButton(title: game.progress.records.isEmpty ? "Start learning" : "Continue: \(next.title)", symbol: "play.fill") { game.path = [.career, .lesson(next.id)] }.accessibilityIdentifier("continue")
             }
@@ -39,11 +40,11 @@ struct TitleScreen: View {
     }
 
     private var welcome: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: px(10)) {
             Text("Whose name goes in the credits?").font(.label(16))
-            HStack(spacing: 12) {
-                TextField("Your name", text: $name).font(.title(20)).textInputAutocapitalization(.words).autocorrectionDisabled().focused($isTyping).submitLabel(.done)
-                    .padding(.horizontal, 14).frame(width: 260, height: 46).background(.white.opacity(0.12), in: .rect(cornerRadius: 5)).onSubmit(begin).accessibilityIdentifier("name")
+            HStack(spacing: px(12)) {
+                TextField("Your name", text: $name).font(.title(20)).namesOnly().focused($isTyping).submitLabel(.done)
+                    .padding(.horizontal, px(14)).frame(width: px(260), height: px(46)).background(.white.opacity(0.12), in: .rect(cornerRadius: 5)).onSubmit(begin).accessibilityIdentifier("name")
                 ActionButton(title: "Begin", action: begin).disabled(name.trimmingCharacters(in: .whitespaces).isEmpty).opacity(name.trimmingCharacters(in: .whitespaces).isEmpty ? 0.4 : 1).accessibilityIdentifier("begin")
             }
         }

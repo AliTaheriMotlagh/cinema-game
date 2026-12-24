@@ -17,6 +17,7 @@ struct RootView: View {
         .alert("Something went wrong", isPresented: Binding(get: { game.problem != nil }, set: { if !$0 { game.problem = nil } })) {
             Button("OK") {}
         } message: { Text(game.problem ?? "") }
+        .onLeave(perform: game.path.isEmpty ? nil : { game.path.removeLast() })
         .task { openRequestedScreen() }
     }
 

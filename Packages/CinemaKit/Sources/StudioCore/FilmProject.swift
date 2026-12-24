@@ -160,6 +160,8 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
     public var done: Set<Job>
     public var campaign: Campaign
     public var premiere: FilmReport?
+    /// Film time of the frame on the poster. Nil until somebody chooses one.
+    public var posterTime: Double?
 
     public enum Campaign: String, Codable, CaseIterable, Sendable {
         case festival, internet, cinemas
@@ -182,11 +184,7 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
         cast = ScriptScene.defaultCast[story.scenes[0].id] ?? ["a": "walter", "b": "ines"]
         wardrobe = [:]
         grade = Grade(look: story.look, lookStrength: 0.85)
-        switch story.id {
-        case "inventory": music = ScoreSettings(tempo: 62, minor: 0.3, tension: 0.05, density: 0.35, seed: 4)
-        case "salt": music = ScoreSettings(tempo: 74, minor: 0.9, tension: 0.6, density: 0.2, seed: 9)
-        default: music = ScoreSettings(tempo: 64, minor: 0.9, tension: 0.4, density: 0.3, seed: 2)
-        }
+        music = Self.temporaryMusic(for: story.id)
         mix = MixSettings()
         done = []
         campaign = .festival

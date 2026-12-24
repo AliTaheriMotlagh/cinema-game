@@ -5,7 +5,7 @@ import SwiftUI
 struct Take {
     var score: Int
     /// What went well or badly, line by line.
-    var notes: [(text: String, isGood: Bool)]
+    var notes: [ReviewNote]
     var picture: CGImage?
 }
 
@@ -55,27 +55,27 @@ struct LessonScreen: View {
             Color.black.opacity(0.62).ignoresSafeArea()
             ScrollView {
                 Paper(colour: Theme.paper(role.department)) {
-                    VStack(alignment: .leading, spacing: 14) {
+                    VStack(alignment: .leading, spacing: px(14)) {
                         Text(role.title).font(.label(15)).opacity(0.65)
                         Text(lesson.title).font(.title(30)).accessibilityAddTraits(.isHeader)
                         Text(lesson.principle).font(.script(16)).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
-                        VStack(alignment: .leading, spacing: 9) {
+                        VStack(alignment: .leading, spacing: px(9)) {
                             ForEach(Array(lesson.steps.enumerated()), id: \.offset) { i, step in
-                                HStack(alignment: .firstTextBaseline, spacing: 12) {
-                                    Text("\(i + 1)").font(.gear(20)).frame(width: 18, alignment: .leading)
+                                HStack(alignment: .firstTextBaseline, spacing: px(12)) {
+                                    Text("\(i + 1)").font(.gear(20)).frame(width: px(18), alignment: .leading)
                                     Text(step).font(.label(17)).fixedSize(horizontal: false, vertical: true)
                                 }
                             }
                         }
                         Button { isBriefed = true; Haptics.click() } label: {
-                            Text("Walk on set").font(.label(18)).foregroundStyle(.white).padding(.horizontal, 24).frame(height: 48).background(Theme.ink, in: .rect(cornerRadius: 4))
+                            Text("Walk on set").font(.label(18)).foregroundStyle(.white).padding(.horizontal, px(24)).frame(height: px(48)).background(Theme.ink, in: .rect(cornerRadius: 4))
                         }
                         .buttonStyle(Press()).padding(.top, 4).accessibilityIdentifier("start")
                     }
                 }
-                .frame(maxWidth: 620).padding(.vertical, 24).padding(.horizontal, 74).frame(maxWidth: .infinity)
+                .frame(maxWidth: px(620)).padding(.vertical, px(24)).padding(.horizontal, px(74)).frame(maxWidth: .infinity)
             }
-            BackButton(symbol: "xmark").padding(16)
+            BackButton(symbol: "xmark").padding(px(16))
         }
     }
 
@@ -86,32 +86,32 @@ struct LessonScreen: View {
         return ZStack {
             Color.black.opacity(0.8).ignoresSafeArea()
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    HStack(alignment: .center, spacing: 20) {
-                        VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: px(16)) {
+                    HStack(alignment: .center, spacing: px(20)) {
+                        VStack(alignment: .leading, spacing: px(4)) {
                             Text(isPassed ? (stars == 3 ? "Print it." : "Good. Moving on.") : "Going again.").font(.title(32)).accessibilityAddTraits(.isHeader).accessibilityIdentifier("verdict")
                             Stars(count: stars, size: 22)
                         }
                         Spacer()
                         Text("\(take.score)").font(.gear(64)).foregroundStyle(isPassed ? .white : Theme.record).accessibilityLabel("Score \(take.score) of 100").accessibilityIdentifier("score")
                     }
-                    if let picture = take.picture { Image(decorative: picture, scale: 1).resizable().scaledToFit().frame(maxHeight: 170).frame(maxWidth: .infinity) }
-                    VStack(alignment: .leading, spacing: 8) {
+                    if let picture = take.picture { Image(decorative: picture, scale: 1).resizable().scaledToFit().frame(maxHeight: px(170)).frame(maxWidth: .infinity) }
+                    VStack(alignment: .leading, spacing: px(8)) {
                         ForEach(Array(take.notes.enumerated()), id: \.offset) { _, note in
-                            HStack(alignment: .firstTextBaseline, spacing: 10) {
-                                Image(systemName: note.isGood ? "checkmark" : "xmark").font(.system(size: 13, weight: .bold)).foregroundStyle(note.isGood ? Theme.good : Theme.record)
+                            HStack(alignment: .firstTextBaseline, spacing: px(10)) {
+                                Image(systemName: note.isGood ? "checkmark" : "xmark").font(.symbol(13, .bold)).foregroundStyle(note.isGood ? Theme.good : Theme.record)
                                 Text(note.text).font(.label(16)).fixedSize(horizontal: false, vertical: true)
                             }
                         }
                     }
                     if hasEarnedCredit {
-                        VStack(alignment: .leading, spacing: 4) {
+                        VStack(alignment: .leading, spacing: px(4)) {
                             Text("New credit").font(.label(14)).foregroundStyle(Theme.dim)
-                            HStack(spacing: 14) { Text(role.credit).foregroundStyle(.white.opacity(0.65)); Text(game.playerName) }.font(.title(24))
+                            HStack(spacing: px(14)) { Text(role.credit).foregroundStyle(.white.opacity(0.65)); Text(game.playerName) }.font(.title(24))
                         }
                         .padding(.vertical, 6)
                     }
-                    HStack(spacing: 12) {
+                    HStack(spacing: px(12)) {
                         if isPassed, let next {
                             ActionButton(title: "Next: \(next.title)", symbol: "play.fill") { game.path[game.path.count - 1] = .lesson(next.id) }.accessibilityIdentifier("nextLesson")
                             QuietButton(title: "Go again", symbol: "arrow.counterclockwise", action: again)
@@ -121,7 +121,7 @@ struct LessonScreen: View {
                         QuietButton(title: "Leave set") { game.path.removeLast() }.accessibilityIdentifier("leave")
                     }
                 }
-                .frame(maxWidth: 640).padding(28).frame(maxWidth: .infinity)
+                .frame(maxWidth: px(640)).padding(px(28)).frame(maxWidth: .infinity)
             }
         }
     }

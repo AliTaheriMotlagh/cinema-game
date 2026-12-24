@@ -10,23 +10,23 @@ struct CareerScreen: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(spacing: 0) {
-                        VStack(spacing: 6) {
+                        VStack(spacing: px(6)) {
                             Text("Crew").font(.title(34)).accessibilityAddTraits(.isHeader)
                             Text("\(game.progress.earned.count) of \(Role.all.count) credits earned").font(.label(16)).foregroundStyle(Theme.dim)
                         }
-                        .padding(.top, 34).padding(.bottom, 26)
+                        .padding(.top, px(34)).padding(.bottom, px(26))
                         ForEach(Department.allCases) { department in
                             let roles = Role.all.filter { $0.department == department }
-                            Text(department.name).font(.title(19)).foregroundStyle(Theme.paper(department)).padding(.top, 24).padding(.bottom, 6).accessibilityAddTraits(.isHeader)
+                            Text(department.name).font(.title(19)).foregroundStyle(Theme.paper(department)).padding(.top, px(24)).padding(.bottom, px(6)).accessibilityAddTraits(.isHeader)
                             ForEach(roles) { role in CreditLine(role: role).id(role.id) }
                         }
-                        Color.clear.frame(height: 110)
+                        Color.clear.frame(height: px(110))
                     }
                     .frame(maxWidth: .infinity)
                 }
                 .onAppear { if let next = game.progress.next, !game.progress.records.isEmpty { proxy.scrollTo(next.role, anchor: .center) } }
             }
-            BackButton().padding(16)
+            BackButton().padding(px(16))
             if let next = game.progress.next {
                 VStack {
                     Spacer()
@@ -35,7 +35,7 @@ struct CareerScreen: View {
                         ActionButton(title: "Next: \(next.title)", symbol: "play.fill") { game.path.append(.lesson(next.id)) }.accessibilityIdentifier("next")
                     }
                 }
-                .padding(20)
+                .padding(px(20))
             }
         }
         .background(Theme.black)
@@ -50,17 +50,17 @@ private struct CreditLine: View {
     var body: some View {
         let hasEarned = game.progress.hasEarned(role.id), share = game.progress.share(of: role.id), lessons = Lesson.lessons(for: role.id)
         Button { game.path.append(.role(role.id)) } label: {
-            HStack(alignment: .firstTextBaseline, spacing: 22) {
+            HStack(alignment: .firstTextBaseline, spacing: px(22)) {
                 Text(role.credit).foregroundStyle(hasEarned ? .white.opacity(0.75) : .white.opacity(0.6)).frame(maxWidth: .infinity, alignment: .trailing).multilineTextAlignment(.trailing)
-                HStack(spacing: 12) {
+                HStack(spacing: px(12)) {
                     if hasEarned {
                         Text(game.playerName).foregroundStyle(.white)
                     } else {
                         // One frame of film for each lesson.
-                        HStack(spacing: 4) {
+                        HStack(spacing: px(4)) {
                             ForEach(lessons) { lesson in
                                 RoundedRectangle(cornerRadius: 1.5).fill(game.progress.isPassed(lesson.id) ? AnyShapeStyle(Theme.lamp) : AnyShapeStyle(.clear))
-                                    .overlay(RoundedRectangle(cornerRadius: 1.5).stroke(.white.opacity(game.progress.isPassed(lesson.id) ? 0 : 0.35))).frame(width: 15, height: 11)
+                                    .overlay(RoundedRectangle(cornerRadius: 1.5).stroke(.white.opacity(game.progress.isPassed(lesson.id) ? 0 : 0.35))).frame(width: px(15), height: px(11))
                             }
                         }
                         .alignmentGuide(.firstTextBaseline) { $0[.bottom] - 1 }
@@ -68,7 +68,7 @@ private struct CreditLine: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .font(.title(20)).padding(.horizontal, 24).frame(minHeight: 46).contentShape(.rect)
+            .font(.title(20)).padding(.horizontal, px(24)).frame(minHeight: px(46)).contentShape(.rect)
         }
         .buttonStyle(Press())
         .accessibilityElement(children: .ignore)
@@ -88,8 +88,8 @@ struct RoleScreen: View {
         ZStack(alignment: .topLeading) {
             ScrollView {
                 Paper(colour: Theme.paper(role.department)) {
-                    VStack(alignment: .leading, spacing: 18) {
-                        VStack(alignment: .leading, spacing: 6) {
+                    VStack(alignment: .leading, spacing: px(18)) {
+                        VStack(alignment: .leading, spacing: px(6)) {
                             Text(role.department.name).font(.label(15)).opacity(0.65)
                             Text(role.title).font(.title(34)).accessibilityAddTraits(.isHeader)
                             Text(role.pitch).font(.script(17)).fixedSize(horizontal: false, vertical: true)
@@ -97,21 +97,21 @@ struct RoleScreen: View {
                         VStack(spacing: 0) {
                             ForEach(lessons) { lesson in
                                 Button { game.path.append(.lesson(lesson.id)) } label: {
-                                    HStack(spacing: 14) {
-                                        Image(systemName: lesson.symbol).font(.system(size: 18)).frame(width: 28).opacity(0.75)
+                                    HStack(spacing: px(14)) {
+                                        Image(systemName: lesson.symbol).font(.symbol(18)).frame(width: px(28)).opacity(0.75)
                                         Text(lesson.title).font(.label(19)).multilineTextAlignment(.leading)
                                         Spacer()
                                         if game.progress.isPassed(lesson.id) {
                                             PaperStars(count: game.progress.stars(lesson.id))
                                         } else {
-                                            Image(systemName: "arrow.right").font(.system(size: 15, weight: .semibold))
+                                            Image(systemName: "arrow.right").font(.symbol(15, .semibold))
                                         }
                                     }
-                                    .frame(minHeight: 52).contentShape(.rect)
+                                    .frame(minHeight: px(52)).contentShape(.rect)
                                 }
                                 .buttonStyle(Press())
                                 .accessibilityIdentifier("lesson.\(lesson.id)")
-                                Rectangle().fill(Theme.ink.opacity(0.18)).frame(height: 1)
+                                Rectangle().fill(Theme.ink.opacity(0.18)).frame(height: px(1))
                             }
                         }
                         if game.progress.hasEarned(role.id) {
@@ -119,10 +119,10 @@ struct RoleScreen: View {
                         }
                     }
                 }
-                .frame(maxWidth: 660).padding(.vertical, 26).padding(.horizontal, 74)
+                .frame(maxWidth: px(660)).padding(.vertical, px(26)).padding(.horizontal, px(74))
                 .frame(maxWidth: .infinity)
             }
-            BackButton().padding(16)
+            BackButton().padding(px(16))
         }
         .background(Theme.black)
     }
@@ -131,7 +131,7 @@ struct RoleScreen: View {
 struct PaperStars: View {
     var count: Int
     var body: some View {
-        HStack(spacing: 3) { ForEach(0 ..< 3, id: \.self) { Image(systemName: $0 < count ? "star.fill" : "star").font(.system(size: 13)).opacity($0 < count ? 0.9 : 0.3) } }
+        HStack(spacing: px(3)) { ForEach(0 ..< 3, id: \.self) { Image(systemName: $0 < count ? "star.fill" : "star").font(.symbol(13)).opacity($0 < count ? 0.9 : 0.3) } }
             .accessibilityElement().accessibilityLabel("\(count) of 3 stars")
     }
 }

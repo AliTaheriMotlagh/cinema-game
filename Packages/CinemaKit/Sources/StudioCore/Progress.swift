@@ -56,18 +56,38 @@ public extension Curriculum {
 /// Reads and writes the player's files. A damaged file is set aside, never overwritten.
 public struct Vault: Sendable {
     public let folder: URL
+    /// Name under which a copy of the progress is kept in the user defaults, for systems that may empty the folder.
+    public let copyName: String?
 
-    public init(folder: URL) { self.folder = folder }
+    public init(folder: URL, copyName: String? = nil) {
+        self.folder = folder
+        self.copyName = copyName
+    }
 
     public static func standard() -> Vault {
-        Vault(folder: URL.applicationSupportDirectory.appending(path: "RollCredits", directoryHint: .isDirectory))
+        #if os(tvOS)
+            // An Apple TV app has no folder of its own that is never emptied. The career is small enough to keep twice.
+            let place = FileManager.SearchPathDirectory.cachesDirectory, copyName: String? = "progress"
+        #else
+            let place = FileManager.SearchPathDirectory.applicationSupportDirectory, copyName: String? = nil
+        #endif
+        let base = FileManager.default.urls(for: place, in: .userDomainMask).first ?? FileManager.default.temporaryDirectory
+        return Vault(folder: base.appending(path: "RollCredits", directoryHint: .isDirectory), copyName: copyName)
     }
 
     private var progressFile: URL { folder.appending(path: "progress.json") }
     private var films: URL { folder.appending(path: "Films", directoryHint: .isDirectory) }
 
-    public func loadProgress() -> Progress { load(Progress.self, from: progressFile) ?? Progress() }
-    public func save(_ progress: Progress) throws { try write(progress, to: progressFile) }
+    public func loadProgress() -> Progress {
+        if let kept = load(Progress.self, from: progressFile) { return kept }
+        guard let copyName, let copy = UserDefaults.standard.data(forKey: copyName) else { return Progress() }
+        return (try? JSONDecoder().decode(Progress.self, from: copy)) ?? Progress()
+    }
+
+    public func save(_ progress: Progress) throws {
+        if let copyName { try UserDefaults.standard.set(JSONEncoder().encode(progress), forKey: copyName) }
+        try write(progress, to: progressFile)
+    }
 
     public func loadFilms() -> [FilmProject] {
         let files = (try? FileManager.default.contentsOfDirectory(at: films, includingPropertiesForKeys: nil)) ?? []

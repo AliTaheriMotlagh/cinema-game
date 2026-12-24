@@ -20,19 +20,57 @@ struct SetPlan: View {
     }
 
     var body: some View {
+        VStack(spacing: px(6)) {
+            plan
+            if !Device.canPoint, movesLamps || movesGrip || movesActors { pad }
+        }
+    }
+
+    /// Everything on the plan that this job may move.
+    private var things: [(id: String, position: SIMD3<Float>)] {
+        (movesLamps ? stage.setup.state.lights.map { ($0.id, $0.position) } : []) + (movesGrip ? stage.setup.state.grip.map { ($0.id, $0.position) } : [])
+            + (movesActors ? stage.setup.state.actors.map { ($0.id, $0.position) } : [])
+    }
+
+    private func nudge(_ by: SIMD2<Float>) {
+        let picked = things.first { $0.id == selection } ?? things.first
+        guard let picked else { return }
+        selection = picked.id
+        let (low, high) = area()
+        move(picked.id, to: simd_clamp(SIMD2(picked.position.x, picked.position.z) + by, low, high))
+        Haptics.click()
+    }
+
+    /// Steps of a hand's width, for a remote.
+    private var pad: some View {
+        HStack(spacing: px(8)) {
+            ForEach([("arrow.left", SIMD2<Float>(-0.2, 0)), ("arrow.up", SIMD2(0, -0.2)), ("arrow.down", SIMD2(0, 0.2)), ("arrow.right", SIMD2(0.2, 0))], id: \.0) { symbol, step in
+                Button { nudge(step) } label: { Image(systemName: symbol).font(.symbol(13, .bold)).foregroundStyle(.white).frame(width: px(34), height: px(30)).background(.white.opacity(0.14), in: .rect(cornerRadius: px(5))) }
+                    .buttonStyle(Press()).buttonRepeatBehavior(.enabled)
+            }
+        }
+    }
+
+    private var plan: some View {
         let (low, high) = area(), span = high - low
+        return board(low, high, span)
+    }
+
+    private func board(_ low: SIMD2<Float>, _ high: SIMD2<Float>, _ span: SIMD2<Float>) -> some View {
         GeometryReader { geometry in
             let scale = min(geometry.size.width / CGFloat(span.x), geometry.size.height / CGFloat(span.y))
             let origin = CGPoint(x: (geometry.size.width - CGFloat(span.x) * scale) / 2, y: (geometry.size.height - CGFloat(span.y) * scale) / 2)
             let place: (SIMD3<Float>) -> CGPoint = { CGPoint(x: origin.x + CGFloat($0.x - low.x) * scale, y: origin.y + CGFloat($0.z - low.y) * scale) }
             Canvas { context, _ in draw(context, place: place, scale: scale, low: low, high: high) }
                 .contentShape(.rect)
+            #if !os(tvOS)
                 .gesture(DragGesture(minimumDistance: 0).onChanged { g in
                     if held == nil { held = nearest(to: g.startLocation, place: place); if let held { selection = held; Haptics.click() } }
                     guard let held, abs(g.translation.width) + abs(g.translation.height) > 3 else { return }
                     let spot = SIMD2(Float((g.location.x - origin.x) / scale) + low.x, Float((g.location.y - origin.y) / scale) + low.y)
                     move(held, to: simd_clamp(spot, low, high))
                 }.onEnded { _ in held = nil })
+            #endif
         }
         .aspectRatio(CGFloat(span.x / span.y), contentMode: .fit)
         .background(Color(red: 0.07, green: 0.13, blue: 0.22), in: .rect(cornerRadius: 5))
@@ -40,13 +78,16 @@ struct SetPlan: View {
         .accessibilityLabel("Plan of the set")
         .accessibilityHint("Drag a lamp, a board or an actor to move it")
         .accessibilityIdentifier("plan")
+        .accessibilityActions {
+            Button("Move left") { nudge(SIMD2(-0.25, 0)) }
+            Button("Move right") { nudge(SIMD2(0.25, 0)) }
+            Button("Move away") { nudge(SIMD2(0, -0.25)) }
+            Button("Move closer") { nudge(SIMD2(0, 0.25)) }
+        }
     }
 
     private func nearest(to p: CGPoint, place: (SIMD3<Float>) -> CGPoint) -> String? {
-        var spots: [(String, SIMD3<Float>)] = []
-        if movesLamps { spots += stage.setup.state.lights.map { ($0.id, $0.position) } }
-        if movesGrip { spots += stage.setup.state.grip.map { ($0.id, $0.position) } }
-        if movesActors { spots += stage.setup.state.actors.map { ($0.id, $0.position) } }
+        let spots = things
         func distance(_ s: SIMD3<Float>) -> CGFloat { let q = place(s); return hypot(q.x - p.x, q.y - p.y) }
         // Near enough for a thumb; otherwise the selected thing comes along.
         if let best = spots.min(by: { distance($0.1) < distance($1.1) }), distance(best.1) < 34 { return best.0 }

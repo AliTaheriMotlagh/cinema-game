@@ -8,7 +8,7 @@ import simd
 public typealias MeterReader = (Setup, _ poses: [String: BodyPose], _ people: People) -> [String: MeterResult]
 
 /// The whole crew at work on one scene: rehearse, light, expose, cover and cut.
-public struct CrewCall {
+public struct CrewCall: Sendable {
     public let troupe: Troupe
     public let manifest: SetManifest
 
@@ -70,7 +70,7 @@ public struct CrewCall {
     public func complete(_ work: inout SceneWork, meter: MeterReader) {
         let play = work.performance ?? rehearse(work)
         work.performance = play
-        if !work.isLitByPlayer, work.state.lights.isEmpty { light(&work, meter: meter) }
+        if work.needsLight { light(&work, meter: meter) }
         cover(&work)
         if work.cuts.isEmpty { work.cuts = AutoCrew.edit(work) }
         measure(&work, meter: meter)

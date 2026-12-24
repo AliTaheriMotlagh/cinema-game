@@ -281,6 +281,12 @@ public struct Goal: Hashable, Sendable {
         /// 1 when met, falling towards 0 the further away it is.
         public var closeness: Double
         public var reading: String
+
+        public init(isMet: Bool, closeness: Double, reading: String) {
+            self.isMet = isMet
+            self.closeness = closeness
+            self.reading = reading
+        }
     }
 
     public func check(_ reading: StageReading) -> Result {

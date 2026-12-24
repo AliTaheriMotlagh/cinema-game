@@ -1,4 +1,6 @@
+#if os(iOS)
 import CoreMotion
+#endif
 import FilmScience
 import GameController
 import MetalKit
@@ -33,7 +35,13 @@ final class Stage {
     var stick = SIMD2<Float>.zero
     var rise: Float = 0
     var allowsCamera = true
-    var usesMotion = false { didSet { usesMotion ? startMotion() : motion.stopDeviceMotionUpdates() } }
+    /// The camera follows the device in the player's hands.
+    var usesMotion = false { didSet { if usesMotion != oldValue { followDevice(usesMotion) } } }
+    /// The TV remote moves the camera instead of the highlight.
+    var remote: Remote?
+
+    /// What a swipe on the remote does while it holds the camera.
+    enum Remote: CaseIterable { case aim, walk, lift }
 
     @ObservationIgnored var performance: Performance?
     @ObservationIgnored private(set) var time = 0.0
@@ -48,7 +56,9 @@ final class Stage {
     @ObservationIgnored private let content: StageContent
     @ObservationIgnored private let renderer: StageRenderer
     @ObservationIgnored private let company: Company
+    #if os(iOS)
     @ObservationIgnored private let motion = CMMotionManager()
+    #endif
     @ObservationIgnored private var troupe: Troupe?
     @ObservationIgnored private var speed = SIMD3<Float>.zero
     @ObservationIgnored private var turn = SIMD2<Float>.zero
@@ -56,6 +66,15 @@ final class Stage {
     @ObservationIgnored private var lastRead = 0.0
     @ObservationIgnored private var isCut = true
     @ObservationIgnored private var idleTime = 0.0
+    @ObservationIgnored private var change: Move?
+
+    /// A change of setup on its way from one state to another.
+    private struct Move {
+        var from: Setup
+        var to: Setup
+        var start: Double
+        var seconds: Double
+    }
 
     init(content: StageContent, renderer: StageRenderer, company: Company) {
         self.content = content
@@ -84,6 +103,8 @@ final class Stage {
         rise = 0
         speed = .zero
         usesMotion = false
+        remote = nil
+        change = nil
         reading = nil
         isCut = true
         do {
@@ -113,6 +134,30 @@ final class Stage {
     }
 
     func cut() { isCut = true }
+
+    /// Moves lamps, camera and actors to another setup while everybody watches.
+    func glide(to target: Setup, seconds: Double) async {
+        change = Move(from: setup, to: target, start: CACurrentMediaTime(), seconds: max(seconds, 0.01))
+        try? await Task.sleep(for: .seconds(seconds))
+        finishMove()
+    }
+
+    private func finishMove() {
+        guard let last = change else { return }
+        change = nil
+        let isRecast = setup.state.actors != last.to.state.actors
+        setup = last.to
+        if isRecast { refreshCast() }
+    }
+
+    private func continueMove() {
+        guard let change else { return }
+        let share = (CACurrentMediaTime() - change.start) / change.seconds
+        if share >= 1 { finishMove(); return }
+        let actors = setup.state.actors
+        setup = change.from.mixed(with: change.to, Ease.smoother(share))
+        if setup.state.actors.map(\.position) != actors.map(\.position) || setup.state.actors.map(\.facing) != actors.map(\.facing) { refreshCast() }
+    }
 
     private func poses() -> [String: BodyPose] {
         guard let troupe, let performance else { return [:] }
@@ -150,16 +195,34 @@ final class Stage {
         setup.camera.position = simd_clamp(setup.camera.position + by, m.low + SIMD3(0.1, 0, 0.1), m.high - SIMD3(0.1, 0.05, 0.1))
     }
 
-    private func steer(_ dt: Float) {
+    /// Reads every hand that can hold the camera: thumb stick, game controller, keyboard and TV remote.
+    private func hands() -> (walk: SIMD2<Float>, lift: Float, pan: SIMD2<Float>) {
         var walk = stick, lift = rise, pan = SIMD2<Float>.zero
+        func dead(_ v: Float) -> Float { abs(v) < 0.12 ? 0 : v }
         if let pad = GCController.current?.extendedGamepad {
-            func dead(_ v: Float) -> Float { abs(v) < 0.12 ? 0 : v }
             walk += SIMD2(dead(pad.leftThumbstick.xAxis.value), dead(pad.leftThumbstick.yAxis.value))
             pan = SIMD2(dead(pad.rightThumbstick.xAxis.value), dead(pad.rightThumbstick.yAxis.value))
             lift += pad.rightTrigger.value - pad.leftTrigger.value
+        } else if let remote, let pad = GCController.current?.microGamepad {
+            let swipe = SIMD2(dead(pad.dpad.xAxis.value), dead(pad.dpad.yAxis.value))
+            switch remote {
+            case .aim: pan = swipe
+            case .walk: walk += swipe
+            case .lift: lift += swipe.y
+            }
         }
-        guard allowsCamera else { return }
-        let camera = setup.camera, support = camera.support
+        if let keys = GCKeyboard.coalesced?.keyboardInput {
+            func held(_ code: GCKeyCode) -> Float { keys.button(forKeyCode: code)?.isPressed == true ? 1 : 0 }
+            walk += SIMD2(held(.keyD) - held(.keyA), held(.keyW) - held(.keyS))
+            lift += held(.keyE) - held(.keyQ)
+            pan += SIMD2(held(.rightArrow) - held(.leftArrow), held(.upArrow) - held(.downArrow)) * 0.7
+        }
+        return (simd_clamp(walk, -.one, .one), min(max(lift, -1), 1), simd_clamp(pan, -.one, .one))
+    }
+
+    private func steer(_ dt: Float) {
+        guard allowsCamera, change == nil else { return }
+        let (walk, lift, pan) = hands(), camera = setup.camera, support = camera.support
         let ahead = simd_normalize(SIMD3(camera.forward.x, 0, camera.forward.z) + SIMD3(0, 0, 1e-5)), side = simd_normalize(simd_cross(ahead, SIMD3(0, 1, 0)))
         let wanted = (ahead * walk.y + side * walk.x + SIMD3(0, lift, 0)) * max(support.topSpeed, 0.9)
         // Heavy supports are slow to start and slow to stop.
@@ -171,7 +234,18 @@ final class Stage {
             setup.camera.yaw -= turn.x * dt * Float(camera.horizontalFieldOfView) * 0.9
             setup.camera.pitch = min(max(setup.camera.pitch + turn.y * dt * Float(camera.verticalFieldOfView) * 0.9, -1.4), 1.4)
         }
+        #if os(iOS)
         if usesMotion, let now = motion.deviceMotion { hold(now, dt) }
+        #endif
+    }
+
+    #if os(iOS)
+    static let hasMotion = CMMotionManager().isDeviceMotionAvailable
+
+    private func followDevice(_ isOn: Bool) {
+        guard isOn, motion.isDeviceMotionAvailable else { motion.stopDeviceMotionUpdates(); return }
+        motion.deviceMotionUpdateInterval = 1 / 60
+        motion.startDeviceMotionUpdates()
     }
 
     /// Moves the camera with the device, whichever way up it is held.
@@ -189,14 +263,9 @@ final class Stage {
         setup.camera.pitch = min(max(setup.camera.pitch + Float(across) * dt, -1.4), 1.4)
         setup.camera.roll += (Float(slope) * 0.6 - setup.camera.roll) * min(1, dt * 6)
     }
-
-    private func startMotion() {
-        guard motion.isDeviceMotionAvailable else { return }
-        motion.deviceMotionUpdateInterval = 1 / 60
-        motion.startDeviceMotionUpdates()
-    }
-
-    static var hasMotion: Bool { CMMotionManager().isDeviceMotionAvailable }
+    #else
+    private func followDevice(_: Bool) {}
+    #endif
 
     // MARK: Pictures
 
@@ -205,6 +274,7 @@ final class Stage {
         let now = CACurrentMediaTime(), dt = min(now - lastTick, 0.1)
         lastTick = now
         guard isReady, view.drawableSize.width > 8 else { return }
+        continueMove()
         steer(Float(dt))
         idleTime += dt
         if let clock { time = clock() } else if isPlaying { time += dt }
@@ -289,39 +359,5 @@ final class Stage {
         _ = try? renderer.still(frame, width: 192, height: 80)
         isCut = true
         return renderer.meters
-    }
-}
-
-/// The monitor itself.
-struct StageView: UIViewRepresentable {
-    @Environment(Stage.self) private var stage
-
-    func makeCoordinator() -> Coordinator { Coordinator(stage: stage) }
-
-    func makeUIView(context: Context) -> MTKView {
-        let view = MTKView(frame: .zero, device: MTLCreateSystemDefaultDevice())
-        view.colorPixelFormat = .bgra8Unorm
-        view.depthStencilPixelFormat = .invalid
-        view.framebufferOnly = true
-        view.preferredFramesPerSecond = 60
-        view.backgroundColor = .black
-        view.isUserInteractionEnabled = false
-        view.delegate = context.coordinator
-        (view.layer as? CAMetalLayer)?.colorspace = CGColorSpace(name: CGColorSpace.sRGB)
-        return view
-    }
-
-    func updateUIView(_: MTKView, context _: Context) {}
-
-    static func dismantleUIView(_ view: MTKView, coordinator _: Coordinator) {
-        view.isPaused = true
-        view.delegate = nil
-    }
-
-    final class Coordinator: NSObject, MTKViewDelegate {
-        let stage: Stage
-        init(stage: Stage) { self.stage = stage }
-        func mtkView(_: MTKView, drawableSizeWillChange _: CGSize) {}
-        func draw(in view: MTKView) { stage.draw(in: view) }
     }
 }

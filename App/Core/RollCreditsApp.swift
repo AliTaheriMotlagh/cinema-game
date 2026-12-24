@@ -10,7 +10,7 @@ struct RollCreditsApp: App {
                 if let game {
                     RootView().environment(game).environment(game.stage)
                 } else {
-                    VStack(spacing: 12) {
+                    VStack(spacing: px(12)) {
                         Text("Roll Credits").font(.title(34, heavy: true))
                         Text("This device cannot run Metal graphics, which the stage needs.").font(.label(17)).foregroundStyle(Theme.dim)
                     }
@@ -18,9 +18,17 @@ struct RollCreditsApp: App {
                 }
             }
             .preferredColorScheme(.dark)
-            .statusBarHidden()
-            .persistentSystemOverlays(.hidden)
+            .cinema()
             .tint(.white)
+            #if os(macOS)
+                .frame(minWidth: 900, minHeight: 540)
+            #endif
         }
+        #if os(macOS)
+        .windowStyle(.hiddenTitleBar)
+        .defaultSize(width: 1280, height: 760)
+        #elseif os(visionOS)
+        .defaultSize(width: 1440, height: 810)
+        #endif
     }
 }

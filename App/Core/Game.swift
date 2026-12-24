@@ -31,6 +31,9 @@ final class Game {
     @ObservationIgnored let company: Company
     let stage: Stage
     var problem: String?
+    /// Posters and headshots already developed, so lists scroll without waiting for the lab.
+    @ObservationIgnored var posters: [String: CGImage] = [:]
+    @ObservationIgnored var headshots: [String: CGImage] = [:]
 
     static func start() -> Game? {
         guard let device = MTLCreateSystemDefaultDevice() else { return nil }

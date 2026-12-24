@@ -22,14 +22,35 @@ enum Theme {
     }
 }
 
+/// Names of the faces the game is set in, with a system stand-in where a platform does not ship one.
+private enum Typeface {
+    static let title = pick("Futura-Medium"), titleBold = pick("Futura-Bold")
+    static let gear = pick("DINCondensed-Bold"), label = pick("DINAlternate-Bold")
+    static let script = pick("CourierNewPSMT", "Courier"), scriptBold = pick("CourierNewPS-BoldMT", "Courier-Bold")
+
+    private static func pick(_ names: String...) -> String? { names.first { PlatformFont(name: $0, size: 12) != nil } }
+}
+
 extension Font {
+    private static func face(_ name: String?, _ size: CGFloat, relativeTo style: TextStyle, or standIn: Font) -> Font {
+        name.map { .custom($0, size: px(size), relativeTo: style) } ?? standIn
+    }
+
     /// Credits and headings.
-    static func title(_ size: CGFloat, heavy: Bool = false) -> Font { .custom(heavy ? "Futura-Bold" : "Futura-Medium", size: size, relativeTo: .title) }
+    static func title(_ size: CGFloat, heavy: Bool = false) -> Font {
+        face(heavy ? Typeface.titleBold : Typeface.title, size, relativeTo: .title, or: .system(size: px(size), weight: heavy ? .bold : .medium))
+    }
+
     /// Anything a crew would read off equipment.
-    static func gear(_ size: CGFloat) -> Font { .custom("DINCondensed-Bold", size: size, relativeTo: .body) }
-    static func label(_ size: CGFloat) -> Font { .custom("DINAlternate-Bold", size: size, relativeTo: .body) }
+    static func gear(_ size: CGFloat) -> Font { face(Typeface.gear, size, relativeTo: .body, or: .system(size: px(size * 0.92), weight: .bold).width(.condensed)) }
+    static func label(_ size: CGFloat) -> Font { face(Typeface.label, size, relativeTo: .body, or: .system(size: px(size * 0.95), weight: .semibold)) }
     /// Script pages.
-    static func script(_ size: CGFloat, bold: Bool = false) -> Font { .custom(bold ? "CourierNewPS-BoldMT" : "CourierNewPSMT", size: size, relativeTo: .body) }
+    static func script(_ size: CGFloat, bold: Bool = false) -> Font {
+        face(bold ? Typeface.scriptBold : Typeface.script, size, relativeTo: .body, or: .system(size: px(size * 0.95), weight: bold ? .bold : .regular, design: .monospaced))
+    }
+
+    /// Symbols, sized like the text beside them.
+    static func symbol(_ size: CGFloat, _ weight: Weight = .regular) -> Font { .system(size: px(size), weight: weight) }
 }
 
 /// Three frames of film: lit ones are earned.
@@ -38,9 +59,9 @@ struct Stars: View {
     var size: CGFloat = 12
 
     var body: some View {
-        HStack(spacing: size * 0.3) {
+        HStack(spacing: px(size * 0.3)) {
             ForEach(0 ..< 3, id: \.self) { i in
-                Image(systemName: i < count ? "star.fill" : "star").font(.system(size: size)).foregroundStyle(i < count ? Theme.lamp : .white.opacity(0.3))
+                Image(systemName: i < count ? "star.fill" : "star").font(.symbol(size)).foregroundStyle(i < count ? Theme.lamp : .white.opacity(0.3))
             }
         }
         .accessibilityElement()
@@ -57,12 +78,12 @@ struct ActionButton: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 8) {
+            HStack(spacing: px(8)) {
                 if let symbol { Image(systemName: symbol) }
-                Text(title)
+                Text(title).lineLimit(1).minimumScaleFactor(0.7)
             }
-            .font(.label(17)).foregroundStyle(Theme.black).padding(.horizontal, 20).frame(minHeight: 46)
-            .background(tint, in: .rect(cornerRadius: 5))
+            .font(.label(17)).foregroundStyle(Theme.black).padding(.horizontal, px(20)).frame(minHeight: px(46))
+            .background(tint, in: .rect(cornerRadius: px(5)))
         }
         .buttonStyle(Press())
     }
@@ -75,12 +96,12 @@ struct QuietButton: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 7) {
+            HStack(spacing: px(7)) {
                 if let symbol { Image(systemName: symbol) }
-                Text(title)
+                Text(title).lineLimit(1).minimumScaleFactor(0.7)
             }
-            .font(.label(16)).foregroundStyle(.white).padding(.horizontal, 15).frame(minHeight: 44)
-            .overlay(RoundedRectangle(cornerRadius: 5).stroke(Theme.line))
+            .font(.label(16)).foregroundStyle(.white).padding(.horizontal, px(15)).frame(minHeight: px(44))
+            .overlay(RoundedRectangle(cornerRadius: px(5)).stroke(Theme.line))
             .contentShape(.rect)
         }
         .buttonStyle(Press())
@@ -96,19 +117,53 @@ struct MonitorButton: View {
 
     var body: some View {
         Button(action: action) {
-            Image(systemName: symbol).font(.system(size: 17, weight: .medium)).foregroundStyle(isOn ? Theme.black : .white).frame(width: 44, height: 44)
+            Image(systemName: symbol).font(.symbol(17, .medium)).foregroundStyle(isOn ? Theme.black : .white).frame(width: px(44), height: px(44))
                 .background(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(.black.opacity(0.45)), in: .circle)
+                .contentShape(.circle)
         }
-        .buttonStyle(Press())
+        .buttonStyle(Press(shape: .circle))
         .accessibilityLabel(label)
         .accessibilityAddTraits(isOn ? .isSelected : [])
+        #if os(macOS) || os(visionOS)
+        .help(label)
+        #endif
     }
 }
 
+/// Every button in the game: dips under a finger, lights up under the remote, a pointer or a look.
 struct Press: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label.opacity(configuration.isPressed ? 0.65 : 1).scaleEffect(configuration.isPressed ? 0.97 : 1)
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+    enum Shape { case rect, circle }
+    var shape = Shape.rect
+
+    func makeBody(configuration: Configuration) -> some View { Face(configuration: configuration, shape: shape) }
+
+    private struct Face: View {
+        @Environment(\.isFocused) private var isFocused
+        @Environment(\.isEnabled) private var isEnabled
+        @State private var isUnderPointer = false
+        var configuration: Configuration
+        var shape: Shape
+
+        var body: some View {
+            let isLit = Device.canPoint ? false : isFocused
+            configuration.label
+                .opacity(!isEnabled ? 0.4 : configuration.isPressed ? 0.65 : 1)
+                .brightness(isUnderPointer && isEnabled ? 0.08 : 0)
+                .overlay {
+                    if isLit {
+                        Group { if shape == .circle { Circle().stroke(Theme.lamp, lineWidth: px(2.5)) } else { RoundedRectangle(cornerRadius: px(6)).stroke(Theme.lamp, lineWidth: px(2.5)) } }.padding(-px(3))
+                    }
+                }
+                .scaleEffect(configuration.isPressed ? 0.97 : isLit ? 1.05 : 1)
+                .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+                .animation(.easeOut(duration: 0.15), value: isLit)
+            #if os(macOS)
+                .onHover { isUnderPointer = $0 }
+            #endif
+            #if os(visionOS)
+                .hoverEffect(.highlight)
+            #endif
+        }
     }
 }
 
@@ -116,7 +171,7 @@ struct Press: ButtonStyle {
 struct MonitorPanel: ViewModifier {
     var padding: CGFloat = 12
     func body(content: Content) -> some View {
-        content.padding(padding).background(.black.opacity(0.66), in: .rect(cornerRadius: 10)).overlay(RoundedRectangle(cornerRadius: 10).stroke(Theme.line))
+        content.padding(px(padding)).background(.black.opacity(0.66), in: .rect(cornerRadius: px(10))).overlay(RoundedRectangle(cornerRadius: px(10)).stroke(Theme.line))
     }
 }
 
@@ -130,8 +185,38 @@ struct Paper<Content: View>: View {
     @ViewBuilder var content: Content
 
     var body: some View {
-        content.foregroundStyle(Theme.ink).padding(.horizontal, 26).padding(.vertical, 22)
-            .background(colour, in: .rect(cornerRadius: 3))
+        content.foregroundStyle(Theme.ink).padding(.horizontal, px(26)).padding(.vertical, px(22))
+            .background(colour, in: .rect(cornerRadius: px(3)))
             .shadow(color: .black.opacity(0.5), radius: 18, y: 8)
+    }
+}
+
+/// Puts things in rows, as many to a row as fit.
+struct Flow: Layout {
+    var spacing: CGFloat = 6
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache _: inout ()) -> CGSize {
+        let rows = arrange(subviews, width: proposal.width ?? .infinity)
+        return CGSize(width: proposal.width.map { min($0, rows.width) } ?? rows.width, height: rows.height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal _: ProposedViewSize, subviews: Subviews, cache _: inout ()) {
+        for (view, place) in zip(subviews, arrange(subviews, width: bounds.width).places) {
+            view.place(at: CGPoint(x: bounds.minX + place.minX, y: bounds.minY + place.minY), proposal: ProposedViewSize(place.size))
+        }
+    }
+
+    private func arrange(_ subviews: Subviews, width: CGFloat) -> (places: [CGRect], width: CGFloat, height: CGFloat) {
+        var places: [CGRect] = [], x: CGFloat = 0, y: CGFloat = 0, row: CGFloat = 0, widest: CGFloat = 0
+        for view in subviews {
+            var size = view.sizeThatFits(.unspecified)
+            size.width = min(size.width, width)
+            if x > 0, x + size.width > width + 0.5 { (x, y, row) = (0, y + row + spacing, 0) }
+            places.append(CGRect(origin: CGPoint(x: x, y: y), size: size))
+            x += size.width + spacing
+            row = max(row, size.height)
+            widest = max(widest, x - spacing)
+        }
+        return (places, widest, y + row)
     }
 }

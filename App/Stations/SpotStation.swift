@@ -1,0 +1,159 @@
+import StageModel
+import StudioCore
+import SwiftUI
+
+/// Look closely, then choose. Every answer, right or wrong, says why.
+struct SpotStation: View {
+    @Environment(Game.self) private var game
+    @Environment(Stage.self) private var floor
+    var lesson: Lesson
+    var spot: SpotLesson
+    var finish: (Take) -> Void
+
+    @State private var round = 0
+    @State private var tries: [Int] = []
+    @State private var chosen: Set<Int> = []
+    @State private var last: Int?
+    @State private var pictures: [Int: [CGImage]] = [:]
+    @State private var flipped = false
+    @State private var size = CGSize.zero
+
+    private var now: SpotLesson.Round { spot.rounds[round] }
+    private var isAnswered: Bool { chosen.contains { now.options[$0].isRight } }
+    private var isWide: Bool { size.width > size.height * 1.15 }
+    /// Two takes of one shot are laid over each other. Three faces are laid side by side.
+    private var isPair: Bool { now.pictures.count == 2 }
+
+    var body: some View {
+        VStack(spacing: px(10)) {
+            HStack(spacing: px(10)) {
+                BackButton(symbol: "xmark")
+                Text(now.question).font(.title(size.height < px(560) ? 18 : 24)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader).accessibilityIdentifier("question")
+                Spacer(minLength: px(6))
+                Text("\(round + 1) of \(spot.rounds.count)").font(.gear(20)).foregroundStyle(Theme.dim)
+            }
+            if now.pictures.isEmpty {
+                answers.frame(maxWidth: px(760), maxHeight: .infinity)
+            } else if isPair, isWide {
+                HStack(alignment: .top, spacing: px(14)) { evidence; answers.frame(width: size.width * 0.34) }
+            } else {
+                VStack(spacing: px(12)) { evidence; answers }
+            }
+        }
+        .padding(.horizontal, px(14)).padding(.vertical, px(8)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .background(Theme.slate.ignoresSafeArea())
+        .onGeometryChange(for: CGSize.self, of: \.size) { size = $0 }
+        .animation(.easeOut(duration: 0.2), value: chosen)
+        .animation(.easeOut(duration: 0.25), value: round)
+        .task(id: round) { await develop() }
+    }
+
+    // MARK: Pictures
+
+    @ViewBuilder private var evidence: some View {
+        let shown = pictures[round] ?? []
+        if shown.count < now.pictures.count {
+            Working(text: "Developing the pictures").frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else if isPair {
+            VStack(spacing: px(8)) {
+                Image(decorative: shown[flipped ? 1 : 0], scale: 1).resizable().scaledToFit().overlay(alignment: .topLeading) {
+                    Text(flipped ? "Take 2" : "Take 1").font(.gear(20)).padding(.horizontal, px(9)).padding(.vertical, px(4)).background(.black.opacity(0.6)).padding(px(8))
+                }
+                .contentShape(.rect).onTapGesture { flip() }
+                .accessibilityElement().accessibilityLabel(flipped ? "Second take" : "First take").accessibilityAddTraits(.isImage)
+                QuietButton(title: flipped ? "Back to take 1" : "Flip to take 2", symbol: "rectangle.on.rectangle", action: flip).accessibilityIdentifier("flip")
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+    }
+
+    private func flip() { flipped.toggle(); Haptics.click() }
+
+    private func develop() async {
+        guard pictures[round] == nil, !now.pictures.isEmpty else { return }
+        var made: [CGImage] = []
+        for setup in now.pictures {
+            // One at a time, so the screen can breathe between them.
+            try? await Task.sleep(for: .milliseconds(30))
+            if Task.isCancelled { return }
+            if let image = floor.photograph(setup, frame: now.frame, width: isPair ? 1120 : 720) { made.append(image) }
+        }
+        pictures[round] = made
+    }
+
+    // MARK: Answers
+
+    private var answers: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: px(8)) {
+                if now.pictures.count > 2 {
+                    HStack(alignment: .top, spacing: px(10)) { ForEach(now.options.indices, id: \.self) { portrait($0) } }
+                } else {
+                    ForEach(now.options.indices, id: \.self) { row($0) }
+                }
+                if let last {
+                    let option = now.options[last]
+                    HStack(alignment: .firstTextBaseline, spacing: px(9)) {
+                        Image(systemName: option.isRight ? "checkmark" : "xmark").font(.symbol(14, .bold)).foregroundStyle(option.isRight ? Theme.good : Theme.record)
+                        Text(option.why).font(.script(15)).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("why")
+                    }
+                    .padding(.vertical, px(6)).transition(.opacity)
+                }
+                if isAnswered { ActionButton(title: round + 1 < spot.rounds.count ? "Next question" : "Hand in the notes", symbol: "arrow.right", action: advance).accessibilityIdentifier("advance") }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .scrollIndicators(.hidden).scrollBounceBehavior(.basedOnSize)
+    }
+
+    private func row(_ i: Int) -> some View {
+        let option = now.options[i], isOut = chosen.contains(i)
+        return Button { choose(i) } label: {
+            HStack(spacing: px(12)) {
+                VStack(alignment: .leading, spacing: px(2)) {
+                    Text(option.title).font(.label(17)).fixedSize(horizontal: false, vertical: true)
+                    if !option.detail.isEmpty { Text(option.detail).font(.label(14)).foregroundStyle(Theme.dim) }
+                }
+                .multilineTextAlignment(.leading)
+                Spacer(minLength: 0)
+                if isOut { Image(systemName: option.isRight ? "checkmark" : "xmark").font(.symbol(15, .bold)).foregroundStyle(option.isRight ? Theme.good : Theme.record) }
+            }
+            .padding(.horizontal, px(14)).padding(.vertical, px(9)).frame(maxWidth: .infinity, minHeight: px(50), alignment: .leading)
+            .background(.white.opacity(isOut ? (option.isRight ? 0.2 : 0.04) : 0.1), in: .rect(cornerRadius: px(6)))
+            .overlay(RoundedRectangle(cornerRadius: px(6)).stroke(isOut && option.isRight ? Theme.good : Theme.line)).contentShape(.rect)
+        }
+        .buttonStyle(Press()).disabled(isOut || isAnswered).accessibilityIdentifier("option.\(i)")
+    }
+
+    private func portrait(_ i: Int) -> some View {
+        let option = now.options[i], isOut = chosen.contains(i), shown = pictures[round] ?? []
+        return Button { choose(i) } label: {
+            VStack(alignment: .leading, spacing: px(6)) {
+                if shown.indices.contains(i) { Image(decorative: shown[i], scale: 1).resizable().scaledToFit() } else { Rectangle().fill(.black).aspectRatio(1.37, contentMode: .fit).overlay(ProgressView().tint(.white)) }
+                Text(option.title).font(.label(17))
+                Text(option.detail).font(.script(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true).multilineTextAlignment(.leading)
+            }
+            .padding(px(8)).background(.white.opacity(isOut && option.isRight ? 0.18 : 0.07), in: .rect(cornerRadius: px(6)))
+            .overlay(RoundedRectangle(cornerRadius: px(6)).stroke(isOut ? (option.isRight ? Theme.good : Theme.record) : Theme.line)).contentShape(.rect)
+        }
+        .buttonStyle(Press()).disabled(isOut || isAnswered || !shown.indices.contains(i)).accessibilityLabel("\(option.title). \(option.detail)").accessibilityIdentifier("option.\(i)")
+    }
+
+    private func choose(_ i: Int) {
+        chosen.insert(i)
+        last = i
+        now.options[i].isRight ? Haptics.success() : Haptics.failure()
+    }
+
+    private func advance() {
+        tries.append(chosen.count)
+        if round + 1 < spot.rounds.count {
+            round += 1
+            chosen = []
+            last = nil
+            flipped = false
+        } else {
+            finish(Take(score: Scoring.spot(tries: tries), notes: Review.spot(spot, tries: tries), picture: nil))
+        }
+    }
+}

@@ -12,7 +12,7 @@ import PackageDescription
 ///     stageshot     command-line tool that renders stills on a Mac, for look development and tests
 let package = Package(
     name: "CinemaKit",
-    platforms: [.iOS(.v17), .macOS(.v14)],
+    platforms: [.iOS(.v17), .macOS(.v14), .tvOS(.v17), .visionOS(.v1)],
     products: [
         .library(name: "FilmScience", targets: ["FilmScience"]),
         .library(name: "StageModel", targets: ["StageModel"]),

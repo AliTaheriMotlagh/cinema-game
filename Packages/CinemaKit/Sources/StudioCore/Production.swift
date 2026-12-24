@@ -1,0 +1,149 @@
+import FilmScience
+import Foundation
+import SoundLab
+import StageModel
+
+/// What changing one job does to the work of the others.
+public extension SceneWork {
+    /// The actors will play it differently, so nothing shot before can be used.
+    mutating func restage() {
+        performance = nil
+        shots = []
+        cuts = []
+        start = 0.4
+        end = nil
+    }
+
+    /// Nobody has lit it yet. A day exterior may have no lamps at all, so shots in the can also count as lit.
+    var needsLight: Bool { !isLitByPlayer && state.lights.isEmpty && shots.isEmpty }
+
+    var hasPlayersShots: Bool { shots.contains(where: \.isPlayers) }
+
+    /// Every camera on the scene works to one stop. Changing it changes the shots that are already in the can,
+    /// because a shot here is a set of decisions and not yet a picture.
+    mutating func expose(_ exposure: ExposureSettings, whiteBalance: Double) {
+        state.camera.exposure = exposure
+        state.camera.whiteBalance = whiteBalance
+        for i in shots.indices {
+            shots[i].take.base.exposure = exposure
+            shots[i].take.base.whiteBalance = whiteBalance
+            shots[i].faceStops = nil
+            shots[i].contrast = nil
+        }
+    }
+
+    /// Files a take the player operated. A new take of an angle replaces the player's last one.
+    /// Returns the shot's id.
+    @discardableResult
+    mutating func add(_ take: CameraTake, angle: AutoCrew.Angle?, name: String? = nil) -> String {
+        let old = shots.first { $0.isPlayers && $0.angle == angle && angle != nil }
+        let id = old?.id ?? UUID().uuidString
+        let shot = Shot(id: id, name: name ?? angle?.name ?? "Your own angle", angle: angle, take: take, isPlayers: true)
+        if let i = shots.firstIndex(where: { $0.id == id }) { shots[i] = shot } else { shots.append(shot) }
+        return id
+    }
+
+    /// Chooses which part of the performance the film keeps. The shot on screen at the new start opens the scene.
+    mutating func trim(from: Double, to: Double) {
+        let last = performance?.duration ?? 1, low = min(max(from, 0), last - 0.5), high = min(max(to, low + 0.5), last)
+        start = low
+        end = high
+        guard let opening = cuts.last(where: { $0.time <= low + 1e-6 }) ?? cuts.first else { return }
+        cuts = [Cut(time: low, shot: opening.shot)] + cuts.filter { $0.time > low + 0.2 && $0.time < high - 0.2 && $0 != opening }
+    }
+
+    /// Starts a live cut: everything after this moment is thrown away and chosen again as the scene plays.
+    mutating func clearCuts(after time: Double) {
+        cuts.removeAll { $0.time > time + 1e-6 }
+    }
+}
+
+public extension FilmProject {
+    /// Who does a job: the player once they have been there, and the crew until then.
+    func isPlayers(_ job: Job) -> Bool { done.contains(job) }
+
+    /// The next job a player would naturally take.
+    var nextJob: Job? { Job.allCases.first { !done.contains($0) } }
+
+    mutating func finish(_ job: Job) {
+        done.insert(job)
+        premiere = nil
+    }
+
+    /// Hands a job back. The crew starts it again from the script.
+    mutating func leaveToCrew(_ job: Job) {
+        done.remove(job)
+        premiere = nil
+        switch job {
+        case .casting:
+            for (part, member) in ScriptScene.defaultCast[script.scenes[0].id] ?? [:] { recast(part, as: member) }
+        case .design:
+            for part in cast.keys { dress(part, in: .one) }
+            wardrobe = [:]
+            for i in scenes.indices {
+                scenes[i].state.paint = [:]
+                scenes[i].state.struck = []
+            }
+        case .direction:
+            for i in scenes.indices {
+                scenes[i].intensity = 1
+                scenes[i].restage()
+            }
+        case .lighting:
+            for i in scenes.indices {
+                scenes[i].isLitByPlayer = false
+                scenes[i].state.lights = []
+                scenes[i].state.practicals = [:]
+                scenes[i].state.atmosphere = scenes[i].script.atmosphere()
+                let stock = AutoCrew.stock(for: scenes[i].script)
+                scenes[i].expose(stock.exposure, whiteBalance: stock.whiteBalance)
+            }
+        case .camera:
+            for i in scenes.indices { for shot in scenes[i].shots where shot.isPlayers { scenes[i].removeShot(shot.id) } }
+        case .editing:
+            for i in scenes.indices {
+                scenes[i].cuts = []
+                scenes[i].start = 0.4
+                scenes[i].end = nil
+            }
+        case .sound: mix = MixSettings()
+        case .music: music = Self.temporaryMusic(for: story)
+        case .colour: grade = Grade(look: script.look, lookStrength: 0.85)
+        case .release: campaign = .festival
+        }
+    }
+
+    /// What an editor lays under the pictures until the composer arrives.
+    static func temporaryMusic(for story: String) -> ScoreSettings {
+        switch story {
+        case "inventory": ScoreSettings(tempo: 62, minor: 0.3, tension: 0.05, density: 0.35, seed: 4)
+        case "salt": ScoreSettings(tempo: 74, minor: 0.9, tension: 0.6, density: 0.2, seed: 9)
+        default: ScoreSettings(tempo: 64, minor: 0.9, tension: 0.4, density: 0.3, seed: 2)
+        }
+    }
+
+    /// The frame for the poster: chosen by the player, or the middle of the closest shot.
+    var posterMoment: Double {
+        if let posterTime { return min(max(posterTime, Self.titleLength), Self.titleLength + max(picturesLength - Self.gapLength, 0)) }
+        for (i, scene) in scenes.enumerated() {
+            for (k, cut) in scene.cuts.enumerated() where scene.shot(cut.shot)?.angle == .closeA {
+                let end = k + 1 < scene.cuts.count ? scene.cuts[k + 1].time : scene.range.upperBound
+                return start(ofScene: i) + (cut.time + end) / 2 - scene.range.lowerBound
+            }
+        }
+        return Self.titleLength + (scenes.first?.length ?? 2) / 2
+    }
+}
+
+public extension Critics {
+    /// What the press will look for in the light of a scene, so a gaffer can work towards it.
+    static func lightGoals(_ mood: AutoCrew.Mood, parts: [String: String]) -> [Goal] {
+        let isDark = mood == .night || mood == .tense
+        return parts.sorted { $0.key < $1.key }.flatMap { part, name in
+            [
+                Goal("\(name): exposure", .faceStops(part), isDark ? -2 ... 0.6 : -0.9 ... 0.9),
+                Goal("\(name): shadow side", .contrast(part), isDark ? 3 ... 40 : 1.3 ... 6),
+            ]
+        }
+    }
+}

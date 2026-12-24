@@ -1,0 +1,79 @@
+import SwiftUI
+
+#if canImport(UIKit)
+import UIKit
+typealias PlatformFont = UIFont
+typealias PlatformColor = UIColor
+#else
+import AppKit
+typealias PlatformFont = NSFont
+typealias PlatformColor = NSColor
+#endif
+
+/// What the machine in front of the player can do. Screens ask here instead of testing the platform themselves.
+enum Device {
+    /// Everything on screen is sized for a phone at arm's length, then multiplied by this. A television is read from a sofa.
+    #if os(tvOS)
+    static let scale: CGFloat = 1.8
+    #elseif os(visionOS)
+    static let scale: CGFloat = 1.15
+    #else
+    static let scale: CGFloat = 1
+    #endif
+
+    /// A finger, a mouse or a pinch can point at a place. The Apple TV remote only moves between things.
+    #if os(tvOS)
+    static let canPoint = false
+    #else
+    static let canPoint = true
+    #endif
+
+    /// The camera can follow the device in the player's hands.
+    @MainActor static var canHold: Bool {
+        #if os(iOS)
+        Stage.hasMotion
+        #else
+        false
+        #endif
+    }
+
+    #if os(macOS)
+    static let hasKeyboardFirst = true
+    #else
+    static let hasKeyboardFirst = false
+    #endif
+}
+
+/// Points on a phone, scaled for the machine.
+func px(_ points: CGFloat) -> CGFloat { points * Device.scale }
+
+extension View {
+    /// A field for somebody's name: capital letters where a keyboard on glass can offer them, and no corrections.
+    func namesOnly() -> some View {
+        #if os(macOS)
+        autocorrectionDisabled()
+        #else
+        textInputAutocapitalization(.words).autocorrectionDisabled()
+        #endif
+    }
+
+    /// The picture has the whole screen to itself, where a platform puts things of its own there.
+    func cinema() -> some View {
+        #if os(iOS)
+        statusBarHidden().persistentSystemOverlays(.hidden)
+        #elseif os(visionOS)
+        persistentSystemOverlays(.hidden)
+        #else
+        self
+        #endif
+    }
+
+    /// The Menu button of a remote, or Escape on a keyboard.
+    func onLeave(perform action: (() -> Void)?) -> some View {
+        #if os(tvOS) || os(macOS)
+        onExitCommand(perform: action)
+        #else
+        self
+        #endif
+    }
+}

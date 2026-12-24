@@ -16,7 +16,7 @@ permissions:
 jobs:
   package:
     name: CinemaKit tests
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 40
     defaults:
       run:
@@ -32,3 +32,21 @@ jobs:
         run: swift build -c release --build-tests
       - name: Test
         run: swift test -c release --skip-build
+
+  app:
+    name: App for iPhone and iPad
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - name: Project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build -project RollCredits.xcodeproj -scheme RollCredits -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet 2>&1 | tee build.log
+      - name: What the compiler said
+        if: always()
+        run: grep -E "(error|warning):" build.log | sort -u | sed "s|$PWD/||g" | head -300

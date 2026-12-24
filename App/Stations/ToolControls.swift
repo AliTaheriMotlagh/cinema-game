@@ -151,6 +151,18 @@ struct ToolControl: View {
     @Environment(Stage.self) private var stage
     var tool: Tool
 
+    private static let moveHelp: String = {
+        #if os(tvOS)
+        "Choose Operate, then swipe on the remote. Play/Pause changes between aiming, walking and lifting."
+        #elseif os(macOS)
+        "Drag the picture to aim. W, A, S and D walk the camera, Q and E lower and lift it. Scroll to push in."
+        #elseif os(visionOS)
+        "Pinch and drag the picture to aim. Use the stick to walk the camera."
+        #else
+        "Drag the picture to aim, pinch to push in. Use the stick to walk the camera."
+        #endif
+    }()
+
     var body: some View {
         @Bindable var stage = stage
         let binding = ToolBinding(stage: stage, tool: tool)
@@ -166,7 +178,7 @@ struct ToolControl: View {
                     stage.setup.camera.focalLength = family.focalLengths.min { abs($0 - stage.setup.camera.focalLength) < abs($1 - stage.setup.camera.focalLength) } ?? 50
                     stage.setup.camera.exposure.tStop = max(stage.setup.camera.exposure.tStop, family.widestStop)
                 }))
-                case .move: Text("Drag the picture to aim. Use the stick to walk the camera.").font(.label(14)).foregroundStyle(Theme.dim)
+                case .move: Text(Self.moveHelp).font(.label(14)).foregroundStyle(Theme.dim).multilineTextAlignment(.center).frame(minHeight: px(44))
                 default: EmptyView()
                 }
             }
@@ -183,15 +195,15 @@ struct ToolRow: View {
 
     var body: some View {
         ScrollView(.horizontal) {
-            HStack(spacing: 5) {
+            HStack(spacing: px(5)) {
                 ForEach(tools, id: \.self) { tool in
                     let isOn = tool == selection, reading = ToolBinding(stage: stage, tool: tool).reading
                     Button { selection = tool; Haptics.click() } label: {
-                        HStack(spacing: 6) {
+                        HStack(spacing: px(6)) {
                             Text(tool.name).font(.label(13)).foregroundStyle(isOn ? Theme.black.opacity(0.6) : Theme.dim)
                             if !reading.isEmpty { Text(reading).font(.gear(17)).foregroundStyle(isOn ? Theme.black : .white) }
                         }
-                        .lineLimit(1).padding(.horizontal, 11).frame(height: 36).background(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(.black.opacity(0.5)), in: .rect(cornerRadius: 5)).frame(minHeight: 44)
+                        .lineLimit(1).padding(.horizontal, px(11)).frame(height: px(36)).background(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(.black.opacity(0.5)), in: .rect(cornerRadius: px(5))).frame(minHeight: px(44)).contentShape(.rect)
                     }
                     .buttonStyle(Press())
                     .accessibilityLabel(tool.name).accessibilityValue(reading).accessibilityAddTraits(isOn ? .isSelected : []).accessibilityIdentifier("tool.\(tool.rawValue)")
@@ -199,5 +211,7 @@ struct ToolRow: View {
             }
         }
         .scrollIndicators(.hidden)
+        .scrollClipDisabled(!Device.canPoint)
+        .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
     }
 }

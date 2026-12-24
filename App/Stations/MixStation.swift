@@ -1,0 +1,314 @@
+import FilmScience
+import SoundLab
+import StudioCore
+import SwiftUI
+
+/// Faders whose results pull against each other: a mix, a score, a budget, a jump.
+struct MixStation: View {
+    @Environment(Game.self) private var game
+    var lesson: Lesson
+    var mix: MixLesson
+    var isLive: Bool
+    var finish: (Take) -> Void
+
+    @State private var values: [Double]
+    @State private var helps = 0
+    @State private var isShowing = false
+    @State private var size = CGSize.zero
+    @State private var sound: Task<Void, Never>?
+
+    init(lesson: Lesson, mix: MixLesson, isLive: Bool, finish: @escaping (Take) -> Void) {
+        self.lesson = lesson
+        self.mix = mix
+        self.isLive = isLive
+        self.finish = finish
+        _values = State(initialValue: mix.controls.map(\.start))
+    }
+
+    private var readings: [MixLesson.Reading] { mix.model(values) }
+    private var isTight: Bool { size.height < px(560) }
+
+    var body: some View {
+        let readings = readings, met = readings.count { $0.isMet }
+        VStack(spacing: px(isTight ? 8 : 16)) {
+            HStack(spacing: px(10)) {
+                BackButton(symbol: "xmark")
+                Text(mix.prompt).font(.title(isTight ? 19 : 24)).lineLimit(1).minimumScaleFactor(0.7).accessibilityAddTraits(.isHeader)
+                Spacer(minLength: px(6))
+                MonitorButton(symbol: "lightbulb", label: "Show me. Costs \(Scoring.helpCost) points", isOn: isShowing, action: show).accessibilityIdentifier("showMe")
+                ActionButton(title: met == readings.count ? "Print it" : "\(met) of \(readings.count) in the window", symbol: "record.circle", tint: met == readings.count ? .white : .white.opacity(0.55)) {
+                    finish(Take(score: Scoring.helped(Scoring.mix(readings), helps: helps), notes: Review.mix(readings, helps: helps), picture: nil))
+                }
+                .accessibilityIdentifier("print")
+            }
+            let layout = size.width > size.height * 1.05 ? AnyLayout(HStackLayout(spacing: px(14))) : AnyLayout(VStackLayout(spacing: px(14)))
+            layout {
+                MixPicture(lesson: lesson.id, controls: mix.controls, values: values, readings: readings).frame(maxWidth: .infinity, maxHeight: .infinity)
+                VStack(spacing: px(isTight ? 7 : 12)) { ForEach(readings, id: \.label) { ReadingBar(reading: $0) } }.frame(maxWidth: px(isTight ? 330 : 420))
+            }
+            HStack(spacing: px(10)) {
+                ForEach(mix.controls.indices, id: \.self) { i in
+                    ChannelFader(control: mix.controls[i], value: $values[i])
+                }
+            }
+            .frame(height: px(isTight ? 168 : 250))
+        }
+        .padding(.horizontal, px(14)).padding(.vertical, px(8))
+        .background(Theme.slate.ignoresSafeArea())
+        .disabled(isShowing)
+        .onGeometryChange(for: CGSize.self, of: \.size) { size = $0 }
+        .onChange(of: isLive) { isLive ? listen() : hush() }
+        .onChange(of: values) { adjust() }
+        .onChange(of: met) { old, new in if new > old, isLive { Haptics.success() } }
+        .onDisappear(perform: hush)
+    }
+
+    private func show() {
+        guard !isShowing else { return }
+        helps += 1
+        let mine = values
+        isShowing = true
+        Task {
+            withAnimation(.easeInOut(duration: 0.8)) { values = mix.solution }
+            try? await Task.sleep(for: .seconds(2.8))
+            withAnimation(.easeInOut(duration: 0.5)) { values = mine }
+            try? await Task.sleep(for: .milliseconds(500))
+            isShowing = false
+        }
+    }
+
+    // MARK: What the speakers do
+
+    /// Loudness each stem has with its fader at zero, as the lesson's own arithmetic assumes.
+    private static let base = [-23.0, -38, -32, -24]
+    /// Room above zero on every fader. Players cannot go louder than one, so stems start this much hotter.
+    private static let headroom = 12.0
+
+    private func listen() {
+        hush()
+        switch mix.preview {
+        case .mix:
+            sound = Task {
+                guard let (film, index) = try? await game.rehearsal(of: "reel1"), let plan = try? await Soundtrack.plan(film, company: game.company, only: index) else { return }
+                let stems = await Soundtrack.stems(plan)
+                let levelled = await Task.detached { zip(stems, Self.base).map { Loudness.normalized($0, to: $1 + Self.headroom) } }.value
+                guard !Task.isCancelled else { return }
+                game.sound.loop(levelled)
+                adjust()
+            }
+        case .score: adjust()
+        case .none, .budget: break
+        }
+    }
+
+    private func adjust() {
+        guard isLive else { return }
+        switch mix.preview {
+        case .mix: for (i, v) in values.enumerated() { game.sound.setStem(i, gain: Decibel.gain(v - Self.headroom)) }
+        case .score:
+            // The composer waits for the hand to stop, then plays the new version.
+            sound?.cancel()
+            let settings = ScoreSettings(tempo: values[0], minor: values[1], tension: values[2], density: values[3], seed: 2)
+            sound = Task {
+                try? await Task.sleep(for: .milliseconds(450))
+                guard !Task.isCancelled else { return }
+                let audio = await Task.detached { Score.render(settings, seconds: 18) }.value
+                guard !Task.isCancelled else { return }
+                game.sound.loop([audio])
+                game.sound.setStem(0, gain: 0.9)
+            }
+        case .none, .budget: break
+        }
+    }
+
+    private func hush() {
+        sound?.cancel()
+        game.sound.stopStems()
+    }
+}
+
+/// One reading with the window it has to land in.
+struct ReadingBar: View {
+    var reading: MixLesson.Reading
+
+    /// The window sits in the middle of the bar and takes up two fifths of it.
+    private func place(_ v: Double) -> Double {
+        let low = reading.target.lowerBound, high = reading.target.upperBound, span = max(high - low, 1e-6)
+        return min(max(0.3 + (v - low) / span * 0.4, 0.01), 0.99)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: px(3)) {
+            HStack {
+                Text(reading.label).font(.label(14)).foregroundStyle(.white.opacity(0.85)).lineLimit(1).minimumScaleFactor(0.7)
+                Spacer(minLength: px(4))
+                Text(reading.text).font(.gear(19)).foregroundStyle(reading.isMet ? Theme.good : Theme.lamp).contentTransition(.numericText())
+            }
+            GeometryReader { g in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(.white.opacity(0.12))
+                    Capsule().fill(Theme.good.opacity(reading.isMet ? 0.5 : 0.24)).frame(width: g.size.width * 0.4).offset(x: g.size.width * 0.3)
+                    Capsule().fill(reading.isMet ? .white : Theme.lamp).frame(width: px(5), height: px(15)).offset(x: place(reading.value) * g.size.width - px(2.5))
+                }
+            }
+            .frame(height: px(9))
+            .animation(.snappy(duration: 0.18), value: reading.value)
+        }
+        .accessibilityElement().accessibilityLabel(reading.label).accessibilityValue("\(reading.text), \(reading.isMet ? "in the window" : reading.value < reading.target.lowerBound ? "too low" : "too high")").accessibilityIdentifier("reading.\(reading.label)")
+    }
+}
+
+/// A long fader from a mixing console.
+struct ChannelFader: View {
+    var control: MixLesson.Control
+    @Binding var value: Double
+    @State private var origin: Double?
+
+    private var span: Double { control.range.upperBound - control.range.lowerBound }
+    private var share: Double { (value - control.range.lowerBound) / span }
+    private func set(_ s: Double) { value = control.range.lowerBound + min(max(s, 0), 1) * span }
+
+    var body: some View {
+        VStack(spacing: px(4)) {
+            Text(MixLesson.format(value, unit: control.unit)).font(.gear(19)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.6)
+            if !Device.canPoint { HoldStep(symbol: "plus") { set(share + 0.025) } }
+            GeometryReader { g in
+                let cap = px(26), travel = max(g.size.height - cap, 1)
+                ZStack(alignment: .bottom) {
+                    Canvas { context, size in
+                        for i in 0 ... 10 {
+                            let y = cap / 2 + travel * CGFloat(i) / 10, w = size.width * (i.isMultiple(of: 5) ? 0.5 : 0.32)
+                            context.stroke(Path { $0.move(to: CGPoint(x: (size.width - w) / 2, y: y)); $0.addLine(to: CGPoint(x: (size.width + w) / 2, y: y)) }, with: .color(.white.opacity(0.18)), lineWidth: 1)
+                        }
+                        context.fill(Path(roundedRect: CGRect(x: size.width / 2 - 2.5, y: 0, width: 5, height: size.height), cornerRadius: 2.5), with: .color(.black))
+                    }
+                    RoundedRectangle(cornerRadius: px(4)).fill(LinearGradient(colors: [Color(white: 0.95), Color(white: 0.62)], startPoint: .top, endPoint: .bottom)).overlay(Rectangle().fill(Theme.record).frame(height: 2))
+                        .frame(width: min(g.size.width * 0.7, px(58)), height: cap).shadow(color: .black.opacity(0.5), radius: 4, y: 3).offset(y: -share * travel)
+                }
+                .frame(maxWidth: .infinity).contentShape(.rect)
+                #if !os(tvOS)
+                .gesture(DragGesture(minimumDistance: 0).onChanged { touch in
+                    let from = origin ?? share
+                    if origin == nil { Haptics.click() }
+                    origin = from
+                    set(from - touch.translation.height / travel)
+                }.onEnded { _ in origin = nil })
+                #endif
+                #if os(macOS)
+                .onScroll { set(share + $0.height * 0.003) }
+                #endif
+            }
+            if !Device.canPoint { HoldStep(symbol: "minus") { set(share - 0.025) } }
+            Text(control.title).font(.label(13)).foregroundStyle(Theme.dim).lineLimit(2).multilineTextAlignment(.center).minimumScaleFactor(0.7).frame(height: px(32))
+        }
+        .padding(px(6)).frame(maxWidth: px(150)).background(.black.opacity(0.28), in: .rect(cornerRadius: px(6)))
+        .accessibilityElement(children: Device.canPoint ? .ignore : .contain).accessibilityLabel(control.title).accessibilityValue(MixLesson.format(value, unit: control.unit))
+        .accessibilityAdjustableAction { set(share + ($0 == .increment ? 0.05 : -0.05)) }.accessibilityIdentifier("channel.\(control.id)")
+    }
+}
+
+/// What the numbers mean, drawn: a jump, a purse, a level, a score or a row of meters.
+struct MixPicture: View {
+    var lesson: String
+    var controls: [MixLesson.Control]
+    var values: [Double]
+    var readings: [MixLesson.Reading]
+
+    var body: some View {
+        Canvas { context, size in
+            switch lesson {
+            case "st.fall": jump(context, size)
+            case "pr.budget", "mk.release": purse(context, size)
+            case "so.level": level(context, size)
+            case "cm.score": score(context, size)
+            default: meters(context, size)
+            }
+        }
+        .padding(px(10)).background(.black.opacity(0.34), in: .rect(cornerRadius: px(8)))
+        .animation(.snappy(duration: 0.2), value: values)
+        .accessibilityHidden(true)
+    }
+
+    /// The arc of the jump, the mat, and where the body lands on it.
+    private func jump(_ context: GraphicsContext, _ size: CGSize) {
+        let a = values[1] * .pi / 180, vx = values[0] * cos(a), vy = values[0] * sin(a), roof = 2.0
+        let metre = min(size.width / 11, size.height / 5.2), ground = size.height - metre * 0.5, start = metre * 1.5
+        func place(_ x: Double, _ y: Double) -> CGPoint { CGPoint(x: start + x * metre, y: ground - y * metre) }
+        context.fill(Path(CGRect(x: 0, y: place(0, roof).y, width: start, height: size.height)), with: .color(Color(red: 0.42, green: 0.24, blue: 0.2)))
+        context.fill(Path(CGRect(x: 0, y: ground, width: size.width, height: size.height - ground)), with: .color(.white.opacity(0.12)))
+        let good = readings[0].isMet
+        context.fill(Path(roundedRect: CGRect(x: place(5, 0).x, y: place(0, values[2]).y, width: metre * 2, height: values[2] * metre), cornerRadius: 4), with: .color(good ? Theme.good.opacity(0.75) : Theme.lamp.opacity(0.75)))
+        let time = (vy + (vy * vy + 2 * 9.81 * roof).squareRoot()) / 9.81
+        var arc = Path()
+        for i in 0 ... 40 {
+            let t = time * Double(i) / 40, p = place(vx * t, roof + vy * t - 4.905 * t * t)
+            if i == 0 { arc.move(to: p) } else { arc.addLine(to: p) }
+        }
+        context.stroke(arc, with: .color(.white), style: StrokeStyle(lineWidth: px(2), dash: [6, 5]))
+        let end = place(vx * time, 0)
+        context.fill(Path(ellipseIn: CGRect(x: end.x - px(7), y: end.y - px(7), width: px(14), height: px(14))), with: .color(good ? Theme.good : Theme.record))
+        context.draw(Image(systemName: "figure.run"), in: CGRect(x: start - metre * 0.75, y: place(0, roof).y - metre * 0.72, width: metre * 0.6, height: metre * 0.7))
+        for m in 1 ... 9 { context.draw(Text("\(m)").font(.gear(13)).foregroundStyle(.white.opacity(0.5)), at: CGPoint(x: place(Double(m), 0).x, y: ground + px(9))) }
+    }
+
+    private static let inks: [Color] = [Color(red: 0.96, green: 0.80, blue: 0.45), Color(red: 0.62, green: 0.79, blue: 0.93), Color(red: 0.70, green: 0.87, blue: 0.66), Color(red: 0.95, green: 0.68, blue: 0.58), Color(red: 0.82, green: 0.70, blue: 0.90), .white]
+
+    /// Money as one long bar: what is spent, on what, and what is left.
+    private func purse(_ context: GraphicsContext, _ size: CGSize) {
+        let limit = readings.first { $0.label.hasPrefix("Total") }?.target.upperBound ?? 200
+        let total = values.reduce(0, +), scale = size.width / CGFloat(max(limit * 1.25, total)), tall = min(size.height * 0.5, px(74)), top = (size.height - tall) / 2
+        var x: CGFloat = 0
+        for (i, v) in values.enumerated() {
+            let box = CGRect(x: x, y: top, width: v * scale, height: tall)
+            context.fill(Path(box.insetBy(dx: 1, dy: 0)), with: .color(Self.inks[i % Self.inks.count]))
+            if box.width > px(40) { context.draw(Text(controls[i].title.components(separatedBy: ",")[0]).font(.label(11)).foregroundStyle(Theme.black), in: box.insetBy(dx: px(5), dy: px(5))) }
+            x += box.width
+        }
+        let edge = limit * scale
+        context.stroke(Path { $0.move(to: CGPoint(x: edge, y: top - px(16))); $0.addLine(to: CGPoint(x: edge, y: top + tall + px(16))) }, with: .color(total > limit ? Theme.record : .white), lineWidth: px(2.5))
+        context.draw(Text("\(Int(limit))k").font(.gear(18)).foregroundStyle(total > limit ? Theme.record : .white), at: CGPoint(x: edge, y: top - px(26)))
+    }
+
+    /// A line of dialogue between the noise and the ceiling.
+    private func level(_ context: GraphicsContext, _ size: CGSize) {
+        func y(_ db: Double) -> CGFloat { size.height * CGFloat(min(max(-db / 80, 0), 1)) }
+        let noise = -100 + values[0], closer = -20 * log10(values[1] / 0.5), whisper = -78 + closer + values[0], shout = -42 + closer + values[0] - values[2]
+        context.fill(Path(CGRect(x: 0, y: y(noise), width: size.width, height: size.height)), with: .color(Theme.record.opacity(0.25)))
+        context.stroke(Path { $0.move(to: CGPoint(x: 0, y: y(0))); $0.addLine(to: CGPoint(x: size.width, y: y(0))) }, with: .color(Theme.record), lineWidth: 2)
+        let middle = size.height / 2
+        for i in 0 ..< 90 {
+            let t = Double(i) / 90, isShout = t > 0.62, db = isShout ? shout : whisper
+            let wave = abs(sin(t * 61) * sin(t * 23 + 1)), tall = (size.height - y(min(db, 0))) * wave
+            context.fill(Path(roundedRect: CGRect(x: size.width * t, y: middle - tall / 2, width: size.width / 130, height: max(tall, 2)), cornerRadius: 1), with: .color(db > 0 ? Theme.record : isShout ? .white : Theme.lamp))
+        }
+        context.draw(Text("whisper").font(.label(12)).foregroundStyle(Theme.dim), at: CGPoint(x: size.width * 0.3, y: size.height - px(8)))
+        context.draw(Text("shout").font(.label(12)).foregroundStyle(Theme.dim), at: CGPoint(x: size.width * 0.8, y: size.height - px(8)))
+    }
+
+    /// The notes themselves, on a roll.
+    private func score(_ context: GraphicsContext, _ size: CGSize) {
+        let seconds = 18.0, notes = Score.compose(ScoreSettings(tempo: values[0], minor: values[1], tension: values[2], density: values[3], seed: 2), seconds: seconds)
+        for note in notes where (28 ... 90).contains(note.pitch) {
+            let colour: Color = switch note.voice {
+            case .piano: .white
+            case .strings: Self.inks[1].opacity(0.45)
+            case .bass: Self.inks[4].opacity(0.6)
+            case .pulse: Theme.record.opacity(0.8)
+            }
+            let y = size.height * (1 - CGFloat(note.pitch - 28) / 62), x = size.width * note.time / seconds
+            context.fill(Path(roundedRect: CGRect(x: x, y: y, width: max(3, size.width * note.length / seconds - 1), height: max(2.5, size.height / 62 * 1.3)), cornerRadius: 1.5), with: .color(colour))
+        }
+    }
+
+    /// One tall meter for each fader.
+    private func meters(_ context: GraphicsContext, _ size: CGSize) {
+        let gap = size.width / CGFloat(max(values.count, 1))
+        for (i, v) in values.enumerated() {
+            let range = controls[i].range, share = (v - range.lowerBound) / (range.upperBound - range.lowerBound), cells = 22, w = min(gap * 0.42, px(44))
+            for k in 0 ..< cells where Double(k) / Double(cells) < share {
+                let level = Double(k) / Double(cells), h = size.height / CGFloat(cells)
+                context.fill(Path(CGRect(x: gap * (CGFloat(i) + 0.5) - w / 2, y: size.height - CGFloat(k + 1) * h, width: w, height: h - 2)), with: .color(level > 0.88 ? Theme.record : level > 0.7 ? Theme.lamp : Theme.good))
+            }
+        }
+    }
+}
