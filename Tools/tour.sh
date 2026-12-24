@@ -20,9 +20,11 @@ if [ "$device" = mac ]; then
     stop() { kill $game 2> /dev/null; }
 else
     xcrun simctl install "$device" "$app" || exit 1
-    xcrun simctl launch --terminate-running-process --stdout="$log" --stderr="$log.err" "$device" "$id" -freshStart $flag > /dev/null || { echo "The game did not launch"; exit 1; }
+    # Notes from the last tour would let the game run ahead of the photographer.
+    xcrun simctl terminate "$device" "$id" > /dev/null 2>&1
     notes=$(xcrun simctl get_app_container "$device" "$id" data)/tmp
-    mkdir -p "$notes"
+    mkdir -p "$notes"; rm -f "$notes"/shot-*
+    xcrun simctl launch --terminate-running-process --stdout="$log" --stderr="$log.err" "$device" "$id" -freshStart $flag > /dev/null || { echo "The game did not launch"; exit 1; }
     shoot() { xcrun simctl io "$device" screenshot --type=jpeg "$1" > /dev/null 2>&1; }
     # Asked for as a whole: grep leaving early would look like a crash.
     runs() { local all; all=$(xcrun simctl spawn "$device" launchctl list 2> /dev/null); case $all in *"$id"* | "") true;; *) false;; esac; }
