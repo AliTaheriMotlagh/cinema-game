@@ -1,0 +1,56 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "EEECF6DF-0C98-4EC2-9E08-A61990AA4D94",
+        "deviceName" : "Apple TV 4K (4th generation)",
+        "exportedFileName" : "1B5059CE-4AD6-40E5-B4C1-2568FD81D21D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Goals met_0_75907D61-8271-4659-9317-1F8DD4468A70.png",
+        "timestamp" : 1798151766.588
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testExposureDialledIn()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testExposureDialledIn"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "EEECF6DF-0C98-4EC2-9E08-A61990AA4D94",
+        "deviceName" : "Apple TV 4K (4th generation)",
+        "exportedFileName" : "C5FB58F2-223B-4187-A0EB-49883B2CD0FA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Reviews_0_B08DC7FC-9862-4188-94E8-B90F222523A4.png",
+        "timestamp" : 1798151807.923
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "EEECF6DF-0C98-4EC2-9E08-A61990AA4D94",
+        "deviceName" : "Apple TV 4K (4th generation)",
+        "exportedFileName" : "C5CC9BC7-76E7-45F5-9BDB-9B983948BAEA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The film_0_C3866171-0A55-44BA-8A2D-2D8A15368E11.png",
+        "timestamp" : 1798151803.397
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testFilmToReviews()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testFilmToReviews"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "EEECF6DF-0C98-4EC2-9E08-A61990AA4D94",
+        "deviceName" : "Apple TV 4K (4th generation)",
+        "exportedFileName" : "BB496C0E-8AD5-42D0-BF65-473A4E9CC051.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-24 at 10.36.48 PM.mp4",
+        "timestamp" : 1798151808.415
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testQuestionsAnswered()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testQuestionsAnswered"
+  }
+]
