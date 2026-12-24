@@ -1,2 +1,3 @@
 97640f9 Play tests with a mouse, a remote and a pinch [skip ci] [again play-tv play-mac play-vision]
 SKIP play-tv
+SKIP play-mac
