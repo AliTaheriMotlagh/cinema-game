@@ -155,11 +155,12 @@ private struct Timeline: View {
     var body: some View {
         let work = bench.work, total = work.performance?.duration ?? 1, range = work.range
         GeometryReader { g in
-            let scale = g.size.width / total, words = px(16), top = words + px(6), tall = g.size.height - top
+            let scale = Double(g.size.width) / total, words = px(16), top = words + px(6), tall = g.size.height - top
             Canvas { context, size in
                 for (actor, line) in work.performance?.lines ?? [] {
-                    let y = actor == "a" ? 0 : words / 2 + 1
-                    context.fill(Path(roundedRect: CGRect(x: line.time * scale, y: y, width: max(line.duration * scale, 2), height: words / 2 - 1), cornerRadius: 2), with: .color(actor == "a" ? Theme.lamp.opacity(0.85) : Color(red: 0.62, green: 0.79, blue: 0.93)))
+                    let isFirst = actor == "a", lane = words / 2 - 1
+                    let box = CGRect(x: line.time * scale, y: isFirst ? 0 : Double(words) / 2 + 1, width: max(line.duration * scale, 2), height: Double(lane))
+                    context.fill(Path(roundedRect: box, cornerRadius: 2), with: .color(isFirst ? Theme.lamp.opacity(0.85) : Theme.sky))
                 }
                 for (i, cut) in work.cuts.enumerated() {
                     let end = i + 1 < work.cuts.count ? work.cuts[i + 1].time : range.upperBound

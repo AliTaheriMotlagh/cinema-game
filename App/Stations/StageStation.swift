@@ -358,24 +358,31 @@ struct WaveformView: View {
 
     var body: some View {
         Canvas { context, size in
-            for level in [0.0, 0.25, 0.5, 0.75, 1] {
-                let y = size.height * (1 - level)
-                context.stroke(Path { $0.move(to: CGPoint(x: 0, y: y)); $0.addLine(to: CGPoint(x: size.width, y: y)) }, with: .color(.white.opacity(level == 0.5 ? 0.3 : 0.12)), lineWidth: 0.7)
+            for level in [0.0, 0.25, 0.5, 0.75, 1.0] {
+                var line = Path()
+                line.move(to: CGPoint(x: 0, y: size.height * (1 - level)))
+                line.addLine(to: CGPoint(x: size.width, y: size.height * (1 - level)))
+                context.stroke(line, with: .color(.white.opacity(level == 0.5 ? 0.3 : 0.12)), lineWidth: 0.7)
             }
-            guard let scope = stage.reading?.scope else { return }
-            let columns = ScopeImage.width, cell = size.width / CGFloat(columns)
-            var dots = Path()
-            for x in stride(from: 0, to: columns, by: 2) {
-                for y in stride(from: 0, to: scope.height, by: 3) {
-                    let i = (y * columns + x) * 4
-                    guard i + 2 < scope.graded.count else { continue }
-                    let level = (0.2126 * Double(scope.graded[i]) + 0.7152 * Double(scope.graded[i + 1]) + 0.0722 * Double(scope.graded[i + 2])) / 255
-                    dots.addRect(CGRect(x: CGFloat(x) * cell, y: size.height * (1 - level), width: cell * 1.6, height: 1.4))
-                }
-            }
-            context.fill(dots, with: .color(Theme.good.opacity(0.5)))
+            if let scope = stage.reading?.scope { context.fill(Self.trace(scope, in: size), with: .color(Theme.good.opacity(0.5))) }
         }
         .padding(px(6)).background(.black.opacity(0.66), in: .rect(cornerRadius: px(8))).overlay(RoundedRectangle(cornerRadius: px(8)).stroke(Theme.line))
         .accessibilityElement().accessibilityLabel("Waveform").accessibilityHidden(true)
+    }
+
+    /// One dot for every second column and third row, at the height of its brightness.
+    private static func trace(_ scope: ScopeImage, in size: CGSize) -> Path {
+        let columns = ScopeImage.width, cell = Double(size.width) / Double(columns), tall = Double(size.height)
+        var dots = Path()
+        for x in stride(from: 0, to: columns, by: 2) {
+            for y in stride(from: 0, to: scope.height, by: 3) {
+                let i = (y * columns + x) * 4
+                guard i + 2 < scope.graded.count else { continue }
+                let red = Double(scope.graded[i]), green = Double(scope.graded[i + 1]), blue = Double(scope.graded[i + 2])
+                let level = (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255
+                dots.addRect(CGRect(x: Double(x) * cell, y: tall * (1 - level), width: cell * 1.6, height: 1.4))
+            }
+        }
+        return dots
     }
 }

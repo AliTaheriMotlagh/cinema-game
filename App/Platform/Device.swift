@@ -11,7 +11,7 @@ typealias PlatformColor = NSColor
 #endif
 
 /// What the machine in front of the player can do. Screens ask here instead of testing the platform themselves.
-enum Device {
+nonisolated enum Device {
     /// Everything on screen is sized for a phone at arm's length, then multiplied by this. A television is read from a sofa.
     #if os(tvOS)
     static let scale: CGFloat = 1.8
@@ -45,7 +45,7 @@ enum Device {
 }
 
 /// Points on a phone, scaled for the machine.
-func px(_ points: CGFloat) -> CGFloat { points * Device.scale }
+nonisolated func px(_ points: CGFloat) -> CGFloat { points * Device.scale }
 
 extension View {
     /// A field for somebody's name: capital letters where a keyboard on glass can offer them, and no corrections.

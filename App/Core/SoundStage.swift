@@ -31,7 +31,7 @@ final class SoundStage {
             }
             isPrepared = true
             // Headphones pulled out or a call taken: the engine stops, and whatever was playing carries on from there.
-            NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { [weak self] _ in
+            _ = NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { [weak self] _ in
                 MainActor.assumeIsolated { self?.resume() }
             }
         }

@@ -34,7 +34,7 @@ struct LaunchPlan {
     }
 
     /// Prints a line for whoever runs the tests.
-    static func log(_ text: @autoclosure () -> String) { if current.logs { print(text()); fflush(stdout) } }
+    static func log(_ text: @autoclosure () -> String) { if current.logs { FileHandle.standardOutput.write(Data((text() + "\n").utf8)) } }
 
     var goesSomewhere: Bool { opensCareer || opensFilms || role != nil || lesson != nil || film != nil }
 }

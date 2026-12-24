@@ -10,6 +10,7 @@ enum Theme {
     static let record = Color(red: 0.90, green: 0.20, blue: 0.16)
     static let lamp = Color(red: 1.0, green: 0.72, blue: 0.35)
     static let good = Color(red: 0.45, green: 0.86, blue: 0.52)
+    static let sky = Color(red: 0.62, green: 0.79, blue: 0.93)
     static let ink = Color(red: 0.13, green: 0.12, blue: 0.11)
 
     /// Script revisions are printed on coloured paper, in this order. Each department keeps one colour.

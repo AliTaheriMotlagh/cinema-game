@@ -80,9 +80,9 @@ struct MixStation: View {
     // MARK: What the speakers do
 
     /// Loudness each stem has with its fader at zero, as the lesson's own arithmetic assumes.
-    private static let base = [-23.0, -38, -32, -24]
+    private nonisolated static let base = [-23.0, -38, -32, -24]
     /// Room above zero on every fader. Players cannot go louder than one, so stems start this much hotter.
-    private static let headroom = 12.0
+    private nonisolated static let headroom = 12.0
 
     private func listen() {
         hush()

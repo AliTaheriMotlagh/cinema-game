@@ -231,7 +231,7 @@ struct FocusRing: View {
             GeometryReader { g in
                 let wide = g.size.width * 2.2, middle = g.size.width / 2
                 Canvas { context, size in
-                    func x(_ d: Double) -> CGFloat { middle + (share(d) - share(value)) * wide }
+                    let x = { (d: Double) -> CGFloat in middle + (share(d) - share(value)) * wide }
                     for d in [0.6, 0.7, 0.8, 0.9, 1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 9] where range.contains(d) {
                         let isMajor = d == d.rounded() || d == 1.5
                         context.stroke(Path { $0.move(to: CGPoint(x: x(d), y: 0)); $0.addLine(to: CGPoint(x: x(d), y: px(isMajor ? 18 : 10))) }, with: .color(.white.opacity(0.8)), lineWidth: isMajor ? 2 : 1)
