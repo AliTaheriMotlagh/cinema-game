@@ -1,2 +1,11 @@
 2974d0d Leave each platform to the Mac that builds it [skip ci]
 PASS ios (145 s)
+play-small on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryStationFitsBothWays]' passed (302.998 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFilmBuilderToPremiere]' passed (76.674 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstLaunchToFinishedLesson]' passed (78.830 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testSolvedBoard]' passed (39.838 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 498.339 (498.348) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 498.339 (498.359) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 498.339 (498.362) seconds
+PASS play-small (823 s)
