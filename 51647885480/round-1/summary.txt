@@ -13,3 +13,16 @@ voices reel1: 4 lines, 1.8 2.6 2.0 1.9 seconds, 4 with word times
 voices reel2: 0 lines,  seconds, 0 with word times
 frames: 28 a second on average, 0 at worst
 PASS tour-small (885 s)
+tour-pad on iPad Pro 11-inch (M5), iOS-26-5
+com.rollcredits.game: 29061
+43 pictures
+mix 16 s, -16.0 LUFS, peak -1.0 dB, voices over music 0.0 dB
+mix 18 s, -16.0 LUFS, peak -1.0 dB, voices over music 0.0 dB
+mix 18 s, -16.0 LUFS, peak -1.0 dB, voices over music 7.7 dB
+mix 18 s, -16.0 LUFS, peak -1.5 dB, voices over music 0.0 dB
+mix 54 s, -16.0 LUFS, peak -2.2 dB, voices over music -2.0 dB
+voices inventory1: 6 lines, 3.5 2.3 2.5 2.7 0.9 0.9 seconds, 6 with word times
+voices reel1: 6 lines, 3.7 2.7 1.0 1.8 1.9 2.0 seconds, 6 with word times
+voices reel2: 3 lines, 1.9 4.6 1.3 seconds, 3 with word times
+frames: 39 a second on average, 0 at worst
+PASS tour-pad (837 s)
