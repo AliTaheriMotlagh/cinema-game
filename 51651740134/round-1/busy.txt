@@ -1,14 +1,14 @@
- 1014  42896   0.4   12:52 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd4088417074
- 1035 102592   0.2   12:49 /Users/runner/actions-runner/cached/bin/Runner.Worker
-23849   1280   0.0   00:00 head
-23848   1264   0.0   00:00 sort
-23847   1872   0.0   00:00 ps
-19155  33760   0.0   02:32 /System/Library/CoreServices/Keychain Circle Notification.app/Contents/MacOS/Keychain Circle Notification
+ 1014  43424  12.8   17:04 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd4088417074
+ 1035 102672   0.2   17:01 /Users/runner/actions-runner/cached/bin/Runner.Worker
+32070     32   0.0   00:00 head
+32069   1264   0.0   00:00 sort
+32068   1872   0.0   00:00 ps
+32067      0   0.0   00:00 (ps)
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                     4453.
-Pages active:                                 168156.
-Pages inactive:                               153573.
-Pages speculative:                             14301.
+Pages free:                                     4631.
+Pages active:                                 168083.
+Pages inactive:                               159801.
+Pages speculative:                              8043.
 Pages throttled:                                   0.
-Pages wired down:                              86413.
-Pages purgeable:                                3763.
+Pages wired down:                              86148.
+Pages purgeable:                                3780.
