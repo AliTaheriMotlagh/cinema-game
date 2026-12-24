@@ -9,3 +9,13 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testSolvedBoard]' passed (39.
 	 Executed 4 tests, with 0 failures (0 unexpected) in 498.339 (498.359) seconds
 	 Executed 4 tests, with 0 failures (0 unexpected) in 498.339 (498.362) seconds
 PASS play-small (823 s)
+play-pad on iPad Pro 11-inch (M5), iOS-26-5
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryStationFitsBothWays]' passed (356.755 seconds).
+AppUITests/RollCreditsUITests.swift:163: error: -[RollCreditsUITests.RollCreditsUITests testFilmBuilderToPremiere] : XCTAssertTrue failed - The movie file was not finished
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFilmBuilderToPremiere]' failed (489.474 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstLaunchToFinishedLesson]' passed (95.290 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testSolvedBoard]' passed (39.711 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 135.001 (135.025) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 135.001 (135.025) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 135.001 (135.028) seconds
+FAIL play-pad (1244 s)

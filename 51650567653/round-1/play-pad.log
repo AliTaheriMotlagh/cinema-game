@@ -1,0 +1,2191 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test -project RollCredits.xcodeproj -scheme RollCredits -configuration Release -destination id=E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5 -derivedDataPath build -resultBundlePath out/1-play-pad.xcresult CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    COMPILER_INDEX_STORE_ENABLE = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  CinemaKit: /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit
+
+Writing result bundle at path:
+	/Users/runner/work/cinema-game/cinema-game/out/1-play-pad.xcresult
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (14 targets)
+    Target 'RollCreditsUITests' in project 'RollCredits'
+        ➜ Explicit dependency on target 'RollCredits' in project 'RollCredits'
+        ➜ Explicit dependency on target 'StudioCore' in project 'CinemaKit'
+    Target 'RollCredits' in project 'RollCredits'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageEngine' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'SoundLab' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StudioCore' in project 'CinemaKit'
+    Target 'StudioCore' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StudioCore' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'SoundLab' in project 'CinemaKit'
+    Target 'StudioCore' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'SoundLab' in project 'CinemaKit'
+    Target 'SoundLab' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'SoundLab' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+    Target 'SoundLab' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+    Target 'StageEngine' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageEngine' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'CinemaKit_StageEngine' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageShared' in project 'CinemaKit'
+    Target 'StageEngine' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'CinemaKit_StageEngine' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageShared' in project 'CinemaKit'
+    Target 'StageShared' in project 'CinemaKit' (no dependencies)
+    Target 'CinemaKit_StageEngine' in project 'CinemaKit' (no dependencies)
+    Target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+    Target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+    Target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+    Target 'FilmScience' in project 'CinemaKit' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/cinema-game/cinema-game/App/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: 76678b1399963390e1cff890d573f831
+Build description path: /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/XCBuildData/76678b1399963390e1cff890d573f831.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/work/cinema-game/cinema-game/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/cinema-game/cinema-game/RollCredits.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/work/cinema-game/cinema-game/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+ProcessInfoPlistFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/CinemaKit_StageEngine.bundle/Info.plist /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release-iphonesimulator/CinemaKit_StageEngine.build/empty-CinemaKit_StageEngine.plist (in target 'CinemaKit_StageEngine' from project 'CinemaKit')
+    cd /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit
+    builtin-infoPlistUtility /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release-iphonesimulator/CinemaKit_StageEngine.build/empty-CinemaKit_StageEngine.plist -producttype com.apple.product-type.bundle -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/CinemaKit_StageEngine.bundle/Info.plist
+
+CompileAssetCatalogVariant thinned /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app /Users/runner/work/cinema-game/cinema-game/App/Assets.xcassets (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/cinema-game/cinema-game/App/Assets.xcassets --compile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --filter-for-thinning-device-configuration iPad17,2-A --filter-for-device-os-version 26.5 --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/thinned/Assets.car
+
+
+LinkAssetCatalog /Users/runner/work/cinema-game/cinema-game/App/Assets.xcassets (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-linkAssetCatalog --thinned /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app --plist-output /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Assets.car (in target 'RollCredits' from project 'RollCredits')
+note: Emplaced /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/AppIcon76x76@2x~ipad.png (in target 'RollCredits' from project 'RollCredits')
+note: Emplaced /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/AppIcon60x60@2x.png (in target 'RollCredits' from project 'RollCredits')
+
+ProcessInfoPlistFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Info.plist /Users/runner/work/cinema-game/cinema-game/App/Info.plist (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-infoPlistUtility /Users/runner/work/cinema-game/cinema-game/App/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/CinemaKit_StageEngine.bundle -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Info.plist
+
+CopySwiftLibs /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/RollCredits --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Frameworks --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/PlugIns --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/SystemExtensions --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.dSnJfV/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ProcessInfoPlistFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Info.plist /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/empty-RollCreditsUITests.plist (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-infoPlistUtility /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/empty-RollCreditsUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Info.plist
+
+CopySwiftLibs /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/RollCreditsUITests --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Frameworks --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/PlugIns --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.dSnJfV/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+2026-12-24 19:32:24.595631+0000 RollCreditsUITests-Runner[28188:88828] [Default] Running tests...
+2026-12-24 19:32:24.714731+0000 RollCreditsUITests-Runner[28188:88828] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+2026-12-24 19:32:24.723632+0000 RollCreditsUITests-Runner[28188:89727] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-24 19:32:24.768173+0000 RollCreditsUITests-Runner[28188:89727] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[28188]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109b98310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10880c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-24 19:32:38.644.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-24 19:32:38.645.
+Test Suite 'RollCreditsUITests' started at 2026-12-24 19:32:38.645.
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryStationFitsBothWays]' started.
+    t =     0.00s Start Test at 2026-12-24 19:32:38.646
+    t =     1.60s Set Up
+    t =     1.61s Open com.rollcredits.game
+    t =     1.61s     Launch com.rollcredits.game
+2026-12-24 19:32:43.876 xcodebuild[25270:79533] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 19:32:43.876 xcodebuild[25270:79533] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    21.17s         Setting up automation session
+    t =    24.08s         Wait for com.rollcredits.game to idle
+    t =    33.45s Waiting 30.0s for "back" Any to exist
+    t =    34.53s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    34.54s         Checking existence of `"back" Any`
+    t =    38.16s Setting device orientation to Portrait
+    t =    38.28s     Device orientation changed to Portrait
+    t =    39.14s     Wait for com.rollcredits.game to idle
+    t =    39.37s     Wait for com.apple.springboard to idle
+    t =    42.91s Find the Window (First Match)
+    t =    44.63s Waiting 10.0s for "back" Any to exist
+    t =    45.66s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    45.66s         Checking existence of `"back" Any`
+    t =    51.99s Find the "back" Any
+    t =    52.89s Waiting 10.0s for "steps" Any to exist
+    t =    53.97s     Checking `Expect predicate `existsNoRetry == 1` for object "steps" Any`
+    t =    53.97s         Checking existence of `"steps" Any`
+    t =    54.35s Find the "steps" Any
+    t =    54.56s Waiting 10.0s for "stick" Any to exist
+    t =    55.67s     Checking `Expect predicate `existsNoRetry == 1` for object "stick" Any`
+    t =    55.67s         Checking existence of `"stick" Any`
+    t =    56.14s Find the "stick" Any
+    t =    57.31s Waiting 10.0s for "tool.lens" Any to exist
+    t =    58.38s     Checking `Expect predicate `existsNoRetry == 1` for object "tool.lens" Any`
+    t =    58.38s         Checking existence of `"tool.lens" Any`
+    t =    59.94s Find the "tool.lens" Any
+    t =    61.41s Waiting 10.0s for "dial.Focal length" Any to exist
+    t =    62.42s     Checking `Expect predicate `existsNoRetry == 1` for object "dial.Focal length" Any`
+    t =    62.43s         Checking existence of `"dial.Focal length" Any`
+    t =    63.55s Find the "dial.Focal length" Any
+    t =    64.89s Waiting 10.0s for "showMe" Any to exist
+    t =    65.96s     Checking `Expect predicate `existsNoRetry == 1` for object "showMe" Any`
+    t =    65.97s         Checking existence of `"showMe" Any`
+    t =    70.18s Find the "showMe" Any
+    t =    73.73s Waiting 10.0s for "take" Any to exist
+    t =    74.73s     Checking `Expect predicate `existsNoRetry == 1` for object "take" Any`
+    t =    74.73s         Checking existence of `"take" Any`
+    t =    75.76s Find the "take" Any
+    t =    79.57s Find the Target Application 'com.rollcredits.game'
+    t =    81.21s Added attachment named 'op.closeup standing'
+    t =    81.23s Setting device orientation to Landscape Left
+    t =    81.36s     Device orientation changed to Landscape Left
+    t =    82.57s     Interface orientation changed to Landscape Right
+    t =    84.16s     Wait for com.rollcredits.game to idle
+    t =    85.27s     Wait for com.apple.springboard to idle
+    t =    87.36s Find the Window (First Match)
+    t =    92.04s Waiting 10.0s for "back" Any to exist
+    t =    93.11s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    93.12s         Checking existence of `"back" Any`
+    t =    93.70s Find the "back" Any
+    t =    93.95s Waiting 10.0s for "steps" Any to exist
+    t =    95.02s     Checking `Expect predicate `existsNoRetry == 1` for object "steps" Any`
+    t =    95.02s         Checking existence of `"steps" Any`
+    t =    95.73s Find the "steps" Any
+    t =    96.07s Waiting 10.0s for "stick" Any to exist
+    t =    97.15s     Checking `Expect predicate `existsNoRetry == 1` for object "stick" Any`
+    t =    97.15s         Checking existence of `"stick" Any`
+    t =    97.82s Find the "stick" Any
+    t =    99.00s Waiting 10.0s for "tool.lens" Any to exist
+    t =   100.05s     Checking `Expect predicate `existsNoRetry == 1` for object "tool.lens" Any`
+    t =   100.05s         Checking existence of `"tool.lens" Any`
+    t =   100.97s Find the "tool.lens" Any
+    t =   101.32s Waiting 10.0s for "dial.Focal length" Any to exist
+    t =   102.33s     Checking `Expect predicate `existsNoRetry == 1` for object "dial.Focal length" Any`
+    t =   102.34s         Checking existence of `"dial.Focal length" Any`
+    t =   102.90s Find the "dial.Focal length" Any
+    t =   103.59s Waiting 10.0s for "showMe" Any to exist
+    t =   104.66s     Checking `Expect predicate `existsNoRetry == 1` for object "showMe" Any`
+    t =   104.67s         Checking existence of `"showMe" Any`
+    t =   105.49s Find the "showMe" Any
+    t =   105.63s Waiting 10.0s for "take" Any to exist
+    t =   106.70s     Checking `Expect predicate `existsNoRetry == 1` for object "take" Any`
+    t =   106.70s         Checking existence of `"take" Any`
+    t =   107.44s Find the "take" Any
+    t =   107.63s Find the Target Application 'com.rollcredits.game'
+    t =   108.46s Added attachment named 'op.closeup lying'
+    t =   108.47s Open com.rollcredits.game
+    t =   108.47s     Launch com.rollcredits.game
+    t =   108.47s         Terminate com.rollcredits.game:28947
+2026-12-24 19:34:29.004 xcodebuild[25270:79533] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 19:34:29.004 xcodebuild[25270:79533] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   117.16s         Setting up automation session
+    t =   119.93s         Wait for com.rollcredits.game to idle
+    t =   127.27s Waiting 30.0s for "back" Any to exist
+    t =   128.35s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =   128.35s         Checking existence of `"back" Any`
+    t =   129.94s Setting device orientation to Portrait
+    t =   130.02s     Device orientation changed to Portrait
+    t =   130.30s     Interface orientation changed to Portrait
+    t =   130.44s     Wait for com.rollcredits.game to idle
+    t =   130.73s     Wait for com.apple.springboard to idle
+    t =   133.17s Find the Window (First Match)
+    t =   133.27s Waiting 10.0s for "back" Any to exist
+    t =   134.37s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =   134.37s         Checking existence of `"back" Any`
+    t =   134.56s Find the "back" Any
+    t =   134.98s Waiting 10.0s for "plan" Any to exist
+    t =   136.02s     Checking `Expect predicate `existsNoRetry == 1` for object "plan" Any`
+    t =   136.02s         Checking existence of `"plan" Any`
+    t =   137.02s Find the "plan" Any
+    t =   138.22s Waiting 10.0s for "showMe" Any to exist
+    t =   139.23s     Checking `Expect predicate `existsNoRetry == 1` for object "showMe" Any`
+    t =   139.23s         Checking existence of `"showMe" Any`
+    t =   139.81s Find the "showMe" Any
+    t =   140.35s Waiting 10.0s for "take" Any to exist
+    t =   141.35s     Checking `Expect predicate `existsNoRetry == 1` for object "take" Any`
+    t =   141.35s         Checking existence of `"take" Any`
+    t =   142.20s Find the "take" Any
+    t =   142.52s Find the Target Application 'com.rollcredits.game'
+    t =   143.44s Added attachment named 'gf.three standing'
+    t =   143.48s Setting device orientation to Landscape Left
+    t =   143.50s     Device orientation changed to Landscape Left
+    t =   144.11s     Interface orientation changed to Landscape Right
+    t =   144.20s     Wait for com.rollcredits.game to idle
+    t =   144.79s     Wait for com.apple.springboard to idle
+    t =   146.81s Find the Window (First Match)
+    t =   146.93s Waiting 10.0s for "back" Any to exist
+    t =   147.95s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =   147.95s         Checking existence of `"back" Any`
+    t =   148.57s Find the "back" Any
+    t =   149.00s Waiting 10.0s for "plan" Any to exist
+    t =   150.08s     Checking `Expect predicate `existsNoRetry == 1` for object "plan" Any`
+    t =   150.08s         Checking existence of `"plan" Any`
+    t =   151.65s Find the "plan" Any
+    t =   152.58s Waiting 10.0s for "showMe" Any to exist
+    t =   153.63s     Checking `Expect predicate `existsNoRetry == 1` for object "showMe" Any`
+    t =   153.63s         Checking existence of `"showMe" Any`
+    t =   154.27s Find the "showMe" Any
+    t =   154.65s Waiting 10.0s for "take" Any to exist
+    t =   155.69s     Checking `Expect predicate `existsNoRetry == 1` for object "take" Any`
+    t =   155.69s         Checking existence of `"take" Any`
+    t =   158.17s Find the "take" Any
+    t =   159.15s Find the Target Application 'com.rollcredits.game'
+    t =   160.67s Added attachment named 'gf.three lying'
+    t =   160.69s Open com.rollcredits.game
+    t =   160.69s     Launch com.rollcredits.game
+    t =   160.69s         Terminate com.rollcredits.game:30099
+2026-12-24 19:35:22.706 xcodebuild[25270:79533] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 19:35:22.711 xcodebuild[25270:79533] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   165.14s         Setting up automation session
+    t =   167.46s         Wait for com.rollcredits.game to idle
+    t =   187.05s Waiting 30.0s for "back" Any to exist
+    t =   188.10s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =   188.10s         Checking existence of `"back" Any`
+    t =   188.18s Setting device orientation to Portrait
+    t =   188.19s     Device orientation changed to Portrait
+    t =   188.40s     Interface orientation changed to Portrait
+    t =   188.56s     Wait for com.rollcredits.game to idle
+    t =   188.80s     Wait for com.apple.springboard to idle
+    t =   191.26s Find the Window (First Match)
+    t =   191.34s Waiting 10.0s for "back" Any to exist
+    t =   192.38s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =   192.38s         Checking existence of `"back" Any`
+    t =   192.41s Find the "back" Any
+    t =   192.44s Waiting 10.0s for "print" Any to exist
+    t =   193.50s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =   193.50s         Checking existence of `"print" Any`
+    t =   193.53s Find the "print" Any
+    t =   193.58s Waiting 10.0s for "reading.Voices" Any to exist
+    t =   194.63s     Checking `Expect predicate `existsNoRetry == 1` for object "reading.Voices" Any`
+    t =   194.63s         Checking existence of `"reading.Voices" Any`
+    t =   194.71s Find the "reading.Voices" Any
+    t =   194.79s Waiting 10.0s for "channel.voice" Any to exist
+    t =   195.81s     Checking `Expect predicate `existsNoRetry == 1` for object "channel.voice" Any`
+    t =   195.81s         Checking existence of `"channel.voice" Any`
+    t =   195.86s Find the "channel.voice" Any
+    t =   195.95s Find the Target Application 'com.rollcredits.game'
+    t =   196.22s Added attachment named 'sd.mix standing'
+    t =   196.23s Setting device orientation to Landscape Left
+    t =   196.23s     Device orientation changed to Landscape Left
+    t =   196.39s     Interface orientation changed to Landscape Right
+    t =   196.78s     Wait for com.rollcredits.game to idle
+    t =   197.20s     Wait for com.apple.springboard to idle
+    t =   199.48s Find the Window (First Match)
+    t =   199.52s Waiting 10.0s for "back" Any to exist
+    t =   200.55s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =   200.55s         Checking existence of `"back" Any`
+    t =   200.59s Find the "back" Any
+    t =   200.62s Waiting 10.0s for "print" Any to exist
+    t =   201.67s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =   201.67s         Checking existence of `"print" Any`
+    t =   201.71s Find the "print" Any
+    t =   201.75s Waiting 10.0s for "reading.Voices" Any to exist
+    t =   202.81s     Checking `Expect predicate `existsNoRetry == 1` for object "reading.Voices" Any`
+    t =   202.81s         Checking existence of `"reading.Voices" Any`
+    t =   202.90s Find the "reading.Voices" Any
+    t =   202.95s Waiting 10.0s for "channel.voice" Any to exist
+    t =   203.96s     Checking `Expect predicate `existsNoRetry == 1` for object "channel.voice" Any`
+    t =   203.96s         Checking existence of `"channel.voice" Any`
+    t =   207.30s Find the "channel.voice" Any
+    t =   207.41s Find the Target Application 'com.rollcredits.game'
+    t =   207.63s Added attachment named 'sd.mix lying'
+    t =   207.63s Open com.rollcredits.game
+    t =   207.63s     Launch com.rollcredits.game
+    t =   207.63s         Terminate com.rollcredits.game:30742
+2026-12-24 19:36:11.033 xcodebuild[25270:79533] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 19:36:11.034 xcodebuild[25270:79533] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   214.18s         Setting up automation session
+    t =   215.51s         Wait for com.rollcredits.game to idle
+    t =   221.81s Waiting 30.0s for "back" Any to exist
+    t =   222.88s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =   222.88s         Checking existence of `"back" Any`
+    t =   223.13s Setting device orientation to Portrait
+    t =   223.16s     Device orientation changed to Portrait
+    t =   223.32s     Interface orientation changed to Portrait
+    t =   223.91s     Wait for com.rollcredits.game to idle
+    t =   224.13s     Wait for com.apple.springboard to idle
+    t =   226.34s Find the Window (First Match)
+    t =   226.36s Waiting 10.0s for "back" Any to exist
+    t =   227.38s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =   227.39s         Checking existence of `"back" Any`
+    t =   236.69s         Capturing element debug description
+    t =   236.70s     Checking existence of `"back" Any`
+    t =   249.84s Find the "back" Any
+    t =   255.89s Waiting 10.0s for "check" Any to exist
+    t =   256.96s     Checking `Expect predicate `existsNoRetry == 1` for object "check" Any`
+    t =   256.97s         Checking existence of `"check" Any`
+    t =   265.28s Find the "check" Any
+    t =   283.98s Waiting 10.0s for "slot.d1" Any to exist
+    t =   285.05s     Checking `Expect predicate `existsNoRetry == 1` for object "slot.d1" Any`
+    t =   285.26s         Checking existence of `"slot.d1" Any`
+    t =   287.89s Find the "slot.d1" Any
+    t =   288.88s Find the Target Application 'com.rollcredits.game'
+    t =   289.65s Added attachment named 'ad.day standing'
+    t =   289.65s Setting device orientation to Landscape Left
+    t =   289.68s     Device orientation changed to Landscape Left
+    t =   290.11s     Interface orientation changed to Landscape Right
+    t =   290.92s     Wait for com.rollcredits.game to idle
+    t =   291.15s     Wait for com.apple.springboard to idle
+    t =   293.61s Find the Window (First Match)
+    t =   293.85s Waiting 10.0s for "back" Any to exist
+    t =   294.88s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =   294.88s         Checking existence of `"back" Any`
+    t =   295.08s Find the "back" Any
+    t =   295.15s Waiting 10.0s for "check" Any to exist
+    t =   296.17s     Checking `Expect predicate `existsNoRetry == 1` for object "check" Any`
+    t =   296.17s         Checking existence of `"check" Any`
+    t =   296.30s Find the "check" Any
+    t =   296.39s Waiting 10.0s for "slot.d1" Any to exist
+    t =   297.44s     Checking `Expect predicate `existsNoRetry == 1` for object "slot.d1" Any`
+    t =   297.44s         Checking existence of `"slot.d1" Any`
+    t =   297.48s Find the "slot.d1" Any
+    t =   297.56s Find the Target Application 'com.rollcredits.game'
+    t =   297.86s Added attachment named 'ad.day lying'
+    t =   297.87s Open com.rollcredits.game
+    t =   297.87s     Launch com.rollcredits.game
+    t =   297.87s         Terminate com.rollcredits.game:32455
+2026-12-24 19:37:38.472 xcodebuild[25270:79533] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 19:37:38.473 xcodebuild[25270:79533] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   303.56s         Setting up automation session
+    t =   306.43s         Wait for com.rollcredits.game to idle
+    t =   316.25s Waiting 30.0s for "back" Any to exist
+    t =   317.31s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =   317.31s         Checking existence of `"back" Any`
+    t =   318.33s Setting device orientation to Portrait
+    t =   318.37s     Device orientation changed to Portrait
+    t =   318.59s     Interface orientation changed to Portrait
+    t =   318.89s     Wait for com.rollcredits.game to idle
+    t =   319.27s     Wait for com.apple.springboard to idle
+    t =   321.63s Find the Window (First Match)
+    t =   334.17s Waiting 10.0s for "back" Any to exist
+    t =   335.20s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =   335.20s         Checking existence of `"back" Any`
+    t =   336.24s Find the "back" Any
+    t =   337.78s Waiting 10.0s for "cue" Any to exist
+    t =   338.87s     Checking `Expect predicate `existsNoRetry == 1` for object "cue" Any`
+    t =   338.87s         Checking existence of `"cue" Any`
+    t =   340.89s Find the "cue" Any
+    t =   342.01s Find the Target Application 'com.rollcredits.game'
+    t =   342.86s Added attachment named 'ac.clap standing'
+    t =   342.86s Setting device orientation to Landscape Left
+    t =   342.87s     Device orientation changed to Landscape Left
+    t =   343.33s     Interface orientation changed to Landscape Right
+    t =   343.38s     Wait for com.rollcredits.game to idle
+    t =   343.74s     Wait for com.apple.springboard to idle
+    t =   346.40s Find the Window (First Match)
+    t =   346.68s Waiting 10.0s for "back" Any to exist
+    t =   347.73s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =   347.73s         Checking existence of `"back" Any`
+    t =   347.90s Find the "back" Any
+    t =   348.05s Waiting 10.0s for "cue" Any to exist
+    t =   349.10s     Checking `Expect predicate `existsNoRetry == 1` for object "cue" Any`
+    t =   349.10s         Checking existence of `"cue" Any`
+    t =   349.36s Find the "cue" Any
+    t =   349.48s Find the Target Application 'com.rollcredits.game'
+    t =   350.03s Added attachment named 'ac.clap lying'
+    t =   350.04s Setting device orientation to Portrait
+    t =   350.05s     Device orientation changed to Portrait
+    t =   350.31s     Interface orientation changed to Portrait
+    t =   350.58s     Wait for com.rollcredits.game to idle
+    t =   351.03s     Wait for com.apple.springboard to idle
+    t =   351.46s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryStationFitsBothWays]' passed (356.755 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFilmBuilderToPremiere]' started.
+    t =     0.00s Start Test at 2026-12-24 19:38:35.406
+    t =     0.19s Set Up
+    t =     0.19s Open com.rollcredits.game
+    t =     0.19s     Launch com.rollcredits.game
+    t =     0.19s         Terminate com.rollcredits.game:33278
+2026-12-24 19:38:39.614 xcodebuild[25270:79533] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 19:38:39.620 xcodebuild[25270:79533] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     4.83s         Setting up automation session
+    t =     6.95s         Wait for com.rollcredits.game to idle
+    t =    15.48s Waiting 30.0s for "job.casting" Any to exist
+    t =    16.52s     Checking `Expect predicate `existsNoRetry == 1` for object "job.casting" Any`
+    t =    16.52s         Checking existence of `"job.casting" Any`
+    t =    16.64s Find the Target Application 'com.rollcredits.game'
+    t =    16.99s Added attachment named 'Production board'
+    t =    16.99s Waiting 20.0s for "job.casting" Any to exist
+    t =    18.05s     Checking `Expect predicate `existsNoRetry == 1` for object "job.casting" Any`
+    t =    18.05s         Checking existence of `"job.casting" Any`
+    t =    18.13s Tap "job.casting" Any
+    t =    18.13s     Wait for com.rollcredits.game to idle
+    t =    18.14s     Find the "job.casting" Any
+    t =    18.20s     Check for interrupting elements affecting "job.casting" Button
+    t =    18.28s         Wait for com.apple.springboard to idle
+    t =    18.51s     Synthesize event
+    t =    19.17s     Wait for com.rollcredits.game to idle
+    t =    22.90s Waiting 40.0s for "cast.ruth" Any to exist
+    t =    23.93s     Checking `Expect predicate `existsNoRetry == 1` for object "cast.ruth" Any`
+    t =    23.93s         Checking existence of `"cast.ruth" Any`
+    t =    24.20s Tap "cast.ruth" Any
+    t =    24.20s     Wait for com.rollcredits.game to idle
+    t =    24.21s     Find the "cast.ruth" Any
+    t =    24.41s     Check for interrupting elements affecting "cast.ruth" Button
+    t =    24.50s         Wait for com.apple.springboard to idle
+    t =    24.59s     Synthesize event
+    t =    24.97s     Wait for com.rollcredits.game to idle
+    t =    24.98s Find the Target Application 'com.rollcredits.game'
+    t =    25.51s Added attachment named 'Casting'
+    t =    25.51s Waiting 20.0s for "jobDone" Any to exist
+    t =    26.54s     Checking `Expect predicate `existsNoRetry == 1` for object "jobDone" Any`
+    t =    26.54s         Checking existence of `"jobDone" Any`
+    t =    26.60s Tap "jobDone" Any
+    t =    26.60s     Wait for com.rollcredits.game to idle
+    t =    26.61s     Find the "jobDone" Any
+    t =    26.67s     Check for interrupting elements affecting "jobDone" Button
+    t =    26.74s         Wait for com.apple.springboard to idle
+    t =    26.81s     Synthesize event
+    t =    27.13s     Wait for com.rollcredits.game to idle
+    t =    27.18s Waiting 10.0s for "job.casting" Any to exist
+    t =    28.26s     Checking `Expect predicate `existsNoRetry == 1` for object "job.casting" Any`
+    t =    28.26s         Checking existence of `"job.casting" Any`
+    t =    30.57s Find the "job.casting" Any
+    t =    30.69s Find the "job.casting" Any
+    t =    30.79s Waiting 20.0s for "premiere" Any to exist
+    t =    31.85s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    31.85s         Checking existence of `"premiere" Any`
+    t =    32.00s Tap "premiere" Any
+    t =    32.00s     Wait for com.rollcredits.game to idle
+    t =    32.00s     Find the "premiere" Any
+    t =    32.11s     Check for interrupting elements affecting "premiere" Button
+    t =    32.21s         Wait for com.apple.springboard to idle
+    t =    32.37s     Synthesize event
+    t =    32.71s     Wait for com.rollcredits.game to idle
+    t =    32.88s Waiting 300.0s for "screen" Any to exist
+    t =    33.92s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    33.92s         Checking existence of `"screen" Any`
+    t =    33.99s         Capturing element debug description
+    t =    34.96s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    34.96s         Checking existence of `"screen" Any`
+    t =    35.33s         Capturing element debug description
+    t =    35.89s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    35.89s         Checking existence of `"screen" Any`
+    t =    36.04s         Capturing element debug description
+    t =    36.90s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    36.90s         Checking existence of `"screen" Any`
+    t =    38.37s         Capturing element debug description
+    t =    38.89s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    38.89s         Checking existence of `"screen" Any`
+    t =    40.73s         Capturing element debug description
+    t =    40.94s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    40.94s         Checking existence of `"screen" Any`
+    t =    52.48s Find the Target Application 'com.rollcredits.game'
+    t =    56.37s Added attachment named 'The film'
+    t =    56.38s Tap "screen" Any
+    t =    56.38s     Wait for com.rollcredits.game to idle
+    t =    56.63s     Find the "screen" Any
+    t =    58.06s     Check for interrupting elements affecting "screen" Button
+    t =    58.30s         Wait for com.apple.springboard to idle
+    t =    58.78s     Synthesize event
+    t =    59.31s     Wait for com.rollcredits.game to idle
+    t =    59.36s Waiting 20.0s for "toReviews" Any to exist
+    t =    60.44s     Checking `Expect predicate `existsNoRetry == 1` for object "toReviews" Any`
+    t =    60.44s         Checking existence of `"toReviews" Any`
+    t =    61.23s Tap "toReviews" Any
+    t =    61.23s     Wait for com.rollcredits.game to idle
+    t =    61.27s     Find the "toReviews" Any
+    t =    61.66s     Check for interrupting elements affecting "toReviews" Button
+    t =    61.92s         Wait for com.apple.springboard to idle
+    t =    62.40s     Synthesize event
+    t =    62.88s     Wait for com.rollcredits.game to idle
+    t =    63.08s Waiting 120.0s for "reviews" Any to exist
+    t =    64.14s     Checking `Expect predicate `existsNoRetry == 1` for object "reviews" Any`
+    t =    64.14s         Checking existence of `"reviews" Any`
+    t =    64.25s Find the Target Application 'com.rollcredits.game'
+    t =    64.55s Added attachment named 'Reviews'
+    t =    64.55s Checking existence of `"export" Any`
+    t =    64.86s Find the "export" Any
+    t =    65.05s Checking existence of `"export" Button`
+    t =    65.24s Find the "export" Button
+    t =    65.41s Checking existence of `"export" Button`
+    t =    65.59s Find the "export" Button
+    t =    65.74s Checking existence of `"export" Button`
+    t =    65.86s Find the "export" Button
+    t =    66.01s Checking existence of `"export" Button`
+    t =    66.12s Find the "export" Button
+    t =    66.38s Checking existence of `"export" Button`
+    t =    66.59s Find the "export" Button
+    t =    66.76s Tap "export" Button
+    t =    66.76s     Wait for com.rollcredits.game to idle
+    t =    66.77s     Find the "export" Button
+    t =    66.92s     Check for interrupting elements affecting "export" Button
+    t =    66.97s         Wait for com.apple.springboard to idle
+    t =    67.04s     Synthesize event
+    t =    67.37s     Wait for com.rollcredits.game to idle
+    t =    67.60s Waiting 420.0s for "exported" Any to exist
+    t =    68.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    68.66s         Checking existence of `"exported" Any`
+    t =    69.59s         Capturing element debug description
+    t =    69.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    69.68s         Checking existence of `"exported" Any`
+    t =    70.18s         Capturing element debug description
+    t =    70.69s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    70.69s         Checking existence of `"exported" Any`
+    t =    71.24s         Capturing element debug description
+    t =    71.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    71.66s         Checking existence of `"exported" Any`
+    t =    72.16s         Capturing element debug description
+    t =    72.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    72.68s         Checking existence of `"exported" Any`
+    t =    73.13s         Capturing element debug description
+    t =    73.66s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    73.66s         Checking existence of `"exported" Any`
+    t =    74.26s         Capturing element debug description
+    t =    74.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    74.69s         Checking existence of `"exported" Any`
+    t =    75.30s         Capturing element debug description
+    t =    75.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    75.61s         Checking existence of `"exported" Any`
+    t =    76.30s         Capturing element debug description
+    t =    76.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    76.60s         Checking existence of `"exported" Any`
+    t =    77.30s         Capturing element debug description
+    t =    77.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    77.61s         Checking existence of `"exported" Any`
+    t =    78.24s         Capturing element debug description
+    t =    78.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    78.66s         Checking existence of `"exported" Any`
+    t =    79.23s         Capturing element debug description
+    t =    79.64s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    79.64s         Checking existence of `"exported" Any`
+    t =    80.46s         Capturing element debug description
+    t =    80.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    80.66s         Checking existence of `"exported" Any`
+    t =    81.47s         Capturing element debug description
+    t =    81.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    81.68s         Checking existence of `"exported" Any`
+    t =    82.48s         Capturing element debug description
+    t =    82.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    82.67s         Checking existence of `"exported" Any`
+    t =    83.38s         Capturing element debug description
+    t =    83.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    83.68s         Checking existence of `"exported" Any`
+    t =    84.47s         Capturing element debug description
+    t =    84.66s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    84.66s         Checking existence of `"exported" Any`
+    t =    86.26s         Capturing element debug description
+    t =    86.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    86.68s         Checking existence of `"exported" Any`
+    t =    87.37s         Capturing element debug description
+    t =    87.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    87.68s         Checking existence of `"exported" Any`
+    t =    88.38s         Capturing element debug description
+    t =    88.66s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    88.66s         Checking existence of `"exported" Any`
+    t =    89.28s         Capturing element debug description
+    t =    89.70s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    89.70s         Checking existence of `"exported" Any`
+    t =    90.12s         Capturing element debug description
+    t =    90.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    90.66s         Checking existence of `"exported" Any`
+    t =    91.09s         Capturing element debug description
+    t =    91.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    91.61s         Checking existence of `"exported" Any`
+    t =    92.06s         Capturing element debug description
+    t =    92.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    92.68s         Checking existence of `"exported" Any`
+    t =    93.18s         Capturing element debug description
+    t =    93.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    93.60s         Checking existence of `"exported" Any`
+    t =    93.99s         Capturing element debug description
+    t =    94.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    94.61s         Checking existence of `"exported" Any`
+    t =    94.96s         Capturing element debug description
+    t =    95.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    95.67s         Checking existence of `"exported" Any`
+    t =    96.08s         Capturing element debug description
+    t =    96.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    96.68s         Checking existence of `"exported" Any`
+    t =    97.01s         Capturing element debug description
+    t =    97.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    97.61s         Checking existence of `"exported" Any`
+    t =    97.89s         Capturing element debug description
+    t =    98.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    98.63s         Checking existence of `"exported" Any`
+    t =    99.34s         Capturing element debug description
+    t =    99.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    99.63s         Checking existence of `"exported" Any`
+    t =   100.13s         Capturing element debug description
+    t =   100.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   100.61s         Checking existence of `"exported" Any`
+    t =   101.23s         Capturing element debug description
+    t =   101.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   101.64s         Checking existence of `"exported" Any`
+    t =   102.34s         Capturing element debug description
+    t =   102.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   102.66s         Checking existence of `"exported" Any`
+    t =   103.50s         Capturing element debug description
+    t =   103.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   103.61s         Checking existence of `"exported" Any`
+    t =   104.44s         Capturing element debug description
+    t =   104.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   104.63s         Checking existence of `"exported" Any`
+    t =   105.31s         Capturing element debug description
+    t =   105.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   105.61s         Checking existence of `"exported" Any`
+    t =   105.91s         Capturing element debug description
+    t =   106.64s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   106.64s         Checking existence of `"exported" Any`
+    t =   107.29s         Capturing element debug description
+    t =   107.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   107.61s         Checking existence of `"exported" Any`
+    t =   107.89s         Capturing element debug description
+    t =   108.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   108.60s         Checking existence of `"exported" Any`
+    t =   108.90s         Capturing element debug description
+    t =   109.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   109.65s         Checking existence of `"exported" Any`
+    t =   110.08s         Capturing element debug description
+    t =   110.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   110.61s         Checking existence of `"exported" Any`
+    t =   110.88s         Capturing element debug description
+    t =   111.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   111.61s         Checking existence of `"exported" Any`
+    t =   111.94s         Capturing element debug description
+    t =   112.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   112.68s         Checking existence of `"exported" Any`
+    t =   112.99s         Capturing element debug description
+    t =   113.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   113.61s         Checking existence of `"exported" Any`
+    t =   113.98s         Capturing element debug description
+    t =   114.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   114.61s         Checking existence of `"exported" Any`
+    t =   115.86s         Capturing element debug description
+    t =   116.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   116.68s         Checking existence of `"exported" Any`
+    t =   118.05s         Capturing element debug description
+    t =   118.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   118.67s         Checking existence of `"exported" Any`
+    t =   119.66s         Capturing element debug description
+    t =   120.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   120.68s         Checking existence of `"exported" Any`
+    t =   121.46s         Capturing element debug description
+    t =   121.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   121.65s         Checking existence of `"exported" Any`
+    t =   122.77s         Capturing element debug description
+    t =   123.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   123.61s         Checking existence of `"exported" Any`
+    t =   124.43s         Capturing element debug description
+    t =   124.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   124.64s         Checking existence of `"exported" Any`
+    t =   125.06s         Capturing element debug description
+    t =   125.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   125.68s         Checking existence of `"exported" Any`
+    t =   125.97s         Capturing element debug description
+    t =   126.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   126.61s         Checking existence of `"exported" Any`
+    t =   126.90s         Capturing element debug description
+    t =   127.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   127.60s         Checking existence of `"exported" Any`
+    t =   127.87s         Capturing element debug description
+    t =   128.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   128.61s         Checking existence of `"exported" Any`
+    t =   128.89s         Capturing element debug description
+    t =   129.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   129.60s         Checking existence of `"exported" Any`
+    t =   129.88s         Capturing element debug description
+    t =   130.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   130.61s         Checking existence of `"exported" Any`
+    t =   130.89s         Capturing element debug description
+    t =   131.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   131.64s         Checking existence of `"exported" Any`
+    t =   132.01s         Capturing element debug description
+    t =   132.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   132.61s         Checking existence of `"exported" Any`
+    t =   132.88s         Capturing element debug description
+    t =   133.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   133.61s         Checking existence of `"exported" Any`
+    t =   133.87s         Capturing element debug description
+    t =   134.69s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   134.69s         Checking existence of `"exported" Any`
+    t =   135.18s         Capturing element debug description
+    t =   135.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   135.61s         Checking existence of `"exported" Any`
+    t =   136.21s         Capturing element debug description
+    t =   136.62s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   136.62s         Checking existence of `"exported" Any`
+    t =   137.10s         Capturing element debug description
+    t =   137.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   137.62s         Checking existence of `"exported" Any`
+    t =   138.15s         Capturing element debug description
+    t =   138.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   138.68s         Checking existence of `"exported" Any`
+    t =   139.18s         Capturing element debug description
+    t =   139.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   139.61s         Checking existence of `"exported" Any`
+    t =   140.60s         Capturing element debug description
+    t =   140.69s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   140.69s         Checking existence of `"exported" Any`
+    t =   141.69s         Capturing element debug description
+    t =   142.64s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   142.64s         Checking existence of `"exported" Any`
+    t =   143.20s         Capturing element debug description
+    t =   143.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   143.60s         Checking existence of `"exported" Any`
+    t =   145.63s         Capturing element debug description
+    t =   146.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   146.68s         Checking existence of `"exported" Any`
+    t =   147.26s         Capturing element debug description
+    t =   147.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   147.67s         Checking existence of `"exported" Any`
+    t =   148.60s         Capturing element debug description
+    t =   148.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   148.67s         Checking existence of `"exported" Any`
+    t =   149.34s         Capturing element debug description
+    t =   149.64s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   149.64s         Checking existence of `"exported" Any`
+    t =   150.20s         Capturing element debug description
+    t =   150.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   150.61s         Checking existence of `"exported" Any`
+    t =   151.23s         Capturing element debug description
+    t =   151.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   151.63s         Checking existence of `"exported" Any`
+    t =   152.57s         Capturing element debug description
+    t =   152.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   152.67s         Checking existence of `"exported" Any`
+    t =   153.90s         Capturing element debug description
+    t =   154.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   154.61s         Checking existence of `"exported" Any`
+    t =   155.66s         Capturing element debug description
+    t =   156.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   156.61s         Checking existence of `"exported" Any`
+    t =   158.13s         Capturing element debug description
+    t =   158.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   158.63s         Checking existence of `"exported" Any`
+    t =   159.63s         Capturing element debug description
+    t =   160.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   160.67s         Checking existence of `"exported" Any`
+    t =   162.02s         Capturing element debug description
+    t =   162.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   162.65s         Checking existence of `"exported" Any`
+    t =   163.40s         Capturing element debug description
+    t =   163.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   163.61s         Checking existence of `"exported" Any`
+    t =   164.33s         Capturing element debug description
+    t =   164.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   164.65s         Checking existence of `"exported" Any`
+    t =   165.28s         Capturing element debug description
+    t =   165.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   165.68s         Checking existence of `"exported" Any`
+    t =   166.83s         Capturing element debug description
+    t =   167.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   167.68s         Checking existence of `"exported" Any`
+    t =   168.55s         Capturing element debug description
+    t =   168.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   168.66s         Checking existence of `"exported" Any`
+    t =   169.31s         Capturing element debug description
+    t =   169.62s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   169.62s         Checking existence of `"exported" Any`
+    t =   170.23s         Capturing element debug description
+    t =   170.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   170.68s         Checking existence of `"exported" Any`
+    t =   171.17s         Capturing element debug description
+    t =   171.69s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   171.69s         Checking existence of `"exported" Any`
+    t =   172.05s         Capturing element debug description
+    t =   172.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   172.68s         Checking existence of `"exported" Any`
+    t =   173.05s         Capturing element debug description
+    t =   173.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   173.67s         Checking existence of `"exported" Any`
+    t =   174.15s         Capturing element debug description
+    t =   174.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   174.66s         Checking existence of `"exported" Any`
+    t =   175.25s         Capturing element debug description
+    t =   175.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   175.65s         Checking existence of `"exported" Any`
+    t =   176.24s         Capturing element debug description
+    t =   176.66s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   176.66s         Checking existence of `"exported" Any`
+    t =   177.50s         Capturing element debug description
+    t =   177.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   177.61s         Checking existence of `"exported" Any`
+    t =   178.44s         Capturing element debug description
+    t =   178.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   178.61s         Checking existence of `"exported" Any`
+    t =   179.31s         Capturing element debug description
+    t =   179.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   179.61s         Checking existence of `"exported" Any`
+    t =   180.20s         Capturing element debug description
+    t =   180.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   180.66s         Checking existence of `"exported" Any`
+    t =   181.69s         Capturing element debug description
+    t =   182.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   182.61s         Checking existence of `"exported" Any`
+    t =   183.12s         Capturing element debug description
+    t =   183.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   183.64s         Checking existence of `"exported" Any`
+    t =   184.31s         Capturing element debug description
+    t =   184.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   184.61s         Checking existence of `"exported" Any`
+    t =   185.09s         Capturing element debug description
+    t =   185.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   185.62s         Checking existence of `"exported" Any`
+    t =   186.38s         Capturing element debug description
+    t =   186.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   186.67s         Checking existence of `"exported" Any`
+    t =   187.52s         Capturing element debug description
+    t =   187.62s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   187.62s         Checking existence of `"exported" Any`
+    t =   188.30s         Capturing element debug description
+    t =   188.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   188.61s         Checking existence of `"exported" Any`
+    t =   188.97s         Capturing element debug description
+    t =   189.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   189.61s         Checking existence of `"exported" Any`
+    t =   190.00s         Capturing element debug description
+    t =   190.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   190.61s         Checking existence of `"exported" Any`
+    t =   190.94s         Capturing element debug description
+    t =   191.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   191.66s         Checking existence of `"exported" Any`
+    t =   192.15s         Capturing element debug description
+    t =   192.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   192.68s         Checking existence of `"exported" Any`
+    t =   193.17s         Capturing element debug description
+    t =   193.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   193.60s         Checking existence of `"exported" Any`
+    t =   194.63s         Capturing element debug description
+    t =   195.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   195.68s         Checking existence of `"exported" Any`
+    t =   196.41s         Capturing element debug description
+    t =   196.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   196.61s         Checking existence of `"exported" Any`
+    t =   196.93s         Capturing element debug description
+    t =   197.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   197.65s         Checking existence of `"exported" Any`
+    t =   198.27s         Capturing element debug description
+    t =   198.69s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   198.69s         Checking existence of `"exported" Any`
+    t =   199.12s         Capturing element debug description
+    t =   199.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   199.65s         Checking existence of `"exported" Any`
+    t =   199.92s         Capturing element debug description
+    t =   200.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   200.66s         Checking existence of `"exported" Any`
+    t =   200.99s         Capturing element debug description
+    t =   201.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   201.61s         Checking existence of `"exported" Any`
+    t =   202.03s         Capturing element debug description
+    t =   202.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   202.65s         Checking existence of `"exported" Any`
+    t =   203.19s         Capturing element debug description
+    t =   203.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   203.61s         Checking existence of `"exported" Any`
+    t =   203.96s         Capturing element debug description
+    t =   204.69s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   204.69s         Checking existence of `"exported" Any`
+    t =   205.29s         Capturing element debug description
+    t =   205.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   205.61s         Checking existence of `"exported" Any`
+    t =   206.10s         Capturing element debug description
+    t =   206.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   206.61s         Checking existence of `"exported" Any`
+    t =   206.93s         Capturing element debug description
+    t =   207.73s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   207.75s         Checking existence of `"exported" Any`
+    t =   208.43s         Capturing element debug description
+    t =   208.64s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   208.64s         Checking existence of `"exported" Any`
+    t =   209.08s         Capturing element debug description
+    t =   209.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   209.61s         Checking existence of `"exported" Any`
+    t =   209.95s         Capturing element debug description
+    t =   210.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   210.68s         Checking existence of `"exported" Any`
+    t =   210.95s         Capturing element debug description
+    t =   211.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   211.68s         Checking existence of `"exported" Any`
+    t =   212.05s         Capturing element debug description
+    t =   212.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   212.67s         Checking existence of `"exported" Any`
+    t =   213.20s         Capturing element debug description
+    t =   213.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   213.61s         Checking existence of `"exported" Any`
+    t =   214.08s         Capturing element debug description
+    t =   214.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   214.61s         Checking existence of `"exported" Any`
+    t =   215.12s         Capturing element debug description
+    t =   215.64s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   215.64s         Checking existence of `"exported" Any`
+    t =   215.87s         Capturing element debug description
+    t =   216.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   216.61s         Checking existence of `"exported" Any`
+    t =   217.09s         Capturing element debug description
+    t =   217.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   217.60s         Checking existence of `"exported" Any`
+    t =   218.31s         Capturing element debug description
+    t =   218.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   218.62s         Checking existence of `"exported" Any`
+    t =   218.93s         Capturing element debug description
+    t =   219.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   219.67s         Checking existence of `"exported" Any`
+    t =   219.97s         Capturing element debug description
+    t =   220.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   220.68s         Checking existence of `"exported" Any`
+    t =   220.91s         Capturing element debug description
+    t =   221.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   221.63s         Checking existence of `"exported" Any`
+    t =   222.09s         Capturing element debug description
+    t =   222.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   222.61s         Checking existence of `"exported" Any`
+    t =   222.89s         Capturing element debug description
+    t =   223.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   223.61s         Checking existence of `"exported" Any`
+    t =   224.52s         Capturing element debug description
+    t =   224.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   224.61s         Checking existence of `"exported" Any`
+    t =   225.56s         Capturing element debug description
+    t =   225.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   225.65s         Checking existence of `"exported" Any`
+    t =   225.91s         Capturing element debug description
+    t =   226.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   226.63s         Checking existence of `"exported" Any`
+    t =   227.13s         Capturing element debug description
+    t =   227.64s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   227.64s         Checking existence of `"exported" Any`
+    t =   229.59s         Capturing element debug description
+    t =   229.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   229.68s         Checking existence of `"exported" Any`
+    t =   230.31s         Capturing element debug description
+    t =   230.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   230.61s         Checking existence of `"exported" Any`
+    t =   231.37s         Capturing element debug description
+    t =   231.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   231.66s         Checking existence of `"exported" Any`
+    t =   232.39s         Capturing element debug description
+    t =   232.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   232.67s         Checking existence of `"exported" Any`
+    t =   233.13s         Capturing element debug description
+    t =   233.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   233.63s         Checking existence of `"exported" Any`
+    t =   234.13s         Capturing element debug description
+    t =   234.64s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   234.64s         Checking existence of `"exported" Any`
+    t =   235.26s         Capturing element debug description
+    t =   235.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   235.68s         Checking existence of `"exported" Any`
+    t =   236.74s         Capturing element debug description
+    t =   237.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   237.68s         Checking existence of `"exported" Any`
+    t =   238.07s         Capturing element debug description
+    t =   238.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   238.63s         Checking existence of `"exported" Any`
+    t =   238.91s         Capturing element debug description
+    t =   239.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   239.60s         Checking existence of `"exported" Any`
+    t =   240.02s         Capturing element debug description
+    t =   240.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   240.63s         Checking existence of `"exported" Any`
+    t =   240.99s         Capturing element debug description
+    t =   241.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   241.60s         Checking existence of `"exported" Any`
+    t =   241.99s         Capturing element debug description
+    t =   242.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   242.61s         Checking existence of `"exported" Any`
+    t =   243.23s         Capturing element debug description
+    t =   243.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   243.61s         Checking existence of `"exported" Any`
+    t =   243.88s         Capturing element debug description
+    t =   244.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   244.61s         Checking existence of `"exported" Any`
+    t =   245.01s         Capturing element debug description
+    t =   245.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   245.68s         Checking existence of `"exported" Any`
+    t =   246.35s         Capturing element debug description
+    t =   246.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   246.65s         Checking existence of `"exported" Any`
+    t =   247.08s         Capturing element debug description
+    t =   247.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   247.60s         Checking existence of `"exported" Any`
+    t =   249.89s         Capturing element debug description
+    t =   250.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   250.61s         Checking existence of `"exported" Any`
+    t =   251.18s         Capturing element debug description
+    t =   251.69s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   251.69s         Checking existence of `"exported" Any`
+    t =   252.22s         Capturing element debug description
+    t =   252.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   252.61s         Checking existence of `"exported" Any`
+    t =   252.95s         Capturing element debug description
+    t =   253.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   253.68s         Checking existence of `"exported" Any`
+    t =   254.28s         Capturing element debug description
+    t =   254.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   254.61s         Checking existence of `"exported" Any`
+    t =   254.94s         Capturing element debug description
+    t =   255.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   255.68s         Checking existence of `"exported" Any`
+    t =   255.99s         Capturing element debug description
+    t =   256.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   256.61s         Checking existence of `"exported" Any`
+    t =   256.89s         Capturing element debug description
+    t =   257.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   257.61s         Checking existence of `"exported" Any`
+    t =   257.85s         Capturing element debug description
+    t =   258.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   258.61s         Checking existence of `"exported" Any`
+    t =   258.97s         Capturing element debug description
+    t =   259.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   259.61s         Checking existence of `"exported" Any`
+    t =   260.01s         Capturing element debug description
+    t =   260.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   260.65s         Checking existence of `"exported" Any`
+    t =   261.12s         Capturing element debug description
+    t =   261.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   261.63s         Checking existence of `"exported" Any`
+    t =   262.01s         Capturing element debug description
+    t =   262.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   262.61s         Checking existence of `"exported" Any`
+    t =   262.97s         Capturing element debug description
+    t =   263.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   263.61s         Checking existence of `"exported" Any`
+    t =   264.08s         Capturing element debug description
+    t =   264.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   264.61s         Checking existence of `"exported" Any`
+    t =   265.02s         Capturing element debug description
+    t =   265.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   265.65s         Checking existence of `"exported" Any`
+    t =   266.15s         Capturing element debug description
+    t =   266.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   266.66s         Checking existence of `"exported" Any`
+    t =   267.33s         Capturing element debug description
+    t =   267.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   267.63s         Checking existence of `"exported" Any`
+    t =   268.45s         Capturing element debug description
+    t =   268.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   268.63s         Checking existence of `"exported" Any`
+    t =   269.05s         Capturing element debug description
+    t =   269.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   269.67s         Checking existence of `"exported" Any`
+    t =   270.14s         Capturing element debug description
+    t =   270.70s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   270.70s         Checking existence of `"exported" Any`
+    t =   273.16s         Capturing element debug description
+    t =   273.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   273.68s         Checking existence of `"exported" Any`
+    t =   274.58s         Capturing element debug description
+    t =   274.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   274.68s         Checking existence of `"exported" Any`
+    t =   275.30s         Capturing element debug description
+    t =   275.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   275.61s         Checking existence of `"exported" Any`
+    t =   276.25s         Capturing element debug description
+    t =   276.66s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   276.66s         Checking existence of `"exported" Any`
+    t =   277.18s         Capturing element debug description
+    t =   277.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   277.61s         Checking existence of `"exported" Any`
+    t =   277.98s         Capturing element debug description
+    t =   278.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   278.60s         Checking existence of `"exported" Any`
+    t =   278.92s         Capturing element debug description
+    t =   279.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   279.65s         Checking existence of `"exported" Any`
+    t =   280.02s         Capturing element debug description
+    t =   280.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   280.64s         Checking existence of `"exported" Any`
+    t =   281.06s         Capturing element debug description
+    t =   281.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   281.60s         Checking existence of `"exported" Any`
+    t =   282.22s         Capturing element debug description
+    t =   282.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   282.61s         Checking existence of `"exported" Any`
+    t =   282.93s         Capturing element debug description
+    t =   283.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   283.66s         Checking existence of `"exported" Any`
+    t =   284.12s         Capturing element debug description
+    t =   284.64s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   284.64s         Checking existence of `"exported" Any`
+    t =   285.02s         Capturing element debug description
+    t =   285.64s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   285.64s         Checking existence of `"exported" Any`
+    t =   285.96s         Capturing element debug description
+    t =   286.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   286.68s         Checking existence of `"exported" Any`
+    t =   287.10s         Capturing element debug description
+    t =   287.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   287.60s         Checking existence of `"exported" Any`
+    t =   287.99s         Capturing element debug description
+    t =   288.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   288.60s         Checking existence of `"exported" Any`
+    t =   289.46s         Capturing element debug description
+    t =   289.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   289.65s         Checking existence of `"exported" Any`
+    t =   290.04s         Capturing element debug description
+    t =   290.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   290.67s         Checking existence of `"exported" Any`
+    t =   291.08s         Capturing element debug description
+    t =   291.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   291.61s         Checking existence of `"exported" Any`
+    t =   292.11s         Capturing element debug description
+    t =   292.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   292.61s         Checking existence of `"exported" Any`
+    t =   292.98s         Capturing element debug description
+    t =   293.62s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   293.62s         Checking existence of `"exported" Any`
+    t =   293.99s         Capturing element debug description
+    t =   294.64s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   294.64s         Checking existence of `"exported" Any`
+    t =   295.84s         Capturing element debug description
+    t =   296.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   296.65s         Checking existence of `"exported" Any`
+    t =   296.95s         Capturing element debug description
+    t =   297.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   297.68s         Checking existence of `"exported" Any`
+    t =   298.23s         Capturing element debug description
+    t =   298.64s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   298.64s         Checking existence of `"exported" Any`
+    t =   299.00s         Capturing element debug description
+    t =   299.64s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   299.64s         Checking existence of `"exported" Any`
+    t =   300.15s         Capturing element debug description
+    t =   300.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   300.68s         Checking existence of `"exported" Any`
+    t =   301.35s         Capturing element debug description
+    t =   301.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   301.65s         Checking existence of `"exported" Any`
+    t =   302.01s         Capturing element debug description
+    t =   302.64s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   302.65s         Checking existence of `"exported" Any`
+    t =   303.14s         Capturing element debug description
+    t =   303.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   303.65s         Checking existence of `"exported" Any`
+    t =   304.21s         Capturing element debug description
+    t =   304.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   304.61s         Checking existence of `"exported" Any`
+    t =   305.23s         Capturing element debug description
+    t =   305.64s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   305.64s         Checking existence of `"exported" Any`
+    t =   306.15s         Capturing element debug description
+    t =   306.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   306.68s         Checking existence of `"exported" Any`
+    t =   307.15s         Capturing element debug description
+    t =   307.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   307.68s         Checking existence of `"exported" Any`
+    t =   308.18s         Capturing element debug description
+    t =   308.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   308.68s         Checking existence of `"exported" Any`
+    t =   309.22s         Capturing element debug description
+    t =   309.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   309.60s         Checking existence of `"exported" Any`
+    t =   309.93s         Capturing element debug description
+    t =   310.66s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   310.66s         Checking existence of `"exported" Any`
+    t =   311.35s         Capturing element debug description
+    t =   311.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   311.65s         Checking existence of `"exported" Any`
+    t =   312.03s         Capturing element debug description
+    t =   312.64s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   312.64s         Checking existence of `"exported" Any`
+    t =   312.90s         Capturing element debug description
+    t =   313.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   313.63s         Checking existence of `"exported" Any`
+    t =   314.08s         Capturing element debug description
+    t =   314.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   314.61s         Checking existence of `"exported" Any`
+    t =   314.96s         Capturing element debug description
+    t =   315.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   315.67s         Checking existence of `"exported" Any`
+    t =   315.97s         Capturing element debug description
+    t =   316.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   316.60s         Checking existence of `"exported" Any`
+    t =   316.88s         Capturing element debug description
+    t =   317.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   317.61s         Checking existence of `"exported" Any`
+    t =   318.06s         Capturing element debug description
+    t =   318.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   318.61s         Checking existence of `"exported" Any`
+    t =   319.15s         Capturing element debug description
+    t =   319.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   319.65s         Checking existence of `"exported" Any`
+    t =   320.08s         Capturing element debug description
+    t =   320.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   320.61s         Checking existence of `"exported" Any`
+    t =   321.01s         Capturing element debug description
+    t =   321.62s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   321.62s         Checking existence of `"exported" Any`
+    t =   321.99s         Capturing element debug description
+    t =   322.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   322.60s         Checking existence of `"exported" Any`
+    t =   322.87s         Capturing element debug description
+    t =   323.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   323.68s         Checking existence of `"exported" Any`
+    t =   324.16s         Capturing element debug description
+    t =   324.69s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   324.69s         Checking existence of `"exported" Any`
+    t =   324.97s         Capturing element debug description
+    t =   325.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   325.61s         Checking existence of `"exported" Any`
+    t =   325.92s         Capturing element debug description
+    t =   326.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   326.65s         Checking existence of `"exported" Any`
+    t =   326.94s         Capturing element debug description
+    t =   327.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   327.68s         Checking existence of `"exported" Any`
+    t =   327.99s         Capturing element debug description
+    t =   328.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   328.61s         Checking existence of `"exported" Any`
+    t =   328.90s         Capturing element debug description
+    t =   329.64s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   329.64s         Checking existence of `"exported" Any`
+    t =   329.94s         Capturing element debug description
+    t =   330.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   330.68s         Checking existence of `"exported" Any`
+    t =   331.14s         Capturing element debug description
+    t =   331.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   331.65s         Checking existence of `"exported" Any`
+    t =   332.06s         Capturing element debug description
+    t =   332.70s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   332.70s         Checking existence of `"exported" Any`
+    t =   333.12s         Capturing element debug description
+    t =   333.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   333.60s         Checking existence of `"exported" Any`
+    t =   334.17s         Capturing element debug description
+    t =   334.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   334.61s         Checking existence of `"exported" Any`
+    t =   335.07s         Capturing element debug description
+    t =   335.69s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   335.69s         Checking existence of `"exported" Any`
+    t =   336.11s         Capturing element debug description
+    t =   336.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   336.61s         Checking existence of `"exported" Any`
+    t =   337.16s         Capturing element debug description
+    t =   337.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   337.68s         Checking existence of `"exported" Any`
+    t =   338.22s         Capturing element debug description
+    t =   338.62s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   338.62s         Checking existence of `"exported" Any`
+    t =   339.25s         Capturing element debug description
+    t =   339.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   339.65s         Checking existence of `"exported" Any`
+    t =   340.17s         Capturing element debug description
+    t =   340.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   340.68s         Checking existence of `"exported" Any`
+    t =   341.07s         Capturing element debug description
+    t =   341.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   341.60s         Checking existence of `"exported" Any`
+    t =   342.09s         Capturing element debug description
+    t =   342.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   342.60s         Checking existence of `"exported" Any`
+    t =   342.95s         Capturing element debug description
+    t =   343.69s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   343.69s         Checking existence of `"exported" Any`
+    t =   344.05s         Capturing element debug description
+    t =   344.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   344.68s         Checking existence of `"exported" Any`
+    t =   345.09s         Capturing element debug description
+    t =   345.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   345.61s         Checking existence of `"exported" Any`
+    t =   346.12s         Capturing element debug description
+    t =   346.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   346.66s         Checking existence of `"exported" Any`
+    t =   347.17s         Capturing element debug description
+    t =   347.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   347.61s         Checking existence of `"exported" Any`
+    t =   348.02s         Capturing element debug description
+    t =   348.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   348.65s         Checking existence of `"exported" Any`
+    t =   349.06s         Capturing element debug description
+    t =   349.69s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   349.69s         Checking existence of `"exported" Any`
+    t =   350.02s         Capturing element debug description
+    t =   350.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   350.63s         Checking existence of `"exported" Any`
+    t =   351.03s         Capturing element debug description
+    t =   351.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   351.63s         Checking existence of `"exported" Any`
+    t =   352.07s         Capturing element debug description
+    t =   352.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   352.62s         Checking existence of `"exported" Any`
+    t =   353.22s         Capturing element debug description
+    t =   353.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   353.63s         Checking existence of `"exported" Any`
+    t =   354.38s         Capturing element debug description
+    t =   354.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   354.68s         Checking existence of `"exported" Any`
+    t =   355.63s         Capturing element debug description
+    t =   356.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   356.68s         Checking existence of `"exported" Any`
+    t =   357.10s         Capturing element debug description
+    t =   357.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   357.60s         Checking existence of `"exported" Any`
+    t =   358.11s         Capturing element debug description
+    t =   358.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   358.63s         Checking existence of `"exported" Any`
+    t =   358.97s         Capturing element debug description
+    t =   359.69s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   359.69s         Checking existence of `"exported" Any`
+    t =   360.12s         Capturing element debug description
+    t =   360.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   360.61s         Checking existence of `"exported" Any`
+    t =   361.05s         Capturing element debug description
+    t =   361.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   361.68s         Checking existence of `"exported" Any`
+    t =   362.00s         Capturing element debug description
+    t =   362.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   362.61s         Checking existence of `"exported" Any`
+    t =   362.93s         Capturing element debug description
+    t =   363.66s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   363.66s         Checking existence of `"exported" Any`
+    t =   363.98s         Capturing element debug description
+    t =   364.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   364.61s         Checking existence of `"exported" Any`
+    t =   365.02s         Capturing element debug description
+    t =   365.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   365.65s         Checking existence of `"exported" Any`
+    t =   366.08s         Capturing element debug description
+    t =   366.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   366.61s         Checking existence of `"exported" Any`
+    t =   366.97s         Capturing element debug description
+    t =   367.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   367.60s         Checking existence of `"exported" Any`
+    t =   367.99s         Capturing element debug description
+    t =   368.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   368.61s         Checking existence of `"exported" Any`
+    t =   370.25s         Capturing element debug description
+    t =   370.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   370.65s         Checking existence of `"exported" Any`
+    t =   371.60s         Capturing element debug description
+    t =   371.69s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   371.69s         Checking existence of `"exported" Any`
+    t =   372.77s         Capturing element debug description
+    t =   373.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   373.60s         Checking existence of `"exported" Any`
+    t =   374.07s         Capturing element debug description
+    t =   374.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   374.60s         Checking existence of `"exported" Any`
+    t =   375.06s         Capturing element debug description
+    t =   375.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   375.68s         Checking existence of `"exported" Any`
+    t =   377.05s         Capturing element debug description
+    t =   377.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   377.65s         Checking existence of `"exported" Any`
+    t =   378.60s         Capturing element debug description
+    t =   378.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   378.60s         Checking existence of `"exported" Any`
+    t =   379.33s         Capturing element debug description
+    t =   379.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   379.63s         Checking existence of `"exported" Any`
+    t =   380.12s         Capturing element debug description
+    t =   380.62s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   380.62s         Checking existence of `"exported" Any`
+    t =   381.01s         Capturing element debug description
+    t =   381.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   381.64s         Checking existence of `"exported" Any`
+    t =   382.07s         Capturing element debug description
+    t =   382.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   382.61s         Checking existence of `"exported" Any`
+    t =   383.00s         Capturing element debug description
+    t =   383.62s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   383.62s         Checking existence of `"exported" Any`
+    t =   383.95s         Capturing element debug description
+    t =   384.69s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   384.69s         Checking existence of `"exported" Any`
+    t =   385.14s         Capturing element debug description
+    t =   385.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   385.67s         Checking existence of `"exported" Any`
+    t =   386.14s         Capturing element debug description
+    t =   386.66s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   386.66s         Checking existence of `"exported" Any`
+    t =   387.06s         Capturing element debug description
+    t =   387.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   387.68s         Checking existence of `"exported" Any`
+    t =   388.03s         Capturing element debug description
+    t =   388.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   388.63s         Checking existence of `"exported" Any`
+    t =   389.01s         Capturing element debug description
+    t =   389.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   389.63s         Checking existence of `"exported" Any`
+    t =   390.10s         Capturing element debug description
+    t =   390.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   390.61s         Checking existence of `"exported" Any`
+    t =   391.28s         Capturing element debug description
+    t =   391.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   391.68s         Checking existence of `"exported" Any`
+    t =   392.15s         Capturing element debug description
+    t =   392.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   392.65s         Checking existence of `"exported" Any`
+    t =   393.09s         Capturing element debug description
+    t =   393.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   393.61s         Checking existence of `"exported" Any`
+    t =   394.09s         Capturing element debug description
+    t =   394.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   394.61s         Checking existence of `"exported" Any`
+    t =   394.99s         Capturing element debug description
+    t =   395.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   395.60s         Checking existence of `"exported" Any`
+    t =   395.98s         Capturing element debug description
+    t =   396.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   396.61s         Checking existence of `"exported" Any`
+    t =   396.96s         Capturing element debug description
+    t =   397.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   397.68s         Checking existence of `"exported" Any`
+    t =   398.06s         Capturing element debug description
+    t =   398.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   398.68s         Checking existence of `"exported" Any`
+    t =   398.99s         Capturing element debug description
+    t =   399.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   399.60s         Checking existence of `"exported" Any`
+    t =   399.96s         Capturing element debug description
+    t =   400.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   400.61s         Checking existence of `"exported" Any`
+    t =   400.99s         Capturing element debug description
+    t =   401.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   401.61s         Checking existence of `"exported" Any`
+    t =   402.05s         Capturing element debug description
+    t =   402.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   402.68s         Checking existence of `"exported" Any`
+    t =   403.05s         Capturing element debug description
+    t =   403.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   403.68s         Checking existence of `"exported" Any`
+    t =   404.08s         Capturing element debug description
+    t =   404.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   404.61s         Checking existence of `"exported" Any`
+    t =   404.94s         Capturing element debug description
+    t =   405.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   405.67s         Checking existence of `"exported" Any`
+    t =   406.11s         Capturing element debug description
+    t =   406.62s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   406.62s         Checking existence of `"exported" Any`
+    t =   407.36s         Capturing element debug description
+    t =   407.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   407.67s         Checking existence of `"exported" Any`
+    t =   408.44s         Capturing element debug description
+    t =   408.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   408.63s         Checking existence of `"exported" Any`
+    t =   409.26s         Capturing element debug description
+    t =   409.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   409.67s         Checking existence of `"exported" Any`
+    t =   410.14s         Capturing element debug description
+    t =   410.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   410.65s         Checking existence of `"exported" Any`
+    t =   411.08s         Capturing element debug description
+    t =   411.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   411.60s         Checking existence of `"exported" Any`
+    t =   412.06s         Capturing element debug description
+    t =   412.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   412.67s         Checking existence of `"exported" Any`
+    t =   413.24s         Capturing element debug description
+    t =   413.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   413.65s         Checking existence of `"exported" Any`
+    t =   414.10s         Capturing element debug description
+    t =   414.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   414.61s         Checking existence of `"exported" Any`
+    t =   415.11s         Capturing element debug description
+    t =   415.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   415.63s         Checking existence of `"exported" Any`
+    t =   416.17s         Capturing element debug description
+    t =   416.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   416.68s         Checking existence of `"exported" Any`
+    t =   417.33s         Capturing element debug description
+    t =   417.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   417.63s         Checking existence of `"exported" Any`
+    t =   418.15s         Capturing element debug description
+    t =   418.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   418.68s         Checking existence of `"exported" Any`
+    t =   419.07s         Capturing element debug description
+    t =   419.69s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   419.69s         Checking existence of `"exported" Any`
+    t =   420.06s         Capturing element debug description
+    t =   420.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   420.67s         Checking existence of `"exported" Any`
+    t =   421.18s         Capturing element debug description
+    t =   421.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   421.61s         Checking existence of `"exported" Any`
+    t =   421.99s         Capturing element debug description
+    t =   422.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   422.61s         Checking existence of `"exported" Any`
+    t =   423.27s         Capturing element debug description
+    t =   423.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   423.68s         Checking existence of `"exported" Any`
+    t =   424.28s         Capturing element debug description
+    t =   424.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   424.61s         Checking existence of `"exported" Any`
+    t =   425.22s         Capturing element debug description
+    t =   425.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   425.61s         Checking existence of `"exported" Any`
+    t =   426.30s         Capturing element debug description
+    t =   426.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   426.60s         Checking existence of `"exported" Any`
+    t =   427.37s         Capturing element debug description
+    t =   427.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   427.68s         Checking existence of `"exported" Any`
+    t =   428.49s         Capturing element debug description
+    t =   428.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   428.60s         Checking existence of `"exported" Any`
+    t =   429.21s         Capturing element debug description
+    t =   429.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   429.61s         Checking existence of `"exported" Any`
+    t =   430.12s         Capturing element debug description
+    t =   430.64s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   430.64s         Checking existence of `"exported" Any`
+    t =   431.19s         Capturing element debug description
+    t =   431.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   431.61s         Checking existence of `"exported" Any`
+    t =   432.35s         Capturing element debug description
+    t =   432.66s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   432.66s         Checking existence of `"exported" Any`
+    t =   433.07s         Capturing element debug description
+    t =   433.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   433.61s         Checking existence of `"exported" Any`
+    t =   434.10s         Capturing element debug description
+    t =   434.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   434.61s         Checking existence of `"exported" Any`
+    t =   435.14s         Capturing element debug description
+    t =   435.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   435.65s         Checking existence of `"exported" Any`
+    t =   436.03s         Capturing element debug description
+    t =   436.66s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   436.66s         Checking existence of `"exported" Any`
+    t =   437.09s         Capturing element debug description
+    t =   437.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   437.61s         Checking existence of `"exported" Any`
+    t =   437.97s         Capturing element debug description
+    t =   438.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   438.61s         Checking existence of `"exported" Any`
+    t =   439.00s         Capturing element debug description
+    t =   439.64s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   439.64s         Checking existence of `"exported" Any`
+    t =   440.15s         Capturing element debug description
+    t =   440.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   440.68s         Checking existence of `"exported" Any`
+    t =   441.11s         Capturing element debug description
+    t =   441.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   441.60s         Checking existence of `"exported" Any`
+    t =   442.05s         Capturing element debug description
+    t =   442.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   442.68s         Checking existence of `"exported" Any`
+    t =   443.17s         Capturing element debug description
+    t =   443.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   443.68s         Checking existence of `"exported" Any`
+    t =   444.33s         Capturing element debug description
+    t =   444.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   444.65s         Checking existence of `"exported" Any`
+    t =   445.16s         Capturing element debug description
+    t =   445.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   445.68s         Checking existence of `"exported" Any`
+    t =   446.16s         Capturing element debug description
+    t =   446.67s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   446.67s         Checking existence of `"exported" Any`
+    t =   447.11s         Capturing element debug description
+    t =   447.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   447.61s         Checking existence of `"exported" Any`
+    t =   448.45s         Capturing element debug description
+    t =   448.66s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   448.66s         Checking existence of `"exported" Any`
+    t =   449.08s         Capturing element debug description
+    t =   449.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   449.61s         Checking existence of `"exported" Any`
+    t =   450.07s         Capturing element debug description
+    t =   450.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   450.68s         Checking existence of `"exported" Any`
+    t =   451.03s         Capturing element debug description
+    t =   451.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   451.66s         Checking existence of `"exported" Any`
+    t =   451.99s         Capturing element debug description
+    t =   452.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   452.61s         Checking existence of `"exported" Any`
+    t =   452.97s         Capturing element debug description
+    t =   453.69s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   453.69s         Checking existence of `"exported" Any`
+    t =   454.13s         Capturing element debug description
+    t =   454.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   454.66s         Checking existence of `"exported" Any`
+    t =   455.00s         Capturing element debug description
+    t =   455.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   455.61s         Checking existence of `"exported" Any`
+    t =   456.01s         Capturing element debug description
+    t =   456.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   456.64s         Checking existence of `"exported" Any`
+    t =   457.10s         Capturing element debug description
+    t =   457.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   457.61s         Checking existence of `"exported" Any`
+    t =   458.34s         Capturing element debug description
+    t =   458.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   458.63s         Checking existence of `"exported" Any`
+    t =   459.89s         Capturing element debug description
+    t =   460.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   460.61s         Checking existence of `"exported" Any`
+    t =   462.16s         Capturing element debug description
+    t =   462.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   462.68s         Checking existence of `"exported" Any`
+    t =   465.88s         Capturing element debug description
+    t =   466.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   466.61s         Checking existence of `"exported" Any`
+    t =   467.46s         Capturing element debug description
+    t =   467.66s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   467.66s         Checking existence of `"exported" Any`
+    t =   468.58s         Capturing element debug description
+    t =   468.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   468.68s         Checking existence of `"exported" Any`
+    t =   469.82s         Capturing element debug description
+    t =   470.66s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   470.66s         Checking existence of `"exported" Any`
+    t =   471.24s         Capturing element debug description
+    t =   471.66s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   471.66s         Checking existence of `"exported" Any`
+    t =   472.17s         Capturing element debug description
+    t =   472.68s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   472.68s         Checking existence of `"exported" Any`
+    t =   473.10s         Capturing element debug description
+    t =   473.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   473.61s         Checking existence of `"exported" Any`
+    t =   474.02s         Capturing element debug description
+    t =   474.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   474.66s         Checking existence of `"exported" Any`
+    t =   475.02s         Capturing element debug description
+    t =   475.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   475.66s         Checking existence of `"exported" Any`
+    t =   476.10s         Capturing element debug description
+    t =   476.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   476.61s         Checking existence of `"exported" Any`
+    t =   476.97s         Capturing element debug description
+    t =   477.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   477.61s         Checking existence of `"exported" Any`
+    t =   477.98s         Capturing element debug description
+    t =   478.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   478.61s         Checking existence of `"exported" Any`
+    t =   478.92s         Capturing element debug description
+    t =   479.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   479.65s         Checking existence of `"exported" Any`
+    t =   480.12s         Capturing element debug description
+    t =   480.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   480.63s         Checking existence of `"exported" Any`
+    t =   481.00s         Capturing element debug description
+    t =   481.61s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   481.61s         Checking existence of `"exported" Any`
+    t =   482.22s         Capturing element debug description
+    t =   482.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   482.63s         Checking existence of `"exported" Any`
+    t =   483.04s         Capturing element debug description
+    t =   483.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   483.65s         Checking existence of `"exported" Any`
+    t =   484.10s         Capturing element debug description
+    t =   484.60s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   484.61s         Checking existence of `"exported" Any`
+    t =   485.15s         Capturing element debug description
+    t =   485.65s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   485.65s         Checking existence of `"exported" Any`
+    t =   486.11s         Capturing element debug description
+    t =   486.63s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   486.63s         Checking existence of `"exported" Any`
+    t =   487.04s         Capturing element debug description
+    t =   487.66s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   487.66s         Checking existence of `"exported" Any`
+    t =   487.86s         Capturing element debug description
+    t =   487.86s     Checking existence of `"exported" Any`
+    t =   488.34s Collecting debug information to assist test failure triage
+    t =   488.34s     Requesting snapshot of accessibility hierarchy for app with pid 34286
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:163: error: -[RollCreditsUITests.RollCreditsUITests testFilmBuilderToPremiere] : XCTAssertTrue failed - The movie file was not finished
+    t =   489.01s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFilmBuilderToPremiere]' failed (489.474 seconds).
+2026-12-24 19:46:44.882815+0000 RollCreditsUITests-Runner[28188:88828] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-24 19:46:44.884753+0000 RollCreditsUITests-Runner[28188:89723] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-24 19:46:51.036801+0000 RollCreditsUITests-Runner[52495:152546] [Default] Running tests...
+2026-12-24 19:46:51.150547+0000 RollCreditsUITests-Runner[52495:152546] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-24 19:46:54.140.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-24 19:46:54.142.
+Test Suite 'RollCreditsUITests' started at 2026-12-24 19:46:54.142.
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstLaunchToFinishedLesson]' started.
+    t =     0.02s Start Test at 2026-12-24 19:46:54.164
+    t =     0.14s Set Up
+    t =     0.15s Open com.rollcredits.game
+    t =     0.15s     Launch com.rollcredits.game
+2026-12-24 19:46:54.335 xcodebuild[25270:79533] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 19:46:54.335 xcodebuild[25270:79533] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[52495]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x107234310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x107198398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     2.18s         Setting up automation session
+    t =     3.99s         Wait for com.rollcredits.game to idle
+    t =    10.84s Waiting 30.0s for "name" Any to exist
+    t =    11.89s     Checking `Expect predicate `existsNoRetry == 1` for object "name" Any`
+    t =    11.91s         Checking existence of `"name" Any`
+    t =    13.24s Tap "name" Any
+    t =    13.24s     Wait for com.rollcredits.game to idle
+    t =    13.40s     Find the "name" Any
+    t =    14.11s     Check for interrupting elements affecting "name" TextField
+    t =    15.33s         Wait for com.apple.springboard to idle
+    t =    16.16s     Synthesize event
+    t =    16.72s     Wait for com.rollcredits.game to idle
+    t =    19.58s Type 'Mara Lind
+' into "name" TextField
+    t =    19.58s     Wait for com.rollcredits.game to idle
+    t =    20.15s     Find the "name" TextField
+    t =    21.24s     Check for interrupting elements affecting "name" TextField
+    t =    21.51s         Wait for com.apple.springboard to idle
+    t =    21.83s     Synthesize event
+    t =    22.28s     Wait for com.rollcredits.game to idle
+    t =    24.38s Waiting 20.0s for "start" Any to exist
+    t =    25.47s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    25.47s         Checking existence of `"start" Any`
+    t =    29.45s Find the Target Application 'com.rollcredits.game'
+    t =    30.43s Added attachment named 'First lesson'
+    t =    30.44s Waiting 20.0s for "back" Any to exist
+    t =    31.45s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    31.46s         Checking existence of `"back" Any`
+    t =    31.66s Tap "back" Any
+    t =    31.66s     Wait for com.rollcredits.game to idle
+    t =    31.68s     Find the "back" Any
+    t =    31.84s     Check for interrupting elements affecting "back" Button
+    t =    32.32s         Wait for com.apple.springboard to idle
+    t =    32.72s     Synthesize event
+    t =    32.85s         Scroll element to visible
+    t =    32.87s         Find the "back" Button
+    t =    34.01s         Computed hit point {-1, -1} after scrolling to visible
+    t =    34.68s     Wait for com.rollcredits.game to idle
+    t =    34.70s Checking existence of `"role.dp" Any`
+    t =    35.53s Find the "role.dp" Any
+    t =    35.96s Checking existence of `"role.dp" Button`
+    t =    36.65s Find the "role.dp" Button
+    t =    36.98s Checking existence of `"role.dp" Button`
+    t =    37.24s Find the "role.dp" Button
+    t =    37.48s Checking existence of `"role.dp" Button`
+    t =    37.73s Find the "role.dp" Button
+    t =    37.99s Checking existence of `"role.dp" Button`
+    t =    38.17s Find the "role.dp" Button
+    t =    38.40s Checking existence of `"role.dp" Button`
+    t =    38.57s Find the "role.dp" Button
+    t =    38.82s Checking existence of `"role.dp" Button`
+    t =    39.00s Find the "role.dp" Button
+    t =    39.19s Checking existence of `"role.dp" Button`
+    t =    39.38s Find the "role.dp" Button
+    t =    39.64s Checking existence of `"role.dp" Button`
+    t =    39.92s Find the "role.dp" Button
+    t =    40.12s Checking existence of `"role.dp" Button`
+    t =    40.26s Find the "role.dp" Button
+    t =    40.44s Checking existence of `"role.dp" Button`
+    t =    40.66s Find the "role.dp" Button
+    t =    40.89s Checking existence of `"role.dp" Button`
+    t =    41.05s Find the "role.dp" Button
+    t =    41.26s Tap "role.dp" Button
+    t =    41.26s     Wait for com.rollcredits.game to idle
+    t =    41.26s     Find the "role.dp" Button
+    t =    41.43s     Check for interrupting elements affecting "role.dp" Button
+    t =    41.53s         Wait for com.apple.springboard to idle
+    t =    41.64s     Synthesize event
+    t =    41.97s     Wait for com.rollcredits.game to idle
+    t =    41.98s Waiting 20.0s for "lesson.dp.nd" Any to exist
+    t =    43.02s     Checking `Expect predicate `existsNoRetry == 1` for object "lesson.dp.nd" Any`
+    t =    43.02s         Checking existence of `"lesson.dp.nd" Any`
+    t =    43.11s Tap "lesson.dp.nd" Any
+    t =    43.11s     Wait for com.rollcredits.game to idle
+    t =    43.11s     Find the "lesson.dp.nd" Any
+    t =    43.19s     Check for interrupting elements affecting "lesson.dp.nd" Button
+    t =    43.24s         Wait for com.apple.springboard to idle
+    t =    43.30s     Synthesize event
+    t =    43.61s     Wait for com.rollcredits.game to idle
+    t =    45.15s Waiting 20.0s for "start" Any to exist
+    t =    46.20s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    46.21s         Checking existence of `"start" Any`
+    t =    47.06s Tap "start" Any
+    t =    47.06s     Wait for com.rollcredits.game to idle
+    t =    47.06s     Find the "start" Any
+    t =    47.97s     Check for interrupting elements affecting "start" Button
+    t =    48.24s         Wait for com.apple.springboard to idle
+    t =    48.53s     Synthesize event
+    t =    48.95s     Wait for com.rollcredits.game to idle
+    t =    49.15s Waiting 20.0s for "tool.filter" Any to exist
+    t =    50.24s     Checking `Expect predicate `existsNoRetry == 1` for object "tool.filter" Any`
+    t =    50.24s         Checking existence of `"tool.filter" Any`
+    t =    50.75s Tap "tool.filter" Any
+    t =    50.75s     Wait for com.rollcredits.game to idle
+    t =    50.81s     Find the "tool.filter" Any
+    t =    51.27s     Check for interrupting elements affecting "tool.filter" Button
+    t =    51.39s         Wait for com.apple.springboard to idle
+    t =    51.69s     Synthesize event
+    t =    52.17s     Wait for com.rollcredits.game to idle
+    t =    52.20s Waiting 10.0s for "dial.ND filter" Any to exist
+    t =    53.22s     Checking `Expect predicate `existsNoRetry == 1` for object "dial.ND filter" Any`
+    t =    53.22s         Checking existence of `"dial.ND filter" Any`
+    t =    53.67s Find the "take" Any
+    t =    53.87s Press "dial.ND filter" Any[0.50, 0.50] for 0.1 seconds, then drag to "dial.ND filter" Any[0.50, 0.50] -> (-49.0, 0.0) with velocity of 250.00 pixels per second, and then hold for 0.1 seconds 
+    t =    53.87s     Wait for com.rollcredits.game to idle
+    t =    53.94s     Find the "dial.ND filter" Any
+    t =    54.68s     Check for interrupting elements affecting "dial.ND filter" Other
+    t =    54.90s         Wait for com.apple.springboard to idle
+    t =    55.08s     Synthesize event
+    t =    55.11s         Find the "dial.ND filter" Other
+    t =    55.50s         Find the "dial.ND filter" Other
+    t =    55.83s         Find the "dial.ND filter" Other
+    t =    56.02s         Find the "dial.ND filter" Other
+    t =    56.30s         Find the "dial.ND filter" Other
+    t =    57.15s     Wait for com.rollcredits.game to idle
+    t =    58.45s Checking `Expect predicate `BLOCKPREDICATE(0x114852790)` for object "take" Button`
+    t =    58.45s     Find the "take" Button
+    t =    58.88s Find the "take" Button
+    t =    59.10s Collecting debug information to assist test failure triage
+    t =    59.10s     Requesting snapshot of accessibility hierarchy for app with pid 52596
+    t =    59.20s Find the "take" Button
+    t =    59.44s Press "dial.ND filter" Other[0.50, 0.50] for 0.1 seconds, then drag to "dial.ND filter" Other[0.50, 0.50] -> (-49.0, 0.0) with velocity of 250.00 pixels per second, and then hold for 0.1 seconds 
+    t =    59.44s     Wait for com.rollcredits.game to idle
+    t =    59.45s     Find the "dial.ND filter" Other
+    t =    59.76s     Check for interrupting elements affecting "dial.ND filter" Other
+    t =    59.88s         Wait for com.apple.springboard to idle
+    t =    60.07s     Synthesize event
+    t =    60.10s         Find the "dial.ND filter" Other
+    t =    60.41s         Find the "dial.ND filter" Other
+    t =    60.56s         Find the "dial.ND filter" Other
+    t =    60.74s         Find the "dial.ND filter" Other
+    t =    60.85s         Find the "dial.ND filter" Other
+    t =    61.61s     Wait for com.rollcredits.game to idle
+    t =    62.67s Checking `Expect predicate `BLOCKPREDICATE(0x114a1c420)` for object "take" Button`
+    t =    62.67s     Find the "take" Button
+    t =    63.12s Find the "take" Button
+    t =    63.27s Collecting debug information to assist test failure triage
+    t =    63.27s     Requesting snapshot of accessibility hierarchy for app with pid 52596
+    t =    63.35s Find the "take" Button
+    t =    63.54s Press "dial.ND filter" Other[0.50, 0.50] for 0.1 seconds, then drag to "dial.ND filter" Other[0.50, 0.50] -> (-49.0, 0.0) with velocity of 250.00 pixels per second, and then hold for 0.1 seconds 
+    t =    63.54s     Wait for com.rollcredits.game to idle
+    t =    63.55s     Find the "dial.ND filter" Other
+    t =    63.70s     Check for interrupting elements affecting "dial.ND filter" Other
+    t =    64.07s         Wait for com.apple.springboard to idle
+    t =    64.34s     Synthesize event
+    t =    64.36s         Find the "dial.ND filter" Other
+    t =    65.30s         Find the "dial.ND filter" Other
+    t =    65.67s         Find the "dial.ND filter" Other
+    t =    65.98s         Find the "dial.ND filter" Other
+    t =    66.18s         Find the "dial.ND filter" Other
+    t =    66.95s     Wait for com.rollcredits.game to idle
+    t =    68.01s Checking `Expect predicate `BLOCKPREDICATE(0x114852e80)` for object "take" Button`
+    t =    68.01s     Find the "take" Button
+    t =    68.47s Find the "take" Button
+    t =    68.59s Collecting debug information to assist test failure triage
+    t =    68.59s     Requesting snapshot of accessibility hierarchy for app with pid 52596
+    t =    68.66s Find the "take" Button
+    t =    68.77s Press "dial.ND filter" Other[0.50, 0.50] for 0.1 seconds, then drag to "dial.ND filter" Other[0.50, 0.50] -> (-49.0, 0.0) with velocity of 250.00 pixels per second, and then hold for 0.1 seconds 
+    t =    68.77s     Wait for com.rollcredits.game to idle
+    t =    68.79s     Find the "dial.ND filter" Other
+    t =    68.91s     Check for interrupting elements affecting "dial.ND filter" Other
+    t =    68.99s         Wait for com.apple.springboard to idle
+    t =    69.25s     Synthesize event
+    t =    69.28s         Find the "dial.ND filter" Other
+    t =    69.63s         Find the "dial.ND filter" Other
+    t =    69.80s         Find the "dial.ND filter" Other
+    t =    69.92s         Find the "dial.ND filter" Other
+    t =    70.05s         Find the "dial.ND filter" Other
+    t =    70.83s     Wait for com.rollcredits.game to idle
+    t =    71.92s Checking `Expect predicate `BLOCKPREDICATE(0x114a1dc80)` for object "take" Button`
+    t =    71.92s     Find the "take" Button
+    t =    72.38s Find the "take" Button
+    t =    72.48s Collecting debug information to assist test failure triage
+    t =    72.48s     Requesting snapshot of accessibility hierarchy for app with pid 52596
+    t =    72.55s Find the "take" Button
+    t =    72.63s Press "dial.ND filter" Other[0.50, 0.50] for 0.1 seconds, then drag to "dial.ND filter" Other[0.50, 0.50] -> (-49.0, 0.0) with velocity of 250.00 pixels per second, and then hold for 0.1 seconds 
+    t =    72.63s     Wait for com.rollcredits.game to idle
+    t =    72.64s     Find the "dial.ND filter" Other
+    t =    72.77s     Check for interrupting elements affecting "dial.ND filter" Other
+    t =    72.84s         Wait for com.apple.springboard to idle
+    t =    73.01s     Synthesize event
+    t =    73.02s         Find the "dial.ND filter" Other
+    t =    73.18s         Find the "dial.ND filter" Other
+    t =    73.35s         Find the "dial.ND filter" Other
+    t =    73.53s         Find the "dial.ND filter" Other
+    t =    73.68s         Find the "dial.ND filter" Other
+    t =    74.44s     Wait for com.rollcredits.game to idle
+    t =    75.52s Checking `Expect predicate `BLOCKPREDICATE(0x1148eae20)` for object "take" Button`
+    t =    75.52s     Find the "take" Button
+    t =    75.97s Find the "take" Button
+    t =    76.10s Collecting debug information to assist test failure triage
+    t =    76.10s     Requesting snapshot of accessibility hierarchy for app with pid 52596
+    t =    76.17s Find the "take" Button
+    t =    76.25s Press "dial.ND filter" Other[0.50, 0.50] for 0.1 seconds, then drag to "dial.ND filter" Other[0.50, 0.50] -> (-49.0, 0.0) with velocity of 250.00 pixels per second, and then hold for 0.1 seconds 
+    t =    76.25s     Wait for com.rollcredits.game to idle
+    t =    76.26s     Find the "dial.ND filter" Other
+    t =    76.33s     Check for interrupting elements affecting "dial.ND filter" Other
+    t =    76.45s         Wait for com.apple.springboard to idle
+    t =    77.02s     Synthesize event
+    t =    77.08s         Find the "dial.ND filter" Other
+    t =    77.29s         Find the "dial.ND filter" Other
+    t =    77.46s         Find the "dial.ND filter" Other
+    t =    77.66s         Find the "dial.ND filter" Other
+    t =    77.80s         Find the "dial.ND filter" Other
+    t =    78.54s     Wait for com.rollcredits.game to idle
+    t =    79.63s Checking `Expect predicate `BLOCKPREDICATE(0x114a1cf90)` for object "take" Button`
+    t =    79.64s     Find the "take" Button
+    t =    80.05s Find the "take" Button
+    t =    80.28s Collecting debug information to assist test failure triage
+    t =    80.28s     Requesting snapshot of accessibility hierarchy for app with pid 52596
+    t =    80.40s Find the "take" Button
+    t =    80.50s Press "dial.ND filter" Other[0.50, 0.50] for 0.1 seconds, then drag to "dial.ND filter" Other[0.50, 0.50] -> (-49.0, 0.0) with velocity of 250.00 pixels per second, and then hold for 0.1 seconds 
+    t =    80.50s     Wait for com.rollcredits.game to idle
+    t =    80.51s     Find the "dial.ND filter" Other
+    t =    80.65s     Check for interrupting elements affecting "dial.ND filter" Other
+    t =    80.70s         Wait for com.apple.springboard to idle
+    t =    80.86s     Synthesize event
+    t =    80.88s         Find the "dial.ND filter" Other
+    t =    81.00s         Find the "dial.ND filter" Other
+    t =    81.15s         Find the "dial.ND filter" Other
+    t =    81.43s         Find the "dial.ND filter" Other
+    t =    81.60s         Find the "dial.ND filter" Other
+    t =    82.36s     Wait for com.rollcredits.game to idle
+    t =    83.42s Checking `Expect predicate `BLOCKPREDICATE(0x1148e98c0)` for object "take" Button`
+    t =    83.42s     Find the "take" Button
+    t =    83.61s Find the "take" Button
+    t =    83.74s Find the "take" Button
+    t =    83.87s Find the "take" Button
+    t =    84.00s Find the "take" Button
+    t =    84.14s Find the Target Application 'com.rollcredits.game'
+    t =    84.88s Added attachment named 'Goals met'
+    t =    84.89s Tap "take" Button
+    t =    84.90s     Wait for com.rollcredits.game to idle
+    t =    84.91s     Find the "take" Button
+    t =    85.37s     Check for interrupting elements affecting "take" Button
+    t =    85.54s         Wait for com.apple.springboard to idle
+    t =    86.00s     Synthesize event
+    t =    86.43s     Wait for com.rollcredits.game to idle
+    t =    87.11s Waiting 20.0s for "score" Any to exist
+    t =    88.16s     Checking `Expect predicate `existsNoRetry == 1` for object "score" Any`
+    t =    88.17s         Checking existence of `"score" Any`
+    t =    88.80s         Capturing element debug description
+    t =    89.12s     Checking `Expect predicate `existsNoRetry == 1` for object "score" Any`
+    t =    89.13s         Checking existence of `"score" Any`
+    t =    89.63s         Capturing element debug description
+    t =    90.16s     Checking `Expect predicate `existsNoRetry == 1` for object "score" Any`
+    t =    90.16s         Checking existence of `"score" Any`
+    t =    90.77s         Capturing element debug description
+    t =    91.13s     Checking `Expect predicate `existsNoRetry == 1` for object "score" Any`
+    t =    91.14s         Checking existence of `"score" Any`
+    t =    91.59s         Capturing element debug description
+    t =    92.13s     Checking `Expect predicate `existsNoRetry == 1` for object "score" Any`
+    t =    92.13s         Checking existence of `"score" Any`
+    t =    92.63s Find the "score" Any
+    t =    92.95s Find the Target Application 'com.rollcredits.game'
+    t =    93.48s Added attachment named 'The gate'
+    t =    93.48s Checking existence of `"nextLesson" Any`
+    t =    93.93s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstLaunchToFinishedLesson]' passed (95.290 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testSolvedBoard]' started.
+    t =     0.00s Start Test at 2026-12-24 19:48:29.457
+    t =     0.08s Set Up
+    t =     0.11s Open com.rollcredits.game
+    t =     0.12s     Launch com.rollcredits.game
+    t =     0.12s         Terminate com.rollcredits.game:52596
+2026-12-24 19:48:31.620 xcodebuild[25270:79533] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 19:48:31.620 xcodebuild[25270:79533] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.83s         Setting up automation session
+    t =     5.23s         Wait for com.rollcredits.game to idle
+    t =    10.21s Waiting 20.0s for "start" Any to exist
+    t =    11.22s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    11.22s         Checking existence of `"start" Any`
+    t =    11.53s Tap "start" Any
+    t =    11.53s     Wait for com.rollcredits.game to idle
+    t =    11.53s     Find the "start" Any
+    t =    11.71s     Check for interrupting elements affecting "start" Button
+    t =    11.82s         Wait for com.apple.springboard to idle
+    t =    11.90s     Synthesize event
+    t =    12.23s     Wait for com.rollcredits.game to idle
+    t =    12.23s Waiting 20.0s for "card.o1" Any to exist
+    t =    13.27s     Checking `Expect predicate `existsNoRetry == 1` for object "card.o1" Any`
+    t =    13.27s         Checking existence of `"card.o1" Any`
+    t =    13.42s Tap "card.o1" Any
+    t =    13.42s     Wait for com.rollcredits.game to idle
+    t =    13.43s     Find the "card.o1" Any
+    t =    13.55s     Check for interrupting elements affecting "card.o1" Button
+    t =    13.61s         Wait for com.apple.springboard to idle
+    t =    13.69s     Synthesize event
+    t =    13.99s     Wait for com.rollcredits.game to idle
+    t =    14.00s Waiting 20.0s for "place.d1" Any to exist
+    t =    15.02s     Checking `Expect predicate `existsNoRetry == 1` for object "place.d1" Any`
+    t =    15.02s         Checking existence of `"place.d1" Any`
+    t =    15.10s Tap "place.d1" Any
+    t =    15.10s     Wait for com.rollcredits.game to idle
+    t =    15.11s     Find the "place.d1" Any
+    t =    15.18s     Check for interrupting elements affecting "place.d1" Button
+    t =    15.24s         Wait for com.apple.springboard to idle
+    t =    15.31s     Synthesize event
+    t =    15.62s     Wait for com.rollcredits.game to idle
+    t =    15.62s Waiting 20.0s for "card.o2" Any to exist
+    t =    16.64s     Checking `Expect predicate `existsNoRetry == 1` for object "card.o2" Any`
+    t =    16.64s         Checking existence of `"card.o2" Any`
+    t =    16.78s Tap "card.o2" Any
+    t =    16.79s     Wait for com.rollcredits.game to idle
+    t =    16.79s     Find the "card.o2" Any
+    t =    16.94s     Check for interrupting elements affecting "card.o2" Button
+    t =    16.99s         Wait for com.apple.springboard to idle
+    t =    17.06s     Synthesize event
+    t =    17.36s     Wait for com.rollcredits.game to idle
+    t =    17.37s Waiting 20.0s for "place.d1" Any to exist
+    t =    18.40s     Checking `Expect predicate `existsNoRetry == 1` for object "place.d1" Any`
+    t =    18.40s         Checking existence of `"place.d1" Any`
+    t =    18.51s Tap "place.d1" Any
+    t =    18.51s     Wait for com.rollcredits.game to idle
+    t =    18.51s     Find the "place.d1" Any
+    t =    18.64s     Check for interrupting elements affecting "place.d1" Button
+    t =    18.70s         Wait for com.apple.springboard to idle
+    t =    18.77s     Synthesize event
+    t =    19.08s     Wait for com.rollcredits.game to idle
+    t =    19.08s Waiting 20.0s for "card.o3" Any to exist
+    t =    20.12s     Checking `Expect predicate `existsNoRetry == 1` for object "card.o3" Any`
+    t =    20.12s         Checking existence of `"card.o3" Any`
+    t =    20.34s Tap "card.o3" Any
+    t =    20.34s     Wait for com.rollcredits.game to idle
+    t =    20.35s     Find the "card.o3" Any
+    t =    20.66s     Check for interrupting elements affecting "card.o3" Button
+    t =    20.73s         Wait for com.apple.springboard to idle
+    t =    20.82s     Synthesize event
+    t =    21.15s     Wait for com.rollcredits.game to idle
+    t =    21.15s Waiting 20.0s for "place.d1" Any to exist
+    t =    22.19s     Checking `Expect predicate `existsNoRetry == 1` for object "place.d1" Any`
+    t =    22.19s         Checking existence of `"place.d1" Any`
+    t =    22.32s Tap "place.d1" Any
+    t =    22.32s     Wait for com.rollcredits.game to idle
+    t =    22.33s     Find the "place.d1" Any
+    t =    22.48s     Check for interrupting elements affecting "place.d1" Button
+    t =    22.54s         Wait for com.apple.springboard to idle
+    t =    22.60s     Synthesize event
+    t =    22.89s     Wait for com.rollcredits.game to idle
+    t =    22.90s Waiting 20.0s for "card.s1" Any to exist
+    t =    23.96s     Checking `Expect predicate `existsNoRetry == 1` for object "card.s1" Any`
+    t =    23.96s         Checking existence of `"card.s1" Any`
+    t =    24.29s Tap "card.s1" Any
+    t =    24.29s     Wait for com.rollcredits.game to idle
+    t =    24.29s     Find the "card.s1" Any
+    t =    24.58s     Check for interrupting elements affecting "card.s1" Button
+    t =    24.62s         Wait for com.apple.springboard to idle
+    t =    24.71s     Synthesize event
+    t =    25.03s     Wait for com.rollcredits.game to idle
+    t =    25.04s Waiting 20.0s for "place.d2" Any to exist
+    t =    26.09s     Checking `Expect predicate `existsNoRetry == 1` for object "place.d2" Any`
+    t =    26.09s         Checking existence of `"place.d2" Any`
+    t =    26.22s Tap "place.d2" Any
+    t =    26.22s     Wait for com.rollcredits.game to idle
+    t =    26.23s     Find the "place.d2" Any
+    t =    26.39s     Check for interrupting elements affecting "place.d2" Button
+    t =    26.45s         Wait for com.apple.springboard to idle
+    t =    26.54s     Synthesize event
+    t =    26.86s     Wait for com.rollcredits.game to idle
+    t =    26.87s Waiting 20.0s for "card.a1" Any to exist
+    t =    27.90s     Checking `Expect predicate `existsNoRetry == 1` for object "card.a1" Any`
+    t =    27.90s         Checking existence of `"card.a1" Any`
+    t =    28.12s Tap "card.a1" Any
+    t =    28.13s     Wait for com.rollcredits.game to idle
+    t =    28.13s     Find the "card.a1" Any
+    t =    28.40s     Check for interrupting elements affecting "card.a1" Button
+    t =    28.47s         Wait for com.apple.springboard to idle
+    t =    28.58s     Synthesize event
+    t =    28.89s     Wait for com.rollcredits.game to idle
+    t =    28.90s Waiting 20.0s for "place.d2" Any to exist
+    t =    29.92s     Checking `Expect predicate `existsNoRetry == 1` for object "place.d2" Any`
+    t =    29.92s         Checking existence of `"place.d2" Any`
+    t =    30.01s Tap "place.d2" Any
+    t =    30.01s     Wait for com.rollcredits.game to idle
+    t =    30.02s     Find the "place.d2" Any
+    t =    30.11s     Check for interrupting elements affecting "place.d2" Button
+    t =    30.15s         Wait for com.apple.springboard to idle
+    t =    30.21s     Synthesize event
+    t =    30.51s     Wait for com.rollcredits.game to idle
+    t =    30.51s Waiting 20.0s for "card.a2" Any to exist
+    t =    31.55s     Checking `Expect predicate `existsNoRetry == 1` for object "card.a2" Any`
+    t =    31.56s         Checking existence of `"card.a2" Any`
+    t =    31.80s Tap "card.a2" Any
+    t =    31.80s     Wait for com.rollcredits.game to idle
+    t =    31.81s     Find the "card.a2" Any
+    t =    32.07s     Check for interrupting elements affecting "card.a2" Button
+    t =    32.11s         Wait for com.apple.springboard to idle
+    t =    32.17s     Synthesize event
+    t =    32.47s     Wait for com.rollcredits.game to idle
+    t =    32.48s Waiting 20.0s for "place.d2" Any to exist
+    t =    33.51s     Checking `Expect predicate `existsNoRetry == 1` for object "place.d2" Any`
+    t =    33.51s         Checking existence of `"place.d2" Any`
+    t =    33.63s Tap "place.d2" Any
+    t =    33.63s     Wait for com.rollcredits.game to idle
+    t =    33.64s     Find the "place.d2" Any
+    t =    33.77s     Check for interrupting elements affecting "place.d2" Button
+    t =    33.83s         Wait for com.apple.springboard to idle
+    t =    33.89s     Synthesize event
+    t =    34.19s     Wait for com.rollcredits.game to idle
+    t =    34.19s Find the Target Application 'com.rollcredits.game'
+    t =    34.48s Added attachment named 'Board filled'
+    t =    34.48s Waiting 20.0s for "check" Any to exist
+    t =    35.50s     Checking `Expect predicate `existsNoRetry == 1` for object "check" Any`
+    t =    35.50s         Checking existence of `"check" Any`
+    t =    35.75s Tap "check" Any
+    t =    35.75s     Wait for com.rollcredits.game to idle
+    t =    35.75s     Find the "check" Any
+    t =    35.93s     Check for interrupting elements affecting "check" Button
+    t =    36.02s         Wait for com.apple.springboard to idle
+    t =    36.10s     Synthesize event
+    t =    36.43s     Wait for com.rollcredits.game to idle
+    t =    37.05s Waiting 20.0s for "score" Any to exist
+    t =    38.10s     Checking `Expect predicate `existsNoRetry == 1` for object "score" Any`
+    t =    38.10s         Checking existence of `"score" Any`
+    t =    38.51s Find the "score" Any
+    t =    39.02s Find the "score" Any
+    t =    39.46s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testSolvedBoard]' passed (39.711 seconds).
+Test Suite 'RollCreditsUITests' passed at 2026-12-24 19:49:09.167.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 135.001 (135.025) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-24 19:49:09.168.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 135.001 (135.025) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 19:49:09.168.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 135.001 (135.028) seconds
+2026-12-24 19:49:39.182 xcodebuild[25270:79533] [MT] IDETestOperationsObserverDebug: 1202.682 elapsed -- Testing started completed.
+2026-12-24 19:49:39.183 xcodebuild[25270:79533] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 19:49:39.183 xcodebuild[25270:79533] [MT] IDETestOperationsObserverDebug: 1202.682 sec, +1202.682 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-play-pad.xcresult
+
+Failing tests:
+	RollCreditsUITests.testFilmBuilderToPremiere()
+
+** TEST FAILED **
+
+Testing started

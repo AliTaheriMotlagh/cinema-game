@@ -1,0 +1,90 @@
+Application, 0x116684b40, pid: 34286, label: 'Roll Credits' <App element pid: 34286>
+  Window (Main), 0x116684c80, {{0.0, 0.0}, {834.0, 1210.0}} <AX element pid: 34286, elementOrHash.elementID: 4347103232.4>
+    Other, 0x116684dc0, {{0.0, 0.0}, {834.0, 1210.0}} <AX element pid: 34286, elementOrHash.elementID: 4417891328.5>
+      Other, 0x116685900, {{0.0, 0.0}, {834.0, 1210.0}} <AX element pid: 34286, elementOrHash.elementID: 4418618624.6>
+        Other, 0x116685a40, {{0.0, 0.0}, {834.0, 1210.0}} <AX element pid: 34286, elementOrHash.elementID: 4417899584.7>
+          Other, 0x116685b80, {{0.0, 0.0}, {834.0, 1210.0}} <AX element pid: 34286, elementOrHash.elementID: 4347102208.8>
+            Other, 0x116686440, {{0.0, 0.0}, {834.0, 1210.0}} <AX element pid: 34286, elementOrHash.elementID: 4417395264.9>
+              ScrollView, 0x116686580, {{0.0, 0.0}, {834.0, 1210.0}} <AX element pid: 34286, elementOrHash.elementID: 4347969536.253>
+                Other, 0x1166866c0, {{0.0, 0.0}, {834.0, 731.5}} <AX element pid: 34286, elementOrHash.elementID: 4417677824.255>
+                  Other, 0x1166843c0, {{73.5, 19.5}, {151.0, 226.0}}, label: 'Poster for Inventory' <AX element pid: 34286, elementOrHash.elementID: 4417906304.257>
+                    Image, 0x116686a80, {{74.0, 20.0}, {150.0, 225.0}} <AX element pid: 34286, elementOrHash.elementID: 4417403776.275>
+                    StaticText, 0x116686bc0, {{92.0, 181.9}, {114.0, 22.5}}, label: 'INVENTORY' <AX element pid: 34286, elementOrHash.elementID: 4417907200.276>
+                    StaticText, 0x116686d00, {{104.8, 208.5}, {88.5, 11.0}}, label: 'RUTH AMSEL   SAM FERRO' <AX element pid: 34286, elementOrHash.elementID: 4417908992.277>
+                    StaticText, 0x116686e40, {{87.0, 223.5}, {124.0, 11.0}}, label: '★★★★★  The Evening Frame' <AX element pid: 34286, elementOrHash.elementID: 4417905856.278>
+                  StaticText, 0x116686f80, {{244.0, 20.0}, {136.5, 42.0}}, identifier: 'reviews', label: 'Inventory' <AX element pid: 34286, elementOrHash.elementID: 4417912128.258>
+                  Other, 0x1166870c0, {{245.5, 71.0}, {128.0, 19.0}}, label: '4 of 5 stars' <AX element pid: 34286, elementOrHash.elementID: 4416760320.259>
+                    Image, 0x116687200, {{245.5, 71.0}, {20.0, 19.0}}, identifier: 'star.fill', label: 'Favorite' <AX element pid: 34286, elementOrHash.elementID: 4416749568.279>
+                    Image, 0x116687340, {{272.5, 71.0}, {20.0, 19.0}}, identifier: 'star.fill', label: 'Favorite' <AX element pid: 34286, elementOrHash.elementID: 4416750464.280>
+                    Image, 0x116687480, {{299.5, 71.0}, {20.0, 19.0}}, identifier: 'star.fill', label: 'Favorite' <AX element pid: 34286, elementOrHash.elementID: 4416756288.281>
+                    Image, 0x1166875c0, {{326.5, 71.0}, {20.0, 19.0}}, identifier: 'star.fill', label: 'Favorite' <AX element pid: 34286, elementOrHash.elementID: 4416757184.282>
+                    Image, 0x116687700, {{353.5, 71.0}, {20.0, 19.0}}, identifier: 'star', label: 'Favorite' <AX element pid: 34286, elementOrHash.elementID: 4416759424.283>
+                  StaticText, 0x116687840, {{244.0, 99.0}, {355.0, 19.0}}, label: '43,828 tickets. 85% of the audience would see it again.' <AX element pid: 34286, elementOrHash.elementID: 4416761216.260>
+                  StaticText, 0x116687980, {{245.5, 127.5}, {162.0, 19.0}}, label: 'Best Cinematography' <AX element pid: 34286, elementOrHash.elementID: 4416763904.261>
+                  StaticText, 0x116687ac0, {{245.5, 156.5}, {200.5, 19.0}}, label: 'The Golden Gel for Lighting' <AX element pid: 34286, elementOrHash.elementID: 4416885568.262>
+                  StaticText, 0x116687c00, {{245.5, 185.5}, {98.5, 19.0}}, label: 'Best Editing' <AX element pid: 34286, elementOrHash.elementID: 4416889600.263>
+                  StaticText, 0x116687d40, {{245.5, 214.5}, {96.5, 19.0}}, label: 'Best Colour' <AX element pid: 34286, elementOrHash.elementID: 4416891840.264>
+                  Other, 0x116687e80, {{74.0, 265.0}, {740.0, 151.0}} <AX element pid: 34286, elementOrHash.elementID: 4417363840.265>
+                    Other, 0x10560fac0, {{74.0, 265.0}, {239.0, 151.0}}, label: 'The Evening Frame: The light has an opinion. “Inventory” is a film by someone who has learned to see. 5 of 5 stars' <AX element pid: 34286, elementOrHash.elementID: 4417371008.284>
+                      StaticText, 0x11697c000, {{87.8, 279.0}, {137.0, 21.0}}, label: 'The Evening Frame' <AX element pid: 34286, elementOrHash.elementID: 4416892736.309>
+                      StaticText, 0x11697c140, {{87.8, 317.0}, {211.0, 63.5}}, label: '“The light has an opinion. “Inventory” is a film by someone who has learned to see.”' <AX element pid: 34286, elementOrHash.elementID: 4416894528.310>
+                      Image, 0x11697c280, {{89.0, 389.5}, {12.5, 11.5}}, identifier: 'star.fill', label: 'Favorite' <AX element pid: 34286, elementOrHash.elementID: 4416896320.311>
+                      Image, 0x11697c3c0, {{105.5, 389.5}, {12.5, 11.5}}, identifier: 'star.fill', label: 'Favorite' <AX element pid: 34286, elementOrHash.elementID: 4417368768.312>
+                      Image, 0x11697c500, {{122.0, 389.5}, {12.5, 11.5}}, identifier: 'star.fill', label: 'Favorite' <AX element pid: 34286, elementOrHash.elementID: 4417369216.313>
+                      Image, 0x11697c640, {{138.5, 389.5}, {12.5, 11.5}}, identifier: 'star.fill', label: 'Favorite' <AX element pid: 34286, elementOrHash.elementID: 4417369664.314>
+                      Image, 0x11697c780, {{155.0, 389.5}, {12.5, 11.5}}, identifier: 'star.fill', label: 'Favorite' <AX element pid: 34286, elementOrHash.elementID: 4417370112.315>
+                    Other, 0x11697c8c0, {{324.5, 265.0}, {239.0, 151.0}}, label: 'Reel Monthly: The music sits on top of the words. Fix that, and there is a real film here. 3 of 5 stars' <AX element pid: 34286, elementOrHash.elementID: 4417358912.285>
+                      StaticText, 0x11697ca00, {{338.5, 279.0}, {96.5, 21.0}}, label: 'Reel Monthly' <AX element pid: 34286, elementOrHash.elementID: 4417371456.316>
+                      StaticText, 0x11697cb40, {{338.5, 317.0}, {211.0, 63.5}}, label: '“The music sits on top of the words. Fix that, and there is a real film here.”' <AX element pid: 34286, elementOrHash.elementID: 4417355776.317>
+                      Image, 0x11697cc80, {{339.5, 389.5}, {12.5, 11.5}}, identifier: 'star.fill', label: 'Favorite' <AX element pid: 34286, elementOrHash.elementID: 4417356224.318>
+                      Image, 0x11697cdc0, {{356.0, 389.5}, {12.5, 11.5}}, identifier: 'star.fill', label: 'Favorite' <AX element pid: 34286, elementOrHash.elementID: 4417356672.319>
+                      Image, 0x11697cf00, {{372.5, 389.5}, {12.5, 11.5}}, identifier: 'star.fill', label: 'Favorite' <AX element pid: 34286, elementOrHash.elementID: 4417357120.320>
+                      Image, 0x11697d040, {{389.0, 389.5}, {12.5, 11.5}}, identifier: 'star', label: 'Favorite' <AX element pid: 34286, elementOrHash.elementID: 4417358016.321>
+                      Image, 0x11697d180, {{405.5, 389.5}, {12.5, 11.5}}, identifier: 'star', label: 'Favorite' <AX element pid: 34286, elementOrHash.elementID: 4417358464.322>
+                    Other, 0x11697d2c0, {{575.5, 265.0}, {238.5, 119.5}}, label: 'Row F: I forgot to look at my watch. 5 of 5 stars' <AX element pid: 34286, elementOrHash.elementID: 4417363392.286>
+                      StaticText, 0x11697d400, {{589.3, 279.0}, {44.5, 21.0}}, label: 'Row F' <AX element pid: 34286, elementOrHash.elementID: 4417359808.323>
+                      StaticText, 0x11697d540, {{589.3, 317.0}, {176.5, 32.0}}, label: '“I forgot to look at my watch.”' <AX element pid: 34286, elementOrHash.elementID: 4417360256.324>
+                      Image, 0x11697d680, {{590.5, 358.0}, {12.5, 11.5}}, identifier: 'star.fill', label: 'Favorite' <AX element pid: 34286, elementOrHash.elementID: 4417360704.325>
+                      Image, 0x11697d7c0, {{607.0, 358.0}, {12.5, 11.5}}, identifier: 'star.fill', label: 'Favorite' <AX element pid: 34286, elementOrHash.elementID: 4417361152.326>
+                      Image, 0x11697d900, {{623.5, 358.0}, {12.5, 11.5}}, identifier: 'star.fill', label: 'Favorite' <AX element pid: 34286, elementOrHash.elementID: 4417361600.327>
+                      Image, 0x11697da40, {{640.0, 358.0}, {12.5, 11.5}}, identifier: 'star.fill', label: 'Favorite' <AX element pid: 34286, elementOrHash.elementID: 4417362048.328>
+                      Image, 0x11697db80, {{656.5, 358.0}, {12.5, 11.5}}, identifier: 'star.fill', label: 'Favorite' <AX element pid: 34286, elementOrHash.elementID: 4417362944.329>
+                  StaticText, 0x11697dcc0, {{74.0, 436.0}, {340.0, 22.0}}, label: 'Direction, 82, The cast belong in these rooms.' <AX element pid: 34286, elementOrHash.elementID: 4417365632.266>
+                    StaticText, 0x11697de00, {{74.0, 436.5}, {60.0, 19.0}}, label: 'Direction' <AX element pid: 34286, elementOrHash.elementID: 4417364288.287>
+                    StaticText, 0x11697df40, {{197.5, 436.0}, {16.5, 22.0}}, label: '82' <AX element pid: 34286, elementOrHash.elementID: 4417364736.288>
+                    StaticText, 0x11697e080, {{228.0, 438.5}, {186.0, 16.5}}, label: 'The cast belong in these rooms.' <AX element pid: 34286, elementOrHash.elementID: 4417365184.289>
+                  StaticText, 0x11697e1c0, {{74.0, 466.0}, {353.0, 22.0}}, label: 'Camera, 93, Every frame knows where to look.' <AX element pid: 34286, elementOrHash.elementID: 4417367424.267>
+                    StaticText, 0x11697e300, {{74.0, 466.5}, {52.5, 19.0}}, label: 'Camera' <AX element pid: 34286, elementOrHash.elementID: 4417366080.290>
+                    StaticText, 0x11697e440, {{197.5, 466.0}, {16.5, 22.0}}, label: '93' <AX element pid: 34286, elementOrHash.elementID: 4417366528.291>
+                    StaticText, 0x11697e580, {{228.0, 468.5}, {199.0, 16.5}}, label: 'Every frame knows where to look.' <AX element pid: 34286, elementOrHash.elementID: 4417366976.292>
+                  StaticText, 0x11697e6c0, {{74.0, 496.0}, {296.5, 22.0}}, label: 'Light, 100, The light has an opinion.' <AX element pid: 34286, elementOrHash.elementID: 4416697024.268>
+                    StaticText, 0x11697e800, {{74.0, 496.5}, {34.5, 19.0}}, label: 'Light' <AX element pid: 34286, elementOrHash.elementID: 4417367872.293>
+                    StaticText, 0x11697e940, {{189.0, 496.0}, {25.0, 22.0}}, label: '100' <AX element pid: 34286, elementOrHash.elementID: 4417368320.294>
+                    StaticText, 0x11697ea80, {{228.0, 498.5}, {142.5, 16.5}}, label: 'The light has an opinion.' <AX element pid: 34286, elementOrHash.elementID: 4416695232.295>
+                  StaticText, 0x11697ebc0, {{74.0, 526.0}, {447.0, 22.0}}, label: 'Editing, 92, Two shots are nearly the same, so the cut hiccups.' <AX element pid: 34286, elementOrHash.elementID: 4416969728.269>
+                    StaticText, 0x11697ed00, {{74.0, 526.5}, {46.5, 19.0}}, label: 'Editing' <AX element pid: 34286, elementOrHash.elementID: 4416697920.296>
+                    StaticText, 0x11697ee40, {{197.5, 526.0}, {16.5, 22.0}}, label: '92' <AX element pid: 34286, elementOrHash.elementID: 4416665600.297>
+                    StaticText, 0x11697ef80, {{228.0, 528.5}, {293.0, 16.5}}, label: 'Two shots are nearly the same, so the cut hiccups.' <AX element pid: 34286, elementOrHash.elementID: 4416662464.298>
+                  StaticText, 0x11697f0c0, {{74.0, 556.0}, {357.0, 22.0}}, label: 'Sound, 40, The music sits on top of the words.' <AX element pid: 34286, elementOrHash.elementID: 4416963904.270>
+                    StaticText, 0x11697f200, {{74.0, 556.5}, {43.0, 19.0}}, label: 'Sound' <AX element pid: 34286, elementOrHash.elementID: 4416967488.299>
+                    StaticText, 0x11697f340, {{197.5, 556.0}, {16.5, 22.0}}, label: '40' <AX element pid: 34286, elementOrHash.elementID: 4416968384.300>
+                    StaticText, 0x11697f480, {{228.0, 558.5}, {203.0, 16.5}}, label: 'The music sits on top of the words.' <AX element pid: 34286, elementOrHash.elementID: 4416968832.301>
+                  StaticText, 0x11697f5c0, {{74.0, 586.0}, {352.5, 22.0}}, label: 'Colour, 100, One mood from first frame to last.' <AX element pid: 34286, elementOrHash.elementID: 4416967040.271>
+                    StaticText, 0x11697f700, {{74.0, 586.5}, {44.0, 19.0}}, label: 'Colour' <AX element pid: 34286, elementOrHash.elementID: 4416963008.302>
+                    StaticText, 0x11697f840, {{189.0, 586.0}, {25.0, 22.0}}, label: '100' <AX element pid: 34286, elementOrHash.elementID: 4416964800.303>
+                    StaticText, 0x11697f980, {{228.0, 588.5}, {198.5, 16.5}}, label: 'One mood from first frame to last.' <AX element pid: 34286, elementOrHash.elementID: 4416969280.304>
+                  Button, 0x11697fac0, {{74.0, 628.0}, {151.5, 46.0}}, identifier: 'watchAgain', label: 'Watch again' <AX element pid: 34286, elementOrHash.elementID: 4417399744.272>
+                    Image, 0x11697fc00, {{96.0, 643.5}, {14.0, 15.5}}, identifier: 'play.fill', label: 'Play' <AX element pid: 34286, elementOrHash.elementID: 4417397056.305>
+                    StaticText, 0x11697fd40, {{118.5, 641.0}, {87.0, 20.0}}, label: 'Watch again' <AX element pid: 34286, elementOrHash.elementID: 4417399296.306>
+                  Button, 0x11697fe80, {{235.5, 628.0}, {84.5, 44.0}}, identifier: 'stopExport', label: 'Stop' <AX element pid: 34286, elementOrHash.elementID: 4417393920.330>
+                    Image, 0x116990000, {{252.5, 643.5}, {13.5, 13.5}}, identifier: 'xmark', label: 'Close' <AX element pid: 34286, elementOrHash.elementID: 4417397504.332>
+                    StaticText, 0x116990140, {{275.0, 640.5}, {30.0, 19.0}}, label: 'Stop' <AX element pid: 34286, elementOrHash.elementID: 4417397952.333>
+                  ProgressIndicator, 0x116990280, {{74.0, 686.0}, {740.0, 25.5}}, identifier: 'exporting', label: 'The lab prints every frame: 99%. Keep the game open.', value: 99% <AX element pid: 34286, elementOrHash.elementID: 4417391232.331>
+                    ProgressIndicator, 0x1169903c0, {{74.0, 686.0}, {740.0, 4.0}}, value: 99% <AX element pid: 34286, elementOrHash.elementID: 4417392576.334>
+                      ProgressIndicator, 0x116990500, {{74.0, 676.0}, {740.0, 24.0}}, value: 99% <AX element pid: 34286, elementOrHash.elementID: 4430404096.336>
+                    StaticText, 0x116990640, {{74.0, 695.0}, {312.0, 16.5}}, label: 'The lab prints every frame: 99%. Keep the game open.' <AX element pid: 34286, elementOrHash.elementID: 4417392128.335>
+                Other, 0x116990780, {{801.0, 30.0}, {30.0, 1150.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 34286, elementOrHash.elementID: 4417893376.256>
+                  Other, 0x1169908c0, {{828.0, 529.0}, {3.0, 648.0}} <AX element pid: 34286, elementOrHash.elementID: 4417398400.274>
+                Other, 0x116990a00, {{801.0, 30.0}, {30.0, 1150.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 34286, elementOrHash.elementID: 4417893376.256>
+                  Other, 0x116990b40, {{828.0, 529.0}, {3.0, 648.0}} <AX element pid: 34286, elementOrHash.elementID: 4417398400.274>
+              Button, 0x116990c80, {{16.0, 16.0}, {44.0, 44.0}}, identifier: 'back', label: 'Back' <AX element pid: 34286, elementOrHash.elementID: 4417404224.254>

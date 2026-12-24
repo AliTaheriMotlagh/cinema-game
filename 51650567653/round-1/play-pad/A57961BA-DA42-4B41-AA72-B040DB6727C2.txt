@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'com.rollcredits.game'
+  ↪︎Find: Descendants matching type Any
+    ↪︎Find: Elements matching predicate '"exported" IN identifiers'
+      ↪︎Find: First Match
