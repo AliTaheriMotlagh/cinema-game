@@ -67,3 +67,5 @@ PASS tour-large (1323 s)
 PASS package (41 s)
 ◇ Test run started.
 ✔ Test run with 103 tests in 29 suites passed after 20.848 seconds.
+swiftlint: 1 warnings, 0 errors. swiftformat would change 0 files.
+PASS lint (6 s)

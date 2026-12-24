@@ -1,0 +1,1 @@
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Tests/StudioCoreTests/TellingTests.swift:193:59: warning: Optional Data -> String Conversion Violation: Prefer failable `String(bytes:encoding:)` initializer when converting `Data` to `String` (optional_data_string_conversion)
