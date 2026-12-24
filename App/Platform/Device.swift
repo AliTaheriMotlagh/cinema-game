@@ -93,6 +93,24 @@ extension View {
         #endif
     }
 
+    /// A television paints the field in the highlight white, so the words in it have to turn dark.
+    func inkWhenLit(_ isLit: Bool) -> some View {
+        #if os(tvOS)
+        foregroundStyle(isLit ? .black : .white)
+        #else
+        self
+        #endif
+    }
+
+    /// The remote scrolls by moving from one thing to the next, so what is only there to be read has to take the highlight too.
+    func readByRemote() -> some View {
+        #if os(tvOS)
+        focusable()
+        #else
+        self
+        #endif
+    }
+
     /// The picture has the whole screen to itself, where a platform puts things of its own there.
     func cinema() -> some View {
         #if os(iOS)

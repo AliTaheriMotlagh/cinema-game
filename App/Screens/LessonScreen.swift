@@ -28,7 +28,9 @@ struct LessonScreen: View {
     var body: some View {
         ZStack(alignment: .topLeading) {
             Theme.black.ignoresSafeArea()
-            station.id(round).allowsHitTesting(isBriefed && take == nil).accessibilityHidden(!isBriefed || take != nil).environment(\.isCovered, !isBriefed || take != nil)
+            let isCovered = !isBriefed || take != nil
+            // A remote does not care what lies on top. It has to be told that the station is out of reach.
+            station.id(round).allowsHitTesting(!isCovered).disabled(isCovered && !Device.canPoint).accessibilityHidden(isCovered).environment(\.isCovered, isCovered)
             if !isBriefed { brief.transition(.opacity) }
             if let take { gate(take).transition(.opacity) }
         }

@@ -85,7 +85,8 @@ struct LastChoice: ViewModifier {
     func body(content: Content) -> some View {
         content.disabled(!isAwake).task(id: isEnabled) {
             isAwake = false
-            try? await Task.sleep(for: .milliseconds(700))
+            // In small steps: while a set is being built the clock runs on, but the highlight cannot move.
+            for _ in 0 ..< 14 { try? await Task.sleep(for: .milliseconds(50)) }
             if !Task.isCancelled { isAwake = true }
         }
     }

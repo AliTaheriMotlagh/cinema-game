@@ -40,7 +40,7 @@ struct FilmScreen: View {
         return VStack(alignment: .leading, spacing: px(12)) {
             Poster(film: film).frame(width: wide, height: wide * 1.5)
             TextField("Title", text: $title).font(.title(22)).focused($isNaming).submitLabel(.done).autocorrectionDisabled()
-                .frame(width: px(230)).frame(minHeight: px(44)).accessibilityIdentifier("filmTitle")
+                .frame(width: px(230)).frame(minHeight: px(44)).inkWhenLit(isNaming).comesLast().accessibilityIdentifier("filmTitle")
                 .onSubmit { rename(film) }.onChange(of: isNaming) { if !isNaming { rename(film) } }
             Text(film.script.logline).font(.script(14)).foregroundStyle(Theme.dim).frame(width: px(230), alignment: .leading).fixedSize(horizontal: false, vertical: true)
             ActionButton(title: film.premiere == nil ? "Premiere" : "Watch the film", symbol: "play.fill") { game.path.append(.premiere(id)) }.accessibilityIdentifier("premiere")

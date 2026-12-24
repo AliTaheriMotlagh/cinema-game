@@ -190,9 +190,9 @@ private struct Papers: View {
                         }
                     }
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: px(230)), spacing: px(12), alignment: .top)], spacing: px(12)) {
-                        ForEach(report.reviews, id: \.self) { review in Clipping(review: review) }
+                        ForEach(report.reviews, id: \.self) { review in Clipping(review: review).readByRemote() }
                     }
-                    VStack(spacing: px(8)) { ForEach(report.crafts) { CraftLine(craft: $0) } }
+                    VStack(spacing: px(8)) { ForEach(report.crafts) { CraftLine(craft: $0) } }.readByRemote()
                     actions
                 }
                 .frame(maxWidth: px(760)).padding(px(20)).padding(.leading, px(54)).frame(maxWidth: .infinity)
