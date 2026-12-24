@@ -14,3 +14,11 @@ frames: 26 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-tv (381 s)
 PASS mac (74 s)
+play-mac on mac
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' passed (29.652 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' passed (39.969 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' passed (15.894 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 85.515 (85.519) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 85.515 (85.520) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 85.515 (85.521) seconds
+PASS play-mac (118 s)

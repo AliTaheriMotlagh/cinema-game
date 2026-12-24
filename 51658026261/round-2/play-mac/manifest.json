@@ -1,0 +1,56 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "c96ec5419393ff93412dcd610b07d395f8eef667",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "6125295A-3E9A-48E9-A0CF-089DFBE7E44B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Goals met_0_07C5A178-8868-4107-A57A-02C24581464D.png",
+        "timestamp" : 1798146203.281
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testExposureDialledIn()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testExposureDialledIn"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "c96ec5419393ff93412dcd610b07d395f8eef667",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "FAE80022-E2CC-49B7-AE6D-F4858989501A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Reviews_0_35AAED3E-C268-4376-83CB-26C150D42DC8.png",
+        "timestamp" : 1798146229.544
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "c96ec5419393ff93412dcd610b07d395f8eef667",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "CFDF01E8-C005-4EB2-B0ED-CB9686EF3946.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The film_0_1EC6AF02-E6A1-4FD0-976E-121E60FD8EE3.png",
+        "timestamp" : 1798146226.334
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testFilmToReviews()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testFilmToReviews"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "c96ec5419393ff93412dcd610b07d395f8eef667",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "6F02837B-A271-4B80-AEFB-F7FED8D5713E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Questions answered_0_DE603375-05A2-4C6A-99DA-E5450C74E05A.png",
+        "timestamp" : 1798146264.817
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testQuestionsAnswered()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testQuestionsAnswered"
+  }
+]
