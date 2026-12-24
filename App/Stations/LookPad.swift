@@ -147,15 +147,15 @@ struct SetScreen<Overlay: View, Top: View, Leading: View, Trailing: View, Bottom
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { whole = $0; place() }
             .ignoresSafeArea()
             VStack(spacing: px(6)) {
-                top
+                top.remoteRegion()
                 if room.isTall {
                     // Standing up, the picture takes the top of the glass and the tools lie under it.
                     finder
                     if hasSides { HStack(alignment: .bottom, spacing: px(8)) { leading; Spacer(minLength: 0); trailing }.frame(height: room.height * 0.42) }
                 } else {
-                    HStack(spacing: px(8)) { leading; finder; trailing }
+                    HStack(spacing: px(8)) { leading.remoteRegion(fills: false); finder; trailing.remoteRegion(fills: false) }.remoteRegion()
                 }
-                bottom
+                bottom.remoteRegion()
             }
             .padding(.horizontal, px(10)).padding(.vertical, px(8))
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)

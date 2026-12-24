@@ -12,7 +12,7 @@ struct ReleaseJob: View {
     var body: some View {
         @Bindable var bench = bench
         VStack(alignment: .leading, spacing: px(14)) {
-            JobBar(title: "Release", picksScene: false, leave: leave)
+            JobBar(title: "Release", picksScene: false, leave: leave).remoteRegion()
             let layout = isTall ? AnyLayout(VStackLayout(spacing: px(16))) : AnyLayout(HStackLayout(alignment: .top, spacing: px(24)))
             layout {
                 Poster(film: bench.film).aspectRatio(2 / 3, contentMode: .fit).frame(maxHeight: .infinity)

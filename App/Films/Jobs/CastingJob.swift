@@ -25,10 +25,10 @@ struct CastingJob: View {
 
     private var table: some View {
         VStack(alignment: .leading, spacing: px(12)) {
-            JobBar(title: "Casting", picksScene: false, leave: leave)
+            JobBar(title: "Casting", picksScene: false, leave: leave).remoteRegion()
             let layout = isTight ? AnyLayout(VStackLayout(alignment: .leading, spacing: px(12))) : AnyLayout(HStackLayout(alignment: .top, spacing: px(18)))
             layout {
-                sides.frame(maxWidth: isTight ? .infinity : px(270))
+                sides.frame(maxWidth: isTight ? .infinity : px(270)).remoteRegion(fills: false)
                 ScrollViewReader { table in
                     ScrollView {
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: px(132)), spacing: px(10), alignment: .top)], spacing: px(10)) {

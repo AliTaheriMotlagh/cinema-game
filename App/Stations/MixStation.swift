@@ -41,6 +41,7 @@ struct MixStation: View {
                 }
                 .accessibilityIdentifier("print")
             }
+            .remoteRegion()
             let layout = size.width > size.height * 1.05 ? AnyLayout(HStackLayout(spacing: px(14))) : AnyLayout(VStackLayout(spacing: px(14)))
             layout {
                 MixPicture(lesson: lesson.id, controls: mix.controls, values: values, readings: readings).frame(maxWidth: .infinity, maxHeight: size.isTall ? size.height * 0.34 : .infinity)
@@ -52,7 +53,7 @@ struct MixStation: View {
                 }
             }
             // The buttons of a remote stand above and below each fader.
-            .frame(height: px((isTight ? 156 : 250) + (Device.canPoint ? 0 : 84)))
+            .frame(height: px((isTight ? 156 : 250) + (Device.canPoint ? 0 : 84))).remoteRegion()
             if size.isTall { Spacer(minLength: 0) }
         }
         .padding(.horizontal, px(14)).padding(.vertical, px(8))

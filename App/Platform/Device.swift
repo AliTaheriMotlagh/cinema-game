@@ -111,6 +111,16 @@ extension View {
         #endif
     }
 
+    /// A part of the screen that a remote can move into, wherever in it the buttons lie. Otherwise the highlight finds only
+    /// what stands exactly above, below or beside the thing it is on.
+    func remoteRegion(fills: Bool = true) -> some View {
+        #if os(tvOS)
+        frame(maxWidth: fills ? .infinity : nil).focusSection()
+        #else
+        self
+        #endif
+    }
+
     /// The picture has the whole screen to itself, where a platform puts things of its own there.
     func cinema() -> some View {
         #if os(iOS)

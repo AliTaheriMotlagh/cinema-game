@@ -18,7 +18,7 @@ struct CareerScreen: View {
                         ForEach(Department.allCases) { department in
                             let roles = Role.all.filter { $0.department == department }
                             Text(department.name).font(.title(19)).foregroundStyle(Theme.paper(department)).padding(.top, px(24)).padding(.bottom, px(6)).accessibilityAddTraits(.isHeader)
-                            ForEach(roles) { role in CreditLine(role: role).id(role.id) }
+                            ForEach(roles) { role in CreditLine(role: role).padding(.horizontal, Device.canPoint ? 0 : px(240)).id(role.id) }
                         }
                         Color.clear.frame(height: px(110))
                     }
@@ -28,12 +28,13 @@ struct CareerScreen: View {
             }
             BackButton().padding(px(16))
             if let next = game.progress.next {
-                VStack {
+                HStack {
                     Spacer()
-                    HStack {
+                    VStack {
                         Spacer()
                         ActionButton(title: "Next: \(next.title)", symbol: "play.fill") { game.path.append(.lesson(next.id)) }.accessibilityIdentifier("next")
                     }
+                    .remoteRegion(fills: false)
                 }
                 .padding(px(20))
             }

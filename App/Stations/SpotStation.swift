@@ -27,18 +27,21 @@ struct SpotStation: View {
     var body: some View {
         VStack(spacing: px(10)) {
             HStack(spacing: px(10)) {
-                BackButton(symbol: "xmark").id(pictures[round]?.count)
+                BackButton(symbol: "xmark").id([round, pictures[round]?.count ?? 0])
                 Text(now.question).font(.title(size.isShallow ? 18 : 24)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader).accessibilityIdentifier("question")
                 Spacer(minLength: px(6))
                 Text("\(round + 1) of \(spot.rounds.count)").font(.gear(20)).foregroundStyle(Theme.dim)
             }
-            if now.pictures.isEmpty {
-                answers.frame(maxWidth: px(760)).frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else if isPair, isWide {
-                HStack(alignment: .top, spacing: px(14)) { evidence; answers.frame(width: size.width * 0.34) }
-            } else {
-                VStack(spacing: px(12)) { evidence; answers }
+            Group {
+                if now.pictures.isEmpty {
+                    answers.frame(maxWidth: px(760)).frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else if isPair, isWide {
+                    HStack(alignment: .top, spacing: px(14)) { evidence.remoteRegion(); answers.frame(width: size.width * 0.34).remoteRegion(fills: false) }
+                } else {
+                    VStack(spacing: px(12)) { evidence; answers.remoteRegion() }
+                }
             }
+            .remoteRegion()
         }
         .padding(.horizontal, px(14)).padding(.vertical, px(8)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(Theme.slate.ignoresSafeArea())

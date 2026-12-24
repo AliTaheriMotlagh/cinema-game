@@ -26,13 +26,13 @@ struct BoardStation: View {
 
     var body: some View {
         VStack(spacing: px(8)) {
-            header
+            header.remoteRegion()
             if isTall {
                 VStack(spacing: px(10)) { bin.frame(maxHeight: size.height * 0.24); columns; notes }
             } else {
                 HStack(alignment: .top, spacing: px(12)) {
-                    VStack(spacing: px(8)) { bin; if !isTight { notes } }.frame(width: size.width * (isTight ? 0.27 : 0.28))
-                    columns
+                    VStack(spacing: px(8)) { bin; if !isTight { notes } }.frame(width: size.width * (isTight ? 0.27 : 0.28)).remoteRegion(fills: false)
+                    columns.remoteRegion()
                     if isTight { notes.frame(width: size.width * 0.23) }
                 }
             }

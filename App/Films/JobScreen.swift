@@ -118,7 +118,7 @@ struct JobBar<Middle: View>: View {
     var body: some View {
         @Bindable var bench = bench
         HStack(spacing: px(8)) {
-            MonitorButton(symbol: "xmark", label: "Leave \(title)") { leave(false) }.accessibilityIdentifier("back")
+            MonitorButton(symbol: "xmark", label: "Leave \(title)") { leave(false) }.accessibilityIdentifier("back").comesLast()
             Text(title).font(.label(17)).lineLimit(1).padding(.horizontal, px(10)).frame(minHeight: px(36)).background(.black.opacity(0.45), in: .rect(cornerRadius: px(5))).accessibilityAddTraits(.isHeader)
             if picksScene, bench.film.scenes.count > 1 {
                 Choices(options: bench.film.scenes.indices.map { ($0, "Scene \($0 + 1)") }, selection: $bench.scene).frame(maxWidth: px(210))

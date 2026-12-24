@@ -14,7 +14,9 @@ final class OtherDevicesUITests: XCTestCase {
 
     // MARK: Hands
 
-    private func launch(_ arguments: String...) {
+    private func launch(_ arguments: String...) { launch(arguments) }
+
+    private func launch(_ arguments: [String]) {
         app.launchArguments = ["-ApplePersistenceIgnoreState", "YES", "-freshStart", "YES"] + arguments
         app.launch()
     }
@@ -39,7 +41,7 @@ final class OtherDevicesUITests: XCTestCase {
     /// Walks the highlight towards something, one press at a time, the way a thumb would. Every step looks at the screen
     /// once, because each look takes a simulator a second or two.
     private func focus(_ id: String) -> Bool {
-        var last = CGRect.null
+        var last = CGRect.null, stuck = 0
         for _ in 0 ..< 30 {
             guard let screen = try? app.snapshot() else { continue }
             let all = everything(on: screen)
@@ -48,10 +50,12 @@ final class OtherDevicesUITests: XCTestCase {
             let held = all.last { $0.hasFocus }
             if let held, everything(on: target).contains(where: \.hasFocus) || held.frame == target.frame { return true }
             let from = held?.frame ?? screen.frame, across = target.frame.midX - from.midX, down = target.frame.midY - from.midY
-            // Nothing moved, so go round the other way.
-            let isSideways = (abs(across) > abs(down)) != (from == last)
+            // When nothing moved, the way round goes across.
+            stuck = from == last ? stuck + 1 : 0
+            let isSideways = (abs(across) > abs(down)) == stuck.isMultiple(of: 2)
             XCUIRemote.shared.press(isSideways ? (across > 0 ? .right : .left) : (down > 0 ? .down : .up))
             last = from
+            Thread.sleep(forTimeInterval: 0.3)
         }
         return false
     }
@@ -142,5 +146,26 @@ final class OtherDevicesUITests: XCTestCase {
         XCTAssertTrue(element("exported").waitForExistence(timeout: 420), "The movie file was not finished")
         #endif
     }
+
+    #if os(tvOS)
+    /// A button that the highlight cannot get to does not exist for somebody on a sofa.
+    func testEveryButtonIsInReach() {
+        let places: [(open: [String], buttons: [String])] = [
+            (["-openCareer"], ["next"]),
+            (["-openLesson", "op.closeup", "-walkOn"], ["showMe", "steps", "back"]),
+            (["-openLesson", "sd.mix", "-walkOn"], ["showMe", "print", "back"]),
+            (["-openLesson", "ad.day", "-walkOn"], ["showMe", "back"]),
+            (["-openFilm", "inventory", "-openJob", "casting"], ["jobDone", "back"]),
+            (["-openFilm", "inventory", "-openJob", "lighting"], ["jobDone", "back"]),
+        ]
+        for place in places {
+            launch(place.open)
+            for button in place.buttons {
+                XCTAssertTrue(element(button).waitForExistence(timeout: 120), "\(button) never appeared in \(place.open)")
+                XCTAssertTrue(focus(button), "The remote cannot reach \(button) in \(place.open)")
+            }
+        }
+    }
+    #endif
 }
 #endif
