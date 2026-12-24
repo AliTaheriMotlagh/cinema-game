@@ -1,0 +1,9 @@
+613e09f Feet to walk with, not smoke [skip ci] [again shots package]
+FAIL package (122 s)
+◇ Test run started.
+✘ Test "Whoever has to be followed can be seen from the first moment to the last" recorded an issue at CurriculumTests.swift:100:37: Expectation failed: (moment.presence → 0.02834537323701404) > 0.035
+✘ Test "Whoever has to be followed can be seen from the first moment to the last" recorded an issue at CurriculumTests.swift:100:37: Expectation failed: (moment.presence → 0.03420915032679773) > 0.035
+✘ Test "Whoever has to be followed can be seen from the first moment to the last" recorded an issue at CurriculumTests.swift:100:37: Expectation failed: (moment.presence → 0.034344685242518234) > 0.035
+✘ Test "Whoever has to be followed can be seen from the first moment to the last" failed after 8.840 seconds with 3 issues.
+✘ Suite "Lessons on the set" failed after 26.484 seconds with 3 issues.
+✘ Test run with 88 tests in 25 suites failed after 26.485 seconds with 3 issues.
