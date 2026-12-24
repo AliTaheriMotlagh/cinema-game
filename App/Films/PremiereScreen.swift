@@ -208,7 +208,11 @@ private struct Papers: View {
             Flow(spacing: px(10)) {
                 ActionButton(title: "Watch again", symbol: "play.fill", action: watch).accessibilityIdentifier("watchAgain")
                 switch exporter.state {
-                case .idle, .failed: QuietButton(title: "Make a movie file", symbol: "square.and.arrow.down") { export() }.accessibilityIdentifier("export")
+                case .idle, .failed:
+                    // A television has nowhere to put a file.
+                    #if !os(tvOS)
+                    QuietButton(title: "Make a movie file", symbol: "square.and.arrow.down") { export() }.accessibilityIdentifier("export")
+                    #endif
                 case .working: QuietButton(title: "Stop", symbol: "xmark") { exporter.cancel() }.accessibilityIdentifier("stopExport")
                 case let .done(url):
                     #if !os(tvOS)

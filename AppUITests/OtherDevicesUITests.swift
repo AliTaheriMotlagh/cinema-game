@@ -1,0 +1,141 @@
+#if !os(iOS)
+import StudioCore
+import XCTest
+
+/// Plays the game with what the other machines have: a mouse, a remote, or a look and a pinch.
+@MainActor
+final class OtherDevicesUITests: XCTestCase {
+    private var app: XCUIApplication!
+
+    override func setUp() async throws {
+        continueAfterFailure = false
+        app = XCUIApplication()
+    }
+
+    // MARK: Hands
+
+    private func launch(_ arguments: String...) {
+        app.launchArguments = ["-freshStart"] + arguments
+        app.launch()
+    }
+
+    private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
+
+    /// Waits for something to be there, then presses it the way this machine does.
+    private func press(_ id: String, timeout: TimeInterval = 40, file: StaticString = #filePath, line: UInt = #line) {
+        let target = element(id)
+        XCTAssertTrue(target.waitForExistence(timeout: timeout), "\(id) never appeared", file: file, line: line)
+        #if os(macOS)
+        target.click()
+        #elseif os(tvOS)
+        XCTAssertTrue(focus(target), "The remote cannot reach \(id)", file: file, line: line)
+        XCUIRemote.shared.press(.select)
+        #else
+        target.tap()
+        #endif
+    }
+
+    #if os(tvOS)
+    /// Walks the focus towards something, one press at a time, the way a thumb would.
+    private func focus(_ target: XCUIElement) -> Bool {
+        let held = app.descendants(matching: .any).matching(NSPredicate(format: "hasFocus == true")).firstMatch
+        var last = CGRect.null
+        for _ in 0 ..< 40 {
+            if target.hasFocus { return true }
+            guard held.waitForExistence(timeout: 5) else { XCUIRemote.shared.press(.down); continue }
+            let from = held.frame, across = target.frame.midX - from.midX, down = target.frame.midY - from.midY
+            // Nothing moved, so go round the other way.
+            let isSideways = (abs(across) > abs(down)) != (from == last)
+            XCUIRemote.shared.press(isSideways ? (across > 0 ? .right : .left) : (down > 0 ? .down : .up))
+            last = from
+            Thread.sleep(forTimeInterval: 0.4)
+        }
+        return target.hasFocus
+    }
+    #endif
+
+    /// Turns a dial up by one mark.
+    private func turnUp(_ title: String) {
+        #if os(tvOS)
+        press("dial.\(title).up")
+        #else
+        let middle = element("dial.\(title)").coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+        let end = middle.withOffset(CGVector(dx: -60, dy: 0))
+        #if os(macOS)
+        middle.click(forDuration: 0.1, thenDragTo: end)
+        #else
+        middle.press(forDuration: 0.1, thenDragTo: end)
+        #endif
+        #endif
+    }
+
+    /// A Mac keeps the words of a text in its value.
+    private func words(_ element: XCUIElement) -> String { element.label.isEmpty ? element.value as? String ?? "" : element.label }
+
+    private func keep(_ name: String) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
+    // MARK: Scenarios
+
+    /// Answers every question of a lesson right the first time.
+    func testQuestionsAnswered() throws {
+        let lesson = try XCTUnwrap(Lesson.named("di.verb"))
+        guard case let .spot(spot) = lesson.activity else { return XCTFail("The lesson asks nothing") }
+        launch("-openLesson", lesson.id)
+        press("start")
+        for round in spot.rounds {
+            let right = try XCTUnwrap(round.options.firstIndex { $0.isRight })
+            press("option.\(right)")
+            press("advance")
+        }
+        XCTAssertTrue(element("score").waitForExistence(timeout: 20))
+        XCTAssertEqual(words(element("score")), "Score 100 of 100")
+        keep("Questions answered")
+    }
+
+    /// Brings an overexposed face back with glass in front of the lens, then takes the shot.
+    func testExposureDialledIn() {
+        launch("-openLesson", "dp.nd")
+        press("start")
+        press("tool.filter")
+        let take = element("take")
+        XCTAssertTrue(take.waitForExistence(timeout: 20))
+        for _ in 0 ..< 12 where !words(take).hasPrefix("Take") {
+            turnUp("ND filter")
+            Thread.sleep(forTimeInterval: 1)
+        }
+        XCTAssertTrue(words(take).hasPrefix("Take"), "The goals were not met: \(words(take))")
+        keep("Goals met")
+        press("take")
+        let score = element("score")
+        XCTAssertTrue(score.waitForExistence(timeout: 20), "No score after the take")
+        let points = words(score).split { !$0.isNumber }.first.flatMap { Int($0) } ?? 0
+        XCTAssertGreaterThanOrEqual(points, Scoring.pass, words(score))
+    }
+
+    /// Leaves a whole film to the company, watches the start, and reads the reviews.
+    func testFilmToReviews() {
+        launch("-openFilm", "inventory", "-draftExport")
+        press("premiere")
+        #if os(tvOS)
+        XCTAssertTrue(element("toReviews").waitForExistence(timeout: 400), "The film never started")
+        #else
+        XCTAssertTrue(element("screen").waitForExistence(timeout: 400), "The film never started")
+        press("screen")
+        #endif
+        Thread.sleep(forTimeInterval: 7)
+        keep("The film")
+        press("toReviews")
+        XCTAssertTrue(element("reviews").waitForExistence(timeout: 120), "No reviews")
+        keep("Reviews")
+        #if os(macOS)
+        press("export")
+        XCTAssertTrue(element("exported").waitForExistence(timeout: 420), "The movie file was not finished")
+        #endif
+    }
+}
+#endif

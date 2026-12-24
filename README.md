@@ -44,6 +44,9 @@ swift build -c release --build-tests && swift test -c release --skip-build   # e
 xcodebuild test -project RollCredits.xcodeproj -scheme RollCredits -destination 'platform=iOS Simulator,name=iPhone 17e'
 ```
 
+The same command plays the game with a mouse on `platform=macOS`, with a remote on
+`platform=tvOS Simulator,name=Apple TV 4K (3rd generation)`, and with a pinch on `platform=visionOS Simulator,name=Apple Vision Pro`.
+
 `Tools/tour.sh <simulator> <RollCredits.app> <folder>` lets the game walk through its screens and photographs each one. The launch arguments it uses are listed in
 `App/Core/LaunchPlan.swift`.
 

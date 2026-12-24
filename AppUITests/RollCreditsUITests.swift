@@ -1,3 +1,4 @@
+#if os(iOS)
 import StudioCore
 import XCTest
 
@@ -164,3 +165,4 @@ final class RollCreditsUITests: XCTestCase {
         keep("Exported")
     }
 }
+#endif

@@ -59,14 +59,19 @@ tour() { # phase, products folder, how long, device names
     [ "$id" = mac ] || xcrun simctl shutdown "$id"
     [ "$over" = 0 ] && ! grep -q "CRASHED\|no picture\|^problem" "$out/$phase.txt"
 }
-play() { # phase, device names
-    local phase=$1; shift
-    local found=$(device "$@"); local id=${found%%|*}
-    say "$phase on ${found#*|}"
-    # A simulator that starts for the first time is too slow for the test runner to wait for.
-    xcrun simctl boot "$id" 2> /dev/null; xcrun simctl bootstatus "$id" > /dev/null
-    xcodebuild test -project RollCredits.xcodeproj -scheme RollCredits -configuration Release -destination "id=$id" -derivedDataPath build -resultBundlePath "out/$round-$phase.xcresult" \
-        CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO > "$out/$phase.log" 2>&1
+play() { # phase, device names or mac
+    local phase=$1 target signing=CODE_SIGNING_ALLOWED=NO; shift
+    if [ "$1" = mac ]; then
+        # The test runner of a Mac has to be signed, if only by this machine. That also tries the game in its sandbox.
+        target="platform=macOS,arch=arm64" signing=CODE_SIGN_IDENTITY=-; say "$phase on mac"
+    else
+        local found=$(device "$@"); target="id=${found%%|*}"
+        say "$phase on ${found#*|}"
+        # A simulator that starts for the first time is too slow for the test runner to wait for.
+        xcrun simctl boot "${found%%|*}" 2> /dev/null; xcrun simctl bootstatus "${found%%|*}" > /dev/null
+    fi
+    xcodebuild test -project RollCredits.xcodeproj -scheme RollCredits -configuration Release -destination "$target" -derivedDataPath build -resultBundlePath "out/$round-$phase.xcresult" \
+        "$signing" CODE_SIGN_STYLE=Manual COMPILER_INDEX_STORE_ENABLE=NO > "$out/$phase.log" 2>&1
     local result=$?
     grep -E "error:|Test Case .*(passed|failed)|Executed" "$out/$phase.log" | sed "s|$PWD/||g" | tee -a "$out/summary.txt" | tail -30
     xcrun xcresulttool export attachments --path "out/$round-$phase.xcresult" --output-path "$out/$phase" > /dev/null 2>&1
@@ -77,7 +82,7 @@ for phase in $left; do
     [ "$phase" = "$(echo $left | cut -d' ' -f1)" ] || publish "$out"
     began=$SECONDS
     # A request for a platform that another Mac builds is not for this one.
-    case $phase in tour-mac) made=Release;; tour-tv) made=Release-appletvsimulator;; tour-vision) made=Release-xrsimulator;; tour-* | play-*) made=Release-iphonesimulator;; *) made=;; esac
+    case $phase in tour-mac) made=Release;; tour-tv) made=Release-appletvsimulator;; tour-vision) made=Release-xrsimulator;; tour-* | play-small | play-pad) made=Release-iphonesimulator;; play-mac) made=Release;; play-tv) made=Release-appletvsimulator;; play-vision) made=Release-xrsimulator;; *) made=;; esac
     if [ -n "$made" ] && [ ! -d "build/Build/Products/$made/RollCredits.app" ]; then
         case "$made $PHASES " in Release-iphone*" ios "* | Release\ *" mac "* | Release-apple*" tv "* | Release-xr*" vision "*) failed "$phase";; *) say "SKIP $phase"; touch "$state/$phase";; esac
         continue
@@ -128,6 +133,9 @@ for phase in $left; do
     tour-vision) tour tour-vision Release-xrsimulator short "Vision Pro" && passed "$phase" || failed "$phase";;
     play-small) play play-small "iPhone 1[6-9]e" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
     play-pad) play play-pad "iPad Pro 11" "iPad Pro" && passed "$phase" || failed "$phase";;
+    play-mac) play play-mac mac && passed "$phase" || failed "$phase";;
+    play-tv) play play-tv "Apple TV 4K" && passed "$phase" || failed "$phase";;
+    play-vision) play play-vision "Vision Pro" && passed "$phase" || failed "$phase";;
     esac
 done
 }
