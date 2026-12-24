@@ -6,6 +6,7 @@ import SwiftUI
 
 /// A live set. The player works until the goals are met, then rolls a take.
 struct StageStation: View {
+    @Environment(\.room) private var size
     @Environment(Game.self) private var game
     @Environment(Stage.self) private var floor
     var lesson: Lesson
@@ -19,11 +20,10 @@ struct StageStation: View {
     @State private var phase = Phase.working
     @State private var helps = 0
     @State private var showsSteps = false
-    @State private var size = CGSize.zero
     @State private var refusals = 0
     @State private var job: Task<Void, Never>?
 
-    private var isTight: Bool { size.height < px(560) || size.width < px(740) }
+    private var isTight: Bool { size.isShallow || size.width < px(740) }
     private var results: [Goal.Result] { floor.reading.map { r in stage.goals.map { $0.check(r) } } ?? stage.goals.map { _ in Goal.Result(isMet: false, closeness: 0, reading: "…") } }
     private var isReady: Bool { floor.reading != nil && results.allSatisfy(\.isMet) }
 
@@ -64,7 +64,6 @@ struct StageStation: View {
         .overlay { if showsSteps { StepsCard(lesson: lesson) { showsSteps = false } } }
         .overlay { banner }
         .disabled(phase != .working || !isLive)
-        .onGeometryChange(for: CGSize.self, of: \.size) { size = $0 }
         .onAppear(perform: open)
         .onDisappear { job?.cancel() }
         .onChange(of: isReady) { if isReady, phase == .working, isLive { Haptics.success(); game.sound.play(Foley.cut(), gain: 0.5) } }

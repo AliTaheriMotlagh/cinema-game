@@ -13,14 +13,17 @@ struct TitleScreen: View {
     @State private var name = ""
     @FocusState private var isTyping: Bool
 
+    /// Where the camera looks: left of the desk, so the title has the dark side of the room to itself.
+    private static let heart = SIMD3<Float>(-0.85, 1.25, -1.2)
+
     var body: some View {
         ZStack(alignment: .bottomLeading) {
             StageView().ignoresSafeArea().accessibilityHidden(true)
-            LinearGradient(colors: [.black.opacity(0.85), .black.opacity(0.0)], startPoint: .bottomLeading, endPoint: .center).ignoresSafeArea().allowsHitTesting(false)
+            LinearGradient(stops: [.init(color: .black.opacity(0.9), location: 0), .init(color: .black.opacity(0.62), location: 0.4), .init(color: .clear, location: 0.78)], startPoint: .bottomLeading, endPoint: .topTrailing).ignoresSafeArea().allowsHitTesting(false)
             VStack(alignment: .leading, spacing: px(18)) {
                 VStack(alignment: .leading, spacing: px(4)) {
                     Text("Roll Credits").font(.title(52)).kerning(1).accessibilityAddTraits(.isHeader)
-                    Text("Learn every job on a film. Earn your name at the end of it.").font(.label(18)).foregroundStyle(Theme.dim)
+                    Text("Learn every job on a film. Earn your name at the end of it.").font(.label(18)).foregroundStyle(.white.opacity(0.85)).shadow(color: .black, radius: 5)
                 }
                 if game.progress.hasSeenWelcome { menu } else { welcome }
             }
@@ -45,7 +48,7 @@ struct TitleScreen: View {
             Text("Whose name goes in the credits?").font(.label(16))
             HStack(spacing: px(12)) {
                 TextField("Your name", text: $name).font(.title(20)).namesOnly().focused($isTyping).submitLabel(.done)
-                    .padding(.horizontal, px(14)).frame(width: px(260), height: px(46)).background(.white.opacity(0.12), in: .rect(cornerRadius: 5)).onSubmit(begin).accessibilityIdentifier("name")
+                    .padding(.horizontal, px(14)).frame(width: px(260), height: px(46)).background(.black.opacity(0.5), in: .rect(cornerRadius: px(5))).overlay(RoundedRectangle(cornerRadius: px(5)).stroke(.white.opacity(0.4))).onSubmit(begin).accessibilityIdentifier("name")
                 ActionButton(title: "Begin", action: begin).disabled(name.trimmingCharacters(in: .whitespaces).isEmpty).opacity(name.trimmingCharacters(in: .whitespaces).isEmpty ? 0.4 : 1).accessibilityIdentifier("begin")
             }
         }
@@ -64,7 +67,7 @@ struct TitleScreen: View {
         var state = StageState(set: script.set, camera: AutoCrew.stock(for: script), actors: script.actors(cast: ScriptScene.defaultCast[script.id]!, manifest: manifest), atmosphere: script.atmosphere())
         state.camera.focalLength = 32
         state.camera.position = SIMD3(-1.35, 1.35, 3.6)
-        state.camera.aim(at: SIMD3(-0.15, 1.3, -1.2))
+        state.camera.aim(at: Self.heart)
         state.camera.focusDistance = 5
         stage.open(Setup(state: state, grade: Grade(look: "ember", lookStrength: 1)))
         AutoCrew.light(&stage.setup.state, people: stage.people, manifest: manifest, mood: .night)
@@ -79,7 +82,7 @@ struct TitleScreen: View {
             var c = from
             let t = still ? 0 : Float(sin((CACurrentMediaTime() - started) / 14))
             c.position += SIMD3(t * 0.55, 0, -abs(t) * 0.35)
-            c.aim(at: SIMD3(-0.15, 1.3, -1.2))
+            c.aim(at: Self.heart)
             return (c, false)
         }
         game.sound.ambience(set: "office", isNight: true, gain: 0.7)

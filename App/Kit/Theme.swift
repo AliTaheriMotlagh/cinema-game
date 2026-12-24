@@ -187,8 +187,7 @@ struct Paper<Content: View>: View {
 
     var body: some View {
         content.foregroundStyle(Theme.ink).padding(.horizontal, px(26)).padding(.vertical, px(22))
-            .background(colour, in: .rect(cornerRadius: px(3)))
-            .shadow(color: .black.opacity(0.5), radius: 18, y: 8)
+            .background { RoundedRectangle(cornerRadius: px(3)).fill(colour).shadow(color: .black.opacity(0.5), radius: 18, y: 8) }
     }
 }
 

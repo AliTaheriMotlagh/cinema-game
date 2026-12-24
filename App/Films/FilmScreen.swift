@@ -5,12 +5,14 @@ import SwiftUI
 
 /// The production board: one strip for every job, on the paper of its department.
 struct FilmScreen: View {
+    @Environment(\.room) private var room
     @Environment(Game.self) private var game
     var id: UUID
     @State private var title = ""
-    @State private var isTight = false
     @State private var isDeleting = false
     @FocusState private var isNaming: Bool
+
+    private var isTight: Bool { room.isNarrow }
 
     var body: some View {
         if let film = game.film(id) {
@@ -26,7 +28,6 @@ struct FilmScreen: View {
                 BackButton().padding(px(16))
             }
             .background(Theme.black)
-            .onGeometryChange(for: Bool.self) { $0.size.width < px(660) } action: { isTight = $0 }
             .onAppear { title = film.title; game.sound.ambience(set: nil) }
             .confirmationDialog("Delete “\(film.title)”? The film cannot be brought back.", isPresented: $isDeleting, titleVisibility: .visible) {
                 Button("Delete the film", role: .destructive) { game.path.removeLast(); game.delete(film) }

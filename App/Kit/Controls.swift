@@ -9,6 +9,9 @@ struct DialSpec {
     /// Values with a long mark and a number.
     var isMajor: (Double) -> Bool = { _ in true }
 
+    /// Points between two marks. A ring where every mark has a number needs room for the numbers.
+    var gap: CGFloat { px(values.count(where: isMajor) * 2 > values.count ? 48 : 13) }
+
     func nearest(_ v: Double) -> Int { values.indices.min { abs(values[$0] - v) < abs(values[$1] - v) } ?? 0 }
 
     /// The value a number of clicks away, staying on the ring.
@@ -19,7 +22,6 @@ struct DialSpec {
 struct Dial: View {
     var spec: DialSpec
     @Binding var value: Double
-    var spacing: CGFloat = 13
     @State private var origin: Double?
     @State private var place = 0.0
 
@@ -53,7 +55,7 @@ struct Dial: View {
 
     private var ring: some View {
         Canvas { context, size in
-            let middle = size.width / 2, gap = px(spacing)
+            let middle = size.width / 2, gap = spec.gap
             for i in spec.values.indices {
                 let x = middle + (Double(i) - place) * gap
                 guard x > -40, x < size.width + 40 else { continue }
@@ -69,7 +71,7 @@ struct Dial: View {
         .gesture(DragGesture(minimumDistance: 1).onChanged { g in
             let from = origin ?? place
             origin = from
-            place = min(max(from - g.translation.width / px(spacing), 0), Double(max(spec.values.count - 1, 0)))
+            place = min(max(from - g.translation.width / spec.gap, 0), Double(max(spec.values.count - 1, 0)))
             guard !spec.values.isEmpty else { return }
             let new = spec.values[Int(place.rounded())]
             if new != value { value = new; Haptics.click() }
@@ -152,6 +154,10 @@ struct Choices<Value: Hashable>: View {
     @Binding var selection: Value
 
     var body: some View {
+        ScrollViewReader { row in list.onAppear { row.scrollTo(selection) }.onChange(of: selection) { withAnimation { row.scrollTo(selection) } } }
+    }
+
+    private var list: some View {
         ScrollView(.horizontal) {
             HStack(spacing: px(6)) {
                 ForEach(options, id: \.value) { option in

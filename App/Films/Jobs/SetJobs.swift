@@ -49,13 +49,15 @@ struct WalkControl: View {
 
 /// Paint, costume and set dressing.
 struct DesignJob: View {
+    @Environment(\.room) private var room
     @Environment(Game.self) private var game
     @Environment(Stage.self) private var stage
     @Environment(Bench.self) private var bench
     var leave: (Bool) -> Void
     @State private var tool = Tool.paint
     @State private var angle = AutoCrew.Angle.master
-    @State private var isTight = false
+
+    private var isTight: Bool { room.isShallow }
 
     var body: some View {
         SetScreen(canLook: true) { _ in EmptyView() } top: {
@@ -67,7 +69,6 @@ struct DesignJob: View {
         } bottom: {
             HStack { ToolRow(tools: [.paint, .wardrobe, .dressing], selection: $tool); AngleRow(angle: $angle) }
         }
-        .onGeometryChange(for: Bool.self) { $0.size.height < px(560) } action: { isTight = $0 }
         .onAppear { open() }
         .onChange(of: bench.scene) { old, _ in collect(old); open() }
         .animation(.easeOut(duration: 0.2), value: tool)
@@ -93,6 +94,7 @@ struct DesignJob: View {
 
 /// Blocking, how big they play it, and a rehearsal to see it.
 struct DirectionJob: View {
+    @Environment(\.room) private var room
     @Environment(Game.self) private var game
     @Environment(Stage.self) private var stage
     @Environment(Bench.self) private var bench
@@ -101,10 +103,11 @@ struct DirectionJob: View {
     @State private var intensity = 1.0
     @State private var isRehearsing = false
     @State private var player: FilmPlayer?
-    @State private var isTight = false
     @State private var job: Task<Void, Never>?
 
     private var hasNews: Bool { intensity != bench.work.intensity || stage.setup.state.actors != bench.work.state.actors }
+
+    private var isTight: Bool { room.isShallow }
 
     var body: some View {
         SetScreen(canLook: player == nil) { _ in EmptyView() } top: {
@@ -135,7 +138,6 @@ struct DirectionJob: View {
         }
         .overlay { if isRehearsing { Working(text: "They run their lines") } }
         .disabled(isRehearsing)
-        .onGeometryChange(for: Bool.self) { $0.size.height < px(560) } action: { isTight = $0 }
         .onAppear { open() }
         .onChange(of: bench.scene) { old, _ in stopWatching(); collect(old); open() }
         .onDisappear { job?.cancel(); player?.stop() }
@@ -198,19 +200,21 @@ struct DirectionJob: View {
 
 /// Lamps, practicals, air and exposure, with the press's own marks to work towards.
 struct LightingJob: View {
+    @Environment(\.room) private var room
     @Environment(Game.self) private var game
     @Environment(Stage.self) private var stage
     @Environment(Bench.self) private var bench
     var leave: (Bool) -> Void
     @State private var tool = Tool.lights
     @State private var angle = AutoCrew.Angle.closeA
-    @State private var isTight = false
 
     private var tools: [Tool] { [.lights, .practicals, .iris, .filter, .sensitivity, .whiteBalance, .haze] + (stage.manifest?.isExterior == true ? [.hour, .rain] : []) }
     private var goals: [Goal] {
         let names = Dictionary(uniqueKeysWithValues: stage.setup.state.actors.map { ($0.id, CastMember.named($0.cast).name.components(separatedBy: " ")[0]) })
         return Critics.lightGoals(bench.work.script.mood, parts: names)
     }
+
+    private var isTight: Bool { room.isShallow }
 
     var body: some View {
         let goals = goals, results = goals.map { goal in stage.reading.map(goal.check) ?? Goal.Result(isMet: false, closeness: 0, reading: "…") }
@@ -237,7 +241,6 @@ struct LightingJob: View {
                 if !tool.hasPanel { ToolControl(tool: tool).frame(maxWidth: px(640)) }
             }
         }
-        .onGeometryChange(for: Bool.self) { $0.size.height < px(560) } action: { isTight = $0 }
         .onAppear { open() }
         .onChange(of: bench.scene) { old, _ in collect(old); open() }
         .animation(.easeOut(duration: 0.2), value: tool)
@@ -284,6 +287,7 @@ struct LightingJob: View {
 
 /// The grade: one look for the whole film, tried on any moment of it.
 struct ColourJob: View {
+    @Environment(\.room) private var room
     @Environment(Game.self) private var game
     @Environment(Stage.self) private var stage
     @Environment(Bench.self) private var bench
@@ -291,7 +295,8 @@ struct ColourJob: View {
     @State private var time = 1.0
     @State private var isBefore = false
     @State private var kept: Grade?
-    @State private var isTight = false
+
+    private var isTight: Bool { room.isShallow }
 
     var body: some View {
         SetScreen { _ in EmptyView() } top: {
@@ -307,7 +312,6 @@ struct ColourJob: View {
         } bottom: {
             Fader(title: "Moment", value: $time, range: bench.work.range, label: { String(format: "%.1f s", $0) }).frame(maxWidth: px(620))
         }
-        .onGeometryChange(for: Bool.self) { $0.size.height < px(560) } action: { isTight = $0 }
         .onAppear { open() }
         .onChange(of: bench.scene) { collect(); open() }
     }

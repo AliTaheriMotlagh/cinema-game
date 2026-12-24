@@ -47,6 +47,24 @@ nonisolated enum Device {
 /// Points on a phone, scaled for the machine.
 nonisolated func px(_ points: CGFloat) -> CGFloat { points * Device.scale }
 
+/// The space a screen has. Measured once, at the root, so a screen that wants more than it has cannot fool itself.
+private nonisolated struct RoomKey: EnvironmentKey { static let defaultValue = CGSize(width: 844, height: 390) }
+/// Something is lying over the set, so its controls stay out of sight.
+private nonisolated struct CoverKey: EnvironmentKey { static let defaultValue = false }
+
+extension EnvironmentValues {
+    var room: CGSize { get { self[RoomKey.self] } set { self[RoomKey.self] = newValue } }
+    var isCovered: Bool { get { self[CoverKey.self] } set { self[CoverKey.self] = newValue } }
+}
+
+extension CGSize {
+    /// A phone on its side.
+    var isShallow: Bool { height < px(560) }
+    /// A phone or a slim window standing up.
+    var isNarrow: Bool { width < px(660) }
+    var isTall: Bool { height > width }
+}
+
 extension View {
     /// A field for somebody's name: capital letters where a keyboard on glass can offer them, and no corrections.
     func namesOnly() -> some View {

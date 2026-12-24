@@ -27,7 +27,7 @@ struct LessonScreen: View {
     var body: some View {
         ZStack(alignment: .topLeading) {
             Theme.black.ignoresSafeArea()
-            station.id(round).allowsHitTesting(isBriefed && take == nil).accessibilityHidden(!isBriefed || take != nil)
+            station.id(round).allowsHitTesting(isBriefed && take == nil).accessibilityHidden(!isBriefed || take != nil).environment(\.isCovered, !isBriefed || take != nil)
             if !isBriefed { brief.transition(.opacity) }
             if let take { gate(take).transition(.opacity) }
         }

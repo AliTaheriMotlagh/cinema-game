@@ -3,6 +3,7 @@ import SwiftUI
 
 /// The production board: cards go in columns until every note is satisfied.
 struct BoardStation: View {
+    @Environment(\.room) private var size
     @Environment(Game.self) private var game
     var lesson: Lesson
     var board: BoardLesson
@@ -15,12 +16,11 @@ struct BoardStation: View {
     @State private var checked: [Bool]?
     @State private var checks = 0
     @State private var helps = 0
-    @State private var size = CGSize.zero
     @State private var refusals = 0
 
     private static let space = "board"
     private var loose: [BoardLesson.Card] { board.cards.filter { card in !placed.values.contains { $0.contains(card.id) } } }
-    private var isTight: Bool { size.height < px(560) }
+    private var isTight: Bool { size.isShallow }
     private var isTall: Bool { size.height > size.width }
     private func card(_ id: String) -> BoardLesson.Card { board.cards.first { $0.id == id } ?? board.cards[0] }
 
@@ -46,7 +46,6 @@ struct BoardStation: View {
             }
         }
         .coordinateSpace(.named(Self.space))
-        .onGeometryChange(for: CGSize.self, of: \.size) { size = $0 }
         .animation(.snappy(duration: 0.22), value: placed)
     }
 

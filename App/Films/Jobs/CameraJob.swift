@@ -8,6 +8,7 @@ import SwiftUI
 
 /// Pick an angle, roll, and operate it while the scene plays. The take is what the hands did.
 struct CameraJob: View {
+    @Environment(\.room) private var room
     @Environment(Game.self) private var game
     @Environment(Stage.self) private var stage
     @Environment(Bench.self) private var bench
@@ -25,7 +26,6 @@ struct CameraJob: View {
     @State private var takes = 0
     /// The scene the headphones have.
     @State private var heard = -1
-    @State private var isTight = false
     @State private var job: Task<Void, Never>?
 
     /// Follows the hand thirty times a second.
@@ -56,9 +56,13 @@ struct CameraJob: View {
     private var mine: [Shot] { bench.work.shots.filter(\.isPlayers) }
     private var duration: Double { bench.work.performance?.duration ?? 1 }
 
+    private var isTight: Bool { room.isShallow }
+
     var body: some View {
         SetScreen(canLook: phase == .framing || phase == .rolling, showsThirds: phase == .framing, isRolling: phase == .rolling) { _ in EmptyView() } top: {
-            JobBar(title: "Camera") { leave($0) } middle: { if phase != .rolling, !isTight { TakeInfo() } }
+            JobBar(title: "Camera") { leave($0) } middle: {
+                if !isTight { if phase != .rolling { TakeInfo() } } else if phase == .framing { AngleRow(angle: $angle, angles: AutoCrew.Angle.allCases) }
+            }
                 .disabled(phase == .slate || phase == .rolling)
         } leading: {
             VStack { Spacer(); if phase != .watching { WalkControl() } }
@@ -73,14 +77,13 @@ struct CameraJob: View {
                 if phase == .rolling || phase == .watching {
                     ProgressView(value: recorder.progress).tint(Theme.record).frame(maxWidth: px(520)).opacity(phase == .rolling ? 1 : 0)
                 } else {
-                    AngleRow(angle: $angle, angles: AutoCrew.Angle.allCases)
+                    if !isTight { AngleRow(angle: $angle, angles: AutoCrew.Angle.allCases) }
                     ToolRow(tools: hasPuller ? [.lens, .height, .roll, .support] : [.lens, .focus, .height, .roll, .support], selection: $tool)
                     ToolControl(tool: tool).frame(maxWidth: px(640))
                 }
             }
         }
         .overlay { if phase == .slate { Slate(scene: bench.work.script.heading, take: takes) } }
-        .onGeometryChange(for: Bool.self) { $0.size.height < px(560) } action: { isTight = $0 }
         .onAppear { open() }
         .onChange(of: bench.scene) { open() }
         .onDisappear { job?.cancel(); stage.onTick = nil }
@@ -112,7 +115,7 @@ struct CameraJob: View {
                         }
                     }
                 }
-                .frame(maxHeight: px(isTight ? 90 : 220)).fixedSize(horizontal: false, vertical: true)
+                .frame(maxHeight: min(px(44) * CGFloat(mine.count), px(isTight ? 90 : 220)))
             }
         }
         .monitorPanel(10).frame(width: px(isTight ? 190 : 230))

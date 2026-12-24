@@ -3,9 +3,11 @@ import SwiftUI
 
 /// One picture and one plan have to sell the film.
 struct ReleaseJob: View {
+    @Environment(\.room) private var room
     @Environment(Bench.self) private var bench
     var leave: (Bool) -> Void
-    @State private var isTall = false
+
+    private var isTall: Bool { room.isTall }
 
     var body: some View {
         @Bindable var bench = bench
@@ -41,6 +43,5 @@ struct ReleaseJob: View {
         }
         .padding(.horizontal, px(14)).padding(.vertical, px(8))
         .background(Theme.slate.ignoresSafeArea())
-        .onGeometryChange(for: Bool.self) { $0.size.height > $0.size.width } action: { isTall = $0 }
     }
 }

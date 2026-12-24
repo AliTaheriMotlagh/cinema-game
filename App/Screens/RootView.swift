@@ -7,10 +7,15 @@ struct RootView: View {
 
     var body: some View {
         @Bindable var game = game
-        ZStack {
-            Theme.black.ignoresSafeArea()
-            screen.id(game.path).transition(.opacity)
+        GeometryReader { geometry in
+            ZStack {
+                Theme.black.ignoresSafeArea()
+                screen.id(game.path).transition(.opacity)
+            }
+            .frame(width: geometry.size.width, height: geometry.size.height)
+            .environment(\.room, geometry.size)
         }
+        .background(Theme.black.ignoresSafeArea())
         .animation(.easeInOut(duration: 0.28), value: game.path)
         .foregroundStyle(.white)
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)

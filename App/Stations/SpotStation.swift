@@ -4,6 +4,7 @@ import SwiftUI
 
 /// Look closely, then choose. Every answer, right or wrong, says why.
 struct SpotStation: View {
+    @Environment(\.room) private var size
     @Environment(Game.self) private var game
     @Environment(Stage.self) private var floor
     var lesson: Lesson
@@ -16,7 +17,6 @@ struct SpotStation: View {
     @State private var last: Int?
     @State private var pictures: [Int: [CGImage]] = [:]
     @State private var flipped = false
-    @State private var size = CGSize.zero
 
     private var now: SpotLesson.Round { spot.rounds[round] }
     private var isAnswered: Bool { chosen.contains { now.options[$0].isRight } }
@@ -28,7 +28,7 @@ struct SpotStation: View {
         VStack(spacing: px(10)) {
             HStack(spacing: px(10)) {
                 BackButton(symbol: "xmark")
-                Text(now.question).font(.title(size.height < px(560) ? 18 : 24)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader).accessibilityIdentifier("question")
+                Text(now.question).font(.title(size.isShallow ? 18 : 24)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader).accessibilityIdentifier("question")
                 Spacer(minLength: px(6))
                 Text("\(round + 1) of \(spot.rounds.count)").font(.gear(20)).foregroundStyle(Theme.dim)
             }
@@ -42,7 +42,6 @@ struct SpotStation: View {
         }
         .padding(.horizontal, px(14)).padding(.vertical, px(8)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(Theme.slate.ignoresSafeArea())
-        .onGeometryChange(for: CGSize.self, of: \.size) { size = $0 }
         .animation(.easeOut(duration: 0.2), value: chosen)
         .animation(.easeOut(duration: 0.25), value: round)
         .task(id: round) { await develop() }

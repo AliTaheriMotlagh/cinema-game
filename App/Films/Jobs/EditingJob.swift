@@ -4,13 +4,15 @@ import SwiftUI
 
 /// The cutting room: the scene plays, and touching an angle cuts to it.
 struct EditingJob: View {
+    @Environment(\.room) private var room
     @Environment(Game.self) private var game
     @Environment(Bench.self) private var bench
     var leave: (Bool) -> Void
     @State private var player: FilmPlayer?
     @State private var picked: Int?
     @State private var stills: [String: CGImage] = [:]
-    @State private var isTight = false
+
+    private var isTight: Bool { room.isShallow }
 
     var body: some View {
         SetScreen { _ in EmptyView() } top: {
@@ -23,7 +25,6 @@ struct EditingJob: View {
             }
             .padding(px(8)).background(Theme.slate.opacity(0.96), in: .rect(cornerRadius: px(10)))
         }
-        .onGeometryChange(for: Bool.self) { $0.size.height < px(560) } action: { isTight = $0 }
         .onAppear { open() }
         .onChange(of: bench.scene) { open() }
         .onDisappear { player?.stop() }

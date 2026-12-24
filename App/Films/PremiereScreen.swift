@@ -165,6 +165,7 @@ struct Marquee: View {
 
 /// The morning after: what the papers said, what it won, and what to do with the film.
 private struct Papers: View {
+    @Environment(\.room) private var room
     @Environment(Game.self) private var game
     var film: FilmProject
     var report: FilmReport
@@ -172,7 +173,8 @@ private struct Papers: View {
     var watch: () -> Void
     @State private var exporter = Exporter()
     @State private var note: String?
-    @State private var isTight = false
+
+    private var isTight: Bool { room.isNarrow }
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -199,7 +201,6 @@ private struct Papers: View {
             BackButton().padding(px(16))
         }
         .background(Theme.black)
-        .onGeometryChange(for: Bool.self) { $0.size.width < px(620) } action: { isTight = $0 }
         .onDisappear { exporter.cancel() }
     }
 

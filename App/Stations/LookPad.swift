@@ -123,6 +123,8 @@ struct FrameLines: View {
 /// The set, the picture's place on it, and controls laid round that place.
 struct SetScreen<Overlay: View, Top: View, Leading: View, Trailing: View, Bottom: View>: View {
     @Environment(Stage.self) private var stage
+    @Environment(\.room) private var room
+    @Environment(\.isCovered) private var isCovered
     var canLook = false
     var showsThirds = false
     var isRolling = false
@@ -146,18 +148,29 @@ struct SetScreen<Overlay: View, Top: View, Leading: View, Trailing: View, Bottom
             .ignoresSafeArea()
             VStack(spacing: px(6)) {
                 top
-                HStack(spacing: px(8)) {
-                    leading
-                    Color.clear.allowsHitTesting(false).frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { window = $0; place() }
-                    trailing
+                if room.isTall {
+                    // Standing up, the picture takes the top of the glass and the tools lie under it.
+                    finder
+                    if hasSides { HStack(alignment: .bottom, spacing: px(8)) { leading; Spacer(minLength: 0); trailing }.frame(height: room.height * 0.42) }
+                } else {
+                    HStack(spacing: px(8)) { leading; finder; trailing }
                 }
                 bottom
             }
             .padding(.horizontal, px(10)).padding(.vertical, px(8))
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .opacity(isCovered ? 0 : 1)
         }
         .onAppear(perform: place)
         .onChange(of: stage.isReady) { place() }
+    }
+
+    private var hasSides: Bool { Leading.self != EmptyView.self || Trailing.self != EmptyView.self }
+
+    /// The gap between the controls, which is where the picture goes.
+    private var finder: some View {
+        Color.clear.allowsHitTesting(false).frame(maxWidth: .infinity, maxHeight: .infinity)
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { window = $0; place() }
     }
 
     /// Tells the stage which part of the view the recorded picture may use.

@@ -105,19 +105,28 @@ struct Poster: View {
         .accessibilityElement().accessibilityLabel("Poster for \(film.title)")
     }
 
-    private var key: String { "\(film.id)\(film.posterMoment)\(film.grade.hashValue)\(film.isShot)" }
+    private var key: String { "\(film.id)\(film.grade.hashValue)" + (film.isShot ? "\(film.posterMoment)" : "test\(film.cast.hashValue)") }
 
     private func develop() async {
-        guard film.isShot else { picture = nil; return }
         if let ready = game.posters[key] { picture = ready; return }
         try? await Task.sleep(for: .milliseconds(120))
-        guard !Task.isCancelled, let made = game.frame(of: film, at: film.posterMoment, width: 760) else { return }
+        guard !Task.isCancelled, let made = film.isShot ? game.frame(of: film, at: film.posterMoment, width: 760) : game.cameraTest(for: film, width: 760) else { return }
         game.posters = [key: made].merging(game.posters) { a, _ in a }
         picture = made
     }
 }
 
 extension Game {
+    /// A test shot of the lead on the first set, for a film nobody has filmed yet.
+    func cameraTest(for film: FilmProject, width: Int) -> CGImage? {
+        guard let work = film.scenes.first, let manifest = try? content.manifest(work.state.set) else { return nil }
+        let mood = work.script.mood
+        return stage.photograph(Setup(state: work.state, grade: film.grade), frame: { setup, people in
+            AutoCrew.light(&setup.state, people: people, manifest: manifest, mood: mood)
+            setup.camera = AutoCrew.camera(.closeA, base: setup.camera, people: people, manifest: manifest)
+        }, width: width)
+    }
+
     /// One finished frame, or nil where the film has no picture.
     func frame(of film: FilmProject, at time: Double, width: Int) -> CGImage? {
         guard case let .scene(index, t, shotID, _) = film.moment(at: time), let shot = film.scenes[index].shot(shotID) else { return nil }

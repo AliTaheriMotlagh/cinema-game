@@ -5,6 +5,7 @@ import SwiftUI
 
 /// Headshots on the table, a part in the hand, and an audition to settle it.
 struct CastingJob: View {
+    @Environment(\.room) private var room
     @Environment(Game.self) private var game
     @Environment(Stage.self) private var stage
     @Environment(Bench.self) private var bench
@@ -12,10 +13,11 @@ struct CastingJob: View {
     @State private var part = "a"
     @State private var player: FilmPlayer?
     @State private var isCalling = false
-    @State private var isTight = false
     @State private var job: Task<Void, Never>?
 
     private var parts: [String] { bench.film.script.parts.keys.sorted() }
+
+    private var isTight: Bool { room.isNarrow }
 
     var body: some View {
         if let player { audition(player) } else { table }
@@ -27,13 +29,17 @@ struct CastingJob: View {
             let layout = isTight ? AnyLayout(VStackLayout(alignment: .leading, spacing: px(12))) : AnyLayout(HStackLayout(alignment: .top, spacing: px(18)))
             layout {
                 sides.frame(maxWidth: isTight ? .infinity : px(270))
-                ScrollView {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: px(132)), spacing: px(10), alignment: .top)], spacing: px(10)) {
-                        ForEach(CastMember.all) { member in
-                            Headshot(member: member, playing: bench.film.cast.filter { $0.value == member.id }.keys.sorted().compactMap { bench.film.script.parts[$0] }, isPicked: bench.film.cast[part] == member.id) { choose(member) }
+                ScrollViewReader { table in
+                    ScrollView {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: px(132)), spacing: px(10), alignment: .top)], spacing: px(10)) {
+                            ForEach(CastMember.all) { member in
+                                Headshot(member: member, playing: bench.film.cast.filter { $0.value == member.id }.keys.sorted().compactMap { bench.film.script.parts[$0] }, isPicked: bench.film.cast[part] == member.id) { choose(member) }
+                            }
                         }
+                        .padding(px(4))
                     }
-                    .padding(px(4))
+                    .onAppear { table.scrollTo(bench.film.cast[part]) }
+                    .onChange(of: part) { withAnimation { table.scrollTo(bench.film.cast[part]) } }
                 }
             }
         }
@@ -41,7 +47,6 @@ struct CastingJob: View {
         .background(Theme.slate.ignoresSafeArea())
         .overlay { if isCalling { Working(text: "\(CastMember.named(bench.film.cast[part] ?? "").name) reads the scene") } }
         .disabled(isCalling)
-        .onGeometryChange(for: Bool.self) { $0.size.width < px(660) } action: { isTight = $0 }
         .onDisappear { job?.cancel() }
     }
 

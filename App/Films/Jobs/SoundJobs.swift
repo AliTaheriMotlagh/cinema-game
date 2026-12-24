@@ -5,6 +5,7 @@ import SwiftUI
 
 /// A desk under a playing scene. Moving a fader mixes the scene again while it runs.
 private struct Desk<Side: View>: View {
+    @Environment(\.room) private var room
     @Environment(Game.self) private var game
     @Environment(Bench.self) private var bench
     var title: String
@@ -14,7 +15,8 @@ private struct Desk<Side: View>: View {
     @ViewBuilder var side: (Reel.Report?) -> Side
     @State private var player: FilmPlayer?
     @State private var remix: Task<Void, Never>?
-    @State private var isTight = false
+
+    private var isTight: Bool { room.isShallow }
 
     var body: some View {
         SetScreen { _ in EmptyView() } top: {
@@ -32,7 +34,6 @@ private struct Desk<Side: View>: View {
             HStack(spacing: px(10)) { ForEach(controls.indices, id: \.self) { ChannelFader(control: controls[$0], value: $values[$0]) } }
                 .frame(height: px(isTight ? 150 : 230))
         }
-        .onGeometryChange(for: Bool.self) { $0.size.height < px(560) } action: { isTight = $0 }
         .onAppear { open() }
         .onChange(of: bench.scene) { open() }
         .onChange(of: bench.film.mix) { mixAgain() }
@@ -69,6 +70,7 @@ private struct Desk<Side: View>: View {
 
 /// Voices, room, steps and music in balance.
 struct SoundJob: View {
+    @Environment(\.room) private var room
     @Environment(Bench.self) private var bench
     var leave: (Bool) -> Void
 
@@ -79,15 +81,15 @@ struct SoundJob: View {
 
     var body: some View {
         Desk(title: "Sound", controls: Self.controls, values: Binding(get: { let m = bench.film.mix; return [m.voices, m.room, m.foley, m.music, m.duck] }, set: { bench.film.mix = MixSettings(voices: $0[0], room: $0[1], foley: $0[2], music: $0[3], duck: $0[4]) }), leave: leave) { report in
-            VStack(alignment: .leading, spacing: px(12)) {
+            VStack(alignment: .leading, spacing: px(room.isShallow ? 7 : 12)) {
                 if let report {
                     if let over = report.voiceOverMusic { ReadingBar(reading: .init(label: "Voices over music", value: over, target: 8 ... 22, unit: "dB")) }
                     ReadingBar(reading: .init(label: "Loudness", value: report.loudness, target: -17.5 ... -14.5, unit: "LUFS"))
                     ReadingBar(reading: .init(label: "Loudest peak", value: report.peak, target: -12 ... -0.9, unit: "dB"))
                 } else { ProgressView().tint(.white) }
-                Text("Every word must land. The music may only touch it.").font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
+                if !room.isShallow { Text("Every word must land. The music may only touch it.").font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true) }
             }
-            .monitorPanel()
+            .monitorPanel(room.isShallow ? 9 : 12)
         }
     }
 }

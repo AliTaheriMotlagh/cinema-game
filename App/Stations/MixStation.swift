@@ -5,6 +5,7 @@ import SwiftUI
 
 /// Faders whose results pull against each other: a mix, a score, a budget, a jump.
 struct MixStation: View {
+    @Environment(\.room) private var size
     @Environment(Game.self) private var game
     var lesson: Lesson
     var mix: MixLesson
@@ -14,7 +15,6 @@ struct MixStation: View {
     @State private var values: [Double]
     @State private var helps = 0
     @State private var isShowing = false
-    @State private var size = CGSize.zero
     @State private var sound: Task<Void, Never>?
 
     init(lesson: Lesson, mix: MixLesson, isLive: Bool, finish: @escaping (Take) -> Void) {
@@ -26,7 +26,7 @@ struct MixStation: View {
     }
 
     private var readings: [MixLesson.Reading] { mix.model(values) }
-    private var isTight: Bool { size.height < px(560) }
+    private var isTight: Bool { size.isShallow }
 
     var body: some View {
         let readings = readings, met = readings.count { $0.isMet }
@@ -44,19 +44,18 @@ struct MixStation: View {
             let layout = size.width > size.height * 1.05 ? AnyLayout(HStackLayout(spacing: px(14))) : AnyLayout(VStackLayout(spacing: px(14)))
             layout {
                 MixPicture(lesson: lesson.id, controls: mix.controls, values: values, readings: readings).frame(maxWidth: .infinity, maxHeight: .infinity)
-                VStack(spacing: px(isTight ? 7 : 12)) { ForEach(readings, id: \.label) { ReadingBar(reading: $0) } }.frame(maxWidth: px(isTight ? 330 : 420))
+                VStack(spacing: px(isTight ? 5 : 12)) { ForEach(readings, id: \.label) { ReadingBar(reading: $0) } }.frame(maxWidth: px(isTight ? 330 : 420))
             }
             HStack(spacing: px(10)) {
                 ForEach(mix.controls.indices, id: \.self) { i in
                     ChannelFader(control: mix.controls[i], value: $values[i])
                 }
             }
-            .frame(height: px(isTight ? 168 : 250))
+            .frame(height: px(isTight ? 156 : 250))
         }
         .padding(.horizontal, px(14)).padding(.vertical, px(8))
         .background(Theme.slate.ignoresSafeArea())
         .disabled(isShowing)
-        .onGeometryChange(for: CGSize.self, of: \.size) { size = $0 }
         .onChange(of: isLive) { isLive ? listen() : hush() }
         .onChange(of: values) { adjust() }
         .onChange(of: met) { old, new in if new > old, isLive { Haptics.success() } }
@@ -129,6 +128,7 @@ struct MixStation: View {
 
 /// One reading with the window it has to land in.
 struct ReadingBar: View {
+    @Environment(\.room) private var room
     var reading: MixLesson.Reading
 
     /// The window sits in the middle of the bar and takes up two fifths of it.
@@ -138,11 +138,11 @@ struct ReadingBar: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: px(3)) {
+        VStack(alignment: .leading, spacing: px(room.isShallow ? 1 : 3)) {
             HStack {
-                Text(reading.label).font(.label(14)).foregroundStyle(.white.opacity(0.85)).lineLimit(1).minimumScaleFactor(0.7)
+                Text(reading.label).font(.label(room.isShallow ? 12 : 14)).foregroundStyle(.white.opacity(0.85)).lineLimit(1).minimumScaleFactor(0.7)
                 Spacer(minLength: px(4))
-                Text(reading.text).font(.gear(19)).foregroundStyle(reading.isMet ? Theme.good : Theme.lamp).contentTransition(.numericText())
+                Text(reading.text).font(.gear(room.isShallow ? 16 : 19)).foregroundStyle(reading.isMet ? Theme.good : Theme.lamp).contentTransition(.numericText())
             }
             GeometryReader { g in
                 ZStack(alignment: .leading) {
@@ -265,8 +265,8 @@ struct MixPicture: View {
             x += box.width
         }
         let edge = limit * scale
-        context.stroke(Path { $0.move(to: CGPoint(x: edge, y: top - px(16))); $0.addLine(to: CGPoint(x: edge, y: top + tall + px(16))) }, with: .color(total > limit ? Theme.record : .white), lineWidth: px(2.5))
-        context.draw(Text("\(Int(limit))k").font(.gear(18)).foregroundStyle(total > limit ? Theme.record : .white), at: CGPoint(x: edge, y: top - px(26)))
+        context.stroke(Path { $0.move(to: CGPoint(x: edge, y: max(top - px(16), px(20)))); $0.addLine(to: CGPoint(x: edge, y: top + tall + px(16))) }, with: .color(total > limit ? Theme.record : .white), lineWidth: px(2.5))
+        context.draw(Text("\(Int(limit))k").font(.gear(18)).foregroundStyle(total > limit ? Theme.record : .white), at: CGPoint(x: edge, y: max(top - px(26), px(9))))
     }
 
     /// A line of dialogue between the noise and the ceiling.
