@@ -1,0 +1,11 @@
+8dda8b0 Light the walk so that whoever follows Harlan can see him [skip ci] [again shots package]
+FAIL package (41 s)
+◇ Test run started.
+✘ Test "Whoever has to be followed can be seen from the first moment to the last" recorded an issue at CurriculumTests.swift:95:37: Expectation failed: (moment.presence → 0.04579870729455239) > 0.05
+✘ Test "Whoever has to be followed can be seen from the first moment to the last" recorded an issue at CurriculumTests.swift:95:37: Expectation failed: (moment.presence → 0.0) > 0.05
+✘ Test "Whoever has to be followed can be seen from the first moment to the last" recorded an issue at CurriculumTests.swift:95:37: Expectation failed: (moment.presence → 0.0) > 0.05
+✘ Test "Whoever has to be followed can be seen from the first moment to the last" recorded an issue at CurriculumTests.swift:95:37: Expectation failed: (moment.presence → 0.0) > 0.05
+✘ Test "Whoever has to be followed can be seen from the first moment to the last" recorded an issue at CurriculumTests.swift:95:37: Expectation failed: (moment.presence → 0.049865841073272) > 0.05
+✘ Test "Whoever has to be followed can be seen from the first moment to the last" failed after 4.429 seconds with 5 issues.
+✘ Suite "Lessons on the set" failed after 13.120 seconds with 5 issues.
+✘ Test run with 88 tests in 25 suites failed after 13.120 seconds with 5 issues.
