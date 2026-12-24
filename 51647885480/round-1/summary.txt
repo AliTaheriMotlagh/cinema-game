@@ -1,0 +1,2 @@
+697b875 Take each picture of the tour before moving on, and keep faces on posters [skip ci] [again tour-small tour-pad]
+PASS ios (156 s)
