@@ -26,7 +26,9 @@ while [ $quiet -lt 150 ]; do
         seen=$total
     else
         sleep 0.4; quiet=$((quiet + 1))
-        xcrun simctl spawn "$device" launchctl list 2> /dev/null | grep -q "$id" || { echo "The game CRASHED after: $(tail -1 "$log")"; break; }
+        # Asked for as a whole: grep leaving early would look like a crash.
+        running=$(xcrun simctl spawn "$device" launchctl list 2> /dev/null)
+        case $running in *"$id"* | "") ;; *) echo "The game CRASHED after: $(tail -1 "$log")"; break;; esac
     fi
 done
 [ $quiet -ge 150 ] && [ $quiet -lt 1000 ] && echo "The game went quiet after: $(tail -1 "$log")"
