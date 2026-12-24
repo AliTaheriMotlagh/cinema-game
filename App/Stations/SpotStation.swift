@@ -100,7 +100,7 @@ struct SpotStation: View {
                 }
                 if isAnswered { ActionButton(title: round + 1 < spot.rounds.count ? "Next question" : "Hand in the notes", symbol: "arrow.right", action: advance).accessibilityIdentifier("advance") }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(maxWidth: .infinity, minHeight: isPair ? nil : size.height - px(90), alignment: .leading)
         }
         .scrollIndicators(.never).scrollBounceBehavior(.basedOnSize)
     }

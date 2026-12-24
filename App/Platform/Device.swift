@@ -14,11 +14,23 @@ typealias PlatformColor = NSColor
 
 /// What the machine in front of the player can do. Screens ask here instead of testing the platform themselves.
 nonisolated enum Device {
-    /// Everything on screen is sized for a phone at arm's length, then multiplied by this. A television is read from a sofa.
+    /// Everything on screen is sized for a phone in the hand, then multiplied by this. A tablet is held further away, and a
+    /// television is read from a sofa.
     #if os(tvOS)
     static let scale: CGFloat = 1.8
     #elseif os(visionOS)
     static let scale: CGFloat = 1.15
+    #elseif os(iOS)
+    static let scale: CGFloat = {
+        #if targetEnvironment(simulator)
+        let model = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] ?? ""
+        #else
+        var info = utsname()
+        uname(&info)
+        let model = withUnsafeBytes(of: info.machine) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
+        #endif
+        return model.hasPrefix("iPad") ? 1.18 : 1
+    }()
     #else
     static let scale: CGFloat = 1
     #endif

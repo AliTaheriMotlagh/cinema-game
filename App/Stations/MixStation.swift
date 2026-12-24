@@ -43,8 +43,8 @@ struct MixStation: View {
             }
             let layout = size.width > size.height * 1.05 ? AnyLayout(HStackLayout(spacing: px(14))) : AnyLayout(VStackLayout(spacing: px(14)))
             layout {
-                MixPicture(lesson: lesson.id, controls: mix.controls, values: values, readings: readings).frame(maxWidth: .infinity, maxHeight: .infinity)
-                VStack(spacing: px(isTight ? 5 : 12)) { ForEach(readings, id: \.label) { ReadingBar(reading: $0) } }.frame(maxWidth: px(isTight ? 330 : 420))
+                MixPicture(lesson: lesson.id, controls: mix.controls, values: values, readings: readings).frame(maxWidth: .infinity, maxHeight: size.isTall ? size.height * 0.34 : .infinity)
+                VStack(spacing: px(isTight ? 5 : 12)) { ForEach(readings, id: \.label) { ReadingBar(reading: $0) } }.frame(maxWidth: size.isTall ? .infinity : px(isTight ? 330 : 420))
             }
             HStack(spacing: px(10)) {
                 ForEach(mix.controls.indices, id: \.self) { i in
@@ -52,6 +52,7 @@ struct MixStation: View {
                 }
             }
             .frame(height: px(isTight ? 156 : 250))
+            if size.isTall { Spacer(minLength: 0) }
         }
         .padding(.horizontal, px(14)).padding(.vertical, px(8))
         .background(Theme.slate.ignoresSafeArea())

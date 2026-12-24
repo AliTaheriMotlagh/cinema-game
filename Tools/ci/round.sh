@@ -98,6 +98,11 @@ for phase in $left; do
         grep -E "error:|✘|recorded an issue|Test run|warning:" "$out/package.log" | sed "s|$PWD/||g" | head -60 | tee -a "$out/summary.txt";;
     mac) build "macOS" "$out/mac.log" build && passed mac || failed mac; problems "$out/mac.log" 60 | tee -a "$out/summary.txt";;
     tv) build "tvOS Simulator" "$out/tv.log" build && passed tv || failed tv; problems "$out/tv.log" 60 | tee -a "$out/summary.txt";;
+    devices)
+        # Real hardware compiles code that simulators never see.
+        good=0
+        for platform in iOS tvOS visionOS; do build "$platform" "$out/device-$platform.log" build && good=$((good + 1)) || say "$platform does not build for real devices"; problems "$out/device-$platform.log" 40 | tee -a "$out/summary.txt"; done
+        [ $good = 3 ] && passed devices || failed devices;;
     vision) build "visionOS Simulator" "$out/vision.log" build && passed vision || failed vision; problems "$out/vision.log" 60 | tee -a "$out/summary.txt";;
     tour-small) tour tour-small Release-iphonesimulator short "iPhone 1[6-9]e" "iPhone SE" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
     tour-large) tour tour-large Release-iphonesimulator full "iPhone 1[78] Pro Max" "Pro Max" && passed "$phase" || failed "$phase";;

@@ -13,6 +13,7 @@ struct Take {
 struct LessonScreen: View {
     @Environment(Game.self) private var game
     @Environment(Stage.self) private var stage
+    @Environment(\.room) private var room
     var lesson: Lesson
     @State private var isBriefed: Bool
     @State private var take: Take?
@@ -78,7 +79,7 @@ struct LessonScreen: View {
                         .buttonStyle(Press()).padding(.top, 4).accessibilityIdentifier("start")
                     }
                 }
-                .frame(maxWidth: px(620)).padding(.vertical, px(24)).padding(.horizontal, px(74)).frame(maxWidth: .infinity)
+                .frame(maxWidth: px(620)).padding(.vertical, px(24)).padding(.horizontal, px(74)).frame(maxWidth: .infinity, minHeight: room.height)
             }
             BackButton(symbol: "xmark").padding(px(16))
         }
@@ -126,7 +127,7 @@ struct LessonScreen: View {
                         QuietButton(title: "Leave set") { game.path.removeLast() }.accessibilityIdentifier("leave")
                     }
                 }
-                .frame(maxWidth: px(640)).padding(px(28)).frame(maxWidth: .infinity)
+                .frame(maxWidth: px(640)).padding(px(28)).frame(maxWidth: .infinity, minHeight: room.height)
             }
         }
     }
