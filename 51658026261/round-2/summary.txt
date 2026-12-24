@@ -13,3 +13,4 @@ voices reel2: 3 lines, 1.9 4.7 1.3 seconds, 3 with word times
 frames: 26 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-tv (381 s)
+PASS mac (74 s)
