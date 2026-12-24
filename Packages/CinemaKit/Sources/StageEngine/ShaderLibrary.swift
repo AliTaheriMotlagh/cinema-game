@@ -5,6 +5,7 @@ public enum StageError: Error, CustomStringConvertible {
     case noGPU
     case missingShader(String)
     case missingAsset(String)
+    case damagedAsset(String)
     case allocationFailed(String)
 
     public var description: String {
@@ -12,6 +13,7 @@ public enum StageError: Error, CustomStringConvertible {
         case .noGPU: "This device has no Metal GPU."
         case let .missingShader(name): "Shader not found: \(name)"
         case let .missingAsset(name): "Asset not found: \(name)"
+        case let .damagedAsset(name): "Asset cannot be read: \(name)"
         case let .allocationFailed(name): "Out of graphics memory for \(name)"
         }
     }

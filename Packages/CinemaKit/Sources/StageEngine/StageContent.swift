@@ -1,6 +1,5 @@
 import Foundation
 import Metal
-import MetalKit
 import StageModel
 import StageShared
 import simd
@@ -9,7 +8,6 @@ import simd
 public final class StageContent {
     public let device: MTLDevice
     public let folder: URL
-    private let loader: MTKTextureLoader
     private var textures: [String: MTLTexture] = [:]
     private var sets: [String: SetAsset] = [:]
     private var actors: [String: ActorAsset] = [:]
@@ -17,7 +15,6 @@ public final class StageContent {
     public init(device: MTLDevice, folder: URL) {
         self.device = device
         self.folder = folder
-        loader = MTKTextureLoader(device: device)
     }
 
     /// The content folder: inside the app bundle, or the repository when running from the command line.
@@ -30,11 +27,7 @@ public final class StageContent {
         if let texture = textures[name] { return texture }
         let url = folder.appending(path: "textures/\(name).ktx")
         guard FileManager.default.fileExists(atPath: url.path) else { throw StageError.missingAsset("\(name).ktx") }
-        let texture = try loader.newTexture(URL: url, options: [
-            .textureStorageMode: MTLStorageMode.private.rawValue as NSNumber,
-            .textureUsage: MTLTextureUsage.shaderRead.rawValue as NSNumber,
-        ])
-        texture.label = name
+        let texture = try TextureFile(Data(contentsOf: url, options: .mappedIfSafe), name: "\(name).ktx").texture(on: device, name: name)
         textures[name] = texture
         return texture
     }

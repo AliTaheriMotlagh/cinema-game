@@ -1,6 +1,8 @@
 import CoreGraphics
 import FilmScience
 import Foundation
+import Metal
+import MetalKit
 import simd
 import StageBench
 import StageEngine
@@ -98,6 +100,44 @@ import Testing
 }
 
 @Suite("Content") struct ContentTests {
+    @Test("Every texture reads to its last byte, and a damaged one is an error")
+    func textures() throws {
+        let folder = StageContent.locate().appending(path: "textures")
+        let files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil).filter { $0.pathExtension == "ktx" }
+        #expect(files.count > 300)
+        for file in files {
+            let data = try Data(contentsOf: file), texture = try TextureFile(data, name: file.lastPathComponent)
+            #expect(texture.levels.last?.upperBound == data.count && max(texture.width, texture.height) >> texture.levels.count == 0, "\(file.lastPathComponent)")
+        }
+        let good = try Data(contentsOf: #require(files.first))
+        var otherMark = good, otherBlocks = good, vast = good, endless = good
+        otherMark[0] = 0
+        otherBlocks[28] = 0xFF
+        vast.replaceSubrange(36 ..< 40, with: [0xFF, 0xFF, 0xFF, 0x7F])
+        endless.replaceSubrange(60 ..< 64, with: [0xFF, 0xFF, 0xFF, 0xFF])
+        for bad in [Data(), good.prefix(40), good.prefix(good.count / 2), good.dropLast(), otherMark, otherBlocks, vast, endless] {
+            #expect(throws: StageError.self) { try TextureFile(bad, name: "bad") }
+        }
+        // A slice of a longer file counts from its own start.
+        #expect(try TextureFile((Data([1, 2, 3]) + good).dropFirst(3), name: "slice").levels.last?.upperBound == good.count)
+    }
+
+    @Test("Textures hold what MetalKit reads from the same files", arguments: ["mara_body_base", "Sofa_01_nor", "Sofa_01_arm", "Sofa_01_diff"])
+    func sameAsMetalKit(name: String) throws {
+        let device = try #require(MTLCreateSystemDefaultDevice())
+        let url = StageContent.locate().appending(path: "textures/\(name).ktx")
+        let file = try TextureFile(Data(contentsOf: url), name: name), ours = try file.texture(on: device, name: name)
+        let theirs = try MTKTextureLoader(device: device).newTexture(URL: url, options: [.textureStorageMode: MTLStorageMode.shared.rawValue as NSNumber])
+        #expect(ours.pixelFormat == theirs.pixelFormat && ours.width == theirs.width && ours.height == theirs.height && ours.mipmapLevelCount == theirs.mipmapLevelCount)
+        #expect(ours.swizzle.red == theirs.swizzle.red && ours.swizzle.alpha == theirs.swizzle.alpha)
+        for level in file.levels.indices {
+            var a = [UInt8](repeating: 0, count: file.levels[level].count), b = [UInt8](repeating: 1, count: a.count)
+            ours.getBytes(&a, bytesPerRow: file.rowSize(level), from: file.region(level), mipmapLevel: level)
+            theirs.getBytes(&b, bytesPerRow: file.rowSize(level), from: file.region(level), mipmapLevel: level)
+            #expect(a == b, "level \(level)")
+        }
+    }
+
     @Test("Every actor, texture and mark that data refers to exists")
     func references() throws {
         let bench = try StageBench()
