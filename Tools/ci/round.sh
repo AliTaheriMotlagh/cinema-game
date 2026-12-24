@@ -15,7 +15,10 @@ publish() { # folder: what somebody has to look at
     fi
     mkdir -p "results/$run"; cp -R "$1" "results/$run/"
     find results -name "*.log" -size +900k -exec sh -c 'tail -c 300000 "$1" > "$1.t" && mv "$1.t" "$1"' _ {} \;
-    git -C results add -A && git -C results commit -qm "$run $(basename "$1") [skip ci]" && git -C results push -q origin workshop-results || echo "The results could not be published."
+    git -C results add -A && git -C results commit -qm "$run $(basename "$1") [skip ci]"
+    # Another Mac may publish at the same moment.
+    for _ in 1 2 3 4; do git -C results push -q origin workshop-results && return 0; git -C results pull -q --rebase origin workshop-results; done
+    echo "The results could not be published."
 }
 
 work() {
