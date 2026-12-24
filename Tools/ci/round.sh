@@ -86,7 +86,15 @@ for phase in $left; do
         say "swiftlint: $(grep -c "warning:" "$out/lint.log") warnings, $(grep -c "error:" "$out/lint.log") errors. swiftformat would change $(grep -c "^diff" "$out/format.patch") files."
         [ $lint = 0 ] && [ ! -s "$out/format.patch" ] && passed lint || failed lint;;
     package)
-        ( cd Packages/CinemaKit && swift build -c release --build-tests && swift test -c release --skip-build ) > "$out/package.log" 2>&1 && passed package || failed package
+        ( cd Packages/CinemaKit && swift build -c release --build-tests && swift test -c release --skip-build ) > "$out/package.log" 2>&1 &
+        # The slowest part of all, so it shows how far it is, and what it is doing if it takes too long.
+        tests=$! beats=0
+        while kill -0 $tests 2> /dev/null; do
+            sleep 5; beats=$((beats + 1))
+            [ $((beats % 48)) = 0 ] && { ps -Ao pid,rss,pcpu,etime,comm | sort -k3 -rn | head -6; vm_stat | head -8; } > "$out/busy.txt" && publish "$out"
+            [ $((beats % 180)) = 0 ] && sample "$(pgrep -f 'swiftpm-testing-helper|xctest' | tail -1)" 4 -file "$out/sample-$beats.txt" > /dev/null 2>&1
+        done
+        wait $tests && passed package || failed package
         grep -E "error:|✘|recorded an issue|Test run|warning:" "$out/package.log" | sed "s|$PWD/||g" | head -60 | tee -a "$out/summary.txt";;
     mac) build "macOS" "$out/mac.log" build && passed mac || failed mac; problems "$out/mac.log" 60 | tee -a "$out/summary.txt";;
     tv) build "tvOS Simulator" "$out/tv.log" build && passed tv || failed tv; problems "$out/tv.log" 60 | tee -a "$out/summary.txt";;
