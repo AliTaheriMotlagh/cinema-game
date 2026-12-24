@@ -1,0 +1,66 @@
+c88cf6d Help the compiler with long sums [skip ci]
+FAIL ios (61 s)
+App/Core/Exporter.swift:36:22: error: 'kVTVideoEncoderSpecification_RequireHardwareAcceleratedVideoEncoder' is only available in iOS 17.4 or newer
+App/Core/SoundStage.swift:77:13: error: expression is 'async' but is not marked with 'await'
+AppUITests/RollCreditsUITests.swift:10:15: warning: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:104:41: warning: main actor-isolated property 'label' can not be referenced from a nonisolated autoclosure
+AppUITests/RollCreditsUITests.swift:110:46: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:116:46: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:117:100: warning: main actor-isolated property 'label' can not be referenced from a nonisolated autoclosure
+AppUITests/RollCreditsUITests.swift:117:46: warning: main actor-isolated property 'label' can not be referenced from a nonisolated autoclosure
+AppUITests/RollCreditsUITests.swift:118:46: warning: main actor-isolated property 'label' can not be referenced from a nonisolated autoclosure
+AppUITests/RollCreditsUITests.swift:118:98: warning: main actor-isolated property 'label' can not be referenced from a nonisolated autoclosure
+AppUITests/RollCreditsUITests.swift:122:30: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:126:16: warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:128:42: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:132:41: warning: main actor-isolated property 'exists' can not be referenced from a nonisolated context
+AppUITests/RollCreditsUITests.swift:132:58: warning: main actor-isolated property 'isHittable' can not be referenced from a nonisolated autoclosure
+AppUITests/RollCreditsUITests.swift:132:76: warning: call to main actor-isolated instance method 'swipeUp()' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:133:16: warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:134:43: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:14:13: warning: main actor-isolated property 'launchArguments' can not be mutated from a nonisolated context
+AppUITests/RollCreditsUITests.swift:15:13: warning: call to main actor-isolated instance method 'launch()' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:18:114: warning: main actor-isolated property 'firstMatch' can not be referenced from a nonisolated context
+AppUITests/RollCreditsUITests.swift:18:61: warning: call to main actor-isolated instance method 'descendants(matching:)' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:18:89: warning: call to main actor-isolated instance method 'matching(identifier:)' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:23:30: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:24:16: warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:28:50: warning: call to main actor-isolated instance method 'screenshot()' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:37:29: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:38:28: warning: main actor-isolated property 'label' can not be referenced from a nonisolated context
+AppUITests/RollCreditsUITests.swift:39:75: warning: main actor-isolated property 'label' can not be referenced from a nonisolated autoclosure
+AppUITests/RollCreditsUITests.swift:48:28: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:49:14: warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:50:14: warning: call to main actor-isolated instance method 'typeText' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:51:40: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:57:40: warning: main actor-isolated property 'exists' can not be referenced from a nonisolated context
+AppUITests/RollCreditsUITests.swift:57:55: warning: main actor-isolated property 'isHittable' can not be referenced from a nonisolated autoclosure
+AppUITests/RollCreditsUITests.swift:57:73: warning: call to main actor-isolated instance method 'swipeUp(velocity:)' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:58:14: warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:64:28: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:66:38: warning: main actor-isolated property 'label' can not be referenced from a nonisolated context
+AppUITests/RollCreditsUITests.swift:67:29: warning: call to main actor-isolated instance method 'coordinate(withNormalizedOffset:)' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:68:18: warning: call to main actor-isolated instance method 'press(forDuration:thenDragTo:withVelocity:thenHoldForDuration:)' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:68:60: warning: call to main actor-isolated instance method 'withOffset' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:69:22: warning: call to main actor-isolated instance method 'wait(for:toEqual:timeout:)' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:69:34: error: cannot form key path to main actor-isolated property 'label'
+AppUITests/RollCreditsUITests.swift:71:18: warning: main actor-isolated property 'label' can not be referenced from a nonisolated context
+AppUITests/RollCreditsUITests.swift:75:42: warning: main actor-isolated property 'label' can not be referenced from a nonisolated context
+AppUITests/RollCreditsUITests.swift:76:33: warning: call to main actor-isolated instance method 'coordinate(withNormalizedOffset:)' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:77:22: warning: call to main actor-isolated instance method 'press(forDuration:thenDragTo:withVelocity:thenHoldForDuration:)' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:77:64: warning: call to main actor-isolated instance method 'withOffset' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:78:26: warning: call to main actor-isolated instance method 'wait(for:toEqual:timeout:)' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:78:38: error: cannot form key path to main actor-isolated property 'label'
+AppUITests/RollCreditsUITests.swift:81:28: warning: main actor-isolated property 'label' can not be referenced from a nonisolated autoclosure
+AppUITests/RollCreditsUITests.swift:81:85: warning: main actor-isolated property 'label' can not be referenced from a nonisolated autoclosure
+AppUITests/RollCreditsUITests.swift:83:14: warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context
+AppUITests/RollCreditsUITests.swift:86:45: warning: main actor-isolated property 'exists' can not be referenced from a nonisolated autoclosure
+error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RollCredits.abi.json): No such file or directory (2) (in target 'RollCredits' from project 'RollCredits')
+error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RollCredits.swiftdoc): No such file or directory (2) (in target 'RollCredits' from project 'RollCredits')
+error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RollCredits.swiftmodule): No such file or directory (2) (in target 'RollCredits' from project 'RollCredits')
+error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RollCredits.swiftsourceinfo): No such file or directory (2) (in target 'RollCredits' from project 'RollCredits')
+error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.abi.json): No such file or directory (2) (in target 'RollCreditsUITests' from project 'RollCredits')
+error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftdoc): No such file or directory (2) (in target 'RollCreditsUITests' from project 'RollCredits')
+error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftmodule): No such file or directory (2) (in target 'RollCreditsUITests' from project 'RollCredits')
+error: lstat(build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftsourceinfo): No such file or directory (2) (in target 'RollCreditsUITests' from project 'RollCredits')
+error: the following command failed with exit code 1 but produced no further output

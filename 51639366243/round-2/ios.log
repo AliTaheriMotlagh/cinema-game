@@ -1,0 +1,472 @@
+/Users/runner/work/cinema-game/cinema-game/App/Core/Exporter.swift:36:22: error: 'kVTVideoEncoderSpecification_RequireHardwareAcceleratedVideoEncoder' is only available in iOS 17.4 or newer
+        let query = [kVTVideoEncoderSpecification_RequireHardwareAcceleratedVideoEncoder: true] as CFDictionary
+                     ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/Exporter.swift:36:22: note: add 'if #available' version check
+        let query = [kVTVideoEncoderSpecification_RequireHardwareAcceleratedVideoEncoder: true] as CFDictionary
+                     ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/Exporter.swift:35:24: note: add '@available' attribute to enclosing static property
+    private static let codec: AVVideoCodecType = {
+                       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/Exporter.swift:18:13: note: add '@available' attribute to enclosing class
+final class Exporter {
+            ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/SoundStage.swift:77:13: error: expression is 'async' but is not marked with 'await'
+            bed.scheduleBuffer(b, at: nil, options: .loops)
+            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            await 
+/Users/runner/work/cinema-game/cinema-game/App/Core/SoundStage.swift:77:13: note: call is 'async'
+            bed.scheduleBuffer(b, at: nil, options: .loops)
+            ^
+Failed frontend command:
+/Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/runner/work/cinema-game/cinema-game/App/Stations/BoardStation.swift /Users/runner/work/cinema-game/cinema-game/App/Films/Jobs/CameraJob.swift /Users/runner/work/cinema-game/cinema-game/App/Screens/CareerScreen.swift /Users/runner/work/cinema-game/cinema-game/App/Films/Jobs/CastingJob.swift /Users/runner/work/cinema-game/cinema-game/App/Kit/ColourWheel.swift /Users/runner/work/cinema-game/cinema-game/App/Core/Company.swift /Users/runner/work/cinema-game/cinema-game/App/Kit/Controls.swift /Users/runner/work/cinema-game/cinema-game/App/Films/CrewRoom.swift /Users/runner/work/cinema-game/cinema-game/App/Stations/CueStation.swift /Users/runner/work/cinema-game/cinema-game/App/Platform/Device.swift /Users/runner/work/cinema-game/cinema-game/App/Films/Jobs/EditingJob.swift /Users/runner/work/cinema-game/cinema-game/App/Core/Exporter.swift /Users/runner/work/cinema-game/cinema-game/App/Core/FilmPlayer.swift /Users/runner/work/cinema-game/cinema-game/App/Films/FilmScreen.swift /Users/runner/work/cinema-game/cinema-game/App/Films/FilmsScreen.swift /Users/runner/work/cinema-game/cinema-game/App/Stations/FollowStation.swift /Users/runner/work/cinema-game/cinema-game/App/Core/Game.swift /Users/runner/work/cinema-game/cinema-game/App/Platform/Haptics.swift /Users/runner/work/cinema-game/cinema-game/App/Films/JobScreen.swift /Users/runner/work/cinema-game/cinema-game/App/Core/LaunchPlan.swift /Users/runner/work/cinema-game/cinema-game/App/Screens/LessonScreen.swift /Users/runner/work/cinema-game/cinema-game/App/Stations/LookPad.swift /Users/runner/work/cinema-game/cinema-game/App/Stations/MixStation.swift /Users/runner/work/cinema-game/cinema-game/App/Screens/NoticesScreen.swift /Users/runner/work/cinema-game/cinema-game/App/Films/PremiereScreen.swift /Users/runner/work/cinema-game/cinema-game/App/Films/Jobs/ReleaseJob.swift /Users/runner/work/cinema-game/cinema-game/App/Core/RollCreditsApp.swift /Users/runner/work/cinema-game/cinema-game/App/Screens/RootView.swift /Users/runner/work/cinema-game/cinema-game/App/Films/Jobs/SetJobs.swift /Users/runner/work/cinema-game/cinema-game/App/Stations/SetPanels.swift /Users/runner/work/cinema-game/cinema-game/App/Stations/SetPlan.swift /Users/runner/work/cinema-game/cinema-game/App/Films/Jobs/SoundJobs.swift /Users/runner/work/cinema-game/cinema-game/App/Core/SoundStage.swift /Users/runner/work/cinema-game/cinema-game/App/Core/Soundtrack.swift /Users/runner/work/cinema-game/cinema-game/App/Stations/SpotStation.swift /Users/runner/work/cinema-game/cinema-game/App/Core/Stage.swift /Users/runner/work/cinema-game/cinema-game/App/Stations/StageStation.swift /Users/runner/work/cinema-game/cinema-game/App/Platform/StageView.swift /Users/runner/work/cinema-game/cinema-game/App/Kit/Theme.swift /Users/runner/work/cinema-game/cinema-game/App/Screens/TitleScreen.swift /Users/runner/work/cinema-game/cinema-game/App/Stations/ToolControls.swift /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/DerivedSources/GeneratedAssetSymbols.swift -supplementary-output-file-map /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/supplementaryOutputs-4 -target arm64-apple-ios17.0-simulator -module-can-import-version DeveloperToolsSupport 23.0.4 23.0.4 -module-can-import-version UIKit 9126.2.4.1 9126.2.4 -disable-cross-import-overlay-search -swift-module-cross-import GameController /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/System/Library/Frameworks/GameController.framework/Modules/GameController.swiftcrossimport/SwiftUI.swiftoverlay -swift-module-cross-import GameController /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/System/Library/Frameworks/GameController.framework/Modules/GameController.swiftcrossimport/SwiftUI.swiftoverlay -load-resolved-plugin /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RollCredits-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -I /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator -no-color-diagnostics -Xcc -fno-color-diagnostics -g -debug-info-format\=dwarf -dwarf-version\=4 -module-cache-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -swift-version 6 -enforce-exclusivity\=checked -O -serialize-debugging-options -const-gather-protocols-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RollCredits_const_extract_protocols.json -enable-experimental-feature DebugDescriptionMacro -default-isolation\=MainActor -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/cinema-game/cinema-game -file-compilation-dir /Users/runner/work/cinema-game/cinema-game -Xcc -fmodule-map-file\=/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/StageShared.modulemap -Xcc -ivfsstatcache -Xcc /Users/runner/work/cinema-game/cinema-game/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/swift-overrides.hmap -Xcc -iquote -Xcc /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/RollCredits-generated-files.hmap -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/RollCredits-own-target-headers.hmap -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/RollCredits-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits-50939bb12bc038c023df6e08a9367b4b-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/RollCredits-project-headers.hmap -Xcc -I/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageShared/include -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/include -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/DerivedSources -no-auto-bridging-header-chaining -module-name RollCredits -frontend-parseable-output -disable-clang-spi -target-sdk-version 26.2 -target-sdk-name iphonesimulator26.2 -clang-target arm64-apple-ios26.2-simulator -in-process-plugin-server-path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -enable-default-cmo -num-threads 3 -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/BoardStation.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/CameraJob.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/CareerScreen.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/CastingJob.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/ColourWheel.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/Company.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/Controls.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/CrewRoom.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/CueStation.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/Device.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/EditingJob.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/Exporter.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/FilmPlayer.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/FilmScreen.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/FilmsScreen.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/FollowStation.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/Game.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/Haptics.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/JobScreen.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/LaunchPlan.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/LessonScreen.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/LookPad.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/MixStation.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/NoticesScreen.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/PremiereScreen.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/ReleaseJob.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RollCreditsApp.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RootView.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/SetJobs.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/SetPanels.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/SetPlan.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/SoundJobs.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/SoundStage.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/Soundtrack.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/SpotStation.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/Stage.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/StageStation.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/StageView.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/Theme.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/TitleScreen.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/ToolControls.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/GeneratedAssetSymbols.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/BoardStation.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/CameraJob.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/CareerScreen.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/CastingJob.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/ColourWheel.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/Company.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/Controls.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/CrewRoom.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/CueStation.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/Device.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/EditingJob.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/Exporter.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/FilmPlayer.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/FilmScreen.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/FilmsScreen.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/FollowStation.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/Game.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/Haptics.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/JobScreen.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/LaunchPlan.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/LessonScreen.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/LookPad.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/MixStation.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/NoticesScreen.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/PremiereScreen.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/ReleaseJob.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RollCreditsApp.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RootView.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/SetJobs.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/SetPanels.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/SetPlan.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/SoundJobs.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/SoundStage.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/Soundtrack.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/SpotStation.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/Stage.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/StageStation.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/StageView.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/Theme.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/TitleScreen.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/ToolControls.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/GeneratedAssetSymbols.o
+error: lstat(/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RollCredits.swiftdoc): No such file or directory (2) (in target 'RollCredits' from project 'RollCredits')
+error: lstat(/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RollCredits.swiftmodule): No such file or directory (2) (in target 'RollCredits' from project 'RollCredits')
+error: the following command failed with exit code 1 but produced no further output
+Copy /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RollCredits.swiftmodule (in target 'RollCredits' from project 'RollCredits')
+error: lstat(/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RollCredits.abi.json): No such file or directory (2) (in target 'RollCredits' from project 'RollCredits')
+error: the following command failed with exit code 1 but produced no further output
+Copy /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RollCredits.abi.json (in target 'RollCredits' from project 'RollCredits')
+error: lstat(/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RollCredits.swiftsourceinfo): No such file or directory (2) (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:10:15: warning: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context
+        app = XCUIApplication()
+              ^
+/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:29:1: note: calls to initializer 'init()' from outside of its actor context are implicitly asynchronous
+- (instancetype)init NS_DESIGNATED_INITIALIZER;
+^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:14:13: warning: main actor-isolated property 'launchArguments' can not be mutated from a nonisolated context
+        app.launchArguments = ["-freshStart"] + arguments
+            ^
+/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h:93:51: note: mutation of this property is only permitted within the actor
+@property (nonatomic, copy) NSArray <NSString *> *launchArguments;
+                                                  ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:13:18: note: add '@MainActor' to make instance method 'launch' part of global actor 'MainActor'
+    private func launch(_ arguments: String...) {
+                 ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:15:13: warning: call to main actor-isolated instance method 'launch()' in a synchronous nonisolated context
+        app.launch()
+            ^
+XCUIAutomation.XCUIApplication.launch:2:22: note: calls to instance method 'launch()' from outside of its actor context are implicitly asynchronous
+@MainActor open func launch()}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:13:18: note: add '@MainActor' to make instance method 'launch' part of global actor 'MainActor'
+    private func launch(_ arguments: String...) {
+                 ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:18:114: warning: main actor-isolated property 'firstMatch' can not be referenced from a nonisolated context
+    private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
+                                                                                                                 ^
+/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementTypeQueryProvider.h:105:35: note: property declared here
+@property (readonly) XCUIElement *firstMatch;
+                                  ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:18:18: note: add '@MainActor' to make instance method 'element' part of global actor 'MainActor'
+    private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
+                 ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:18:89: warning: call to main actor-isolated instance method 'matching(identifier:)' in a synchronous nonisolated context
+    private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
+                                                                                        ^
+XCUIAutomation.XCUIElementQuery.matching:2:22: note: calls to instance method 'matching(identifier:)' from outside of its actor context are implicitly asynchronous
+@MainActor open func matching(identifier: String) -> XCUIElementQuery}
+                     ^
+XCUIAutomation.XCUIElementQuery.matching:2:22: note: main actor isolation inferred from conformance to protocol 'XCUIElementTypeQueryProvider'
+@MainActor open func matching(identifier: String) -> XCUIElementQuery}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:18:18: note: add '@MainActor' to make instance method 'element' part of global actor 'MainActor'
+    private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
+                 ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:18:61: warning: call to main actor-isolated instance method 'descendants(matching:)' in a synchronous nonisolated context
+    private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
+                                                            ^
+XCUIAutomation.XCUIElement.descendants:2:22: note: calls to instance method 'descendants(matching:)' from outside of its actor context are implicitly asynchronous
+@MainActor open func descendants(matching type: XCUIElement.ElementType) -> XCUIElementQuery}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:18:18: note: add '@MainActor' to make instance method 'element' part of global actor 'MainActor'
+    private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
+                 ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:23:30: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context
+        XCTAssertTrue(target.waitForExistence(timeout: timeout), "\(id) never appeared", file: file, line: line)
+                             ^
+XCUIAutomation.XCUIElement.waitForExistence:2:22: note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+@MainActor open func waitForExistence(timeout: TimeInterval) -> Bool}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:24:16: warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context
+        target.tap()
+               ^
+XCUIAutomation.XCUIElement.tap:2:22: note: calls to instance method 'tap()' from outside of its actor context are implicitly asynchronous
+@MainActor open func tap()}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:21:18: note: add '@MainActor' to make instance method 'tap(_:timeout:file:line:)' part of global actor 'MainActor'
+    private func tap(_ id: String, timeout: TimeInterval = 20, file: StaticString = #filePath, line: UInt = #line) {
+                 ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:28:50: warning: call to main actor-isolated instance method 'screenshot()' in a synchronous nonisolated context
+        let shot = XCTAttachment(screenshot: app.screenshot())
+                                                 ^
+XCUIAutomation.XCUIElement.screenshot:2:22: note: calls to instance method 'screenshot()' from outside of its actor context are implicitly asynchronous
+@MainActor open func screenshot() -> XCUIScreenshot}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:27:18: note: add '@MainActor' to make instance method 'keep' part of global actor 'MainActor'
+    private func keep(_ name: String) {
+                 ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:37:29: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context
+        XCTAssertTrue(score.waitForExistence(timeout: timeout), "No score after the take")
+                            ^
+XCUIAutomation.XCUIElement.waitForExistence:2:22: note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+@MainActor open func waitForExistence(timeout: TimeInterval) -> Bool}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:38:28: warning: main actor-isolated property 'label' can not be referenced from a nonisolated context
+        let points = score.label.split { !$0.isNumber }.first.flatMap { Int($0) } ?? 0
+                           ^
+/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementAttributes.h:47:38: note: property declared here
+@property (readonly, copy) NSString *label;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:35:18: note: add '@MainActor' to make instance method 'expectPass(timeout:)' part of global actor 'MainActor'
+    private func expectPass(timeout: TimeInterval = 20) {
+                 ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:39:75: warning: main actor-isolated property 'label' can not be referenced from a nonisolated autoclosure
+        XCTAssertGreaterThanOrEqual(points, Scoring.pass, "Scored \(score.label)")
+                                                                          ^
+/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementAttributes.h:47:38: note: property declared here
+@property (readonly, copy) NSString *label;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:48:28: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context
+        XCTAssertTrue(name.waitForExistence(timeout: 30))
+                           ^
+XCUIAutomation.XCUIElement.waitForExistence:2:22: note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+@MainActor open func waitForExistence(timeout: TimeInterval) -> Bool}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:49:14: warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context
+        name.tap()
+             ^
+XCUIAutomation.XCUIElement.tap:2:22: note: calls to instance method 'tap()' from outside of its actor context are implicitly asynchronous
+@MainActor open func tap()}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:45:10: note: add '@MainActor' to make instance method 'testFirstLaunchToFinishedLesson()' part of global actor 'MainActor'
+    func testFirstLaunchToFinishedLesson() {
+         ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:50:14: warning: call to main actor-isolated instance method 'typeText' in a synchronous nonisolated context
+        name.typeText("Mara Lind\n")
+             ^
+XCUIAutomation.XCUIElement.typeText:2:22: note: calls to instance method 'typeText' from outside of its actor context are implicitly asynchronous
+@MainActor open func typeText(_ text: String)}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:45:10: note: add '@MainActor' to make instance method 'testFirstLaunchToFinishedLesson()' part of global actor 'MainActor'
+    func testFirstLaunchToFinishedLesson() {
+         ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:51:40: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context
+        XCTAssertTrue(element("start").waitForExistence(timeout: 20), "The first lesson did not open")
+                                       ^
+XCUIAutomation.XCUIElement.waitForExistence:2:22: note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+@MainActor open func waitForExistence(timeout: TimeInterval) -> Bool}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:57:40: warning: main actor-isolated property 'exists' can not be referenced from a nonisolated context
+        for _ in 0 ..< 12 where !(role.exists && role.isHittable) { app.swipeUp(velocity: .slow) }
+                                       ^
+/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElement.h:54:27: note: property declared here
+@property (readonly) BOOL exists;
+                          ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:45:10: note: add '@MainActor' to make instance method 'testFirstLaunchToFinishedLesson()' part of global actor 'MainActor'
+    func testFirstLaunchToFinishedLesson() {
+         ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:57:55: warning: main actor-isolated property 'isHittable' can not be referenced from a nonisolated autoclosure
+        for _ in 0 ..< 12 where !(role.exists && role.isHittable) { app.swipeUp(velocity: .slow) }
+                                                      ^
+/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElement.h:63:48: note: property declared here
+@property (readonly, getter = isHittable) BOOL hittable;
+                                               ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:57:73: warning: call to main actor-isolated instance method 'swipeUp(velocity:)' in a synchronous nonisolated context
+        for _ in 0 ..< 12 where !(role.exists && role.isHittable) { app.swipeUp(velocity: .slow) }
+                                                                        ^
+XCUIAutomation.XCUIElement.swipeUp:2:22: note: calls to instance method 'swipeUp(velocity:)' from outside of its actor context are implicitly asynchronous
+@MainActor open func swipeUp(velocity: XCUIGestureVelocity)}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:45:10: note: add '@MainActor' to make instance method 'testFirstLaunchToFinishedLesson()' part of global actor 'MainActor'
+    func testFirstLaunchToFinishedLesson() {
+         ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:58:14: warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context
+        role.tap()
+             ^
+XCUIAutomation.XCUIElement.tap:2:22: note: calls to instance method 'tap()' from outside of its actor context are implicitly asynchronous
+@MainActor open func tap()}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:45:10: note: add '@MainActor' to make instance method 'testFirstLaunchToFinishedLesson()' part of global actor 'MainActor'
+    func testFirstLaunchToFinishedLesson() {
+         ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:64:28: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context
+        XCTAssertTrue(dial.waitForExistence(timeout: 10))
+                           ^
+XCUIAutomation.XCUIElement.waitForExistence:2:22: note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+@MainActor open func waitForExistence(timeout: TimeInterval) -> Bool}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:66:38: warning: main actor-isolated property 'label' can not be referenced from a nonisolated context
+        for _ in 0 ..< 9 where !take.label.hasPrefix("Take") {
+                                     ^
+/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementAttributes.h:47:38: note: property declared here
+@property (readonly, copy) NSString *label;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:45:10: note: add '@MainActor' to make instance method 'testFirstLaunchToFinishedLesson()' part of global actor 'MainActor'
+    func testFirstLaunchToFinishedLesson() {
+         ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:67:29: warning: call to main actor-isolated instance method 'coordinate(withNormalizedOffset:)' in a synchronous nonisolated context
+            let from = dial.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                            ^
+XCUIAutomation.XCUIElement.coordinate:2:22: note: calls to instance method 'coordinate(withNormalizedOffset:)' from outside of its actor context are implicitly asynchronous
+@MainActor open func coordinate(withNormalizedOffset normalizedOffset: CGVector) -> XCUICoordinate}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:45:10: note: add '@MainActor' to make instance method 'testFirstLaunchToFinishedLesson()' part of global actor 'MainActor'
+    func testFirstLaunchToFinishedLesson() {
+         ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:68:18: warning: call to main actor-isolated instance method 'press(forDuration:thenDragTo:withVelocity:thenHoldForDuration:)' in a synchronous nonisolated context
+            from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: -14, dy: 0)), withVelocity: .slow, thenHoldForDuration: 0.1)
+                 ^
+XCUIAutomation.XCUICoordinate.press:2:22: note: calls to instance method 'press(forDuration:thenDragTo:withVelocity:thenHoldForDuration:)' from outside of its actor context are implicitly asynchronous
+@MainActor open func press(forDuration duration: TimeInterval, thenDragTo otherCoordinate: XCUICoordinate, withVelocity velocity: XCUIGestureVelocity, thenHoldForDuration holdDuration: TimeInterval)}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:45:10: note: add '@MainActor' to make instance method 'testFirstLaunchToFinishedLesson()' part of global actor 'MainActor'
+    func testFirstLaunchToFinishedLesson() {
+         ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:68:60: warning: call to main actor-isolated instance method 'withOffset' in a synchronous nonisolated context
+            from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: -14, dy: 0)), withVelocity: .slow, thenHoldForDuration: 0.1)
+                                                           ^
+XCUIAutomation.XCUICoordinate.withOffset:2:22: note: calls to instance method 'withOffset' from outside of its actor context are implicitly asynchronous
+@MainActor open func withOffset(_ offsetVector: CGVector) -> XCUICoordinate}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:45:10: note: add '@MainActor' to make instance method 'testFirstLaunchToFinishedLesson()' part of global actor 'MainActor'
+    func testFirstLaunchToFinishedLesson() {
+         ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:69:22: warning: call to main actor-isolated instance method 'wait(for:toEqual:timeout:)' in a synchronous nonisolated context
+            _ = take.wait(for: \.label, toEqual: "Take", timeout: 1.5)
+                     ^
+XCUIAutomation.XCUIElement.wait:2:40: note: calls to instance method 'wait(for:toEqual:timeout:)' from outside of its actor context are implicitly asynchronous
+@MainActor @preconcurrency public func wait<V>(for keyPath: KeyPath<XCUIElement, V>, toEqual expectedValue: V, timeout: TimeInterval) -> Bool where V : Equatable}
+                                       ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:45:10: note: add '@MainActor' to make instance method 'testFirstLaunchToFinishedLesson()' part of global actor 'MainActor'
+    func testFirstLaunchToFinishedLesson() {
+         ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:69:34: error: cannot form key path to main actor-isolated property 'label'
+            _ = take.wait(for: \.label, toEqual: "Take", timeout: 1.5)
+                                 ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:71:18: warning: main actor-isolated property 'label' can not be referenced from a nonisolated context
+        if !take.label.hasPrefix("Take") {
+                 ^
+/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementAttributes.h:47:38: note: property declared here
+@property (readonly, copy) NSString *label;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:45:10: note: add '@MainActor' to make instance method 'testFirstLaunchToFinishedLesson()' part of global actor 'MainActor'
+    func testFirstLaunchToFinishedLesson() {
+         ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:75:42: warning: main actor-isolated property 'label' can not be referenced from a nonisolated context
+            for _ in 0 ..< 6 where !take.label.hasPrefix("Take") {
+                                         ^
+/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementAttributes.h:47:38: note: property declared here
+@property (readonly, copy) NSString *label;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:45:10: note: add '@MainActor' to make instance method 'testFirstLaunchToFinishedLesson()' part of global actor 'MainActor'
+    func testFirstLaunchToFinishedLesson() {
+         ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:76:33: warning: call to main actor-isolated instance method 'coordinate(withNormalizedOffset:)' in a synchronous nonisolated context
+                let from = ring.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                                ^
+XCUIAutomation.XCUIElement.coordinate:2:22: note: calls to instance method 'coordinate(withNormalizedOffset:)' from outside of its actor context are implicitly asynchronous
+@MainActor open func coordinate(withNormalizedOffset normalizedOffset: CGVector) -> XCUICoordinate}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:45:10: note: add '@MainActor' to make instance method 'testFirstLaunchToFinishedLesson()' part of global actor 'MainActor'
+    func testFirstLaunchToFinishedLesson() {
+         ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:77:22: warning: call to main actor-isolated instance method 'press(forDuration:thenDragTo:withVelocity:thenHoldForDuration:)' in a synchronous nonisolated context
+                from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 14, dy: 0)), withVelocity: .slow, thenHoldForDuration: 0.1)
+                     ^
+XCUIAutomation.XCUICoordinate.press:2:22: note: calls to instance method 'press(forDuration:thenDragTo:withVelocity:thenHoldForDuration:)' from outside of its actor context are implicitly asynchronous
+@MainActor open func press(forDuration duration: TimeInterval, thenDragTo otherCoordinate: XCUICoordinate, withVelocity velocity: XCUIGestureVelocity, thenHoldForDuration holdDuration: TimeInterval)}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:45:10: note: add '@MainActor' to make instance method 'testFirstLaunchToFinishedLesson()' part of global actor 'MainActor'
+    func testFirstLaunchToFinishedLesson() {
+         ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:77:64: warning: call to main actor-isolated instance method 'withOffset' in a synchronous nonisolated context
+                from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 14, dy: 0)), withVelocity: .slow, thenHoldForDuration: 0.1)
+                                                               ^
+XCUIAutomation.XCUICoordinate.withOffset:2:22: note: calls to instance method 'withOffset' from outside of its actor context are implicitly asynchronous
+@MainActor open func withOffset(_ offsetVector: CGVector) -> XCUICoordinate}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:45:10: note: add '@MainActor' to make instance method 'testFirstLaunchToFinishedLesson()' part of global actor 'MainActor'
+    func testFirstLaunchToFinishedLesson() {
+         ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:78:26: warning: call to main actor-isolated instance method 'wait(for:toEqual:timeout:)' in a synchronous nonisolated context
+                _ = take.wait(for: \.label, toEqual: "Take", timeout: 1.5)
+                         ^
+XCUIAutomation.XCUIElement.wait:2:40: note: calls to instance method 'wait(for:toEqual:timeout:)' from outside of its actor context are implicitly asynchronous
+@MainActor @preconcurrency public func wait<V>(for keyPath: KeyPath<XCUIElement, V>, toEqual expectedValue: V, timeout: TimeInterval) -> Bool where V : Equatable}
+                                       ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:45:10: note: add '@MainActor' to make instance method 'testFirstLaunchToFinishedLesson()' part of global actor 'MainActor'
+    func testFirstLaunchToFinishedLesson() {
+         ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:78:38: error: cannot form key path to main actor-isolated property 'label'
+                _ = take.wait(for: \.label, toEqual: "Take", timeout: 1.5)
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:81:28: warning: main actor-isolated property 'label' can not be referenced from a nonisolated autoclosure
+        XCTAssertTrue(take.label.hasPrefix("Take"), "The goals were not met: \(take.label)")
+                           ^
+/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementAttributes.h:47:38: note: property declared here
+@property (readonly, copy) NSString *label;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:81:85: warning: main actor-isolated property 'label' can not be referenced from a nonisolated autoclosure
+        XCTAssertTrue(take.label.hasPrefix("Take"), "The goals were not met: \(take.label)")
+                                                                                    ^
+/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementAttributes.h:47:38: note: property declared here
+@property (readonly, copy) NSString *label;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:83:14: warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context
+        take.tap()
+             ^
+XCUIAutomation.XCUIElement.tap:2:22: note: calls to instance method 'tap()' from outside of its actor context are implicitly asynchronous
+@MainActor open func tap()}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:45:10: note: add '@MainActor' to make instance method 'testFirstLaunchToFinishedLesson()' part of global actor 'MainActor'
+    func testFirstLaunchToFinishedLesson() {
+         ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:86:45: warning: main actor-isolated property 'exists' can not be referenced from a nonisolated autoclosure
+        XCTAssertTrue(element("nextLesson").exists)
+                                            ^
+/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElement.h:54:27: note: property declared here
+@property (readonly) BOOL exists;
+                          ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:104:41: warning: main actor-isolated property 'label' can not be referenced from a nonisolated autoclosure
+        XCTAssertEqual(element("score").label, "Score 100 of 100")
+                                        ^
+/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementAttributes.h:47:38: note: property declared here
+@property (readonly, copy) NSString *label;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:110:46: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context
+        XCTAssertTrue(element("job.casting").waitForExistence(timeout: 30))
+                                             ^
+XCUIAutomation.XCUIElement.waitForExistence:2:22: note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+@MainActor open func waitForExistence(timeout: TimeInterval) -> Bool}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:116:46: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context
+        XCTAssertTrue(element("job.casting").waitForExistence(timeout: 10))
+                                             ^
+XCUIAutomation.XCUIElement.waitForExistence:2:22: note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+@MainActor open func waitForExistence(timeout: TimeInterval) -> Bool}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:117:46: warning: main actor-isolated property 'label' can not be referenced from a nonisolated autoclosure
+        XCTAssertTrue(element("job.casting").label.contains("done by you"), element("job.casting").label)
+                                             ^
+/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementAttributes.h:47:38: note: property declared here
+@property (readonly, copy) NSString *label;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:117:100: warning: main actor-isolated property 'label' can not be referenced from a nonisolated autoclosure
+        XCTAssertTrue(element("job.casting").label.contains("done by you"), element("job.casting").label)
+                                                                                                   ^
+/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementAttributes.h:47:38: note: property declared here
+@property (readonly, copy) NSString *label;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:118:46: warning: main actor-isolated property 'label' can not be referenced from a nonisolated autoclosure
+        XCTAssertTrue(element("job.casting").label.contains("Mara Voss"), element("job.casting").label)
+                                             ^
+/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementAttributes.h:47:38: note: property declared here
+@property (readonly, copy) NSString *label;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:118:98: warning: main actor-isolated property 'label' can not be referenced from a nonisolated autoclosure
+        XCTAssertTrue(element("job.casting").label.contains("Mara Voss"), element("job.casting").label)
+                                                                                                 ^
+/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElementAttributes.h:47:38: note: property declared here
+@property (readonly, copy) NSString *label;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:122:30: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context
+        XCTAssertTrue(screen.waitForExistence(timeout: 300), "The film never started")
+                             ^
+XCUIAutomation.XCUIElement.waitForExistence:2:22: note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+@MainActor open func waitForExistence(timeout: TimeInterval) -> Bool}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:126:16: warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context
+        screen.tap()
+               ^
+XCUIAutomation.XCUIElement.tap:2:22: note: calls to instance method 'tap()' from outside of its actor context are implicitly asynchronous
+@MainActor open func tap()}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:108:10: note: add '@MainActor' to make instance method 'testFilmBuilderToPremiere()' part of global actor 'MainActor'
+    func testFilmBuilderToPremiere() {
+         ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:128:42: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context
+        XCTAssertTrue(element("reviews").waitForExistence(timeout: 120), "No reviews")
+                                         ^
+XCUIAutomation.XCUIElement.waitForExistence:2:22: note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+@MainActor open func waitForExistence(timeout: TimeInterval) -> Bool}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:132:41: warning: main actor-isolated property 'exists' can not be referenced from a nonisolated context
+        for _ in 0 ..< 6 where !(export.exists && export.isHittable) { app.swipeUp() }
+                                        ^
+/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElement.h:54:27: note: property declared here
+@property (readonly) BOOL exists;
+                          ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:108:10: note: add '@MainActor' to make instance method 'testFilmBuilderToPremiere()' part of global actor 'MainActor'
+    func testFilmBuilderToPremiere() {
+         ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:132:58: warning: main actor-isolated property 'isHittable' can not be referenced from a nonisolated autoclosure
+        for _ in 0 ..< 6 where !(export.exists && export.isHittable) { app.swipeUp() }
+                                                         ^
+/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers/XCUIElement.h:63:48: note: property declared here
+@property (readonly, getter = isHittable) BOOL hittable;
+                                               ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:132:76: warning: call to main actor-isolated instance method 'swipeUp()' in a synchronous nonisolated context
+        for _ in 0 ..< 6 where !(export.exists && export.isHittable) { app.swipeUp() }
+                                                                           ^
+XCUIAutomation.XCUIElement.swipeUp:2:22: note: calls to instance method 'swipeUp()' from outside of its actor context are implicitly asynchronous
+@MainActor open func swipeUp()}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:108:10: note: add '@MainActor' to make instance method 'testFilmBuilderToPremiere()' part of global actor 'MainActor'
+    func testFilmBuilderToPremiere() {
+         ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:133:16: warning: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context
+        export.tap()
+               ^
+XCUIAutomation.XCUIElement.tap:2:22: note: calls to instance method 'tap()' from outside of its actor context are implicitly asynchronous
+@MainActor open func tap()}
+                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:108:10: note: add '@MainActor' to make instance method 'testFilmBuilderToPremiere()' part of global actor 'MainActor'
+    func testFilmBuilderToPremiere() {
+         ^
+    @MainActor 
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:134:43: warning: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context
+        XCTAssertTrue(element("exported").waitForExistence(timeout: 420), "The movie file was not finished")
+                                          ^
+XCUIAutomation.XCUIElement.waitForExistence:2:22: note: calls to instance method 'waitForExistence(timeout:)' from outside of its actor context are implicitly asynchronous
+@MainActor open func waitForExistence(timeout: TimeInterval) -> Bool}
+                     ^
+Failed frontend command:
+/Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift -emit-module-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftmodule -emit-module-doc-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftdoc -emit-module-source-info-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftsourceinfo -emit-dependencies-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests-primary.d -emit-const-values-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests-primary.swiftconstvalues -serialize-diagnostics-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests-primary.dia -emit-objc-header-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests-Swift.h -emit-abi-descriptor-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.abi.json -target arm64-apple-ios17.0-simulator -load-resolved-plugin /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -I /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator -Isystem /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks -no-color-diagnostics -Xcc -fno-color-diagnostics -g -debug-info-format\=dwarf -dwarf-version\=4 -module-cache-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -swift-version 6 -enforce-exclusivity\=checked -O -serialize-debugging-options -const-gather-protocols-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests_const_extract_protocols.json -enable-experimental-feature DebugDescriptionMacro -module-alias Testing\=_Testing_Unavailable -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/cinema-game/cinema-game -file-compilation-dir /Users/runner/work/cinema-game/cinema-game -Xcc -ivfsstatcache -Xcc /Users/runner/work/cinema-game/cinema-game/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/swift-overrides.hmap -Xcc -iquote -Xcc /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/RollCreditsUITests-generated-files.hmap -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/RollCreditsUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/RollCreditsUITests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits-50939bb12bc038c023df6e08a9367b4b-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/RollCreditsUITests-project-headers.hmap -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/include -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/DerivedSources -no-auto-bridging-header-chaining -module-name RollCreditsUITests -frontend-parseable-output -disable-clang-spi -target-sdk-version 26.2 -target-sdk-name iphonesimulator26.2 -clang-target arm64-apple-ios26.2-simulator -in-process-plugin-server-path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -enable-default-cmo -parse-as-library -num-threads 3 -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.o
+error: lstat(/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftmodule): No such file or directory (2) (in target 'RollCreditsUITests' from project 'RollCredits')
+error: lstat(/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftdoc): No such file or directory (2) (in target 'RollCreditsUITests' from project 'RollCredits')
+error: the following command failed with exit code 1 but produced no further output
+Copy /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftdoc (in target 'RollCreditsUITests' from project 'RollCredits')
+error: lstat(/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.abi.json): No such file or directory (2) (in target 'RollCreditsUITests' from project 'RollCredits')
+error: the following command failed with exit code 1 but produced no further output
+Copy /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.abi.json (in target 'RollCreditsUITests' from project 'RollCredits')
+error: lstat(/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftsourceinfo): No such file or directory (2) (in target 'RollCreditsUITests' from project 'RollCredits')
+** TEST BUILD FAILED **
+
