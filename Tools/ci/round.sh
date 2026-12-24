@@ -44,13 +44,13 @@ for want in sys.argv[1:]:
 }
 tour() { # phase, products folder, how long, device names
     local phase=$1 products=$2 length=$3; shift 3
-    local found=$(device "$@"); local id=${found%%|*}
+    local found=mac; [ "$1" = mac ] || found=$(device "$@"); local id=${found%%|*}
     say "$phase on ${found#*|}"
-    xcrun simctl boot "$id" 2> /dev/null; xcrun simctl bootstatus "$id" > /dev/null
+    [ "$id" = mac ] || { xcrun simctl boot "$id" 2> /dev/null; xcrun simctl bootstatus "$id" > /dev/null; }
     Tools/tour.sh "$id" "build/Build/Products/$products/RollCredits.app" "$out/$phase" "$length" 2>&1 | tee -a "$out/summary.txt" | tee "$out/$phase.txt"
-    xcrun simctl shutdown "$id"
+    [ "$id" = mac ] || xcrun simctl shutdown "$id"
     find "$HOME/Library/Logs/DiagnosticReports" -name "RollCredits*" -newer "$out/summary.txt" -exec cp {} "$out/$phase/" \; 2> /dev/null
-    grep -q "CRASHED\|did not launch\|went quiet" "$out/$phase.txt" && return 1 || return 0
+    ! grep -q "CRASHED\|did not launch\|went quiet\|no picture\|^problem" "$out/$phase.txt"
 }
 play() { # phase, device names
     local phase=$1; shift
@@ -88,6 +88,7 @@ for phase in $left; do
     tour-small) tour tour-small Release-iphonesimulator short "iPhone 1[6-9]e" "iPhone SE" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
     tour-large) tour tour-large Release-iphonesimulator full "iPhone 1[78] Pro Max" "Pro Max" && passed "$phase" || failed "$phase";;
     tour-pad) tour tour-pad Release-iphonesimulator short "iPad Pro 11" "iPad Pro" && passed "$phase" || failed "$phase";;
+    tour-mac) tour tour-mac Release short mac && passed "$phase" || failed "$phase";;
     tour-tv) tour tour-tv Release-appletvsimulator short "Apple TV 4K" && passed "$phase" || failed "$phase";;
     tour-vision) tour tour-vision Release-xrsimulator short "Vision Pro" && passed "$phase" || failed "$phase";;
     play-small) play play-small "iPhone 1[6-9]e" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
