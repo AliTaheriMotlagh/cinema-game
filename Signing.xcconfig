@@ -1,0 +1,5 @@
+// Your team lives in Team.xcconfig, which install.sh writes and git ignores.
+#include? "Team.xcconfig"
+
+// Every team needs a name of its own for the game. Without a team it is com.rollcredits.game.
+GAME_IDENTIFIER = com.rollcredits.$(DEVELOPMENT_TEAM:default=game)

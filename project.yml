@@ -8,6 +8,9 @@ options:
     visionOS: "1.0"
   createIntermediateGroups: true
   groupSortPosition: top
+configFiles:
+  Debug: Signing.xcconfig
+  Release: Signing.xcconfig
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -45,7 +48,7 @@ targets:
     settings:
       base:
         SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
-        PRODUCT_BUNDLE_IDENTIFIER: com.rollcredits.game
+        PRODUCT_BUNDLE_IDENTIFIER: $(GAME_IDENTIFIER)
         PRODUCT_NAME: RollCredits
         INFOPLIST_KEY_CFBundleDisplayName: Roll Credits
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.simulation-games
@@ -77,7 +80,7 @@ targets:
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
-        PRODUCT_BUNDLE_IDENTIFIER: com.rollcredits.game.uitests
+        PRODUCT_BUNDLE_IDENTIFIER: $(GAME_IDENTIFIER).uitests
         TARGETED_DEVICE_FAMILY: "1,2,3,7"
 schemes:
   RollCredits:
@@ -85,8 +88,12 @@ schemes:
       targets:
         RollCredits: all
         RollCreditsUITests: [test]
+    # Run gives you the game as players get it: fast, and without a debugger that slows the renderer down.
     run:
-      config: Debug
+      config: Release
+      debugEnabled: false
+      enableGPUValidationMode: disabled
+      enableGPUFrameCaptureMode: disabled
     test:
       config: Debug
       targets: [RollCreditsUITests]

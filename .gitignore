@@ -148,3 +148,7 @@ coverage/
 
 # What Tools/ci leaves behind
 results/
+
+# Made by install.sh
+RollCredits.xcodeproj/
+Team.xcconfig

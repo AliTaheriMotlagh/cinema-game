@@ -152,6 +152,35 @@ for phase in $left; do
         good=0
         for platform in iOS tvOS visionOS; do build "$platform" "$out/device-$platform.log" build && good=$((good + 1)) || say "$platform does not build for real devices"; problems "$out/device-$platform.log" 40 | tee -a "$out/summary.txt"; done
         [ $good = 3 ] && passed devices || failed devices;;
+    install)
+        # What somebody does at home: a fresh copy, the script, the game in Applications, and later a newer version.
+        home=$PWD/out/home; rm -rf "$home"; git clone -q "file://$PWD" "$home"
+        identifier() { ( cd "$home" && xcodebuild -showBuildSettings -project RollCredits.xcodeproj -target RollCredits -configuration Release -sdk iphoneos 2> /dev/null | sed -n 's/^ *PRODUCT_BUNDLE_IDENTIFIER = //p' ); }
+        opened() { # seconds: the game is running, and this is what it shows
+            sleep "$1"; screencapture -x -t jpg "$out/install-$2.jpg"
+            pgrep -f "Roll Credits.app/Contents/MacOS/RollCredits" > /dev/null && say "$2: the game is open" || { say "$2: the game is not running"; false; }
+        }
+        good=yes
+        ROLLCREDITS_STAY_CLOSED=yes "$home/install.sh" > "$out/install.txt" 2>&1 || good=no
+        plain=$(identifier); say "without a team: $plain"
+        # As if somebody had chosen a team in Xcode, and then ran the script again.
+        sed -i '' 's/PRODUCT_NAME = RollCredits;/PRODUCT_NAME = RollCredits; DEVELOPMENT_TEAM = ABCDE12345;/' "$home/RollCredits.xcodeproj/project.pbxproj"
+        ROLLCREDITS_STAY_CLOSED=yes "$home/install.sh" >> "$out/install.txt" 2>&1 || good=no
+        own=$(identifier); say "with a team: $own"
+        [ "$plain" = com.rollcredits.game ] && [ "$own" = com.rollcredits.ABCDE12345 ] || good=no
+        rm -f "$home/Team.xcconfig"
+        for version in first second; do
+            "$home/install.sh" mac >> "$out/install.txt" 2>&1 || good=no
+            opened 25 "$version" || good=no
+            pkill -f "Roll Credits.app/Contents/MacOS/RollCredits"; sleep 3
+            # Another build of the same game has to open the files of the one before.
+            ( cd "$home" && echo "let anotherBuild = 1" >> App/Core/LaunchPlan.swift )
+        done
+        cat "$out/install.txt" >> "$out/summary.txt"
+        # How much room the same thing takes for a phone.
+        ( cd "$home" && git checkout -q . && xcodebuild build -project RollCredits.xcodeproj -scheme RollCredits -configuration Release -destination "generic/platform=iOS" -derivedDataPath "$home/made" CODE_SIGNING_ALLOWED=NO -quiet ) > "$out/phone.log" 2>&1 || { good=no; problems "$out/phone.log" | tee -a "$out/summary.txt"; }
+        say "a build for a phone takes $(du -sm "$home/made" | cut -f1) MB, the game itself $(du -sm "$home/made/Build/Products/Release-iphoneos/RollCredits.app" | cut -f1) MB, the copy of the project $(du -sm "$home/.git" "$home/Content" | awk '{n += $1} END {print n}') MB"
+        [ $good = yes ] && passed install || failed install;;
     vision) build "visionOS Simulator" "$out/vision.log" build && passed vision && git rev-parse HEAD > "$state/made-Release-xrsimulator" || failed vision; problems "$out/vision.log" 60 | tee -a "$out/summary.txt";;
     tour-small) tour tour-small Release-iphonesimulator short "iPhone 1[6-9]e" "iPhone SE" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
     tour-large) tour tour-large Release-iphonesimulator full "iPhone 1[78] Pro Max" "Pro Max" && passed "$phase" || failed "$phase";;

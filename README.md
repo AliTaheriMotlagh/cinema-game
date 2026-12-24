@@ -16,16 +16,23 @@ Metal renderer and a sound engine written for this game. There is no account and
 
 ## Run it
 
-You need a Mac with Apple silicon, Xcode 26 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+You need a Mac with Apple silicon, Xcode 26 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen)
+(`brew install xcodegen`).
 
 ```sh
-brew install xcodegen
-xcodegen generate
-open RollCredits.xcodeproj
+git clone --depth 1 https://github.com/AliTaheriMotlagh/cinema-game.git ~/RollCredits
+~/RollCredits/install.sh          # makes the project and opens it in Xcode
+~/RollCredits/install.sh mac      # or builds the game and puts it in this Mac's Applications folder
 ```
 
-Choose the RollCredits scheme and a simulator, "My Mac", or a device, and run. For a real iPhone, iPad, Apple TV or Vision
-Pro, first pick your team under Signing & Capabilities.
+Run the script again later and it brings the newest version along.
+
+**On your own iPhone, iPad, Apple TV or Vision Pro** a free Apple Account is enough. Sign in under Xcode > Settings > Apple
+Accounts, choose your team once under Signing & Capabilities, connect the device, turn on Developer Mode on it, pick it at
+the top of the window and press Run. The first time, the device asks you to trust yourself under Settings > General > VPN &
+Device Management. With a free account the game [runs for seven days](https://developer.apple.com/support/compare-memberships/);
+press Run again to go on. The game asks for no capability that needs a paid account, and gives itself a name of its own for
+every team.
 
 | Controls | Look | Move |
 |---|---|---|
