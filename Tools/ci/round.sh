@@ -145,6 +145,12 @@ for phase in $left; do
         ( cd Packages/CinemaKit && swift build -c release --product stageshot && .build/release/stageshot lessons "$OLDPWD/$out/stills" && .build/release/stageshot stills "$OLDPWD/$out/stills" ) > "$out/stills.log" 2>&1 && ! grep -q "^FAIL" "$out/stills.log" && passed stills || failed stills
         grep -E "error:|^FAIL|^ok " "$out/stills.log" >> "$out/summary.txt"
         for f in "$out"/stills/*.png; do sips -s format jpeg -s formatOptions 82 "$f" --out "${f%.png}.jpg" > /dev/null 2>&1 && rm "$f"; done;;
+    pictures)
+        # The sets, and faces up close, as large as a poster: to judge the picture, and for the page.
+        mkdir -p "$out/pictures"
+        ( cd Packages/CinemaKit && swift build -c release --product stageshot && for shot in desert alley living office officeclose portrait face body stage; do .build/release/stageshot $shot "$OLDPWD/$out/pictures/$shot.png" --width 1920 --samples 16 || exit 1; done ) > "$out/pictures.log" 2>&1 && passed pictures || failed pictures
+        grep "error:" "$out/pictures.log" | tee -a "$out/summary.txt"
+        for f in "$out"/pictures/*.png; do sips -s format jpeg -s formatOptions 88 "$f" --out "${f%.png}.jpg" > /dev/null 2>&1 && rm "$f"; done;;
     mac) build "macOS" "$out/mac.log" build && passed mac && git rev-parse HEAD > "$state/made-Release" || failed mac; problems "$out/mac.log" 60 | tee -a "$out/summary.txt";;
     tv) build "tvOS Simulator" "$out/tv.log" build && passed tv && git rev-parse HEAD > "$state/made-Release-appletvsimulator" || failed tv; problems "$out/tv.log" 60 | tee -a "$out/summary.txt";;
     devices)

@@ -49,9 +49,10 @@ final class OtherDevicesUITests: XCTestCase {
             // The highlight can sit on something inside the thing that has the name, or round it.
             let held = all.last { $0.hasFocus }
             // A button that is redrawn all the time does not always say that it has the highlight. Then its size does:
-            // nothing else is lit, and it stands out by a tenth. The press that follows has to prove it.
-            if rest.isNull { rest = target.frame }
-            if held == nil, target.frame.width > rest.width * 1.08 { return true }
+            // nothing else is lit, and it covers a tenth more of the screen. The press that follows has to prove it.
+            func area(_ frame: CGRect) -> CGFloat { frame.width * frame.height }
+            if rest.isNull || area(target.frame) < area(rest) { rest = target.frame }
+            if held == nil, area(target.frame) > area(rest) * 1.1 { return true }
             if let held, everything(on: target).contains(where: \.hasFocus) || held.frame == target.frame { return true }
             XCTContext.runActivity(named: "On \(held.map { $0.identifier.isEmpty ? $0.label : $0.identifier } ?? "nothing") \(held?.frame ?? .null), going to \(id) \(target.frame)") { _ in }
             let from = held?.frame ?? screen.frame, across = target.frame.midX - from.midX, down = target.frame.midY - from.midY
