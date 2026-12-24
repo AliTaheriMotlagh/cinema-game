@@ -15,6 +15,7 @@ struct RootView: View {
             .frame(width: geometry.size.width, height: geometry.size.height)
             .environment(\.room, geometry.size)
         }
+        .safeAreaPadding(.all, Device.margin)
         .background(Theme.black.ignoresSafeArea())
         .animation(.easeInOut(duration: 0.28), value: game.path)
         .foregroundStyle(.white)

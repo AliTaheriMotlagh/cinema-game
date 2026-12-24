@@ -28,7 +28,7 @@ struct RollCreditsApp: App {
         .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 1280, height: 760)
         #elseif os(visionOS)
-        .defaultSize(width: 1440, height: 810)
+        .defaultSize(width: 1600, height: 900)
         #endif
     }
 }

@@ -117,6 +117,13 @@ struct Fader: View {
         }
     }
 
+    /// The knob is white. Where it rides on the filled part, that part has to be darker.
+    #if os(visionOS)
+    private static let fill = Color.white.opacity(0.35)
+    #else
+    private static let fill = Color.white
+    #endif
+
     private var track: some View {
         #if os(tvOS)
         HStack(spacing: px(6)) {
@@ -134,7 +141,7 @@ struct Fader: View {
         .frame(height: px(34)).accessibilityIdentifier("fader.\(title)")
         #else
         Slider(value: $value, in: range) { if !$0 { onEnd() } }
-            .labelsHidden().tint(.white).frame(minHeight: 34)
+            .labelsHidden().tint(Self.fill).frame(minHeight: 34)
             .accessibilityLabel(title).accessibilityValue(label(value)).accessibilityIdentifier("fader.\(title)")
         #endif
     }

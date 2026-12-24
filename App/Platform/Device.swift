@@ -19,7 +19,7 @@ nonisolated enum Device {
     #if os(tvOS)
     static let scale: CGFloat = 1.8
     #elseif os(visionOS)
-    static let scale: CGFloat = 1.15
+    static let scale: CGFloat = 1.35
     #elseif os(iOS)
     static let scale: CGFloat = {
         #if targetEnvironment(simulator)
@@ -33,6 +33,13 @@ nonisolated enum Device {
     }()
     #else
     static let scale: CGFloat = 1
+    #endif
+
+    /// Kept free along the edges, where a window floating in a room has round corners.
+    #if os(visionOS)
+    static let margin: CGFloat = 18
+    #else
+    static let margin: CGFloat = 0
     #endif
 
     /// A finger, a mouse or a pinch can point at a place. The Apple TV remote only moves between things.
