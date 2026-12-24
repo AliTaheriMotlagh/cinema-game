@@ -1,0 +1,6 @@
+/Users/runner/work/cinema-game/cinema-game/App/Core/SoundStage.swift:77:17: warning: consider using asynchronous alternative function
+            bed.scheduleBuffer(b, at: nil, options: .loops, completionHandler: nil)
+                ^
+AVFAudio.AVAudioPlayerNode.scheduleBuffer:2:11: note: 'scheduleBuffer(_:at:options:)' declared here
+open func scheduleBuffer(_ buffer: AVAudioPCMBuffer, at when: AVAudioTime?, options: AVAudioPlayerNodeBufferOptions = []) async}
+          ^

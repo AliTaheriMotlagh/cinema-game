@@ -1,0 +1,3 @@
+e98ac76 Fix the first errors the Mac found in the app [skip ci]
+PASS ios (54 s)
+App/Core/SoundStage.swift:77:17: warning: consider using asynchronous alternative function
