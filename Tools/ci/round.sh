@@ -69,6 +69,13 @@ for phase in $left; do
         if build "iOS Simulator" "$out/ios.log" build-for-testing; then passed ios; else failed ios; fi
         problems "$out/ios.log" | tee -a "$out/summary.txt"
         [ -f "$state/ios" ] || break;;
+    lint)
+        # The runner has swiftlint, and Homebrew has the other one.
+        command -v swiftlint > /dev/null || brew install -q swiftlint > /dev/null; command -v swiftformat > /dev/null || brew install -q swiftformat > /dev/null
+        swiftlint lint --quiet > "$out/lint.log" 2>&1; lint=$?
+        swiftformat . --quiet > "$out/format.log" 2>&1; git diff > "$out/format.patch"; git checkout -q .
+        say "swiftlint: $(grep -c "warning:" "$out/lint.log") warnings, $(grep -c "error:" "$out/lint.log") errors. swiftformat would change $(grep -c "^diff" "$out/format.patch") files."
+        [ $lint = 0 ] && [ ! -s "$out/format.patch" ] && passed lint || failed lint;;
     package)
         ( cd Packages/CinemaKit && swift build -c release --build-tests && swift test -c release --skip-build ) > "$out/package.log" 2>&1 && passed package || failed package
         grep -E "error:|✘|recorded an issue|Test run|warning:" "$out/package.log" | sed "s|$PWD/||g" | head -60 | tee -a "$out/summary.txt";;
