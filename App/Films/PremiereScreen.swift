@@ -12,7 +12,6 @@ struct PremiereScreen: View {
     @State private var player: FilmPlayer?
     @State private var phase = Phase.preparing
     @State private var showsControls = false
-    @State private var isTight = false
 
     private enum Phase { case preparing, playing, judging, reviews }
 

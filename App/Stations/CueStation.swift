@@ -49,6 +49,7 @@ struct CueStation: View {
         .task { await prepare() }
         .onChange(of: isLive) { if isLive { start() } }
         .onChange(of: player == nil) { if isLive { start() } }
+        .takesABreak(whilePlaying: { player?.isPlaying == true }, pause: { job?.cancel(); player?.pause(); taps = []; verdict = nil }, again: { if isLive { start() } })
         .onChange(of: time) { if player?.isPlaying == true, time >= length { wrap() } }
         .onDisappear { job?.cancel(); player?.stop() }
     }

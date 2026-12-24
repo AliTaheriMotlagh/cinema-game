@@ -98,7 +98,6 @@ final class Stage {
         hidesGear = false
         allowsCamera = true
         showsFlicker = false
-        insets = EdgeInsets()
         monitor = Monitor()
         stick = .zero
         rise = 0

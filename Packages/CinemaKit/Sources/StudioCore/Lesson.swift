@@ -64,6 +64,13 @@ public struct FollowLesson: Sendable {
     public var prompt: String
     public var control: Control
     public var camera: @Sendable (CameraState, People) -> CameraState
+
+    public init(scene: String, prompt: String, control: Control, camera: @escaping @Sendable (CameraState, People) -> CameraState) {
+        self.scene = scene
+        self.prompt = prompt
+        self.control = control
+        self.camera = camera
+    }
 }
 
 /// Arrange cards in columns under the pressure of rules.

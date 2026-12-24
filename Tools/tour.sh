@@ -40,6 +40,7 @@ while [ $state = walking ]; do
                 name=${line#shoot }
                 shoot "$out/$name.jpg" || echo "$name has no picture"
                 touch "$notes/shot-$name";;
+            "movie "*) cp "${line#movie }" "$out/film.mov";;
             "tour over"*) state=over;;
             esac
         done < <(sed -n "$((seen + 1)),${total}p" "$log")

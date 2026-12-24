@@ -21,7 +21,7 @@ struct FilmsScreen: View {
                                 }
                             }
                         }
-                        .scrollIndicators(.hidden).scrollClipDisabled()
+                        .scrollIndicators(.never).scrollClipDisabled()
                     }
                     Text("Scripts").font(.label(16)).foregroundStyle(Theme.dim)
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: px(230)), spacing: px(14), alignment: .top)], spacing: px(14)) {

@@ -125,7 +125,7 @@ struct DirectionJob: View {
                     }
                     .padding(px(12))
                 }
-                .scrollIndicators(.hidden).background(.black.opacity(0.72), in: .rect(cornerRadius: px(10))).frame(width: px(isTight ? 260 : 310))
+                .scrollIndicators(.never).background(.black.opacity(0.72), in: .rect(cornerRadius: px(10))).frame(width: px(isTight ? 260 : 310))
             }
         } trailing: {
             VStack { Spacer(); if player == nil { WalkControl() } }
@@ -214,7 +214,7 @@ struct LightingJob: View {
         return Critics.lightGoals(bench.work.script.mood, parts: names)
     }
 
-    private var isTight: Bool { room.isShallow }
+    private var isTight: Bool { room.isSnug }
 
     var body: some View {
         let goals = goals, results = goals.map { goal in stage.reading.map(goal.check) ?? Goal.Result(isMet: false, closeness: 0, reading: "…") }
@@ -296,7 +296,7 @@ struct ColourJob: View {
     @State private var isBefore = false
     @State private var kept: Grade?
 
-    private var isTight: Bool { room.isShallow }
+    private var isTight: Bool { room.isSnug }
 
     var body: some View {
         SetScreen { _ in EmptyView() } top: {
@@ -318,7 +318,7 @@ struct ColourJob: View {
 
     private struct SetPanelWithWheels: View {
         var body: some View {
-            ScrollView { GradePanel(showsWheels: true).padding(px(12)) }.scrollIndicators(.hidden)
+            ScrollView { GradePanel(showsWheels: true).padding(px(12)) }.scrollIndicators(.never)
                 .background(.black.opacity(0.72), in: .rect(cornerRadius: px(10))).clipShape(.rect(cornerRadius: px(10)))
         }
     }

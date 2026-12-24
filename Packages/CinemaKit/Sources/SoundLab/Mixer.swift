@@ -46,6 +46,7 @@ public struct Reel: Sendable {
     public struct Report: Hashable, Sendable {
         public var loudness: Double
         public var voices: Double
+        /// The music under the words. Where nobody speaks it may be as loud as it likes.
         public var music: Double
         public var peak: Double
         /// How far the voices stand above the music, in dB. Nil when there is no music or no voice.
@@ -59,6 +60,7 @@ public struct Reel: Sendable {
         // Side chain: a slow envelope of the voices turns the music down.
         let floor = Decibel.gain(-s.duck)
         var envelope: Float = 0
+        var under = Audio(left: [], right: [])
         let rise = Float(1 - exp(-1 / (0.05 * Audio.rate))), fall = Float(1 - exp(-1 / (0.6 * Audio.rate)))
         for i in 0 ..< music.count {
             let level = min(1, max(abs(voices.left[i]), abs(voices.right[i])) * 14)
@@ -66,10 +68,16 @@ public struct Reel: Sendable {
             let g = 1 - (1 - floor) * envelope
             music.left[i] *= g
             music.right[i] *= g
+            if envelope > 0.5 {
+                under.left.append(music.left[i])
+                under.right.append(music.right[i])
+            }
         }
+        // Less than a second of speech says nothing about a balance.
+        if under.duration < 1 { under = music }
         var out = voices
         for part in [room, foley, music] { out.add(part, at: 0) }
         let finished = Loudness.normalized(out, to: target)
-        return (finished, Report(loudness: Loudness.integrated(finished), voices: Loudness.integrated(voices), music: Loudness.integrated(music), peak: Decibel.level(Double(finished.peak))))
+        return (finished, Report(loudness: Loudness.integrated(finished), voices: Loudness.integrated(voices), music: Loudness.integrated(under), peak: Decibel.level(Double(finished.peak))))
     }
 }

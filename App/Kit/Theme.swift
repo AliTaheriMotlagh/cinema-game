@@ -5,6 +5,8 @@ import SwiftUI
 enum Theme {
     static let black = Color(red: 0.035, green: 0.035, blue: 0.04)
     static let slate = Color(red: 0.10, green: 0.105, blue: 0.115)
+    /// A choice nobody has made: dark enough to read white words on, over any picture.
+    static let key = Color(white: 0.17).opacity(0.88)
     static let line = Color.white.opacity(0.16)
     static let dim = Color.white.opacity(0.62)
     static let record = Color(red: 0.90, green: 0.20, blue: 0.16)

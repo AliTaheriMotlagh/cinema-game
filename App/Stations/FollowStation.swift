@@ -24,7 +24,7 @@ struct FollowStation: View {
     @Observable
     final class Hand {
         @ObservationIgnored var session: FollowSession
-        @ObservationIgnored private var lastTime = -1.0
+        @ObservationIgnored private let opening: (session: FollowSession, x: Double, y: Double)
         @ObservationIgnored private var lastBuzz = 0.0
         /// Exposure that keeps the scene's light right whatever stop the lesson uses.
         @ObservationIgnored private let gain: Double
@@ -41,16 +41,22 @@ struct FollowStation: View {
             gain = pow(session.camera.exposure.tStop / base.exposure.tStop, 2)
             let start = session.ideal(at: 0, people: people)
             (x, y) = (start.x, start.y)
+            opening = (session, start.x, start.y)
             microphone = session.microphone
         }
 
         func start() { isRecording = true }
 
+        /// Back to the first position, with nothing recorded.
+        func reset() {
+            (session, x, y) = opening
+            lastBuzz = 0
+            isRecording = false
+        }
+
         /// Plays one moment and returns the camera for it.
         func picture(_ t: Double, _ people: People) -> CameraState {
-            let isNew = t - lastTime > 1.0 / 32
-            right = session.play(time: t, x: x, y: y, people: people, keeps: isRecording && isNew)
-            if isNew { lastTime = t }
+            right = session.play(time: t, x: x, y: y, people: people, keeps: isRecording)
             microphone = session.microphone
             if showsIdeal { ideal = session.ideal(at: t, people: people) }
             // The control pushes back when the picture goes wrong.
@@ -81,6 +87,7 @@ struct FollowStation: View {
         .task { await prepare() }
         .onChange(of: isLive) { if isLive { start() } }
         .onChange(of: player == nil) { if isLive { start() } }
+        .takesABreak(whilePlaying: { player?.isPlaying == true }, pause: { player?.pause(); hand?.reset() }, again: { if isLive { start() } })
         .onDisappear { player?.stop() }
     }
 
@@ -147,6 +154,7 @@ struct FollowStation: View {
     private func wrap() {
         guard let hand, let player else { return }
         player.pause()
+        hand.session.close(at: player.duration)
         finish(Take(score: Scoring.helped(hand.session.score, helps: helps), notes: Review.follow(follow.control, samples: hand.session.samples, helps: helps), picture: nil))
     }
 }

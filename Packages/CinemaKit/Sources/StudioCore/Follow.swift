@@ -80,8 +80,22 @@ public struct FollowSession: Sendable {
                 if let f = p.framed(by: camera) { right = Composition.falloff(abs(log2(1 / f.headHeight / wantedHeads)), inside: 0 ... 0.12, softness: 0.7) }
             }
         }
-        if keeps { samples.append(right) }
+        if keeps { keep(right, until: time) }
         return right
+    }
+
+    /// Samples a second. Every second of a take counts the same, however fast the pictures come.
+    public static let sampleRate = 30.0
+
+    private mutating func keep(_ right: Double, until time: Double) {
+        let due = Int(time * Self.sampleRate) + 1
+        if due > samples.count { samples += repeatElement(right, count: due - samples.count) }
+    }
+
+    /// Ends the take. What was never played was not held.
+    public mutating func close(at duration: Double) {
+        let missing = Int(duration * Self.sampleRate) - samples.count
+        if !samples.isEmpty, Double(missing) > Self.sampleRate / 2 { samples += repeatElement(0, count: missing) }
     }
 
     /// Where a perfect hand would be now. Used for the hint line and to test that the lesson can be won.

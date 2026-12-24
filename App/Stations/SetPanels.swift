@@ -28,7 +28,7 @@ struct SetPanel: View {
             }
             .padding(px(12))
         }
-        .scrollIndicators(.hidden)
+        .scrollIndicators(.never)
         .background(.black.opacity(0.72), in: .rect(cornerRadius: px(10))).overlay(RoundedRectangle(cornerRadius: px(10)).stroke(Theme.line))
         .clipShape(.rect(cornerRadius: px(10)))
         .accessibilityElement(children: .contain).accessibilityIdentifier("panel.\(tool.rawValue)")

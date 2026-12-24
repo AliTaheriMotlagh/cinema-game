@@ -33,7 +33,7 @@ struct SpotStation: View {
                 Text("\(round + 1) of \(spot.rounds.count)").font(.gear(20)).foregroundStyle(Theme.dim)
             }
             if now.pictures.isEmpty {
-                answers.frame(maxWidth: px(760), maxHeight: .infinity)
+                answers.frame(maxWidth: px(760)).frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if isPair, isWide {
                 HStack(alignment: .top, spacing: px(14)) { evidence; answers.frame(width: size.width * 0.34) }
             } else {
@@ -102,7 +102,7 @@ struct SpotStation: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .scrollIndicators(.hidden).scrollBounceBehavior(.basedOnSize)
+        .scrollIndicators(.never).scrollBounceBehavior(.basedOnSize)
     }
 
     private func row(_ i: Int) -> some View {

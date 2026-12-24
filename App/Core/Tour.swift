@@ -36,11 +36,32 @@ enum Tour {
         }
         game.path = [.films, .film(id), .premiere(id)]
         await until(90) { game.stage.clock != nil }
-        await stop("20-title", seconds: 1.5)
+        await stop("20-title", seconds: 2)
         await stop("21-screening", seconds: 7)
+        let length = game.film(id)?.length ?? 60
+        await until(length + 30) { game.film(id)?.premiere != nil }
+        await stop("24-reviews", seconds: 2)
         await visit(game, "22-poster", [.films, .film(id)], seconds: 3)
         await visit(game, "23-notices", [.notices])
+        await export(game, id)
         LaunchPlan.log("tour over")
+    }
+
+    /// Makes a small movie file of the film, to be watched afterwards.
+    private static func export(_ game: Game, _ id: UUID) async {
+        guard let film = game.film(id), film.isShot, let plan = try? await Soundtrack.plan(film, company: game.company) else { return }
+        let sound = await Soundtrack.mix(plan).audio, exporter = Exporter()
+        exporter.start(film, game: game, soundtrack: sound, height: 360, samples: 2)
+        var said = 0
+        while case let .working(share) = exporter.state {
+            if Int(share * 10) > said { said = Int(share * 10); LaunchPlan.log("printed \(said)0%") }
+            try? await Task.sleep(for: .milliseconds(200))
+        }
+        switch exporter.state {
+        case let .done(url): LaunchPlan.log("movie \(url.path)")
+        case let .failed(why): LaunchPlan.log("problem: the movie file failed. \(why)")
+        default: LaunchPlan.log("problem: the movie file never came")
+        }
     }
 
     /// Lessons that have to rehearse a scene before they show anything.
@@ -61,7 +82,7 @@ enum Tour {
         LaunchPlan.log("shoot \(name)")
         // The photographer leaves a note when the picture is taken.
         let note = FileManager.default.temporaryDirectory.appending(path: "shot-\(name)")
-        await until(25) { FileManager.default.fileExists(atPath: note.path) }
+        await until(120) { FileManager.default.fileExists(atPath: note.path) }
     }
 
     private static func until(_ seconds: Double, _ isReady: () -> Bool) async {

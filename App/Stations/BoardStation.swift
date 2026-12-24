@@ -75,7 +75,7 @@ struct BoardStation: View {
             }
             .padding(px(8))
         }
-        .scrollIndicators(.hidden).scrollDisabled(drag != nil)
+        .scrollIndicators(.never).scrollDisabled(drag != nil)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.black.opacity(0.28), in: .rect(cornerRadius: px(6)))
         .overlay { if loose.isEmpty { Text("All placed").font(.label(14)).foregroundStyle(Theme.dim) } }
@@ -134,7 +134,7 @@ struct BoardStation: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .scrollIndicators(.hidden).frame(maxHeight: isTall ? px(210) : .infinity)
+        .scrollIndicators(.never).frame(maxHeight: isTall ? px(210) : .infinity)
         .keyframeAnimator(initialValue: 0.0, trigger: refusals) { view, x in view.offset(x: x) } keyframes: { _ in
             KeyframeTrack { CubicKeyframe(-7, duration: 0.07); CubicKeyframe(6, duration: 0.09); CubicKeyframe(0, duration: 0.09) }
         }

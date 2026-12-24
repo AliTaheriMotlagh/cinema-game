@@ -90,6 +90,25 @@ import Testing
     }
 }
 
+@Suite("Keeping something right") struct FollowTests {
+    @Test("Every second of a take counts, even when the pictures stutter or stop")
+    func sampling() {
+        let lesson = FollowLesson(scene: "reel1", prompt: "", control: .pan("a", x: 0.5), camera: { camera, _ in camera })
+        var session = FollowSession(lesson: lesson, performance: .waiting([], isFemale: { _ in true }, duration: 10), base: CameraState(focalLength: 50), people: [:])
+        session.play(time: 0, x: 0, people: [:])
+        session.play(time: 0.001, x: 0, people: [:])
+        #expect(session.samples.count == 1)
+        session.play(time: 2, x: 0, people: [:])
+        #expect(session.samples.count == 61)
+        session.play(time: 1, x: 0, people: [:], keeps: false)
+        #expect(session.samples.count == 61)
+        session.close(at: 10)
+        #expect(session.samples.count == 300)
+        session.close(at: 10)
+        #expect(session.samples.count == 300)
+    }
+}
+
 @Suite("Changing your mind in production") struct ProductionTests {
     @Test("New blocking throws away everything that was shot")
     func restage() {

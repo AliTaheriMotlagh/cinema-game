@@ -203,14 +203,14 @@ struct ToolRow: View {
                             Text(tool.name).font(.label(13)).foregroundStyle(isOn ? Theme.black.opacity(0.6) : Theme.dim)
                             if !reading.isEmpty { Text(reading).font(.gear(17)).foregroundStyle(isOn ? Theme.black : .white) }
                         }
-                        .lineLimit(1).padding(.horizontal, px(11)).frame(height: px(36)).background(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(.black.opacity(0.5)), in: .rect(cornerRadius: px(5))).frame(minHeight: px(44)).contentShape(.rect)
+                        .lineLimit(1).padding(.horizontal, px(11)).frame(height: px(36)).background(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(.black.opacity(0.62)), in: .rect(cornerRadius: px(5))).frame(minHeight: px(44)).contentShape(.rect)
                     }
                     .buttonStyle(Press())
                     .accessibilityLabel(tool.name).accessibilityValue(reading).accessibilityAddTraits(isOn ? .isSelected : []).accessibilityIdentifier("tool.\(tool.rawValue)")
                 }
             }
         }
-        .scrollIndicators(.hidden)
+        .scrollIndicators(.never)
         .scrollClipDisabled(!Device.canPoint)
         .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
     }

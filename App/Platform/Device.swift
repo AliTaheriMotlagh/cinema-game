@@ -57,6 +57,8 @@ extension EnvironmentValues {
 extension CGSize {
     /// A phone on its side.
     var isShallow: Bool { height < px(560) }
+    /// No room for panels on both sides of a picture worth looking at.
+    var isSnug: Bool { isShallow || width < px(1100) }
     /// A phone or a slim window standing up.
     var isNarrow: Bool { width < px(660) }
     var isTall: Bool { height > width }
@@ -90,5 +92,39 @@ extension View {
         #else
         self
         #endif
+    }
+
+    /// A timed take cannot go on while the player is elsewhere. It stops, and starts over when they are back.
+    func takesABreak(whilePlaying isPlaying: @escaping () -> Bool, pause: @escaping () -> Void, again: @escaping () -> Void) -> some View {
+        modifier(TakeBreak(isPlaying: isPlaying, pause: pause, again: again))
+    }
+}
+
+private struct TakeBreak: ViewModifier {
+    @Environment(\.scenePhase) private var phase
+    @State private var isAway = false
+    var isPlaying: () -> Bool
+    var pause: () -> Void
+    var again: () -> Void
+
+    /// A Mac window that is only behind another one can still be seen.
+    private var isGone: Bool {
+        #if os(macOS)
+        phase == .background
+        #else
+        phase != .active
+        #endif
+    }
+
+    func body(content: Content) -> some View {
+        content.onChange(of: phase) {
+            if isGone, isPlaying() {
+                isAway = true
+                pause()
+            } else if phase == .active, isAway {
+                isAway = false
+                again()
+            }
+        }
     }
 }

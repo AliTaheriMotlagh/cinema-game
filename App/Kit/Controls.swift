@@ -163,7 +163,7 @@ struct Choices<Value: Hashable>: View {
                 ForEach(options, id: \.value) { option in
                     Button { selection = option.value; Haptics.click() } label: {
                         Text(option.name).font(.label(14)).foregroundStyle(option.value == selection ? Theme.black : .white).lineLimit(1).padding(.horizontal, px(12)).frame(height: px(38))
-                            .background(option.value == selection ? .white : .white.opacity(0.1), in: .rect(cornerRadius: px(5))).frame(minHeight: px(44))
+                            .background(option.value == selection ? Color.white : Theme.key, in: .rect(cornerRadius: px(5))).frame(minHeight: px(44))
                             .contentShape(.rect)
                     }
                     .buttonStyle(Press())
@@ -173,7 +173,7 @@ struct Choices<Value: Hashable>: View {
             }
             .padding(.horizontal, Device.canPoint ? 0 : px(6))
         }
-        .scrollIndicators(.hidden)
+        .scrollIndicators(.never)
         .scrollClipDisabled(!Device.canPoint)
     }
 }

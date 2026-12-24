@@ -100,6 +100,17 @@ private func tone(_ frequency: Double, gain: Float, seconds: Double = 3) -> Audi
         #expect(abs(tight.loudness + 16) < 1.5 && tight.peak <= -0.9)
     }
 
+    @Test("Only the music under the words counts against them")
+    func balance() {
+        var reel = Reel(duration: 12)
+        reel.place(tone(600, gain: 0.2, seconds: 4), on: .voices, at: 7)
+        reel.place(tone(200, gain: 0.02, seconds: 12), on: .music, at: 0)
+        let quiet = reel.mix(MixSettings(music: 0, duck: 0)).report
+        reel.place(tone(200, gain: 0.5, seconds: 5), on: .music, at: 0)
+        let loudTitle = reel.mix(MixSettings(music: 0, duck: 0)).report
+        #expect(abs((quiet.voiceOverMusic ?? 0) - (loudTitle.voiceOverMusic ?? 99)) < 0.5)
+    }
+
     @Test("Faders are in decibels")
     func faders() {
         var reel = Reel(duration: 6)

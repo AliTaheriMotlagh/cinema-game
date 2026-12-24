@@ -54,7 +54,7 @@ struct EditingJob: View {
             }
             .padding(px(3))
         }
-        .scrollIndicators(.hidden)
+        .scrollIndicators(.never)
     }
 
     private var transport: some View {

@@ -23,7 +23,7 @@ struct StageStation: View {
     @State private var refusals = 0
     @State private var job: Task<Void, Never>?
 
-    private var isTight: Bool { size.isShallow || size.width < px(740) }
+    private var isTight: Bool { size.isSnug }
     private var results: [Goal.Result] { floor.reading.map { r in stage.goals.map { $0.check(r) } } ?? stage.goals.map { _ in Goal.Result(isMet: false, closeness: 0, reading: "…") } }
     private var isReady: Bool { floor.reading != nil && results.allSatisfy(\.isMet) }
 
@@ -49,7 +49,7 @@ struct StageStation: View {
         } trailing: {
             VStack(alignment: .trailing, spacing: px(8)) {
                 if !isTight { GoalList(goals: stage.goals, results: results, refusals: refusals).frame(width: px(250)) }
-                if !isTight, showsScope { WaveformView().frame(width: px(250), height: px(110)) }
+                if !isTight, showsScope, size.height > px(720) { WaveformView().frame(width: px(250), height: px(110)) }
                 Spacer(minLength: 0)
                 monitorButtons
                 takeButton
@@ -285,7 +285,7 @@ struct TakeInfo: View {
             Text(String(format: "%.0f K", c.whiteBalance))
             if c.exposure.neutralDensity > 0 { Text(String(format: "ND %.0f", c.exposure.neutralDensity)) }
         }
-        .font(.gear(18)).foregroundStyle(.white.opacity(0.9)).lineLimit(1).padding(.horizontal, px(12)).frame(minHeight: px(44)).background(.black.opacity(0.45), in: .rect(cornerRadius: px(6)))
+        .font(.gear(18)).foregroundStyle(.white.opacity(0.9)).lineLimit(1).fixedSize().padding(.horizontal, px(12)).frame(minHeight: px(44)).background(.black.opacity(0.45), in: .rect(cornerRadius: px(6)))
         .accessibilityElement(children: .combine)
     }
 }
