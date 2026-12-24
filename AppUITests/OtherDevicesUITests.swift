@@ -49,6 +49,7 @@ final class OtherDevicesUITests: XCTestCase {
             // The highlight can sit on something inside the thing that has the name, or round it.
             let held = all.last { $0.hasFocus }
             if let held, everything(on: target).contains(where: \.hasFocus) || held.frame == target.frame { return true }
+            XCTContext.runActivity(named: "On \(held.map { $0.identifier.isEmpty ? $0.label : $0.identifier } ?? "nothing") \(held?.frame ?? .null), going to \(id) \(target.frame)") { _ in }
             let from = held?.frame ?? screen.frame, across = target.frame.midX - from.midX, down = target.frame.midY - from.midY
             // When nothing moved, the way round goes across.
             stuck = from == last ? stuck + 1 : 0
@@ -153,6 +154,7 @@ final class OtherDevicesUITests: XCTestCase {
         let places: [(open: [String], buttons: [String])] = [
             (["-openCareer"], ["next"]),
             (["-openLesson", "op.closeup", "-walkOn"], ["showMe", "steps", "back"]),
+            (["-openLesson", "dp.nd", "-walkOn"], ["dial.Iris.up", "take", "dial.Iris.down", "tool.sensitivity", "showMe", "back"]),
             (["-openLesson", "sd.mix", "-walkOn"], ["showMe", "print", "back"]),
             (["-openLesson", "ad.day", "-walkOn"], ["showMe", "back"]),
             (["-openFilm", "inventory", "-openJob", "casting"], ["jobDone", "back"]),
