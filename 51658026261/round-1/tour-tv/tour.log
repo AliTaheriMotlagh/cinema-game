@@ -1,0 +1,184 @@
+frames 0 a second, slowest twentieth 3018 ms, 0 MB of pictures
+shoot 00-welcome
+frames 23 a second, slowest twentieth 83 ms, 0 MB of pictures
+frames 32 a second, slowest twentieth 50 ms, 0 MB of pictures
+shoot 01-title
+frames 33 a second, slowest twentieth 50 ms, 0 MB of pictures
+frames 34 a second, slowest twentieth 50 ms, 0 MB of pictures
+shoot 02-crew
+shoot 03-role
+frames 0 a second, slowest twentieth 6134 ms, 0 MB of pictures
+frames 29 a second, slowest twentieth 74 ms, 0 MB of pictures
+shoot 04-brief
+frames 31 a second, slowest twentieth 45 ms, 0 MB of pictures
+frames 30 a second, slowest twentieth 46 ms, 0 MB of pictures
+shoot lesson-op.closeup
+frames 30 a second, slowest twentieth 45 ms, 0 MB of pictures
+frames 12 a second, slowest twentieth 200 ms, 0 MB of pictures
+shoot lesson-dp.nd
+frames 25 a second, slowest twentieth 77 ms, 0 MB of pictures
+frames 26 a second, slowest twentieth 57 ms, 0 MB of pictures
+shoot lesson-gf.three
+frames 22 a second, slowest twentieth 111 ms, 0 MB of pictures
+frames 8 a second, slowest twentieth 350 ms, 0 MB of pictures
+shoot lesson-pd.palette
+frames 24 a second, slowest twentieth 107 ms, 0 MB of pictures
+frames 18 a second, slowest twentieth 167 ms, 0 MB of pictures
+frames 30 a second, slowest twentieth 67 ms, 0 MB of pictures
+shoot lesson-vx.key
+frames 18 a second, slowest twentieth 100 ms, 0 MB of pictures
+shoot lesson-cl.balance
+frames 19 a second, slowest twentieth 150 ms, 0 MB of pictures
+frames 31 a second, slowest twentieth 81 ms, 0 MB of pictures
+frames 21 a second, slowest twentieth 99 ms, 0 MB of pictures
+shoot lesson-di.block
+frames 35 a second, slowest twentieth 48 ms, 0 MB of pictures
+frames 21 a second, slowest twentieth 67 ms, 0 MB of pictures
+frames 27 a second, slowest twentieth 88 ms, 0 MB of pictures
+voices reel2: 3 lines, 1.3 1.9 4.6 seconds, 3 with word times
+frames 10 a second, slowest twentieth 109 ms, 0 MB of pictures
+mix 16 s, -16.0 LUFS, peak -1.0 dB, voices over music 0.0 dB
+frames 18 a second, slowest twentieth 115 ms, 0 MB of pictures
+shoot lesson-op.pan
+frames 34 a second, slowest twentieth 35 ms, 0 MB of pictures
+frames 29 a second, slowest twentieth 100 ms, 0 MB of pictures
+voices reel1: 6 lines, 1.9 3.7 2.7 1.8 1.0 1.9 seconds, 6 with word times
+mix 18 s, -16.0 LUFS, peak -1.5 dB, voices over music 0.0 dB
+frames 10 a second, slowest twentieth 609 ms, 0 MB of pictures
+frames 25 a second, slowest twentieth 83 ms, 0 MB of pictures
+frames 18 a second, slowest twentieth 100 ms, 0 MB of pictures
+shoot lesson-fp.rack
+frames 21 a second, slowest twentieth 83 ms, 0 MB of pictures
+frames 19 a second, slowest twentieth 101 ms, 0 MB of pictures
+frames 25 a second, slowest twentieth 83 ms, 0 MB of pictures
+frames 24 a second, slowest twentieth 83 ms, 0 MB of pictures
+frames 22 a second, slowest twentieth 83 ms, 0 MB of pictures
+frames 26 a second, slowest twentieth 69 ms, 0 MB of pictures
+voices inventory1: 6 lines, 3.5 2.5 0.9 2.3 2.7 0.9 seconds, 6 with word times
+frames 18 a second, slowest twentieth 82 ms, 0 MB of pictures
+mix 18 s, -16.0 LUFS, peak -1.0 dB, voices over music 0.0 dB
+frames 23 a second, slowest twentieth 50 ms, 0 MB of pictures
+frames 33 a second, slowest twentieth 35 ms, 0 MB of pictures
+shoot lesson-so.boom
+frames 33 a second, slowest twentieth 36 ms, 0 MB of pictures
+frames 32 a second, slowest twentieth 49 ms, 0 MB of pictures
+mix 18 s, -16.0 LUFS, peak -1.5 dB, voices over music 0.0 dB
+frames 3 a second, slowest twentieth 1088 ms, 0 MB of pictures
+frames 25 a second, slowest twentieth 95 ms, 0 MB of pictures
+frames 34 a second, slowest twentieth 35 ms, 0 MB of pictures
+frames 29 a second, slowest twentieth 52 ms, 0 MB of pictures
+shoot lesson-op.zolly
+frames 32 a second, slowest twentieth 50 ms, 0 MB of pictures
+frames 13 a second, slowest twentieth 134 ms, 0 MB of pictures
+mix 18 s, -16.0 LUFS, peak -1.0 dB, voices over music 0.0 dB
+frames 11 a second, slowest twentieth 295 ms, 0 MB of pictures
+frames 22 a second, slowest twentieth 83 ms, 0 MB of pictures
+frames 26 a second, slowest twentieth 68 ms, 0 MB of pictures
+shoot lesson-gr.dolly
+frames 26 a second, slowest twentieth 67 ms, 0 MB of pictures
+mix 18 s, -16.0 LUFS, peak -1.5 dB, voices over music 0.0 dB
+frames 3 a second, slowest twentieth 912 ms, 0 MB of pictures
+frames 24 a second, slowest twentieth 79 ms, 0 MB of pictures
+frames 30 a second, slowest twentieth 51 ms, 0 MB of pictures
+frames 26 a second, slowest twentieth 83 ms, 0 MB of pictures
+shoot lesson-ac.clap
+frames 28 a second, slowest twentieth 69 ms, 0 MB of pictures
+frames 8 a second, slowest twentieth 802 ms, 0 MB of pictures
+mix 16 s, -16.0 LUFS, peak -1.0 dB, voices over music 0.0 dB
+frames 18 a second, slowest twentieth 118 ms, 0 MB of pictures
+frames 31 a second, slowest twentieth 50 ms, 0 MB of pictures
+frames 29 a second, slowest twentieth 69 ms, 0 MB of pictures
+shoot lesson-fo.steps
+frames 17 a second, slowest twentieth 167 ms, 0 MB of pictures
+shoot lesson-ad.day
+shoot lesson-pr.budget
+shoot lesson-sd.mix
+shoot lesson-cm.score
+shoot lesson-st.fall
+shoot lesson-wr.subtext
+shoot lesson-sc.continuity
+shoot lesson-ca.read
+shoot 10-films
+shoot 11-board
+shoot job-casting
+frames 0 a second, slowest twentieth 68839 ms, 0 MB of pictures
+frames 30 a second, slowest twentieth 50 ms, 0 MB of pictures
+frames 37 a second, slowest twentieth 42 ms, 0 MB of pictures
+shoot job-design
+frames 29 a second, slowest twentieth 68 ms, 0 MB of pictures
+frames 31 a second, slowest twentieth 50 ms, 0 MB of pictures
+frames 30 a second, slowest twentieth 47 ms, 0 MB of pictures
+shoot job-direction
+frames 25 a second, slowest twentieth 50 ms, 0 MB of pictures
+frames 35 a second, slowest twentieth 46 ms, 0 MB of pictures
+frames 35 a second, slowest twentieth 50 ms, 0 MB of pictures
+shoot job-lighting
+frames 33 a second, slowest twentieth 48 ms, 0 MB of pictures
+frames 35 a second, slowest twentieth 43 ms, 0 MB of pictures
+frames 35 a second, slowest twentieth 42 ms, 0 MB of pictures
+shoot job-camera
+frames 35 a second, slowest twentieth 42 ms, 0 MB of pictures
+frames 19 a second, slowest twentieth 53 ms, 0 MB of pictures
+mix 18 s, -16.0 LUFS, peak -1.0 dB, voices over music 8.9 dB
+frames 14 a second, slowest twentieth 233 ms, 0 MB of pictures
+frames 25 a second, slowest twentieth 67 ms, 0 MB of pictures
+shoot job-editing
+frames 25 a second, slowest twentieth 67 ms, 0 MB of pictures
+mix 18 s, -16.0 LUFS, peak -1.0 dB, voices over music 8.9 dB
+frames 30 a second, slowest twentieth 67 ms, 0 MB of pictures
+frames 35 a second, slowest twentieth 44 ms, 0 MB of pictures
+shoot job-sound
+frames 25 a second, slowest twentieth 72 ms, 0 MB of pictures
+mix 18 s, -16.0 LUFS, peak -1.0 dB, voices over music 8.9 dB
+frames 34 a second, slowest twentieth 43 ms, 0 MB of pictures
+shoot job-music
+frames 34 a second, slowest twentieth 40 ms, 0 MB of pictures
+frames 23 a second, slowest twentieth 44 ms, 0 MB of pictures
+frames 35 a second, slowest twentieth 50 ms, 0 MB of pictures
+frames 38 a second, slowest twentieth 41 ms, 0 MB of pictures
+shoot job-colour
+shoot job-release
+mix 54 s, -16.0 LUFS, peak -2.2 dB, voices over music 9.6 dB
+frames 6 a second, slowest twentieth 58 ms, 0 MB of pictures
+frames 31 a second, slowest twentieth 50 ms, 0 MB of pictures
+shoot 20-title
+frames 31 a second, slowest twentieth 50 ms, 0 MB of pictures
+frames 35 a second, slowest twentieth 34 ms, 0 MB of pictures
+frames 36 a second, slowest twentieth 35 ms, 0 MB of pictures
+shoot 21-screening
+frames 37 a second, slowest twentieth 35 ms, 0 MB of pictures
+frames 35 a second, slowest twentieth 34 ms, 0 MB of pictures
+frames 36 a second, slowest twentieth 48 ms, 0 MB of pictures
+frames 35 a second, slowest twentieth 34 ms, 0 MB of pictures
+frames 36 a second, slowest twentieth 34 ms, 0 MB of pictures
+frames 36 a second, slowest twentieth 36 ms, 0 MB of pictures
+frames 34 a second, slowest twentieth 50 ms, 0 MB of pictures
+frames 32 a second, slowest twentieth 50 ms, 0 MB of pictures
+frames 32 a second, slowest twentieth 51 ms, 0 MB of pictures
+frames 37 a second, slowest twentieth 49 ms, 0 MB of pictures
+frames 34 a second, slowest twentieth 52 ms, 0 MB of pictures
+frames 32 a second, slowest twentieth 50 ms, 0 MB of pictures
+frames 34 a second, slowest twentieth 50 ms, 0 MB of pictures
+frames 35 a second, slowest twentieth 49 ms, 0 MB of pictures
+frames 35 a second, slowest twentieth 50 ms, 0 MB of pictures
+frames 34 a second, slowest twentieth 50 ms, 0 MB of pictures
+frames 37 a second, slowest twentieth 35 ms, 0 MB of pictures
+frames 35 a second, slowest twentieth 35 ms, 0 MB of pictures
+frames 35 a second, slowest twentieth 35 ms, 0 MB of pictures
+frames 35 a second, slowest twentieth 34 ms, 0 MB of pictures
+frames 35 a second, slowest twentieth 35 ms, 0 MB of pictures
+frames 35 a second, slowest twentieth 34 ms, 0 MB of pictures
+shoot 24-reviews
+shoot 22-poster
+shoot 23-notices
+printed 10%
+printed 20%
+printed 30%
+printed 40%
+printed 50%
+printed 60%
+printed 70%
+printed 80%
+printed 90%
+movie /Users/runner/Library/Developer/CoreSimulator/Devices/95CD96EE-68B0-4971-88A0-414F38900AD2/data/Containers/Data/Application/C57C6E1B-20B1-443A-86F3-A809382A5261/tmp/Inventory.mov
+tour over
