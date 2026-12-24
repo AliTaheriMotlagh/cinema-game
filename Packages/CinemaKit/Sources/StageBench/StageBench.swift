@@ -88,45 +88,73 @@ public final class StageBench {
         return renderer.meters
     }
 
-    /// One moment of a lesson that is played with a steady hand.
+    /// One moment of a lesson that plays by itself.
     public struct Moment {
         public var time: Double
         public var image: CGImage
-        /// How much the picture round the subject's head changes when they are taken out of it, 0...1.
+        /// How much the picture round what the player has to watch changes when that actor is taken out of it, 0...1.
         public var presence: Double
     }
 
     /// A continuous lesson as a perfect hand plays it, photographed at a few moments.
     public func take(_ follow: FollowLesson, at times: [Double], width: Int = 480) throws -> [Moment] {
-        let (call, script, play) = try scene(follow.scene)
-        var work = script
-        call.light(&work, meter: { self.meter($0, $1, $2) })
-        let opening = call.people(work.state, play, at: 0), base = work.state.camera
-        follow.dress(&work.state, opening)
+        let (call, work, play, opening) = try lit(follow.scene, dress: follow.dress), base = work.state.camera
         var session = FollowSession(lesson: follow, performance: play, base: base, people: opening)
         let gain = pow(session.camera.exposure.tStop / base.exposure.tStop, 2)
         return try times.filter { $0 < play.duration }.map { t -> Moment in
             let poses = call.poses(work.state, play, at: t), people = call.people(work.state, poses), hand = session.ideal(at: t, people: people)
             session.play(time: t, x: hand.x, y: hand.y, people: people)
-            var setup = Setup(state: work.state)
-            setup.camera = session.camera
-            setup.camera.exposure.exposureIndex *= gain
-            func picture(_ poses: [String: BodyPose]) throws -> (image: CGImage, scope: ScopeImage?) {
-                let image = try photograph(setup, people: people, poses: poses, time: t, width: width, hidesGear: true)
-                return (image, renderer.scope)
-            }
-            let subject = session.subject(at: t), with = try picture(poses), without = try picture(poses.filter { $0.key != subject })
-            guard let eyes = people[subject]?.framed(by: setup.camera)?.eyes, let a = with.scope, let b = without.scope else { return Moment(time: t, image: with.image, presence: 0) }
-            var sum = 0.0, count = 0.0
-            for y in 0 ..< a.height {
-                for x in 0 ..< ScopeImage.width where abs((Double(x) + 0.5) / Double(ScopeImage.width) - eyes.x) < 0.05 && abs((Double(y) + 0.5) / Double(a.height) - eyes.y) < 0.12 {
-                    let i = (y * ScopeImage.width + x) * 4
-                    for k in 0 ..< 3 { sum += abs(Double(a.graded[i + k]) - Double(b.graded[i + k])) / 255 }
-                    count += 3
-                }
-            }
-            return Moment(time: t, image: with.image, presence: sum / max(count, 1))
+            var camera = session.camera
+            camera.exposure.exposureIndex *= gain
+            let subject = session.subject(at: t)
+            return try moment(t, work.state, camera, poses, people, of: subject, at: people[subject]?.eyes, width: width)
         }
+    }
+
+    /// A walk as the foley artist sees it, photographed on every footfall.
+    public func walk(_ cue: CueLesson, width: Int = 480) throws -> [Moment] {
+        guard case let .footsteps(id) = cue.moments else { return [] }
+        let (call, work, play, _) = try lit(cue.scene, dress: cue.dress)
+        let shot = AutoCrew.shoot(.master, state: work.state, performance: play, manifest: call.manifest) { call.people(work.state, play, at: $0) }
+        return try cue.times(in: play, troupe: call.troupe).map { t -> Moment in
+            let poses = call.poses(work.state, play, at: t), people = call.people(work.state, poses)
+            var camera = shot.take.camera(at: t)
+            if let person = people[id] { Operator.watchFeet(&camera, of: person) }
+            return try moment(t, work.state, camera, poses, people, of: id, at: people[id].map { ($0.feet + $0.hips) / 2 }, width: width)
+        }
+    }
+
+    private func lit(_ id: String, dress: (inout StageState, People) -> Void) throws -> (call: CrewCall, work: SceneWork, play: Performance, opening: People) {
+        let (call, script, play) = try scene(id)
+        var work = script
+        call.light(&work, meter: { self.meter($0, $1, $2) })
+        let opening = call.people(work.state, play, at: 0)
+        dress(&work.state, opening)
+        return (call, work, play, opening)
+    }
+
+    private func moment(
+        _ time: Double, _ state: StageState, _ camera: CameraState, _ poses: [String: BodyPose], _ people: People, of subject: String, at place: SIMD3<Float>?, width: Int
+    ) throws -> Moment {
+        var setup = Setup(state: state)
+        setup.camera = camera
+        func picture(_ poses: [String: BodyPose]) throws -> (image: CGImage, scope: ScopeImage?) {
+            let image = try photograph(setup, people: people, poses: poses, time: time, width: width, hidesGear: true)
+            return (image, renderer.scope)
+        }
+        let with = try picture(poses), without = try picture(poses.filter { $0.key != subject })
+        guard let place, let middle = CameraGeometry(camera).project(place)?.frame, let a = with.scope, let b = without.scope else {
+            return Moment(time: time, image: with.image, presence: 0)
+        }
+        var sum = 0.0, count = 0.0
+        for y in 0 ..< a.height where abs((Double(y) + 0.5) / Double(a.height) - Double(middle.y)) < 0.12 {
+            for x in 0 ..< ScopeImage.width where abs((Double(x) + 0.5) / Double(ScopeImage.width) - Double(middle.x)) < 0.05 {
+                let i = (y * ScopeImage.width + x) * 4
+                for k in 0 ..< 3 { sum += abs(Double(a.graded[i + k]) - Double(b.graded[i + k])) / 255 }
+                count += 3
+            }
+        }
+        return Moment(time: time, image: with.image, presence: sum / max(count, 1))
     }
 
     public func call(_ work: SceneWork) throws -> CrewCall {

@@ -249,7 +249,7 @@ public enum Curriculum {
     )
 
     /// Harlan starts at the dark end of the alley, lost in the smoke. Nobody can follow an actor they cannot see.
-    private static func lightTheWalk(_ state: inout StageState, _ people: People) {
+    static func lightTheWalk(_ state: inout StageState, _ people: People) {
         guard let harlan = people["a"] else { return }
         state.atmosphere.haze = 0.12
         state.lights += [

@@ -238,7 +238,7 @@ extension Curriculum {
     private static let foSteps: Lesson = .init(
         id: "fo.steps", role: "foley", title: "Walk for him", principle: "The microphone on set was aimed at the mouth, so the feet are silent. You put on his shoes and walk while he walks. Land with the heel, on the frame.",
         steps: ["Watch Harlan’s feet.", "Tap on every footfall as he comes out of the dark.", "Find the rhythm, then stop when he stops."],
-        activity: .cue(CueLesson(scene: "reel2", prompt: "Walk with Harlan", button: "Step", moments: .footsteps("a"), tolerance: 0.2, sound: "step"))
+        activity: .cue(CueLesson(scene: "reel2", prompt: "Walk with Harlan", button: "Step", moments: .footsteps("a"), tolerance: 0.2, sound: "step", dress: lightTheWalk))
     )
 
     private static let cmScore: Lesson = .init(

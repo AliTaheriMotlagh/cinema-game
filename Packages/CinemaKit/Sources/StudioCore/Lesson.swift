@@ -40,6 +40,8 @@ public struct CueLesson: Sendable {
     /// Seconds either side that still count.
     public var tolerance: Double
     public var sound: String
+    /// Changes the lit set for this lesson. It is given everyone on their first marks.
+    public var dress: @Sendable (inout StageState, People) -> Void = { _, _ in }
 }
 
 /// Keep something right, continuously, while a scene plays.

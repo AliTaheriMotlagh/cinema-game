@@ -79,9 +79,11 @@ struct CueStation: View {
 
     private func prepare() async {
         do {
-            let (film, index) = try await game.rehearsal(of: cue.scene)
+            let (rehearsed, index) = try await game.rehearsal(of: cue.scene)
+            var film = rehearsed
             let work = film.scenes[index], call = try game.company.call(work)
             guard let play = work.performance else { return }
+            cue.dress(&film.scenes[index].state, call.people(work.state, play, at: 0))
             moments = cue.times(in: play, troupe: call.troupe)
             for angle in [AutoCrew.Angle.closeA, .closeB, .overA, .overB, .master, .insert] where wanted.contains(angle) {
                 let shot = await Task.detached { AutoCrew.shoot(angle, state: work.state, performance: play, manifest: call.manifest) { call.people(work.state, play, at: $0) } }.value
@@ -125,13 +127,7 @@ struct CueStation: View {
             return take(.insert).mixed(with: take(.closeB), min(share, 1) * 0.85)
         case "step":
             var c = take(.master)
-            // Low and close enough to see the shoes.
-            if let a = floor.livePeople["a"] {
-                c.position.y = 0.55
-                c.focalLength = 40
-                Operator.compose(&c, on: simd_mix(a.feet, a.hips, SIMD3(repeating: 0.55)), at: SIMD2(0.5, 0.5))
-                c.focusDistance = Operator.focusDistance(c, to: a.hips)
-            }
+            if let a = floor.livePeople["a"] { Operator.watchFeet(&c, of: a) }
             return c
         default: return take(.master)
         }

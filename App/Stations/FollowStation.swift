@@ -120,7 +120,8 @@ struct FollowStation: View {
 
     private func prepare() async {
         do {
-            var (film, index) = try await game.rehearsal(of: follow.scene)
+            let (rehearsed, index) = try await game.rehearsal(of: follow.scene)
+            var film = rehearsed
             let work = film.scenes[index], call = try game.company.call(work)
             guard let play = work.performance else { return }
             let opening = call.people(work.state, play, at: 0)

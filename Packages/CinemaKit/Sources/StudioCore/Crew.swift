@@ -27,6 +27,14 @@ public struct Setup: Codable, Hashable, Sendable {
 
 /// How an experienced operator finds a frame: pick the size and angle, then nudge until the eyes sit right.
 public enum Operator {
+    /// Low, and close enough to see the shoes.
+    public static func watchFeet(_ camera: inout CameraState, of person: Landmarks) {
+        camera.position.y = 0.55
+        camera.focalLength = 40
+        compose(&camera, on: simd_mix(person.feet, person.hips, SIMD3(repeating: 0.55)), at: SIMD2(0.5, 0.5))
+        camera.focusDistance = focusDistance(camera, to: person.hips)
+    }
+
     /// Places the camera so that `heads` head-heights fill the frame. `angle` is in degrees round the actor from the
     /// direction the face points, positive to the actor's left. `raise` is the camera height above the eyes.
     public static func frame(

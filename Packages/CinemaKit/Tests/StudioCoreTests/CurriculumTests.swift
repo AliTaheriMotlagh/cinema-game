@@ -89,8 +89,12 @@ import Testing
     func subjectsAreVisible() throws {
         let bench = try StageBench(quality: .fine)
         for lesson in Curriculum.all {
-            guard case let .follow(follow) = lesson.activity else { continue }
-            let moments = try bench.take(follow, at: [0.05, 1, 2, 3, 4.5, 6, 9, 12])
+            let moments: [StageBench.Moment]
+            switch lesson.activity {
+            case let .follow(follow): moments = try bench.take(follow, at: [0.05, 1, 2, 3, 4.5, 6, 9, 12])
+            case let .cue(cue) where cue.sound == "step": moments = try bench.walk(cue)
+            default: continue
+            }
             #expect(moments.count > 4)
             // Out of the frame it is zero, a dark head on a dark wall is about 0.045, and a lit face 0.1 to 0.3.
             for moment in moments { #expect(moment.presence > 0.035, "\(lesson.id) hides its subject at \(moment.time) s: \(moment.presence)") }
