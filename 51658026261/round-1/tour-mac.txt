@@ -1,0 +1,11 @@
+44 pictures
+mix 16 s, -16.0 LUFS, peak -1.0 dB, voices over music 0.0 dB
+mix 18 s, -16.0 LUFS, peak -1.0 dB, voices over music 0.0 dB
+mix 18 s, -16.0 LUFS, peak -1.0 dB, voices over music 8.9 dB
+mix 18 s, -16.0 LUFS, peak -2.0 dB, voices over music 0.0 dB
+mix 54 s, -16.0 LUFS, peak -2.2 dB, voices over music 9.6 dB
+voices inventory1: 6 lines, 2.7 2.5 3.5 2.3 0.9 0.9 seconds, 6 with word times
+voices reel1: 6 lines, 2.7 1.1 1.8 3.7 1.9 2.0 seconds, 6 with word times
+voices reel2: 3 lines, 1.9 4.6 1.3 seconds, 3 with word times
+frames: 50 a second on average, 1 at worst
+graphics memory: 240 MB at most
