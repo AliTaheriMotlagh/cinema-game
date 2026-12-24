@@ -58,6 +58,14 @@ struct LessonScreen: View {
 
     private var role: Role { .named(lesson.role) }
 
+    /// A set may show through the review. Rows of words may not.
+    private var isOnSet: Bool {
+        switch lesson.activity {
+        case .stage, .cue, .follow: true
+        case .board, .mix, .spot: false
+        }
+    }
+
     private var brief: some View {
         ZStack(alignment: .topLeading) {
             Color.black.opacity(0.62).ignoresSafeArea()
@@ -92,7 +100,7 @@ struct LessonScreen: View {
         let stars = Scoring.stars(take.score), isPassed = take.score >= Scoring.pass
         let next = Curriculum.path.firstIndex { $0.id == lesson.id }.flatMap { i in Curriculum.path.indices.contains(i + 1) ? Curriculum.path[i + 1] : nil }
         return ZStack {
-            Color.black.opacity(0.8).ignoresSafeArea()
+            Color.black.opacity(isOnSet ? 0.8 : 0.95).ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: px(16)) {
                     HStack(alignment: .center, spacing: px(20)) {
