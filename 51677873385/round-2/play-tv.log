@@ -1,0 +1,443 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test -project RollCredits.xcodeproj -scheme RollCredits -configuration Release -destination id=EEECF6DF-0C98-4EC2-9E08-A61990AA4D94 -derivedDataPath build -resultBundlePath out/2-play-tv.xcresult -collect-test-diagnostics never -test-timeouts-enabled YES -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 900 CODE_SIGNING_ALLOWED=NO CODE_SIGN_STYLE=Manual COMPILER_INDEX_STORE_ENABLE=NO
+
+Build settings from command line:
+    CODE_SIGN_STYLE = Manual
+    CODE_SIGNING_ALLOWED = NO
+    COMPILER_INDEX_STORE_ENABLE = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  CinemaKit: /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit
+
+Writing result bundle at path:
+	/Users/runner/work/cinema-game/cinema-game/out/2-play-tv.xcresult
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (14 targets)
+    Target 'RollCreditsUITests' in project 'RollCredits'
+        ➜ Explicit dependency on target 'RollCredits' in project 'RollCredits'
+        ➜ Explicit dependency on target 'StudioCore-product' in project 'CinemaKit'
+    Target 'RollCredits' in project 'RollCredits'
+        ➜ Explicit dependency on target 'FilmScience-product' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel-product' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageEngine-product' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'SoundLab-product' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StudioCore-product' in project 'CinemaKit'
+    Target 'StudioCore-product' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StudioCore' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'SoundLab' in project 'CinemaKit'
+    Target 'StudioCore' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'SoundLab' in project 'CinemaKit'
+    Target 'SoundLab-product' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'SoundLab' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+    Target 'SoundLab' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+    Target 'StageEngine-product' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageEngine' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'CinemaKit_StageEngine' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageShared' in project 'CinemaKit'
+    Target 'StageEngine' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'CinemaKit_StageEngine' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageShared' in project 'CinemaKit'
+    Target 'StageShared' in project 'CinemaKit' (no dependencies)
+    Target 'CinemaKit_StageEngine' in project 'CinemaKit' (no dependencies)
+    Target 'StageModel-product' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+    Target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+    Target 'FilmScience-product' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+    Target 'FilmScience' in project 'CinemaKit' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/AppleTVSimulator.platform/Developer/SDKs/AppleTVSimulator27.0.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/cinema-game/cinema-game/App/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/AppleTVSimulator.platform/Developer/SDKs/AppleTVSimulator27.0.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: 44cea5ede18f60fb409c5f916259f934
+Build description path: /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/XCBuildData/44cea5ede18f60fb409c5f916259f934.xcbuilddata
+ClangStatCache /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_27.1.app/Contents/Developer/Platforms/AppleTVSimulator.platform/Developer/SDKs/AppleTVSimulator27.0.sdk /Users/runner/work/cinema-game/cinema-game/build/SDKStatCaches.noindex/appletvsimulator27.0-24J360-e829b21a6f8c9b70876ba0858053c044bb2bd2b57661a85655e5049b1894cd48.sdkstatcache
+    cd /Users/runner/work/cinema-game/cinema-game/RollCredits.xcodeproj
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_27.1.app/Contents/Developer/Platforms/AppleTVSimulator.platform/Developer/SDKs/AppleTVSimulator27.0.sdk -o /Users/runner/work/cinema-game/cinema-game/build/SDKStatCaches.noindex/appletvsimulator27.0-24J360-e829b21a6f8c9b70876ba0858053c044bb2bd2b57661a85655e5049b1894cd48.sdkstatcache
+
+ProcessInfoPlistFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-appletvsimulator/CinemaKit_StageEngine.bundle/Info.plist /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release-appletvsimulator/CinemaKit_StageEngine-b.build/empty-CinemaKit_StageEngine.plist (in target 'CinemaKit_StageEngine' from project 'CinemaKit')
+    cd /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit
+    builtin-infoPlistUtility /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release-appletvsimulator/CinemaKit_StageEngine-b.build/empty-CinemaKit_StageEngine.plist -producttype com.apple.product-type.bundle -expandbuildsettings -format binary -platform appletvsimulator -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-appletvsimulator/CinemaKit_StageEngine.bundle/Info.plist
+
+ProcessInfoPlistFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-appletvsimulator/RollCredits.app/Info.plist /Users/runner/work/cinema-game/cinema-game/App/Info.plist (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-infoPlistUtility /Users/runner/work/cinema-game/cinema-game/App/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-appletvsimulator/RollCredits.app/PkgInfo -expandbuildsettings -format binary -platform appletvsimulator -additionalcontentfile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-appletvsimulator/RollCredits.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-appletvsimulator/RollCredits.app/CinemaKit_StageEngine.bundle -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-appletvsimulator/RollCredits.app/Info.plist
+
+CopySwiftLibs /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-appletvsimulator/RollCredits.app (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-appletvsimulator/RollCredits.app/RollCredits --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-appletvsimulator/RollCredits.app/Frameworks --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-appletvsimulator/RollCredits.app/PlugIns --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-appletvsimulator/RollCredits.app/SystemExtensions --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-appletvsimulator/RollCredits.app/Extensions --platform appletvsimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.3q9Lcd/Metal.xctoolchain --toolchain /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-appletvsimulator/RollCredits.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-appletvsimulator/RollCredits.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ProcessInfoPlistFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-appletvsimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Info.plist /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-appletvsimulator/RollCreditsUITests.build/empty-RollCreditsUITests.plist (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-infoPlistUtility /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-appletvsimulator/RollCreditsUITests.build/empty-RollCreditsUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform appletvsimulator -additionalcontentfile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-appletvsimulator/RollCreditsUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-appletvsimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Info.plist
+
+CopySwiftLibs /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-appletvsimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-appletvsimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/RollCreditsUITests --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-appletvsimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Frameworks --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-appletvsimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/PlugIns --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-appletvsimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-appletvsimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Extensions --platform appletvsimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.3q9Lcd/Metal.xctoolchain --toolchain /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-appletvsimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_27.1.app/Contents/Developer/Platforms/AppleTVSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-appletvsimulator/RollCreditsUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+PruneExplicitPrecompiledModules /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/cinema-game/cinema-game/build/SDKExplicitPrecompiledModules
+
+2026-12-24 22:33:50.225308+0000 RollCreditsUITests-Runner[16907:51381] [Default] Running tests...
+2026-12-24 22:33:50.326114+0000 RollCreditsUITests-Runner[16907:51805] [assertions] failed to observe with mask <BLSXPCBacklightProxyObserverMask: 0x600000008ce0; didUpdateToState: YES; eventsArray: YES> error:<XPC error received on message reply handler (3:BSServiceConnectionErrorDomain) "The operation couldn’t be completed. XPC error received on message reply handler">
+Test Suite 'All tests' started at 2026-12-24 22:33:50.710.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-24 22:33:50.711.
+Test Suite 'OtherDevicesUITests' started at 2026-12-24 22:33:50.711.
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testEveryButtonIsInReach]' started.
+    t =     0.01s Start Test at 2026-12-24 22:33:50.717
+    t =     0.05s Set Up
+    t =     0.07s Open com.rollcredits.game
+    t =     0.07s     Launch com.rollcredits.game
+2026-12-24 22:33:51.807 xcodebuild[16365:49969] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 22:33:51.807 xcodebuild[16365:49969] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.64s         Setting up automation session
+    t =     4.65s         Wait for com.rollcredits.game to idle
+    t =     6.31s Waiting 120.0s for "next" Any to exist
+    t =     7.34s     Checking `Expect predicate `existsNoRetry == 1` for object "next" Any`
+    t =     7.36s         Checking existence of `"next" Any`
+    t =     7.52s Find the Target Application 'com.rollcredits.game'
+    t =     7.63s On role.story (481.4624938964844, 380.79998779296875, 957.074951171875, 102.9000244140625), going to next (1445.0, 901.0, 359.0, 83.0)
+    t =     7.64s Pressing Right button
+    t =     8.19s Find the Target Application 'com.rollcredits.game'
+    t =     8.22s Open com.rollcredits.game
+    t =     8.22s     Launch com.rollcredits.game
+    t =     8.22s         Terminate com.rollcredits.game:17290
+2026-12-24 22:33:59.965 xcodebuild[16365:49969] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 22:33:59.965 xcodebuild[16365:49969] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     9.70s         Setting up automation session
+    t =    11.52s         Wait for com.rollcredits.game to idle
+    t =    13.28s Waiting 120.0s for "showMe" Any to exist
+<unknown>:0: warning: -[RollCreditsUITests.OtherDevicesUITests testEveryButtonIsInReach] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    14.34s     Checking `Expect predicate `existsNoRetry == 1` for object "showMe" Any`
+    t =    14.34s         Checking existence of `"showMe" Any`
+    t =    14.94s Find the Target Application 'com.rollcredits.game'
+    t =    15.38s On operate (85.0374984741211, 715.0625, 218.92498779296875, 91.875), going to showMe (1743.0, 565.75, 79.0, 79.0)
+    t =    15.38s Pressing Right button
+    t =    15.96s Find the Target Application 'com.rollcredits.game'
+    t =    16.09s On take (1699.8375244140625, 655.5499877929688, 132.824951171875, 144.89996337890625), going to showMe (1743.0, 565.75, 79.0, 79.0)
+    t =    16.09s Pressing Up button
+    t =    16.63s Find the Target Application 'com.rollcredits.game'
+    t =    16.75s Waiting 120.0s for "steps" Any to exist
+    t =    17.76s     Checking `Expect predicate `existsNoRetry == 1` for object "steps" Any`
+    t =    17.76s         Checking existence of `"steps" Any`
+    t =    17.91s Find the Target Application 'com.rollcredits.game'
+    t =    18.04s On showMe (1733.1500244140625, 555.9000244140625, 98.699951171875, 98.699951171875), going to steps (1743.0, 74.5, 79.0, 79.0)
+    t =    18.04s Pressing Up button
+    t =    18.58s Find the Target Application 'com.rollcredits.game'
+    t =    18.73s On peaking (1733.1500244140625, 465.8999938964844, 98.699951171875, 98.69998168945312), going to steps (1743.0, 74.5, 79.0, 79.0)
+    t =    18.73s Pressing Up button
+    t =    19.27s Find the Target Application 'com.rollcredits.game'
+    t =    19.47s Waiting 120.0s for "back" Any to exist
+    t =    20.50s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    20.50s         Checking existence of `"back" Any`
+    t =    20.73s Find the Target Application 'com.rollcredits.game'
+    t =    20.84s On steps (1732.887451171875, 64.38749694824219, 99.22509765625, 99.22500610351562), going to back (98.0, 74.5, 79.0, 79.0)
+    t =    20.84s Pressing Left button
+    t =    21.39s Find the Target Application 'com.rollcredits.game'
+    t =    21.46s Open com.rollcredits.game
+    t =    21.46s     Launch com.rollcredits.game
+    t =    21.46s         Terminate com.rollcredits.game:17300
+2026-12-24 22:34:13.208 xcodebuild[16365:49969] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 22:34:13.213 xcodebuild[16365:49969] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    22.99s         Setting up automation session
+    t =    25.12s         Wait for com.rollcredits.game to idle
+    t =    27.00s Waiting 120.0s for "dial.Iris.up" Any to exist
+    t =    28.04s     Checking `Expect predicate `existsNoRetry == 1` for object "dial.Iris.up" Any`
+    t =    28.05s         Checking existence of `"dial.Iris.up" Any`
+    t =    28.75s Find the Target Application 'com.rollcredits.game'
+    t =    28.86s On dial.Iris.down.fast (375.6597595214844, 932.570556640625, 70.68048095703125, 81.35888671875), going to dial.Iris.up (1417.0, 941.0, 54.0, 64.5)
+    t =    28.86s Pressing Right button
+    t =    29.43s Find the Target Application 'com.rollcredits.game'
+    t =    29.52s On dial.Iris.down (439.51251220703125, 931.25, 72.9749755859375, 84.0), going to dial.Iris.up (1417.0, 941.0, 54.0, 64.5)
+    t =    29.52s Pressing Right button
+    t =    30.06s Find the Target Application 'com.rollcredits.game'
+    t =    30.24s Waiting 120.0s for "take" Any to exist
+    t =    31.25s     Checking `Expect predicate `existsNoRetry == 1` for object "take" Any`
+    t =    31.25s         Checking existence of `"take" Any`
+    t =    31.44s Find the Target Application 'com.rollcredits.game'
+    t =    31.65s On dial.Iris.up (1407.512451171875, 931.25, 72.97509765625, 84.0), going to take (1710.5, 659.0, 111.5, 138.0)
+    t =    31.65s Pressing Right button
+    t =    32.19s Find the Target Application 'com.rollcredits.game'
+    t =    32.33s On dial.Iris.up.fast (1472.512451171875, 931.25, 72.97509765625, 84.0), going to take (1710.5, 659.0, 111.5, 138.0)
+    t =    32.33s Pressing Right button
+    t =    32.87s Find the Target Application 'com.rollcredits.game'
+    t =    32.98s On dial.Iris.up.fast (1472.512451171875, 931.25, 72.97509765625, 84.0), going to take (1710.5, 659.0, 111.5, 138.0)
+    t =    32.98s Pressing Up button
+    t =    33.52s Find the Target Application 'com.rollcredits.game'
+    t =    33.66s Waiting 120.0s for "dial.Iris.down" Any to exist
+    t =    34.74s     Checking `Expect predicate `existsNoRetry == 1` for object "dial.Iris.down" Any`
+    t =    34.75s         Checking existence of `"dial.Iris.down" Any`
+    t =    35.09s Find the Target Application 'com.rollcredits.game'
+    t =    35.21s On take (1699.8375244140625, 655.5499877929688, 132.824951171875, 144.89996337890625), going to dial.Iris.down (449.0, 941.0, 54.0, 64.5)
+    t =    35.22s Pressing Left button
+    t =    35.76s Find the Target Application 'com.rollcredits.game'
+    t =    35.90s On take (1699.8375244140625, 655.5499877929688, 132.824951171875, 144.89996337890625), going to dial.Iris.down (449.0, 941.0, 54.0, 64.5)
+    t =    35.91s Pressing Down button
+    t =    36.45s Find the Target Application 'com.rollcredits.game'
+    t =    36.55s On tool.sensitivity (339.8999938964844, 797.3875122070312, 140.70001220703125, 99.2249755859375), going to dial.Iris.down (449.0, 941.0, 54.0, 64.5)
+    t =    36.55s Pressing Down button
+    t =    37.09s Find the Target Application 'com.rollcredits.game'
+    t =    37.19s On dial.Iris.down.fast (374.51251220703125, 931.25, 72.9749755859375, 84.0), going to dial.Iris.down (449.0, 941.0, 54.0, 64.5)
+    t =    37.19s Pressing Right button
+    t =    37.73s Find the Target Application 'com.rollcredits.game'
+    t =    37.95s Waiting 120.0s for "tool.sensitivity" Any to exist
+    t =    39.03s     Checking `Expect predicate `existsNoRetry == 1` for object "tool.sensitivity" Any`
+    t =    39.03s         Checking existence of `"tool.sensitivity" Any`
+    t =    39.71s Find the Target Application 'com.rollcredits.game'
+    t =    39.85s On dial.Iris.down (439.51251220703125, 931.25, 72.9749755859375, 84.0), going to tool.sensitivity (351.0, 807.5, 118.5, 79.0)
+    t =    39.85s Pressing Up button
+    t =    40.39s Find the Target Application 'com.rollcredits.game'
+    t =    40.54s Waiting 120.0s for "showMe" Any to exist
+    t =    41.59s     Checking `Expect predicate `existsNoRetry == 1` for object "showMe" Any`
+    t =    41.60s         Checking existence of `"showMe" Any`
+    t =    41.71s Find the Target Application 'com.rollcredits.game'
+    t =    41.88s On tool.sensitivity (339.8999938964844, 797.3875122070312, 140.70001220703125, 99.2249755859375), going to showMe (1743.0, 565.75, 79.0, 79.0)
+    t =    41.88s Pressing Right button
+    t =    42.42s Find the Target Application 'com.rollcredits.game'
+    t =    42.56s On tool.sensitivity (339.8999938964844, 797.3875122070312, 140.70001220703125, 99.2249755859375), going to showMe (1743.0, 565.75, 79.0, 79.0)
+    t =    42.57s Pressing Up button
+    t =    43.10s Find the Target Application 'com.rollcredits.game'
+    t =    43.15s On take (1699.8375244140625, 655.5499877929688, 132.824951171875, 144.89996337890625), going to showMe (1743.0, 565.75, 79.0, 79.0)
+    t =    43.15s Pressing Up button
+    t =    43.68s Find the Target Application 'com.rollcredits.game'
+    t =    43.77s Waiting 120.0s for "back" Any to exist
+    t =    44.83s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    44.84s         Checking existence of `"back" Any`
+    t =    44.94s Find the Target Application 'com.rollcredits.game'
+    t =    45.00s On showMe (1733.1500244140625, 555.9000244140625, 98.699951171875, 98.699951171875), going to back (98.0, 74.5, 79.0, 79.0)
+    t =    45.00s Pressing Left button
+    t =    45.53s Find the Target Application 'com.rollcredits.game'
+    t =    45.61s On showMe (1733.1500244140625, 555.9000244140625, 98.699951171875, 98.699951171875), going to back (98.0, 74.5, 79.0, 79.0)
+    t =    45.61s Pressing Up button
+    t =    46.14s Find the Target Application 'com.rollcredits.game'
+    t =    46.19s On falseColour (1733.1500244140625, 465.8999938964844, 98.699951171875, 98.69998168945312), going to back (98.0, 74.5, 79.0, 79.0)
+    t =    46.19s Pressing Left button
+    t =    46.72s Find the Target Application 'com.rollcredits.game'
+    t =    46.79s On falseColour (1733.1500244140625, 465.8999938964844, 98.699951171875, 98.69998168945312), going to back (98.0, 74.5, 79.0, 79.0)
+    t =    46.79s Pressing Up button
+    t =    47.32s Find the Target Application 'com.rollcredits.game'
+    t =    47.38s On steps (1732.887451171875, 64.38749694824219, 99.22509765625, 99.22500610351562), going to back (98.0, 74.5, 79.0, 79.0)
+    t =    47.38s Pressing Left button
+    t =    47.91s Find the Target Application 'com.rollcredits.game'
+    t =    47.96s Open com.rollcredits.game
+    t =    47.96s     Launch com.rollcredits.game
+    t =    47.96s         Terminate com.rollcredits.game:17653
+2026-12-24 22:34:39.775 xcodebuild[16365:49969] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 22:34:39.775 xcodebuild[16365:49969] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    49.51s         Setting up automation session
+    t =    51.11s         Wait for com.rollcredits.game to idle
+    t =    52.72s Waiting 120.0s for "showMe" Any to exist
+    t =    53.73s     Checking `Expect predicate `existsNoRetry == 1` for object "showMe" Any`
+    t =    53.73s         Checking existence of `"showMe" Any`
+    t =    53.80s Find the Target Application 'com.rollcredits.game'
+    t =    53.89s On plus (485.73748779296875, 615.7374877929688, 84.5250244140625, 84.5250244140625), going to showMe (1337.5, 76.0, 79.5, 79.5)
+    t =    53.89s Pressing Right button
+    t =    54.43s Find the Target Application 'com.rollcredits.game'
+    t =    54.47s On plus (773.7374877929688, 615.7374877929688, 84.5250244140625, 84.5250244140625), going to showMe (1337.5, 76.0, 79.5, 79.5)
+    t =    54.47s Pressing Right button
+    t =    55.00s Find the Target Application 'com.rollcredits.game'
+    t =    55.04s On plus (1061.737548828125, 615.7374877929688, 84.52490234375, 84.5250244140625), going to showMe (1337.5, 76.0, 79.5, 79.5)
+    t =    55.04s Pressing Up button
+    t =    55.57s Find the Target Application 'com.rollcredits.game'
+    t =    55.60s On print (1417.362548828125, 64.30000305175781, 415.27490234375, 102.89999389648438), going to showMe (1337.5, 76.0, 79.5, 79.5)
+    t =    55.61s Pressing Left button
+    t =    56.14s Find the Target Application 'com.rollcredits.game'
+    t =    56.17s Waiting 120.0s for "print" Any to exist
+    t =    57.22s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    57.22s         Checking existence of `"print" Any`
+    t =    57.25s Find the Target Application 'com.rollcredits.game'
+    t =    57.28s On showMe (1327.375, 65.875, 99.75, 99.75), going to print (1435.0, 74.5, 380.0, 82.5)
+    t =    57.28s Pressing Right button
+    t =    57.81s Find the Target Application 'com.rollcredits.game'
+    t =    57.85s Waiting 120.0s for "back" Any to exist
+    t =    58.91s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    58.91s         Checking existence of `"back" Any`
+    t =    58.96s Find the Target Application 'com.rollcredits.game'
+    t =    58.99s On print (1417.362548828125, 64.30000305175781, 415.27490234375, 102.89999389648438), going to back (105.0, 76.0, 79.5, 79.5)
+    t =    58.99s Pressing Left button
+    t =    59.52s Find the Target Application 'com.rollcredits.game'
+    t =    59.55s On showMe (1327.375, 65.875, 99.75, 99.75), going to back (105.0, 76.0, 79.5, 79.5)
+    t =    59.55s Pressing Left button
+    t =    60.08s Find the Target Application 'com.rollcredits.game'
+    t =    60.12s Open com.rollcredits.game
+    t =    60.12s     Launch com.rollcredits.game
+    t =    60.12s         Terminate com.rollcredits.game:18215
+2026-12-24 22:34:51.846 xcodebuild[16365:49969] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 22:34:51.846 xcodebuild[16365:49969] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    61.60s         Setting up automation session
+    t =    63.21s         Wait for com.rollcredits.game to idle
+    t =    64.78s Waiting 120.0s for "showMe" Any to exist
+    t =    65.83s     Checking `Expect predicate `existsNoRetry == 1` for object "showMe" Any`
+    t =    65.83s         Checking existence of `"showMe" Any`
+    t =    65.91s Find the Target Application 'com.rollcredits.game'
+    t =    65.98s On place.d1 (593.75, 226.5625, 399.0, 91.875), going to showMe (1535.5, 76.25, 79.0, 79.0)
+    t =    65.98s Pressing Right button
+    t =    66.51s Find the Target Application 'com.rollcredits.game'
+    t =    66.56s On place.d2 (997.75, 226.5625, 399.0, 91.875), going to showMe (1535.5, 76.25, 79.0, 79.0)
+    t =    66.56s Pressing Right button
+    t =    67.08s Find the Target Application 'com.rollcredits.game'
+    t =    67.13s On place.d2 (997.75, 226.5625, 399.0, 91.875), going to showMe (1535.5, 76.25, 79.0, 79.0)
+    t =    67.13s Pressing Up button
+    t =    67.66s Find the Target Application 'com.rollcredits.game'
+    t =    67.70s Waiting 120.0s for "back" Any to exist
+    t =    68.71s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    68.71s         Checking existence of `"back" Any`
+    t =    68.74s Find the Target Application 'com.rollcredits.game'
+    t =    68.78s On showMe (1525.6500244140625, 66.4000015258789, 98.699951171875, 98.70000457763672), going to back (101.5, 76.0, 79.5, 79.5)
+    t =    68.78s Pressing Left button
+    t =    69.30s Find the Target Application 'com.rollcredits.game'
+    t =    69.35s Open com.rollcredits.game
+    t =    69.35s     Launch com.rollcredits.game
+    t =    69.35s         Terminate com.rollcredits.game:18658
+2026-12-24 22:35:01.162 xcodebuild[16365:49969] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 22:35:01.162 xcodebuild[16365:49969] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    70.92s         Setting up automation session
+    t =    72.19s         Wait for com.rollcredits.game to idle
+    t =    77.53s Waiting 120.0s for "jobDone" Any to exist
+    t =    78.58s     Checking `Expect predicate `existsNoRetry == 1` for object "jobDone" Any`
+    t =    78.58s         Checking existence of `"jobDone" Any`
+    t =    78.66s Find the Target Application 'com.rollcredits.game'
+    t =    78.75s On audition (91.2874984741211, 572.7874755859375, 250.42498779296875, 103.425048828125), going to jobDone (1625.0, 74.5, 190.0, 82.5)
+    t =    78.75s Pressing Right button
+    t =    79.27s Find the Target Application 'com.rollcredits.game'
+    t =    79.32s On cast.ruth (589.7999877929688, 529.3125, 344.39996337890625, 375.375), going to jobDone (1625.0, 74.5, 190.0, 82.5)
+    t =    79.32s Pressing Right button
+    t =    79.84s Find the Target Application 'com.rollcredits.game'
+    t =    79.88s On cast.walter (870.8125, 529.3125, 344.4000244140625, 375.375), going to jobDone (1625.0, 74.5, 190.0, 82.5)
+    t =    79.88s Pressing Right button
+    t =    80.40s Find the Target Application 'com.rollcredits.game'
+    t =    80.44s On cast.julian (1151.300048828125, 529.3125, 344.4000244140625, 375.375), going to jobDone (1625.0, 74.5, 190.0, 82.5)
+    t =    80.44s Pressing Up button
+    t =    80.97s Find the Target Application 'com.rollcredits.game'
+    t =    81.01s On cast.ines (1151.300048828125, 169.3125, 344.4000244140625, 375.375), going to jobDone (1625.0, 74.5, 190.0, 82.5)
+    t =    81.01s Pressing Right button
+    t =    81.54s Find the Target Application 'com.rollcredits.game'
+    t =    81.60s On cast.ines (1151.300048828125, 169.3125, 344.4000244140625, 375.375), going to jobDone (1625.0, 74.5, 190.0, 82.5)
+    t =    81.60s Pressing Up button
+    t =    82.13s Find the Target Application 'com.rollcredits.game'
+    t =    82.20s Waiting 120.0s for "back" Any to exist
+    t =    83.22s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    83.22s         Checking existence of `"back" Any`
+    t =    83.24s Find the Target Application 'com.rollcredits.game'
+    t =    83.28s On jobDone (1612.112548828125, 64.30000305175781, 215.77490234375, 102.89999389648438), going to back (105.0, 76.0, 79.5, 79.5)
+    t =    83.28s Pressing Left button
+    t =    83.81s Find the Target Application 'com.rollcredits.game'
+    t =    83.86s Open com.rollcredits.game
+    t =    83.86s     Launch com.rollcredits.game
+    t =    83.86s         Terminate com.rollcredits.game:19406
+2026-12-24 22:35:15.672 xcodebuild[16365:49969] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 22:35:15.672 xcodebuild[16365:49969] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    85.44s         Setting up automation session
+    t =    87.22s         Wait for com.rollcredits.game to idle
+    t =    89.49s Waiting 120.0s for "jobDone" Any to exist
+    t =    90.50s     Checking `Expect predicate `existsNoRetry == 1` for object "jobDone" Any`
+    t =    90.50s         Checking existence of `"jobDone" Any`
+    t =    90.58s         Capturing element debug description
+    t =    91.50s     Checking `Expect predicate `existsNoRetry == 1` for object "jobDone" Any`
+    t =    91.50s         Checking existence of `"jobDone" Any`
+    t =    92.22s         Capturing element debug description
+    t =    92.51s     Checking `Expect predicate `existsNoRetry == 1` for object "jobDone" Any`
+    t =    92.51s         Checking existence of `"jobDone" Any`
+    t =    92.68s Find the Target Application 'com.rollcredits.game'
+    t =    92.90s On nothing (inf, inf, 0.0, 0.0), going to jobDone (1632.0, 74.5, 190.0, 82.5)
+    t =    92.90s Pressing Right button
+    t =    93.43s Find the Target Application 'com.rollcredits.game'
+    t =    93.67s On choice.Back A (234.4499969482422, 179.3874969482422, 138.59999084472656, 99.22499084472656), going to jobDone (1632.0, 74.5, 190.0, 82.5)
+    t =    93.67s Pressing Right button
+    t =    94.20s Find the Target Application 'com.rollcredits.game'
+    t =    94.35s On choice.Key B (332.26251220703125, 179.3874969482422, 125.4749755859375, 99.22499084472656), going to jobDone (1632.0, 74.5, 190.0, 82.5)
+    t =    94.35s Pressing Right button
+    t =    94.87s Find the Target Application 'com.rollcredits.game'
+    t =    95.01s On choice.Back B (324.45001220703125, 179.3874969482422, 138.5999755859375, 99.22499084472656), going to jobDone (1632.0, 74.5, 190.0, 82.5)
+    t =    95.01s Pressing Right button
+    t =    95.54s Find the Target Application 'com.rollcredits.game'
+    t =    95.78s On choice.Fill (429.9750061035156, 179.3874969482422, 95.55001831054688, 99.22499084472656), going to jobDone (1632.0, 74.5, 190.0, 82.5)
+    t =    95.78s Pressing Right button
+    t =    96.31s Find the Target Application 'com.rollcredits.game'
+    t =    96.39s On falseColour (1733.1500244140625, 639.4000244140625, 98.699951171875, 98.699951171875), going to jobDone (1632.0, 74.5, 190.0, 82.5)
+    t =    96.39s Pressing Up button
+    t =    96.93s Find the Target Application 'com.rollcredits.game'
+    t =    97.00s Waiting 120.0s for "back" Any to exist
+    t =    98.02s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    98.02s         Checking existence of `"back" Any`
+    t =    98.07s Find the Target Application 'com.rollcredits.game'
+    t =    98.25s On jobDone (1619.112548828125, 64.30000305175781, 215.77490234375, 102.89999389648438), going to back (98.0, 76.25, 79.0, 79.0)
+    t =    98.25s Pressing Left button
+    t =    98.79s Find the Target Application 'com.rollcredits.game'
+    t =    99.01s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testEveryButtonIsInReach]' passed (100.956 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' started.
+    t =     0.01s Start Test at 2026-12-24 22:35:31.684
+    t =     0.17s Set Up
+    t =     0.17s Open com.rollcredits.game
+    t =     0.18s     Launch com.rollcredits.game
+    t =     0.18s         Terminate com.rollcredits.game:19901
+2026-12-24 22:35:32.931 xcodebuild[16365:49969] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 22:35:32.931 xcodebuild[16365:49969] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.47s         Setting up automation session
+    t =     3.01s         Wait for com.rollcredits.game to idle
+    t =     4.66s Waiting 40.0s for "start" Any to exist
+<unknown>:0: warning: -[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =     5.67s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     5.68s         Checking existence of `"start" Any`
+    t =     5.95s Find the Target Application 'com.rollcredits.game'
+    t =     6.08s Pressing Select button
+    t =     6.34s Waiting 40.0s for "tool.filter" Any to exist
+    t =     7.34s     Checking `Expect predicate `existsNoRetry == 1` for object "tool.filter" Any`
+    t =     7.35s         Checking existence of `"tool.filter" Any`
+    t =     7.76s Find the Target Application 'com.rollcredits.game'
+    t =     7.85s On tool.iris (87.26249694824219, 797.3875122070312, 125.47500610351562, 99.2249755859375), going to tool.filter (211.0, 807.5, 131.0, 79.0)
+    t =     7.86s Pressing Right button
+    t =     8.38s Find the Target Application 'com.rollcredits.game'
+    t =     8.49s Pressing Select button
+    t =     8.72s Waiting 20.0s for "take" Any to exist
+    t =     9.76s     Checking `Expect predicate `existsNoRetry == 1` for object "take" Any`
+    t =     9.77s         Checking existence of `"take" Any`
+    t =     9.98s Find the "take" Any
+    t =    10.10s Find the "take" Button
+    t =    10.22s Waiting 40.0s for "dial.ND filter.up" Any to exist
