@@ -63,6 +63,8 @@ play() { # phase, device names
     local phase=$1; shift
     local found=$(device "$@"); local id=${found%%|*}
     say "$phase on ${found#*|}"
+    # A simulator that starts for the first time is too slow for the test runner to wait for.
+    xcrun simctl boot "$id" 2> /dev/null; xcrun simctl bootstatus "$id" > /dev/null
     xcodebuild test -project RollCredits.xcodeproj -scheme RollCredits -configuration Release -destination "id=$id" -derivedDataPath build -resultBundlePath "out/$round-$phase.xcresult" \
         CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO > "$out/$phase.log" 2>&1
     local result=$?
