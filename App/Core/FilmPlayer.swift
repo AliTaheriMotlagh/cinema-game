@@ -33,6 +33,8 @@ final class FilmPlayer {
         self.game = game
         self.film = film
         self.only = only
+        // A clean picture. Whoever plays the film may switch measuring tools on again.
+        game.stage.monitor = Monitor()
     }
 
     var duration: Double { only.map { film.scenes[$0].performance?.duration ?? 1 } ?? film.length }
