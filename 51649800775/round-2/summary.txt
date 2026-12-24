@@ -18,3 +18,4 @@ frames: 4 a second on average, 0 at worst
 FAIL tour-vision (193 s)
 PASS tv (68 s)
 PASS devices (287 s)
+SKIP tour-pad
