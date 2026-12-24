@@ -72,11 +72,15 @@ final class SoundStage {
                 beds = [key: buffer(audio)].compactMapValues { $0 }
             }
             guard !Task.isCancelled, let b = beds[key], prepare() else { return }
-            bed.stop()
-            bed.volume = gain
-            bed.scheduleBuffer(b, at: nil, options: .loops, completionHandler: nil)
-            bed.play()
+            loop(b, on: bed, gain: gain)
         }
+    }
+
+    private func loop(_ buffer: AVAudioPCMBuffer, on node: AVAudioPlayerNode, gain: Float) {
+        node.stop()
+        node.volume = gain
+        node.scheduleBuffer(buffer, at: nil, options: .loops)
+        node.play()
     }
 
     // MARK: Programmes: a finished soundtrack that also keeps the time
