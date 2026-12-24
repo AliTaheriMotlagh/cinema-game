@@ -59,6 +59,17 @@ Screens never ask which platform they are on, with a few exceptions for gestures
 phone at arm's length into one for the machine in front of the player. On Apple TV every drag has a pair of buttons beside
 it, and `OperateButton` lends the remote to the camera.
 
+The space a screen has is measured once, at the root, and handed down as `room`. Screens choose their layout from it:
+shallow (a phone on its side), narrow, or tall. `SetScreen` lays the tools round the picture, and under it when the screen
+stands up.
+
+## Checks
+
+`Tools/tour.sh` lets the game walk through its own screens (`Tour`) and photographs each one, on any simulator. The
+`Check` workflow runs the package tests and the UI tests on every push. The `Workshop` workflow keeps one Mac busy with
+everything else: every platform, every tour, and another round whenever new code arrives. Its results land on the branch
+`workshop-results`.
+
 ## Content
 
 `Content/` holds compiled assets: meshes and set manifests, ASTC textures and one file of animation clips.

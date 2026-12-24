@@ -44,7 +44,7 @@ swift build -c release --build-tests && swift test -c release --skip-build   # e
 xcodebuild test -project RollCredits.xcodeproj -scheme RollCredits -destination 'platform=iOS Simulator,name=iPhone 17e'
 ```
 
-`Tools/tour.sh` opens every kind of screen on a simulator and photographs it. The launch arguments it uses are listed in
+`Tools/tour.sh <simulator> <RollCredits.app> <folder>` lets the game walk through its screens and photographs each one. The launch arguments it uses are listed in
 `App/Core/LaunchPlan.swift`.
 
 ## Read on
