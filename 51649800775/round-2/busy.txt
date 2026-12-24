@@ -1,14 +1,14 @@
-  993  27888   0.4   42:56 /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/provjobd898170703
-76269    160   0.0   00:01 head
-76268   1120   0.0   00:01 sort
-76267   1920   0.0   00:01 ps
-74349  19184   0.0   00:59 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
-70065  45824   0.0   03:05 /System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService
+84046   1888   2.1   00:00 ps
+84047   1424   1.9   00:00 sort
+84048   1120   1.5   00:00 head
+ 1549   2176   0.5   46:32 /bin/bash
+  993  27952   0.1   47:03 /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/provjobd898170703
+  263   2496   0.1   47:53 /usr/libexec/audioclocksyncd
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                               37006.
-Pages active:                            140062.
-Pages inactive:                          135038.
-Pages speculative:                        12258.
+Pages free:                               32794.
+Pages active:                            143059.
+Pages inactive:                          135269.
+Pages speculative:                        13501.
 Pages throttled:                              0.
-Pages wired down:                        113776.
-Pages purgeable:                            189.
+Pages wired down:                        113779.
+Pages purgeable:                            213.
