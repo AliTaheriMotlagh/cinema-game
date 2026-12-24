@@ -60,20 +60,26 @@ tour() { # phase, products folder, how long, device names
     [ "$over" = 0 ] && ! grep -q "CRASHED\|no picture\|^problem" "$out/$phase.txt"
 }
 play() { # phase, device names or mac
-    local phase=$1 target signing=CODE_SIGNING_ALLOWED=NO; shift
+    local phase=$1 target found signing=CODE_SIGNING_ALLOWED=NO; shift
     if [ "$1" = mac ]; then
         # The test runner of a Mac has to be signed, if only by this machine. That also tries the game in its sandbox.
         target="platform=macOS,arch=arm64" signing=CODE_SIGN_IDENTITY=-; say "$phase on mac"
     else
-        local found=$(device "$@"); target="id=${found%%|*}"
+        found=$(device "$@"); target="id=${found%%|*}"
         say "$phase on ${found#*|}"
         # A simulator that starts for the first time is too slow for the test runner to wait for.
         xcrun simctl boot "${found%%|*}" 2> /dev/null; xcrun simctl bootstatus "${found%%|*}" > /dev/null
     fi
     xcodebuild test -project RollCredits.xcodeproj -scheme RollCredits -configuration Release -destination "$target" -derivedDataPath build -resultBundlePath "out/$round-$phase.xcresult" \
         -test-timeouts-enabled YES -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 900 \
-        "$signing" CODE_SIGN_STYLE=Manual COMPILER_INDEX_STORE_ENABLE=NO > "$out/$phase.log" 2>&1
-    local result=$?
+        "$signing" CODE_SIGN_STYLE=Manual COMPILER_INDEX_STORE_ENABLE=NO > "$out/$phase.log" 2>&1 &
+    # Every two minutes it shows how far it is and what is on the screen.
+    local tests=$! beats=0
+    while kill -0 $tests 2> /dev/null; do
+        sleep 5; beats=$((beats + 1))
+        [ $((beats % 24)) = 0 ] && { [ "$1" = mac ] || xcrun simctl io "${found%%|*}" screenshot --type=jpeg "$out/$phase-now.jpg" > /dev/null 2>&1; publish "$out"; }
+    done
+    wait $tests; local result=$?
     grep -E "error:|Test Case .*(passed|failed)|Executed" "$out/$phase.log" | sed "s|$PWD/||g" | tee -a "$out/summary.txt" | tail -30
     xcrun xcresulttool export attachments --path "out/$round-$phase.xcresult" --output-path "$out/$phase" > /dev/null 2>&1
     return $result
