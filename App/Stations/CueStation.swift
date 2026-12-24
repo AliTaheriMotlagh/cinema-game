@@ -66,7 +66,9 @@ struct CueStation: View {
         }
         // The moment counts when the finger lands, not when it lifts.
         .buttonStyle(Trigger(isPressed: $isPressed, fire: tap))
+        #if !os(tvOS)
         .keyboardShortcut(.space, modifiers: [])
+        #endif
         .disabled(player?.isPlaying != true)
         .accessibilityLabel(cue.button).accessibilityIdentifier("cue")
     }
