@@ -98,3 +98,5 @@ fo.steps 4.1 s, presence 0.042
 fo.steps 4.6 s, presence 0.037
 fo.steps 5.1 s, presence 0.118
 fo.steps 5.6 s, presence 0.100
+swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
+PASS lint (7 s)
