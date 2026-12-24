@@ -117,6 +117,11 @@ for phase in $left; do
         done
         wait $tests && passed package || failed package
         grep -E "error:|✘|recorded an issue|Test run|warning:" "$out/package.log" | sed "s|$PWD/||g" | head -60 | tee -a "$out/summary.txt";;
+    shots)
+        # Every second of the lessons that need a steady hand.
+        mkdir -p "$out/shots"
+        ( cd Packages/CinemaKit && swift build -c release --product stageshot && .build/release/stageshot takes "$OLDPWD/$out/shots" ) > "$out/shots.log" 2>&1 && passed shots || failed shots
+        grep -E "error:|presence" "$out/shots.log" | tail -90 >> "$out/summary.txt";;
     mac) build "macOS" "$out/mac.log" build && passed mac && git rev-parse HEAD > "$state/made-Release" || failed mac; problems "$out/mac.log" 60 | tee -a "$out/summary.txt";;
     tv) build "tvOS Simulator" "$out/tv.log" build && passed tv && git rev-parse HEAD > "$state/made-Release-appletvsimulator" || failed tv; problems "$out/tv.log" 60 | tee -a "$out/summary.txt";;
     devices)

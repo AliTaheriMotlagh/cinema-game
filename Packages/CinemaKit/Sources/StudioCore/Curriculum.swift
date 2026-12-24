@@ -248,10 +248,20 @@ public enum Curriculum {
         start: setup("office", office, camera: camera()), prepare: all(lamp("key", "Key", "panel", 30, 30, 1.6, 0.2, kelvin: 3400), frame(3, 30)), solve: frame(6, 0, raise: 0, lens: 35, eyes: SIMD2(0.5, 0.45))
     )
 
+    /// Harlan starts at the dark end of the alley, lost in the smoke. Nobody can follow an actor they cannot see.
+    private static func lightTheWalk(_ state: inout StageState, _ people: People) {
+        guard let harlan = people["a"] else { return }
+        state.atmosphere.haze = 0.12
+        state.lights += [
+            Gaffer.lamp("walk.key", "Walk key", "panel", on: harlan, azimuth: -38, elevation: 34, distance: 2.4, stops: -0.7, camera: state.camera, kelvin: 3400),
+            Gaffer.lamp("walk.back", "Walk back", "fresnel650", on: harlan, azimuth: 152, elevation: 48, distance: 2.4, stops: 0.5, camera: state.camera, beam: 40),
+        ]
+    }
+
     private static let opPan: Lesson = .init(
         id: "op.pan", role: "operator", title: "Lead the walk", principle: "Follow a walking actor by looking where they are going. Keep space in front of them, start the pan as they start, and land with them.",
         steps: ["Harlan walks out of the dark into the lamp.", "Drag to pan. Hold him inside the bracket.", "Do not chase: anticipate."],
-        activity: .follow(FollowLesson(scene: "reel2", prompt: "Hold Harlan in the bracket", control: .pan("a", x: 0.42), camera: { c, people in
+        activity: .follow(FollowLesson(scene: "reel2", prompt: "Hold Harlan in the bracket", control: .pan("a", x: 0.42), dress: lightTheWalk, camera: { c, people in
             var c = c
             c.position = SIMD3(1.0, 1.5, 1.2)
             c.focalLength = 50
@@ -304,7 +314,7 @@ public enum Curriculum {
     private static let fpWalk: Lesson = .init(
         id: "fp.walk", role: "focus", title: "Hold the walk", principle: "An actor walking towards the camera crosses the whole focus scale in a few seconds. The closer they come, the faster you must turn.",
         steps: ["Harlan walks towards you.", "Keep his eyes sharp all the way.", "Turn faster as he gets near."],
-        activity: .follow(FollowLesson(scene: "reel2", prompt: "Keep Harlan sharp", control: .focus([.init(time: 0, actor: "a")]), camera: { c, people in
+        activity: .follow(FollowLesson(scene: "reel2", prompt: "Keep Harlan sharp", control: .focus([.init(time: 0, actor: "a")]), dress: lightTheWalk, camera: { c, people in
             var c = c
             c.position = SIMD3(-0.4, 1.55, 1.4)
             c.focalLength = 75

@@ -39,6 +39,20 @@ if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "lessons" {
     exit(0)
 }
 
+// stageshot takes FOLDER [ID...]: plays the lessons that need a steady hand and photographs every second.
+if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "takes" {
+    let folder = CommandLine.arguments[2], wanted = Set(CommandLine.arguments.dropFirst(3))
+    let bench = try StageBench(quality: .fine)
+    for lesson in Curriculum.all where wanted.isEmpty || wanted.contains(lesson.id) {
+        guard case let .follow(follow) = lesson.activity else { continue }
+        for moment in try bench.take(follow, at: Array(stride(from: 0.05, to: 30, by: 1)), width: 640) {
+            print(lesson.id, String(format: "%.1f s, presence %.3f", moment.time, moment.presence))
+            try write(moment.image, to: "\(folder)/\(lesson.id)_\(String(format: "%02.0f", moment.time)).png")
+        }
+    }
+    exit(0)
+}
+
 // stageshot film FOLDER [STORY...]: lets the crew make each film and photographs every cut.
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "film" {
     let folder = CommandLine.arguments[2], wanted = Set(CommandLine.arguments.dropFirst(3))

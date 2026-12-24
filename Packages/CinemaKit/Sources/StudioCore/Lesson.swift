@@ -63,12 +63,18 @@ public struct FollowLesson: Sendable {
     public var scene: String
     public var prompt: String
     public var control: Control
+    /// Changes the lit set for this lesson. It is given everyone on their first marks.
+    public var dress: @Sendable (inout StageState, People) -> Void
     public var camera: @Sendable (CameraState, People) -> CameraState
 
-    public init(scene: String, prompt: String, control: Control, camera: @escaping @Sendable (CameraState, People) -> CameraState) {
+    public init(
+        scene: String, prompt: String, control: Control, dress: @escaping @Sendable (inout StageState, People) -> Void = { _, _ in },
+        camera: @escaping @Sendable (CameraState, People) -> CameraState
+    ) {
         self.scene = scene
         self.prompt = prompt
         self.control = control
+        self.dress = dress
         self.camera = camera
     }
 }

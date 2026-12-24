@@ -88,6 +88,47 @@ public final class StageBench {
         return renderer.meters
     }
 
+    /// One moment of a lesson that is played with a steady hand.
+    public struct Moment {
+        public var time: Double
+        public var image: CGImage
+        /// How much the picture round the subject's head changes when they are taken out of it, 0...1.
+        public var presence: Double
+    }
+
+    /// A continuous lesson as a perfect hand plays it, photographed at a few moments.
+    public func take(_ follow: FollowLesson, at times: [Double], width: Int = 480) throws -> [Moment] {
+        let (call, script, play) = try scene(follow.scene)
+        var work = script
+        call.light(&work, meter: { self.meter($0, $1, $2) })
+        let opening = call.people(work.state, play, at: 0), base = work.state.camera
+        follow.dress(&work.state, opening)
+        var session = FollowSession(lesson: follow, performance: play, base: base, people: opening)
+        let gain = pow(session.camera.exposure.tStop / base.exposure.tStop, 2)
+        return try times.filter { $0 < play.duration }.map { t -> Moment in
+            let poses = call.poses(work.state, play, at: t), people = call.people(work.state, poses), hand = session.ideal(at: t, people: people)
+            session.play(time: t, x: hand.x, y: hand.y, people: people)
+            var setup = Setup(state: work.state)
+            setup.camera = session.camera
+            setup.camera.exposure.exposureIndex *= gain
+            func picture(_ poses: [String: BodyPose]) throws -> (image: CGImage, scope: ScopeImage?) {
+                let image = try photograph(setup, people: people, poses: poses, time: t, width: width, hidesGear: true)
+                return (image, renderer.scope)
+            }
+            let subject = session.subject(at: t), with = try picture(poses), without = try picture(poses.filter { $0.key != subject })
+            guard let eyes = people[subject]?.framed(by: setup.camera)?.eyes, let a = with.scope, let b = without.scope else { return Moment(time: t, image: with.image, presence: 0) }
+            var sum = 0.0, count = 0.0
+            for y in 0 ..< a.height {
+                for x in 0 ..< ScopeImage.width where abs((Double(x) + 0.5) / Double(ScopeImage.width) - eyes.x) < 0.05 && abs((Double(y) + 0.5) / Double(a.height) - eyes.y) < 0.12 {
+                    let i = (y * ScopeImage.width + x) * 4
+                    for k in 0 ..< 3 { sum += abs(Double(a.graded[i + k]) - Double(b.graded[i + k])) / 255 }
+                    count += 3
+                }
+            }
+            return Moment(time: t, image: with.image, presence: sum / max(count, 1))
+        }
+    }
+
     public func call(_ work: SceneWork) throws -> CrewCall {
         try CrewCall(troupe: troupe(work.state.actors.map(\.cast)), manifest: content.manifest(work.state.set))
     }

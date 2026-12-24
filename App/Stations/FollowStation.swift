@@ -120,10 +120,11 @@ struct FollowStation: View {
 
     private func prepare() async {
         do {
-            let (film, index) = try await game.rehearsal(of: follow.scene)
+            var (film, index) = try await game.rehearsal(of: follow.scene)
             let work = film.scenes[index], call = try game.company.call(work)
             guard let play = work.performance else { return }
             let opening = call.people(work.state, play, at: 0)
+            follow.dress(&film.scenes[index].state, opening)
             let hand = Hand(session: FollowSession(lesson: follow, performance: play, base: work.state.camera, people: opening), base: work.state.camera, people: opening)
             let made = FilmPlayer(game: game, film: film, only: index)
             made.hand = { hand.picture($0, $1) }
