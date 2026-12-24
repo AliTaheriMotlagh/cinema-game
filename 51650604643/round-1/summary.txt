@@ -1,0 +1,2 @@
+9dc81bb Keep the picture's place, score every second of a take, and judge music only under words [skip ci] [again tour-small tour-pad tour-mac package]
+PASS ios (145 s)
