@@ -788,3 +788,169 @@ Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' started.
     t =    33.40s Find the Target Application 'com.rollcredits.game'
     t =    33.48s Pressing Select button
     t =    33.70s Waiting 120.0s for "reviews" Any to exist
+    t =    34.78s     Checking `Expect predicate `existsNoRetry == 1` for object "reviews" Any`
+    t =    34.78s         Checking existence of `"reviews" Any`
+    t =    34.82s Find the Target Application 'com.rollcredits.game'
+    t =    35.30s Added attachment named 'Reviews'
+    t =    35.30s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' passed (35.919 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' started.
+    t =     0.00s Start Test at 2026-12-24 22:32:50.902
+    t =     0.03s Set Up
+    t =     0.04s Open com.rollcredits.game
+    t =     0.04s     Launch com.rollcredits.game
+    t =     0.04s         Terminate com.rollcredits.game:13072
+2026-12-24 22:32:52.006 xcodebuild[6126:21613] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 22:32:52.006 xcodebuild[6126:21613] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.91s         Setting up automation session
+    t =     3.39s         Wait for com.rollcredits.game to idle
+    t =     4.89s Waiting 40.0s for "start" Any to exist
+<unknown>:0: warning: -[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =     5.90s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     5.90s         Checking existence of `"start" Any`
+    t =     6.05s Find the Target Application 'com.rollcredits.game'
+    t =     6.07s Pressing Select button
+    t =     6.29s Waiting 40.0s for "option.1" Any to exist
+    t =     7.36s     Checking `Expect predicate `existsNoRetry == 1` for object "option.1" Any`
+    t =     7.36s         Checking existence of `"option.1" Any`
+    t =     7.40s Find the Target Application 'com.rollcredits.game'
+    t =     7.42s On option.0 (233.66250610351562, 410.61248779296875, 1452.675048828125, 110.7750244140625), going to option.1 (276.0, 525.5, 1368.0, 90.0)
+    t =     7.42s Pressing Down button
+    t =     7.95s Find the Target Application 'com.rollcredits.game'
+    t =     7.96s Pressing Select button
+    t =     8.17s Waiting 40.0s for "advance" Any to exist
+    t =     9.26s     Checking `Expect predicate `existsNoRetry == 1` for object "advance" Any`
+    t =     9.27s         Checking existence of `"advance" Any`
+    t =     9.31s Find the Target Application 'com.rollcredits.game'
+    t =     9.33s On option.1 (233.66250610351562, 417.61248779296875, 1452.675048828125, 110.7750244140625), going to advance (276.0, 734.5, 303.0, 82.5)
+    t =     9.33s Pressing Left button
+    t =     9.85s Find the Target Application 'com.rollcredits.game'
+    t =     9.88s On option.1 (233.66250610351562, 417.61248779296875, 1452.675048828125, 110.7750244140625), going to advance (276.0, 734.5, 303.0, 82.5)
+    t =     9.88s Pressing Down button
+    t =    10.41s Find the Target Application 'com.rollcredits.game'
+    t =    10.43s Pressing Select button
+    t =    10.66s Waiting 40.0s for "option.1" Any to exist
+    t =    11.67s     Checking `Expect predicate `existsNoRetry == 1` for object "option.1" Any`
+    t =    11.67s         Checking existence of `"option.1" Any`
+    t =    11.70s Find the Target Application 'com.rollcredits.game'
+    t =    11.71s On option.0 (233.66250610351562, 410.61248779296875, 1452.675048828125, 110.7750244140625), going to option.1 (276.0, 525.5, 1368.0, 90.0)
+    t =    11.71s Pressing Down button
+    t =    12.23s Find the Target Application 'com.rollcredits.game'
+    t =    12.25s On nothing (inf, inf, 0.0, 0.0), going to option.1 (233.66250610351562, 515.1124877929688, 1452.675048828125, 110.7750244140625)
+    t =    12.25s Pressing Down button
+    t =    12.78s Find the Target Application 'com.rollcredits.game'
+    t =    12.80s On option.2 (233.66250610351562, 619.6124877929688, 1452.675048828125, 110.7750244140625), going to option.1 (276.0, 525.5, 1368.0, 90.0)
+    t =    12.80s Pressing Up button
+    t =    13.33s Find the Target Application 'com.rollcredits.game'
+    t =    13.35s On nothing (inf, inf, 0.0, 0.0), going to option.1 (233.66250610351562, 515.1124877929688, 1452.675048828125, 110.7750244140625)
+    t =    13.35s Pressing Down button
+    t =    13.88s Find the Target Application 'com.rollcredits.game'
+    t =    13.89s On option.2 (233.66250610351562, 619.6124877929688, 1452.675048828125, 110.7750244140625), going to option.1 (276.0, 525.5, 1368.0, 90.0)
+    t =    13.89s Pressing Up button
+    t =    14.41s Find the Target Application 'com.rollcredits.game'
+    t =    14.42s On nothing (inf, inf, 0.0, 0.0), going to option.1 (233.66250610351562, 515.1124877929688, 1452.675048828125, 110.7750244140625)
+    t =    14.42s Pressing Down button
+    t =    14.94s Find the Target Application 'com.rollcredits.game'
+    t =    14.96s On option.2 (233.66250610351562, 619.6124877929688, 1452.675048828125, 110.7750244140625), going to option.1 (276.0, 525.5, 1368.0, 90.0)
+    t =    14.96s Pressing Up button
+    t =    15.48s Find the Target Application 'com.rollcredits.game'
+    t =    15.50s On nothing (inf, inf, 0.0, 0.0), going to option.1 (233.66250610351562, 515.1124877929688, 1452.675048828125, 110.7750244140625)
+    t =    15.50s Pressing Down button
+    t =    16.04s Find the Target Application 'com.rollcredits.game'
+    t =    16.05s On option.2 (233.66250610351562, 619.6124877929688, 1452.675048828125, 110.7750244140625), going to option.1 (276.0, 525.5, 1368.0, 90.0)
+    t =    16.05s Pressing Up button
+    t =    16.57s Find the Target Application 'com.rollcredits.game'
+    t =    16.60s On nothing (inf, inf, 0.0, 0.0), going to option.1 (233.66250610351562, 515.1124877929688, 1452.675048828125, 110.7750244140625)
+    t =    16.60s Pressing Down button
+    t =    17.12s Find the Target Application 'com.rollcredits.game'
+    t =    17.14s On option.2 (233.66250610351562, 619.6124877929688, 1452.675048828125, 110.7750244140625), going to option.1 (276.0, 525.5, 1368.0, 90.0)
+    t =    17.14s Pressing Up button
+    t =    17.67s Find the Target Application 'com.rollcredits.game'
+    t =    17.70s On nothing (inf, inf, 0.0, 0.0), going to option.1 (233.66250610351562, 515.1124877929688, 1452.675048828125, 110.7750244140625)
+    t =    17.70s Pressing Down button
+    t =    18.23s Find the Target Application 'com.rollcredits.game'
+    t =    18.24s On option.2 (233.66250610351562, 619.6124877929688, 1452.675048828125, 110.7750244140625), going to option.1 (276.0, 525.5, 1368.0, 90.0)
+    t =    18.24s Pressing Up button
+    t =    18.77s Find the Target Application 'com.rollcredits.game'
+    t =    18.78s On nothing (inf, inf, 0.0, 0.0), going to option.1 (233.66250610351562, 515.1124877929688, 1452.675048828125, 110.7750244140625)
+    t =    18.78s Pressing Down button
+    t =    19.31s Find the Target Application 'com.rollcredits.game'
+    t =    19.32s On option.2 (233.66250610351562, 619.6124877929688, 1452.675048828125, 110.7750244140625), going to option.1 (276.0, 525.5, 1368.0, 90.0)
+    t =    19.32s Pressing Up button
+    t =    19.85s Find the Target Application 'com.rollcredits.game'
+    t =    19.88s On nothing (inf, inf, 0.0, 0.0), going to option.1 (233.66250610351562, 515.1124877929688, 1452.675048828125, 110.7750244140625)
+    t =    19.88s Pressing Down button
+    t =    20.42s Find the Target Application 'com.rollcredits.game'
+    t =    20.43s On option.2 (233.66250610351562, 619.6124877929688, 1452.675048828125, 110.7750244140625), going to option.1 (276.0, 525.5, 1368.0, 90.0)
+    t =    20.43s Pressing Up button
+    t =    20.95s Find the Target Application 'com.rollcredits.game'
+    t =    20.97s On nothing (inf, inf, 0.0, 0.0), going to option.1 (233.66250610351562, 515.1124877929688, 1452.675048828125, 110.7750244140625)
+    t =    20.97s Pressing Down button
+    t =    21.49s Find the Target Application 'com.rollcredits.game'
+    t =    21.52s On option.2 (233.66250610351562, 619.6124877929688, 1452.675048828125, 110.7750244140625), going to option.1 (276.0, 525.5, 1368.0, 90.0)
+    t =    21.52s Pressing Up button
+    t =    22.05s Find the Target Application 'com.rollcredits.game'
+    t =    22.07s On nothing (inf, inf, 0.0, 0.0), going to option.1 (233.66250610351562, 515.1124877929688, 1452.675048828125, 110.7750244140625)
+    t =    22.07s Pressing Down button
+    t =    22.60s Find the Target Application 'com.rollcredits.game'
+    t =    22.61s On option.2 (233.66250610351562, 619.6124877929688, 1452.675048828125, 110.7750244140625), going to option.1 (276.0, 525.5, 1368.0, 90.0)
+    t =    22.61s Pressing Up button
+    t =    23.13s Find the Target Application 'com.rollcredits.game'
+    t =    23.16s On nothing (inf, inf, 0.0, 0.0), going to option.1 (233.66250610351562, 515.1124877929688, 1452.675048828125, 110.7750244140625)
+    t =    23.16s Pressing Down button
+    t =    23.69s Find the Target Application 'com.rollcredits.game'
+    t =    23.70s On option.2 (233.66250610351562, 619.6124877929688, 1452.675048828125, 110.7750244140625), going to option.1 (276.0, 525.5, 1368.0, 90.0)
+    t =    23.70s Pressing Up button
+    t =    24.23s Find the Target Application 'com.rollcredits.game'
+    t =    24.26s On nothing (inf, inf, 0.0, 0.0), going to option.1 (233.66250610351562, 515.1124877929688, 1452.675048828125, 110.7750244140625)
+    t =    24.26s Pressing Down button
+    t =    24.79s Find the Target Application 'com.rollcredits.game'
+    t =    24.81s On option.2 (233.66250610351562, 619.6124877929688, 1452.675048828125, 110.7750244140625), going to option.1 (276.0, 525.5, 1368.0, 90.0)
+    t =    24.81s Pressing Up button
+    t =    25.34s Find the Target Application 'com.rollcredits.game'
+    t =    25.37s On nothing (inf, inf, 0.0, 0.0), going to option.1 (233.66250610351562, 515.1124877929688, 1452.675048828125, 110.7750244140625)
+    t =    25.37s Pressing Down button
+    t =    25.90s Find the Target Application 'com.rollcredits.game'
+    t =    25.92s On option.2 (233.66250610351562, 619.6124877929688, 1452.675048828125, 110.7750244140625), going to option.1 (276.0, 525.5, 1368.0, 90.0)
+    t =    25.92s Pressing Up button
+    t =    26.45s Find the Target Application 'com.rollcredits.game'
+    t =    26.49s On nothing (inf, inf, 0.0, 0.0), going to option.1 (233.66250610351562, 515.1124877929688, 1452.675048828125, 110.7750244140625)
+    t =    26.49s Pressing Down button
+    t =    27.02s Find the Target Application 'com.rollcredits.game'
+    t =    27.03s On option.2 (233.66250610351562, 619.6124877929688, 1452.675048828125, 110.7750244140625), going to option.1 (276.0, 525.5, 1368.0, 90.0)
+    t =    27.03s Pressing Up button
+    t =    27.56s Find the Target Application 'com.rollcredits.game'
+    t =    27.57s On nothing (inf, inf, 0.0, 0.0), going to option.1 (233.66250610351562, 515.1124877929688, 1452.675048828125, 110.7750244140625)
+    t =    27.58s Pressing Down button
+/Users/runner/work/cinema-game/cinema-game/AppUITests/OtherDevicesUITests.swift:106: error: -[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered] : XCTAssertTrue failed - The remote cannot reach option.1
+    t =    28.25s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' failed (28.280 seconds).
+2026-12-24 22:33:19.182857+0000 RollCreditsUITests-Runner[7644:26014] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-24 22:33:19.183765+0000 RollCreditsUITests-Runner[7644:28571] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-24 22:33:21.381141+0000 RollCreditsUITests-Runner[15413:47573] [Default] Running tests...
+2026-12-24 22:33:21.503823+0000 RollCreditsUITests-Runner[15413:47886] [assertions] failed to observe with mask <BLSXPCBacklightProxyObserverMask: 0x600000005260; didUpdateToState: YES; eventsArray: YES> error:<XPC error received on message reply handler (3:BSServiceConnectionErrorDomain) "The operation couldn’t be completed. XPC error received on message reply handler">
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-24 22:33:22.944.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-24 22:33:22.945.
+Test Suite 'OtherDevicesUITests' started at 2026-12-24 22:33:22.945.
+Test Suite 'OtherDevicesUITests' passed at 2026-12-24 22:33:22.945.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-24 22:33:22.946.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 22:33:22.946.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+2026-12-24 22:33:23.384 xcodebuild[6126:21613] [MT] IDETestOperationsObserverDebug: 238.406 elapsed -- Testing started completed.
+2026-12-24 22:33:23.384 xcodebuild[6126:21613] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 22:33:23.384 xcodebuild[6126:21613] [MT] IDETestOperationsObserverDebug: 238.406 sec, +238.406 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-play-tv.xcresult
+
+Failing tests:
+	OtherDevicesUITests.testQuestionsAnswered()
+
+** TEST FAILED **
+
+Testing started
