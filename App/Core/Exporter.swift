@@ -105,17 +105,16 @@ final class Exporter {
         let calls = try film.scenes.map { try game.company.call($0) }
         let titles = TitleCards(film: film, credits: film.credits(player: game.playerName, earned: game.progress.earned), width: width, height: height)
         let frames = Int((film.length * 24).rounded(.up))
-        var audioPlace = 0, isCut = true, lastShot = ""
+        let feed = SoundFeed(input: sound, audio: soundtrack)
+        var isCut = true, lastShot = ""
 
         for n in 0 ..< frames {
             try Task.checkCancellation()
-            // Sound and picture are fed side by side; the writer wants them interleaved.
-            while audioPlace < soundtrack.count, Double(audioPlace) / Audio.rate < Double(n) / 24 + 1, sound.isReadyForMoreMediaData {
-                let count = min(48000, soundtrack.count - audioPlace)
-                if let buffer = Self.sampleBuffer(soundtrack, from: audioPlace, count: count) { sound.append(buffer) }
-                audioPlace += count
-            }
+            // Sound and picture are fed side by side; the writer wants them interleaved, and holds one back for the other.
+            feed.give(upTo: Double(n) / 24 + 1)
             while !video.isReadyForMoreMediaData {
+                guard writer.status == .writing else { throw writer.error ?? CocoaError(.fileWriteUnknown) }
+                feed.give()
                 try await Task.sleep(for: .milliseconds(4))
                 try Task.checkCancellation()
             }
@@ -161,15 +160,13 @@ final class Exporter {
                 await Task.yield()
             }
         }
-        while audioPlace < soundtrack.count {
-            try Task.checkCancellation()
-            guard sound.isReadyForMoreMediaData else { try await Task.sleep(for: .milliseconds(4)); continue }
-            let count = min(48000, soundtrack.count - audioPlace)
-            if let buffer = Self.sampleBuffer(soundtrack, from: audioPlace, count: count) { sound.append(buffer) }
-            audioPlace += count
-        }
         video.markAsFinished()
-        sound.markAsFinished()
+        while !feed.isDone {
+            try Task.checkCancellation()
+            guard writer.status == .writing else { throw writer.error ?? CocoaError(.fileWriteUnknown) }
+            feed.give()
+            try await Task.sleep(for: .milliseconds(4))
+        }
         await writer.finishWriting()
         if writer.status != .completed { throw writer.error ?? CocoaError(.fileWriteUnknown) }
     }
@@ -183,30 +180,6 @@ final class Exporter {
         CVMetalTextureCacheCreateTextureFromImage(nil, cache, pixels, nil, .bgra8Unorm, width, height, 0, &wrapped)
         guard let wrapped, let texture = CVMetalTextureGetTexture(wrapped) else { throw CocoaError(.fileWriteUnknown) }
         try renderer.lay(source, into: texture, at: MTLOrigin(x: 0, y: (height - source.height) / 2, z: 0))
-    }
-
-    private static func sampleBuffer(_ audio: Audio, from: Int, count: Int) -> CMSampleBuffer? {
-        var description = AudioStreamBasicDescription(
-            mSampleRate: Audio.rate, mFormatID: kAudioFormatLinearPCM, mFormatFlags: kAudioFormatFlagIsFloat | kAudioFormatFlagIsPacked, mBytesPerPacket: 8, mFramesPerPacket: 1, mBytesPerFrame: 8,
-            mChannelsPerFrame: 2, mBitsPerChannel: 32, mReserved: 0
-        )
-        var format: CMAudioFormatDescription?
-        CMAudioFormatDescriptionCreate(allocator: nil, asbd: &description, layoutSize: 0, layout: nil, magicCookieSize: 0, magicCookie: nil, extensions: nil, formatDescriptionOut: &format)
-        var samples = [Float](repeating: 0, count: count * 2)
-        for i in 0 ..< count {
-            samples[i * 2] = audio.left[from + i]
-            samples[i * 2 + 1] = audio.right[from + i]
-        }
-        var block: CMBlockBuffer?
-        let bytes = samples.count * 4
-        CMBlockBufferCreateWithMemoryBlock(allocator: nil, memoryBlock: nil, blockLength: bytes, blockAllocator: nil, customBlockSource: nil, offsetToData: 0, dataLength: bytes, flags: 0, blockBufferOut: &block)
-        guard let format, let block else { return nil }
-        CMBlockBufferReplaceDataBytes(with: samples, blockBuffer: block, offsetIntoDestination: 0, dataLength: bytes)
-        var out: CMSampleBuffer?
-        CMAudioSampleBufferCreateReadyWithPacketDescriptions(
-            allocator: nil, dataBuffer: block, formatDescription: format, sampleCount: count, presentationTimeStamp: CMTime(value: CMTimeValue(from), timescale: CMTimeScale(Audio.rate)), packetDescriptions: nil, sampleBufferOut: &out
-        )
-        return out
     }
 
     /// A television has no photo library to save to.
@@ -231,6 +204,57 @@ final class Exporter {
             }
         }
         #endif
+    }
+}
+
+/// Hands the soundtrack to the file a second at a time, and says at once when there is no more. The picture would
+/// otherwise wait for sound that never comes.
+private final class SoundFeed {
+    private let input: AVAssetWriterInput
+    private let audio: Audio
+    private var place = 0
+    private(set) var isDone = false
+
+    init(input: AVAssetWriterInput, audio: Audio) {
+        self.input = input
+        self.audio = audio
+    }
+
+    /// Gives as much as the file takes, up to a moment of the film.
+    func give(upTo end: Double = .infinity) {
+        while !isDone, Double(place) / Audio.rate < end, input.isReadyForMoreMediaData {
+            let count = min(48000, audio.count - place)
+            if count > 0, let buffer = Self.sampleBuffer(audio, from: place, count: count) { input.append(buffer) }
+            place += count
+            if place >= audio.count {
+                input.markAsFinished()
+                isDone = true
+            }
+        }
+    }
+
+    private static func sampleBuffer(_ audio: Audio, from: Int, count: Int) -> CMSampleBuffer? {
+        var description = AudioStreamBasicDescription(
+            mSampleRate: Audio.rate, mFormatID: kAudioFormatLinearPCM, mFormatFlags: kAudioFormatFlagIsFloat | kAudioFormatFlagIsPacked, mBytesPerPacket: 8, mFramesPerPacket: 1, mBytesPerFrame: 8,
+            mChannelsPerFrame: 2, mBitsPerChannel: 32, mReserved: 0
+        )
+        var format: CMAudioFormatDescription?
+        CMAudioFormatDescriptionCreate(allocator: nil, asbd: &description, layoutSize: 0, layout: nil, magicCookieSize: 0, magicCookie: nil, extensions: nil, formatDescriptionOut: &format)
+        var samples = [Float](repeating: 0, count: count * 2)
+        for i in 0 ..< count {
+            samples[i * 2] = audio.left[from + i]
+            samples[i * 2 + 1] = audio.right[from + i]
+        }
+        var block: CMBlockBuffer?
+        let bytes = samples.count * 4
+        CMBlockBufferCreateWithMemoryBlock(allocator: nil, memoryBlock: nil, blockLength: bytes, blockAllocator: nil, customBlockSource: nil, offsetToData: 0, dataLength: bytes, flags: 0, blockBufferOut: &block)
+        guard let format, let block else { return nil }
+        CMBlockBufferReplaceDataBytes(with: samples, blockBuffer: block, offsetIntoDestination: 0, dataLength: bytes)
+        var out: CMSampleBuffer?
+        CMAudioSampleBufferCreateReadyWithPacketDescriptions(
+            allocator: nil, dataBuffer: block, formatDescription: format, sampleCount: count, presentationTimeStamp: CMTime(value: CMTimeValue(from), timescale: CMTimeScale(Audio.rate)), packetDescriptions: nil, sampleBufferOut: &out
+        )
+        return out
     }
 }
 
