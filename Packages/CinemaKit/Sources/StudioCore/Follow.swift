@@ -43,6 +43,15 @@ public struct FollowSession: Sendable {
         }
     }
 
+    /// While the player turns the focus ring somebody else operates, and keeps an actor who walks in the frame. Two
+    /// people who talk share a frame that stays where it is.
+    private func held(_ camera: CameraState, people: People) -> CameraState {
+        guard case let .focus(cues) = lesson.control, let cue = cues.first, let person = people[cue.actor] else { return camera }
+        var held = camera
+        Operator.compose(&held, on: person.eyes, at: SIMD2(0.5, 0.36))
+        return held
+    }
+
     /// How long the zoom takes, in seconds.
     private var zoomLength: Double { min(performance.duration - 1, 14) }
 
@@ -53,6 +62,7 @@ public struct FollowSession: Sendable {
         var right = 0.0
         switch lesson.control {
         case .focus:
+            camera = held(camera, people: people)
             camera.focusDistance = x
             if let p = people[id]?.framed(by: camera) { right = Composition.falloff(camera.softness(at: p.distance), inside: 0 ... 1.2, softness: 6) }
         case let .pan(_, place):
@@ -102,7 +112,7 @@ public struct FollowSession: Sendable {
     public func ideal(at time: Double, people: People) -> (x: Double, y: Double) {
         let id = subject(at: time)
         switch lesson.control {
-        case .focus: return (people[id].map { Operator.focusDistance(camera, to: $0.eyes) } ?? 2, 0)
+        case .focus: return (people[id].map { Operator.focusDistance(held(camera, people: people), to: $0.eyes) } ?? 2, 0)
         case let .pan(_, place):
             guard let p = people[id] else { return (Double(camera.yaw), 0) }
             var c = camera

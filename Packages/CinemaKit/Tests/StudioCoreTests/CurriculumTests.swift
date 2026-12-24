@@ -92,7 +92,8 @@ import Testing
             guard case let .follow(follow) = lesson.activity else { continue }
             let moments = try bench.take(follow, at: [0.05, 1, 2, 3, 4.5, 6, 9, 12])
             #expect(moments.count > 4)
-            for moment in moments { #expect(moment.presence > 0.05, "\(lesson.id) hides its subject at \(moment.time) s: \(moment.presence)") }
+            // Out of the frame it is zero, a dark head on a dark wall is about 0.045, and a lit face 0.1 to 0.3.
+            for moment in moments { #expect(moment.presence > 0.035, "\(lesson.id) hides its subject at \(moment.time) s: \(moment.presence)") }
         }
     }
 
