@@ -32,6 +32,8 @@ final class Game {
     @ObservationIgnored let company: Company
     let stage: Stage
     var problem: String?
+    /// Goes straight on set. Only tests and tours do.
+    @ObservationIgnored var skipsBriefs = LaunchPlan.current.skipsBrief
     /// Posters and headshots already developed, so lists scroll without waiting for the lab.
     @ObservationIgnored var posters: [String: CGImage] = [:]
     @ObservationIgnored var headshots: [String: CGImage] = [:]

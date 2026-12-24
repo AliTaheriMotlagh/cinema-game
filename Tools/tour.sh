@@ -1,40 +1,37 @@
 #!/bin/bash
-# Opens every kind of screen on a booted simulator and photographs it.
+# Lets the game walk through its screens on a booted simulator and photographs each one when it says it is ready.
 #
-#     Tools/tour.sh <simulator name or id> <RollCredits.app> <folder for the pictures> [short]
-#
-# "short" visits one of each kind. Without it every lesson is opened.
+#     Tools/tour.sh <simulator name or id> <RollCredits.app> <folder for the pictures> [full]
 set -uo pipefail
-device=$1 app=$2 out=$3 length=${4:-full}
+device=$1 app=$2 out=$3 flag=-tour
+[ "${4:-short}" = full ] && flag=-fullTour
 id=com.rollcredits.game
 mkdir -p "$out"
 xcrun simctl install "$device" "$app" || exit 1
+log="$PWD/$out/tour.log"
+: > "$log"
+xcrun simctl launch --terminate-running-process --stdout="$log" --stderr="$log.err" "$device" "$id" -freshStart $flag || { echo "The game did not launch"; exit 1; }
 
-# name, seconds to wait, arguments
-visit() {
-    local name=$1 wait=$2; shift 2
-    xcrun simctl launch --terminate-running-process --stdout="$PWD/$out/$name.log" --stderr="$PWD/$out/$name.err" "$device" "$id" -freshStart -log "$@" > /dev/null || { echo "$name did not launch"; return; }
-    sleep "$wait"
-    xcrun simctl io "$device" screenshot --type=jpeg "$out/$name.jpg" > /dev/null 2>&1 || echo "$name has no picture"
-    xcrun simctl spawn "$device" launchctl list 2> /dev/null | grep -q "$id" || echo "$name CRASHED"
-    grep -hE "^(frames|voices|mix|problem)" "$out/$name.log" 2> /dev/null | tail -3 | sed "s/^/$name: /"
-}
-
-visit 00-title 14
-visit 01-crew 3 -openCareer
-visit 02-role 3 -openRole dp
-visit 03-brief 5 -openLesson op.closeup
-if [ "$length" = short ]; then
-    lessons="op.closeup dp.nd gf.three pd.palette vx.key cl.balance di.block op.pan fp.rack so.boom gr.dolly ac.clap fo.steps ad.day pr.budget sd.mix cm.score st.fall wr.subtext di.coverage"
-else
-    lessons=$(grep -v '^#' "$(dirname "$0")/lessons.txt")
-fi
-for lesson in $lessons; do visit "lesson-$lesson" 6 -openLesson "$lesson" -walkOn; done
-visit 10-films 4 -openFilms
-visit 11-film 4 -openFilm reel
-for job in casting design direction; do visit "job-$job" 9 -openFilm reel -openJob "$job"; done
-for job in lighting camera; do visit "job-$job" 45 -openFilm inventory -openJob "$job"; done
-for job in editing sound music colour release; do visit "job-$job" 70 -openFilm inventory -openJob "$job"; done
-visit 20-premiere 90 -openFilm inventory -openPremiere
+seen=0 quiet=0
+while [ $quiet -lt 150 ]; do
+    total=$(grep -c "" "$log")
+    if [ "$total" -gt "$seen" ]; then
+        quiet=0
+        while IFS= read -r line; do
+            case $line in
+            "shoot "*) xcrun simctl io "$device" screenshot --type=jpeg "$out/${line#shoot }.jpg" > /dev/null 2>&1 || echo "${line#shoot } has no picture";;
+            "tour over"*) quiet=1000;;
+            esac
+        done < <(sed -n "$((seen + 1)),${total}p" "$log")
+        seen=$total
+    else
+        sleep 0.4; quiet=$((quiet + 1))
+        xcrun simctl spawn "$device" launchctl list 2> /dev/null | grep -q "$id" || { echo "The game CRASHED after: $(tail -1 "$log")"; break; }
+    fi
+done
+[ $quiet -ge 150 ] && [ $quiet -lt 1000 ] && echo "The game went quiet after: $(tail -1 "$log")"
+echo "$(ls "$out" | grep -c jpg) pictures"
+grep -E "^(voices|mix|problem)" "$log" | sort -u | head -20
+grep "^frames" "$log" | sed 's/[^0-9 ]//g' | awk '{n++; s+=$1; if (min == "" || $1 < min) min = $1} END {if (n) printf "frames: %.0f a second on average, %d at worst\n", s / n, min}'
 xcrun simctl terminate "$device" "$id" > /dev/null 2>&1
 exit 0

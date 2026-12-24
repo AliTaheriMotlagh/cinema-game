@@ -47,7 +47,7 @@ tour() { # phase, products folder, how long, device names
     Tools/tour.sh "$id" "build/Build/Products/$products/RollCredits.app" "$out/$phase" "$length" 2>&1 | tee -a "$out/summary.txt" | tee "$out/$phase.txt"
     xcrun simctl shutdown "$id"
     find "$HOME/Library/Logs/DiagnosticReports" -name "RollCredits*" -newer "$out/summary.txt" -exec cp {} "$out/$phase/" \; 2> /dev/null
-    grep -q "CRASHED\|did not launch" "$out/$phase.txt" && return 1 || return 0
+    grep -q "CRASHED\|did not launch\|went quiet" "$out/$phase.txt" && return 1 || return 0
 }
 play() { # phase, device names
     local phase=$1; shift

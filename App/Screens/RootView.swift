@@ -26,7 +26,7 @@ struct RootView: View {
         case nil: TitleScreen()
         case .career: CareerScreen()
         case let .role(id): RoleScreen(role: .named(id))
-        case let .lesson(id): if let lesson = Lesson.named(id) { LessonScreen(lesson: lesson) }
+        case let .lesson(id): if let lesson = Lesson.named(id) { LessonScreen(lesson: lesson, isBriefed: game.skipsBriefs) }
         case .films: FilmsScreen()
         case let .film(id): if game.film(id) != nil { FilmScreen(id: id) }
         case let .job(id, job): if let film = game.film(id) { JobScreen(film: film, job: job) }
@@ -38,6 +38,10 @@ struct RootView: View {
     /// Lets tests and screenshots start on any screen. See LaunchPlan.
     private func openRequestedScreen() {
         let plan = LaunchPlan.current
+        if plan.tours {
+            Task { await Tour.run(game, isFull: plan.toursFully) }
+            return
+        }
         guard plan.goesSomewhere else { return }
         game.setName("Ada Reel")
         if let id = plan.lesson, let lesson = Lesson.named(id) {

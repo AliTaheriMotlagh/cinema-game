@@ -10,9 +10,10 @@ import StudioCore
 ///     -openFilms           the list of films
 ///     -openFilm STORY      a new film, with -openJob JOB or -openPremiere to go on from there
 ///     -draftExport         exports small and fast
+///     -tour                walks through every kind of screen, and -fullTour through every lesson too
 ///     -log                 prints the frame rate, the recorded voices and the loudness of mixes
 struct LaunchPlan {
-    var startsFresh = false, opensCareer = false, opensFilms = false, opensPremiere = false, skipsBrief = false, exportsDraft = false, logs = false
+    var startsFresh = false, opensCareer = false, opensFilms = false, opensPremiere = false, skipsBrief = false, exportsDraft = false, logs = false, tours = false, toursFully = false
     var role: String?, lesson: String?, film: String?
     var job: FilmProject.Job?
 
@@ -26,7 +27,9 @@ struct LaunchPlan {
         opensPremiere = arguments.contains("-openPremiere")
         skipsBrief = arguments.contains("-walkOn")
         exportsDraft = arguments.contains("-draftExport")
-        logs = arguments.contains("-log")
+        toursFully = arguments.contains("-fullTour")
+        tours = toursFully || arguments.contains("-tour")
+        logs = tours || arguments.contains("-log")
         role = value("-openRole")
         lesson = value("-openLesson")
         film = value("-openFilm")
