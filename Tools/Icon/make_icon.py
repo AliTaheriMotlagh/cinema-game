@@ -137,4 +137,4 @@ if __name__ == "__main__":
     colour("LaunchBlack", 0.035, 0.035, 0.04)
     app_icon()
     television()
-    stack(ROOT / "VisionIcon", [(1024, 1024, 1)], "vision", "vision")
+    stack(ROOT / "VisionIcon", [(512, 512, 2)], "vision", "vision")

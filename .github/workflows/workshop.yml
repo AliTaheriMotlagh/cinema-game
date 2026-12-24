@@ -10,41 +10,22 @@ on:
         default: xcode-27
       phases:
         description: What to do, in order
-        default: ios package mac tv vision tour-small tour-pad play-small
+        default: ios tour-small mac tv vision package play-small tour-pad
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   workshop:
     name: Build, test and play (${{ inputs.image }})
     runs-on: ${{ inputs.image }}
-    timeout-minutes: 170
+    timeout-minutes: 175
     env:
       PHASES: ${{ inputs.phases }}
+      GITHUB_TOKEN: ${{ github.token }}
       HOMEBREW_NO_AUTO_UPDATE: 1
       HOMEBREW_NO_INSTALL_CLEANUP: 1
     steps:
       - uses: actions/checkout@v5
       - run: Tools/ci/prepare.sh
-      - run: Tools/ci/round.sh 1
-      - { uses: actions/upload-artifact@v4, if: always(), with: { name: round-1, path: out/round-1, if-no-files-found: ignore, retention-days: 5 } }
-      - run: Tools/ci/round.sh 2
-      - { uses: actions/upload-artifact@v4, if: always(), with: { name: round-2, path: out/round-2, if-no-files-found: ignore, retention-days: 5 } }
-      - run: Tools/ci/round.sh 3
-      - { uses: actions/upload-artifact@v4, if: always(), with: { name: round-3, path: out/round-3, if-no-files-found: ignore, retention-days: 5 } }
-      - run: Tools/ci/round.sh 4
-      - { uses: actions/upload-artifact@v4, if: always(), with: { name: round-4, path: out/round-4, if-no-files-found: ignore, retention-days: 5 } }
-      - run: Tools/ci/round.sh 5
-      - { uses: actions/upload-artifact@v4, if: always(), with: { name: round-5, path: out/round-5, if-no-files-found: ignore, retention-days: 5 } }
-      - run: Tools/ci/round.sh 6
-      - { uses: actions/upload-artifact@v4, if: always(), with: { name: round-6, path: out/round-6, if-no-files-found: ignore, retention-days: 5 } }
-      - run: Tools/ci/round.sh 7
-      - { uses: actions/upload-artifact@v4, if: always(), with: { name: round-7, path: out/round-7, if-no-files-found: ignore, retention-days: 5 } }
-      - run: Tools/ci/round.sh 8
-      - { uses: actions/upload-artifact@v4, if: always(), with: { name: round-8, path: out/round-8, if-no-files-found: ignore, retention-days: 5 } }
-      - run: Tools/ci/round.sh 9
-      - { uses: actions/upload-artifact@v4, if: always(), with: { name: round-9, path: out/round-9, if-no-files-found: ignore, retention-days: 5 } }
-      - run: Tools/ci/round.sh 10
-      - { uses: actions/upload-artifact@v4, if: always(), with: { name: round-10, path: out/round-10, if-no-files-found: ignore, retention-days: 5 } }
-      - run: Tools/ci/round.sh verdict
+      - run: Tools/ci/round.sh

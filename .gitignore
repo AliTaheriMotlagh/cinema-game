@@ -145,3 +145,6 @@ coverage/
 *.zip
 *.tar
 *.gz
+
+# What Tools/ci leaves behind
+results/

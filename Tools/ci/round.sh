@@ -1,25 +1,24 @@
 #!/bin/bash
-# One round: takes the newest code from main and does every phase that has not passed yet. See workshop.yml.
-round=$1 state=out/state
-if [ "$round" = verdict ]; then
-    for phase in $PHASES; do [ -f "$state/$phase" ] && echo "✓ $phase" || { echo "✗ $phase"; missing=1; }; done
-    exit ${missing:-0}
-fi
-left=$(for phase in $PHASES; do [ -f "$state/$phase" ] || echo "$phase"; done)
-[ -z "$left" ] && { echo "Everything passed."; exit 0; }
-[ -f "$state/stop" ] && exit 0
-out=out/round-$round; mkdir -p "$out"
+# Works through the phases on one Mac. Each round takes the newest code from main and does every phase that has not
+# passed yet. After a failure it waits for a new commit. Logs and pictures go to the branch workshop-results.
+state=out/state
+run=${GITHUB_RUN_ID:-local}
 
-# After a failure only a new commit can help.
-if [ "$round" != 1 ]; then
-    before=$(git rev-parse HEAD)
-    for _ in $(seq 1 60); do
-        git fetch -q origin main && [ "$(git rev-parse FETCH_HEAD)" != "$before" ] && break
-        sleep 10
-    done
-    if [ "$(git rev-parse FETCH_HEAD)" = "$before" ]; then echo "No new code came."; touch "$state/stop"; exit 0; fi
-    git reset -q --hard FETCH_HEAD
-fi
+unfinished() { for phase in $PHASES; do [ -f "$state/$phase" ] || echo "$phase"; done; }
+
+publish() { # folder: what somebody has to look at
+    [ -n "${GITHUB_TOKEN:-}" ] || return 0
+    if [ ! -d results/.git ]; then
+        local url="https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY.git"
+        git clone -q --depth 1 --single-branch --branch workshop-results "$url" results 2> /dev/null || { git init -q -b workshop-results results && git -C results remote add origin "$url"; }
+        git -C results config user.name "workshop"; git -C results config user.email "workshop@users.noreply.github.com"
+    fi
+    mkdir -p "results/$run"; cp -R "$1" "results/$run/"
+    find results -name "*.log" -size +900k -exec sh -c 'tail -c 300000 "$1" > "$1.t" && mv "$1.t" "$1"' _ {} \;
+    git -C results add -A && git -C results commit -qm "$run $(basename "$1") [skip ci]" && git -C results push -q origin workshop-results || echo "The results could not be published."
+}
+
+work() {
 git log -1 --format='%h %s' | tee "$out/summary.txt"
 xcodegen generate --quiet
 
@@ -63,6 +62,7 @@ play() { # phase, device names
 }
 
 for phase in $left; do
+    [ "$phase" = "$(echo $left | cut -d' ' -f1)" ] || publish "$out"
     began=$SECONDS
     case $phase in
     ios)
@@ -84,4 +84,27 @@ for phase in $left; do
     play-pad) play play-pad "iPad Pro 11" "iPad Pro" && passed "$phase" || failed "$phase";;
     esac
 done
-exit 0
+}
+
+ROUND=${ROUND:-1}
+round=$ROUND out=out/round-$ROUND
+left=$(unfinished)
+mkdir -p "$out"
+work
+publish "$out"
+
+# One more round when new code comes. "[again tour-small mac]" in a commit message repeats phases that had passed, and
+# "[enough]" sends the Mac home.
+before=$(git rev-parse HEAD)
+for _ in $(seq 1 60); do
+    git fetch -q origin main && [ "$(git rev-parse FETCH_HEAD)" != "$before" ] && break
+    sleep 10
+done
+news=$(git log --format=%B "$before..FETCH_HEAD" 2> /dev/null)
+if [ "$(git rev-parse FETCH_HEAD)" != "$before" ] && [[ $news != *"[enough]"* ]] && [ "$ROUND" -lt 30 ]; then
+    git reset -q --hard FETCH_HEAD
+    for phase in $(echo "$news" | sed -n 's/.*\[again \([^]]*\)\].*/\1/p'); do rm -f "$state/$phase"; [[ " $PHASES " == *" $phase "* ]] || PHASES="$PHASES $phase"; done
+    exec env ROUND=$((ROUND + 1)) PHASES="$PHASES" "$0"
+fi
+for phase in $PHASES; do [ -f "$state/$phase" ] && echo "✓ $phase" || { echo "✗ $phase"; missing=1; }; done
+exit ${missing:-0}
