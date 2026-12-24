@@ -1,14 +1,14 @@
- 1010  21856   0.1   04:32 /opt/hca/hosted-compute-agent
-  380  20512   0.1   05:25 /usr/libexec/trustd
-  222  33072   0.1   05:29 /usr/libexec/nsurlsessiond
- 7494   1488   0.0   00:00 head
- 7493   1472   0.0   00:00 sort
- 7492   1824   0.0   00:00 ps
+ 1014  42800   0.5   08:44 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd4088417074
+15528   1280   0.0   00:00 head
+15527   1296   0.0   00:00 sort
+15526   1872   0.0   00:00 ps
+12789  10384   0.0   01:25 /usr/libexec/DataDetectorsSourceAccess
+12500  17712   0.0   01:35 /System/Library/PrivateFrameworks/AMPLibrary.framework/Versions/A/Support/AMPArtworkAgent
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                    14904.
-Pages active:                                 162466.
-Pages inactive:                               162183.
-Pages speculative:                              1025.
+Pages free:                                     9522.
+Pages active:                                 164875.
+Pages inactive:                               164589.
+Pages speculative:                              1697.
 Pages throttled:                                   0.
-Pages wired down:                              86436.
-Pages purgeable:                                5001.
+Pages wired down:                              86125.
+Pages purgeable:                                4325.
