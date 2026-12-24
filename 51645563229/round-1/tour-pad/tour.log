@@ -1,0 +1,75 @@
+frames 0 a second, slowest twentieth 5059 ms
+shoot 00-welcome
+frames 41 a second, slowest twentieth 50 ms
+frames 34 a second, slowest twentieth 53 ms
+shoot 01-title
+frames 42 a second, slowest twentieth 50 ms
+shoot 02-crew
+shoot 03-role
+frames 1 a second, slowest twentieth 7102 ms
+frames 21 a second, slowest twentieth 118 ms
+shoot 04-brief
+frames 38 a second, slowest twentieth 67 ms
+frames 40 a second, slowest twentieth 50 ms
+shoot lesson-op.closeup
+frames 33 a second, slowest twentieth 96 ms
+frames 1 a second, slowest twentieth 2829 ms
+shoot lesson-dp.nd
+frames 8 a second, slowest twentieth 220 ms
+shoot lesson-gf.three
+frames 20 a second, slowest twentieth 131 ms
+shoot lesson-pd.palette
+frames 12 a second, slowest twentieth 149 ms
+shoot lesson-vx.key
+frames 34 a second, slowest twentieth 84 ms
+frames 4 a second, slowest twentieth 2406 ms
+shoot lesson-cl.balance
+frames 10 a second, slowest twentieth 132 ms
+shoot lesson-di.block
+frames 23 a second, slowest twentieth 83 ms
+frames 19 a second, slowest twentieth 477 ms
+frames 49 a second, slowest twentieth 43 ms
+frames 38 a second, slowest twentieth 49 ms
+frames 55 a second, slowest twentieth 33 ms
+shoot lesson-op.pan
+frames 20 a second, slowest twentieth 139 ms
+frames 36 a second, slowest twentieth 43 ms
+frames 44 a second, slowest twentieth 50 ms
+frames 44 a second, slowest twentieth 46 ms
+frames 25 a second, slowest twentieth 66 ms
+shoot lesson-fp.rack
+frames 27 a second, slowest twentieth 72 ms
+frames 31 a second, slowest twentieth 83 ms
+frames 48 a second, slowest twentieth 36 ms
+voices reel2: 0 lines,  seconds, 0 with word times
+frames 15 a second, slowest twentieth 38 ms
+shoot lesson-so.boom
+frames 46 a second, slowest twentieth 44 ms
+frames 53 a second, slowest twentieth 31 ms
+frames 53 a second, slowest twentieth 24 ms
+frames 54 a second, slowest twentieth 24 ms
+frames 53 a second, slowest twentieth 24 ms
+shoot lesson-op.zolly
+frames 52 a second, slowest twentieth 33 ms
+frames 30 a second, slowest twentieth 48 ms
+frames 49 a second, slowest twentieth 43 ms
+frames 32 a second, slowest twentieth 66 ms
+frames 37 a second, slowest twentieth 50 ms
+frames 42 a second, slowest twentieth 48 ms
+shoot lesson-gr.dolly
+frames 44 a second, slowest twentieth 41 ms
+frames 47 a second, slowest twentieth 46 ms
+frames 47 a second, slowest twentieth 41 ms
+frames 36 a second, slowest twentieth 100 ms
+frames 27 a second, slowest twentieth 67 ms
+shoot lesson-ac.clap
+voices reel1: 0 lines,  seconds, 0 with word times
+frames 8 a second, slowest twentieth 74 ms
+mix 18 s, -19.7 LUFS, peak -1.0 dB, voices over music 0.0 dB
+frames 1 a second, slowest twentieth 1579 ms
+frames 28 a second, slowest twentieth 67 ms
+voices inventory1: 0 lines,  seconds, 0 with word times
+frames 1 a second, slowest twentieth 2275 ms
+shoot lesson-fo.steps
+shoot lesson-ad.day
+voices reel1: 0 lines,  seconds, 0 with word times

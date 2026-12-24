@@ -1,0 +1,10 @@
+com.rollcredits.game: 17872
+Tools/tour.sh: line 31: 17896 Killed: 9               xcrun simctl spawn "$device" launchctl list 2> /dev/null
+     17898                       | grep -q "$id"
+The game CRASHED after: shoot lesson-fo.steps
+0 pictures
+mix 18 s, -19.7 LUFS, peak -1.0 dB, voices over music 0.0 dB
+voices inventory1: 0 lines,  seconds, 0 with word times
+voices reel1: 0 lines,  seconds, 0 with word times
+voices reel2: 0 lines,  seconds, 0 with word times
+frames: 31 a second on average, 0 at worst
