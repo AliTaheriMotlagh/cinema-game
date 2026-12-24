@@ -1,0 +1,2 @@
+9f15101 A simulator that hangs does not hold up the Mac [skip ci]
+PASS vision (111 s)
