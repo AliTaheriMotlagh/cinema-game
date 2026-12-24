@@ -48,7 +48,7 @@ public struct Progress: Codable, Hashable, Sendable {
 public extension Curriculum {
     /// A good order to learn in: see first, then light, then tell, then finish.
     static let path: [Lesson] = {
-        let order = ["operator", "focus", "dp", "gaffer", "grip", "actor", "director", "writer", "clapper", "sound", "foley", "editor", "colorist", "designer", "props", "costume", "makeup", "casting", "script", "locations", "ad", "producer", "sfx", "vfx", "stunts", "composer", "sounddesign", "dit", "marketing"]
+        let order = ["operator", "focus", "dp", "gaffer", "grip", "actor", "director", "story", "writer", "clapper", "sound", "foley", "editor", "archive", "colorist", "designer", "props", "costume", "makeup", "casting", "script", "locations", "ad", "producer", "sfx", "vfx", "stunts", "composer", "sounddesign", "dit", "marketing"]
         return order.flatMap { role in all.filter { $0.role == role } }
     }()
 }

@@ -134,6 +134,12 @@ for phase in $left; do
         mkdir -p "$out/shots"
         ( cd Packages/CinemaKit && swift build -c release --product stageshot && .build/release/stageshot takes "$OLDPWD/$out/shots" && .build/release/stageshot film "$OLDPWD/$out/shots" ) > "$out/shots.log" 2>&1 && passed shots || failed shots
         grep -E "error:|presence" "$out/shots.log" | tail -90 >> "$out/summary.txt";;
+    stills)
+        # Every stage lesson before and after its answer, and every picture that belongs to a question.
+        mkdir -p "$out/stills"
+        ( cd Packages/CinemaKit && swift build -c release --product stageshot && .build/release/stageshot lessons "$OLDPWD/$out/stills" && .build/release/stageshot stills "$OLDPWD/$out/stills" ) > "$out/stills.log" 2>&1 && ! grep -q "^FAIL" "$out/stills.log" && passed stills || failed stills
+        grep -E "error:|^FAIL|^ok " "$out/stills.log" >> "$out/summary.txt"
+        for f in "$out"/stills/*.png; do sips -s format jpeg -s formatOptions 82 "$f" --out "${f%.png}.jpg" > /dev/null 2>&1 && rm "$f"; done;;
     mac) build "macOS" "$out/mac.log" build && passed mac && git rev-parse HEAD > "$state/made-Release" || failed mac; problems "$out/mac.log" 60 | tee -a "$out/summary.txt";;
     tv) build "tvOS Simulator" "$out/tv.log" build && passed tv && git rev-parse HEAD > "$state/made-Release-appletvsimulator" || failed tv; problems "$out/tv.log" 60 | tee -a "$out/summary.txt";;
     devices)

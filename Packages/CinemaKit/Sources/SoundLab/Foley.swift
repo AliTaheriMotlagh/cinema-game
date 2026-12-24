@@ -79,6 +79,14 @@ public enum Foley {
         Audio(mono: sum([(ring(0.07, [(1900, 0.006, 0.3), (3100, 0.004, 0.2)]), 0), (burst(0.03, attack: 0.0004, decay: 0.004, seed: 5, filter: .highPass(2500), gain: 0.35), 0.028)]))
     }
 
+    /// A stills camera: the mirror goes up, and comes down again.
+    public static func shutter() -> Audio {
+        Audio(mono: sum([
+            (ring(0.05, [(620, 0.008, 0.35), (1480, 0.005, 0.25)]), 0), (burst(0.04, attack: 0.0004, decay: 0.006, seed: 8, filter: .bandPass(2700, q: 0.7), gain: 0.9), 0),
+            (ring(0.06, [(480, 0.01, 0.3), (1190, 0.006, 0.2)]), 0.085), (burst(0.05, attack: 0.0005, decay: 0.009, seed: 9, filter: .bandPass(1900, q: 0.7), gain: 0.7), 0.085),
+        ]).map { $0 * 0.7 })
+    }
+
     /// Wind machine: a gust that swells and dies.
     public static func gust(seconds: Double = 2.4, seed: UInt64 = 3) -> Audio {
         let n = Int(seconds * Audio.rate)
@@ -110,7 +118,8 @@ public enum Foley {
     public static func named(_ name: String, surface: Surface = .wood, seed: UInt64 = 1) -> Audio {
         switch name {
         case "clap": clap(seed: seed)
-        case "cut": cut()
+        case "cut", "hold": cut()
+        case "shutter": shutter()
         case "gust": gust(seed: seed)
         case "breath": breath()
         case "track": track()

@@ -100,13 +100,16 @@ extension Curriculum {
         let first = kind == "living" ? setup("living", livingTwo, hour: 10, camera: camera(4, wb: 5400, nd: 2, lens: 28), look: "meadow") : setup("office", office, haze: 0.4, camera: camera(2.8, lens: 28), look: "ember")
         var second = first
         change(&second.state)
-        return .init(question: question, pictures: [first, second], frame: all(lamp("key", "Key", "panel", 40, 30, 1.8, 0.2, kelvin: kind == "living" ? 5600 : 3400), frame(8, kind == "living" ? -8 : -14, lens: 25)),
+        let framed = all(lamp("key", "Key", "panel", 40, 30, 1.8, 0.2, kelvin: kind == "living" ? 5600 : 3400), frame(8, kind == "living" ? -8 : -14, lens: 25))
+        return .init(question: question, pictures: [.init(first, frame: framed), .init(second, frame: framed)],
                      options: options.enumerated().map { .init(title: $1, detail: "", isRight: $0 == right, why: $0 == right ? why : "Look again: that is the same in both.") })
     }
 
     static func casting(_ part: String, _ people: [String], right: String, why: String) -> SpotLesson.Round {
-        let pictures = people.map { id -> Setup in setup("stage", [("a", id, 0, 0.8, 0)], haze: 0, camera: camera(2.8, wb: 4300, lens: 65, aspect: .academy), practicals: dark) }
-        return .init(question: part, pictures: pictures, frame: all(lamp("key", "Key", "softbox", 32, 24, 2, 0.2, kelvin: 4300), frame(2.8, 6, lens: 65)), options: people.map { id in
+        let pictures = people.map { id -> SpotLesson.Still in
+            .init(setup("stage", [("a", id, 0, 0.8, 0)], haze: 0, camera: camera(2.8, wb: 4300, lens: 65, aspect: .academy), practicals: dark), frame: all(lamp("key", "Key", "softbox", 32, 24, 2, 0.2, kelvin: 4300), frame(2.8, 6, lens: 65)))
+        }
+        return .init(question: part, pictures: pictures, options: people.map { id in
             let m = CastMember.named(id)
             return .init(title: m.name, detail: m.note, isRight: id == right, why: id == right ? why : "A fine actor, for a different part.")
         })

@@ -38,6 +38,7 @@ public struct Role: Identifiable, Hashable, Sendable {
     }
 
     public static let all: [Role] = [
+        Role("story", "Story", .story, credit: "Story by", "Keeps an idea alive until it is ready to be written."),
         Role("writer", "Screenwriter", .story, credit: "Written by", "Decides what happens, and what is never said out loud."),
         Role("producer", "Producer", .production, credit: "Produced by", "Turns not enough money into a film."),
         Role("locations", "Location Manager", .production, "Finds the place, then finds out what is wrong with it."),
@@ -65,6 +66,7 @@ public struct Role: Identifiable, Hashable, Sendable {
         Role("sfx", "Special Effects Supervisor", .effects, "Rain, smoke and fire, on cue."),
         Role("vfx", "VFX Compositor", .effects, credit: "Visual Effects", "Succeeds when no one knows the job was done."),
         Role("editor", "Editor", .post, credit: "Edited by", "Writes the film for the last time."),
+        Role("archive", "Archive Researcher", .post, credit: "Archive Research", "Makes a film out of pictures that already exist."),
         Role("colorist", "Colorist", .post, "Gives a hundred shots one mood."),
         Role("marketing", "Marketing & Distribution", .post, "Finds the people this film is for."),
     ]

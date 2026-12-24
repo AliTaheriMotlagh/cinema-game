@@ -44,6 +44,7 @@ struct CueStation: View {
                 button
             }
         }
+        .overlay { if cue.sound == "shutter" { Flash(count: taps.count) } }
         .overlay { if let verdict { VerdictFlash(text: verdict.text, isGood: verdict.isGood).id(verdict.id) } }
         .overlay { preparing }
         .task { await prepare() }
@@ -105,6 +106,8 @@ struct CueStation: View {
         case "breath": [.overB]
         case "track": [.closeB, .insert]
         case "clap": [.master]
+        case "hold": [.closeA, .closeB, .master]
+        case "shutter": [.closeA]
         default: [.master]
         }
     }
@@ -119,6 +122,12 @@ struct CueStation: View {
             guard let last, let lines = player?.film.scenes.first(where: { $0.scene == cue.scene })?.performance?.lines else { return take(.overB) }
             let answer = lines.first { $0.actor == "b" && $0.line.time > last.moment }?.line.time ?? .infinity
             return t < answer - 0.1 ? take(.closeA) : take(.overB)
+        case "hold":
+            // The silent face stays until the cut. Then we see the one who hears what comes next.
+            let hits = Scoring.hits(taps: taps, moments: moments, tolerance: cue.tolerance).hits
+            let done = hits.count { hit in hit.error.map { hit.moment + $0 <= t } ?? (hit.moment + cue.tolerance < t) }
+            return take([.closeB, .closeA, .closeB, .master][min(done, 3)])
+        case "shutter": return take(.closeA)
         case "track":
             // Every push adds its share of the way in.
             var pushed = 0.0
@@ -179,11 +188,37 @@ struct CueStation: View {
         }
     }
 
+    /// The frame a photographer would keep: the press closest to its moment.
+    private var best: CGImage? {
+        guard cue.sound == "shutter", let scene = player?.film.scenes.first(where: { $0.scene == cue.scene }) else { return nil }
+        let hit = Scoring.hits(taps: taps, moments: moments, tolerance: cue.tolerance).hits.filter { $0.error != nil }.min { abs($0.error ?? 9) < abs($1.error ?? 9) }
+        guard let hit, let error = hit.error else { return nil }
+        var setup = floor.setup
+        setup.camera = camera(at: hit.moment + error)
+        return floor.photograph(setup, performance: scene.performance, time: hit.moment + error, width: 960)
+    }
+
     private func wrap() {
         guard let player, player.isPlaying else { return }
         player.pause()
         job?.cancel()
-        finish(Take(score: Scoring.cues(taps: taps, moments: moments, tolerance: cue.tolerance), notes: Review.cues(taps: taps, moments: moments, tolerance: cue.tolerance), picture: nil))
+        let picture = best
+        finish(Take(score: Scoring.cues(taps: taps, moments: moments, tolerance: cue.tolerance), notes: Review.cues(taps: taps, moments: moments, tolerance: cue.tolerance), picture: picture))
+    }
+}
+
+/// The finder goes dark for the blink in which a picture is taken.
+private struct Flash: View {
+    var count: Int
+    @State private var isShut = false
+
+    var body: some View {
+        Color.black.opacity(isShut ? 0.9 : 0).ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true)
+            .onChange(of: count) { old, new in
+                guard new > old else { return }
+                isShut = true
+                withAnimation(.easeOut(duration: 0.16).delay(0.05)) { isShut = false }
+            }
     }
 }
 

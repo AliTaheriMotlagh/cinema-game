@@ -347,10 +347,10 @@ final class Stage {
     }
 
     /// A finished picture of a setup, off screen.
-    func photograph(_ setup: Setup, frame prepare: (@Sendable (inout Setup, People) -> Void)? = nil, performance: Performance? = nil, time: Double = 2, width: Int = 640, cut shape: Double? = nil) -> CGImage? {
+    func photograph(_ setup: Setup, frame prepare: (@Sendable (inout Setup, People) -> Void)? = nil, emotion: Emotion = .neutral, performance: Performance? = nil, time: Double = 2, width: Int = 640, cut shape: Double? = nil) -> CGImage? {
         guard let troupe = try? company.troupe(setup.state.actors.map(\.cast)) else { return nil }
         var setup = setup
-        let play = performance ?? .waiting(setup.state.actors, isFemale: { CastMember.named($0).isFemale })
+        let play = performance ?? .waiting(setup.state.actors, isFemale: { CastMember.named($0).isFemale }, emotion: emotion)
         let poses = troupe.poses(setup.state.actors, performance: play, time: time)
         var people: People = [:]
         for actor in setup.state.actors { if let p = poses[actor.id], let rig = troupe.rigs[actor.cast] { people[actor.id] = rig.landmarks(p) } }

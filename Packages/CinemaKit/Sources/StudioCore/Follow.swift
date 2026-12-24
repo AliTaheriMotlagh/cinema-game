@@ -140,6 +140,12 @@ public extension Performance {
         return (lines.last { $0.1 <= time } ?? lines.first)?.0
     }
 
+    /// Where nobody speaks for longer than it takes to draw a breath, the end of the scene included.
+    var silences: [ClosedRange<Double>] {
+        let lines = lines.map(\.line), ends = lines.map { $0.time + $0.duration }
+        return zip(ends, lines.dropFirst().map(\.time) + [duration]).filter { $1 - $0 > 0.55 }.map { $0 ... $1 }
+    }
+
     var lines: [(actor: String, line: ActorTrack.Line)] {
         tracks.flatMap { id, track in track.lines.map { (actor: id, line: $0) } }.sorted { $0.line.time < $1.line.time }
     }
@@ -147,10 +153,16 @@ public extension Performance {
 
 public extension CueLesson {
     /// The moments to hit, read from the performance itself.
-    func times(in performance: Performance, troupe: Troupe) -> [Double] {
-        switch moments {
-        case let .footsteps(id): performance.tracks[id].map(troupe.footsteps) ?? []
+    func times(in performance: Performance, troupe: Troupe) -> [Double] { moments.times(in: performance, footsteps: troupe.footsteps) }
+}
+
+public extension CueLesson.Moments {
+    func times(in performance: Performance, footsteps: (ActorTrack) -> [Double]) -> [Double] {
+        switch self {
+        case let .footsteps(id): performance.tracks[id].map(footsteps) ?? []
         case let .lines(id, lead): performance.lines.filter { $0.actor == id }.map { max(0.2, $0.line.time - lead) }
+        case let .hearing(id, lag): performance.lines.filter { $0.actor != id }.map { $0.line.time + $0.line.duration + lag }
+        case let .silences(lead): performance.silences.map { $0.upperBound < performance.duration ? max($0.lowerBound + 0.2, $0.upperBound - lead) : $0.lowerBound + 0.6 }
         case let .fixed(times): times
         }
     }

@@ -21,7 +21,8 @@ struct SpotStation: View {
     private var now: SpotLesson.Round { spot.rounds[round] }
     private var isAnswered: Bool { chosen.contains { now.options[$0].isRight } }
     private var isWide: Bool { size.width > size.height * 1.15 }
-    /// Two takes of one shot are laid over each other. Three faces are laid side by side.
+    /// One picture to study, or two takes laid over each other. With more, every answer has its own.
+    private var hasEvidence: Bool { (1 ... 2).contains(now.pictures.count) }
     private var isPair: Bool { now.pictures.count == 2 }
 
     var body: some View {
@@ -35,7 +36,7 @@ struct SpotStation: View {
             Group {
                 if now.pictures.isEmpty {
                     answers.frame(maxWidth: px(760)).frame(maxWidth: .infinity, maxHeight: .infinity)
-                } else if isPair, isWide {
+                } else if hasEvidence, isWide {
                     HStack(alignment: .top, spacing: px(14)) { evidence.remoteRegion(); answers.frame(width: size.width * 0.34).remoteRegion(fills: false) }
                 } else {
                     VStack(spacing: px(12)) { evidence; answers.remoteRegion() }
@@ -54,8 +55,11 @@ struct SpotStation: View {
 
     @ViewBuilder private var evidence: some View {
         let shown = pictures[round] ?? []
-        if shown.count < now.pictures.count {
+        if hasEvidence, shown.count < now.pictures.count {
             Working(text: "Developing the pictures").frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else if hasEvidence, !isPair {
+            Image(decorative: shown[0], scale: 1).resizable().scaledToFit().frame(maxWidth: .infinity, maxHeight: .infinity)
+                .accessibilityElement().accessibilityLabel("The picture").accessibilityAddTraits(.isImage)
         } else if isPair {
             VStack(spacing: px(8)) {
                 Image(decorative: shown[flipped ? 1 : 0], scale: 1).resizable().scaledToFit().overlay(alignment: .topLeading) {
@@ -72,15 +76,13 @@ struct SpotStation: View {
     private func flip() { flipped.toggle(); Haptics.click() }
 
     private func develop() async {
-        guard pictures[round] == nil, !now.pictures.isEmpty else { return }
-        var made: [CGImage] = []
-        for setup in now.pictures {
+        let round = round
+        for still in now.stills.dropFirst(pictures[round]?.count ?? 0) {
             // One at a time, so the screen can breathe between them.
             try? await Task.sleep(for: .milliseconds(30))
             if Task.isCancelled { return }
-            if let image = floor.photograph(setup, frame: now.frame, width: isPair ? 1120 : 720) { made.append(image) }
+            if let image = floor.photograph(still.setup, frame: still.frame, emotion: still.emotion, width: hasEvidence ? 1120 : 720) { pictures[round, default: []].append(image) }
         }
-        pictures[round] = made
     }
 
     // MARK: Answers
@@ -89,7 +91,10 @@ struct SpotStation: View {
         ScrollView {
             VStack(alignment: .leading, spacing: px(8)) {
                 if now.pictures.count > 2 {
-                    HStack(alignment: .top, spacing: px(10)) { ForEach(now.options.indices, id: \.self) { portrait($0) } }
+                    HStack(alignment: .top, spacing: px(10)) {
+                        if now.first != nil { opening }
+                        ForEach(now.options.indices, id: \.self) { portrait($0) }
+                    }
                 } else {
                     ForEach(now.options.indices, id: \.self) { row($0) }
                 }
@@ -103,7 +108,7 @@ struct SpotStation: View {
                 }
                 if isAnswered { ActionButton(title: round + 1 < spot.rounds.count ? "Next question" : "Hand in the notes", symbol: "arrow.right", action: advance).accessibilityIdentifier("advance") }
             }
-            .frame(maxWidth: .infinity, minHeight: isPair ? nil : size.height - px(90), alignment: .leading)
+            .frame(maxWidth: .infinity, minHeight: hasEvidence ? nil : size.height - px(90), alignment: .leading)
         }
         .scrollIndicators(.never).scrollBounceBehavior(.basedOnSize)
     }
@@ -127,18 +132,36 @@ struct SpotStation: View {
         .buttonStyle(Press()).disabled(isOut || isAnswered).accessibilityIdentifier("option.\(i)")
     }
 
+    /// The picture everything else is measured against, and the cut that follows it.
+    private var opening: some View {
+        VStack(alignment: .leading, spacing: px(6)) {
+            developed(pictures[round]?.first)
+            HStack(spacing: px(6)) {
+                Text(now.caption).font(.script(14)).foregroundStyle(Theme.lamp).fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+                Image(systemName: "arrow.right").font(.symbol(14, .bold)).foregroundStyle(Theme.lamp)
+            }
+        }
+        .padding(px(8)).overlay(RoundedRectangle(cornerRadius: px(6)).stroke(Theme.lamp.opacity(0.6)))
+        .accessibilityElement().accessibilityLabel(now.caption).accessibilityAddTraits(.isImage)
+    }
+
+    @ViewBuilder private func developed(_ image: CGImage?) -> some View {
+        if let image { Image(decorative: image, scale: 1).resizable().scaledToFit() } else { Rectangle().fill(.black).aspectRatio(1.37, contentMode: .fit).overlay(ProgressView().tint(.white)) }
+    }
+
     private func portrait(_ i: Int) -> some View {
-        let option = now.options[i], isOut = chosen.contains(i), shown = pictures[round] ?? []
+        let option = now.options[i], isOut = chosen.contains(i), shown = Array((pictures[round] ?? []).dropFirst(now.first == nil ? 0 : 1))
         return Button { choose(i) } label: {
             VStack(alignment: .leading, spacing: px(6)) {
-                if shown.indices.contains(i) { Image(decorative: shown[i], scale: 1).resizable().scaledToFit() } else { Rectangle().fill(.black).aspectRatio(1.37, contentMode: .fit).overlay(ProgressView().tint(.white)) }
-                Text(option.title).font(.label(17))
-                Text(option.detail).font(.script(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true).multilineTextAlignment(.leading)
+                developed(shown.indices.contains(i) ? shown[i] : nil)
+                Text(option.title).font(.label(17)).fixedSize(horizontal: false, vertical: true).multilineTextAlignment(.leading)
+                if !option.detail.isEmpty { Text(option.detail).font(.script(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true).multilineTextAlignment(.leading) }
             }
             .padding(px(8)).background(.white.opacity(isOut && option.isRight ? 0.18 : 0.07), in: .rect(cornerRadius: px(6)))
             .overlay(RoundedRectangle(cornerRadius: px(6)).stroke(isOut ? (option.isRight ? Theme.good : Theme.record) : Theme.line)).contentShape(.rect)
         }
-        .buttonStyle(Press()).disabled(isOut || isAnswered || !shown.indices.contains(i)).accessibilityLabel("\(option.title). \(option.detail)").accessibilityIdentifier("option.\(i)")
+        .buttonStyle(Press()).disabled(isOut || isAnswered || !shown.indices.contains(i)).accessibilityLabel(option.detail.isEmpty ? option.title : "\(option.title). \(option.detail)").accessibilityIdentifier("option.\(i)")
     }
 
     private func choose(_ i: Int) {

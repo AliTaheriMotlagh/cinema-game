@@ -48,6 +48,8 @@ public enum Metric: Hashable, Sendable {
     case eyeY(String)
     /// Camera height above (+) or below (−) an actor's eyes, in metres.
     case heightAboveEyes(String)
+    /// How far the camera stands off the line along which the first actor looks at the second, in degrees at the eyes.
+    case offEyeline(String, String)
     case tilt
     case roll
     case distance(String)
@@ -82,6 +84,8 @@ public enum Metric: Hashable, Sendable {
     case sizeRatio(String, Double)
     /// 1 when both eyes positions sit in frame.
     case inFrame(String)
+    /// 1 when an actor can only be imagined.
+    case offScreen(String)
     /// Rate of light flicker left in the picture with this mains frequency, 0…1.
     case flicker(mains: Double)
     /// Average brightness of the picture, in stops from middle grey.
@@ -127,6 +131,10 @@ public enum Metric: Hashable, Sendable {
         case let .eyeX(a): return r.framed(a).map(\.eyes.x)
         case let .eyeY(a): return r.framed(a).map(\.eyes.y)
         case let .heightAboveEyes(a): return r.people[a].map { Double(camera.position.y - $0.eyes.y) }
+        case let .offEyeline(a, b):
+            guard let p = r.people[a], let q = r.people[b] else { return nil }
+            func flat(_ v: SIMD3<Float>) -> SIMD2<Double> { SIMD2(Double(v.x), Double(v.z)) }
+            return Coverage.angleBetween(flat(camera.position), flat(q.eyes), subject: flat(p.eyes))
         case .tilt: return Double(camera.pitch) * 180 / .pi
         case .roll: return Double(camera.roll) * 180 / .pi
         case let .distance(a): return r.people[a].map { Double(simd_distance($0.eyes, camera.position)) }
@@ -169,6 +177,7 @@ public enum Metric: Hashable, Sendable {
             )
         case let .sizeRatio(a, heads): return r.framed(a).map { 1 / $0.headHeight / heads }
         case let .inFrame(a): return r.framed(a).map { $0.isFramed ? 1 : 0 } ?? 0
+        case let .offScreen(a): return r.framed(a).map { $0.isFramed ? 0 : 1 } ?? 1
         case let .flicker(mains):
             return Exposure.flicker(shutterAngle: camera.exposure.shutterAngle, frameRate: camera.exposure.frameRate, mains: mains, lampDepth: 0.9)
         case .pictureStops: return r.scope.map { PictureStatistics($0).averageStops }
@@ -243,7 +252,7 @@ public enum Metric: Hashable, Sendable {
         case .headroom, .leadRoom, .thirds, .eyeX, .eyeY, .haze, .wetness, .powder, .wardrobeSaturation, .paintBrightness, .flicker, .plateBlur, .spill,
              .pictureSaturation, .gradeContrast, .look: return String(format: "%.0f%%", v * 100)
         case .heightAboveEyes: return abs(v) < 0.05 ? "eye level" : String(format: "%.1f m %@", abs(v), v > 0 ? "above" : "below")
-        case .tilt, .roll, .keyAngle, .keyElevation, .keySize, .angleFrom, .hueDistance, .shutter: return f(0, "°")
+        case .tilt, .roll, .keyAngle, .keyElevation, .keySize, .angleFrom, .offEyeline, .hueDistance, .shutter: return f(0, "°")
         case .distance, .gap: return DistanceFormat.metres(v)
         case .focalLength: return f(0, " mm")
         case .tStop: return Exposure.name(ofStop: v)
@@ -257,7 +266,7 @@ public enum Metric: Hashable, Sendable {
         case .pictureWarmth: return abs(v) < 0.02 ? "neutral" : v > 0 ? "warm" : "cool"
         case .sameSide: return v > 0.5 ? "same side" : "crossed!"
         case .sizeRatio: return f(1, "×")
-        case .inFrame, .lensFamily, .support, .struck: return v > 0.5 ? "yes" : "no"
+        case .inFrame, .offScreen, .lensFamily, .support, .struck: return v > 0.5 ? "yes" : "no"
         case .clipped, .greenLeft: return f(1, "%")
         case .hour: return String(format: "%02d:%02d", Int(v), Int(v * 60) % 60)
         case .aspect: return f(2, ":1")

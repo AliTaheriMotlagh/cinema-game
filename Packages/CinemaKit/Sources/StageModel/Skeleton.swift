@@ -311,4 +311,21 @@ public struct Landmarks: Hashable, Sendable {
     public var facing: SIMD3<Float>
     public var leftHand: SIMD3<Float>
     public var rightHand: SIMD3<Float>
+
+    /// Somebody who stands straight, with both hands down.
+    public init(standing height: Float, at feet: SIMD3<Float>, facing: SIMD3<Float>) {
+        func up(_ share: Float, _ out: Float = 0) -> SIMD3<Float> { feet + SIMD3(0, height * share, 0) + facing * out }
+        let side = SIMD3(facing.z, 0, -facing.x) * height * 0.14
+        self.init(
+            headTop: up(1), eyes: up(0.935, 0.08), chin: up(0.87, 0.07), mouth: up(0.895, 0.09), nose: up(0.915, 0.11), chest: up(0.72), hips: up(0.53), feet: feet, facing: facing,
+            leftHand: up(0.42) + side, rightHand: up(0.42) - side
+        )
+    }
+
+    init(
+        headTop: SIMD3<Float>, eyes: SIMD3<Float>, chin: SIMD3<Float>, mouth: SIMD3<Float>, nose: SIMD3<Float>, chest: SIMD3<Float>, hips: SIMD3<Float>, feet: SIMD3<Float>, facing: SIMD3<Float>,
+        leftHand: SIMD3<Float>, rightHand: SIMD3<Float>
+    ) {
+        (self.headTop, self.eyes, self.chin, self.mouth, self.nose, self.chest, self.hips, self.feet, self.facing, self.leftHand, self.rightHand) = (headTop, eyes, chin, mouth, nose, chest, hips, feet, facing, leftHand, rightHand)
+    }
 }

@@ -30,6 +30,10 @@ public struct CueLesson: Sendable {
         case footsteps(String)
         /// Starts of an actor's lines, `lead` seconds early.
         case lines(String, lead: Double)
+        /// `lag` seconds after somebody has finished saying something to this actor.
+        case hearing(String, lag: Double)
+        /// The end of every silence, `lead` seconds before the next word, and a breath after the last one.
+        case silences(lead: Double)
         case fixed([Double])
     }
 
@@ -197,12 +201,30 @@ public struct SpotLesson: Sendable {
         public var why: String
     }
 
+    /// A picture the stage can photograph, framed and lit once the actors stand on their marks.
+    public struct Still: Sendable {
+        public var setup: Setup
+        public var emotion: Emotion
+        public var frame: @Sendable (inout Setup, People) -> Void
+
+        public init(_ setup: Setup, _ emotion: Emotion = .neutral, frame: @escaping @Sendable (inout Setup, People) -> Void = { _, _ in }) {
+            self.setup = setup
+            self.emotion = emotion
+            self.frame = frame
+        }
+    }
+
     public struct Round: Sendable {
         public var question: String
-        /// One or two pictures to study, as setups the stage can photograph.
-        public var pictures: [Setup]
-        public var frame: (@Sendable (inout Setup, People) -> Void)?
+        /// A picture that comes before the others, with its caption.
+        public var first: Still?
+        public var caption = ""
+        /// One picture to study, two takes to compare, or one for every option.
+        public var pictures: [Still]
         public var options: [Option]
+
+        /// Every picture of the round, in the order they are looked at.
+        public var stills: [Still] { (first.map { [$0] } ?? []) + pictures }
     }
 
     public var rounds: [Round]

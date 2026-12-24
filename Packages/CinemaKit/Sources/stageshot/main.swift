@@ -39,6 +39,29 @@ if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "lessons" {
     exit(0)
 }
 
+// stageshot stills FOLDER [ID...]: develops every picture that belongs to a question, and the instants a photographer waits for.
+if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "stills" {
+    let folder = CommandLine.arguments[2], wanted = Set(CommandLine.arguments.dropFirst(3))
+    let bench = try StageBench(quality: .fine)
+    for lesson in Curriculum.all where wanted.isEmpty || wanted.contains(lesson.id) {
+        switch lesson.activity {
+        case let .spot(spot):
+            for (r, round) in spot.rounds.enumerated() {
+                for (i, still) in round.stills.enumerated() { try write(bench.photograph(still, width: 640), to: "\(folder)/\(lesson.id)_\(r + 1)\(i + (round.first == nil ? 1 : 0)).png") }
+            }
+        case let .cue(cue) where ["hold", "shutter"].contains(cue.sound):
+            for angle in cue.sound == "hold" ? [AutoCrew.Angle.closeA, .closeB] : [.closeA] {
+                for moment in try bench.moments(cue, from: angle, width: 640) {
+                    print(lesson.id, String(format: "%.2f s", moment.time))
+                    try write(moment.image, to: "\(folder)/\(lesson.id)_\(angle.rawValue)_\(String(format: "%04.1f", moment.time)).png")
+                }
+            }
+        default: continue
+        }
+    }
+    exit(0)
+}
+
 // stageshot takes FOLDER [ID...]: plays the lessons that need a steady hand and photographs every second, and the walk
 // that needs feet on every footfall.
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "takes" {

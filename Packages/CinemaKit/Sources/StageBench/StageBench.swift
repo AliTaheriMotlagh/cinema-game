@@ -35,8 +35,8 @@ public final class StageBench {
         return made
     }
 
-    public func poses(_ actors: [ActorState], performance: Performance? = nil, time: Double = 2) throws -> [String: BodyPose] {
-        let play = performance ?? .waiting(actors, isFemale: { CastMember.named($0).isFemale })
+    public func poses(_ actors: [ActorState], emotion: Emotion = .neutral, performance: Performance? = nil, time: Double = 2) throws -> [String: BodyPose] {
+        let play = performance ?? .waiting(actors, isFemale: { CastMember.named($0).isFemale }, emotion: emotion)
         return try troupe(actors.map(\.cast)).poses(actors, performance: play, time: time)
     }
 
@@ -82,6 +82,14 @@ public final class StageBench {
         return try renderer.still(frame, width: width, height: height, samples: samples)
     }
 
+    /// A picture that belongs to a question.
+    public func photograph(_ still: SpotLesson.Still, width: Int = 480) throws -> CGImage {
+        var setup = still.setup
+        let poses = try poses(setup.state.actors, emotion: still.emotion), people = try people(setup.state.actors, poses: poses)
+        still.frame(&setup, people)
+        return try photograph(setup, people: people, poses: poses, width: width, hidesGear: true)
+    }
+
     /// Meters on the real set.
     public func meter(_ setup: Setup, _ poses: [String: BodyPose], _ people: People) -> [String: MeterResult] {
         _ = try? photograph(setup, people: people, poses: poses, width: 192)
@@ -121,6 +129,18 @@ public final class StageBench {
             var camera = shot.take.camera(at: t)
             if let person = people[id] { Operator.watchFeet(&camera, of: person) }
             return try moment(t, work.state, camera, poses, people, of: id, at: people[id].map { ($0.feet + $0.hips) / 2 }, width: width)
+        }
+    }
+
+    /// What the player sees at every moment of a timed lesson, from the camera that belongs there.
+    public func moments(_ cue: CueLesson, from angle: AutoCrew.Angle, width: Int = 480) throws -> [(time: Double, image: CGImage)] {
+        let (call, work, play, _) = try lit(cue.scene, dress: cue.dress)
+        let shot = AutoCrew.shoot(angle, state: work.state, performance: play, manifest: call.manifest) { call.people(work.state, play, at: $0) }
+        return try cue.times(in: play, troupe: call.troupe).map { t in
+            let poses = call.poses(work.state, play, at: t)
+            var setup = Setup(state: work.state)
+            setup.camera = shot.take.camera(at: t)
+            return try (t, photograph(setup, people: call.people(work.state, poses), poses: poses, time: t, width: width, hidesGear: true))
         }
     }
 

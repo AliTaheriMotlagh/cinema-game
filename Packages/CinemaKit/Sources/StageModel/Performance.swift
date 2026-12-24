@@ -259,14 +259,14 @@ public struct Performance: Codable, Hashable, Sendable {
         self.tracks = tracks
     }
 
-    /// Actors standing at their marks with nothing to say.
-    public static func waiting(_ actors: [ActorState], isFemale: (String) -> Bool, duration: Double = 60) -> Performance {
+    /// Actors standing at their marks with nothing to say. What they feel shows in the face and in the way they stand.
+    public static func waiting(_ actors: [ActorState], isFemale: (String) -> Bool, emotion: Emotion = .neutral, duration: Double = 60) -> Performance {
         var tracks: [String: ActorTrack] = [:]
         for (i, actor) in actors.enumerated() {
             var track = ActorTrack(start: actor.position, facing: actor.facing, posture: actor.posture, isFemale: isFemale(actor.cast))
-            track.moods = [.init(time: 0, emotion: .neutral, strength: 1)]
+            track.moods = [.init(time: 0, emotion: emotion, strength: 1)]
             let activity: ActorTrack.Activity = actor.posture == .sit ? .sit : .idle
-            track.clips = [.init(time: 0, clip: Emotion.neutral.clip(activity, female: track.isFemale, variant: i), offset: Double(i) * 3.1)]
+            track.clips = [.init(time: 0, clip: emotion.clip(activity, female: track.isFemale, variant: i), offset: Double(i) * 3.1)]
             if actors.count > 1 {
                 track.gazes = [.init(time: 0, target: .actor(actors[(i + 1) % actors.count].id))]
             } else {

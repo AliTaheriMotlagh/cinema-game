@@ -223,7 +223,9 @@ struct MixPicture: View {
             case "st.fall": jump(context, size)
             case "pr.budget", "mk.release": purse(context, size)
             case "so.level": level(context, size)
-            case "cm.score": Self.score(ScoreSettings(tempo: values[0], minor: values[1], tension: values[2], density: values[3], seed: 2), context, size)
+            case "wr.secret": secret(context, size)
+            case "ac.small": nod(context, size)
+            case "cm.score", "cm.against": Self.score(ScoreSettings(tempo: values[0], minor: values[1], tension: values[2], density: values[3], seed: 2), context, size)
             default: meters(context, size)
             }
         }
@@ -286,6 +288,53 @@ struct MixPicture: View {
         }
         context.draw(Text("whisper").font(.label(12)).foregroundStyle(Theme.dim), at: CGPoint(x: size.width * 0.3, y: size.height - px(8)))
         context.draw(Text("shout").font(.label(12)).foregroundStyle(Theme.dim), at: CGPoint(x: size.width * 0.8, y: size.height - px(8)))
+    }
+
+    /// The film as one line for each head: grey until they know, bright from then on. We sit in the first row.
+    private func secret(_ context: GraphicsContext, _ size: CGSize) {
+        let names = ["We", "Vera", "Harlan admits it"], minutes = controls[0].range.upperBound, left = px(8), width = size.width - left * 2
+        let row = (size.height - px(20)) / 3, tall = min(row * 0.46, px(34))
+        func x(_ minute: Double) -> CGFloat { left + width * minute / minutes }
+        // Between our knowing and hers lies the suspense.
+        if values[1] > values[0] {
+            let box = CGRect(x: x(values[0]), y: 0, width: x(values[1]) - x(values[0]), height: row * 2)
+            context.fill(Path(box), with: .color((readings[1].isMet ? Theme.good : Theme.lamp).opacity(0.16)))
+            if box.width > px(96) { context.draw(Text("suspense").font(.label(13)).foregroundStyle(readings[1].isMet ? Theme.good : Theme.lamp), at: CGPoint(x: box.midX, y: row)) }
+        }
+        for (i, name) in names.enumerated() {
+            let y = row * (CGFloat(i) + 0.62) - tall / 2, bar = CGRect(x: left, y: y, width: width, height: tall)
+            context.fill(Path(roundedRect: bar, cornerRadius: 3), with: .color(.white.opacity(0.1)))
+            let known = CGRect(x: x(values[i]), y: y, width: max(left + width - x(values[i]), 2), height: tall)
+            context.fill(Path(roundedRect: known, cornerRadius: 3), with: .color(Self.inks[i]))
+            context.draw(Text(name).font(.label(12)).foregroundStyle(.white.opacity(0.8)), at: CGPoint(x: left, y: y - px(8)), anchor: .leading)
+        }
+        for m in stride(from: 0, through: Int(minutes), by: 2) {
+            context.draw(Text("\(m) min").font(.gear(12)).foregroundStyle(.white.opacity(0.45)), at: CGPoint(x: min(max(x(Double(m)), px(18)), size.width - px(22)), y: size.height - px(7)))
+        }
+    }
+
+    /// His face as the lens sees it, at the top of the nod and at the bottom.
+    private func nod(_ context: GraphicsContext, _ size: CGSize) {
+        let tall = size.height, wide = min(size.width, tall * 1.85), frame = CGRect(x: (size.width - wide) / 2, y: 0, width: wide, height: tall)
+        let face = tall * min(readings[0].value / 100, 1.6), travel = tall * readings[1].value / 100
+        var inside = context
+        inside.clip(to: Path(frame))
+        inside.fill(Path(frame), with: .linearGradient(Gradient(colors: [Color(white: 0.16), Color(white: 0.07)]), startPoint: .zero, endPoint: CGPoint(x: 0, y: tall)))
+        for (shift, strength) in [(travel, 0.28), (0, 1.0)] {
+            let middle = CGPoint(x: frame.midX, y: tall * 0.45 + shift), w = face * 0.74
+            let skin = Color(red: 0.86, green: 0.68, blue: 0.56).opacity(strength)
+            inside.fill(Path(roundedRect: CGRect(x: middle.x - face * 1.02, y: tall * 0.45 + face * 0.62, width: face * 2.04, height: tall * 2), cornerRadius: face * 0.42), with: .color(Color(red: 0.2, green: 0.22, blue: 0.26).opacity(strength)))
+            inside.fill(Path(CGRect(x: middle.x - face * 0.17, y: middle.y + face * 0.3, width: face * 0.34, height: face * 0.42)), with: .color(skin))
+            inside.fill(Path(ellipseIn: CGRect(x: middle.x - w / 2, y: middle.y - face / 2, width: w, height: face)), with: .color(skin))
+            for side in [-1.0, 1] {
+                inside.fill(Path(ellipseIn: CGRect(x: middle.x + side * w * 0.21 - face * 0.045, y: middle.y - face * 0.07, width: face * 0.09, height: face * 0.055)), with: .color(Theme.black.opacity(strength)))
+            }
+            inside.stroke(Path { $0.move(to: CGPoint(x: middle.x - w * 0.15, y: middle.y + face * 0.24)); $0.addLine(to: CGPoint(x: middle.x + w * 0.15, y: middle.y + face * 0.24)) }, with: .color(Theme.black.opacity(0.7 * strength)), lineWidth: max(1, face * 0.018))
+        }
+        context.stroke(Path(frame.insetBy(dx: 1, dy: 1)), with: .color(.white.opacity(0.5)), lineWidth: px(1.5))
+        // The travel of the chin, as the focus puller would mark it.
+        let chin = tall * 0.45 + face / 2, edge = frame.maxX - px(16), colour = readings[1].isMet ? Theme.good : Theme.lamp
+        context.stroke(Path { $0.move(to: CGPoint(x: edge - px(8), y: chin)); $0.addLine(to: CGPoint(x: edge + px(8), y: chin)); $0.move(to: CGPoint(x: edge - px(8), y: chin + travel)); $0.addLine(to: CGPoint(x: edge + px(8), y: chin + travel)); $0.move(to: CGPoint(x: edge, y: chin)); $0.addLine(to: CGPoint(x: edge, y: chin + travel)) }, with: .color(colour), lineWidth: px(2))
     }
 
     /// The notes themselves, on a roll.
