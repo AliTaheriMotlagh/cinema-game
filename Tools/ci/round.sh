@@ -71,6 +71,7 @@ play() { # phase, device names or mac
         xcrun simctl boot "${found%%|*}" 2> /dev/null; xcrun simctl bootstatus "${found%%|*}" > /dev/null
     fi
     xcodebuild test -project RollCredits.xcodeproj -scheme RollCredits -configuration Release -destination "$target" -derivedDataPath build -resultBundlePath "out/$round-$phase.xcresult" \
+        -test-timeouts-enabled YES -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 900 \
         "$signing" CODE_SIGN_STYLE=Manual COMPILER_INDEX_STORE_ENABLE=NO > "$out/$phase.log" 2>&1
     local result=$?
     grep -E "error:|Test Case .*(passed|failed)|Executed" "$out/$phase.log" | sed "s|$PWD/||g" | tee -a "$out/summary.txt" | tail -30

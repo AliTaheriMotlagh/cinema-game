@@ -28,7 +28,7 @@ final class OtherDevicesUITests: XCTestCase {
         #if os(macOS)
         target.click()
         #elseif os(tvOS)
-        XCTAssertTrue(focus(target), "The remote cannot reach \(id)", file: file, line: line)
+        XCTAssertTrue(focus(id), "The remote cannot reach \(id)", file: file, line: line)
         XCUIRemote.shared.press(.select)
         #else
         target.tap()
@@ -36,22 +36,27 @@ final class OtherDevicesUITests: XCTestCase {
     }
 
     #if os(tvOS)
-    /// Walks the focus towards something, one press at a time, the way a thumb would.
-    private func focus(_ target: XCUIElement) -> Bool {
-        let held = app.descendants(matching: .any).matching(NSPredicate(format: "hasFocus == true")).firstMatch
+    /// Walks the highlight towards something, one press at a time, the way a thumb would. Every step looks at the screen
+    /// once, because each look takes a simulator a second or two.
+    private func focus(_ id: String) -> Bool {
         var last = CGRect.null
-        for _ in 0 ..< 40 {
-            if target.hasFocus { return true }
-            guard held.waitForExistence(timeout: 5) else { XCUIRemote.shared.press(.down); continue }
-            let from = held.frame, across = target.frame.midX - from.midX, down = target.frame.midY - from.midY
+        for _ in 0 ..< 30 {
+            guard let screen = try? app.snapshot() else { continue }
+            let all = everything(on: screen)
+            guard let target = all.first(where: { $0.identifier == id }) else { return false }
+            // The highlight can sit on something inside the thing that has the name, or round it.
+            let held = all.last { $0.hasFocus }
+            if let held, everything(on: target).contains(where: \.hasFocus) || held.frame == target.frame { return true }
+            let from = held?.frame ?? screen.frame, across = target.frame.midX - from.midX, down = target.frame.midY - from.midY
             // Nothing moved, so go round the other way.
             let isSideways = (abs(across) > abs(down)) != (from == last)
             XCUIRemote.shared.press(isSideways ? (across > 0 ? .right : .left) : (down > 0 ? .down : .up))
             last = from
-            Thread.sleep(forTimeInterval: 0.4)
         }
-        return target.hasFocus
+        return false
     }
+
+    private func everything(on element: any XCUIElementSnapshot) -> [any XCUIElementSnapshot] { [element] + element.children.flatMap(everything) }
     #endif
 
     /// Turns a dial up by one mark.
