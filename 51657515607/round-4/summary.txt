@@ -1,0 +1,4 @@
+c000039 The operator holds a walking actor while the player pulls focus [skip ci] [again shots package tour-tv]
+PASS package (41 s)
+◇ Test run started.
+✔ Test run with 88 tests in 25 suites passed after 13.139 seconds.
