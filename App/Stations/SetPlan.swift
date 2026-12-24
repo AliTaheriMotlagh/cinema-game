@@ -127,29 +127,29 @@ struct SetPlan: View {
         func ray(_ a: Float) -> CGPoint { place(c.position + SIMD3(-sin(c.yaw + a), 0, -cos(c.yaw + a)) * reach) }
         context.fill(Path { $0.move(to: eye); $0.addLine(to: ray(half)); $0.addLine(to: ray(-half)); $0.closeSubpath() }, with: .color(ink.opacity(0.13)))
         context.stroke(Path { $0.move(to: ray(half)); $0.addLine(to: eye); $0.addLine(to: ray(-half)) }, with: .color(ink.opacity(0.45)), lineWidth: 1)
-        context.draw(Image(systemName: "video.fill"), in: CGRect(x: eye.x - 9, y: eye.y - 6, width: 18, height: 12))
+        context.draw(Image(systemName: "video.fill"), in: CGRect(x: eye.x - px(9), y: eye.y - px(6), width: px(18), height: px(12)))
 
         for lamp in stage.setup.state.lights {
-            let p = place(lamp.position), d = lamp.direction, end = CGPoint(x: p.x + CGFloat(d.x) * 26, y: p.y + CGFloat(d.z) * 26), isPicked = lamp.id == selection
+            let p = place(lamp.position), d = lamp.direction, end = CGPoint(x: p.x + CGFloat(d.x) * px(26), y: p.y + CGFloat(d.z) * px(26)), isPicked = lamp.id == selection
             let tint = lamp.isOn ? Theme.lamp : ink.opacity(0.4)
-            context.stroke(Path { $0.move(to: p); $0.addLine(to: end) }, with: .color(tint), style: StrokeStyle(lineWidth: isPicked ? 2.4 : 1.4, dash: [4, 3]))
-            context.fill(Path(ellipseIn: CGRect(x: p.x - 8, y: p.y - 8, width: 16, height: 16)), with: .color(tint))
-            if isPicked { context.stroke(Path(ellipseIn: CGRect(x: p.x - 12, y: p.y - 12, width: 24, height: 24)), with: .color(.white), lineWidth: 2) }
+            context.stroke(Path { $0.move(to: p); $0.addLine(to: end) }, with: .color(tint), style: StrokeStyle(lineWidth: px(isPicked ? 2.4 : 1.4), dash: [px(4), px(3)]))
+            context.fill(Path(ellipseIn: CGRect(x: p.x - px(8), y: p.y - px(8), width: px(16), height: px(16))), with: .color(tint))
+            if isPicked { context.stroke(Path(ellipseIn: CGRect(x: p.x - px(12), y: p.y - px(12), width: px(24), height: px(24))), with: .color(.white), lineWidth: px(2)) }
         }
         for piece in stage.setup.state.grip {
             let p = place(piece.position), n = piece.normal, isPicked = piece.id == selection
             let side = simd_length(SIMD2(n.x, n.z)) > 0.2 ? simd_normalize(SIMD2(-n.z, n.x)) : SIMD2(1, 0), half = CGFloat(piece.width / 2) * scale
             let colour: Color = piece.kind == .flag ? .black : .white
-            context.stroke(Path { $0.move(to: CGPoint(x: p.x - CGFloat(side.x) * half, y: p.y - CGFloat(side.y) * half)); $0.addLine(to: CGPoint(x: p.x + CGFloat(side.x) * half, y: p.y + CGFloat(side.y) * half)) }, with: .color(isPicked ? Theme.lamp : ink), lineWidth: 6)
-            context.stroke(Path { $0.move(to: CGPoint(x: p.x - CGFloat(side.x) * half, y: p.y - CGFloat(side.y) * half)); $0.addLine(to: CGPoint(x: p.x + CGFloat(side.x) * half, y: p.y + CGFloat(side.y) * half)) }, with: .color(colour), lineWidth: 3)
+            context.stroke(Path { $0.move(to: CGPoint(x: p.x - CGFloat(side.x) * half, y: p.y - CGFloat(side.y) * half)); $0.addLine(to: CGPoint(x: p.x + CGFloat(side.x) * half, y: p.y + CGFloat(side.y) * half)) }, with: .color(isPicked ? Theme.lamp : ink), lineWidth: px(6))
+            context.stroke(Path { $0.move(to: CGPoint(x: p.x - CGFloat(side.x) * half, y: p.y - CGFloat(side.y) * half)); $0.addLine(to: CGPoint(x: p.x + CGFloat(side.x) * half, y: p.y + CGFloat(side.y) * half)) }, with: .color(colour), lineWidth: px(3))
         }
         for actor in stage.setup.state.actors {
             let p = place(actor.position), isPicked = actor.id == selection
-            let nose = CGPoint(x: p.x + CGFloat(sin(actor.facing)) * 14, y: p.y + CGFloat(cos(actor.facing)) * 14)
-            context.fill(Path { $0.move(to: nose); $0.addLine(to: CGPoint(x: p.x + CGFloat(cos(actor.facing)) * 8, y: p.y - CGFloat(sin(actor.facing)) * 8)); $0.addLine(to: CGPoint(x: p.x - CGFloat(cos(actor.facing)) * 8, y: p.y + CGFloat(sin(actor.facing)) * 8)); $0.closeSubpath() }, with: .color(.white))
-            context.fill(Path(ellipseIn: CGRect(x: p.x - 9, y: p.y - 9, width: 18, height: 18)), with: .color(.white))
+            let nose = CGPoint(x: p.x + CGFloat(sin(actor.facing)) * px(14), y: p.y + CGFloat(cos(actor.facing)) * px(14))
+            context.fill(Path { $0.move(to: nose); $0.addLine(to: CGPoint(x: p.x + CGFloat(cos(actor.facing)) * px(8), y: p.y - CGFloat(sin(actor.facing)) * px(8))); $0.addLine(to: CGPoint(x: p.x - CGFloat(cos(actor.facing)) * px(8), y: p.y + CGFloat(sin(actor.facing)) * px(8))); $0.closeSubpath() }, with: .color(.white))
+            context.fill(Path(ellipseIn: CGRect(x: p.x - px(9), y: p.y - px(9), width: px(18), height: px(18))), with: .color(.white))
             context.draw(Text(CastMember.named(actor.cast).name.prefix(1)).font(.gear(14)).foregroundStyle(Theme.black), at: p)
-            if isPicked, movesActors { context.stroke(Path(ellipseIn: CGRect(x: p.x - 13, y: p.y - 13, width: 26, height: 26)), with: .color(Theme.lamp), lineWidth: 2) }
+            if isPicked, movesActors { context.stroke(Path(ellipseIn: CGRect(x: p.x - px(13), y: p.y - px(13), width: px(26), height: px(26))), with: .color(Theme.lamp), lineWidth: px(2)) }
         }
     }
 }

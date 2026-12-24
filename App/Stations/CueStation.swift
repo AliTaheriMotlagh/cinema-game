@@ -32,7 +32,7 @@ struct CueStation: View {
     var body: some View {
         SetScreen { _ in EmptyView() } top: {
             HStack(spacing: px(10)) {
-                BackButton(symbol: "xmark")
+                BackButton(symbol: "xmark").id(player == nil)
                 Text(cue.prompt).font(.label(17)).lineLimit(1).minimumScaleFactor(0.7).monitorPanel(9)
                 Spacer()
                 Text("\(hits) of \(moments.count)").font(.gear(24)).monitorPanel(8).accessibilityLabel("\(hits) of \(moments.count) landed")

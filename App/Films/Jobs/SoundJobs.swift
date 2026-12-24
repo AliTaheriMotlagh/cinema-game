@@ -32,7 +32,7 @@ private struct Desk<Side: View>: View {
             side(player?.report).frame(width: px(isTight ? 210 : 300))
         } bottom: {
             HStack(spacing: px(10)) { ForEach(controls.indices, id: \.self) { ChannelFader(control: controls[$0], value: $values[$0]) } }
-                .frame(height: px(isTight ? 150 : 230))
+                .frame(height: px((isTight ? 150 : 230) + (Device.canPoint ? 0 : 84)))
         }
         .onAppear { open() }
         .onChange(of: bench.scene) { open() }

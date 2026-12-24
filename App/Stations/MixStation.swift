@@ -35,7 +35,7 @@ struct MixStation: View {
                 BackButton(symbol: "xmark")
                 Text(mix.prompt).font(.title(isTight ? 19 : 24)).lineLimit(1).minimumScaleFactor(0.7).accessibilityAddTraits(.isHeader)
                 Spacer(minLength: px(6))
-                MonitorButton(symbol: "lightbulb", label: "Show me. Costs \(Scoring.helpCost) points", isOn: isShowing, action: show).accessibilityIdentifier("showMe")
+                MonitorButton(symbol: "lightbulb", label: "Show me. Costs \(Scoring.helpCost) points", isOn: isShowing, action: show).accessibilityIdentifier("showMe").comesLast()
                 ActionButton(title: met == readings.count ? "Print it" : "\(met) of \(readings.count) in the window", symbol: "record.circle", tint: met == readings.count ? .white : .white.opacity(0.55)) {
                     finish(Take(score: Scoring.helped(Scoring.mix(readings), helps: helps), notes: Review.mix(readings, helps: helps), picture: nil))
                 }
@@ -51,7 +51,8 @@ struct MixStation: View {
                     ChannelFader(control: mix.controls[i], value: $values[i])
                 }
             }
-            .frame(height: px(isTight ? 156 : 250))
+            // The buttons of a remote stand above and below each fader.
+            .frame(height: px((isTight ? 156 : 250) + (Device.canPoint ? 0 : 84)))
             if size.isTall { Spacer(minLength: 0) }
         }
         .padding(.horizontal, px(14)).padding(.vertical, px(8))

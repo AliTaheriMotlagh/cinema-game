@@ -35,7 +35,7 @@ struct StageStation: View {
                 BackButton(symbol: "xmark")
                 if isTight { GoalStrip(goals: stage.goals, results: results, refusals: refusals) } else { TakeInfo(isRolling: phase == .rolling); Spacer(minLength: 0) }
                 if isTight { Spacer(minLength: 0) }
-                MonitorButton(symbol: "list.number", label: "Steps", isOn: showsSteps) { showsSteps.toggle() }.accessibilityIdentifier("steps")
+                MonitorButton(symbol: "list.number", label: "Steps", isOn: showsSteps) { showsSteps.toggle() }.accessibilityIdentifier("steps").comesLast()
             }
         } leading: {
             VStack(alignment: .leading, spacing: px(8)) {
@@ -97,7 +97,7 @@ struct StageStation: View {
             if stage.tools.contains(.move), Device.canHold {
                 MonitorButton(symbol: "iphone.gen3.radiowaves.left.and.right", label: "Move the camera with your hands", isOn: floor.usesMotion) { floor.usesMotion.toggle() }
             }
-            MonitorButton(symbol: "lightbulb", label: "Show me. Costs \(Scoring.helpCost) points", isOn: phase == .showing) { show() }.accessibilityIdentifier("showMe")
+            MonitorButton(symbol: "lightbulb", label: "Show me. Costs \(Scoring.helpCost) points", isOn: phase == .showing) { show() }.accessibilityIdentifier("showMe").comesLast()
         }
     }
 

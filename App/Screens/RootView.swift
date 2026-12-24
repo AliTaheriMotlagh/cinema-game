@@ -71,6 +71,30 @@ struct BackButton: View {
     @Environment(Game.self) private var game
     var symbol = "chevron.left"
     var body: some View {
-        MonitorButton(symbol: symbol, label: "Back") { if !game.path.isEmpty { game.path.removeLast() } }.accessibilityIdentifier("back")
+        MonitorButton(symbol: symbol, label: "Back") { if !game.path.isEmpty { game.path.removeLast() } }.accessibilityIdentifier("back").comesLast()
     }
+}
+
+/// A remote starts on the first thing it can reach, which would be the way out or a hint that costs points. So those
+/// come a moment later than the rest, and take the highlight only where there is nothing else.
+struct LastChoice: ViewModifier {
+    #if os(tvOS)
+    @Environment(\.isEnabled) private var isEnabled
+    @State private var isAwake = false
+
+    func body(content: Content) -> some View {
+        content.disabled(!isAwake).task(id: isEnabled) {
+            isAwake = false
+            try? await Task.sleep(for: .milliseconds(700))
+            if !Task.isCancelled { isAwake = true }
+        }
+    }
+    #else
+    func body(content: Content) -> some View { content }
+    #endif
+}
+
+extension View {
+    /// Keeps a remote from starting on something the player seldom wants first.
+    func comesLast() -> some View { modifier(LastChoice()) }
 }

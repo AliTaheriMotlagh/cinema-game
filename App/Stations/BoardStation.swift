@@ -60,7 +60,7 @@ struct BoardStation: View {
             BackButton(symbol: "xmark")
             Text(board.prompt).font(.title(isTight ? 19 : 24)).lineLimit(1).minimumScaleFactor(0.7).accessibilityAddTraits(.isHeader)
             Spacer(minLength: px(6))
-            MonitorButton(symbol: "lightbulb", label: "Place one card for me. Costs \(Scoring.helpCost) points", action: help).accessibilityIdentifier("showMe")
+            MonitorButton(symbol: "lightbulb", label: "Place one card for me. Costs \(Scoring.helpCost) points", action: help).accessibilityIdentifier("showMe").comesLast()
             ActionButton(title: loose.isEmpty ? "Check the board" : "\(loose.count) left", symbol: "checkmark") { check() }.disabled(!loose.isEmpty && !leavesSomething).accessibilityIdentifier("check")
         }
     }

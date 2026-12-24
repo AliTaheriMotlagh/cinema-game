@@ -72,11 +72,11 @@ struct FollowStation: View {
             if let hand { FollowMarks(follow: follow, hand: hand, size: size, showsIdeal: isHinting) }
         } top: {
             HStack(spacing: px(10)) {
-                BackButton(symbol: "xmark")
+                BackButton(symbol: "xmark").id(hand == nil)
                 Text(follow.prompt).font(.label(17)).lineLimit(1).minimumScaleFactor(0.7).monitorPanel(9)
                 Spacer()
                 if let hand { Steadiness(value: hand.right, score: hand.session.samples.isEmpty ? nil : hand.session.score) }
-                MonitorButton(symbol: "lightbulb", label: "Show me the mark. Costs \(Scoring.helpCost) points", isOn: isHinting, action: hint).accessibilityIdentifier("showMe")
+                MonitorButton(symbol: "lightbulb", label: "Show me the mark. Costs \(Scoring.helpCost) points", isOn: isHinting, action: hint).accessibilityIdentifier("showMe").comesLast().id(hand == nil)
             }
         } leading: { EmptyView() } trailing: {
             if let hand, isVertical { Throttle(value: Binding(get: { hand.x }, set: { hand.x = $0 }), title: "Dolly", ideal: isHinting ? hand.ideal.x : nil).frame(width: px(92)) }
