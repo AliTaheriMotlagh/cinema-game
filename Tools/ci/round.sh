@@ -104,8 +104,9 @@ for phase in $left; do
         tests=$! beats=0
         while kill -0 $tests 2> /dev/null; do
             sleep 5; beats=$((beats + 1))
+            [ $beats = 300 ] && { say "The package tests still run after 25 minutes, so they are stopped."; pkill -f "swiftpm-testing-helper|swift-test|xctest"; }
             [ $((beats % 48)) = 0 ] && { ps -Ao pid,rss,pcpu,etime,comm | sort -k3 -rn | head -6; vm_stat | head -8; } > "$out/busy.txt" && publish "$out"
-            [ $((beats % 180)) = 0 ] && sample "$(pgrep -f 'swiftpm-testing-helper|xctest' | tail -1)" 4 -file "$out/sample-$beats.txt" > /dev/null 2>&1
+            [ $beats = 120 ] && sample "$(pgrep -f 'swiftpm-testing-helper' | tail -1)" 4 -file "$out/sample-$beats.txt" > /dev/null 2>&1
         done
         wait $tests && passed package || failed package
         grep -E "error:|✘|recorded an issue|Test run|warning:" "$out/package.log" | sed "s|$PWD/||g" | head -60 | tee -a "$out/summary.txt";;

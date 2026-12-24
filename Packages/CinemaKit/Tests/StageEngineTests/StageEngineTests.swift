@@ -122,19 +122,21 @@ import Testing
         #expect(try TextureFile((Data([1, 2, 3]) + good).dropFirst(3), name: "slice").levels.last?.upperBound == good.count)
     }
 
-    @Test("Textures hold what MetalKit reads from the same files", arguments: ["mara_body_base", "Sofa_01_nor", "Sofa_01_arm", "Sofa_01_diff"])
-    func sameAsMetalKit(name: String) throws {
-        let device = try #require(MTLCreateSystemDefaultDevice())
-        let url = StageContent.locate().appending(path: "textures/\(name).ktx")
-        let file = try TextureFile(Data(contentsOf: url), name: name), ours = try file.texture(on: device, name: name)
-        let theirs = try MTKTextureLoader(device: device).newTexture(URL: url, options: [.textureStorageMode: MTLStorageMode.shared.rawValue as NSNumber])
-        #expect(ours.pixelFormat == theirs.pixelFormat && ours.width == theirs.width && ours.height == theirs.height && ours.mipmapLevelCount == theirs.mipmapLevelCount)
-        #expect(ours.swizzle.red == theirs.swizzle.red && ours.swizzle.alpha == theirs.swizzle.alpha)
-        for level in file.levels.indices {
-            var a = [UInt8](repeating: 0, count: file.levels[level].count), b = [UInt8](repeating: 1, count: a.count)
-            ours.getBytes(&a, bytesPerRow: file.rowSize(level), from: file.region(level), mipmapLevel: level)
-            theirs.getBytes(&b, bytesPerRow: file.rowSize(level), from: file.region(level), mipmapLevel: level)
-            #expect(a == b, "level \(level)")
+    @Test("Textures hold what MetalKit reads from the same files")
+    func sameAsMetalKit() async throws {
+        let device = try #require(MTLCreateSystemDefaultDevice()), loader = MTKTextureLoader(device: device)
+        for name in ["mara_body_base", "Sofa_01_nor", "Sofa_01_arm", "Sofa_01_diff"] {
+            let url = StageContent.locate().appending(path: "textures/\(name).ktx")
+            let file = try TextureFile(Data(contentsOf: url), name: name), ours = try file.texture(on: device, name: name)
+            let theirs = try await loader.newTexture(URL: url, options: [.textureStorageMode: MTLStorageMode.shared.rawValue as NSNumber])
+            #expect(ours.pixelFormat == theirs.pixelFormat && ours.width == theirs.width && ours.height == theirs.height && ours.mipmapLevelCount == theirs.mipmapLevelCount)
+            #expect(ours.swizzle.red == theirs.swizzle.red && ours.swizzle.alpha == theirs.swizzle.alpha)
+            for level in file.levels.indices {
+                var a = [UInt8](repeating: 0, count: file.levels[level].count), b = [UInt8](repeating: 1, count: a.count)
+                ours.getBytes(&a, bytesPerRow: file.rowSize(level), from: file.region(level), mipmapLevel: level)
+                theirs.getBytes(&b, bytesPerRow: file.rowSize(level), from: file.region(level), mipmapLevel: level)
+                #expect(a == b, "\(name), level \(level)")
+            }
         }
     }
 
