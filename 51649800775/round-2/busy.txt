@@ -1,14 +1,14 @@
-  109  33200   0.7   52:14 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
-  993  27952   0.4   51:20 /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/provjobd898170703
-  326  15200   0.4   52:07 /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder
- 1013  51280   0.2   51:17 /Users/runner/actions-runner/cached/bin/Runner.Worker
-   86   9600   0.1   52:14 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd
-92832   1120   0.0   00:00 head
+77131   8480   0.0   12:06 /usr/libexec/ASPCarryLog
+70065  45824   0.0   15:43 /System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService
+70064 109984   0.0   15:43 /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+70051  53552   0.0   15:44 /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test
+67890   1552   0.0   16:43 /bin/bash
+54391  12832   0.0   23:01 /System/Library/PrivateFrameworks/TVIdleServices.framework/idleassetsd
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                               12556.
-Pages active:                            156537.
-Pages inactive:                          142204.
-Pages speculative:                        14107.
+Pages free:                                7894.
+Pages active:                            159187.
+Pages inactive:                          144910.
+Pages speculative:                        13942.
 Pages throttled:                              0.
-Pages wired down:                        113609.
-Pages purgeable:                            232.
+Pages wired down:                        113215.
+Pages purgeable:                            274.
