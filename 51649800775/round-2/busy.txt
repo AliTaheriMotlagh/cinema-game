@@ -1,14 +1,14 @@
-84046   1888   2.1   00:00 ps
-84047   1424   1.9   00:00 sort
-84048   1120   1.5   00:00 head
- 1549   2176   0.5   46:32 /bin/bash
-  993  27952   0.1   47:03 /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/provjobd898170703
-  263   2496   0.1   47:53 /usr/libexec/audioclocksyncd
+  109  33200   0.7   52:14 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+  993  27952   0.4   51:20 /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/provjobd898170703
+  326  15200   0.4   52:07 /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder
+ 1013  51280   0.2   51:17 /Users/runner/actions-runner/cached/bin/Runner.Worker
+   86   9600   0.1   52:14 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd
+92832   1120   0.0   00:00 head
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                               32794.
-Pages active:                            143059.
-Pages inactive:                          135269.
-Pages speculative:                        13501.
+Pages free:                               12556.
+Pages active:                            156537.
+Pages inactive:                          142204.
+Pages speculative:                        14107.
 Pages throttled:                              0.
-Pages wired down:                        113779.
-Pages purgeable:                            213.
+Pages wired down:                        113609.
+Pages purgeable:                            232.
