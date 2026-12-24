@@ -1,2 +1,11 @@
 1f399b3 The remote never lands on what lies underneath, and reads every review [skip ci] [again tour-tv play-tv]
 PASS ios (138 s)
+play-small on iPhone 17e, iOS-27-2
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryStationFitsBothWays]' passed (479.175 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFilmBuilderToPremiere]' passed (112.847 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstLaunchToFinishedLesson]' passed (103.453 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testSolvedBoard]' passed (56.626 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 752.101 (752.162) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 752.101 (752.164) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 752.101 (752.166) seconds
+PASS play-small (1154 s)
