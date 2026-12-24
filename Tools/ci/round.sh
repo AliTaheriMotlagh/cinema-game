@@ -4,6 +4,7 @@
 state=out/state
 run=${GITHUB_RUN_ID:-local}
 
+limit() { perl -e 'alarm shift; exec @ARGV' "$@"; } # seconds, command: no simulator may keep the Mac waiting
 unfinished() { for phase in $PHASES; do [ -f "$state/$phase" ] || echo "$phase"; done; }
 
 publish() { # folder: what somebody has to look at
@@ -17,7 +18,7 @@ publish() { # folder: what somebody has to look at
     find results -name "*.log" -size +900k -exec sh -c 'tail -c 300000 "$1" > "$1.t" && mv "$1.t" "$1"' _ {} \;
     git -C results add -A && git -C results commit -qm "$run $(basename "$1") [skip ci]"
     # Another Mac may publish at the same moment.
-    for _ in 1 2 3 4; do git -C results push -q origin workshop-results && return 0; git -C results pull -q --rebase origin workshop-results; done
+    for _ in 1 2 3 4; do limit 90 git -C results push -q origin workshop-results && return 0; limit 90 git -C results pull -q --rebase origin workshop-results; done
     echo "The results could not be published."
 }
 
@@ -44,7 +45,7 @@ for want in sys.argv[1:]:
 }
 wake() { # simulator: a boot that fails would be waited for without end
     local why; why=$(xcrun simctl boot "$1" 2>&1) || say "$why"
-    perl -e 'alarm shift; exec @ARGV' 420 xcrun simctl bootstatus "$1" > /dev/null || say "The simulator is not awake after seven minutes."
+    limit 420 xcrun simctl bootstatus "$1" > /dev/null || say "The simulator is not awake after seven minutes."
 }
 tour() { # phase, products folder, how long, device names
     local phase=$1 products=$2 length=$3; shift 3
@@ -81,7 +82,7 @@ play() { # phase, device names or mac
     local tests=$! beats=0
     while kill -0 $tests 2> /dev/null; do
         sleep 5; beats=$((beats + 1))
-        [ $((beats % 24)) = 0 ] && { [ "$1" = mac ] || xcrun simctl io "${found%%|*}" screenshot --type=jpeg "$out/$phase-now.jpg" > /dev/null 2>&1; publish "$out"; }
+        [ $((beats % 24)) = 0 ] && { [ "$1" = mac ] || limit 30 xcrun simctl io "${found%%|*}" screenshot --type=jpeg "$out/$phase-now.jpg" > /dev/null 2>&1; publish "$out"; }
     done
     wait $tests; local result=$?
     grep -E "error:|Test Case .*(passed|failed)|Executed" "$out/$phase.log" | sed "s|$PWD/||g" | tee -a "$out/summary.txt" | tail -30
