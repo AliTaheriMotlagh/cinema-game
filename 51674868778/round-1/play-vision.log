@@ -501,3 +501,17 @@ Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-24 22:29:49.364.
 	 Executed 1 test, with 0 failures (0 unexpected) in 68.583 (68.599) seconds
 Test Suite 'Selected tests' passed at 2026-12-24 22:29:49.365.
 	 Executed 1 test, with 0 failures (0 unexpected) in 68.583 (68.603) seconds
+2026-12-24 22:32:14.978 xcodebuild[8025:29595] [MT] IDETestOperationsObserverDebug: 670.322 elapsed -- Testing started completed.
+2026-12-24 22:32:14.980 xcodebuild[8025:29595] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 22:32:14.980 xcodebuild[8025:29595] [MT] IDETestOperationsObserverDebug: 670.322 sec, +670.322 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-play-vision.xcresult
+
+Failing tests:
+	OtherDevicesUITests.testExposureDialledIn()
+	OtherDevicesUITests.testFilmToReviews()
+
+** TEST FAILED **
+
+Testing started
