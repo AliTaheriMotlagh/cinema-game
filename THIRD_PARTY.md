@@ -1,0 +1,105 @@
+# Work by others in Roll Credits
+
+Everything else in this repository was made for the game. Each licence below was read at its source on 24 December 2026,
+except where it says otherwise.
+
+## Models and textures: Poly Haven
+
+Source: https://polyhaven.com. Licence: CC0 1.0, https://polyhaven.com/license. The page says: "Our assets are all licensed
+as CC0, which is effectively Public Domain." No credit is required. It is given here with thanks. The files were reduced,
+recoloured and packed by `Tools/AssetPipeline`.
+
+Models: metal_office_desk, mid_century_lounge_chair, GreenChair_01, vintage_wooden_drawer_01, wooden_bookshelf_worn,
+book_encyclopedia_set_01, sofa_02, industrial_pipe_lamp, desk_lamp_arm_01, mantel_clock_01, ceiling_fan,
+wine_bottles_01, hanging_picture_frame_03, fancy_picture_frame_01, fancy_picture_frame_02, side_table_tall_01,
+vintage_suitcase, filmstrip_projector_8mm, vintage_video_camera, binder_notebook, Sofa_01, ArmChair_01,
+CoffeeTable_01, round_wooden_table_01, dining_chair_02, vintage_grandfather_clock_01, television_02,
+modern_ceiling_lamp_01, potted_plant_01, potted_plant_02, ornate_mirror_01, tea_set_01, throw_pillows_01,
+side_table_01, boombox, cardboard_box_01, ceramic_vase_01, marble_bust_01, hanging_picture_frame_02,
+standing_picture_frame_02, vintage_cabinet_01, brass_vase_01, modular_fire_escape, street_lamp_01, trashbag,
+metal_trash_can, wooden_crate_01, wooden_crate_02, covered_car, exterior_aircon_unit, rollershutter_door,
+security_light, industrial_wall_lamp, utility_box_01, water_manhole_cover, plastic_crate_01, Barrel_01,
+namaqualand_boulder_02, namaqualand_boulder_03, namaqualand_boulder_05, namaqualand_cliff_01,
+namaqualand_cliff_02, quiver_tree_01, quiver_tree_02, dead_quiver_trunk, wild_rooibos_bush, stone_fire_pit,
+mountainside, ladder_sectioned_01, tool_cart, modular_airduct_circular_01
+
+Textures: wood_floor_worn, herringbone_parquet, painted_plaster_wall, beige_wall_001, worn_plaster_wall,
+concrete_floor_worn_001, smooth_concrete_floor, asphalt_02, brick_wall_001, factory_brick, red_brick_03,
+concrete_wall_008, sand_01, dry_ground_rocks, velour_velvet, cotton_jersey, dark_wooden_planks, metal_plate
+
+## Actors and movement: Microsoft Rocketbox
+
+Source: https://github.com/microsoft/Microsoft-Rocketbox, revision `0943055db6ec570bcef9f2c8b41c9e5467c808f9`. Licence: MIT. Eight of its avatars
+play the cast under names of our own, and its motion clips are the base of their movement. The library asks research work
+to cite Gonzalez-Franco et al., "The Rocketbox Library and the Utility of Freely Available Rigged Avatars", Frontiers in
+Virtual Reality, 2020, doi 10.3389/frvir.2020.561558.
+
+```
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Area lights: Linearly Transformed Cosines
+
+Source: https://github.com/selfshadow/ltc_code. The lookup tables and the polygon integration for lamps with a real size
+follow this work. If you use it, its licence asks for a reference to the paper it names.
+
+```
+Copyright (c) 2017, Eric Heitz, Jonathan Dupuy, Stephen Hill and David Neubelt.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* If you use (or adapt) the source code in your own work, please include a 
+  reference to the paper:
+
+  Real-Time Polygonal-Light Shading with Linearly Transformed Cosines.
+  Eric Heitz, Jonathan Dupuy, Stephen Hill and David Neubelt.
+  ACM Transactions on Graphics (Proceedings of ACM SIGGRAPH 2016) 35(4), 2016.
+  Project page: https://eheitzresearch.wordpress.com/415-2/
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+## Print curve: AgX
+
+The display transform was designed by Troy Sobotka. `Lab.metal` uses the compact form published by Benjamin Wrensch at
+https://iolite-engine.com/blog_posts/minimal_agx_implementation (two matrices and one polynomial), which is recorded as MIT
+licensed. That page's code listing could not be read when this file was written, so its licence line is not yet checked at
+the source.

@@ -47,6 +47,7 @@ final class Company {
             out[index] = await booth.record(request)
         }
         recordings[key] = out
+        LaunchPlan.log("voices \(work.scene): \(out.count) lines, \(out.values.map { String(format: "%.1f", $0.audio.duration) }.joined(separator: " ")) seconds, \(out.values.count { !$0.words.isEmpty }) with word times")
         return out
     }
 

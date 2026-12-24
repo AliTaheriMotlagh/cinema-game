@@ -36,6 +36,7 @@ struct TitleScreen: View {
             }
             QuietButton(title: "The crew", symbol: "list.bullet") { game.path = [.career] }.accessibilityIdentifier("career")
             QuietButton(title: "Make a film", symbol: "film") { game.path = [.films] }.accessibilityIdentifier("films")
+            MonitorButton(symbol: "info.circle", label: "Whose work this stands on") { game.path = [.notices] }.accessibilityIdentifier("notices")
         }
     }
 

@@ -1,0 +1,34 @@
+# Rules that catch mistakes. Layout belongs to SwiftFormat.
+included: [App, AppUITests, Packages/CinemaKit/Sources, Packages/CinemaKit/Tests]
+excluded: [Packages/CinemaKit/.build, build]
+disabled_rules:
+  - identifier_name        # x, y, t and dt are the right names in this code
+  - line_length
+  - file_length
+  - type_body_length
+  - function_body_length
+  - function_parameter_count
+  - cyclomatic_complexity
+  - large_tuple
+  - nesting
+  - statement_position
+  - trailing_comma
+  - opening_brace
+  - multiple_closures_with_trailing_closure
+  - force_unwrapping
+  - closure_parameter_position
+  - switch_case_alignment
+  - type_name
+opt_in_rules:
+  - contains_over_filter_count
+  - contains_over_first_not_nil
+  - empty_count
+  - fatal_error_message
+  - first_where
+  - last_where
+  - sorted_first_last
+  - toggle_bool
+  - unowned_variable_capture
+  - weak_delegate
+force_try: error
+force_cast: error

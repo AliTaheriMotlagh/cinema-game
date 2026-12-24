@@ -15,6 +15,7 @@ enum Route: Hashable {
     case film(UUID)
     case job(UUID, FilmProject.Job)
     case premiere(UUID)
+    case notices
 }
 
 /// The game's memory and its one set of heavy machinery: a renderer, a sound stage and the acting company.
@@ -37,9 +38,8 @@ final class Game {
 
     static func start() -> Game? {
         guard let device = MTLCreateSystemDefaultDevice() else { return nil }
-        let arguments = ProcessInfo.processInfo.arguments
         var vault = Vault.standard()
-        if arguments.contains("-freshStart") {
+        if LaunchPlan.current.startsFresh {
             vault = Vault(folder: FileManager.default.temporaryDirectory.appending(path: "RollCredits-\(UUID().uuidString)"))
         }
         return try? Game(device: device, vault: vault)

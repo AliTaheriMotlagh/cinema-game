@@ -28,7 +28,7 @@ final class Stage {
     private(set) var people: People = [:]
     private(set) var manifest: SetManifest?
     private(set) var isReady = false
-    private(set) var problem: String?
+    private(set) var problem: String? { didSet { if let problem { LaunchPlan.log("problem \(problem)") } } }
     var isPlaying = false
 
     // The hand on the camera
@@ -66,6 +66,7 @@ final class Stage {
     @ObservationIgnored private var lastRead = 0.0
     @ObservationIgnored private var isCut = true
     @ObservationIgnored private var idleTime = 0.0
+    @ObservationIgnored private var frameTimes: [Double] = []
     @ObservationIgnored private var change: Move?
 
     /// A change of setup on its way from one state to another.
@@ -309,6 +310,7 @@ final class Stage {
                 origin: SIMD2(Float(picture.minX / size.width), Float(picture.minY / size.height)), size: SIMD2(Float(picture.width / size.width), Float(picture.height / size.height)))
         }
         guard let drawable = view.currentDrawable else { return }
+        countFrame(at: now)
         do {
             try renderer.draw(frame, to: drawable.texture) { $0.present(drawable) }
             isCut = false
@@ -324,6 +326,16 @@ final class Stage {
             r.practicals = manifest?.practicals ?? []
             reading = r
         }
+    }
+
+    /// Says how fast the pictures come, for tests.
+    private func countFrame(at now: Double) {
+        guard LaunchPlan.current.logs else { return }
+        frameTimes.append(now)
+        guard let first = frameTimes.first, now - first >= 2 else { return }
+        let gaps = zip(frameTimes.dropFirst(), frameTimes).map { $0 - $1 }.sorted()
+        LaunchPlan.log(String(format: "frames %.0f a second, slowest twentieth %.0f ms", Double(gaps.count) / (now - first), (gaps.isEmpty ? 0 : gaps[gaps.count * 19 / 20]) * 1000))
+        frameTimes = []
     }
 
     /// Where the recorded picture sits in a view of this size.

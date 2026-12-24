@@ -238,7 +238,8 @@ private struct Papers: View {
 
     private func export() {
         guard let sound = player?.soundtrack else { return }
-        exporter.start(film, game: game, soundtrack: sound, height: 1080, samples: 6)
+        let isDraft = LaunchPlan.current.exportsDraft
+        exporter.start(film, game: game, soundtrack: sound, height: isDraft ? 180 : 1080, samples: isDraft ? 1 : 6)
     }
 }
 

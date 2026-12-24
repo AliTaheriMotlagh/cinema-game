@@ -31,20 +31,27 @@ struct RootView: View {
         case let .film(id): if game.film(id) != nil { FilmScreen(id: id) }
         case let .job(id, job): if let film = game.film(id) { JobScreen(film: film, job: job) }
         case let .premiere(id): if let film = game.film(id) { PremiereScreen(film: film) }
+        case .notices: NoticesScreen()
         }
     }
 
-    /// Lets tests and screenshots open a lesson directly.
+    /// Lets tests and screenshots start on any screen. See LaunchPlan.
     private func openRequestedScreen() {
-        let arguments = ProcessInfo.processInfo.arguments
-        if let i = arguments.firstIndex(of: "-openLesson"), i + 1 < arguments.count, Lesson.named(arguments[i + 1]) != nil {
-            game.setName("Ada Reel")
-            game.path = [.career, .lesson(arguments[i + 1])]
-        }
-        if let i = arguments.firstIndex(of: "-openFilm"), i + 1 < arguments.count {
-            game.setName("Ada Reel")
-            let film = game.newFilm(.named(arguments[i + 1]))
+        let plan = LaunchPlan.current
+        guard plan.goesSomewhere else { return }
+        game.setName("Ada Reel")
+        if let id = plan.lesson, let lesson = Lesson.named(id) {
+            game.path = [.career, .role(lesson.role), .lesson(id)]
+        } else if let role = plan.role {
+            game.path = [.career, .role(role)]
+        } else if let story = plan.film {
+            let film = game.newFilm(.named(story))
             game.path = [.films, .film(film.id)]
+            if let job = plan.job { game.path.append(.job(film.id, job)) } else if plan.opensPremiere { game.path.append(.premiere(film.id)) }
+        } else if plan.opensCareer {
+            game.path = [.career]
+        } else if plan.opensFilms {
+            game.path = [.films]
         }
     }
 }

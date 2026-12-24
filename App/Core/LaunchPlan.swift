@@ -1,0 +1,40 @@
+import Foundation
+import StudioCore
+
+/// What the command line asked for. Only tests and screenshots use this.
+///
+///     -freshStart          a new player, whose files are thrown away
+///     -openCareer          the crew list
+///     -openRole ID         one job
+///     -openLesson ID       a lesson, and -walkOn to skip its brief
+///     -openFilms           the list of films
+///     -openFilm STORY      a new film, with -openJob JOB or -openPremiere to go on from there
+///     -draftExport         exports small and fast
+///     -log                 prints the frame rate, the recorded voices and the loudness of mixes
+struct LaunchPlan {
+    var startsFresh = false, opensCareer = false, opensFilms = false, opensPremiere = false, skipsBrief = false, exportsDraft = false, logs = false
+    var role: String?, lesson: String?, film: String?
+    var job: FilmProject.Job?
+
+    static let current = LaunchPlan(ProcessInfo.processInfo.arguments)
+
+    init(_ arguments: [String]) {
+        func value(_ flag: String) -> String? { arguments.firstIndex(of: flag).flatMap { arguments.indices.contains($0 + 1) ? arguments[$0 + 1] : nil } }
+        startsFresh = arguments.contains("-freshStart")
+        opensCareer = arguments.contains("-openCareer")
+        opensFilms = arguments.contains("-openFilms")
+        opensPremiere = arguments.contains("-openPremiere")
+        skipsBrief = arguments.contains("-walkOn")
+        exportsDraft = arguments.contains("-draftExport")
+        logs = arguments.contains("-log")
+        role = value("-openRole")
+        lesson = value("-openLesson")
+        film = value("-openFilm")
+        job = value("-openJob").flatMap(FilmProject.Job.init)
+    }
+
+    /// Prints a line for whoever runs the tests.
+    static func log(_ text: @autoclosure () -> String) { if current.logs { print(text()); fflush(stdout) } }
+
+    var goesSomewhere: Bool { opensCareer || opensFilms || role != nil || lesson != nil || film != nil }
+}

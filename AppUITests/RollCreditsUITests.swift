@@ -1,0 +1,137 @@
+import StudioCore
+import XCTest
+
+/// Plays the game the way a person does: by touch, on the real screens.
+final class RollCreditsUITests: XCTestCase {
+    private var app: XCUIApplication!
+
+    override func setUp() {
+        continueAfterFailure = false
+        app = XCUIApplication()
+    }
+
+    private func launch(_ arguments: String...) {
+        app.launchArguments = ["-freshStart"] + arguments
+        app.launch()
+    }
+
+    private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
+
+    /// Waits for something to be there and touchable, then touches it.
+    private func tap(_ id: String, timeout: TimeInterval = 20, file: StaticString = #filePath, line: UInt = #line) {
+        let target = element(id)
+        XCTAssertTrue(target.waitForExistence(timeout: timeout), "\(id) never appeared", file: file, line: line)
+        target.tap()
+    }
+
+    private func keep(_ name: String) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
+    /// Checks the score and the verdict after a lesson.
+    private func expectPass(timeout: TimeInterval = 20) {
+        let score = element("score")
+        XCTAssertTrue(score.waitForExistence(timeout: timeout), "No score after the take")
+        let points = score.label.split { !$0.isNumber }.first.flatMap { Int($0) } ?? 0
+        XCTAssertGreaterThanOrEqual(points, Scoring.pass, "Scored \(score.label)")
+    }
+
+    // MARK: Scenarios
+
+    /// A new player says their name, meets the first lesson, then finds and finishes one on exposure.
+    func testFirstLaunchToFinishedLesson() {
+        launch()
+        let name = element("name")
+        XCTAssertTrue(name.waitForExistence(timeout: 30))
+        name.tap()
+        name.typeText("Mara Lind\n")
+        XCTAssertTrue(element("start").waitForExistence(timeout: 20), "The first lesson did not open")
+        keep("First lesson")
+        tap("back")
+
+        // Through the credits to the director of photography, and into a lesson.
+        let role = element("role.dp")
+        for _ in 0 ..< 12 where !(role.exists && role.isHittable) { app.swipeUp(velocity: .slow) }
+        role.tap()
+        tap("lesson.dp.nd")
+        tap("start")
+        tap("tool.filter")
+
+        let dial = element("dial.ND filter"), take = element("take")
+        XCTAssertTrue(dial.waitForExistence(timeout: 10))
+        // One stop of glass at a time until the face comes back.
+        for _ in 0 ..< 9 where !take.label.hasPrefix("Take") {
+            let from = dial.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: -14, dy: 0)), withVelocity: .slow, thenHoldForDuration: 0.1)
+            _ = take.wait(for: \.label, toEqual: "Take", timeout: 1.5)
+        }
+        if !take.label.hasPrefix("Take") {
+            // The glass ran out, so turn the sensitivity down as the steps say.
+            tap("tool.sensitivity")
+            let ring = element("dial.Sensitivity")
+            for _ in 0 ..< 6 where !take.label.hasPrefix("Take") {
+                let from = ring.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 14, dy: 0)), withVelocity: .slow, thenHoldForDuration: 0.1)
+                _ = take.wait(for: \.label, toEqual: "Take", timeout: 1.5)
+            }
+        }
+        XCTAssertTrue(take.label.hasPrefix("Take"), "The goals were not met: \(take.label)")
+        keep("Goals met")
+        take.tap()
+        expectPass()
+        keep("The gate")
+        XCTAssertTrue(element("nextLesson").exists)
+    }
+
+    /// Reads a production board, puts every card where it belongs and has it checked.
+    func testSolvedBoard() throws {
+        let lesson = try XCTUnwrap(Lesson.named("ad.day"))
+        guard case let .board(board) = lesson.activity else { return XCTFail("The lesson is no board") }
+        launch("-openLesson", lesson.id)
+        tap("start")
+        for slot in board.solution.keys.sorted() {
+            for card in board.solution[slot] ?? [] {
+                tap("card.\(card)")
+                tap("place.\(slot)")
+            }
+        }
+        keep("Board filled")
+        tap("check")
+        expectPass()
+        XCTAssertEqual(element("score").label, "Score 100 of 100")
+    }
+
+    /// Recasts a film, leaves the rest to the company, and sits through the premiere.
+    func testFilmBuilderToPremiere() {
+        launch("-openFilm", "inventory", "-draftExport")
+        XCTAssertTrue(element("job.casting").waitForExistence(timeout: 30))
+        keep("Production board")
+        tap("job.casting")
+        tap("cast.mara", timeout: 40)
+        keep("Casting")
+        tap("jobDone")
+        XCTAssertTrue(element("job.casting").waitForExistence(timeout: 10))
+        XCTAssertTrue(element("job.casting").label.contains("done by you"), element("job.casting").label)
+        XCTAssertTrue(element("job.casting").label.contains("Mara Voss"), element("job.casting").label)
+
+        tap("premiere")
+        let screen = element("screen")
+        XCTAssertTrue(screen.waitForExistence(timeout: 300), "The film never started")
+        // Past the title, into the first scene.
+        Thread.sleep(forTimeInterval: 7)
+        keep("The film")
+        screen.tap()
+        tap("toReviews")
+        XCTAssertTrue(element("reviews").waitForExistence(timeout: 120), "No reviews")
+        keep("Reviews")
+
+        let export = element("export")
+        for _ in 0 ..< 6 where !(export.exists && export.isHittable) { app.swipeUp() }
+        export.tap()
+        XCTAssertTrue(element("exported").waitForExistence(timeout: 420), "The movie file was not finished")
+        keep("Exported")
+    }
+}

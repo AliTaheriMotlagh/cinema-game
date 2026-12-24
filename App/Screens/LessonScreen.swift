@@ -14,7 +14,7 @@ struct LessonScreen: View {
     @Environment(Game.self) private var game
     @Environment(Stage.self) private var stage
     var lesson: Lesson
-    @State private var isBriefed = false
+    @State private var isBriefed = LaunchPlan.current.skipsBrief
     @State private var take: Take?
     @State private var hasEarnedCredit = false
     @State private var round = 0

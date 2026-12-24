@@ -1,0 +1,13 @@
+--swiftversion 6.0
+--indent 4
+--ifdef no-indent
+--commas always
+--maxwidth none
+--wraparguments preserve
+--wrapcollections preserve
+--patternlet hoist
+--self remove
+--stripunusedargs closure-only
+--exclude Packages/CinemaKit/.build,build,DerivedData
+# Short statements that belong together stay on one line, and arithmetic keeps the spacing its author chose.
+--disable wrapMultilineStatementBraces,wrapPropertyBodies,wrapFunctionBodies,wrapConditionalBodies,wrapLoopBodies,semicolons,wrap,wrapSingleLineComments,blankLinesBetweenScopes,spaceAroundOperators,hoistPatternLet,sortImports,redundantReturn,conditionalAssignment,opaqueGenericParameters,unusedArguments,enumNamespaces,docComments,preferKeyPath,redundantSelf,consecutiveSpaces,trailingCommas,wrapAttributes,modifierOrder,redundantInternal,redundantEquatable,preferSwiftTesting,redundantSendable

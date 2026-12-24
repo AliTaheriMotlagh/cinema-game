@@ -1,0 +1,53 @@
+# Roll Credits
+
+A cinema simulation for iPhone, iPad, Mac, Apple TV and Apple Vision Pro. Pick any job on a film crew, learn it by doing
+it on a live set, then make a whole film with every job at once.
+
+- **Learn:** 29 jobs and 75 lessons: camera, focus, light, grip, sound, editing, design, colour, directing and more. Pass
+  every lesson of a job and your name appears in the credits.
+- **Make a film:** three scripts and ten jobs, from casting to release. The company does every job you leave open.
+- **Premiere:** the film plays with its titles and rolling credits, the papers review what they could measure, and the
+  film can be saved as a movie file.
+
+Nothing is prerendered. The sets, the light, the lenses, the voices and the music are all worked out on the device, by a
+Metal renderer and a sound engine written for this game. There is no account and no network use.
+
+## Run it
+
+You need a Mac with Apple silicon, Xcode 26 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+
+```sh
+brew install xcodegen
+xcodegen generate
+open RollCredits.xcodeproj
+```
+
+Choose the RollCredits scheme and a simulator, "My Mac", or a device, and run. For a real iPhone, iPad, Apple TV or Vision
+Pro, first pick your team under Signing & Capabilities.
+
+| Controls | Look | Move |
+|---|---|---|
+| iPhone and iPad | drag the picture, or hold the camera with the gyroscope button | thumb stick, pinch to push in |
+| Mac | drag, or arrow keys | W A S D, Q and E for height, scroll to push in |
+| Apple TV | press Operate, then swipe | Play/Pause switches between aiming, walking and lifting |
+| Vision Pro | pinch and drag | thumb stick |
+| Game controller, anywhere | right stick | left stick, triggers for height |
+
+## Test it
+
+```sh
+cd Packages/CinemaKit
+swift build -c release --build-tests && swift test -c release --skip-build   # engine, lessons, films
+```
+
+```sh
+xcodebuild test -project RollCredits.xcodeproj -scheme RollCredits -destination 'platform=iOS Simulator,name=iPhone 17e'
+```
+
+`Tools/tour.sh` opens every kind of screen on a simulator and photographs it. The launch arguments it uses are listed in
+`App/Core/LaunchPlan.swift`.
+
+## Read on
+
+- [How it is built](Docs/Architecture.md)
+- [Work by others](THIRD_PARTY.md)

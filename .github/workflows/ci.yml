@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths-ignore: ["**.md", "Docs/**"]
   workflow_dispatch:
+    inputs:
+      tour:
+        description: Photograph every screen on every platform
+        type: boolean
+        default: false
 
 concurrency:
   group: check-${{ github.ref }}
@@ -13,40 +18,52 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_INSTALL_CLEANUP: 1
+
 jobs:
   package:
     name: CinemaKit tests
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 40
     defaults:
       run:
         working-directory: Packages/CinemaKit
     steps:
       - uses: actions/checkout@v5
-      - name: Toolchain and GPU
-        run: |
-          xcodebuild -version
-          swift --version
-          system_profiler SPDisplaysDataType | head -20
-      - name: Build
-        run: swift build -c release --build-tests
-      - name: Test
-        run: swift test -c release --skip-build
+      - run: swift build -c release --build-tests
+      - run: swift test -c release --skip-build
 
   app:
-    name: App for iPhone and iPad
+    name: Play it on ${{ matrix.device }}
     runs-on: xcode-27
-    timeout-minutes: 40
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iPhone 17e, iPad Pro 11-inch (M5)]
     steps:
       - uses: actions/checkout@v5
       - name: Project
-        run: |
-          brew install xcodegen
-          xcodegen generate
+        run: brew install --quiet xcodegen && xcodegen generate
       - name: Build
         run: |
           set -o pipefail
-          xcodebuild build -project RollCredits.xcodeproj -scheme RollCredits -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet 2>&1 | tee build.log
-      - name: What the compiler said
+          xcodebuild build-for-testing -project RollCredits.xcodeproj -scheme RollCredits -destination "platform=iOS Simulator,name=${{ matrix.device }}" \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO | xcbeautify --quieter --renderer github-actions
+      - name: Play
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -project RollCredits.xcodeproj -scheme RollCredits -destination "platform=iOS Simulator,name=${{ matrix.device }}" \
+            -derivedDataPath build -resultBundlePath play.xcresult | xcbeautify --renderer github-actions
+      - name: Pictures
         if: always()
-        run: grep -E "(error|warning):" build.log | sort -u | sed "s|$PWD/||g" | head -300
+        run: xcrun xcresulttool export attachments --path play.xcresult --output-path pictures || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: play-${{ matrix.device }}
+          path: pictures
+          retention-days: 7
+          if-no-files-found: ignore

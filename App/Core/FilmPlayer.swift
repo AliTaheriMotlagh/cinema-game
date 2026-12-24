@@ -49,6 +49,7 @@ final class FilmPlayer {
         guard !Task.isCancelled else { return }
         soundtrack = done.audio
         report = done.report
+        LaunchPlan.log(String(format: "mix %.0f s, %.1f LUFS, peak %.1f dB, voices over music %.1f dB", done.audio.duration, done.report.loudness, done.report.peak, done.report.voiceOverMusic ?? 0))
     }
 
     func play(from: Double? = nil) {
