@@ -244,3 +244,317 @@ Test Case '-[RollCreditsUITests.OtherDevicesUITests testEveryButtonIsInReach]' s
     t =    14.18s         Setting up automation session
     t =    16.76s         Wait for com.rollcredits.game to idle
     t =    18.82s Waiting 120.0s for "showMe" Any to exist
+<unknown>:0: warning: -[RollCreditsUITests.OtherDevicesUITests testEveryButtonIsInReach] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    19.88s     Checking `Expect predicate `existsNoRetry == 1` for object "showMe" Any`
+    t =    19.88s         Checking existence of `"showMe" Any`
+    t =    20.44s Find the Target Application 'com.rollcredits.game'
+    t =    20.67s Pressing Right button
+    t =    21.23s Find the Target Application 'com.rollcredits.game'
+    t =    21.38s Pressing Up button
+    t =    21.92s Find the Target Application 'com.rollcredits.game'
+    t =    22.08s Waiting 120.0s for "steps" Any to exist
+    t =    23.14s     Checking `Expect predicate `existsNoRetry == 1` for object "steps" Any`
+    t =    23.14s         Checking existence of `"steps" Any`
+    t =    23.28s Find the Target Application 'com.rollcredits.game'
+    t =    23.47s Pressing Up button
+    t =    24.04s Find the Target Application 'com.rollcredits.game'
+    t =    24.44s Pressing Up button
+    t =    24.99s Find the Target Application 'com.rollcredits.game'
+    t =    25.32s Waiting 120.0s for "back" Any to exist
+    t =    26.35s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    26.35s         Checking existence of `"back" Any`
+    t =    26.52s Find the Target Application 'com.rollcredits.game'
+    t =    26.69s Pressing Left button
+    t =    27.23s Find the Target Application 'com.rollcredits.game'
+    t =    27.35s Open com.rollcredits.game
+    t =    27.36s     Launch com.rollcredits.game
+    t =    27.36s         Terminate com.rollcredits.game:37759
+2026-12-24 21:48:00.040 xcodebuild[32710:89738] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 21:48:00.041 xcodebuild[32710:89738] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    28.94s         Setting up automation session
+    t =    31.16s         Wait for com.rollcredits.game to idle
+    t =    32.98s Waiting 120.0s for "showMe" Any to exist
+    t =    34.01s     Checking `Expect predicate `existsNoRetry == 1` for object "showMe" Any`
+    t =    34.01s         Checking existence of `"showMe" Any`
+    t =    34.13s Find the Target Application 'com.rollcredits.game'
+    t =    34.20s Pressing Right button
+    t =    34.74s Find the Target Application 'com.rollcredits.game'
+    t =    34.79s Pressing Right button
+    t =    35.33s Find the Target Application 'com.rollcredits.game'
+    t =    35.39s Pressing Up button
+    t =    35.92s Find the Target Application 'com.rollcredits.game'
+    t =    35.97s Pressing Left button
+    t =    36.50s Find the Target Application 'com.rollcredits.game'
+    t =    36.54s Waiting 120.0s for "print" Any to exist
+    t =    37.59s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    37.59s         Checking existence of `"print" Any`
+    t =    37.66s Find the Target Application 'com.rollcredits.game'
+    t =    37.71s Pressing Right button
+    t =    38.24s Find the Target Application 'com.rollcredits.game'
+    t =    38.28s Waiting 120.0s for "back" Any to exist
+    t =    39.30s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    39.30s         Checking existence of `"back" Any`
+    t =    39.32s Find the Target Application 'com.rollcredits.game'
+    t =    39.39s Pressing Left button
+    t =    39.92s Find the Target Application 'com.rollcredits.game'
+    t =    39.96s Pressing Left button
+    t =    40.50s Find the Target Application 'com.rollcredits.game'
+    t =    40.54s Open com.rollcredits.game
+    t =    40.54s     Launch com.rollcredits.game
+    t =    40.54s         Terminate com.rollcredits.game:37989
+2026-12-24 21:48:13.111 xcodebuild[32710:89738] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 21:48:13.112 xcodebuild[32710:89738] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    42.10s         Setting up automation session
+    t =    43.94s         Wait for com.rollcredits.game to idle
+    t =    45.70s Waiting 120.0s for "showMe" Any to exist
+    t =    46.71s     Checking `Expect predicate `existsNoRetry == 1` for object "showMe" Any`
+    t =    46.71s         Checking existence of `"showMe" Any`
+    t =    47.17s Find the Target Application 'com.rollcredits.game'
+    t =    47.27s Pressing Right button
+    t =    47.81s Find the Target Application 'com.rollcredits.game'
+    t =    47.88s Pressing Right button
+    t =    48.41s Find the Target Application 'com.rollcredits.game'
+    t =    48.47s Pressing Up button
+    t =    49.00s Find the Target Application 'com.rollcredits.game'
+    t =    49.08s Waiting 120.0s for "back" Any to exist
+    t =    50.09s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    50.09s         Checking existence of `"back" Any`
+    t =    50.14s Find the Target Application 'com.rollcredits.game'
+    t =    50.22s Pressing Left button
+    t =    50.75s Find the Target Application 'com.rollcredits.game'
+    t =    50.86s Open com.rollcredits.game
+    t =    50.86s     Launch com.rollcredits.game
+    t =    50.86s         Terminate com.rollcredits.game:38677
+2026-12-24 21:48:23.898 xcodebuild[32710:89738] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 21:48:23.898 xcodebuild[32710:89738] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    53.07s         Setting up automation session
+    t =    54.98s         Wait for com.rollcredits.game to idle
+    t =    63.14s Waiting 120.0s for "jobDone" Any to exist
+    t =    64.19s     Checking `Expect predicate `existsNoRetry == 1` for object "jobDone" Any`
+    t =    64.19s         Checking existence of `"jobDone" Any`
+    t =    64.35s Find the Target Application 'com.rollcredits.game'
+    t =    64.53s Pressing Right button
+    t =    65.07s Find the Target Application 'com.rollcredits.game'
+    t =    65.18s Pressing Right button
+    t =    65.70s Find the Target Application 'com.rollcredits.game'
+    t =    65.78s Pressing Right button
+    t =    66.31s Find the Target Application 'com.rollcredits.game'
+    t =    66.37s Pressing Up button
+    t =    66.90s Find the Target Application 'com.rollcredits.game'
+    t =    66.98s Pressing Right button
+    t =    67.51s Find the Target Application 'com.rollcredits.game'
+    t =    67.57s Pressing Up button
+    t =    68.10s Find the Target Application 'com.rollcredits.game'
+    t =    68.18s Waiting 120.0s for "back" Any to exist
+    t =    69.19s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    69.19s         Checking existence of `"back" Any`
+    t =    69.25s Find the Target Application 'com.rollcredits.game'
+    t =    69.32s Pressing Left button
+    t =    69.85s Find the Target Application 'com.rollcredits.game'
+    t =    69.92s Open com.rollcredits.game
+    t =    69.92s     Launch com.rollcredits.game
+    t =    69.92s         Terminate com.rollcredits.game:38982
+2026-12-24 21:48:42.577 xcodebuild[32710:89738] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 21:48:42.577 xcodebuild[32710:89738] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    71.53s         Setting up automation session
+    t =    74.13s         Wait for com.rollcredits.game to idle
+    t =    76.59s Waiting 120.0s for "jobDone" Any to exist
+    t =    77.60s     Checking `Expect predicate `existsNoRetry == 1` for object "jobDone" Any`
+    t =    77.60s         Checking existence of `"jobDone" Any`
+    t =    77.90s         Capturing element debug description
+    t =    78.63s     Checking `Expect predicate `existsNoRetry == 1` for object "jobDone" Any`
+    t =    78.63s         Checking existence of `"jobDone" Any`
+    t =    78.79s         Capturing element debug description
+    t =    79.59s     Checking `Expect predicate `existsNoRetry == 1` for object "jobDone" Any`
+    t =    79.60s         Checking existence of `"jobDone" Any`
+    t =    80.89s         Capturing element debug description
+    t =    81.61s     Checking `Expect predicate `existsNoRetry == 1` for object "jobDone" Any`
+    t =    81.61s         Checking existence of `"jobDone" Any`
+    t =    81.73s Find the Target Application 'com.rollcredits.game'
+    t =    82.08s Pressing Right button
+    t =    82.62s Find the Target Application 'com.rollcredits.game'
+    t =    82.83s Pressing Right button
+    t =    83.36s Find the Target Application 'com.rollcredits.game'
+    t =    83.50s Pressing Right button
+    t =    84.04s Find the Target Application 'com.rollcredits.game'
+    t =    84.23s Pressing Right button
+    t =    84.77s Find the Target Application 'com.rollcredits.game'
+    t =    85.00s Pressing Right button
+    t =    85.53s Find the Target Application 'com.rollcredits.game'
+    t =    85.69s Pressing Up button
+    t =    86.23s Find the Target Application 'com.rollcredits.game'
+    t =    86.40s Waiting 120.0s for "back" Any to exist
+    t =    87.41s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    87.41s         Checking existence of `"back" Any`
+    t =    87.50s Find the Target Application 'com.rollcredits.game'
+    t =    87.72s Pressing Left button
+    t =    88.26s Find the Target Application 'com.rollcredits.game'
+    t =    88.42s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testEveryButtonIsInReach]' passed (90.083 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' started.
+    t =     0.00s Start Test at 2026-12-24 21:49:01.646
+    t =     0.06s Set Up
+    t =     0.06s Open com.rollcredits.game
+    t =     0.06s     Launch com.rollcredits.game
+    t =     0.06s         Terminate com.rollcredits.game:39477
+2026-12-24 21:49:02.795 xcodebuild[32710:89738] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 21:49:02.796 xcodebuild[32710:89738] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.58s         Setting up automation session
+    t =     3.35s         Wait for com.rollcredits.game to idle
+    t =     5.08s Waiting 40.0s for "start" Any to exist
+<unknown>:0: warning: -[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =     6.13s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     6.13s         Checking existence of `"start" Any`
+    t =     6.58s Find the Target Application 'com.rollcredits.game'
+    t =     6.68s Pressing Select button
+    t =     6.91s Waiting 40.0s for "tool.filter" Any to exist
+    t =     7.92s     Checking `Expect predicate `existsNoRetry == 1` for object "tool.filter" Any`
+    t =     7.92s         Checking existence of `"tool.filter" Any`
+    t =     8.15s Find the Target Application 'com.rollcredits.game'
+    t =     8.20s Pressing Right button
+    t =     8.74s Find the Target Application 'com.rollcredits.game'
+    t =     8.88s Pressing Select button
+    t =     9.10s Waiting 20.0s for "take" Any to exist
+    t =    10.11s     Checking `Expect predicate `existsNoRetry == 1` for object "take" Any`
+    t =    10.11s         Checking existence of `"take" Any`
+    t =    10.23s Find the "take" Any
+    t =    10.33s Find the "take" Button
+    t =    10.45s Waiting 40.0s for "dial.ND filter.up" Any to exist
+    t =    11.51s     Checking `Expect predicate `existsNoRetry == 1` for object "dial.ND filter.up" Any`
+    t =    11.51s         Checking existence of `"dial.ND filter.up" Any`
+    t =    11.71s Find the Target Application 'com.rollcredits.game'
+    t =    11.77s Pressing Right button
+    t =    12.30s Find the Target Application 'com.rollcredits.game'
+    t =    12.42s Pressing Right button
+    t =    12.95s Find the Target Application 'com.rollcredits.game'
+    t =    13.04s Pressing Down button
+    t =    13.58s Find the Target Application 'com.rollcredits.game'
+    t =    13.72s Pressing Right button
+    t =    14.25s Find the Target Application 'com.rollcredits.game'
+    t =    14.34s Pressing Right button
+    t =    14.87s Find the Target Application 'com.rollcredits.game'
+    t =    15.06s Pressing Select button
+    t =    16.29s Find the "take" Button
+    t =    16.42s Find the "take" Button
+    t =    16.53s Waiting 40.0s for "dial.ND filter.up" Any to exist
+    t =    17.54s     Checking `Expect predicate `existsNoRetry == 1` for object "dial.ND filter.up" Any`
+    t =    17.54s         Checking existence of `"dial.ND filter.up" Any`
+    t =    17.74s Find the Target Application 'com.rollcredits.game'
+    t =    17.80s Pressing Select button
+    t =    19.03s Find the "take" Button
+    t =    19.15s Find the "take" Button
+    t =    19.24s Waiting 40.0s for "dial.ND filter.up" Any to exist
+    t =    20.25s     Checking `Expect predicate `existsNoRetry == 1` for object "dial.ND filter.up" Any`
+    t =    20.25s         Checking existence of `"dial.ND filter.up" Any`
+    t =    20.47s Find the Target Application 'com.rollcredits.game'
+    t =    20.55s Pressing Select button
+    t =    21.79s Find the "take" Button
+    t =    21.91s Find the "take" Button
+    t =    22.02s Waiting 40.0s for "dial.ND filter.up" Any to exist
+    t =    23.11s     Checking `Expect predicate `existsNoRetry == 1` for object "dial.ND filter.up" Any`
+    t =    23.11s         Checking existence of `"dial.ND filter.up" Any`
+    t =    23.37s Find the Target Application 'com.rollcredits.game'
+    t =    23.42s Pressing Select button
+    t =    24.65s Find the "take" Button
+    t =    24.94s Find the "take" Button
+    t =    25.02s Waiting 40.0s for "dial.ND filter.up" Any to exist
+    t =    26.02s     Checking `Expect predicate `existsNoRetry == 1` for object "dial.ND filter.up" Any`
+    t =    26.02s         Checking existence of `"dial.ND filter.up" Any`
+    t =    26.25s Find the Target Application 'com.rollcredits.game'
+    t =    26.36s Pressing Select button
+    t =    27.59s Find the "take" Button
+    t =    27.71s Find the "take" Button
+    t =    27.82s Waiting 40.0s for "dial.ND filter.up" Any to exist
+    t =    28.87s     Checking `Expect predicate `existsNoRetry == 1` for object "dial.ND filter.up" Any`
+    t =    28.87s         Checking existence of `"dial.ND filter.up" Any`
+    t =    29.11s Find the Target Application 'com.rollcredits.game'
+    t =    29.21s Pressing Select button
+    t =    30.45s Find the "take" Button
+    t =    30.72s Find the "take" Button
+    t =    30.82s Waiting 40.0s for "dial.ND filter.up" Any to exist
+    t =    31.83s     Checking `Expect predicate `existsNoRetry == 1` for object "dial.ND filter.up" Any`
+    t =    31.83s         Checking existence of `"dial.ND filter.up" Any`
+    t =    32.04s Find the Target Application 'com.rollcredits.game'
+    t =    32.13s Pressing Select button
+    t =    33.37s Find the "take" Button
+    t =    33.45s Find the "take" Button
+    t =    33.55s Find the "take" Button
+    t =    33.62s Find the "take" Button
+    t =    33.72s Find the "take" Button
+    t =    33.78s Find the "take" Button
+    t =    33.85s Find the "take" Button
+    t =    33.95s Find the "take" Button
+    t =    34.02s Find the "take" Button
+    t =    34.13s Find the "take" Button
+    t =    34.20s Find the "take" Button
+    t =    34.31s Find the "take" Button
+    t =    34.39s Find the Target Application 'com.rollcredits.game'
+    t =    35.70s Added attachment named 'Goals met'
+    t =    35.72s Waiting 40.0s for "take" Any to exist
+    t =    36.74s     Checking `Expect predicate `existsNoRetry == 1` for object "take" Any`
+    t =    36.74s         Checking existence of `"take" Any`
+    t =    36.86s Find the Target Application 'com.rollcredits.game'
+    t =    37.02s Pressing Right button
+    t =    37.57s Find the Target Application 'com.rollcredits.game'
+    t =    37.65s Pressing Right button
+    t =    38.19s Find the Target Application 'com.rollcredits.game'
+    t =    38.32s Pressing Up button
+    t =    38.85s Find the Target Application 'com.rollcredits.game'
+    t =    38.96s Pressing Right button
+    t =    39.50s Find the Target Application 'com.rollcredits.game'
+    t =    39.61s Pressing Down button
+    t =    40.17s Find the Target Application 'com.rollcredits.game'
+    t =    40.28s Pressing Right button
+    t =    40.81s Find the Target Application 'com.rollcredits.game'
+    t =    40.98s Pressing Up button
+    t =    41.50s Find the Target Application 'com.rollcredits.game'
+    t =    41.64s Pressing Right button
+    t =    42.18s Find the Target Application 'com.rollcredits.game'
+    t =    42.27s Pressing Down button
+    t =    42.81s Find the Target Application 'com.rollcredits.game'
+    t =    42.96s Pressing Right button
+    t =    43.48s Find the Target Application 'com.rollcredits.game'
+    t =    43.58s Pressing Up button
+    t =    44.12s Find the Target Application 'com.rollcredits.game'
+    t =    44.23s Pressing Right button
+    t =    44.77s Find the Target Application 'com.rollcredits.game'
+    t =    44.92s Pressing Down button
+    t =    45.46s Find the Target Application 'com.rollcredits.game'
+    t =    45.57s Pressing Right button
+    t =    46.12s Find the Target Application 'com.rollcredits.game'
+    t =    46.22s Pressing Up button
+    t =    46.76s Find the Target Application 'com.rollcredits.game'
+    t =    46.83s Pressing Right button
+    t =    47.36s Find the Target Application 'com.rollcredits.game'
+    t =    47.46s Pressing Down button
+    t =    47.99s Find the Target Application 'com.rollcredits.game'
+    t =    48.13s Pressing Right button
+    t =    48.67s Find the Target Application 'com.rollcredits.game'
+    t =    48.78s Pressing Up button
+    t =    49.31s Find the Target Application 'com.rollcredits.game'
+    t =    49.40s Pressing Right button
+    t =    49.93s Find the Target Application 'com.rollcredits.game'
+    t =    50.03s Pressing Down button
+    t =    50.56s Find the Target Application 'com.rollcredits.game'
+    t =    50.67s Pressing Right button
+    t =    51.21s Find the Target Application 'com.rollcredits.game'
+    t =    51.33s Pressing Up button
+    t =    51.86s Find the Target Application 'com.rollcredits.game'
+    t =    51.96s Pressing Right button
+    t =    52.50s Find the Target Application 'com.rollcredits.game'
+    t =    52.74s Pressing Down button
+    t =    53.28s Find the Target Application 'com.rollcredits.game'
+    t =    53.44s Pressing Right button
+    t =    53.97s Find the Target Application 'com.rollcredits.game'
+    t =    54.07s Pressing Up button
+    t =    54.60s Find the Target Application 'com.rollcredits.game'
+    t =    54.71s Pressing Right button
+    t =    55.25s Find the Target Application 'com.rollcredits.game'
+    t =    55.37s Pressing Down button
+    t =    55.91s Find the Target Application 'com.rollcredits.game'
+    t =    56.01s Pressing Right button
+/Users/runner/work/cinema-game/cinema-game/AppUITests/OtherDevicesUITests.swift:122: error: -[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn] : XCTAssertTrue failed - The remote cannot reach take
+    t =    56.88s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' failed (59.767 seconds).
+2026-12-24 21:50:01.416691+0000 RollCreditsUITests-Runner[37037:99661] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-24 21:50:01.425140+0000 RollCreditsUITests-Runner[37037:100481] [Default] Received confirmation that IDE processed remaining outgoing messages
