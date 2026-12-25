@@ -117,7 +117,7 @@ public enum Review {
         }
     }
 
-    private static func help(_ count: Int) -> [ReviewNote] {
+    static func help(_ count: Int) -> [ReviewNote] {
         count > 0 ? [ReviewNote("You asked to be shown \(count == 1 ? "once" : "\(count) times"). That costs \(count * Scoring.helpCost) points.", isGood: false)] : []
     }
 }

@@ -291,11 +291,14 @@ public struct SceneCue: Codable, Hashable, Sendable {
     public var actor: String
     public var action: Action
     public var emotion: Emotion
+    /// Silence kept after a line or a pause, in seconds.
+    public var hold: Double
 
-    public init(_ actor: String, _ action: Action, _ emotion: Emotion = .neutral) {
+    public init(_ actor: String, _ action: Action, _ emotion: Emotion = .neutral, hold: Double = 0) {
         self.actor = actor
         self.action = action
         self.emotion = emotion
+        self.hold = hold
     }
 }
 
@@ -370,9 +373,14 @@ public struct PerformanceBuilder: Sendable {
                     listener.gazes.append(.init(time: clock + 0.2, target: .actor(item.actor)))
                     tracks[other.id] = listener
                 }
-                clock += duration + 0.28
+                clock += duration + 0.28 + item.hold
             case let .pause(seconds):
-                clock += seconds
+                // A look that takes the place of a line, or a silence that is played, shows in the face.
+                if seconds > 0, item.emotion != track.moods.last?.emotion {
+                    track.moods.append(.init(time: clock, emotion: item.emotion, strength: intensity * 0.9))
+                    tracks[item.actor] = track
+                }
+                clock += seconds + item.hold
             case let .walk(mark, gait, overlaps):
                 let from = track.place(at: clock).position
                 let distance = Double(simd_distance(from, mark.position))

@@ -45,16 +45,8 @@ public struct ScriptScene: Codable, Hashable, Identifiable, Sendable {
         }
     }
 
-    public func cues(manifest: SetManifest) -> [SceneCue] {
-        beats.compactMap { beat in
-            switch beat.kind {
-            case let .line(text): return SceneCue(beat.part, .speak(text), beat.emotion)
-            case let .pause(seconds): return SceneCue(beat.part, .pause(seconds), beat.emotion)
-            case let .walk(name): return manifest.mark(name).map { SceneCue(beat.part, .walk(to: $0, gait: .normal, overlaps: false), beat.emotion) }
-            case .lookAway: return SceneCue(beat.part, .look(.away), beat.emotion)
-            }
-        }
-    }
+    /// The scene as it stands on the page.
+    public func cues(manifest: SetManifest) -> [SceneCue] { cues(manifest: manifest, reading: Reading()) }
 
     /// Pieces of the set that are not in this script: a theatre has no green screen.
     public var struck: Set<String> { isTheatre ? ["green screen"] : [] }

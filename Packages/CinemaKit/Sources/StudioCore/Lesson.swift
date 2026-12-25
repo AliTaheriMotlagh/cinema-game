@@ -238,6 +238,7 @@ public struct Lesson: Identifiable, Sendable {
         case board(BoardLesson)
         case mix(MixLesson)
         case spot(SpotLesson)
+        case floor(FloorLesson)
     }
 
     public var id: String
@@ -249,7 +250,12 @@ public struct Lesson: Identifiable, Sendable {
     public var steps: [String]
     public var activity: Activity
 
-    public static func lessons(for role: String) -> [Lesson] { Curriculum.all.filter { $0.role == role } }
+    /// What a job asks of whoever learns it, in order. The director's road runs through other people's departments.
+    public static func lessons(for role: String) -> [Lesson] { roads[role] ?? [] }
+
+    private static let roads: [String: [Lesson]] = Dictionary(uniqueKeysWithValues: Role.all.map { role in
+        (role.id, Chapter.path(of: role.id).map { $0.flatMap(\.lessons).compactMap(named) } ?? Curriculum.all.filter { $0.role == role.id })
+    })
     public static func named(_ id: String) -> Lesson? { Curriculum.all.first { $0.id == id } }
 }
 

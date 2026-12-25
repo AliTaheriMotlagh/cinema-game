@@ -34,7 +34,7 @@ public struct CrewCall: Sendable {
         let builder = PerformanceBuilder(
             actors: work.state.actors, isFemale: Dictionary(CastMember.all.map { ($0.id, $0.isFemale) }, uniquingKeysWith: { a, _ in a }), recordings: recordings, intensity: Float(work.intensity)
         )
-        return builder.build(work.script.cues(manifest: manifest))
+        return builder.build(work.cues(manifest: manifest))
     }
 
     /// The moment a gaffer lights for: everyone has reached their last mark.

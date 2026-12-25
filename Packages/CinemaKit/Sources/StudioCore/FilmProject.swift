@@ -54,6 +54,8 @@ public struct SceneWork: Codable, Hashable, Identifiable, Sendable {
     public var viewpoint: String?
     /// What the whole film has forbidden itself.
     public var rule: Rule?
+    /// What the director asked of the actors, line by line. Nil leaves them with the page.
+    public var reading: Reading?
 
     public init(scene: String, state: StageState) {
         self.scene = scene

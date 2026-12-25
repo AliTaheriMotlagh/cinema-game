@@ -190,7 +190,7 @@ import simd
     func oldFiles() throws {
         var film = FilmProject(story: .named("salt")) { _ in nil }
         film.scenes = [SceneWork(scene: "salt1", state: StageState(set: "desert"))]
-        let data = try JSONEncoder().encode(film), text = String(decoding: data, as: UTF8.self)
+        let data = try JSONEncoder().encode(film), text = try #require(String(bytes: data, encoding: .utf8))
         #expect(!text.contains("viewpoint") && !text.contains("\"rule\""))
         #expect(try JSONDecoder().decode(FilmProject.self, from: data) == film && film.scenes[0].eyes == "a")
     }

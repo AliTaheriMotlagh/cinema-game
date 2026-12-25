@@ -5,7 +5,7 @@ import simd
 
 /// Every lesson in the game.
 public enum Curriculum {
-    public static let all: [Lesson] = camera + operating + focus + lighting + grip + design + effects + finishing + direction + production + soundLessons + ideas + writing + telling + playing + cutting + archive + around
+    public static let all: [Lesson] = camera + operating + focus + lighting + grip + design + effects + finishing + direction + production + soundLessons + ideas + writing + telling + playing + cutting + archive + around + days
 
     // MARK: Building blocks
 
