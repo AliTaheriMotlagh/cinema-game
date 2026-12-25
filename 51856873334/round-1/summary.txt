@@ -1,2 +1,7 @@
 b868fa4 Why does the way out of a Persian brief lead nowhere? [skip ci]
 try-testProbe on iPhone 17e, iOS-26-5
+AppUITests/RollCreditsUITests.swift:292: error: -[RollCreditsUITests.RollCreditsUITests testProbe] : Failed to get matching snapshots: Timed out while evaluating UI query.
+Test Case '-[RollCreditsUITests.RollCreditsUITests testProbe]' failed (82.686 seconds).
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+FAIL try-testProbe (1176 s)

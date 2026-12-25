@@ -1,0 +1,35 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "81670B27-C16A-453D-9A01-1CB74F9A8A63.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"start\" Any`_0_6AC11808-EA26-4225-9271-A5BADE4E2F63.txt",
+        "timestamp" : 1798239480.68
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "8BBE76CE-EE6A-422C-8105-1CD13BF24868.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"start\" Any`_0_52952044-2D98-4F7E-9BF2-F24141B11DBE.txt",
+        "timestamp" : 1798239473.488
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "0F7BFB39-0B86-48C7-9EEF-BD03B185CFD5",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-25 at 10.56.38 PM",
+        "timestamp" : 1798239398.569
+      }
+    ],
+    "testIdentifier" : "RollCreditsUITests/testProbe()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/RollCreditsUITests/testProbe"
+  }
+]
