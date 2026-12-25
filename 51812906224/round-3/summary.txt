@@ -16,3 +16,4 @@ voices reel2: 3 lines, 3 new, 1.9 4.8 1.4 seconds, 3 with word times
 frames: 18 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-pro (968 s)
+play-small on iPhone 17e, iOS-27-2
