@@ -44,6 +44,6 @@ Rules that hold here:
 - The repository is public. No names, addresses, account numbers or private files in code, commits, issues or pages, and
   nothing copied out of a course, a book or a film.
 - Ask me before anything that costs money, makes something new public, or deletes what you did not make.
-- When a player would notice a change, add a line in Persian and English to `Site/news.json`.
+- When a player would notice a change, add a line in Persian and English to `Site/news.json`, under a new `id`.
 
 End with a short, honest report: what you ran, on which device, what you did not, and what is next.
