@@ -701,3 +701,141 @@ The ring did not turn with a pinch and a drag
 Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' failed (437.475 seconds).
 2026-12-25 22:05:21.644478+0000 RollCreditsUITests-Runner[20477:61867] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
 2026-12-25 22:05:21.745699+0000 RollCreditsUITests-Runner[20477:62755] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-25 22:06:19.060623+0000 RollCreditsUITests-Runner[27794:82598] [Default] Running tests...
+2026-12-25 22:06:19.647327+0000 RollCreditsUITests-Runner[27794:82801] [plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x108821e40> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-25 22:06:19.993369+0000 RollCreditsUITests-Runner[27794:82804] [connection] nw_socket_copy_info [C1:2] getsockopt TCP_INFO failed [102: Operation not supported on socket]
+2026-12-25 22:06:19.993534+0000 RollCreditsUITests-Runner[27794:82804] [] nw_socket_copy_info getsockopt TCP_INFO failed [102: Operation not supported on socket]
+objc[27794]: Class AXMRUIAccessibilityAssertionService is implemented in both /Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AccessibilityUIUtilities.framework/AccessibilityUIUtilities (0x1f7396748) and /Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/MuseAccessibilityUI.framework/MuseAccessibilityUI (0x1046a0118). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[27794]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1083d8398) and /Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109bc0310). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+2026-12-25 22:06:24.805014+0000 RollCreditsUITests-Runner[27794:82598] [AXLoading] Failed to load item AXCodeItem<0x108b98af0> [Rank:6000] SpringBoardUIServices [AXBundle name:/Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices] [Platforms and Targets:{     iOS = SpringBoardUIServices; } Framework] [Excluded: (null)]. error: Error Domain=AXLoading Code=0 "URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle" UserInfo={NSLocalizedDescription=URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle}
+Test Suite 'Selected tests' started at 2026-12-25 22:06:25.029.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-25 22:06:25.029.
+Test Suite 'OtherDevicesUITests' started at 2026-12-25 22:06:25.029.
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' started.
+    t =     0.04s Start Test at 2026-12-25 22:06:25.068
+    t =     0.35s Set Up
+    t =     0.37s Open com.rollcredits.game
+    t =     0.37s     Launch com.rollcredits.game
+2026-12-25 22:06:26.499 xcodebuild[13509:43380] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 22:06:26.499 xcodebuild[13509:43380] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-25 22:06:26.397305+0000 RollCreditsUITests-Runner[27794:82598] [AXLoading] Failed to load item AXCodeItem<0x108b98af0> [Rank:6000] SpringBoardUIServices [AXBundle name:/Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices] [Platforms and Targets:{     iOS = SpringBoardUIServices; } Framework] [Excluded: (null)]. error: Error Domain=AXLoading Code=0 "URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle" UserInfo={NSLocalizedDescription=URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle}
+2026-12-25 22:06:27.882307+0000 RollCreditsUITests-Runner[27794:82598] [AXLoading] Failed to load item AXCodeItem<0x108b98af0> [Rank:6000] SpringBoardUIServices [AXBundle name:/Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices] [Platforms and Targets:{     iOS = SpringBoardUIServices; } Framework] [Excluded: (null)]. error: Error Domain=AXLoading Code=0 "URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle" UserInfo={NSLocalizedDescription=URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle}
+    t =     3.45s         Setting up automation session
+    t =     7.15s         Wait for com.rollcredits.game to idle
+    t =    23.60s Waiting 40.0s for "premiere" Any to exist
+    t =    24.65s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    24.65s         Checking existence of `"premiere" Any`
+    t =    27.58s Tap "premiere" Any
+    t =    27.58s     Wait for com.rollcredits.game to idle
+    t =    27.64s     Find the "premiere" Any
+    t =    29.93s     Check for interrupting elements affecting "premiere" Button
+    t =    30.11s         Wait for com.apple.SurfBoard to idle
+    t =    30.21s     Synthesize event
+    t =    31.17s     Wait for com.rollcredits.game to idle
+    t =    31.20s Waiting 400.0s for "screen" Any to exist
+    t =    32.40s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    32.40s         Checking existence of `"screen" Any`
+2026-12-25 22:06:57.508696+0000 RollCreditsUITests-Runner[27794:82598] [AXLoading] Failed to load item AXCodeItem<0x108b98af0> [Rank:6000] SpringBoardUIServices [AXBundle name:/Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices] [Platforms and Targets:{     iOS = SpringBoardUIServices; } Framework] [Excluded: (null)]. error: Error Domain=AXLoading Code=0 "URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle" UserInfo={NSLocalizedDescription=URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle}
+    t =    34.34s         Capturing element debug description
+    t =    35.24s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    35.25s         Checking existence of `"screen" Any`
+    t =    37.53s         Capturing element debug description
+    t =    38.25s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    38.25s         Checking existence of `"screen" Any`
+    t =    40.22s         Capturing element debug description
+    t =    41.24s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    41.24s         Checking existence of `"screen" Any`
+    t =    43.31s         Capturing element debug description
+    t =    44.24s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    44.24s         Checking existence of `"screen" Any`
+    t =    45.05s         Capturing element debug description
+    t =    45.24s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    45.24s         Checking existence of `"screen" Any`
+    t =    46.44s         Capturing element debug description
+    t =    47.28s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    47.28s         Checking existence of `"screen" Any`
+    t =    48.23s         Capturing element debug description
+    t =    49.29s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    49.29s         Checking existence of `"screen" Any`
+    t =    49.94s         Capturing element debug description
+    t =    50.28s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    50.28s         Checking existence of `"screen" Any`
+    t =    50.57s         Capturing element debug description
+    t =    51.22s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    51.22s         Checking existence of `"screen" Any`
+    t =    52.01s         Capturing element debug description
+    t =    52.21s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    52.21s         Checking existence of `"screen" Any`
+    t =    55.91s         Capturing element debug description
+    t =    56.22s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    56.22s         Checking existence of `"screen" Any`
+    t =    61.50s         Capturing element debug description
+    t =    62.23s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    62.23s         Checking existence of `"screen" Any`
+    t =    64.39s         Capturing element debug description
+    t =    65.25s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    65.25s         Checking existence of `"screen" Any`
+    t =    66.61s         Capturing element debug description
+    t =    67.25s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    67.25s         Checking existence of `"screen" Any`
+    t =    70.30s Waiting 40.0s for "screen" Any to exist
+    t =    71.38s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    71.38s         Checking existence of `"screen" Any`
+    t =    72.78s Tap "screen" Any
+    t =    72.79s     Wait for com.rollcredits.game to idle
+    t =    73.09s     Find the "screen" Any
+    t =    73.28s     Check for interrupting elements affecting "screen" Button
+    t =    73.32s         Wait for com.apple.SurfBoard to idle
+    t =    73.63s     Synthesize event
+    t =    78.13s     Wait for com.rollcredits.game to idle
+    t =    85.21s Find the Target Application 'com.rollcredits.game'
+    t =    85.46s Screenshots of elements are not supported.
+    t =    85.96s Added attachment named 'The film'
+    t =    85.97s Waiting 40.0s for "toReviews" Any to exist
+2026-12-25 22:07:51.184502+0000 RollCreditsUITests-Runner[27794:82598] [AXLoading] Failed to load item AXCodeItem<0x108b98af0> [Rank:6000] SpringBoardUIServices [AXBundle name:/Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices] [Platforms and Targets:{     iOS = SpringBoardUIServices; } Framework] [Excluded: (null)]. error: Error Domain=AXLoading Code=0 "URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle" UserInfo={NSLocalizedDescription=URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle}
+    t =    86.99s     Checking `Expect predicate `existsNoRetry == 1` for object "toReviews" Any`
+    t =    86.99s         Checking existence of `"toReviews" Any`
+    t =    89.75s Tap "toReviews" Any
+    t =    89.75s     Wait for com.rollcredits.game to idle
+    t =    89.95s     Find the "toReviews" Any
+    t =    90.38s     Check for interrupting elements affecting "toReviews" Button
+    t =    90.41s         Wait for com.apple.SurfBoard to idle
+    t =    90.45s     Synthesize event
+    t =    92.63s     Wait for com.rollcredits.game to idle
+    t =    93.86s Waiting 120.0s for "reviews" Any to exist
+    t =    94.87s     Checking `Expect predicate `existsNoRetry == 1` for object "reviews" Any`
+    t =    94.87s         Checking existence of `"reviews" Any`
+    t =    95.30s Find the Target Application 'com.rollcredits.game'
+    t =    95.49s Screenshots of elements are not supported.
+    t =    95.50s Added attachment named 'Reviews'
+    t =    95.51s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' passed (96.752 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testOwnFilm]' started.
+    t =     0.00s Start Test at 2026-12-25 22:08:01.826
+    t =     0.19s Set Up
+    t =     0.20s Open com.rollcredits.game
+    t =     0.20s     Launch com.rollcredits.game
+    t =     0.20s         Terminate com.rollcredits.game:27937
+2026-12-25 22:08:05.280 xcodebuild[13509:43380] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 22:08:05.283 xcodebuild[13509:43380] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     6.03s         Setting up automation session
+    t =    11.44s         Wait for com.rollcredits.game to idle
+    t =    18.85s Waiting 40.0s for "ownFilm" Any to exist
+    t =    19.88s     Checking `Expect predicate `existsNoRetry == 1` for object "ownFilm" Any`
+    t =    19.92s         Checking existence of `"ownFilm" Any`
+    t =    30.14s Tap "ownFilm" Any
+    t =    30.14s     Wait for com.rollcredits.game to idle
+    t =    30.16s     Find the "ownFilm" Any
+    t =    37.39s     Check for interrupting elements affecting "ownFilm" Button
+    t =    37.41s         Wait for com.apple.SurfBoard to idle
+    t =    37.67s     Synthesize event
+    t =    39.87s     Wait for com.rollcredits.game to idle
+    t =    45.25s Waiting 40.0s for "example" Any to exist
+    t =    46.32s     Checking `Expect predicate `existsNoRetry == 1` for object "example" Any`
+    t =    46.33s         Checking existence of `"example" Any`
+    t =    50.09s Tap "example" Any
+    t =    50.09s     Wait for com.rollcredits.game to idle
+    t =    50.10s     Find the "example" Any
