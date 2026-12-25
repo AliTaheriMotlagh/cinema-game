@@ -1,0 +1,8 @@
+30 pictures
+mix 65 s, -16.0 LUFS, peak -1.0 dB, voices over music 8.9 dB
+voices 27884FE4-057E-408A-8101-0B26441B611E: 5 lines, 0 new, 2.0 1.4 0.7 2.4 2.1 seconds, 4 with word times
+voices 27884FE4-057E-408A-8101-0B26441B611E: 5 lines, 5 new, 2.0 1.4 0.7 2.4 2.1 seconds, 4 with word times
+voices AF47E6D7-F719-4340-B569-339F58D650D9: 4 lines, 0 new, 1.2 2.9 1.4 2.7 seconds, 4 with word times
+voices AF47E6D7-F719-4340-B569-339F58D650D9: 4 lines, 4 new, 1.2 2.9 1.4 2.7 seconds, 4 with word times
+frames: 28 a second on average, 0 at worst
+graphics memory: 0 MB at most
