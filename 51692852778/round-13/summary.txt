@@ -13,3 +13,5 @@ FAIL package (281 s)
 ✘ Test "Every stage lesson starts unsolved and its reference solution wins" failed after 41.796 seconds with 6 issues.
 ✘ Suite "Lessons on the set" failed after 72.331 seconds with 6 issues.
 ✘ Test run with 126 tests in 32 suites failed after 72.333 seconds with 7 issues.
+swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
+PASS lint (3 s)
