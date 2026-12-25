@@ -1,0 +1,40 @@
+[0/1] Planning build
+Building for production...
+[0/2] Write swift-version-7974D3F7F03D5E95.txt
+Build of product 'stageshot' complete! (0.24s)
+face 22509.5 lux, grey card +1.78 stops ["sky.sun": 17416.1, "fire": 28.3]
+gpu 16.2 ms
+face 171.0 lux, grey card +1.71 stops ["wall": 0.0, "moon": 167.7, "security": 0.0, "sky.moon": 0.2, "back": 0.0]
+gpu 29.1 ms
+face 866.3 lux, grey card +0.05 stops ["sun": 0.0, "sky.sun": 0.0, "window": 0.0, "lamp": 2.5, "pendant": 5.2]
+gpu 45.8 ms
+face 83.6 lux, grey card -0.30 stops ["sky.moon": 0.0, "window": 0.0, "moon": 0.0, "street": 0.0, "desk": 70.6]
+gpu 23.9 ms
+face 67.1 lux, grey card +0.36 stops ["desk": 47.7, "street": 0.0, "window": 0.0, "sky.moon": 0.0, "key": 10.5]
+gpu 27.1 ms
+face 1015.9 lux, grey card +1.21 stops ["pendant": 0.0, "lamp": 0.0, "sky.sun": 0.0, "window": 405.8]
+gpu 37.5 ms
+face 104.8 lux, grey card +1.00 stops ["back": 0.0, "key": 104.8]
+gpu 6.0 ms
+face 233.0 lux, grey card +0.15 stops ["key": 193.6, "fill": 39.3, "back": 0.0]
+gpu 12.8 ms
+face 113.3 lux, grey card +0.14 stops ["key": 113.3, "back": 0.0]
+gpu 18.5 ms
+face 122.0 lux, grey card +0.25 stops ["screen": 0.0, "sky.sun": 0.0, "work": 31.8]
+gpu 16.4 ms
+face 370.5 lux, grey card +0.82 stops ["back": 0.0, "key": 315.6, "fill": 55.0]
+gpu 4.7 ms
+face 373.4 lux, grey card +0.83 stops ["fill": 56.7, "back": 0.0, "key": 316.7]
+gpu 4.8 ms
+face 373.2 lux, grey card +0.83 stops ["key": 316.5, "fill": 56.7, "back": 0.0]
+gpu 5.0 ms
+face 373.3 lux, grey card +0.83 stops ["fill": 56.7, "key": 316.6, "back": 0.0]
+gpu 5.4 ms
+face 373.1 lux, grey card +0.83 stops ["back": 0.0, "fill": 55.7, "key": 317.4]
+gpu 4.7 ms
+face 372.6 lux, grey card +0.83 stops ["back": 0.0, "fill": 54.2, "key": 318.3]
+gpu 4.5 ms
+face 374.2 lux, grey card +0.84 stops ["back": 0.0, "key": 318.5, "fill": 55.7]
+gpu 7.0 ms
+face 371.1 lux, grey card +0.83 stops ["fill": 55.7, "back": 0.0, "key": 315.4]
+gpu 8.8 ms
