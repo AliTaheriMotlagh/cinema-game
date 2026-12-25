@@ -1613,3 +1613,28 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testProbe]' started.
 Test Case '-[RollCreditsUITests.RollCreditsUITests testProbe]' failed (82.686 seconds).
 2026-12-25 22:58:00.684692+0000 RollCreditsUITests-Runner[30829:85466] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
 2026-12-25 22:58:00.883638+0000 RollCreditsUITests-Runner[30829:85876] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-25 23:01:03.693614+0000 RollCreditsUITests-Runner[34828:98773] [Default] Running tests...
+objc[34828]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x107fc4310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x107e14398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-25 23:01:34.084.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-25 23:01:34.085.
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-25 23:01:34.085.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-25 23:01:34.086.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+2026-12-25 23:01:36.831 xcodebuild[11351:36841] [MT] IDETestOperationsObserverDebug: 352.529 elapsed -- Testing started completed.
+2026-12-25 23:01:36.832 xcodebuild[11351:36841] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 23:01:36.832 xcodebuild[11351:36841] [MT] IDETestOperationsObserverDebug: 352.529 sec, +352.529 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-testProbe.xcresult
+
+Failing tests:
+	RollCreditsUITests.testProbe()
+
+** TEST FAILED **
+
+Testing started
