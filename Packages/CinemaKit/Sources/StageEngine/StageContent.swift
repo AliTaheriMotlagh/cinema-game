@@ -11,6 +11,8 @@ public final class StageContent {
     private var textures: [String: MTLTexture] = [:]
     private var sets: [String: SetAsset] = [:]
     private var actors: [String: ActorAsset] = [:]
+    /// Places that somebody measured, by the name a scene calls them, and how often each was built again.
+    private var locations: [String: Location] = [:], manifests: [String: SetManifest] = [:], built: BuiltSet?, stamps: [String: Int] = [:]
 
     public init(device: MTLDevice, folder: URL) {
         self.device = device
@@ -32,10 +34,35 @@ public final class StageContent {
         return texture
     }
 
+    /// Takes in a location, or its newest version. Whoever has it on screen sees the change with the next picture.
+    public func add(_ location: Location) {
+        guard locations[location.id] != location else { return }
+        locations[location.id] = location
+        manifests[location.id] = nil
+        if built?.manifest.id == location.id { built = nil }
+        sets[location.id] = nil
+        stamps[location.id, default: 0] += 1
+    }
+
+    func stamp(of set: String) -> Int { stamps[set] ?? 0 }
+
+    private func build(_ location: Location) throws -> BuiltSet {
+        if let built, built.manifest.id == location.id { return built }
+        let done = try SetBuilder.build(location) { set in
+            try BuiltSet(manifest: self.manifest(set), data: Data(contentsOf: self.folder.appending(path: "sets/\(set).bin"), options: .mappedIfSafe))
+        }
+        // The geometry of one location is enough to keep; the lists are small.
+        built = done
+        manifests[location.id] = done.manifest
+        return done
+    }
+
     public func set(_ id: String) throws -> SetAsset {
         if let asset = sets[id] { return asset }
         let asset = if id == Limbo.id {
             try Limbo.build(content: self)
+        } else if let location = locations[id] {
+            try SetAsset(manifest: build(location).manifest, data: build(location).data, content: self)
         } else {
             try SetAsset(
                 manifest: manifest(id), data: Data(contentsOf: folder.appending(path: "sets/\(id).bin"), options: .mappedIfSafe), content: self
@@ -49,7 +76,8 @@ public final class StageContent {
     }
 
     public func manifest(_ id: String) throws -> SetManifest {
-        try JSONDecoder().decode(SetManifest.self, from: Data(contentsOf: folder.appending(path: "sets/\(id).json")))
+        if let location = locations[id] { return try manifests[id] ?? build(location).manifest }
+        return try JSONDecoder().decode(SetManifest.self, from: Data(contentsOf: folder.appending(path: "sets/\(id).json")))
     }
 
     func actor(_ id: String) throws -> ActorAsset {

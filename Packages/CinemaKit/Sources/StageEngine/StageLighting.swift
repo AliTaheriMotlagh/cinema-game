@@ -55,7 +55,10 @@ struct LightingBuilder {
 
     // MARK: Sun and sky
 
-    private var sun: (altitude: Double, azimuth: Double) { SunModel().position(hour: state.atmosphere.hour) }
+    private var sun: (altitude: Double, azimuth: Double) {
+        let (altitude, azimuth) = (manifest.sun ?? SunModel()).position(hour: state.atmosphere.hour)
+        return (altitude, azimuth - (manifest.facing ?? 0))
+    }
 
     private func addSunAndSky(to plan: inout LightingPlan) {
         let (altitude, azimuth) = sun

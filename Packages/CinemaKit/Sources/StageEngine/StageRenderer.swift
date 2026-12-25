@@ -74,7 +74,7 @@ public final class StageRenderer {
     // Scene cache.
     private(set) var set: SetAsset?
     private var setDrawables: [Drawable] = []
-    private var setKey = 0
+    private var setKey = 0, setStamp = 0
     private var skyKey = 0
     private var bodies: [String: ActorBody] = [:]
     private var gearTransforms: [String: simd_float4x4] = [:]
@@ -491,9 +491,10 @@ public final class StageRenderer {
 
     /// Loads the set if it changed and refreshes colours, switches and struck items.
     private func load(_ state: StageState) throws {
-        if set?.manifest.id != state.set {
+        if set?.manifest.id != state.set || setStamp != content.stamp(of: state.set) {
             let asset = try content.set(state.set)
             set = asset
+            setStamp = content.stamp(of: state.set)
             setKey = 0
             probes = []
             surfelRadiance = nil

@@ -231,6 +231,10 @@ public struct SetManifest: Codable, Sendable {
     public var practicals: [Practical]
     public var probes: Probes?
     public var mirror: Mirror?
+    /// Where on earth, and on which day. The studio's own sets stand somewhere warm in spring.
+    public var sun: SunModel?
+    /// The compass direction one looks in towards the back wall: 0 north, 90 east.
+    public var facing: Double?
     public var vertexCount: Int
     public var indexCount: Int
 

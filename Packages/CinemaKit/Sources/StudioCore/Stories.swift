@@ -38,6 +38,12 @@ public struct ScriptScene: Codable, Hashable, Identifiable, Sendable {
         public var part: String
         public var kind: Kind
         public var emotion: Emotion
+
+        public init(part: String, kind: Kind, emotion: Emotion) {
+            self.part = part
+            self.kind = kind
+            self.emotion = emotion
+        }
     }
 
     public func mark(_ part: String, in manifest: SetManifest) -> Mark? { marks[part].flatMap(manifest.mark) }
