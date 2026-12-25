@@ -248,6 +248,43 @@ final class RollCreditsUITests: XCTestCase {
         XCTAssertTrue(element("shift.writer").waitForExistence(timeout: 10), "The day does not lead back to the job")
     }
 
+    /// Temporary: what happens at the way out of a brief, in both languages.
+    func testProbe() {
+        func tell(_ when: String) {
+            for id in ["start", "back", "next", "role.dp"] {
+                let all = app.descendants(matching: .any).matching(identifier: id).allElementsBoundByIndex
+                print("PROBE \(when) \(id): \(all.map { "\($0.frame)" })")
+            }
+            keep(when)
+        }
+        for language in ["en", "fa"] {
+            app.terminate()
+            launch("-openLesson", "op.closeup", "-language", language)
+            XCTAssertTrue(element("start").waitForExistence(timeout: 60))
+            sleep(3)
+            tell("\(language) before")
+            let window = app.windows.firstMatch.frame, x = language == "en" ? 44 : window.width - 44
+            for (name, at) in [("middle", x), ("inner", language == "en" ? 60 : window.width - 60)] where element("start").exists {
+                app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: at, dy: 34)).tap()
+                sleep(3)
+                tell("\(language) after a touch at the \(name)")
+            }
+        }
+        launch("-language", "en")
+        XCTAssertTrue(element("name").waitForExistence(timeout: 40))
+        element("language.fa").tap()
+        sleep(2)
+        element("name").tap()
+        element("name").typeText("Ada\n")
+        XCTAssertTrue(element("start").waitForExistence(timeout: 20))
+        sleep(3)
+        tell("switched before")
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: app.windows.firstMatch.frame.width - 44, dy: 34)).tap()
+        sleep(3)
+        tell("switched after")
+        print("PROBE TREE " + app.debugDescription)
+    }
+
     /// The whole game turns round for Persian, and back.
     func testBothLanguages() {
         launch("-language", "en")
