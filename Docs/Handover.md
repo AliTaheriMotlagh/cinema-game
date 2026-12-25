@@ -83,6 +83,7 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 On GitHub, the `Workshop` workflow runs any list of these phases on one Mac and puts logs and pictures on the branch
 `workshop-results`, which it makes when it is not there: `ios mac tv vision devices archive package lint shots stills pictures play-small play-pad play-mac play-tv
 play-vision tour-small tour-large tour-pad tour-mac tour-tv tour-vision tour-days install pack`.
+The branch holds nothing but those logs and pictures, over a gigabyte by now. Nothing needs it, so delete it whenever you like.
 
 ## TestFlight
 
