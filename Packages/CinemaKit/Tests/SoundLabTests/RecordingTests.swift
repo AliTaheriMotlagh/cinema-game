@@ -1,5 +1,5 @@
 import Foundation
-@testable import SoundLab
+import SoundLab
 import Testing
 #if canImport(AVFoundation)
 import AVFoundation

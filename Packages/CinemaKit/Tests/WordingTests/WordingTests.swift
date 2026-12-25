@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import Wording
+import Wording
 
 struct WordingTests {
     private func persian<T>(_ body: () throws -> T) rethrows -> T { try Wording.$rehearsed.withValue(.persian, operation: body) }

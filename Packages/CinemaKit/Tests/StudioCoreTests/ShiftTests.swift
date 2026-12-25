@@ -1,6 +1,6 @@
 import Foundation
 import StageModel
-@testable import StudioCore
+import StudioCore
 import Testing
 import Wording
 

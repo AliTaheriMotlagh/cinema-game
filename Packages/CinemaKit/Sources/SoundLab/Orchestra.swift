@@ -22,18 +22,18 @@ public struct Orchestra: Sendable {
     }
 
     /// The list of recordings, as `Content/sounds/orchestra.json` keeps it.
-    struct Listing: Decodable {
-        struct Zone: Decodable {
-            var file: String
-            var pitch: Double
-            var strength: Float
-            var gain: Float
-            var start: Double
-            var loop: [Double]?
+    package struct Listing: Decodable {
+        package struct Zone: Decodable {
+            package var file: String
+            package var pitch: Double
+            package var strength: Float
+            package var gain: Float
+            package var start: Double
+            package var loop: [Double]?
         }
 
-        var release: Double
-        var zones: [Zone]
+        package var release: Double
+        package var zones: [Zone]
     }
 
     var sections: [String: Section] = [:]
@@ -54,7 +54,7 @@ public struct Orchestra: Sendable {
     }
 
     /// One note. `attack` softens the start for a section that creeps in; `detune` is in cents.
-    func play(_ name: String, pitch: Double, strength: Float, seconds: Double, attack: Double = 0, release: Double? = nil, detune: Double = 0, skip: Double = 0) -> [Float] {
+    package func play(_ name: String, pitch: Double, strength: Float, seconds: Double, attack: Double = 0, release: Double? = nil, detune: Double = 0, skip: Double = 0) -> [Float] {
         guard let section = sections[name] else { return [] }
         // The nearest pitch wins; between two of the same, the one played about as hard.
         let zone = section.zones.min { a, b in
