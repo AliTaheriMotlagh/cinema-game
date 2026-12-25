@@ -388,3 +388,189 @@ Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' star
     t =    78.52s         Find the "dial.ND filter" Other
     t =    79.01s         Find the "dial.ND filter" Other
     t =    79.32s         Find the "dial.ND filter" Other
+    t =    80.68s     Wait for com.rollcredits.game to idle
+    t =    81.70s Find the "take" Button
+    t =    82.30s Find the "take" Button
+    t =    82.76s Press "dial.ND filter" Any[0.50, 0.70] for 0.1 seconds, then drag to "dial.ND filter" Any[0.50, 0.70] -> (-60.0, 0.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    82.76s     Wait for com.rollcredits.game to idle
+    t =    82.76s     Find the "dial.ND filter" Any
+    t =    83.15s     Check for interrupting elements affecting "dial.ND filter" Other
+    t =    83.16s         Wait for com.apple.SurfBoard to idle
+    t =    83.21s     Synthesize event
+    t =    83.21s         Find the "dial.ND filter" Other
+    t =    83.57s         Find the "dial.ND filter" Other
+    t =    83.87s         Find the "dial.ND filter" Other
+    t =    84.20s         Find the "dial.ND filter" Other
+    t =    84.54s         Find the "dial.ND filter" Other
+    t =    85.71s     Wait for com.rollcredits.game to idle
+    t =    86.75s Find the "take" Button
+    t =    87.43s Find the "take" Button
+    t =    88.42s Press "dial.ND filter" Any[0.50, 0.70] for 0.1 seconds, then drag to "dial.ND filter" Any[0.50, 0.70] -> (-60.0, 0.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    88.43s     Wait for com.rollcredits.game to idle
+    t =    88.44s     Find the "dial.ND filter" Any
+    t =    89.10s     Check for interrupting elements affecting "dial.ND filter" Other
+    t =    89.18s         Wait for com.apple.SurfBoard to idle
+    t =    89.44s     Synthesize event
+    t =    89.44s         Find the "dial.ND filter" Other
+    t =    90.07s         Find the "dial.ND filter" Other
+    t =    90.61s         Find the "dial.ND filter" Other
+    t =    91.03s         Find the "dial.ND filter" Other
+    t =    91.43s         Find the "dial.ND filter" Other
+    t =    92.39s     Wait for com.rollcredits.game to idle
+    t =    93.41s Find the "take" Button
+    t =    93.66s Find the "take" Button
+    t =    93.92s Press "dial.ND filter" Any[0.50, 0.70] for 0.1 seconds, then drag to "dial.ND filter" Any[0.50, 0.70] -> (-60.0, 0.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    93.92s     Wait for com.rollcredits.game to idle
+    t =    93.93s     Find the "dial.ND filter" Any
+    t =    94.25s     Check for interrupting elements affecting "dial.ND filter" Other
+    t =    94.26s         Wait for com.apple.SurfBoard to idle
+    t =    94.29s     Synthesize event
+    t =    94.29s         Find the "dial.ND filter" Other
+    t =    94.80s         Find the "dial.ND filter" Other
+    t =    95.06s         Find the "dial.ND filter" Other
+    t =    95.31s         Find the "dial.ND filter" Other
+    t =    95.55s         Find the "dial.ND filter" Other
+    t =    96.40s     Wait for com.rollcredits.game to idle
+    t =    97.41s Find the "take" Button
+    t =    97.77s Find the "take" Button
+    t =    98.17s Press "dial.ND filter" Any[0.50, 0.70] for 0.1 seconds, then drag to "dial.ND filter" Any[0.50, 0.70] -> (-60.0, 0.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    98.17s     Wait for com.rollcredits.game to idle
+    t =    98.19s     Find the "dial.ND filter" Any
+    t =    98.50s     Check for interrupting elements affecting "dial.ND filter" Other
+    t =    98.51s         Wait for com.apple.SurfBoard to idle
+    t =    98.55s     Synthesize event
+    t =    98.55s         Find the "dial.ND filter" Other
+    t =    98.96s         Find the "dial.ND filter" Other
+    t =    99.25s         Find the "dial.ND filter" Other
+    t =    99.51s         Find the "dial.ND filter" Other
+    t =    99.93s         Find the "dial.ND filter" Other
+    t =   101.31s     Wait for com.rollcredits.game to idle
+    t =   102.35s Find the "take" Button
+    t =   102.68s Find the "take" Button
+    t =   103.13s Press "dial.ND filter" Any[0.50, 0.70] for 0.1 seconds, then drag to "dial.ND filter" Any[0.50, 0.70] -> (-60.0, 0.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   103.13s     Wait for com.rollcredits.game to idle
+    t =   103.15s     Find the "dial.ND filter" Any
+    t =   103.48s     Check for interrupting elements affecting "dial.ND filter" Other
+    t =   103.50s         Wait for com.apple.SurfBoard to idle
+    t =   103.55s     Synthesize event
+    t =   103.55s         Find the "dial.ND filter" Other
+    t =   103.80s         Find the "dial.ND filter" Other
+    t =   104.02s         Find the "dial.ND filter" Other
+    t =   104.21s         Find the "dial.ND filter" Other
+    t =   104.41s         Find the "dial.ND filter" Other
+    t =   105.36s     Wait for com.rollcredits.game to idle
+    t =   106.38s Find the "take" Button
+    t =   106.67s Find the "take" Button
+    t =   106.93s Press "dial.ND filter" Any[0.50, 0.70] for 0.1 seconds, then drag to "dial.ND filter" Any[0.50, 0.70] -> (-60.0, 0.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   106.93s     Wait for com.rollcredits.game to idle
+    t =   106.98s     Find the "dial.ND filter" Any
+    t =   108.82s     Check for interrupting elements affecting "dial.ND filter" Other
+    t =   108.84s         Wait for com.apple.SurfBoard to idle
+    t =   109.15s     Synthesize event
+    t =   109.15s         Find the "dial.ND filter" Other
+    t =   109.76s         Find the "dial.ND filter" Other
+    t =   110.29s         Find the "dial.ND filter" Other
+    t =   111.80s         Find the "dial.ND filter" Other
+    t =   112.18s         Find the "dial.ND filter" Other
+    t =   113.41s     Wait for com.rollcredits.game to idle
+    t =   114.43s Find the "take" Button
+    t =   114.85s Find the "take" Button
+    t =   115.27s Press "dial.ND filter" Any[0.50, 0.70] for 0.1 seconds, then drag to "dial.ND filter" Any[0.50, 0.70] -> (-60.0, 0.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   115.27s     Wait for com.rollcredits.game to idle
+    t =   115.28s     Find the "dial.ND filter" Any
+    t =   115.71s     Check for interrupting elements affecting "dial.ND filter" Other
+    t =   115.73s         Wait for com.apple.SurfBoard to idle
+    t =   115.77s     Synthesize event
+    t =   115.77s         Find the "dial.ND filter" Other
+    t =   116.15s         Find the "dial.ND filter" Other
+    t =   116.51s         Find the "dial.ND filter" Other
+    t =   116.88s         Find the "dial.ND filter" Other
+    t =   117.29s         Find the "dial.ND filter" Other
+    t =   118.47s     Wait for com.rollcredits.game to idle
+    t =   119.49s Find the "take" Button
+    t =   120.31s Find the "take" Button
+    t =   121.19s Press "dial.ND filter" Any[0.50, 0.70] for 0.1 seconds, then drag to "dial.ND filter" Any[0.50, 0.70] -> (-60.0, 0.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   121.19s     Wait for com.rollcredits.game to idle
+    t =   121.20s     Find the "dial.ND filter" Any
+    t =   122.37s     Check for interrupting elements affecting "dial.ND filter" Other
+    t =   122.40s         Wait for com.apple.SurfBoard to idle
+    t =   122.45s     Synthesize event
+    t =   122.46s         Find the "dial.ND filter" Other
+    t =   122.82s         Find the "dial.ND filter" Other
+    t =   123.14s         Find the "dial.ND filter" Other
+    t =   123.52s         Find the "dial.ND filter" Other
+    t =   123.93s         Find the "dial.ND filter" Other
+    t =   125.64s     Wait for com.rollcredits.game to idle
+    t =   126.71s Find the "take" Button
+    t =   127.30s Find the "take" Button
+    t =   127.59s Press "dial.ND filter" Any[0.50, 0.70] for 0.1 seconds, then drag to "dial.ND filter" Any[0.50, 0.70] -> (-60.0, 0.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   127.59s     Wait for com.rollcredits.game to idle
+    t =   127.60s     Find the "dial.ND filter" Any
+    t =   128.03s     Check for interrupting elements affecting "dial.ND filter" Other
+    t =   128.05s         Wait for com.apple.SurfBoard to idle
+    t =   128.10s     Synthesize event
+    t =   128.10s         Find the "dial.ND filter" Other
+    t =   128.54s         Find the "dial.ND filter" Other
+    t =   128.90s         Find the "dial.ND filter" Other
+    t =   129.34s         Find the "dial.ND filter" Other
+    t =   129.75s         Find the "dial.ND filter" Other
+    t =   130.97s     Wait for com.rollcredits.game to idle
+    t =   131.98s Find the "take" Button
+    t =   132.43s Find the "take" Button
+    t =   132.70s Press "dial.ND filter" Any[0.50, 0.70] for 0.1 seconds, then drag to "dial.ND filter" Any[0.50, 0.70] -> (-60.0, 0.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   132.70s     Wait for com.rollcredits.game to idle
+    t =   132.70s     Find the "dial.ND filter" Any
+    t =   132.95s     Check for interrupting elements affecting "dial.ND filter" Other
+    t =   133.09s         Wait for com.apple.SurfBoard to idle
+    t =   133.15s     Synthesize event
+    t =   133.16s         Find the "dial.ND filter" Other
+    t =   133.60s         Find the "dial.ND filter" Other
+    t =   135.63s         Find the "dial.ND filter" Other
+    t =   136.52s         Find the "dial.ND filter" Other
+    t =   136.85s         Find the "dial.ND filter" Other
+    t =   138.01s     Wait for com.rollcredits.game to idle
+    t =   139.05s Find the "take" Button
+    t =   139.30s Find the "take" Button
+    t =   139.60s Find the "take" Button
+    t =   139.86s Find the "take" Button
+/Users/runner/work/cinema-game/cinema-game/AppUITests/OtherDevicesUITests.swift:126: error: -[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn] : XCTAssertTrue failed - The goals were not met: 1 of 3 goals met
+    t =   144.08s Tear Down
+2026-12-25 01:14:18.024370+0000 RollCreditsUITests-Runner[15745:51503] [AXLoading] Failed to load item AXCodeItem<0x109b7caf0> [Rank:6000] SpringBoardUIServices [AXBundle name:/Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices] [Platforms and Targets:{     iOS = SpringBoardUIServices; } Framework] [Excluded: (null)]. error: Error Domain=AXLoading Code=0 "URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle" UserInfo={NSLocalizedDescription=URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle}
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' failed (146.626 seconds).
+2026-12-25 01:14:20.566770+0000 RollCreditsUITests-Runner[15745:51503] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-25 01:14:20.620215+0000 RollCreditsUITests-Runner[15745:52649] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-25 01:14:38.146529+0000 RollCreditsUITests-Runner[20535:62093] [Default] Running tests...
+2026-12-25 01:14:38.476635+0000 RollCreditsUITests-Runner[20535:62314] [plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x10a8ddd20> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-25 01:14:38.909699+0000 RollCreditsUITests-Runner[20535:62314] [connection] nw_socket_copy_info [C1:2] getsockopt TCP_INFO failed [102: Operation not supported on socket]
+2026-12-25 01:14:38.910079+0000 RollCreditsUITests-Runner[20535:62314] [] nw_socket_copy_info getsockopt TCP_INFO failed [102: Operation not supported on socket]
+objc[20535]: Class AXMRUIAccessibilityAssertionService is implemented in both /Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AccessibilityUIUtilities.framework/AccessibilityUIUtilities (0x1f7396748) and /Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/MuseAccessibilityUI.framework/MuseAccessibilityUI (0x106464118). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[20535]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a250398) and /Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10b140310). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+2026-12-25 01:14:45.538224+0000 RollCreditsUITests-Runner[20535:62093] [AXLoading] Failed to load item AXCodeItem<0x10ab7cb60> [Rank:6000] SpringBoardUIServices [AXBundle name:/Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices] [Platforms and Targets:{     iOS = SpringBoardUIServices; } Framework] [Excluded: (null)]. error: Error Domain=AXLoading Code=0 "URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle" UserInfo={NSLocalizedDescription=URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle}
+Test Suite 'Selected tests' started at 2026-12-25 01:14:45.752.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-25 01:14:45.758.
+Test Suite 'OtherDevicesUITests' started at 2026-12-25 01:14:45.759.
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' started.
+    t =     0.02s Start Test at 2026-12-25 01:14:45.779
+    t =     0.17s Set Up
+    t =     0.19s Open com.rollcredits.game
+    t =     0.19s     Launch com.rollcredits.game
+2026-12-25 01:14:48.826 xcodebuild[8759:31313] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 01:14:48.827 xcodebuild[8759:31313] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-25 01:14:46.852710+0000 RollCreditsUITests-Runner[20535:62093] [AXLoading] Failed to load item AXCodeItem<0x10ab7cb60> [Rank:6000] SpringBoardUIServices [AXBundle name:/Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices] [Platforms and Targets:{     iOS = SpringBoardUIServices; } Framework] [Excluded: (null)]. error: Error Domain=AXLoading Code=0 "URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle" UserInfo={NSLocalizedDescription=URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle}
+2026-12-25 01:14:48.778409+0000 RollCreditsUITests-Runner[20535:62093] [AXLoading] Failed to load item AXCodeItem<0x10ab7cb60> [Rank:6000] SpringBoardUIServices [AXBundle name:/Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices] [Platforms and Targets:{     iOS = SpringBoardUIServices; } Framework] [Excluded: (null)]. error: Error Domain=AXLoading Code=0 "URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle" UserInfo={NSLocalizedDescription=URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle}
+2026-12-25 01:14:49.301694+0000 RollCreditsUITests-Runner[20535:62093] [AXLoading] Failed to load item AXCodeItem<0x10ab7cb60> [Rank:6000] SpringBoardUIServices [AXBundle name:/Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices] [Platforms and Targets:{     iOS = SpringBoardUIServices; } Framework] [Excluded: (null)]. error: Error Domain=AXLoading Code=0 "URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle" UserInfo={NSLocalizedDescription=URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle}
+    t =    16.14s         Setting up automation session
+    t =    16.33s         Wait for com.rollcredits.game to idle
+    t =    21.75s Waiting 40.0s for "premiere" Any to exist
+    t =    22.75s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    24.06s         Checking existence of `"premiere" Any`
+    t =    25.34s Tap "premiere" Any
+    t =    25.34s     Wait for com.rollcredits.game to idle
+    t =    25.42s     Find the "premiere" Any
+    t =    26.23s     Check for interrupting elements affecting "premiere" Button
+    t =    26.73s         Wait for com.apple.SurfBoard to idle
+    t =    26.90s     Synthesize event
+    t =    27.92s     Wait for com.rollcredits.game to idle
