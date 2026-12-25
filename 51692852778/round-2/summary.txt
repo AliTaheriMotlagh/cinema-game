@@ -1,0 +1,4 @@
+4cb4513 News in a player's words on the download page [skip ci] [again package pictures lint]
+PASS package (61 s)
+◇ Test run started.
+✔ Test run with 121 tests in 31 suites passed after 24.749 seconds.
