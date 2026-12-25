@@ -13,7 +13,7 @@ struct PlanScreen: View {
     @State private var desk: PlanDesk
     @State private var tab = Tab.overview
 
-    enum Tab: Hashable, CaseIterable {
+    enum Tab: String, CaseIterable {
         case overview, shots, light, days, todo, kit, money
 
         var name: String {
@@ -56,6 +56,7 @@ struct PlanScreen: View {
         }
         .padding(.horizontal, px(14)).padding(.top, px(8)).background(Theme.black.ignoresSafeArea()).reads()
         .task { await desk.work(out: game) }
+        .onChange(of: game.sheet, initial: true) { if let sheet = game.sheet.flatMap(Tab.init) { tab = sheet } }
         .onDisappear { game.stage.pilot = nil }
     }
 
@@ -162,7 +163,7 @@ private struct Overview: View {
     var body: some View {
         VStack(alignment: .leading, spacing: px(14)) {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: px(118)), spacing: px(8))], spacing: px(8)) {
-                Figure(value: numerals(String(format: "%d:%02d", Int(plan.seconds) / 60, Int(plan.seconds) % 60)), name: "Length")
+                Figure(value: clock(plan.seconds), name: "Length")
                 Figure(value: numeral(plan.days.count), name: "Days of shooting")
                 Figure(value: numeral(plan.setups.count), name: "Setups")
                 Figure(value: numeral(plan.places.count), name: "Places")

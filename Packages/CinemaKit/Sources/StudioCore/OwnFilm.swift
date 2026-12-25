@@ -64,6 +64,11 @@ public extension Story {
     /// Whether the player wrote it.
     var isOwn: Bool { faces != nil }
 
+    /// Whether anybody in it speaks Persian.
+    var isPersian: Bool {
+        scenes.contains { scene in scene.beats.contains { if case let .line(text) = $0.kind { text.unicodeScalars.contains { (0x0600 ... 0x06FF).contains($0.value) } } else { false } } }
+    }
+
     /// An empty script with two people and one room in it, so that there is something to look at from the first minute.
     static func blank(title: String) -> Story {
         var story = Story(id: "own", title: title, logline: "", genre: Tone.drama.name, parts: ["a": "", "b": ""], scenes: [], look: Tone.drama.look)

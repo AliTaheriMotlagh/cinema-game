@@ -13,6 +13,7 @@ struct PageScreen: View {
     @State private var draft: Story
     @State private var beat: Int?
     @State private var isNew = false
+    /// Nil when everything that was written is kept.
     @State private var saving: Task<Void, Never>?
     @State private var tab = Tab.words
 
@@ -52,8 +53,10 @@ struct PageScreen: View {
             }
         }
         .animation(.easeOut(duration: 0.2), value: beat)
-        .onChange(of: draft) { keepSoon() }
-        .onDisappear(perform: keep)
+        .onChange(of: game.sheet, initial: true) { if game.sheet == "beat" { beat = 0 } }
+        .onChange(of: draft) { if draft != game.film(id)?.own { keepSoon() } }
+        .onChange(of: game.film(id)?.own) { _, now in if saving == nil, let now { draft = now } }
+        .onDisappear { if saving != nil { keep() } }
     }
 
     private func names(_ index: Int) -> [String: String] {
@@ -221,6 +224,7 @@ struct PageScreen: View {
 
     private func keep() {
         saving?.cancel()
+        saving = nil
         game.rewrite(id, as: draft)
     }
 

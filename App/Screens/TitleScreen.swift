@@ -47,7 +47,7 @@ struct TitleScreen: View {
             Way(symbol: "sun.horizon.fill", kind: say("A day on the job"), title: day.title.said, detail: Role.named(day.role).title.said) { game.path = [.career, .role(day.role), .shift(day.role)] }.accessibilityIdentifier("shift")
             // Straight back to the film on the desk, if there is one.
             let film = game.films.first { $0.premiere == nil }
-            Way(symbol: "film", kind: say("Make a film"), title: film?.title.said ?? say("Pick a script"), detail: film.map { say("\($0.done.count) of \(FilmProject.Job.allCases.count) jobs yours") } ?? say("Five to choose from")) { game.path = film.map { [.films, .film($0.id)] } ?? [.films] }.accessibilityIdentifier("films")
+            Way(symbol: "film", kind: say("Make a film"), title: film?.title.said ?? say("Pick a script or write one"), detail: film.map { say("\($0.done.count) of \(FilmProject.Job.allCases.count) jobs yours") } ?? say("Five to choose from")) { game.path = film.map { [.films, .film($0.id)] } ?? [.films] }.accessibilityIdentifier("films")
             HStack(spacing: px(10)) {
                 QuietButton(title: "The whole crew", symbol: "list.bullet") { game.path = [.career] }.accessibilityIdentifier("career")
                 MonitorButton(symbol: game.isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill", label: game.isMuted ? "Music on" : "Music off") { game.isMuted.toggle(); game.sound.theme(isOn: !game.isMuted) }.accessibilityIdentifier("music")

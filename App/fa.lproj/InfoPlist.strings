@@ -1,4 +1,5 @@
 /* What the system says about the game. */
 CFBundleDisplayName = "تیتراژ";
 NSMotionUsageDescription = "دستگاهت را حرکت بده تا دوربین فیلم‌برداری حرکت کند.";
+NSMicrophoneUsageDescription = "تیتراژ دیالوگ‌های فیلم خودت را با صدای خودت ضبط می‌کند. صداها روی همین دستگاه می‌مانند.";
 NSPhotoLibraryAddUsageDescription = "وقتی بخواهی، تیتراژ فیلم‌های تمام‌شده‌ات را در Photos ذخیره می‌کند.";

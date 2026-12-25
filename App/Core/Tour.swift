@@ -1,5 +1,7 @@
 import Foundation
+import StageModel
 import StudioCore
+import Wording
 
 /// Walks through the game by itself and says when each screen is ready to be photographed. Tools/tour.sh listens.
 ///
@@ -7,11 +9,12 @@ import StudioCore
 enum Tour {
     private static let samples = ["op.closeup", "dp.nd", "gf.three", "pd.palette", "vx.key", "cl.balance", "di.block", "op.pan", "fp.rack", "so.boom", "op.zolly", "gr.dolly", "ac.clap", "fo.steps", "ad.day", "pr.budget", "sd.mix", "cm.score", "st.fall", "wr.subtext", "sc.continuity", "ca.read", "di.eyes", "di.rhyme", "ed.join", "ar.caption", "wr.secret", "ac.small", "id.pitch", "op.moment", "ed.hold"]
 
-    static func run(_ game: Game, isFull: Bool, isDays: Bool) async {
+    static func run(_ game: Game, _ plan: LaunchPlan) async {
+        let isFull = plan.toursFully
         try? await Task.sleep(for: .seconds(3))
-        if isDays {
+        if plan.toursDays || plan.toursOwn {
             game.setName("Ada Reel")
-            await days(game)
+            if plan.toursOwn { await own(game) } else { await days(game) }
             LaunchPlan.log("tour over")
             return
         }
@@ -83,6 +86,62 @@ enum Tour {
         }
         let film = game.newFilm(.named("reel"))
         await visit(game, "10-direction", [.films, .film(film.id), .job(film.id, .direction)], seconds: 4)
+    }
+
+    /// Somebody comes with a film in their head, and leaves with a plan for the real set.
+    private static func own(_ game: Game) async {
+        await visit(game, "00-films", [.films])
+        let film = game.newFilm(.blank(title: say("My film"))), id = film.id, board: [Route] = [.films, .film(id)]
+        await visit(game, "01-empty", board + [.script(id)])
+        await visit(game, "02-empty-page", board + [.script(id), .page(id, film.script.scenes[0].id)])
+        game.path = board
+        game.rewrite(id, as: .example())
+        guard let story = game.film(id)?.own, let flat = story.locations?.first else { return LaunchPlan.log("problem: the example has no location") }
+        await visit(game, "03-script", board + [.script(id)], seconds: 4)
+        game.sheet = "faces"
+        await stop("04-faces", seconds: 3)
+        game.sheet = nil
+        await visit(game, "05-page", board + [.script(id), .page(id, story.scenes[0].id)])
+        game.sheet = "beat"
+        await stop("06-beat", seconds: 2)
+        game.sheet = nil
+        game.path = board + [.script(id), .location(id, flat.key)]
+        for tab in LocationScreen.Tab.allCases {
+            game.sheet = tab.rawValue
+            await stop("07-place-\(tab.rawValue)", seconds: 2)
+        }
+        game.sheet = "walk"
+        await stop("08-walk", seconds: 8)
+        game.sheet = nil
+        var yard = Location.outside(named: say("The yard"))
+        yard.pieces += [.init(prop: "tree", x: 3, z: -3), .init(prop: "car", x: -2.5, z: 0, turn: 0.2)]
+        game.keep(yard, in: id)
+        game.path = board + [.script(id), .location(id, yard.key)]
+        await stop("09-yard", seconds: 2)
+        game.sheet = "walk"
+        await stop("10-yard-walk", seconds: 8)
+        game.sheet = nil
+        await visit(game, "11-board", board, seconds: 3)
+        game.sceneInHand = 0
+        await visit(game, "12-direction", board + [.job(id, .direction)], seconds: 7)
+        game.sheet = PlanScreen.Tab.overview.rawValue
+        game.path = board + [.plan(id)]
+        await until(240) { game.film(id)?.isShot == true }
+        for tab in PlanScreen.Tab.allCases {
+            game.sheet = tab.rawValue
+            await stop("13-plan-\(tab.rawValue)", seconds: tab == .shots ? 7 : 3)
+        }
+        game.sheet = "print"
+        await stop("14-book", seconds: 9)
+        game.sheet = nil
+        game.path = board + [.premiere(id)]
+        await until(90) { game.stage.clock != nil }
+        await stop("15-title", seconds: 2)
+        await stop("16-screening", seconds: 7)
+        await until((game.film(id)?.length ?? 60) + 30) { game.film(id)?.premiere != nil }
+        await stop("17-reviews", seconds: 2)
+        await visit(game, "18-notices", board, seconds: 3)
+        await export(game, id)
     }
 
     /// Makes a small movie file of the film, to be watched afterwards.

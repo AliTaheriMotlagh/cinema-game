@@ -15,9 +15,10 @@ struct LocationScreen: View {
     @State private var picked: String?
     @State private var isInside = false
     @State private var isLeaving = false
+    /// Nil when everything that was moved is kept.
     @State private var saving: Task<Void, Never>?
 
-    enum Tab: Hashable, CaseIterable {
+    enum Tab: String, CaseIterable {
         case shape, holes, props, marks, sun
 
         var name: String {
@@ -58,8 +59,12 @@ struct LocationScreen: View {
             }
         }
         .onChange(of: place) { keepSoon() }
+        .onChange(of: game.sheet, initial: true) {
+            isInside = game.sheet == "walk"
+            if let sheet = game.sheet.flatMap(Tab.init) { tab = sheet; picked = sheet == .holes ? place.openings.first?.id : sheet == .props ? place.pieces.first?.id : nil }
+        }
         .onChange(of: tab) { if !owns(picked) { picked = nil } }
-        .onDisappear(perform: keep)
+        .onDisappear { if saving != nil { keep() } }
         .animation(.easeInOut(duration: 0.3), value: isInside)
     }
 
@@ -108,6 +113,7 @@ struct LocationScreen: View {
 
     private func keep() {
         saving?.cancel()
+        saving = nil
         if !isLeaving { game.keep(place, in: film) }
     }
 

@@ -24,7 +24,8 @@ struct FilmsScreen: View {
                         }
                         .scrollIndicators(.never).scrollClipDisabled()
                     }
-                    Text(say("Scripts")).font(.label(16)).foregroundStyle(Theme.dim)
+                    Button { beginOwn() } label: { OwnCover() }.buttonStyle(Press()).accessibilityIdentifier("ownFilm")
+                    Text(say("Or take a script that is ready")).font(.label(16)).foregroundStyle(Theme.dim)
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: px(230)), spacing: px(14), alignment: .top)], spacing: px(14)) {
                         ForEach(Story.all) { story in
                             Button { begin(story) } label: { ScriptCover(story: story) }.buttonStyle(Press()).accessibilityIdentifier("story.\(story.id)")
@@ -42,6 +43,33 @@ struct FilmsScreen: View {
     private func begin(_ story: Story) {
         let film = game.newFilm(story)
         game.path.append(.film(film.id))
+    }
+
+    /// An empty page. The film's own board is right behind it.
+    private func beginOwn() {
+        let film = game.newFilm(.blank(title: say("My film")))
+        game.path = [.films, .film(film.id), .script(film.id)]
+    }
+}
+
+/// The way in for somebody with a film in their head.
+private struct OwnCover: View {
+    @Environment(\.room) private var room
+
+    var body: some View {
+        let layout = room.isNarrow ? AnyLayout(VStackLayout(alignment: .leading, spacing: px(12))) : AnyLayout(HStackLayout(spacing: px(20)))
+        layout {
+            Image(systemName: "pencil.and.outline").font(.symbol(34)).foregroundStyle(Theme.lamp).frame(width: px(56))
+            VStack(alignment: .leading, spacing: px(4)) {
+                Text(say("Your own film")).font(.title(24))
+                Text(say("Write your scenes, build your real locations to their measures, light and shoot them here, and watch the film. Then take the plan to the real set: storyboard, light, power, days and money.")).font(.script(14)).foregroundStyle(.white.opacity(0.75)).fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "arrow.forward").font(.symbol(18, .semibold)).foregroundStyle(Theme.lamp)
+        }
+        .multilineTextAlignment(.leading).foregroundStyle(.white).padding(px(18)).frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.slate, in: .rect(cornerRadius: px(5))).overlay(RoundedRectangle(cornerRadius: px(5)).stroke(Theme.lamp.opacity(0.7), lineWidth: px(1.5))).contentShape(.rect)
+        .accessibilityElement(children: .combine).accessibilityAddTraits(.isButton)
     }
 }
 

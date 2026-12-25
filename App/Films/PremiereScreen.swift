@@ -83,8 +83,6 @@ struct PremiereScreen: View {
         .padding(px(16))
     }
 
-    private func clock(_ t: Double) -> String { numerals(String(format: "%d:%02d", Int(t) / 60, Int(t) % 60)) }
-
     // MARK: Work
 
     private func prepare() async {

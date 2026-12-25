@@ -22,6 +22,8 @@
 	<array><string>arm64</string><string>metal</string></array>
 	<key>NSMotionUsageDescription</key>
 	<string>Move your device to move the film camera.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Roll Credits records the lines of your own film in your own voice. The recordings stay on this device.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Roll Credits saves your finished films to Photos when you ask it to.</string>
 	<key>GCSupportsControllerUserInteraction</key><true/>

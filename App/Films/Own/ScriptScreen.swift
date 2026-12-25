@@ -9,6 +9,7 @@ struct ScriptScreen: View {
     @Environment(Game.self) private var game
     var id: UUID
     @State private var draft: Story
+    /// Nil when everything that was written is kept.
     @State private var saving: Task<Void, Never>?
     @State private var casting: Letter?
 
@@ -42,15 +43,20 @@ struct ScriptScreen: View {
         .background(Theme.black).reads()
         .overlay { if let casting { FacePicker(taken: draft.faces ?? [:], letter: casting.id, pick: { choose($0, for: casting.id) }, close: { self.casting = nil }) } }
         .animation(.easeOut(duration: 0.2), value: casting?.id)
-        .onChange(of: draft) { keepSoon() }
-        .onDisappear(perform: keep)
+        .onChange(of: draft) { if draft != game.film(id)?.own { keepSoon() } }
+        .onChange(of: game.film(id)?.own) { _, now in if saving == nil, let now { draft = now } }
+        .onDisappear { if saving != nil { keep() } }
         .onAppear { game.sound.ambience(set: nil) }
+        .onChange(of: game.sheet, initial: true) { casting = game.sheet == "faces" ? Letter(id: "a") : nil }
     }
 
     // MARK: The idea
 
     private var idea: some View {
         VStack(alignment: .leading, spacing: px(12)) {
+            if draft.isEmpty {
+                QuietButton(title: "Show me an example", symbol: "lightbulb") { draft = .example(); keep(); Haptics.click() }.accessibilityIdentifier("example")
+            }
             PaperField(title: "What is it called?", prompt: "A working title is enough", text: $draft.title, isLarge: true, name: "title")
             PaperField(title: "In one sentence", prompt: "A cellist has to sell her instrument to the man who broke it", text: $draft.logline, name: "logline")
             PaperField(title: "What is different at the end?", prompt: "She plays, and he listens for the first time", text: Binding(get: { draft.change ?? "" }, set: { draft.change = $0 }), name: "change")
@@ -151,10 +157,9 @@ struct ScriptScreen: View {
 
     private func keep() {
         saving?.cancel()
+        saving = nil
         game.rewrite(id, as: draft)
     }
-
-    private func clock(_ seconds: Double) -> String { numerals(String(format: "%d:%02d", Int(seconds) / 60, Int(seconds) % 60)) }
 }
 
 extension Story {

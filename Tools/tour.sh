@@ -1,10 +1,10 @@
 #!/bin/bash
 # Lets the game walk through its screens and photographs each one when it says it is ready.
 #
-#     Tools/tour.sh <booted simulator, or "mac"> <RollCredits.app> <folder for the pictures> [short|full|days] [en|fa]
+#     Tools/tour.sh <booted simulator, or "mac"> <RollCredits.app> <folder for the pictures> [short|full|days|own] [en|fa]
 set -uo pipefail
 device=$1 app=$2 out=$3 flag=-tour language=${5:-en}
-case ${4:-short} in full) flag=-fullTour;; days) flag=-dayTour;; esac
+case ${4:-short} in full) flag=-fullTour;; days) flag=-dayTour;; own) flag=-ownTour;; esac
 id=com.rollcredits.game
 mkdir -p "$out"
 log="$PWD/$out/tour.log"
@@ -43,6 +43,7 @@ while [ $state = walking ]; do
                 shoot "$out/$name.jpg" || echo "$name has no picture"
                 touch "$notes/shot-$name";;
             "movie "*) cp "${line#movie }" "$out/film.mov";;
+            "book /"*) cp "${line#book }" "$out/book.pdf";;
             "tour over"*) state=over;;
             esac
         done < <(sed -n "$((seen + 1)),${total}p" "$log")

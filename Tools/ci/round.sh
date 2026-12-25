@@ -115,7 +115,7 @@ for phase in $left; do
     [ "$phase" = "$(echo $left | cut -d' ' -f1)" ] || publish "$out"
     began=$SECONDS
     # A request for a platform that another Mac builds is not for this one.
-    case $phase in tour-mac | tour-fa-mac) made=Release;; tour-tv) made=Release-appletvsimulator;; tour-vision) made=Release-xrsimulator;; tour-* | play-small | play-pad) made=Release-iphonesimulator;; play-mac) made=Release;; play-tv) made=Release-appletvsimulator;; play-vision) made=Release-xrsimulator;; *) made=;; esac
+    case $phase in tour-mac | tour-fa-mac | tour-own-mac) made=Release;; tour-tv | tour-own-tv) made=Release-appletvsimulator;; tour-vision | tour-own-vision) made=Release-xrsimulator;; tour-* | play-small | play-pad) made=Release-iphonesimulator;; play-mac) made=Release;; play-tv) made=Release-appletvsimulator;; play-vision) made=Release-xrsimulator;; *) made=;; esac
     if [ -n "$made" ] && [ ! -d "build/Build/Products/$made/RollCredits.app" ]; then
         case "$made $PHASES " in Release-iphone*" ios "* | Release\ *" mac "* | Release-apple*" tv "* | Release-xr*" vision "*) failed "$phase";; *) say "SKIP $phase"; touch "$state/$phase";; esac
         continue
@@ -241,6 +241,13 @@ print(json.dumps({'version': plistlib.load(open('build/Build/Products/Release/Ro
     tour-large) tour tour-large Release-iphonesimulator full "iPhone 1[78] Pro Max" "Pro Max" && passed "$phase" || failed "$phase";;
     tour-days) tour tour-days Release-iphonesimulator days "iPhone 1[6-9]e" "iPhone SE" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
     tour-pad) tour tour-pad Release-iphonesimulator short "iPad Pro 11" "iPad Pro" && passed "$phase" || failed "$phase";;
+    # Somebody's own film, from the empty page to the plan.
+    tour-own) make "iPhone 16 Pro"; tour tour-own Release-iphonesimulator own "iPhone 16 Pro$" "iPhone 17 Pro$" && passed "$phase" || failed "$phase";;
+    tour-fa-own) spoken=fa tour tour-fa-own Release-iphonesimulator own "iPhone 1[6-9]e" "iPhone SE" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
+    tour-fa-own-pad) spoken=fa tour tour-fa-own-pad Release-iphonesimulator own "iPad Pro 11" "iPad Pro" && passed "$phase" || failed "$phase";;
+    tour-own-mac) tour tour-own-mac Release own mac && passed "$phase" || failed "$phase";;
+    tour-own-tv) tour tour-own-tv Release-appletvsimulator own "Apple TV 4K" && passed "$phase" || failed "$phase";;
+    tour-own-vision) spoken=fa tour tour-own-vision Release-xrsimulator own "Vision Pro" && passed "$phase" || failed "$phase";;
     tour-mac) tour tour-mac Release short mac && passed "$phase" || failed "$phase";;
     tour-tv) tour tour-tv Release-appletvsimulator short "Apple TV 4K" && passed "$phase" || failed "$phase";;
     tour-vision) tour tour-vision Release-xrsimulator short "Vision Pro" && passed "$phase" || failed "$phase";;

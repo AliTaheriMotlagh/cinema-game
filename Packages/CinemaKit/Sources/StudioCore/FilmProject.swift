@@ -306,9 +306,10 @@ public extension AutoCrew {
     static func stock(for scene: ScriptScene) -> CameraState {
         var c = CameraState(focalLength: 40, whiteBalance: 3600, aspect: .scope)
         c.exposure = ExposureSettings(tStop: 2.8, exposureIndex: 800, neutralDensity: 0)
-        let isDay = (6 ... 17.3).contains(scene.hour)
-        switch scene.set.setFamily {
-        case "living", _ where scene.mood == .day && scene.place != nil && !["alley", "desert"].contains(scene.set.setFamily):
+        let family = scene.set.setFamily, isDay = (6 ... 17.3).contains(scene.hour), isOutside = ["alley", "desert"].contains(family)
+        // Whoever measures a room usually wants its windows.
+        switch !isOutside && scene.mood == .day && scene.place != nil ? "living" : family {
+        case "living":
             c.exposure = ExposureSettings(tStop: 4, exposureIndex: 800, neutralDensity: 2)
             c.whiteBalance = 5400
         case "desert":

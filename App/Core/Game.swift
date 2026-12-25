@@ -47,6 +47,8 @@ final class Game {
     @ObservationIgnored var skipsBriefs = LaunchPlan.current.skipsBrief
     /// Set by the tour: a station that takes long to play shows itself, and waits here for its picture to be taken.
     @ObservationIgnored var guide: ((String) async -> Void)?
+    /// Set by the tour: the sheet, or the card, that a screen with several of them shows.
+    var sheet: String?
     /// Posters and headshots already developed, so lists scroll without waiting for the lab.
     @ObservationIgnored var posters: [String: CGImage] = [:]
     @ObservationIgnored var headshots: [String: CGImage] = [:]

@@ -15,12 +15,13 @@ import Wording
 ///     -language fa         speaks Persian, or en for English, whatever the device and the player say
 ///     -tour                walks through every kind of screen, and -fullTour through every lesson too
 ///     -dayTour             plays the shooting days by itself
+///     -ownTour             makes a film from an empty page to the plan for the real set
 ///     -log                 prints the frame rate, the recorded voices and the loudness of mixes
 ///
 /// macOS reads the command line in pairs and takes what is left over for a file to open, and then no window comes. So on
 /// a Mac a switch in front of another one gets a value: -freshStart YES -openLesson op.closeup.
 struct LaunchPlan {
-    var startsFresh = false, opensCareer = false, opensFilms = false, opensPremiere = false, skipsBrief = false, exportsDraft = false, logs = false, tours = false, toursFully = false, toursDays = false
+    var startsFresh = false, opensCareer = false, opensFilms = false, opensPremiere = false, skipsBrief = false, exportsDraft = false, logs = false, tours = false, toursFully = false, toursDays = false, toursOwn = false
     var role: String?, lesson: String?, shift: String?, film: String?
     var job: FilmProject.Job?
     var language: Language?
@@ -37,7 +38,8 @@ struct LaunchPlan {
         exportsDraft = arguments.contains("-draftExport")
         toursFully = arguments.contains("-fullTour")
         toursDays = arguments.contains("-dayTour")
-        tours = toursFully || toursDays || arguments.contains("-tour")
+        toursOwn = arguments.contains("-ownTour")
+        tours = toursFully || toursDays || toursOwn || arguments.contains("-tour")
         logs = tours || arguments.contains("-log")
         role = value("-openRole")
         lesson = value("-openLesson")

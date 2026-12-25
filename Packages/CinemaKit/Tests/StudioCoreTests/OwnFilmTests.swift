@@ -47,6 +47,24 @@ struct OwnFilmTests {
         #expect(film.isOwn && film.scenes.count == 1 && film.scenes[0].state.actors.count == 2)
     }
 
+    @Test func `The example can be filmed as it is, in both languages`() throws {
+        for language in [Language.english, .persian] {
+            try Wording.$rehearsed.withValue(language) {
+                let story = Story.example(), places = story.locations ?? [], flat = try #require(places.first)
+                #expect(!story.isEmpty && Story.blank(title: "").isEmpty && places.count == 1)
+                let film = FilmProject(story: story) { Self.manifest($0, places) }
+                for scene in film.scenes {
+                    let manifest = try #require(Self.manifest(scene.state.set, places)), marks = Set(manifest.marks.map(\.id))
+                    #expect(marks.isSuperset(of: scene.script.marks.values))
+                    for beat in scene.script.beats { if case let .walk(mark) = beat.kind { #expect(marks.contains(mark)) } }
+                }
+                // The evening sun comes in through the window.
+                #expect(flat.sunlit(through: try #require(flat.openings.first { !$0.isDoor })).contains { $0.contains(17) })
+                #expect(story.isPersian == (language == .persian))
+            }
+        }
+    }
+
     @Test func `Rewriting a line keeps the light, and moving a scene starts it again`() throws {
         var story = Self.script()
         let places = story.locations ?? []

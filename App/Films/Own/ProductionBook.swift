@@ -15,11 +15,15 @@ struct BookButton: View {
     private var isDeveloped: Bool { desk.stills.count >= desk.plan?.setups.count ?? 0 }
 
     var body: some View {
+        button.onChange(of: game.sheet) { if game.sheet == "print", isDeveloped { print() } }
+    }
+
+    @ViewBuilder private var button: some View {
         if let file {
             ShareLink(item: file, preview: SharePreview(desk.film.title.said)) { Look(symbol: "square.and.arrow.up", text: say("Share the book")) }.buttonStyle(Press()).accessibilityIdentifier("shareBook")
                 .onChange(of: desk.film) { self.file = nil }
         } else {
-            Button { print() } label: { Look(symbol: "book.closed", text: isPrinting ? say("Printing") : say("Make a book of it")) }.buttonStyle(Press()).disabled(isPrinting || !isDeveloped).accessibilityIdentifier("printBook")
+            Button(action: print) { Look(symbol: "book.closed", text: isPrinting ? say("Printing") : say("Make a book of it")) }.buttonStyle(Press()).disabled(isPrinting || !isDeveloped).accessibilityIdentifier("printBook")
         }
     }
 
@@ -39,6 +43,7 @@ struct BookButton: View {
             try? await Task.sleep(for: .milliseconds(60))
             do { file = try ProductionBook(film: desk.film, plan: plan, stills: desk.stills, author: game.playerName, manifest: desk.manifest).print() } catch { game.problem = say("The book could not be printed. \(error.localizedDescription)") }
             isPrinting = false
+            LaunchPlan.log("book \(file?.path ?? "failed")")
             Haptics.success()
         }
     }
@@ -119,7 +124,7 @@ struct ProductionBook {
             Text(say("By \(author)")).font(.card(.label, 15))
             if let first = plan.setups.max(by: { $0.seconds < $1.seconds }), let picture = stills[first.id] { Image(decorative: picture, scale: 1).resizable().scaledToFit().frame(maxWidth: .infinity) }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), alignment: .leading), count: 3), alignment: .leading, spacing: 12) {
-                fact(numerals(String(format: "%d:%02d", Int(plan.seconds) / 60, Int(plan.seconds) % 60)), "Length")
+                fact(clock(plan.seconds), "Length")
                 fact(numeral(plan.days.count), "Days of shooting")
                 fact(numeral(plan.setups.count), "Setups")
                 fact(numeral(plan.places.count), "Places")

@@ -1,4 +1,5 @@
 /* What the system says about the game. */
 CFBundleDisplayName = "Roll Credits";
 NSMotionUsageDescription = "Move your device to move the film camera.";
+NSMicrophoneUsageDescription = "Roll Credits records the lines of your own film in your own voice. The recordings stay on this device.";
 NSPhotoLibraryAddUsageDescription = "Roll Credits saves your finished films to Photos when you ask it to.";

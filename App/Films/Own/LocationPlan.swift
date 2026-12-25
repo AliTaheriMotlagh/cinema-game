@@ -127,13 +127,16 @@ struct LocationPlan: View {
             place.marks[i].position = SIMD3(p.x, 0, p.y)
         } else if let i = place.openings.firstIndex(where: { $0.id == id }) {
             // Along its wall, and round the corner onto the next one.
-            let nearest = place.standing.map { wall in (wall, place.frame(of: wall)) }.min { a, b in
-                abs(simd_dot(SIMD3(spot.x, 0, spot.y) - a.1.origin, a.1.out)) - (a.0 == place.openings[i].wall ? 0.4 : 0) < abs(simd_dot(SIMD3(spot.x, 0, spot.y) - b.1.origin, b.1.out)) - (b.0 == place.openings[i].wall ? 0.4 : 0)
+            let point = SIMD3<Float>(spot.x, 0, spot.y), home = place.openings[i].wall
+            func farness(_ wall: Location.Wall) -> Float {
+                let frame = place.frame(of: wall), off: Float = abs(simd_dot(point - frame.origin, frame.out))
+                return wall == home ? off - 0.4 : off
             }
-            guard let (wall, frame) = nearest else { return }
+            guard let wall = place.standing.min(by: { farness($0) < farness($1) }) else { return }
+            let frame = place.frame(of: wall)
             place.openings[i].wall = wall
-            let reach = max((place.length(of: wall) - place.openings[i].width) / 2 - 0.05, 0)
-            place.openings[i].offset = min(max((simd_dot(SIMD3(spot.x, 0, spot.y) - frame.origin, frame.right) * 20).rounded() / 20, -reach), reach)
+            let reach: Float = max((place.length(of: wall) - place.openings[i].width) / 2 - 0.05, 0), along: Float = simd_dot(point - frame.origin, frame.right)
+            place.openings[i].offset = min(max((along * 20).rounded() / 20, -reach), reach)
         }
     }
 

@@ -57,6 +57,7 @@ struct FilmScreen: View {
         guard !name.isEmpty, name != film.title.said else { title = film.title.said; return }
         var new = film
         new.title = name
+        new.own?.title = name
         title = name
         game.store(new)
     }
@@ -65,14 +66,45 @@ struct FilmScreen: View {
         VStack(spacing: px(5)) {
             RuleStrip(film: film)
             if film.premiere == nil, let job = film.ringing { Ringing(film: film, job: job) }
+            if film.isOwn { PaperStrip(title: "The script", detail: say("\(film.script.scenes.count) scenes, about \(clock(film.script.length))"), symbol: "pencil.line", paper: .story, to: .script(film.id)).accessibilityIdentifier("script") }
             ForEach(FilmProject.Job.allCases) { job in
                 Strip(film: film, job: job)
             }
+            PaperStrip(title: "The plan for the real set", detail: say("Storyboard, light and power, days, lists"), symbol: "calendar.day.timeline.left", paper: .production, to: .plan(film.id)).accessibilityIdentifier("plan")
             if !film.decisions.isEmpty { Gauges(book: film.ledger, change: nil).padding(.top, px(8)).frame(maxWidth: .infinity, alignment: .leading) }
         }
         .frame(maxWidth: px(620))
     }
 }
+
+/// A sheet that belongs to the whole film and to no department.
+private struct PaperStrip: View {
+    @Environment(Game.self) private var game
+    var title: String
+    var detail: String
+    var symbol: String
+    var paper: Department
+    var to: Route
+
+    var body: some View {
+        Button { game.path.append(to) } label: {
+            HStack(spacing: px(14)) {
+                Image(systemName: symbol).font(.symbol(18)).frame(width: px(28)).opacity(0.75)
+                VStack(alignment: .leading, spacing: px(1)) {
+                    Text(title.said).font(.label(18))
+                    Text(detail).font(.script(13)).opacity(0.75).lineLimit(1).minimumScaleFactor(0.8)
+                }
+                Spacer(minLength: px(8))
+                Image(systemName: "chevron.forward").font(.symbol(13, .semibold)).opacity(0.6)
+            }
+            .foregroundStyle(Theme.ink).padding(.horizontal, px(14)).frame(minHeight: px(52)).background(Theme.paper(paper), in: .rect(cornerRadius: px(3))).contentShape(.rect)
+        }
+        .buttonStyle(Press()).accessibilityElement(children: .combine)
+    }
+}
+
+/// Minutes and seconds.
+func clock(_ seconds: Double) -> String { numerals(String(format: "%d:%02d", Int(seconds) / 60, Int(seconds) % 60)) }
 
 /// Making a film is mostly answering the telephone.
 private struct Ringing: View {
