@@ -287,20 +287,22 @@ public enum AutoCrew {
             let tried = fixtures.map(lamp)
             return tried.first { $0.dimmer < 0.98 } ?? tried[tried.count - 1]
         }
+        // Beside a window two people need a soft lamp each, on the side the window forgets. Walls and ceiling do the rest.
+        let isSimple = isFrugal && isDaylit
         for (id, person) in people.sorted(by: { $0.key < $1.key }).prefix(2) {
             // Light each face from the far side, so the camera sees the shadow side.
             let cross = simd_cross(person.facing, front).y
             let side: Double = cross > 0 ? -1 : 1
             var key = smallest(["panel", "softbox"], or: "panel") {
                 Gaffer.lamp(
-                    "auto.key.\(id)", "Key \(id.uppercased())", $0, on: person, azimuth: 42 * side, elevation: 32, distance: 1.9, stops: mood == .tense ? -0.4 : 0.1,
+                    "auto.key.\(id)", "Key \(id.uppercased())", $0, on: person, azimuth: 42 * side, elevation: 32, distance: 1.9, stops: isSimple ? -0.9 : mood == .tense ? -0.4 : 0.1,
                     camera: camera, kelvin: kelvin, hasGrid: true
                 )
             }
             key.position = simd_clamp(key.position, manifest.low, manifest.high)
             key.aim(at: person.eyes)
             lights.append(key)
-            if lights.count < 4 {
+            if lights.count < 4, !isSimple {
                 var back = smallest(isDaylit || mood == .day ? ["tube", "panel", "daylight1200"] : ["pocket", "fresnel650", "fresnel2k"], or: "fresnel650") {
                     Gaffer.lamp(
                         "auto.back.\(id)", "Back \(id.uppercased())", $0, on: person, azimuth: 150 * side, elevation: 56, distance: 2.2,
@@ -312,6 +314,8 @@ public enum AutoCrew {
                 lights.append(back)
             }
         }
+        defer { state.lights = lights }
+        guard !isSimple else { return }
         lights.append(smallest(["panel", "softbox", "book"], or: "book") {
             var fill = FilmLight(
                 id: "auto.fill", name: "Fill", fixture: $0, position: simd_clamp(middle + front * 2.8 + SIMD3(0, 0.7, 0), manifest.low, manifest.high),
@@ -321,6 +325,5 @@ public enum AutoCrew {
             fill.dimmer = min(1, Gaffer.lux(stops: ratio, camera: camera) / max(fill.illuminance(at: reach), 1e-3))
             return fill
         })
-        state.lights = lights
     }
 }
