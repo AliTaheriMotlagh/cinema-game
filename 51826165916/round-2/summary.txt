@@ -7,3 +7,4 @@ error: SwiftDriver WordingTests normal arm64 com.apple.xcode.tools.swift.compile
 error: The file “WordingTests.swiftmodule” couldn’t be opened because there is no such file.
 error: Copy Packages/CinemaKit/.build/out/Products/Release/WordingTests.swiftmodule/arm64-apple-macos.swiftmodule Packages/CinemaKit/.build/out/Intermediates.noindex/CinemaKit.build/Release/WordingTests-p.build/Objects-normal/arm64/WordingTests.swiftmodule failed with a nonzero exit code. Command line:     cd Packages/CinemaKit
 error: Build failed
+play-mac on mac
