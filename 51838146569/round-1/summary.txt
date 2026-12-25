@@ -39,3 +39,6 @@ Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' pass
 PASS play-mac (150 s)
 PASS ios (160 s)
 play-small on iPhone 17e, iOS-26-5
+AppUITests/RollCreditsUITests.swift:258: error: -[RollCreditsUITests.RollCreditsUITests testBothLanguages] : XCTAssertTrue failed - language.en never appeared
+Test Case '-[RollCreditsUITests.RollCreditsUITests testBothLanguages]' failed (93.834 seconds).
+FAIL play-small (474 s)
