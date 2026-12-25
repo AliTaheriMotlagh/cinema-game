@@ -1,0 +1,4 @@
+6a70d6a The menu bar is played too, and a prompt to go on with [skip ci] [again mac play-mac]
+PASS package (31 s)
+◇ Test run started.
+✔ Test run with 124 tests in 31 suites passed after 21.304 seconds.
