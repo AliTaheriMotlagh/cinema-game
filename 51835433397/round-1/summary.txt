@@ -19,3 +19,4 @@ voices 1B5E036D-9742-498A-85BA-CE8D80457BD7: 0 lines, 0 new,  seconds, 0 with wo
 frames: 30 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-fa-own (717 s)
+play-small on iPhone 17e, iOS-26-5
