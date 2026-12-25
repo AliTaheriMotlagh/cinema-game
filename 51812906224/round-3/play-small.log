@@ -1116,3 +1116,231 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testShootingDay]' started.
     t =    87.77s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
     t =    87.77s         Checking existence of `"print" Any`
     t =    88.00s         Capturing element debug description
+    t =    88.78s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    88.78s         Checking existence of `"print" Any`
+    t =    88.94s Tap "print" Any
+    t =    88.94s     Wait for com.rollcredits.game to idle
+    t =    88.95s     Find the "print" Any
+    t =    89.04s     Check for interrupting elements affecting "print" Button
+    t =    89.31s     Synthesize event
+    t =    89.75s     Wait for com.rollcredits.game to idle
+    t =    89.76s Waiting 2.0s for "answer.0" Any to exist
+    t =    90.82s     Checking `Expect predicate `existsNoRetry == 1` for object "answer.0" Any`
+    t =    90.82s         Checking existence of `"answer.0" Any`
+    t =    91.45s Tap "answer.0" Any
+    t =    91.45s     Wait for com.rollcredits.game to idle
+    t =    91.46s     Find the "answer.0" Any
+    t =    91.86s     Check for interrupting elements affecting "answer.0" Button
+    t =    92.42s     Synthesize event
+    t =    92.53s         Scroll element to visible
+    t =    92.54s         Find the "answer.0" Button
+    t =    92.79s         Computed hit point {-1, -1} after scrolling to visible
+    t =    93.42s     Wait for com.rollcredits.game to idle
+    t =    93.42s Waiting 2.0s for "answer.0" Any to exist
+    t =    94.44s     Checking `Expect predicate `existsNoRetry == 1` for object "answer.0" Any`
+    t =    94.45s         Checking existence of `"answer.0" Any`
+    t =    94.83s         Capturing element debug description
+    t =    95.43s     Checking `Expect predicate `existsNoRetry == 1` for object "answer.0" Any`
+    t =    95.43s         Checking existence of `"answer.0" Any`
+    t =    95.74s         Capturing element debug description
+    t =    95.74s     Checking existence of `"answer.0" Any`
+    t =    96.50s Collecting debug information to assist test failure triage
+    t =    96.50s     Requesting snapshot of accessibility hierarchy for app with pid 55133
+    t =    96.60s Find the "shot.closeA" Any
+    t =    96.85s Waiting 20.0s for "wrap" Any to exist
+    t =    97.88s     Checking `Expect predicate `existsNoRetry == 1` for object "wrap" Any`
+    t =    97.88s         Checking existence of `"wrap" Any`
+    t =    98.03s Tap "wrap" Any
+    t =    98.03s     Wait for com.rollcredits.game to idle
+    t =    98.04s     Find the "wrap" Any
+    t =    98.15s     Check for interrupting elements affecting "wrap" Button
+    t =    98.48s     Synthesize event
+    t =    98.94s     Wait for com.rollcredits.game to idle
+    t =    99.02s Waiting 90.0s for "skip" Any to exist
+    t =   100.06s     Checking `Expect predicate `existsNoRetry == 1` for object "skip" Any`
+    t =   100.06s         Checking existence of `"skip" Any`
+    t =   100.33s Tap "skip" Any
+    t =   100.33s     Wait for com.rollcredits.game to idle
+    t =   100.35s     Find the "skip" Any
+    t =   100.44s     Check for interrupting elements affecting "skip" Button
+    t =   100.65s     Synthesize event
+    t =   101.06s     Wait for com.rollcredits.game to idle
+    t =   101.15s Waiting 30.0s for "score" Any to exist
+    t =   102.16s     Checking `Expect predicate `existsNoRetry == 1` for object "score" Any`
+    t =   102.16s         Checking existence of `"score" Any`
+    t =   104.10s Added attachment named 'The morning after'
+    t =   104.10s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testShootingDay]' passed (106.114 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testSolvedBoard]' started.
+    t =     0.00s Start Test at 2026-12-25 17:50:29.083
+    t =     0.15s Set Up
+    t =     0.25s Open com.rollcredits.game
+    t =     0.26s     Launch com.rollcredits.game
+    t =     0.26s         Terminate com.rollcredits.game:55133
+2026-12-25 17:50:30.929 xcodebuild[39550:346466] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-25 17:50:30.939 xcodebuild[39550:346466] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.11s             Interface orientation changed to Portrait
+2026-12-25 17:50:30.952 xcodebuild[39550:346466] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-25 17:50:30.988 xcodebuild[39550:346466] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 17:50:30.988 xcodebuild[39550:346466] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-25 17:50:31.228 xcodebuild[39550:346466] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     2.56s         Interface orientation changed to Landscape Right
+    t =     2.71s         Setting up automation session
+    t =    11.10s         Wait for com.rollcredits.game to idle
+<unknown>:0: warning: -[RollCreditsUITests.RollCreditsUITests testSolvedBoard] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    15.82s Waiting 20.0s for "start" Any to exist
+    t =    16.84s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    16.84s         Checking existence of `"start" Any`
+    t =    17.18s Tap "start" Any
+    t =    17.18s     Wait for com.rollcredits.game to idle
+    t =    17.19s     Find the "start" Any
+    t =    17.40s     Check for interrupting elements affecting "start" Button
+    t =    17.53s     Synthesize event
+    t =    17.86s     Wait for com.rollcredits.game to idle
+    t =    17.87s Waiting 20.0s for "card.o1" Any to exist
+    t =    18.88s     Checking `Expect predicate `existsNoRetry == 1` for object "card.o1" Any`
+    t =    18.88s         Checking existence of `"card.o1" Any`
+    t =    19.34s Tap "card.o1" Any
+    t =    19.34s     Wait for com.rollcredits.game to idle
+    t =    19.35s     Find the "card.o1" Any
+    t =    19.70s     Check for interrupting elements affecting "card.o1" Button
+    t =    19.84s     Synthesize event
+    t =    20.16s     Wait for com.rollcredits.game to idle
+    t =    20.16s Waiting 20.0s for "place.d1" Any to exist
+    t =    21.20s     Checking `Expect predicate `existsNoRetry == 1` for object "place.d1" Any`
+    t =    21.20s         Checking existence of `"place.d1" Any`
+    t =    21.59s Tap "place.d1" Any
+    t =    21.59s     Wait for com.rollcredits.game to idle
+    t =    21.60s     Find the "place.d1" Any
+    t =    22.03s     Check for interrupting elements affecting "place.d1" Button
+    t =    22.21s     Synthesize event
+    t =    22.54s     Wait for com.rollcredits.game to idle
+    t =    22.55s Waiting 20.0s for "card.o2" Any to exist
+    t =    23.59s     Checking `Expect predicate `existsNoRetry == 1` for object "card.o2" Any`
+    t =    23.60s         Checking existence of `"card.o2" Any`
+    t =    23.93s Tap "card.o2" Any
+    t =    23.93s     Wait for com.rollcredits.game to idle
+    t =    23.94s     Find the "card.o2" Any
+    t =    24.26s     Check for interrupting elements affecting "card.o2" Button
+    t =    24.36s     Synthesize event
+    t =    24.70s     Wait for com.rollcredits.game to idle
+    t =    24.70s Waiting 20.0s for "place.d1" Any to exist
+    t =    25.73s     Checking `Expect predicate `existsNoRetry == 1` for object "place.d1" Any`
+    t =    25.73s         Checking existence of `"place.d1" Any`
+    t =    25.97s Tap "place.d1" Any
+    t =    25.97s     Wait for com.rollcredits.game to idle
+    t =    25.99s     Find the "place.d1" Any
+    t =    26.18s     Check for interrupting elements affecting "place.d1" Button
+    t =    26.31s     Synthesize event
+    t =    26.63s     Wait for com.rollcredits.game to idle
+    t =    26.64s Waiting 20.0s for "card.o3" Any to exist
+    t =    27.66s     Checking `Expect predicate `existsNoRetry == 1` for object "card.o3" Any`
+    t =    27.66s         Checking existence of `"card.o3" Any`
+    t =    27.92s Tap "card.o3" Any
+    t =    27.92s     Wait for com.rollcredits.game to idle
+    t =    27.92s     Find the "card.o3" Any
+    t =    28.23s     Check for interrupting elements affecting "card.o3" Button
+    t =    28.35s     Synthesize event
+    t =    28.69s     Wait for com.rollcredits.game to idle
+    t =    28.70s Waiting 20.0s for "place.d1" Any to exist
+    t =    29.74s     Checking `Expect predicate `existsNoRetry == 1` for object "place.d1" Any`
+    t =    29.74s         Checking existence of `"place.d1" Any`
+    t =    29.91s Tap "place.d1" Any
+    t =    29.91s     Wait for com.rollcredits.game to idle
+    t =    29.91s     Find the "place.d1" Any
+    t =    30.07s     Check for interrupting elements affecting "place.d1" Button
+    t =    30.17s     Synthesize event
+    t =    30.51s     Wait for com.rollcredits.game to idle
+    t =    30.52s Waiting 20.0s for "card.s1" Any to exist
+    t =    31.56s     Checking `Expect predicate `existsNoRetry == 1` for object "card.s1" Any`
+    t =    31.56s         Checking existence of `"card.s1" Any`
+    t =    31.86s Tap "card.s1" Any
+    t =    31.86s     Wait for com.rollcredits.game to idle
+    t =    31.86s     Find the "card.s1" Any
+    t =    32.29s     Check for interrupting elements affecting "card.s1" Button
+    t =    32.45s     Synthesize event
+    t =    32.80s     Wait for com.rollcredits.game to idle
+    t =    32.81s Waiting 20.0s for "place.d2" Any to exist
+    t =    33.87s     Checking `Expect predicate `existsNoRetry == 1` for object "place.d2" Any`
+    t =    33.87s         Checking existence of `"place.d2" Any`
+    t =    34.08s Tap "place.d2" Any
+    t =    34.08s     Wait for com.rollcredits.game to idle
+    t =    34.08s     Find the "place.d2" Any
+    t =    34.21s     Check for interrupting elements affecting "place.d2" Button
+    t =    34.34s     Synthesize event
+    t =    34.66s     Wait for com.rollcredits.game to idle
+    t =    34.67s Waiting 20.0s for "card.a1" Any to exist
+    t =    35.73s     Checking `Expect predicate `existsNoRetry == 1` for object "card.a1" Any`
+    t =    35.73s         Checking existence of `"card.a1" Any`
+    t =    36.01s Tap "card.a1" Any
+    t =    36.01s     Wait for com.rollcredits.game to idle
+    t =    36.01s     Find the "card.a1" Any
+    t =    36.26s     Check for interrupting elements affecting "card.a1" Button
+    t =    36.37s     Synthesize event
+    t =    36.71s     Wait for com.rollcredits.game to idle
+    t =    36.73s Waiting 20.0s for "place.d2" Any to exist
+    t =    37.76s     Checking `Expect predicate `existsNoRetry == 1` for object "place.d2" Any`
+    t =    37.76s         Checking existence of `"place.d2" Any`
+    t =    37.95s Tap "place.d2" Any
+    t =    37.95s     Wait for com.rollcredits.game to idle
+    t =    37.95s     Find the "place.d2" Any
+    t =    38.12s     Check for interrupting elements affecting "place.d2" Button
+    t =    38.20s     Synthesize event
+    t =    38.50s     Wait for com.rollcredits.game to idle
+    t =    38.51s Waiting 20.0s for "card.a2" Any to exist
+    t =    39.56s     Checking `Expect predicate `existsNoRetry == 1` for object "card.a2" Any`
+    t =    39.56s         Checking existence of `"card.a2" Any`
+    t =    39.80s Tap "card.a2" Any
+    t =    39.80s     Wait for com.rollcredits.game to idle
+    t =    39.81s     Find the "card.a2" Any
+    t =    40.11s     Check for interrupting elements affecting "card.a2" Button
+    t =    40.24s     Synthesize event
+    t =    40.57s     Wait for com.rollcredits.game to idle
+    t =    40.58s Waiting 20.0s for "place.d2" Any to exist
+    t =    41.61s     Checking `Expect predicate `existsNoRetry == 1` for object "place.d2" Any`
+    t =    41.61s         Checking existence of `"place.d2" Any`
+    t =    41.93s Tap "place.d2" Any
+    t =    41.93s     Wait for com.rollcredits.game to idle
+    t =    41.93s     Find the "place.d2" Any
+    t =    42.16s     Check for interrupting elements affecting "place.d2" Button
+    t =    42.32s     Synthesize event
+    t =    42.66s     Wait for com.rollcredits.game to idle
+    t =    42.85s Added attachment named 'Board filled'
+    t =    42.85s Waiting 20.0s for "check" Any to exist
+    t =    43.86s     Checking `Expect predicate `existsNoRetry == 1` for object "check" Any`
+    t =    43.86s         Checking existence of `"check" Any`
+    t =    43.93s Tap "check" Any
+    t =    43.93s     Wait for com.rollcredits.game to idle
+    t =    43.93s     Find the "check" Any
+    t =    44.01s     Check for interrupting elements affecting "check" Button
+    t =    44.09s     Synthesize event
+    t =    44.40s     Wait for com.rollcredits.game to idle
+    t =    45.49s Waiting 20.0s for "score" Any to exist
+    t =    46.52s     Checking `Expect predicate `existsNoRetry == 1` for object "score" Any`
+    t =    46.52s         Checking existence of `"score" Any`
+    t =    46.71s Find the "score" Any
+    t =    46.92s Find the "score" Any
+    t =    47.12s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testSolvedBoard]' passed (47.371 seconds).
+Test Suite 'RollCreditsUITests' passed at 2026-12-25 17:51:16.456.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 738.881 (738.944) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-25 17:51:16.457.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 738.881 (738.945) seconds
+Test Suite 'All tests' passed at 2026-12-25 17:51:16.457.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 738.881 (738.948) seconds
+2026-12-25 17:51:16.590 xcodebuild[39550:346466] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-25 17:51:16.606 xcodebuild[39550:346466] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-25 17:51:16.694 xcodebuild[39550:346466] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-25 17:51:17.505 xcodebuild[39550:346466] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-25 17:51:17.506 xcodebuild[39550:346466] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-25 17:51:17.514 xcodebuild[39550:346466] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-25 17:51:18.315 xcodebuild[39550:346466] [MT] IDETestOperationsObserverDebug: 791.318 elapsed -- Testing started completed.
+2026-12-25 17:51:18.316 xcodebuild[39550:346466] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 17:51:18.316 xcodebuild[39550:346466] [MT] IDETestOperationsObserverDebug: 791.318 sec, +791.318 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/3-play-small.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

@@ -17,3 +17,12 @@ frames: 18 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-pro (968 s)
 play-small on iPhone 17e, iOS-27-2
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryStationFitsBothWays]' passed (228.407 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFilmBuilderToPremiere]' passed (180.395 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstLaunchToFinishedLesson]' passed (176.593 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testShootingDay]' passed (106.114 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testSolvedBoard]' passed (47.371 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 738.881 (738.944) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 738.881 (738.945) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 738.881 (738.948) seconds
+PASS play-small (1244 s)
