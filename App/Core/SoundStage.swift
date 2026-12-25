@@ -85,10 +85,7 @@ final class SoundStage {
                 let kit = kit
                 let audio = await Task.detached(priority: .utility) { kit.theme() }.value
                 guard !Task.isCancelled, prepare(isShow: false), let whole = buffer(audio) else { return }
-                band.stop()
-                band.volume = Self.bandLevel
-                band.scheduleBuffer(whole)
-                band.play()
+                strikeUp(whole)
             } else {
                 guard isPrepared, band.isPlaying else { return }
                 for step in stride(from: 1.0, to: 0, by: -0.05) {
@@ -102,6 +99,13 @@ final class SoundStage {
     }
 
     private static let bandLevel: Float = 0.75
+
+    private func strikeUp(_ tune: AVAudioPCMBuffer) {
+        band.stop()
+        band.volume = Self.bandLevel
+        band.scheduleBuffer(tune)
+        band.play()
+    }
 
     /// The sound of a place, looping quietly.
     func ambience(set: String?, isNight: Bool = false, gain: Float = 0.8) {
