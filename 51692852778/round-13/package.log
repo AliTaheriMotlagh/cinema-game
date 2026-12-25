@@ -573,4 +573,16 @@ Test Suite 'All tests' passed at 2026-12-25 01:38:38.035.
 		is mask? No, has masking color? No, has soft mask? No, has matte? No, should interpolate? Yes)).isWon → false
 ↳ gf.window: ["Lamp out of shot reads in shot!"]
 ✘ Test "Every stage lesson starts unsolved and its reference solution wins" recorded an issue at CurriculumTests.swift:69:13: Expectation failed: (Scoring.stage(after.results.map(\.result)) → 75) == 100
-✘ Test "Every stage lesson starts unsolved and
+✘ Test "Every stage lesson starts unsolved and its reference solution wins" recorded an issue at CurriculumTests.swift:70:13: Expectation failed: (after.reading.gearInShot → ["key"]).isEmpty → false
+↳ gf.window: the answer shows ["key"]
+✘ Test "Every stage lesson starts unsolved and its reference solution wins" recorded an issue at CurriculumTests.swift:70:13: Expectation failed: (after.reading.gearInShot → ["key"]).isEmpty → false
+↳ sd.evidence: the answer shows ["key"]
+✘ Test "Every stage lesson starts unsolved and its reference solution wins" failed after 41.796 seconds with 6 issues.
+◇ Test "Timed lessons can be played, and mashing the button does not win" started.
+✔ Test "Timed lessons can be played, and mashing the button does not win" passed after 0.131 seconds.
+◇ Test "Whoever has to be followed can be seen from the first moment to the last" started.
+✔ Test "Whoever has to be followed can be seen from the first moment to the last" passed after 30.236 seconds.
+◇ Test "Continuous lessons reward a steady hand and punish an idle one" started.
+✔ Test "Continuous lessons reward a steady hand and punish an idle one" passed after 0.159 seconds.
+✘ Suite "Lessons on the set" failed after 72.331 seconds with 6 issues.
+✘ Test run with 126 tests in 32 suites failed after 72.333 seconds with 7 issues.
