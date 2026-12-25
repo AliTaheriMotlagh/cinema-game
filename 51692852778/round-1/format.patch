@@ -1,0 +1,47 @@
+diff --git a/App/Stations/FloorStation.swift b/App/Stations/FloorStation.swift
+index 09a745b..1c2f1a9 100644
+--- a/App/Stations/FloorStation.swift
++++ b/App/Stations/FloorStation.swift
+@@ -249,8 +249,7 @@ struct FloorStation: View {
+ 
+     /// Has the actors play it the way they were last told.
+     private func play(strength: Double) async throws {
+-        guard var work else { return }
+-        guard work.reading != day.reading || work.performance == nil || abs(work.intensity - strength) > 0.01 else { return }
++        guard var work, work.reading != day.reading || work.performance == nil || abs(work.intensity - strength) > 0.01 else { return }
+         if work.reading != day.reading { shots = [:] }
+         work.reading = day.reading
+         work.intensity = strength
+diff --git a/Packages/CinemaKit/Tests/StudioCoreTests/ShootingDayTests.swift b/Packages/CinemaKit/Tests/StudioCoreTests/ShootingDayTests.swift
+index ac77006..a96ef06 100644
+--- a/Packages/CinemaKit/Tests/StudioCoreTests/ShootingDayTests.swift
++++ b/Packages/CinemaKit/Tests/StudioCoreTests/ShootingDayTests.swift
+@@ -101,7 +101,7 @@ enum Player {
+     }
+ 
+     @Test("Printing everything without looking costs you")
+-    func blind() throws {
++    func blind() {
+         for (id, floor) in Self.days {
+             let good = (0 ..< 60 as Range<UInt64>).map { Player.play(floor, seed: $0).score }
+             let blind = (0 ..< 60 as Range<UInt64>).map { seed -> Int in
+@@ -161,8 +161,8 @@ enum Player {
+         let before = day.players
+         for _ in 0 ..< 4 { day.rehearse(); Player.answer(&day) }
+         for _ in 0 ..< 2 { day.rehearse(); Player.answer(&day) }
+-        #expect(day.players["a"]!.quality < before["a"]!.quality)
+-        #expect(day.players["b"]!.quality > before["b"]!.quality)
++        #expect(try #require(day.players["a"]?.quality) < #require(before["a"]?.quality))
++        #expect(try #require(day.players["b"]?.quality) > #require(before["b"]?.quality))
+     }
+ 
+     @Test("The sky goes, and the wide shot goes with it")
+@@ -192,7 +192,7 @@ enum Player {
+                 day.cut(at: 0.8)
+                 let word = day.word
+                 Player.answer(&day)
+-                if take.fault == nil { bad += 1; #expect(day.players["a"]!.trust < trust) } else { good += 1; #expect(word.contains("Good eyes") || day.isOver) }
++                if take.fault == nil { bad += 1; #expect(try #require(day.players["a"]?.trust) < trust) } else { good += 1; #expect(word.contains("Good eyes") || day.isOver) }
+             }
+         }
+         #expect(good > 5 && bad > 5)

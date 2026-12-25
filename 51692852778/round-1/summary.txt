@@ -2,3 +2,5 @@
 FAIL package (97 s)
 macro expansion #expect:1:299: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
     |  |                                                                                                                                                                                                                                                                                                           `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+swiftlint: 0 warnings, 0 errors. swiftformat would change 2 files.
+FAIL lint (11 s)
