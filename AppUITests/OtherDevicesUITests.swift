@@ -140,6 +140,34 @@ final class OtherDevicesUITests: XCTestCase {
         XCTAssertGreaterThanOrEqual(points, Scoring.pass, words(score))
     }
 
+    #if os(visionOS)
+    /// Whatever the simulator can drag at all has to reach the game's own rings and the picture too.
+    func testPinchAndDrag() {
+        func pull(_ target: XCUIElement, _ x: CGFloat, _ y: CGFloat) -> Bool {
+            let before = target.value as? String ?? "", from = target.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y))
+            from.press(forDuration: 0.2, thenDragTo: from.withOffset(CGVector(dx: -140, dy: 0)), withVelocity: .slow, thenHoldForDuration: 0.3)
+            Thread.sleep(forTimeInterval: 2)
+            let after = target.value as? String ?? ""
+            print("DRAG \(target.identifier): \(before) to \(after)")
+            return before != after
+        }
+        launch("-openLesson", "gf.soft")
+        press("start")
+        press("tool.lights")
+        let fader = element("fader.Level")
+        XCTAssertTrue(fader.waitForExistence(timeout: 40), "No fader")
+        let movesApples = pull(fader, 0.9, 0.5) || pull(fader, 0.5, 0.5)
+        launch("-openLesson", "dp.nd")
+        press("start")
+        press("tool.iris")
+        let ring = element("dial.Iris")
+        XCTAssertTrue(ring.waitForExistence(timeout: 40), "No ring")
+        let movesOurs = pull(ring, 0.5, 0.75) || pull(ring, 0.35, 0.75) || pull(ring, 0.5, 0.6)
+        print("DRAG Apple's slider \(movesApples), the ring \(movesOurs)")
+        XCTAssertTrue(movesOurs || !movesApples, "A drag moves a slider of the system and not the ring")
+    }
+    #endif
+
     #if os(macOS)
     /// The menu bar and its keys go to every room of the game, and back out.
     func testMenuBar() {

@@ -87,11 +87,13 @@ play() { # phase, device names or mac
     local tests=$! beats=0
     while kill -0 $tests 2> /dev/null; do
         sleep 5; beats=$((beats + 1))
+        # A simulator that has hung would keep the Mac for hours.
+        [ $beats = 480 ] && { say "$phase was stopped after 40 minutes"; kill -9 $tests; }
         [ $((beats % 24)) = 0 ] && { [ "$1" = mac ] || limit 30 xcrun simctl io "${found%%|*}" screenshot --type=jpeg "$out/$phase-now.jpg" > /dev/null 2>&1; publish "$out"; }
     done
     wait $tests; local result=$?
     grep -E "error:|Test Case .*(passed|failed)|Executed" "$out/$phase.log" | sed "s|$PWD/||g" | tee -a "$out/summary.txt" | tail -30
-    xcrun xcresulttool export attachments --path "out/$round-$phase.xcresult" --output-path "$out/$phase" > /dev/null 2>&1
+    limit 300 xcrun xcresulttool export attachments --path "out/$round-$phase.xcresult" --output-path "$out/$phase" > /dev/null 2>&1
     return $result
 }
 
