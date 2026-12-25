@@ -153,7 +153,6 @@ final class OtherDevicesUITests: XCTestCase {
         }
         launch("-openLesson", "gf.soft")
         press("start")
-        press("tool.lights")
         let fader = element("fader.Level")
         XCTAssertTrue(fader.waitForExistence(timeout: 40), "No fader")
         let movesApples = pull(fader, 0.9, 0.5) || pull(fader, 0.5, 0.5)
