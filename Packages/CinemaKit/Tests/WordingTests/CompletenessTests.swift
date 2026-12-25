@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import Wording
+import Wording
 
 /// Both versions of the game are complete, and stay complete.
 struct CompletenessTests {

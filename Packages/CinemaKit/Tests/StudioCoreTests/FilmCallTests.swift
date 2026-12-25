@@ -1,5 +1,5 @@
 import Foundation
-@testable import StudioCore
+import StudioCore
 import Testing
 import Wording
 
