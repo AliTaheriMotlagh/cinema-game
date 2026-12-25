@@ -111,7 +111,8 @@ enum Player {
                 day.wrap()
                 return day.score
             }
-            #expect(blind.reduce(0, +) < good.reduce(0, +) - 60 * 4, "\(id): \(blind.reduce(0, +) / 60) against \(good.reduce(0, +) / 60)")
+            let careless: Int = blind.reduce(0, +) / 60, careful: Int = good.reduce(0, +) / 60
+            #expect(careless < careful - 4, "\(id): \(careless) against \(careful)")
         }
     }
 
