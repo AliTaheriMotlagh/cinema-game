@@ -115,6 +115,33 @@ public extension Story {
         for i in scenes.indices { scenes[i].remove(letter, leaving: parts.keys.sorted()[0]) }
     }
 
+    /// The measured place behind the name of a set, if it is one.
+    func location(_ set: String) -> Location? { locations?.first { $0.id == set } }
+
+    /// Takes in a location, new or changed, and moves the scenes that play there along with it.
+    mutating func keep(_ location: Location) {
+        var place = location
+        place.tidy()
+        guard let i = locations?.firstIndex(where: { $0.key == place.key }), let old = locations?[i] else {
+            locations = (locations ?? []) + [place]
+            return
+        }
+        locations?[i] = place
+        let marks = place.marks.map(\.id)
+        for k in scenes.indices where scenes[k].set == old.id {
+            scenes[k].set = place.id
+            // Whoever stood on a mark that is gone goes to the next free one.
+            for (part, mark) in scenes[k].marks where !marks.contains(mark) { scenes[k].marks[part] = marks.first { !scenes[k].marks.values.contains($0) } ?? marks.first }
+            for b in scenes[k].beats.indices { if case let .walk(mark) = scenes[k].beats[b].kind, !marks.contains(mark) { scenes[k].beats[b].kind = .walk(marks.last ?? "") } }
+        }
+    }
+
+    /// Lets go of a location. Scenes that play there go back to an empty stage.
+    mutating func drop(_ location: Location, for stage: SetManifest) {
+        for k in scenes.indices where scenes[k].set == location.id { scenes[k].move(to: stage) }
+        locations?.removeAll { $0.key == location.key }
+    }
+
     /// How long the film will be, from the words alone.
     var length: Double { scenes.map(\.length).reduce(0, +) }
 }
@@ -200,7 +227,8 @@ public extension FilmProject {
     /// Takes in a new draft. What the crew has done stays wherever the page did not touch it.
     mutating func rewrite(_ draft: Story, manifests: (String) -> SetManifest?) {
         guard draft != own else { return }
-        let before = Dictionary(scenes.map { ($0.scene, $0) }, uniquingKeysWith: { a, _ in a }), rule = rule, tone = own?.tone
+        let before = Dictionary(scenes.map { ($0.scene, $0) }, uniquingKeysWith: { a, _ in a }), rule = rule, tone = own?.tone, places = own?.locations ?? []
+        let rebuilt = Set((draft.locations ?? []).filter { !places.contains($0) }.map(\.id))
         own = draft
         title = draft.title
         for part in draft.parts.keys where cast[part] == nil { cast[part] = draft.faces?[part] ?? "theo" }
@@ -212,10 +240,13 @@ public extension FilmProject {
         }
         scenes = draft.scenes.compactMap { page in
             guard let manifest = manifests(page.set) else { return nil }
-            guard var work = before[page.id], let old = work.page, old.set == page.set else { return scene(page, manifest: manifest, rule: rule) }
+            func key(_ set: String) -> Substring? { set.firstIndex(of: "~").map { set[$0...] } }
+            guard var work = before[page.id], let old = work.page, old.set == page.set || key(old.set) != nil && key(old.set) == key(page.set) else { return scene(page, manifest: manifest, rule: rule) }
             work.page = page
-            guard old.staging != page.staging else { return work }
-            if old.marks != page.marks || old.who != page.who { work.state.actors = page.actors(cast: cast, manifest: manifest, wardrobe: wardrobe) }
+            let isRebuilt = rebuilt.contains(page.set)
+            guard old.staging != page.staging || isRebuilt else { return work }
+            work.state.set = page.set
+            if isRebuilt || old.marks != page.marks || old.who != page.who { work.state.actors = page.actors(cast: cast, manifest: manifest, wardrobe: wardrobe) }
             if old.hour != page.hour || old.mood != page.mood || old.weather != page.weather { work.state.atmosphere = page.atmosphere() }
             // Notes belong to lines, and the lines have moved.
             if old.beats.count != page.beats.count { work.reading = nil }

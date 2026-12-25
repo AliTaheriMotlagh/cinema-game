@@ -85,10 +85,36 @@ struct ScriptScreen: View {
         Haptics.click()
     }
 
+    // MARK: The places
+
+    /// Real rooms and streets, to their real measures.
+    private var places: some View {
+        VStack(alignment: .leading, spacing: px(6)) {
+            Text(say("Real places you want to film in")).font(.label(14)).foregroundStyle(Theme.dim)
+            Flow(spacing: px(8)) {
+                ForEach(draft.locations ?? []) { place in
+                    QuietButton(title: place.name.isEmpty ? say("Your location") : place.name, symbol: "square.split.bottomrightquarter") { visit(place) }.accessibilityIdentifier("location.\(place.name)")
+                }
+                QuietButton(title: "Measure a place", symbol: "ruler") {
+                    let place = Location.room(named: "")
+                    draft.keep(place)
+                    visit(place)
+                }
+                .accessibilityIdentifier("addLocation")
+            }
+        }
+    }
+
+    private func visit(_ place: Location) {
+        keep()
+        game.path.append(.location(id, place.key))
+    }
+
     // MARK: The pages
 
     private var pages: some View {
         VStack(alignment: .leading, spacing: px(10)) {
+            places
             ForEach(Array(draft.scenes.enumerated()), id: \.element.id) { i, page in
                 Button { open(page.id) } label: { PageCard(number: i + 1, page: page, names: page.people.map(draft.name)) }.buttonStyle(Press()).accessibilityIdentifier("scene.\(i + 1)")
             }
@@ -142,6 +168,7 @@ extension Story {
 extension Game {
     func rewrite(_ id: UUID, as draft: Story) {
         guard var film = film(id), film.isOwn, film.own != draft else { return }
+        for place in draft.locations ?? [] { content.add(place) }
         film.rewrite(draft) { try? self.content.manifest($0) }
         for (letter, member) in draft.faces ?? [:] where film.cast[letter] != member { film.recast(letter, as: member) }
         store(film)
@@ -204,7 +231,7 @@ extension ScriptScene {
     /// The first line of a page, in the language of the game: inside or outside, where, and when.
     var slugline: String {
         let name = place.flatMap { $0.allSatisfy(\.isWhitespace) ? nil : $0 } ?? Self.setName(set).said
-        let isOutside = ["alley", "desert"].contains(set)
+        let isOutside = ["alley", "desert"].contains(set.setFamily)
         return switch (isOutside, hour) {
         case (true, 6 ..< 17.3): say("EXT. \(name) — DAY")
         case (true, 17.3 ..< 19): say("EXT. \(name) — DUSK")
@@ -217,7 +244,8 @@ extension ScriptScene {
 
     /// What a set is good for, for somebody who is looking for a place and not for a set.
     static func setName(_ set: String) -> String {
-        switch set {
+        guard !set.contains("~") else { return "Your location" }
+        return switch set {
         case "office": "An office"
         case "alley": "A back street"
         case "living": "A living room"

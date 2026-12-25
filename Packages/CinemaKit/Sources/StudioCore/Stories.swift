@@ -91,6 +91,10 @@ public struct Story: Codable, Hashable, Identifiable, Sendable {
     public var change: String?
     /// Who the writer sees in each part.
     public var faces: [String: String]?
+    /// Real places that somebody measured for it.
+    public var locations: [Location]?
+    /// What there really is to make it with.
+    public var kit: Kit?
 
     /// The name of a character, in the language of the game: the first thing the cast list says about them.
     public func character(_ part: String) -> String { String((parts[part] ?? part).said.prefix { $0 != "," && $0 != "،" }) }

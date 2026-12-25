@@ -53,8 +53,9 @@ public struct Checklist: Hashable, Identifiable, Sendable {
                 if scene.light != .day { out.insert(.night) }
                 if page.weather == .wet { out.insert(.wet) }
                 if page.weather == .mist { out.insert(.mist) }
-                if page.set == "desert", work.state.practicals["fire"]?.isOn != false { out.insert(.fire) }
-                if scene.isExterior, !work.state.struck.contains("covered car") { out.insert(.car) }
+                let location = film.own?.location(page.set)
+                if location.map({ $0.pieces.contains { $0.prop == "fire" } }) ?? (page.set == "desert"), work.state.practicals["fire"]?.isOn != false { out.insert(.fire) }
+                if scene.isExterior, location.map({ $0.pieces.contains { $0.prop == "car" } }) ?? true, !work.state.struck.contains("covered car") { out.insert(.car) }
                 if !scene.lamps.isEmpty { out.insert(.lamps) }
                 if scene.setups.contains(where: { $0.move == .travel }) { out.insert(.rails) }
                 if page.beats.contains(where: { if case .walk = $0.kind { true } else { false } }) { out.insert(.walks) }

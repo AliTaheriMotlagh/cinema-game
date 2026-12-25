@@ -1,3 +1,4 @@
+import FilmScience
 import Foundation
 
 /// Sounds made by hand: steps, cloth, clicks and gusts, built from filtered noise and short resonances.
@@ -6,7 +7,7 @@ public enum Foley {
         case wood, concrete, wet, sand
 
         public static func of(set: String) -> Surface {
-            switch set {
+            switch set.setFamily {
             case "alley": .wet
             case "desert": .sand
             case "stage": .concrete

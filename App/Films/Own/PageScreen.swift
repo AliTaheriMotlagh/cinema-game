@@ -103,7 +103,7 @@ struct PageScreen: View {
         return ScrollView {
             VStack(alignment: .leading, spacing: px(13)) {
                 PaperField(title: "Where is it in your film?", prompt: "Grandmother's kitchen", text: Binding(get: { page.wrappedValue.place ?? "" }, set: { page.wrappedValue.place = $0 }), name: "place")
-                row("Which set plays it?", ScriptScene.sets.map { ($0, ScriptScene.setName($0)) }, Binding(get: { page.wrappedValue.set }, set: { set in if let manifest = try? game.content.manifest(set) { page.wrappedValue.move(to: manifest) } }))
+                row("Which set plays it?", (draft.locations ?? []).map { ($0.id, $0.name.isEmpty ? say("Your location") : $0.name) } + ScriptScene.sets.map { ($0, ScriptScene.setName($0)) }, Binding(get: { page.wrappedValue.set }, set: { set in if let manifest = try? game.content.manifest(set) { page.wrappedValue.move(to: manifest) } }))
                 row("What time is it?", Hour.allCases.map { ($0, $0.name) }, Binding(get: { Hour(page.wrappedValue.hour) }, set: { page.wrappedValue.hour = $0.hour; page.wrappedValue.mood = $0.mood }))
                 row("What does the light feel like?", [(AutoCrew.Mood.day, "Bright"), (.warm, "Warm"), (.night, "Dark"), (.tense, "Threatening")], page.mood)
                 row("The weather", Weather.allCases.map { ($0, $0.name) }, Binding(get: { page.wrappedValue.weather ?? .dry }, set: { page.wrappedValue.weather = $0 }))

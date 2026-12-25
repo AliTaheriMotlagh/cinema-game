@@ -1,3 +1,4 @@
+import FilmScience
 import Foundation
 
 /// Stereo sound in memory, 48 kHz.
@@ -148,7 +149,7 @@ public struct Room: Hashable, Sendable {
     public static let hall = Room(seconds: 2.6, size: 1.9, brightness: 0.5, wet: 0.3)
 
     public static func of(set: String) -> Room {
-        switch set {
+        switch set.setFamily {
         case "office": office
         case "living": living
         case "alley": alley

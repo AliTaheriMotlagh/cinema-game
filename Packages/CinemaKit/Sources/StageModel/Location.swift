@@ -229,6 +229,32 @@ public struct Location: Codable, Hashable, Identifiable, Sendable {
         return [SIMD2(-half.x, -half.y), SIMD2(half.x, -half.y), SIMD2(half.x, half.y), SIMD2(-half.x, half.y)].map { SIMD2(piece.x + $0.x * c + $0.y * s, piece.z - $0.x * s + $0.y * c) }
     }
 
+    /// When the sun itself comes in through a window, or reaches the ground outside, in hours of its own time: at twelve it stands highest.
+    public func sunlit(through opening: Opening? = nil) -> [ClosedRange<Double>] {
+        let holes = opening.map { [$0] } ?? openings.filter { !$0.isDoor }
+        func shines(_ hour: Double) -> Bool {
+            let (altitude, azimuth) = sun.position(hour: hour)
+            guard altitude > 1 else { return false }
+            if isOutside, opening == nil { return true }
+            let a = altitude * .pi / 180, z = (azimuth - facing) * .pi / 180, towards = SIMD3(Float(cos(a) * sin(z)), Float(sin(a)), Float(-cos(a) * cos(z)))
+            // From outside, through the hole, and not so flat along the wall that the frame eats it.
+            return holes.contains { simd_dot(towards, frame(of: $0.wall).out) < -0.12 }
+        }
+        var out: [ClosedRange<Double>] = [], start: Double?
+        for step in 0 ... 24 * 12 {
+            let hour = Double(step) / 12
+            if shines(hour) { start = start ?? hour } else if let from = start { out.append(from ... hour); start = nil }
+        }
+        return out
+    }
+
+    /// Sunrise and sunset, in the sun's own time. Nil where it does not set.
+    public var daylight: ClosedRange<Double>? {
+        let up = (0 ... 24 * 60).map { Double($0) / 60 }.filter { sun.position(hour: $0).altitude > -0.6 }
+        guard let first = up.first, let last = up.last, first > 0 else { return nil }
+        return first ... last
+    }
+
     /// Whether a point on the floor lies under a piece, with some air around it.
     public func covers(_ piece: Piece, _ x: Float, _ z: Float, air: Float = 0) -> Bool {
         guard let prop = Prop.named(piece.prop) else { return false }

@@ -120,8 +120,10 @@ public struct ProductionPlan: Sendable {
     public var warnings: [Warning]
     /// Days on which each character is needed.
     public var calls: [String: [Int]]
-    /// Heads on the set, actors not counted.
+    /// Heads on the set, actors not counted: as many as there are, or as many as it takes.
     public var crew: Int
+    /// As many as it takes to work at the speed of the plan.
+    public var needed: Int
 
     public var setups: [Setup] { scenes.flatMap(\.setups) }
     public var seconds: Double { scenes.map(\.seconds).reduce(0, +) }
@@ -141,14 +143,22 @@ public struct ProductionPlan: Sendable {
     public static let manySetups = 14
 
     public init(_ film: FilmProject, manifests: (String) -> SetManifest?, people: (Int, Double) -> People) {
+        let kit = film.own?.kit
         scenes = film.scenes.enumerated().compactMap { i, work in manifests(work.state.set).map { Self.scene(film, i, work, manifest: $0) { people(i, $0) } } }
-        days = Self.schedule(scenes)
+        let hasRails = scenes.flatMap(\.setups).contains { $0.move == .travel }, most = scenes.map { $0.lamps.reduce(0) { $0 + $1.count } }.max() ?? 0
+        needed = 8 + (hasRails ? 1 : 0) + (most > 4 ? 1 : 0) + (scenes.contains { $0.isExterior } ? 1 : 0)
+        crew = kit?.crew ?? needed
+        let pace = Kit.pace(crew: kit?.crew, needed: needed)
+        if pace > 1 {
+            for i in scenes.indices {
+                for k in scenes[i].setups.indices { scenes[i].setups[k].minutes = Int((Double(scenes[i].setups[k].minutes) * pace / 5).rounded(.up)) * 5 }
+                scenes[i].minutes = scenes[i].setups.reduce(0) { $0 + $1.minutes }
+            }
+        }
+        days = Self.schedule(scenes, workingDay: kit?.workingDay ?? Self.workingDay)
         calls = [:]
         for day in days { for letter in Set(day.slots.flatMap { [scenes] in scenes[$0.scene].people }) { calls[letter, default: []].append(day.number) } }
-        let hasRails = scenes.flatMap(\.setups).contains { $0.move == .travel }, most = scenes.map { $0.lamps.reduce(0) { $0 + $1.count } }.max() ?? 0
-        crew = 8 + (hasRails ? 1 : 0) + (most > 4 ? 1 : 0) + (scenes.contains { $0.isExterior } ? 1 : 0)
-        warnings = []
-        warnings = Self.check(film, scenes: scenes, days: days, calls: calls, manifests: manifests, people: people)
+        warnings = Self.check(film, scenes: scenes, days: days, calls: calls, needed: needed, people: people)
     }
 
     // MARK: Scenes and setups
@@ -195,7 +205,7 @@ public struct ProductionPlan: Sendable {
     // MARK: Days
 
     /// Everything in one place on one day, by the same light. Scenes that share a place are shot together, whatever their order in the film.
-    private static func schedule(_ scenes: [Scene]) -> [Day] {
+    private static func schedule(_ scenes: [Scene], workingDay: Int) -> [Day] {
         var groups: [(place: String, light: Scene.Light, scenes: [Int])] = []
         // Inside, the hour is only a question of lamps.
         func light(_ s: Scene) -> Scene.Light { s.isExterior ? s.light : .day }
@@ -234,15 +244,19 @@ public struct ProductionPlan: Sendable {
 
     // MARK: What will not work
 
-    private static func check(_ film: FilmProject, scenes: [Scene], days: [Day], calls: [String: [Int]], manifests: (String) -> SetManifest?, people: (Int, Double) -> People) -> [Warning] {
+    private static func check(_ film: FilmProject, scenes: [Scene], days: [Day], calls: [String: [Int]], needed: Int, people: (Int, Double) -> People) -> [Warning] {
+        let kit = film.own?.kit
         var out: [Warning] = []
         func warn(_ id: String, _ weight: Warning.Weight, _ scene: Int? = nil, _ title: Phrase, _ advice: Phrase) { out.append(Warning(id: scene.map { "\(id).\($0)" } ?? id, weight: weight, scene: scene, title: title, advice: advice)) }
 
         if film.own?.change?.allSatisfy(\.isWhitespace) == true {
             warn("change", .stops, nil, "Nobody can say yet what is different at the end of this film.", "Write one sentence about it with your idea. Every scene has to earn its place against that sentence.")
         }
+        if let crew = kit?.crew, crew < needed {
+            warn("crew", .costs, nil, "The shots in this plan keep \(needed) people busy, and you are \(crew).", "Everything takes longer, and the days above count with it. Or put the camera on a tripod and light once for two setups.")
+        }
         for scene in scenes {
-            let work = film.scenes[scene.index], page = work.script, n = scene.index + 1, i = scene.index
+            let work = film.scenes[scene.index], page = work.script, n = scene.index + 1, i = scene.index, location = film.own?.location(page.set)
             if page.isBlank, page.beats.count < 3 { warn("blank", .stops, i, "Scene \(n) has nothing in it yet.", "Write what they say, or what they do while they say nothing.") }
             else if page.beats.contains(where: { if case let .line(text) = $0.kind { text.allSatisfy(\.isWhitespace) } else { false } }) { warn("line", .stops, i, "In scene \(n) somebody has a line that nobody has written.", "Write it, or make it a look. An actor who does not know will ask on the day.") }
             if page.aim?.allSatisfy(\.isWhitespace) == true { warn("aim", .costs, i, "Scene \(n) has no job.", "Say in one sentence what has changed when it is over. If nothing has, save the money and cut it.") }
@@ -263,8 +277,8 @@ public struct ProductionPlan: Sendable {
 
             if scene.isExterior, scene.watts > 0 {
                 warn("power", .stops, i, "Scene \(n) needs \(Int(scene.watts)) watts, and there is no socket out there.", "A quiet generator, sixty metres of cable to keep it away from the microphone, and one person who looks after both.")
-            } else if scene.amperes > 13 {
-                warn("power", .stops, i, "Scene \(n) draws \(Int(scene.amperes.rounded(.up))) amperes. One wall circuit gives sixteen.", "Find the fuse box on the first visit. Share the lamps out over circuits, or order smaller ones that eat less.")
+            } else if scene.amperes > (location?.amperes ?? 16) * 0.8 {
+                warn("power", .stops, i, "Scene \(n) draws \(Int(scene.amperes.rounded(.up))) amperes, and the fuse gives \(Int(location?.amperes ?? 16)).", "Find the fuse box on the first visit. Share the lamps out over circuits, or order smaller ones that eat less.")
             }
 
             let walks = page.beats.contains { if case .walk = $0.kind { true } else { false } }
@@ -274,12 +288,25 @@ public struct ProductionPlan: Sendable {
                 if let stops = setup.faceStops, stops < -3.2 { warn("dark.\(setup.shot)", .costs, i, "In setup \(setup.number) the face is \(-stops, digits: 1) stops under.", "Bring the key closer before you open the iris. In the grade you would find noise, and no face.") }
                 if let stops = setup.faceStops, stops > 1.6 { warn("bright.\(setup.shot)", .costs, i, "In setup \(setup.number) the face is \(stops, digits: 1) stops over.", "A filter on the lens, or a silk over the actor. What has burnt out never comes back.") }
             }
+            if let kit {
+                for (lens, setups) in Dictionary(grouping: scene.setups, by: \.lens).sorted(by: { $0.key < $1.key }) {
+                    guard let mine = kit.substitute(for: lens), let first = setups.first else { continue }
+                    let far = first.distance.map { $0 * mine / lens } ?? 2
+                    warn("lens.\(Int(lens))", .costs, i, "Setup \(first.number) was made with a \(Int(lens)) mm lens, and you have none.", "With your \(Int(mine)) mm the camera stands \(far, digits: 1) metres from the face. Try it in Camera, because the room behind the face changes too.")
+                }
+                let missing = scene.lamps.reduce(0) { $0 + kit.missing($1) }
+                if missing > 0 { warn("lamps", .stops, i, "Scene \(n) is lit with \(missing) lamps more than you have.", "Rent them, or take the lamps out in Lighting until it still looks right with yours. A window and a white sheet are a lamp too.") }
+                if let limit = kit.sensitivity, work.state.camera.exposure.exposureIndex > limit * 1.05 {
+                    warn("noise.iso", .costs, i, "Scene \(n) is exposed for ISO \(Int(work.state.camera.exposure.exposureIndex)), and your camera is good up to \(Int(limit)).", "More light, a wider iris, or a shot that may be darker. Noise cannot be graded away.")
+                }
+            }
+            if let location { check(location, scene, work, n, warn: { warn($0, $1, i, $2, $3) }) }
             if crosses(work, people: { people(i, $0) }) { warn("axis", .costs, i, "In scene \(n) a cut crosses the line.", "Move one of the two cameras, or shoot a neutral frame from the middle of the line and put it in between.") }
 
             if page.weather == .wet || page.weather == nil && page.set == "alley" { warn("wet", .costs, i, "Scene \(n) plays on wet ground.", "A tank or forty buckets, a drain that works, and dry shoes for everybody. Wet it again before every take, or the cuts will show.") }
             if page.weather == .mist { warn("mist", .costs, i, "There is mist in scene \(n).", scene.isExterior ? "A smoke machine with a long hose, a day without wind, and a call to the fire brigade before a neighbour makes it." : "A haze machine, somebody who keeps the level the same from take to take, and a word with whoever owns the smoke alarm.") }
-            if page.set == "desert", work.state.practicals["fire"]?.isOn != false { warn("fire", .stops, i, "There is an open fire in scene \(n).", "A permit, two extinguishers, and one person who does nothing else but watch it.") }
-            if scene.isExterior, !work.state.struck.contains("covered car") { warn("car", .mind, i, "There is a car in scene \(n).", "Whose is it, who may drive it, is it insured, and where is the second key?") }
+            if location.map({ $0.pieces.contains { $0.prop == "fire" } }) ?? (page.set == "desert"), work.state.practicals["fire"]?.isOn != false { warn("fire", .stops, i, "There is an open fire in scene \(n).", "A permit, two extinguishers, and one person who does nothing else but watch it.") }
+            if scene.isExterior, location.map({ $0.pieces.contains { $0.prop == "car" } }) ?? true, !work.state.struck.contains("covered car") { warn("car", .mind, i, "There is a car in scene \(n).", "Whose is it, who may drive it, is it insured, and where is the second key?") }
             if scene.isExterior { warn("noise", .mind, i, "Scene \(n) is outside, and so is everybody else.", "Stand there for ten minutes at the same hour on the same day of the week, with headphones on, before you sign for the place.") }
             if walks, !page.isBlank { warn("walk", .mind, i, "Somebody walks and talks in scene \(n).", "Put a radio microphone on them, and walk the boom's way before you lay the rail.") }
             if page.weather == .wet, page.people.count > 0 { warn("clothes", .costs, i, "Clothes get wet in scene \(n).", "Two of everything they wear, three if they fall. And a warm room with a door that shuts.") }
@@ -295,6 +322,32 @@ public struct ProductionPlan: Sendable {
         }
         return out.enumerated().sorted { ($0.element.weight.rawValue, $0.offset) < ($1.element.weight.rawValue, $1.offset) }.map(\.element)
     }
+
+    /// What only shows once a scene stands in a real room.
+    private static func check(_ place: Location, _ scene: Scene, _ work: SceneWork, _ n: Int, warn: (String, Warning.Weight, Phrase, Phrase) -> Void) {
+        if !place.isOutside, place.height < 2.5, work.state.lights.contains(where: { $0.isOn && $0.position.y > place.height - 0.35 }) {
+            warn("ceiling", .costs, "The ceiling in scene \(n) is \(Double(place.height), digits: 2) metres high, and a lamp hangs just under it.", "A head on a stand needs forty centimetres above it, and it gets hot. Use a small panel with a clamp, or bounce a lamp off the ceiling.")
+        }
+        if !place.isOutside, !place.opensUp {
+            // A lens that somebody chose in a room without space for it.
+            let tight = scene.setups.filter { $0.angle == .master && $0.lens < 22 }
+            if let setup = tight.first { warn("tight", .costs, "In scene \(n) the wide only fits with a \(Int(setup.lens)) mm lens.", "Everything near the edge bends, and faces first. Look for a door you can shoot through, or tell the scene without a wide.") }
+            if scene.setups.contains(where: { $0.move == .travel }), min(place.width, place.depth) < 3.2 { warn("rails", .costs, "There is a travelling shot in scene \(n), and the room is \(Double(min(place.width, place.depth)), digits: 1) metres wide.", "Rails take a metre and a half, and somebody has to push. Carry the camera, or put it on something with wheels that is already in the room.") }
+        }
+        if scene.light == .day {
+            let hours = place.sunlit(), hour = work.script.hour
+            if !place.isOutside, let range = hours.first(where: { $0.contains(hour) }) {
+                warn("beam", .mind, "In scene \(n) the sun itself comes through the window, from \(clock(range.lowerBound)) to \(clock(range.upperBound)).", "It is the best lamp there is, and it leaves on its own. Shoot what it falls on first.")
+            }
+        }
+        for mark in place.marks where work.script.marks.values.contains(mark.id) {
+            if let piece = place.pieces.first(where: { place.covers($0, mark.position.x, mark.position.z) && Prop.named($0.prop)?.stands == .floor && $0.prop != "rug" }) {
+                warn("stands.\(mark.id)", .costs, "In scene \(n) somebody stands inside the furniture: \(Prop.named(piece.prop)?.name ?? "").", "Move the mark or the furniture in the floor plan.")
+            }
+        }
+    }
+
+    private static func clock(_ hour: Double) -> String { let minutes = Int((hour * 60).rounded()); return numerals(String(format: "%d:%02d", minutes / 60, minutes % 60)) }
 
     /// Whether any cut of a scene jumps to the other side of the two people in it.
     static func crosses(_ work: SceneWork, people: (Double) -> People) -> Bool {

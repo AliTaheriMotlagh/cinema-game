@@ -213,12 +213,19 @@ struct DressingPanel: View {
     @Environment(Stage.self) private var stage
 
     /// Parts of the building stay. Everything else can go to the props truck.
-    private static let fixed: Set<String> = ["walls", "floor", "ceiling", "trim", "wild wall", "window frame", "panelling", "ground", "street", "city", "cliffs", "mountains", "kerb", "lighting grid", "windows", "air duct", "manhole", "door"]
+    private static let fixed: Set<String> = ["view", "walls", "floor", "ceiling", "trim", "wild wall", "window frame", "panelling", "ground", "street", "city", "cliffs", "mountains", "kerb", "lighting grid", "windows", "air duct", "manhole", "door"]
 
-    private func name(of item: String) -> String { let name = item.said; return name.prefix(1).uppercased() + name.dropFirst() }
+    /// The second chair of somebody's own location is called `chair 2`, and shares its name with the first.
+    private func name(of item: String) -> String {
+        let parts = item.split(separator: " "), count = parts.count > 1 ? Int(parts.last ?? "") : nil, base = count == nil ? item : parts.dropLast().joined(separator: " ")
+        let name = Prop.all.first { $0.name.lowercased() == base }?.name.said ?? base.said
+        return name.prefix(1).uppercased() + name.dropFirst() + (count.map { " " + numeral($0) } ?? "")
+    }
+
+    private func isFixed(_ item: String) -> Bool { Self.fixed.contains(item) || Self.fixed.contains(item.replacing(/ \d+$/, with: "")) }
 
     var body: some View {
-        let items = Set(stage.manifest?.instances.map(\.item) ?? []).subtracting(Self.fixed).sorted()
+        let items = Set(stage.manifest?.instances.map(\.item) ?? []).filter { !isFixed($0) }.sorted()
         VStack(alignment: .leading, spacing: px(8)) {
             PanelTitle(text: "Tap to strike, tap again to bring back")
             Flow(spacing: px(6)) {

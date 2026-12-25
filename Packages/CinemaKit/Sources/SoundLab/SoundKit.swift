@@ -1,3 +1,4 @@
+import FilmScience
 import Foundation
 
 /// Every sound the game can make. Recordings come from files and are read when first asked for;
@@ -74,7 +75,7 @@ public final class SoundKit: @unchecked Sendable {
 
     /// The sound of a place when nobody speaks.
     public func bed(set: String, isNight: Bool, seconds: Double = 14) -> Audio {
-        let name = switch set {
+        let set = set.setFamily, name = switch set {
         case "office", "living", "desert": "\(set)-\(isNight ? "night" : "day")"
         case "alley": "alley"
         default: "stage"

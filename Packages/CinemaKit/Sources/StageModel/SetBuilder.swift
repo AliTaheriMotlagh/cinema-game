@@ -7,6 +7,11 @@ import simd
 public struct BuiltSet: Sendable {
     public var manifest: SetManifest
     public var data: Data
+
+    public init(manifest: SetManifest, data: Data) {
+        self.manifest = manifest
+        self.data = data
+    }
 }
 
 /// The construction crew. Puts up walls to somebody's measurements, cuts the windows, hangs the doors, and carries in
@@ -15,7 +20,7 @@ public struct SetBuilder {
     public typealias Store = (String) throws -> BuiltSet
 
     /// One corner of a triangle, byte for byte as the renderer reads it.
-    struct Vertex {
+    package struct Vertex {
         var position: (Float, Float, Float)
         var normal: UInt32
         var tangent: UInt32
@@ -56,7 +61,14 @@ public struct SetBuilder {
     public static func build(_ place: Location, store: @escaping Store) throws -> BuiltSet {
         var place = place
         place.tidy()
-        var builder = SetBuilder(place: place, store: store)
+        // Twenty chairs are one walk to the store, not twenty.
+        var known: [String: BuiltSet] = [:]
+        var builder = SetBuilder(place: place) { set in
+            if let there = known[set] { return there }
+            let brought = try store(set)
+            known[set] = brought
+            return brought
+        }
         return try builder.build()
     }
 
@@ -371,7 +383,7 @@ public struct SetBuilder {
         var tilt: Float = 0
     }
 
-    private static func plain(_ name: String, _ tint: [Float], _ roughness: Float) -> SetManifest.Material { .init(name: name, model: "standard", tint: tint, roughness: roughness) }
+    private static func plain(_ name: String, _ tint: [Float], _ roughness: Float) -> SetManifest.Material { SetManifest.Material(name: name, model: "standard", tint: tint, roughness: roughness) }
 
     private mutating func index(of material: SetManifest.Material) -> Int {
         let key = material.name + (material.paint ?? "")
@@ -421,6 +433,6 @@ public struct SetBuilder {
     }
 }
 
-extension simd_float4x4 {
+package extension simd_float4x4 {
     init(list t: [Float]) { self.init(SIMD4(t[0], t[1], t[2], t[3]), SIMD4(t[4], t[5], t[6], t[7]), SIMD4(t[8], t[9], t[10], t[11]), SIMD4(t[12], t[13], t[14], t[15])) }
 }

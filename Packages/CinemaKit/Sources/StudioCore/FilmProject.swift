@@ -306,14 +306,17 @@ public extension AutoCrew {
     static func stock(for scene: ScriptScene) -> CameraState {
         var c = CameraState(focalLength: 40, whiteBalance: 3600, aspect: .scope)
         c.exposure = ExposureSettings(tStop: 2.8, exposureIndex: 800, neutralDensity: 0)
-        switch scene.set {
-        case "living":
+        let isDay = (6 ... 17.3).contains(scene.hour)
+        switch scene.set.setFamily {
+        case "living", _ where scene.mood == .day && scene.place != nil && !["alley", "desert"].contains(scene.set.setFamily):
             c.exposure = ExposureSettings(tStop: 4, exposureIndex: 800, neutralDensity: 2)
             c.whiteBalance = 5400
         case "desert":
             c.exposure = ExposureSettings(tStop: 4, exposureIndex: 400, neutralDensity: scene.hour > 18 ? 1 : 7)
             c.whiteBalance = scene.hour > 18 ? 4600 : 5600
-        case "alley": c.exposure.tStop = 2
+        case "alley":
+            c.exposure = ExposureSettings(tStop: isDay ? 4 : 2, exposureIndex: 800, neutralDensity: isDay ? 6 : 0)
+            if isDay { c.whiteBalance = 5600 }
         default: break
         }
         return c

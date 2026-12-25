@@ -22,6 +22,8 @@ enum Route: Hashable {
     case script(UUID)
     case page(UUID, String)
     case plan(UUID)
+    /// A place that somebody measured for a film.
+    case location(UUID, String)
     case notices
 }
 
@@ -73,6 +75,7 @@ final class Game {
         renderer.adaptsResolution = true
         company = Company(content: content)
         stage = Stage(content: content, renderer: renderer, company: company)
+        for place in films.flatMap({ $0.own?.locations ?? [] }) { content.add(place) }
     }
 
     // MARK: Progress

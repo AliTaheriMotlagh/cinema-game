@@ -54,6 +54,7 @@ struct RootView: View {
         case let .premiere(id): if let film = game.film(id) { PremiereScreen(film: film) }
         case let .script(id): if let film = game.film(id), film.isOwn { ScriptScreen(film: film) }
         case let .page(id, scene): if let film = game.film(id), film.isOwn { PageScreen(film: film, scene: scene) }
+        case let .location(id, key): if let film = game.film(id), let place = film.own?.locations?.first(where: { $0.key == key }) { LocationScreen(film: id, place: place) }
         case let .plan(id): if let film = game.film(id) { PlanScreen(film: film) }
         case .notices: NoticesScreen()
         }

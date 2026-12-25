@@ -1,6 +1,6 @@
 import Foundation
 import simd
-@testable import StageModel
+import StageModel
 import Testing
 
 /// Somebody's own room, built to their measurements.

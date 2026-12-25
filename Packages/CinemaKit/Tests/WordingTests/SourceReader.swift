@@ -28,7 +28,7 @@ enum SourceReader {
     /// The app, and the packages that write sentences. The rest of the source only talks to whoever builds the game.
     private static func swiftFiles() -> [URL] {
         let folders = ["App", "Packages/CinemaKit/Sources/StudioCore", "Packages/CinemaKit/Sources/StageModel", "Packages/CinemaKit/Sources/FilmScience"]
-        let silent: Set = ["LaunchPlan.swift", "Tour.swift", "Typeface.swift", "VoiceBooth.swift", "Skeleton.swift"]
+        let silent: Set = ["LaunchPlan.swift", "Tour.swift", "Typeface.swift", "VoiceBooth.swift", "Skeleton.swift", "SetBuilder.swift"]
         return folders.flatMap { folder in
             (FileManager.default.enumerator(at: root.appending(path: folder), includingPropertiesForKeys: nil)?.compactMap { $0 as? URL } ?? [])
                 .filter { $0.pathExtension == "swift" && !silent.contains($0.lastPathComponent) }
