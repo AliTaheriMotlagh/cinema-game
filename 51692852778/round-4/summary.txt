@@ -1,2 +1,3 @@
 16affa9 An intent whose parameter the compiler accepts [skip ci] [again mac ios]
 PASS mac (52 s)
+PASS ios (46 s)
