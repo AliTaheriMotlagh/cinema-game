@@ -80,7 +80,12 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 - Every sentence a player reads goes through `say("…")` or `.said`, in English. Its Persian belongs in
   `Packages/CinemaKit/Sources/Wording/Resources/fa.json`, and a test fails when one is missing. Rows of words get `.reads()`,
   and whatever has a real left and right, like a floor plan, gets `.keepsItsSides()`.
-- Persian film terms stay the same everywhere: قاب, نما, برداشت, نمای نزدیک, خط فرضی, نور اصلی, دیافراگم, منشی صحنه.
+- Persian film terms stay the same everywhere. scene صحنه, shot نما, take برداشت, cut کات, wide نمای باز, close-up نمای نزدیک,
+  medium نمای متوسط, cowboy نمای آمریکایی, over the shoulder روی شانه, insert نمای جزئیات, setup چیدمان, frame قاب (never کادر), the line
+  خط فرضی, thirds یک‌سوم, blocking میزانسن, breakdown into shots دکوپاژ, iris دیافراگم, stop استاپ, key/fill/back/rim نور اصلی، پرکننده، پشت، لبه,
+  flag پرچم, silk سیلک, false colour رنگ کاذب, grade اصلاح رنگ, gaffer سرپرست نور (گفر), key grip سرپرست گریپ, focus puller فوکوس‌پولر, script
+  supervisor منشی صحنه, first AD دستیار اول کارگردان, call sheet برگه‌ی آفیش, slate کلاکت, foley فولی, room tone صدای محیط, trailer آنونس, rough
+  cut راف‌کات, dailies راش‌ها, subtext زیرمتن, projectionist آپاراتچی. A heading reads «خارجی. … . شب» or «داخلی. … . روز».
 - A good decision is seldom free. One answer in `Shifts*.swift` and `FilmCalls.swift` is the wise one, nearly always at a
   price, and tests see to it.
 - Anything that can wake slowly, like the voices, stays off the main actor. A picture that stops is worse than a late line.
