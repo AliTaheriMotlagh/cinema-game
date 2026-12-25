@@ -4,3 +4,12 @@ PASS mac (90 s)
 FAIL package (15 s)
 Packages/CinemaKit/Tests/WordingTests/CompletenessTests.swift:3:18: error: module 'Wording' was not compiled for testing [#ModuleNotTestable]
    |                  `- error: module 'Wording' was not compiled for testing [#ModuleNotTestable]
+play-mac on mac
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' passed (26.578 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' passed (29.605 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testMenuBar]' passed (8.527 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' passed (14.392 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 79.102 (79.105) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 79.102 (79.105) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 79.102 (79.107) seconds
+PASS play-mac (92 s)
