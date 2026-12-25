@@ -59,6 +59,8 @@ def main():
         "number": number, "version": f'{facts["version"]} ({number})', "tag": f"build-{number}", "commit": commit,
         "date": datetime.now(timezone.utc).isoformat(timespec="seconds"), "file": archive.name,
         "megabytes": round(archive.stat().st_size / 1e6), "sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
+        # The newest entry of news.json that is in this build. The page tells players about it in their own words.
+        "news": max(entry["id"] for entry in json.loads((pathlib.Path(__file__).parent / "news.json").read_text())),
         "changes": changes(repo, ours[0]["target_commitish"] if ours else None, commit), "tests": tests(summary, facts),
     }
     record = folder / "build.json"

@@ -20,7 +20,7 @@ Test Case '-[A testOne]' passed (29.6 seconds).
 FAIL play-small (118 s)
 """
 BUILD = {"number": 7, "version": "1.0 (7)", "tag": "build-7", "commit": "abc", "date": "2026-12-24T22:10:00+00:00", "file": "RollCredits-mac.zip",
-         "megabytes": 171, "sha256": "00", "changes": ["Light & <shadow>"], "tests": {"play-mac": {"count": 3, "where": "macOS 26.1, Xcode 26.1"}}}
+         "megabytes": 171, "sha256": "00", "changes": ["Light"], "tests": {"play-mac": {"count": 3, "where": "macOS 26.1, Xcode 26.1"}}}
 
 
 class Site(unittest.TestCase):
@@ -37,6 +37,16 @@ class Site(unittest.TestCase):
         self.assertEqual(found["play-mac"], {"count": 2, "where": "macOS 26.1, Xcode 26.1"})
         self.assertNotIn("play-small", found)
 
+    def test_news(self):
+        first, second, third = BUILD, {**BUILD, "number": 8, "news": 2}, {**BUILD, "number": 9, "news": 2}
+        self.assertEqual([e["id"] for e in make.NEWS], sorted((e["id"] for e in make.NEWS), reverse=True))
+        self.assertTrue(all(len(e["fa"]) == len(e["en"]) > 0 for e in make.NEWS))
+        told = {entry["id"]: entry for entry in make.NEWS}
+        self.assertEqual(make.news(first, None, "fa"), told[1]["fa"])
+        self.assertEqual(make.news(second, first, "en"), told[2]["en"])
+        self.assertEqual(make.news(third, second, "fa"), [])
+        self.assertIn(words.FA["small_things"], make.page(words.FA, "o/r", "", [third, second, first], {"every_build": [], "by_hand": []}))
+
     def test_pages(self):
         tested = json.loads((pathlib.Path(__file__).parent / "tested.json").read_text())
         for text in (words.FA, words.EN):
@@ -44,7 +54,6 @@ class Site(unittest.TestCase):
             self.assertNotIn("releases/download", empty)
             full = make.page(text, "o/r", "https://o.github.io/r", [BUILD], tested)
             self.assertIn("https://github.com/o/r/releases/download/build-7/RollCredits-mac.zip", full)
-            self.assertIn("Light &amp; &lt;shadow&gt;", full)
             for page in (empty, full):
                 self.assertNotRegex(page, r"\{\w*\}|\$\w")
         self.assertEqual(words.FA.keys(), words.EN.keys())

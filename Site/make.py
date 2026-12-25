@@ -16,6 +16,7 @@ from datetime import datetime, timedelta, timezone
 import words
 
 HERE = pathlib.Path(__file__).resolve().parent
+NEWS = json.loads((HERE / "news.json").read_text())
 MONTHS_FA = "فروردین اردیبهشت خرداد تیر مرداد شهریور مهر آبان آذر دی بهمن اسفند".split()
 
 
@@ -39,6 +40,13 @@ def date(text, lang):
     local = (moment.astimezone(timezone(timedelta(hours=3, minutes=30)))).replace(tzinfo=None)
     year, month, day = solar(local.replace(hour=0, minute=0, second=0, microsecond=0))
     return persian(f"{day} {MONTHS_FA[month - 1]} {year}")
+
+
+def news(build, before, lang):
+    """What a player will notice in a build that was not in the one before it. news.json tells it, newest first."""
+    # The first release came before the news did.
+    last, known = build.get("news", 1), before.get("news", 1) if before else 0
+    return [line for entry in NEWS if known < entry["id"] <= last for line in entry[lang]]
 
 
 def page(text, repo, site, builds, tested):
@@ -71,9 +79,9 @@ def page(text, repo, site, builds, tested):
     values["sheets"] = "\n".join(sheets)
 
     rows = []
-    for build in builds[:6]:
-        changes = "".join(f"<li>{html.escape(c)}</li>" for c in build["changes"])
-        rows.append(f'<div class="when">{html.escape(build["version"])}<br>{date(build["date"], "en")}</div><ul>{changes}</ul>')
+    for build, before in zip(builds[:6], [*builds[1:], None]):
+        changes = "".join(f"<li>{html.escape(line)}</li>" for line in news(build, before, lang)) or f'<li>{text["small_things"]}</li>'
+        rows.append(f'<div class="when"><bdi>{html.escape(build["version"])}</bdi><br>{date(build["date"], lang)}</div><ul>{changes}</ul>')
     values["history"] = "\n".join(rows) or f'<div class="when"></div><p dir="auto">{text["nothing_new"]}</p>'
 
     lines = []

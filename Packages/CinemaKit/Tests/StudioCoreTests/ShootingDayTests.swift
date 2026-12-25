@@ -101,7 +101,7 @@ enum Player {
     }
 
     @Test("Printing everything without looking costs you")
-    func blind() throws {
+    func blind() {
         for (id, floor) in Self.days {
             let good = (0 ..< 60 as Range<UInt64>).map { Player.play(floor, seed: $0).score }
             let blind = (0 ..< 60 as Range<UInt64>).map { seed -> Int in
@@ -162,8 +162,9 @@ enum Player {
         let before = day.players
         for _ in 0 ..< 4 { day.rehearse(); Player.answer(&day) }
         for _ in 0 ..< 2 { day.rehearse(); Player.answer(&day) }
-        #expect(day.players["a"]!.quality < before["a"]!.quality)
-        #expect(day.players["b"]!.quality > before["b"]!.quality)
+        func quality(_ players: [String: ShootingDay.Player], _ part: String) -> Double { players[part]?.quality ?? .nan }
+        #expect(quality(day.players, "a") < quality(before, "a"))
+        #expect(quality(day.players, "b") > quality(before, "b"))
     }
 
     @Test("The sky goes, and the wide shot goes with it")
@@ -193,7 +194,8 @@ enum Player {
                 day.cut(at: 0.8)
                 let word = day.word
                 Player.answer(&day)
-                if take.fault == nil { bad += 1; #expect(day.players["a"]!.trust < trust) } else { good += 1; #expect(word.contains("Good eyes") || day.isOver) }
+                let after = day.players["a"]?.trust ?? .nan
+                if take.fault == nil { bad += 1; #expect(after < trust) } else { good += 1; #expect(word.contains("Good eyes") || day.isOver) }
             }
         }
         #expect(good > 5 && bad > 5)

@@ -249,8 +249,7 @@ struct FloorStation: View {
 
     /// Has the actors play it the way they were last told.
     private func play(strength: Double) async throws {
-        guard var work else { return }
-        guard work.reading != day.reading || work.performance == nil || abs(work.intensity - strength) > 0.01 else { return }
+        guard var work, work.reading != day.reading || work.performance == nil || abs(work.intensity - strength) > 0.01 else { return }
         if work.reading != day.reading { shots = [:] }
         work.reading = day.reading
         work.intensity = strength
