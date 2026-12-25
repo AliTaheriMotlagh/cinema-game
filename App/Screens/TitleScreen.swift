@@ -143,7 +143,7 @@ struct LanguagePicker: View {
             ForEach(Language.allCases, id: \.self) { language in
                 let isOn = game.language == language
                 Button { withAnimation(.easeInOut(duration: 0.25)) { game.speak(language) }; Haptics.click() } label: {
-                    Text(language.name).font(.label(15)).foregroundStyle(isOn ? Theme.black : .white).padding(.horizontal, px(13)).frame(height: px(34))
+                    Text(language.name).font(.label(15)).lineLimit(1).fixedSize().foregroundStyle(isOn ? Theme.black : .white).padding(.horizontal, px(13)).frame(height: px(34))
                         .background(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(.clear), in: .rect(cornerRadius: px(4))).frame(minHeight: px(44)).contentShape(.rect)
                 }
                 .buttonStyle(Press()).accessibilityAddTraits(isOn ? .isSelected : []).accessibilityIdentifier("language.\(language.rawValue)")

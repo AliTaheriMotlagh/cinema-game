@@ -113,7 +113,8 @@ struct SpotStation: View {
             }
             .frame(maxWidth: .infinity, minHeight: hasEvidence ? nil : size.height - px(90), alignment: .leading)
         }
-        .scrollIndicators(.never).scrollBounceBehavior(.basedOnSize)
+        // The remote makes an answer grow a little, and its edge has to stay in sight.
+        .scrollIndicators(.never).scrollBounceBehavior(.basedOnSize).scrollClipDisabled(!Device.canPoint)
     }
 
     private func row(_ i: Int) -> some View {

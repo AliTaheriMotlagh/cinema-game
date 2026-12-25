@@ -19,11 +19,15 @@ one thing at a time: package tests, or one simulator, or one build.
 
 ## What works
 
-Everything in the plan: seven kinds of lesson, 113 lessons for 31 jobs, the director's road with five shooting days, a
-working day for each of the 31 jobs, five stories, ten jobs in the film builder with a call to answer after each, premiere,
-reviews, credits, export and sharing, a film of your own from the first sentence to a printed plan for the real set, on iPhone, iPad, Mac, Apple TV and Apple Vision Pro. All of it in English and in
-Persian, with one switch on the first screen. The actors speak English in both: no Persian voice comes with the systems
-that were looked at. Lines that a player writes in Persian are spoken by the player, or shown as subtitles.
+Seven kinds of lesson, 113 lessons for 31 jobs, the director's road with five shooting days, a working day for each of the
+31 jobs, five stories, ten jobs in the film builder with a call to answer after each, premiere, reviews, credits, export and
+sharing. All of it in English and in Persian, with one switch on the first screen. The actors speak English in both: no
+Persian voice comes with the systems that were looked at. Lines that a player writes in Persian are spoken by the player,
+or shown as subtitles.
+
+**A film of your own** goes from the first sentence to a plan for the real set: script and recorded lines, real places built
+to their measures and walked through at any hour, clothes, props, storyboard with lens and distance, light plan with watts,
+days with call times, a list of what is easily forgotten, what you own, money, and all of it as a PDF to print.
 
 What was run, and where, is in the table below. GitHub's Macs did all of it; simulators are not devices.
 
