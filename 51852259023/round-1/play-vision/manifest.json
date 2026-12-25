@@ -1,0 +1,368 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "4405B141-4FFF-4496-AE12-EBE96E1E806D.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.rollcredits_0_76C89CD1-42A8-418A-A88B-AC282B39DD4F.game",
+        "timestamp" : 1798236310.848
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "AD849BF4-BBD7-4A95-A814-076A4DB234C7",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-25 at 10.05.10 PM",
+        "timestamp" : 1798236310.849
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "6277ACB4-8B83-4089-B6CF-EA6F6877E234.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"score\" Any`_0_5E167157-44E4-401F-8427-3DCC3B5D1F43.txt",
+        "timestamp" : 1798236308.548
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "AB4AC2F7-F038-4CCB-A2B3-29F06AD7A74A.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"score\" Any`_0_E6CAC5B6-F368-441E-A76F-1D1D7388EB59.txt",
+        "timestamp" : 1798236307.169
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "BDEC94D4-EAC3-4824-ACB2-BF1FD94EA714.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"score\" Any`_0_0C397A07-45DF-4420-8464-463FC111C4EA.txt",
+        "timestamp" : 1798236301.908
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "3080691B-1820-4707-9D2B-B6CF7542C06E.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"score\" Any`_0_14B1C22D-7A1D-4F03-913E-C9BEE8CC628C.txt",
+        "timestamp" : 1798236297.445
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "381A0A42-24C3-4DA8-A5DE-54B07FBDCB59.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"score\" Any`_0_42FB0C65-E5D6-4688-A3CE-0601C6F72DDD.txt",
+        "timestamp" : 1798236292.756
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "EFEBBADB-902D-4CF0-A3F0-5AFE6868C054.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"score\" Any`_0_AE93002B-A6FC-4D9B-9686-7B520CD0DFB2.txt",
+        "timestamp" : 1798236291.089
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "B55CEDDB-DE16-4D98-8AF6-F6ED2102701F",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-25 at 10.04.47 PM",
+        "timestamp" : 1798236287.042
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "0D0DFF18-81C3-4012-947B-50684DF2CF0B",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 10.04.48 PM",
+        "timestamp" : 1798236288.181
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "C9790119-E407-468C-AAFF-27C163A5B374.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Goals met_0_59D167E9-9321-4FEA-B6E6-42D2ED3D947C.png",
+        "timestamp" : 1798236284.505
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "E2805892-B246-4AD3-A7CD-5D285A876CE6",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 10.04.38 PM",
+        "timestamp" : 1798236278.603
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "6926E4C8-8B6C-4DAE-9ADF-7EE0D46662E1",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 10.04.26 PM",
+        "timestamp" : 1798236266.855
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "2FF0A4D9-0D89-4D43-A0C3-98DB6A8A6814",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 10.04.15 PM",
+        "timestamp" : 1798236255.427
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "CDDA87FC-BB30-4AB6-950B-4702105EB53D",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 10.04.07 PM",
+        "timestamp" : 1798236247.98
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "C3C4B4C5-70CB-467F-A077-6D6A111B28D3",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 10.03.57 PM",
+        "timestamp" : 1798236237.224
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "AF6DD9E8-39A5-4B58-90F3-71C4A24B2D3A",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 10.03.49 PM",
+        "timestamp" : 1798236229.541
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "B0E1EE99-A42A-46B8-8A76-0CECF25D450D",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 10.03.42 PM",
+        "timestamp" : 1798236222.63
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "3721E3C1-B0AB-435C-8C2A-2BE691B8154B",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 10.03.32 PM",
+        "timestamp" : 1798236212.09
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "32257152-DD9A-4847-A86D-060001695ED0",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 10.03.25 PM",
+        "timestamp" : 1798236205.102
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "1CDF038A-ADD4-4AF0-A01F-91A7D455E494",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 10.03.09 PM",
+        "timestamp" : 1798236189.956
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "01652A4A-69F2-497F-B140-BF5A0126218C",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 10.00.47 PM",
+        "timestamp" : 1798236047.488
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "5C7F0B69-C85A-4B01-9D99-FE763274141F",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 10.00.41 PM",
+        "timestamp" : 1798236041.296
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "7818CFE5-5322-4DA1-840F-98F88F88B2D5",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 10.00.35 PM",
+        "timestamp" : 1798236035.918
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "1D44809B-9782-4E94-9A3A-72AB769678EB",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 10.00.28 PM",
+        "timestamp" : 1798236028.781
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "90823E60-EBDA-48FA-9786-91685D5F5248",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 10.00.22 PM",
+        "timestamp" : 1798236022.154
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "B6789E8A-073E-441D-8BAF-6A2F57075BC9",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 10.00.14 PM",
+        "timestamp" : 1798236014.735
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "EA3566A8-990D-4BAD-AADB-8415372F74E4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 10.00.05 PM",
+        "timestamp" : 1798236005.687
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "E07B21D9-6999-41F1-BF67-6D816201CF4C",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 09.59.55 PM",
+        "timestamp" : 1798235995.669
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "7792B131-E53F-4614-A95C-520BA02D68DA",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 09.59.49 PM",
+        "timestamp" : 1798235989.493
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "4232199D-900F-4303-82BE-E09417E20D60",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 09.59.37 PM",
+        "timestamp" : 1798235977.513
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "C71CA7DE-651A-4695-AF91-6D9D329E047A",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-25 at 09.59.32 PM",
+        "timestamp" : 1798235972.683
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "D1EBF2FC-D1DC-4C1F-8955-5343807783C3.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-25 at 09.58.07 PM.mp4",
+        "timestamp" : 1798235887.962
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testExposureDialledIn()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testExposureDialledIn"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "9A850A6D-5EBE-473D-AEDA-E81FCB826DF1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Reviews_0_7D82AB7F-F024-40EC-90C7-A38861103D51.png",
+        "timestamp" : 1798236480.53
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "8650B4FE-7EEC-471B-A4DB-FA2B3D9AEBA5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The film_0_9545AB0E-C8A1-4D01-AB3A-EA77CEA4C2DB.png",
+        "timestamp" : 1798236470.993
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testFilmToReviews()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testFilmToReviews"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "4A5CFC43-5F2D-4800-89FF-E2B89BA07871.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "What to expect_0_ADB7E105-41E9-4B30-A3F4-31F11D8D85B6.png",
+        "timestamp" : 1798236641.155
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "F56EAB50-AC9E-42CA-84D9-C61C2BF2F8CA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Inside the flat_0_CE4C43E5-66AB-42E8-A68B-E12FBE0A6230.png",
+        "timestamp" : 1798236585.557
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testOwnFilm()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testOwnFilm"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "0DA4E22E-44C0-4E54-B925-514850A2925D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Questions answered_0_7FCF35D1-FB33-45A7-9526-99BD4C9C1CA4.png",
+        "timestamp" : 1798236880.025
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testQuestionsAnswered()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testQuestionsAnswered"
+  }
+]

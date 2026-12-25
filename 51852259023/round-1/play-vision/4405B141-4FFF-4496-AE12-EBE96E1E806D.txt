@@ -1,0 +1,70 @@
+Application, 0x10b98a300, pid: 21643, label: 'Roll Credits' <App element pid: 21643>
+  Other, 0x10b98b0c0, {{0.0, 0.0}, {1600.0, 900.0}}, identifier: 'com.rollcredits.game' <AX element pid: 21643, elementOrHash.elementID: 4430987776.3>
+    Window, 0x10b98b480, {{0.0, 0.0}, {5600.0, 3500.0}} <AX element pid: 21643, elementOrHash.elementID: 4357171200.4>
+      Other, 0x10b98b340, {{0.0, 0.0}, {5600.0, 3500.0}} <AX element pid: 21643, elementOrHash.elementID: 4678479104.9>
+        Other, 0x10b98abc0, {{0.0, 0.0}, {5600.0, 3500.0}} <AX element pid: 21643, elementOrHash.elementID: 4679009792.13>
+          Other, 0x10b98ad00, {{0.0, 0.0}, {5600.0, 3500.0}} <AX element pid: 21643, elementOrHash.elementID: 4678786048.17>
+            Other, 0x10b98a940, {{0.0, 0.0}, {5600.0, 3500.0}} <AX element pid: 21643, elementOrHash.elementID: 4678785536.19>
+    Window, 0x10b98b5c0, {{0.0, 0.0}, {2000.0, 1432.0}} <AX element pid: 21643, elementOrHash.elementID: 4357174272.5>
+      Other, 0x10b98af80, {{0.0, 0.0}, {2000.0, 1432.0}} <AX element pid: 21643, elementOrHash.elementID: 4678787072.10>
+        Other, 0x10b98ae40, {{0.0, 0.0}, {2000.0, 1432.0}} <AX element pid: 21643, elementOrHash.elementID: 4692784896.14>
+    Window (Main), 0x10b98a440, {{0.0, 0.0}, {1600.0, 900.0}} <AX element pid: 21643, elementOrHash.elementID: 4357160960.6>
+      Other, 0x10b98a580, {{0.0, 0.0}, {1600.0, 900.0}} <AX element pid: 21643, elementOrHash.elementID: 4430243840.11>
+        Other, 0x10b98aa80, {{0.0, 0.0}, {1600.0, 900.0}} <AX element pid: 21643, elementOrHash.elementID: 4422603264.15>
+          Other, 0x10b98b840, {{0.0, 0.0}, {1600.0, 900.0}} <AX element pid: 21643, elementOrHash.elementID: 4357261824.18>
+            Other, 0x10b98b200, {{0.0, 0.0}, {1600.0, 900.0}} <AX element pid: 21643, elementOrHash.elementID: 4430098240.20>
+              Other, 0x10b98b980, {{0.0, 0.0}, {1600.0, 900.0}}, Disabled <AX element pid: 21643, elementOrHash.elementID: 4357265664.21>
+              Other, 0x10b98bac0, {{0.0, 0.0}, {1600.0, 900.0}}, identifier: 'picture', label: 'The picture', Disabled <AX element pid: 21643, elementOrHash.elementID: 4429642176.22>
+              Other, 0x10b98bc00, {{0.0, 0.0}, {1600.0, 900.0}}, Disabled <AX element pid: 21643, elementOrHash.elementID: 4429643072.23>
+              Button, 0x10b98bd40, {{31.8, 29.0}, {59.0, 59.0}}, identifier: 'back', label: 'Back', Disabled <AX element pid: 21643, elementOrHash.elementID: 4429527936.24>
+              Other, 0x10b98be80, {{31.5, 29.0}, {59.5, 59.0}}, identifier: 'back', Disabled <AX element pid: 21643, elementOrHash.elementID: 4690318592.25>
+              StaticText, 0x106ef1cc0, {{101.5, 29.0}, {426.0, 59.0}}, label: 'REC, 65 mm, T4, 180°, 800 EI, 5600 K, ND 7', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430040576.26>
+                StaticText, 0x106ef1f40, {{136.8, 46.5}, {29.0, 24.0}}, label: 'REC', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430036992.44>
+                StaticText, 0x106ef2080, {{184.7, 46.5}, {51.0, 24.0}}, label: '65 mm', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430037440.45>
+                StaticText, 0x106ef21c0, {{254.6, 46.5}, {17.0, 24.0}}, label: 'T4', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430037888.46>
+                StaticText, 0x106ef2440, {{290.5, 46.5}, {33.5, 24.0}}, label: '180°', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430038336.47>
+                StaticText, 0x106ef2940, {{342.9, 46.5}, {45.5, 24.0}}, label: '800 EI', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430038784.48>
+                StaticText, 0x106ef2580, {{407.3, 46.5}, {50.5, 24.0}}, label: '5600 K', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430039680.49>
+                StaticText, 0x106ef26c0, {{476.7, 46.5}, {34.5, 24.0}}, label: 'ND 7', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430118208.93>
+              Button, 0x106ef2a80, {{1439.2, 29.0}, {59.0, 59.0}}, identifier: 'showMe', label: 'Show me. Costs 8 points', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430041024.27>
+              Other, 0x106ef2d00, {{1439.0, 29.0}, {59.5, 59.0}}, identifier: 'showMe', Disabled <AX element pid: 21643, elementOrHash.elementID: 4690317824.28>
+              Button, 0x106ef2bc0, {{1509.2, 29.0}, {59.0, 59.0}}, identifier: 'steps', label: 'Steps', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430041920.29>
+              Other, 0x106ef2e40, {{1509.0, 29.0}, {59.5, 59.0}}, identifier: 'steps', Disabled <AX element pid: 21643, elementOrHash.elementID: 4690317056.30>
+              Other, 0x106ef2f80, {{1245.7, 112.5}, {146.6, 47.9}}, identifier: 'goal.Face exposed', label: 'Face exposed', value: +0.8 stops, met, Disabled <AX element pid: 21643, elementOrHash.elementID: 4430043712.31>
+                Image, 0x106ef30c0, {{1252.0, 123.5}, {9.5, 9.0}}, identifier: 'checkmark', label: 'Selected', Selected, Disabled <AX element pid: 21643, elementOrHash.elementID: 4430115072.95>
+                StaticText, 0x106ef3200, {{1278.3, 112.5}, {114.0, 23.5}}, label: 'Face exposed', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430042816.50>
+                StaticText, 0x106ef3340, {{1278.3, 137.3}, {78.0, 23.0}}, label: '+0.8 stops', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430043264.51>
+              Other, 0x106ef3480, {{1245.7, 172.5}, {159.6, 47.9}}, identifier: 'goal.Iris T4 or wider', label: 'Iris T4 or wider', value: T4, met, Disabled <AX element pid: 21643, elementOrHash.elementID: 4430045952.32>
+                Image, 0x106ef35c0, {{1252.0, 183.5}, {9.5, 9.0}}, identifier: 'checkmark', label: 'Selected', Selected, Disabled <AX element pid: 21643, elementOrHash.elementID: 4430044160.52>
+                StaticText, 0x106ef3700, {{1278.3, 172.5}, {127.0, 23.5}}, label: 'Iris T4 or wider', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430044608.53>
+                StaticText, 0x106ef3980, {{1278.3, 197.4}, {16.5, 23.0}}, label: 'T4', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430045504.54>
+              Other, 0x106ef3840, {{1245.7, 232.5}, {146.6, 47.9}}, identifier: 'goal.Filter in place', label: 'Filter in place', value: 7 stops, met, Disabled <AX element pid: 21643, elementOrHash.elementID: 4430047296.33>
+                Image, 0x106ef3c00, {{1252.0, 243.5}, {9.5, 9.0}}, identifier: 'checkmark', label: 'Selected', Selected, Disabled <AX element pid: 21643, elementOrHash.elementID: 4430108352.94>
+                StaticText, 0x106ef3e80, {{1278.3, 232.5}, {114.0, 23.5}}, label: 'Filter in place', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430046400.55>
+                StaticText, 0x106ef3ac0, {{1278.3, 257.4}, {51.5, 23.0}}, label: '7 stops', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430046848.56>
+              Button, 0x106ef3d40, {{1509.0, 474.0}, {59.5, 59.5}}, identifier: 'falseColour', label: 'False colour', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430047744.34>
+              Other, 0x109fe4780, {{1509.0, 474.0}, {59.5, 59.5}}, identifier: 'falseColour', Disabled <AX element pid: 21643, elementOrHash.elementID: 4690316288.35>
+              Button, 0x109fe4500, {{1509.0, 541.5}, {59.5, 59.5}}, identifier: 'line.diagonal', label: 'Zebra', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430048640.36>
+              Other, 0x109fe43c0, {{1509.0, 541.5}, {59.5, 59.5}}, Disabled <AX element pid: 21643, elementOrHash.elementID: 4690315520.37>
+              Button, 0x109fe4000, {{1485.0, 611.5}, {83.5, 103.0}}, identifier: 'take', label: 'Take', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430050432.58>
+              ScrollView, 0x109fe4640, {{31.5, 722.5}, {1537.0, 59.5}}, Disabled <AX element pid: 21643, elementOrHash.elementID: 4423427072.39>
+                Other, 0x109fe4a00, {{31.5, 722.5}, {296.0, 59.5}} <AX element pid: 21643, elementOrHash.elementID: 4690384512.59>
+                  Button, 0x109fe4c80, {{31.5, 722.5}, {79.5, 59.5}}, identifier: 'tool.iris', label: 'Iris', value: T4, Disabled <AX element pid: 21643, elementOrHash.elementID: 4430052224.89>
+                    StaticText, 0x109fe5040, {{46.4, 741.8}, {25.0, 21.0}}, label: 'Iris', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430051328.96>
+                    StaticText, 0x109fe52c0, {{79.5, 740.8}, {16.5, 23.0}}, label: 'T4', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430051776.97>
+                  Button, 0x109fe5180, {{117.5, 722.5}, {113.5, 59.5}}, identifier: 'tool.filter', label: 'ND', value: 7 stops, Selected, Disabled <AX element pid: 21643, elementOrHash.elementID: 4430087488.90>
+                    StaticText, 0x109fe5680, {{132.4, 741.8}, {24.0, 21.0}}, label: 'ND', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430052672.98>
+                    StaticText, 0x109fe5400, {{164.6, 740.8}, {51.5, 23.0}}, label: '7 stops', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430086592.92>
+                  Button, 0x109fe5b80, {{237.5, 722.5}, {90.0, 59.5}}, identifier: 'tool.sensitivity', label: 'ISO', value: 800, Disabled <AX element pid: 21643, elementOrHash.elementID: 4430089280.91>
+                    StaticText, 0x109fe5cc0, {{252.4, 741.8}, {26.0, 21.0}}, label: 'ISO', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430087936.99>
+                    StaticText, 0x109fe5e00, {{286.6, 740.8}, {26.0, 23.0}}, label: '800', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430088384.100>
+              Other, 0x109fe6080, {{368.0, 784.5}, {864.0, 86.5}}, identifier: 'dial.ND filter', label: 'ND filter', value: 7 stops, Disabled <AX element pid: 21643, elementOrHash.elementID: 4430091968.40>
+                StaticText, 0x109fe6300, {{725.1, 791.6}, {63.0, 21.0}}, label: 'ND filter', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430090176.60>
+                StaticText, 0x109fe6580, {{798.9, 784.6}, {76.0, 34.0}}, label: '7 stops', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430090624.61>
+                Button, 0x109fe6940, {{368.0, 822.5}, {54.0, 48.5}}, identifier: 'dial.ND filter.down', label: 'ND filter down', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430091072.62>
+                Button, 0x109fe6bc0, {{1178.0, 822.5}, {54.0, 48.5}}, identifier: 'dial.ND filter.up', label: 'ND filter up', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430091520.63>
+              StaticText, 0x109fe6f80, {{739.2, 111.2}, {148.5, 32.0}}, label: 'Rolling. Hold it.', Disabled <AX element pid: 21643, elementOrHash.elementID: 4430115520.101>
+    Window, 0x109fe6e40, {{0.0, 0.0}, {2000.0, 1432.0}} <AX element pid: 21643, elementOrHash.elementID: 4692215296.7>
+      Other, 0x109fe7200, {{0.0, 0.0}, {2000.0, 1432.0}} <AX element pid: 21643, elementOrHash.elementID: 4692785536.12>
+        Other, 0x109fe70c0, {{0.0, 0.0}, {2000.0, 1432.0}} <AX element pid: 21643, elementOrHash.elementID: 4690381312.16>
+    Other, 0x109fe7700, {{0.0, 0.0}, {50.0, 50.0}} <AX element pid: 21643, elementOrHash.elementID: 4693105024.8>
