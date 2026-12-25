@@ -7,3 +7,15 @@ voices reel2: 3 lines, 3 new, 1.9 4.7 1.4 seconds, 3 with word times
 frames: 23 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-pro (1949 s)
+Majed               ar_001   # مرحبًا! اسمي ماجد.
+/System/Library/Fonts/GeezaPro.ttc: .Geeza Pro Interface:style=Bold
+/System/Library/Fonts/GeezaPro.ttc: .Geeza Pro Interface:style=Regular
+GeezaPro.ttc
+/System/Library/Fonts/Supplemental/Damascus.ttc: Damascus,دمشق,दमिश्कश:style=Bold,بولڈ,बोल्ड,عريض
+/System/Library/Fonts/Supplemental/Damascus.ttc: .Damascus PUA:style=Semi Bold
+Damascus.ttc
+/System/Library/Fonts/SFArabic.ttf: .SF Arabic:style=Black
+/System/Library/Fonts/SFArabic.ttf: .SF Arabic
+SFArabic.ttf
+SFArabicRounded.ttf
+PASS voices (2 s)
