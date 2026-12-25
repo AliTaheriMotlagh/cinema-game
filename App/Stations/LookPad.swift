@@ -165,7 +165,7 @@ struct SetScreen<Overlay: View, Top: View, Leading: View, Trailing: View, Bottom
             }
             // Exactly the room there is. Whatever is too big for it runs out at the bottom, never over the way out at the top.
             .frame(width: room.width, height: room.height, alignment: .top)
-            .opacity(isCovered ? 0 : 1)
+            .opacity(isCovered ? 0 : 1).accessibilityHidden(isCovered)
         }
         .keepsItsSides()
         .onAppear { stage.screen = id; place() }

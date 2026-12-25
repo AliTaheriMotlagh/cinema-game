@@ -26,6 +26,16 @@ final class RollCreditsUITests: XCTestCase {
         target.tap()
     }
 
+    /// The way out that a hand can reach. The set under a brief has one of its own, which counts only once the brief is gone.
+    private func wayOut() -> XCUIElement {
+        let all = app.descendants(matching: .any).matching(identifier: "back")
+        for _ in 0 ..< 20 {
+            if let near = all.allElementsBoundByIndex.first(where: \.isHittable) { return near }
+            sleep(1)
+        }
+        return all.firstMatch
+    }
+
     private func keep(_ name: String) {
         let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         shot.name = name
@@ -251,10 +261,11 @@ final class RollCreditsUITests: XCTestCase {
         name.typeText("Ada\n")
         XCTAssertTrue(element("start").waitForExistence(timeout: 20), "The first lesson did not open")
         // The way out stands where reading begins.
-        XCTAssertGreaterThan(element("back").frame.midX, app.windows.firstMatch.frame.midX, "Nothing was turned round")
+        XCTAssertGreaterThan(wayOut().frame.midX, app.windows.firstMatch.frame.midX, "Nothing was turned round")
         keep("A Persian lesson")
-        tap("back")
-        tap("back")
+        wayOut().tap()
+        XCTAssertTrue(element("start").waitForNonExistence(timeout: 10), "The way out leads nowhere")
+        wayOut().tap()
         tap("language.en")
         XCTAssertTrue(app.staticTexts["Roll Credits"].waitForExistence(timeout: 10), "There is no way back to English")
         XCTAssertEqual(element("language.en").frame.width, english.width, accuracy: 2)
