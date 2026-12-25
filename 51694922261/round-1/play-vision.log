@@ -574,3 +574,21 @@ Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' started.
     t =    26.73s         Wait for com.apple.SurfBoard to idle
     t =    26.90s     Synthesize event
     t =    27.92s     Wait for com.rollcredits.game to idle
+    t =    88.07s         App event loop idle notification not received, will attempt to continue.
+    t =    88.16s Waiting 400.0s for "screen" Any to exist
+    t =    89.20s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    89.23s         Checking existence of `"screen" Any`
+/Users/runner/work/cinema-game/cinema-game/AppUITests/OtherDevicesUITests.swift:157: error: -[RollCreditsUITests.OtherDevicesUITests testFilmToReviews] : Failed to get matching snapshots: Timed out while evaluating UI query.
+    t =   125.33s         Capturing element debug description
+    t =   125.36s Tear Down
+2026-12-25 01:16:51.129934+0000 RollCreditsUITests-Runner[20535:62093] [AXLoading] Failed to load item AXCodeItem<0x10ab7cb60> [Rank:6000] SpringBoardUIServices [AXBundle name:/Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices] [Platforms and Targets:{     iOS = SpringBoardUIServices; } Framework] [Excluded: (null)]. error: Error Domain=AXLoading Code=0 "URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle" UserInfo={NSLocalizedDescription=URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle}
+    t =   126.48s         Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =   126.53s             Checking existence of `"screen" Any`
+    t =   148.89s             Capturing element debug description
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' failed (148.877 seconds).
+2026-12-25 01:17:14.663468+0000 RollCreditsUITests-Runner[20535:62093] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-25 01:17:14.681521+0000 RollCreditsUITests-Runner[20535:62318] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-25 01:18:38.273269+0000 RollCreditsUITests-Runner[24532:73300] [Default] Running tests...
+2026-12-25 01:18:38.958273+0000 RollCreditsUITests-Runner[24532:73466] [connection] nw_socket_copy_info [C1:2] getsockopt TCP_INFO failed [102: Operation not supported on socket]
+2026-12-25 01:18:38.958445+0000 RollCreditsUITests-Runner[24532:73466] [] nw_socket_copy_info getsockopt TCP_INFO failed [102: Operation not supported on socket]
+2026-12-25 01:18:39.259854+0000 RollCreditsUITests-Runner[24532:73468] [plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x1085a6480> F8BB1C28-BAE8-11D6-9C31-00039315CD46
