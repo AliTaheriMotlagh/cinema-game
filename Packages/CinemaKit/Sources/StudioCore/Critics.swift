@@ -36,6 +36,8 @@ public struct FilmReport: Codable, Hashable, Sendable {
 public enum Critics {
     /// How well someone suits a part, 0 to 1, from the needs of the part.
     public static func fit(_ member: CastMember, story: String, part: String) -> Double {
+        // Whoever wrote the part has already said whose face it is.
+        if story == "own" { return 0.85 }
         let (age, warmth, menace, stillness) = switch (story, part) {
         case ("reel", "a"): (60, 0.45, 0.6, 0.9)
         case ("reel", _): (34, 0.35, 0.7, 0.7)
@@ -147,7 +149,7 @@ public enum Critics {
             soundScore = 0.35 + 0.65 * balance
             soundNote = (s.voiceOverMusic ?? 15) < 6 ? "The music sits on top of the words." : (s.voiceOverMusic ?? 15) > 24 ? "The music is so shy it may have left." : "Every word lands, and the room is alive under it."
         }
-        let story = Story.named(film.story)
+        let story = film.script
         let look = film.grade.lookStrength * (film.grade.look == story.look ? 1 : 0.85)
         let colour = Composition.falloff(look, inside: 0.55 ... 1, softness: 0.7) * Composition.falloff(film.grade.contrast, inside: 0.92 ... 1.28, softness: 0.5) * Composition.falloff(film.grade.saturation, inside: 0.6 ... 1.25, softness: 0.7)
 

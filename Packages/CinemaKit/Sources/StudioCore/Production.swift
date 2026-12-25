@@ -88,6 +88,7 @@ public extension FilmProject {
         premiere = nil
         switch job {
         case .casting:
+            guard !isOwn else { break }
             for (part, member) in ScriptScene.defaultCast[script.scenes[0].id] ?? [:] { recast(part, as: member) }
         case .design:
             for part in cast.keys { dress(part, in: .one) }
@@ -121,7 +122,7 @@ public extension FilmProject {
                 scenes[i].end = nil
             }
         case .sound: mix = MixSettings()
-        case .music: music = Self.temporaryMusic(for: story)
+        case .music: music = script.music
         case .colour: grade = Grade(look: script.look, lookStrength: 0.85)
         case .release: campaign = .festival
         }

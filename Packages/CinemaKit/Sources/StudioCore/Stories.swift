@@ -18,6 +18,15 @@ public struct ScriptScene: Codable, Hashable, Identifiable, Sendable {
     /// The part it happens to, as the writer sees it.
     public var eyes = "a"
 
+    // Only in a film of the player's own. See OwnFilm.swift.
+    /// What the place is called in the film, whatever set plays it.
+    public var place: String?
+    /// What is different when the scene is over.
+    public var aim: String?
+    /// Which of the film's characters stand in parts a and b.
+    public var who: [String: String]?
+    public var weather: Weather?
+
     public struct Beat: Codable, Hashable, Sendable {
         public enum Kind: Codable, Hashable, Sendable {
             case line(String)
@@ -35,8 +44,8 @@ public struct ScriptScene: Codable, Hashable, Identifiable, Sendable {
 
     public func actors(cast: [String: String], manifest: SetManifest, wardrobe: [String: RGB] = [:]) -> [ActorState] {
         marks.keys.sorted().compactMap { part in
-            guard let mark = mark(part, in: manifest), let member = cast[part] else { return nil }
-            var state = ActorState(id: part, cast: member, position: mark.position, facing: mark.facing, wardrobe: wardrobe[part] ?? .one)
+            guard let mark = mark(part, in: manifest), let member = cast[character(part)] else { return nil }
+            var state = ActorState(id: part, cast: member, position: mark.position, facing: mark.facing, wardrobe: wardrobe[character(part)] ?? .one)
             // Partners face each other whatever the mark says.
             if let other = marks.keys.first(where: { $0 != part }), let there = self.mark(other, in: manifest) {
                 let d = there.position - mark.position
@@ -55,7 +64,9 @@ public struct ScriptScene: Codable, Hashable, Identifiable, Sendable {
     private var isTheatre: Bool { self.set == "stage" }
 
     public func atmosphere() -> Atmosphere {
-        Atmosphere(hour: hour, cloud: mood == .day ? 0.25 : 0.35, haze: mood == .night || mood == .tense ? 0.45 : 0.1, wetness: set == "alley" ? 0.85 : 0)
+        let isDark = mood == .night || mood == .tense
+        guard let weather else { return Atmosphere(hour: hour, cloud: mood == .day ? 0.25 : 0.35, haze: isDark ? 0.45 : 0.1, wetness: set == "alley" ? 0.85 : 0) }
+        return Atmosphere(hour: hour, cloud: weather == .dry ? 0.25 : 0.6, haze: weather == .mist ? 0.8 : isDark ? 0.4 : 0.1, wetness: weather == .wet ? 0.9 : weather == .mist ? 0.3 : 0)
     }
 }
 
@@ -67,6 +78,13 @@ public struct Story: Codable, Hashable, Identifiable, Sendable {
     public var parts: [String: String]
     public var scenes: [ScriptScene]
     public var look: String
+
+    // Only in a film of the player's own. See OwnFilm.swift.
+    public var tone: Tone?
+    /// What is different when the film is over.
+    public var change: String?
+    /// Who the writer sees in each part.
+    public var faces: [String: String]?
 
     /// The name of a character, in the language of the game: the first thing the cast list says about them.
     public func character(_ part: String) -> String { String((parts[part] ?? part).said.prefix { $0 != "," && $0 != "،" }) }

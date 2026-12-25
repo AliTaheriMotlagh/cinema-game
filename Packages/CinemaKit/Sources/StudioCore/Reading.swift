@@ -83,7 +83,7 @@ public extension ScriptScene {
     /// The lines that are still spoken, in order.
     func spoken(in reading: Reading) -> [(beat: Int, part: String, verb: Emotion)] {
         beats.indices.compactMap { i in
-            guard case .line = beats[i].kind, !reading[i].isCut else { return nil }
+            guard case let .line(text) = beats[i].kind, !reading[i].isCut, !text.allSatisfy(\.isWhitespace) else { return nil }
             return (i, beats[i].part, verb(i, in: reading))
         }
     }
@@ -110,7 +110,8 @@ public extension ScriptScene {
             let note = reading[i], verb = note.verb ?? beat.emotion
             var cue: SceneCue
             switch beat.kind {
-            case let .line(text): cue = SceneCue(beat.part, note.isCut ? .pause(Reading.look) : .speak(text), verb)
+            // A line that nobody has written yet is a look.
+            case let .line(text): cue = SceneCue(beat.part, note.isCut || text.allSatisfy(\.isWhitespace) ? .pause(Reading.look) : .speak(text), verb)
             case let .pause(seconds): cue = SceneCue(beat.part, .pause(note.isCut ? 0 : seconds), verb)
             case let .walk(name):
                 guard let mark = manifest.mark(name) else { return nil }

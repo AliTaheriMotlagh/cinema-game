@@ -57,13 +57,15 @@ public struct SceneWork: Codable, Hashable, Identifiable, Sendable {
     public var rule: Rule?
     /// What the director asked of the actors, line by line. Nil leaves them with the page.
     public var reading: Reading?
+    /// The page itself, when the player wrote it.
+    public var page: ScriptScene?
 
     public init(scene: String, state: StageState) {
         self.scene = scene
         self.state = state
     }
 
-    public var script: ScriptScene { .named(scene) }
+    public var script: ScriptScene { page ?? .named(scene) }
     public var range: ClosedRange<Double> {
         let last = performance?.duration ?? 1, from = min(start, last - 0.5)
         return from ... max(from + 0.5, min(end ?? last, last))
@@ -171,6 +173,10 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
     public var posterTime: Double?
     /// What the player said when the telephone rang, by job. Films from before the telephone have none.
     public var answers: [String: Int]?
+    /// The script, when the player wrote it. See OwnFilm.swift.
+    public var own: Story?
+    /// What has been ticked off on the lists of the production plan.
+    public var ticks: Set<String>?
 
     public enum Campaign: String, Codable, CaseIterable, Sendable {
         case festival, internet, cinemas
@@ -190,29 +196,27 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
         self.title = title ?? story.title
         self.story = story.id
         created = Date()
-        cast = ScriptScene.defaultCast[story.scenes[0].id] ?? ["a": "walter", "b": "ines"]
+        own = story.isOwn ? story : nil
+        cast = story.faces ?? ScriptScene.defaultCast[story.scenes[0].id] ?? ["a": "walter", "b": "ines"]
         wardrobe = [:]
         grade = Grade(look: story.look, lookStrength: 0.85)
-        music = Self.temporaryMusic(for: story.id)
+        music = story.music
         mix = MixSettings()
         done = []
         campaign = .festival
         scenes = []
-        scenes = story.scenes.compactMap { scene in
-            guard let manifest = manifests(scene.set) else { return nil }
-            let state = StageState(set: scene.set, camera: AutoCrew.stock(for: scene), actors: scene.actors(cast: cast, manifest: manifest), practicals: scene.practicals, atmosphere: scene.atmosphere(), struck: scene.struck)
-            return SceneWork(scene: scene.id, state: state)
-        }
+        scenes = story.scenes.compactMap { page in manifests(page.set).map { scene(page, manifest: $0) } }
     }
 
-    public var script: Story { .named(story) }
+    public var script: Story { own ?? .named(story) }
 
     /// Gives a part to someone else, everywhere. Performances must be rehearsed again.
     public mutating func recast(_ part: String, as member: String) {
         guard cast[part] != member else { return }
         cast[part] = member
-        for i in scenes.indices {
-            for k in scenes[i].state.actors.indices where scenes[i].state.actors[k].id == part { scenes[i].state.actors[k].cast = member }
+        own?.faces?[part] = member
+        for i in scenes.indices where scenes[i].script.people.contains(part) {
+            for k in scenes[i].state.actors.indices where scenes[i].script.character(scenes[i].state.actors[k].id) == part { scenes[i].state.actors[k].cast = member }
             scenes[i].performance = nil
             scenes[i].shots = []
             scenes[i].cuts = []
@@ -222,7 +226,7 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
 
     public mutating func dress(_ part: String, in colour: RGB) {
         wardrobe[part] = colour
-        for i in scenes.indices { for k in scenes[i].state.actors.indices where scenes[i].state.actors[k].id == part { scenes[i].state.actors[k].wardrobe = colour } }
+        for i in scenes.indices { for k in scenes[i].state.actors.indices where scenes[i].script.character(scenes[i].state.actors[k].id) == part { scenes[i].state.actors[k].wardrobe = colour } }
     }
 
     // MARK: The film as a timeline
@@ -268,9 +272,9 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
 
     /// Two columns for the end titles: the job, and who did it.
     public func credits(player: String, earned: Set<String>) -> [(role: Role, name: String)] {
-        let byPlayer = Set(done.flatMap(\.roles))
+        let byPlayer = Set(done.flatMap(\.roles)).union(isOwn ? ["story", "writer"] : [])
         return Role.all.map { role in
-            if role.id == "actor" { return (role, ["a", "b"].compactMap { cast[$0] }.map { CastMember.named($0).name.said }.joined(separator: say(", "))) }
+            if role.id == "actor" { return (role, cast.keys.sorted().compactMap { cast[$0] }.map { CastMember.named($0).name.said }.joined(separator: say(", "))) }
             return (role, byPlayer.contains(role.id) || (earned.contains(role.id) && Self.crewRoles.contains(role.id)) ? player : "The Company")
         }
     }

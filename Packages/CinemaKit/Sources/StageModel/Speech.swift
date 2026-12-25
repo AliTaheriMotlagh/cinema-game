@@ -18,8 +18,9 @@ public struct VisemeKey: Codable, Hashable, Sendable {
     }
 }
 
-/// Works out how a line moves the mouth from its spelling. English spelling is a rough guide to sound, which is
-/// enough here: an audience notices closed lips on b, m and p, open jaws on vowels, and timing.
+/// Works out how a line moves the mouth from its spelling. English spelling is a rough guide to sound, and Persian leaves
+/// its short vowels out, but either is enough here: an audience notices closed lips on b, m and p, open jaws on vowels,
+/// and timing.
 public enum LipSync {
     /// Seconds an actor needs for a line when no recording exists yet.
     public static func estimatedDuration(_ text: String, pace: Double = 1) -> Double {
@@ -73,8 +74,11 @@ public enum LipSync {
         for character in text.lowercased() {
             switch character {
             case "a" ... "z", "'", "’": current.append(character)
-            case ".", "!", "?", "…": finish(pause: 0.34)
-            case ",", ";", ":", "—", "–", "-": finish(pause: 0.18)
+            case _ where persian[character] != nil: current.append(character)
+            // Half a space joins the parts of one word.
+            case "\u{200C}": break
+            case ".", "!", "?", "…", "؟": finish(pause: 0.34)
+            case ",", ";", ":", "—", "–", "-", "،", "؛": finish(pause: 0.18)
             default: finish(pause: 0)
             }
         }
@@ -99,7 +103,30 @@ public enum LipSync {
         "y": (.ih, 0.08), "z": (.ss, 0.08),
     ]
 
+    private static let persian: [Character: (Viseme, Double)] = [
+        "ا": (.aa, 0.12), "آ": (.aa, 0.15), "أ": (.aa, 0.1), "إ": (.ee, 0.08), "ب": (.pp, 0.06), "پ": (.pp, 0.06), "ت": (.dd, 0.05), "ث": (.ss, 0.08), "ج": (.ch, 0.08),
+        "چ": (.ch, 0.09), "ح": (.silence, 0.03), "خ": (.kk, 0.08), "د": (.dd, 0.05), "ذ": (.ss, 0.08), "ر": (.rr, 0.06), "ز": (.ss, 0.08), "ژ": (.ch, 0.09), "س": (.ss, 0.08),
+        "ش": (.ch, 0.09), "ص": (.ss, 0.08), "ض": (.ss, 0.08), "ط": (.dd, 0.05), "ظ": (.ss, 0.08), "ع": (.silence, 0.03), "غ": (.kk, 0.07), "ف": (.ff, 0.08), "ق": (.kk, 0.07),
+        "ک": (.kk, 0.06), "ك": (.kk, 0.06), "گ": (.kk, 0.06), "ل": (.nn, 0.06), "م": (.pp, 0.08), "ن": (.nn, 0.06), "و": (.ou, 0.1), "ؤ": (.oh, 0.09), "ه": (.silence, 0.03),
+        "ة": (.ee, 0.08), "ی": (.ih, 0.1), "ي": (.ih, 0.1), "ئ": (.silence, 0.03), "ء": (.silence, 0.02),
+    ]
+    private static let longVowels: Set<Character> = ["ا", "آ", "أ", "إ", "و", "ؤ", "ی", "ي"]
+
+    /// Two consonants in a row have a short vowel between them that nobody writes down.
+    private static func persianSounds(in letters: [Character]) -> [(shape: Viseme, length: Double)] {
+        var result: [(shape: Viseme, length: Double)] = []
+        for (i, letter) in letters.enumerated() {
+            guard let sound = persian[letter] else { continue }
+            let isVowel = longVowels.contains(letter)
+            if i > 0, !isVowel, !longVowels.contains(letters[i - 1]), i + 1 < letters.count || letters.count == 2 { result.append((.ee, 0.07)) }
+            // At the start of a word و is a v, and ه at the end of one is an e.
+            if letter == "و", i == 0 { result.append((.ff, 0.07)) } else if letter == "ه", i == letters.count - 1, i > 0 { result.append((.ee, 0.09)) } else { result.append(sound) }
+        }
+        return result
+    }
+
     private static func sounds(in word: String) -> [(shape: Viseme, length: Double)] {
+        if let first = word.first, persian[first] != nil { return persianSounds(in: Array(word)) }
         let letters = Array(word.filter { $0 != "'" && $0 != "’" })
         var result: [(shape: Viseme, length: Double)] = []
         var i = 0
