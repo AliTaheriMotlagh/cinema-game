@@ -317,3 +317,60 @@ Touch /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-xr
     cd /Users/runner/work/cinema-game/cinema-game
     /usr/bin/touch -c /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-xrsimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest
 
+2026-12-25 02:25:13.499838+0000 RollCreditsUITests-Runner[14785:47115] [Default] Running tests...
+2026-12-25 02:25:14.571201+0000 RollCreditsUITests-Runner[14785:48282] [plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x10a6b68a0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-25 02:25:14.944063+0000 RollCreditsUITests-Runner[14785:48284] [connection] nw_socket_copy_info [C1:2] getsockopt TCP_INFO failed [102: Operation not supported on socket]
+2026-12-25 02:25:14.944467+0000 RollCreditsUITests-Runner[14785:48284] [] nw_socket_copy_info getsockopt TCP_INFO failed [102: Operation not supported on socket]
+objc[14785]: Class AXMRUIAccessibilityAssertionService is implemented in both /Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AccessibilityUIUtilities.framework/AccessibilityUIUtilities (0x1f7396748) and /Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/MuseAccessibilityUI.framework/MuseAccessibilityUI (0x106540118). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[14785]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10b164398) and /Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10c574310). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-25 02:25:31.054226+0000 RollCreditsUITests-Runner[14785:47115] [AXLoading] Failed to load item AXCodeItem<0x10aba8af0> [Rank:6000] SpringBoardUIServices [AXBundle name:/Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices] [Platforms and Targets:{     iOS = SpringBoardUIServices; } Framework] [Excluded: (null)]. error: Error Domain=AXLoading Code=0 "URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle" UserInfo={NSLocalizedDescription=URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle}
+2026-12-25 02:25:34.810450+0000 RollCreditsUITests-Runner[14785:47115] [AXLoading] Failed to load item AXCodeItem<0x10aba8af0> [Rank:6000] SpringBoardUIServices [AXBundle name:/Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices] [Platforms and Targets:{     iOS = SpringBoardUIServices; } Framework] [Excluded: (null)]. error: Error Domain=AXLoading Code=0 "URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle" UserInfo={NSLocalizedDescription=URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle}
+2026-12-25 02:25:35.808700+0000 RollCreditsUITests-Runner[14785:47115] [AXLoading] Failed to load item AXCodeItem<0x10aba8af0> [Rank:6000] SpringBoardUIServices [AXBundle name:/Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices] [Platforms and Targets:{     iOS = SpringBoardUIServices; } Framework] [Excluded: (null)]. error: Error Domain=AXLoading Code=0 "URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle" UserInfo={NSLocalizedDescription=URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle}
+Test Suite 'All tests' started at 2026-12-25 02:25:40.434.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-25 02:25:40.451.
+Test Suite 'OtherDevicesUITests' started at 2026-12-25 02:25:40.451.
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' started.
+    t =     0.01s Start Test at 2026-12-25 02:25:40.457
+    t =     2.73s Set Up
+    t =     2.79s Open com.rollcredits.game
+    t =     2.79s     Launch com.rollcredits.game
+2026-12-25 02:25:52.674 xcodebuild[8157:29477] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 02:25:52.675 xcodebuild[8157:29477] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    29.09s         Setting up automation session
+    t =    34.09s         Wait for com.rollcredits.game to idle
+    t =    47.77s Waiting 40.0s for "start" Any to exist
+    t =    48.80s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    48.81s         Checking existence of `"start" Any`
+    t =    56.61s Tap "start" Any
+    t =    56.61s     Wait for com.rollcredits.game to idle
+    t =    57.20s     Find the "start" Any
+    t =    58.70s     Check for interrupting elements affecting "start" Button
+    t =    59.01s         Wait for com.apple.SurfBoard to idle
+    t =    59.72s     Synthesize event
+    t =    61.73s     Wait for com.rollcredits.game to idle
+    t =    61.75s Waiting 40.0s for "tool.filter" Any to exist
+    t =    62.80s     Checking `Expect predicate `existsNoRetry == 1` for object "tool.filter" Any`
+    t =    62.80s         Checking existence of `"tool.filter" Any`
+    t =    64.35s Tap "tool.filter" Any
+    t =    64.35s     Wait for com.rollcredits.game to idle
+    t =    64.36s     Find the "tool.filter" Any
+    t =    67.54s     Check for interrupting elements affecting "tool.filter" Button
+    t =    67.90s         Wait for com.apple.SurfBoard to idle
+    t =    68.06s     Synthesize event
+    t =    69.34s     Wait for com.rollcredits.game to idle
+    t =    69.44s Waiting 20.0s for "take" Any to exist
+    t =    70.50s     Checking `Expect predicate `existsNoRetry == 1` for object "take" Any`
+    t =    70.50s         Checking existence of `"take" Any`
+    t =    71.21s Find the "take" Any
+    t =    73.76s Find the "take" Button
+    t =    74.90s Press "dial.ND filter" Any[0.50, 0.70] for 0.1 seconds, then drag to "dial.ND filter" Any[0.50, 0.70] -> (-60.0, 0.0) with velocity of 250.00 pixels per second, and then hold for 0.2 seconds 
+    t =    74.90s     Wait for com.rollcredits.game to idle
+    t =    74.91s     Find the "dial.ND filter" Any
+    t =    75.54s     Check for interrupting elements affecting "dial.ND filter" Other
+    t =    75.56s         Wait for com.apple.SurfBoard to idle
+    t =    75.60s     Synthesize event
+    t =    75.60s         Find the "dial.ND filter" Other
+    t =    75.93s         Find the "dial.ND filter" Other
+    t =    76.19s         Find the "dial.ND filter" Other
+    t =    76.49s         Find the "dial.ND filter" Other
+    t =    76.99s         Find the "dial.ND filter" Other
