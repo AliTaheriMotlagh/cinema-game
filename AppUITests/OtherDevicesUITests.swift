@@ -132,6 +132,21 @@ final class OtherDevicesUITests: XCTestCase {
         XCTAssertGreaterThanOrEqual(points, Scoring.pass, words(score))
     }
 
+    #if os(macOS)
+    /// The menu bar and its keys go to every room of the game, and back out.
+    func testMenuBar() {
+        launch("-openCareer", "YES")
+        XCTAssertTrue(element("back").waitForExistence(timeout: 40), "The crew list never appeared")
+        app.typeKey("2", modifierFlags: .command)
+        XCTAssertTrue(element("story.inventory").waitForExistence(timeout: 20), "Command 2 does not open the films")
+        app.menuBars.menuBarItems["Go"].click()
+        app.menuBars.menuItems["Title"].click()
+        XCTAssertTrue(element("continue").waitForExistence(timeout: 20), "The menu does not go to the title")
+        app.typeKey("n", modifierFlags: .command)
+        XCTAssertTrue(element("start").waitForExistence(timeout: 20), "Command N does not open the next lesson")
+    }
+    #endif
+
     /// Leaves a whole film to the company, watches the start, and reads the reviews.
     func testFilmToReviews() {
         launch("-openFilm", "inventory", "-draftExport")
