@@ -64,6 +64,20 @@ inline float puddleMask(float2 p, float wetness) {
     return smoothstep(0.62 - 0.32 * wetness, 0.78 - 0.32 * wetness, n);
 }
 
+// Pores, creases and lips, read from the photograph of the skin: what is darker than its surroundings lies a little deeper.
+inline float3 poreNormal(float3 normal, float3 world, float3 view, float2 uv, float3 texel, float mipBias, texture2d<float> photograph) {
+    const float depth = 0.0011;  // metres, from the darkest pore to the skin round it
+    float2 stepX = dfdx(uv), stepY = dfdy(uv);
+    float3 across = dfdx(world), down = dfdy(world);
+    float here = luminance(texel), around = luminance(photograph.sample(linearRepeat, uv, bias(mipBias + 3.0)).rgb) + 0.03;
+    float2 rise = float2(luminance(photograph.sample(linearRepeat, uv + stepX, bias(mipBias)).rgb), luminance(photograph.sample(linearRepeat, uv + stepY, bias(mipBias)).rgb)) - here;
+    rise = clamp(rise / around, -0.12, 0.12) * depth * smoothstep(0.05, 0.5, dot(normal, view));
+    float3 r1 = cross(down, normal), r2 = cross(normal, across);
+    float area = dot(across, r1);
+    if (abs(area) < 1e-12) { return normal; }
+    return normalize(abs(area) * normal - sign(area) * (rise.x * r1 + rise.y * r2));
+}
+
 fragment SurfaceOutput surfaceFragment(
     SurfaceVaryings in [[stage_in]], bool front [[front_facing]],
     constant FrameUniforms& frame [[buffer(3)]],
@@ -85,7 +99,9 @@ fragment SurfaceOutput surfaceFragment(
     float2 uv = in.uv * material.uv.xy + material.uv.zw;
     float4 base = material.baseColor;
     base.rgb *= in.tint.rgb;
-    if (material.maps & MAP_BASE) { base *= baseMap.sample(linearRepeat, uv, bias(frame.mipBias)); }
+    float4 texel = float4(1.0);
+    if (material.maps & MAP_BASE) { texel = baseMap.sample(linearRepeat, uv, bias(frame.mipBias)); }
+    base *= texel;
     if (alphaTested) {
         // Dithered edges look like fine strands once frames are blended together.
         float noise = interleavedNoise(in.position.xy, frame.frameIndex);
@@ -102,6 +118,10 @@ fragment SurfaceOutput surfaceFragment(
         float3 tangent = normalize(in.tangent.xyz - smoothNormal * dot(in.tangent.xyz, smoothNormal) + 1e-6);
         float3 bitangent = cross(smoothNormal, tangent) * in.tangent.w;
         normal = normalize(tangent * detail.x + bitangent * detail.y + smoothNormal * detail.z);
+    }
+
+    if (!capturePass && material.model == MATERIAL_SKIN && (material.maps & MAP_BASE)) {
+        normal = poreNormal(normal, in.world, normalize(frame.cameraPosition.xyz - in.world), uv, texel.rgb, frame.mipBias, baseMap);
     }
 
     if (material.model == MATERIAL_BACKING) {
