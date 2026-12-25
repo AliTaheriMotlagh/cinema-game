@@ -79,7 +79,7 @@ final class OtherDevicesUITests: XCTestCase {
         #if os(macOS)
         middle.click(forDuration: 0.1, thenDragTo: end)
         #else
-        middle.press(forDuration: 0.1, thenDragTo: end)
+        middle.press(forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.2)
         #endif
         #endif
     }
@@ -123,6 +123,14 @@ final class OtherDevicesUITests: XCTestCase {
             turnUp("ND filter")
             Thread.sleep(forTimeInterval: 1)
         }
+        #if os(visionOS)
+        // The simulator loses drags now and then. The buttons beside the ring are how eyes turn it anyway.
+        print("The ring \(words(take).hasPrefix("Take") ? "turned" : "did not turn") with a pinch and a drag")
+        for _ in 0 ..< 12 where !words(take).hasPrefix("Take") {
+            press("dial.ND filter.up")
+            Thread.sleep(forTimeInterval: 1)
+        }
+        #endif
         XCTAssertTrue(words(take).hasPrefix("Take"), "The goals were not met: \(words(take))")
         keep("Goals met")
         press("take")

@@ -49,6 +49,13 @@ nonisolated enum Device {
     static let canPoint = true
     #endif
 
+    /// Rings get a button on either side: for a remote, and for eyes, which hold still on a button and not on a moving ring.
+    #if os(tvOS) || os(visionOS)
+    static let hasSteps = true
+    #else
+    static let hasSteps = false
+    #endif
+
     /// The camera can follow the device in the player's hands.
     @MainActor static var canHold: Bool {
         #if os(iOS)

@@ -18,7 +18,7 @@ struct DialSpec {
     func value(_ v: Double, movedBy clicks: Int) -> Double { values.isEmpty ? v : values[min(max(nearest(v) + clicks, 0), values.count - 1)] }
 }
 
-/// Drag to turn. Each value clicks under the finger. With a remote, buttons on either side turn it.
+/// Drag to turn. Each value clicks under the finger. With a remote, or with the eyes, buttons on either side turn it.
 struct Dial: View {
     var spec: DialSpec
     @Binding var value: Double
@@ -32,21 +32,17 @@ struct Dial: View {
                 Text(spec.label(value)).font(.gear(25)).foregroundStyle(.white).contentTransition(.numericText())
             }
             HStack(spacing: px(6)) {
-                if !Device.canPoint {
-                    step(-10, "backward.end.fill")
-                    step(-1, "chevron.left")
-                }
+                if !Device.canPoint { step(-10, "backward.end.fill") }
+                if Device.hasSteps { step(-1, "chevron.left") }
                 ring
-                if !Device.canPoint {
-                    step(1, "chevron.right")
-                    step(10, "forward.end.fill")
-                }
+                if Device.hasSteps { step(1, "chevron.right") }
+                if !Device.canPoint { step(10, "forward.end.fill") }
             }
         }
         .onAppear { place = Double(spec.nearest(value)) }
         .onChange(of: value) { if origin == nil { withAnimation(.snappy(duration: 0.15)) { place = Double(spec.nearest(value)) } } }
         .onChange(of: spec.title) { place = Double(spec.nearest(value)) }
-        .accessibilityElement(children: Device.canPoint ? .ignore : .contain)
+        .accessibilityElement(children: Device.hasSteps ? .contain : .ignore)
         .accessibilityLabel(spec.title)
         .accessibilityValue(spec.label(value))
         .accessibilityIdentifier("dial.\(spec.title)")
@@ -68,14 +64,9 @@ struct Dial: View {
         .frame(height: px(36))
         .contentShape(.rect)
         #if !os(tvOS)
-        .gesture(DragGesture(minimumDistance: 1).onChanged { g in
-            let from = origin ?? place
-            origin = from
-            place = min(max(from - g.translation.width / spec.gap, 0), Double(max(spec.values.count - 1, 0)))
-            guard !spec.values.isEmpty else { return }
-            let new = spec.values[Int(place.rounded())]
-            if new != value { value = new; Haptics.click() }
-        }.onEnded { _ in
+        // A quick flick can end before its last step was reported, so the end counts as a step too.
+        .gesture(DragGesture(minimumDistance: 1).onChanged { pull($0.translation.width) }.onEnded {
+            pull($0.translation.width)
             origin = nil
             withAnimation(.snappy(duration: 0.15)) { place = Double(spec.nearest(value)) }
         })
@@ -85,8 +76,17 @@ struct Dial: View {
         #endif
     }
 
+    private func pull(_ distance: CGFloat) {
+        let from = origin ?? place
+        origin = from
+        place = min(max(from - distance / spec.gap, 0), Double(max(spec.values.count - 1, 0)))
+        guard !spec.values.isEmpty else { return }
+        let new = spec.values[Int(place.rounded())]
+        if new != value { value = new; Haptics.click() }
+    }
+
     private func step(_ clicks: Int, _ symbol: String) -> some View {
-        Button { turn(clicks) } label: { Image(systemName: symbol).font(.symbol(13, .bold)).foregroundStyle(.white).frame(width: px(30), height: px(36)).background(.white.opacity(0.12), in: .rect(cornerRadius: px(5))) }
+        Button { turn(clicks) } label: { Image(systemName: symbol).font(.symbol(13, .bold)).foregroundStyle(.white).frame(width: px(Device.canPoint ? 40 : 30), height: px(36)).background(.white.opacity(0.12), in: .rect(cornerRadius: px(5))) }
             .buttonStyle(Press()).buttonRepeatBehavior(.enabled)
             .accessibilityLabel("\(spec.title) \(clicks > 0 ? "up" : "down")").accessibilityIdentifier("dial.\(spec.title).\(clicks > 0 ? "up" : "down")\(abs(clicks) > 1 ? ".fast" : "")")
     }
