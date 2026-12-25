@@ -43,6 +43,8 @@ struct ShiftScreen: View {
             if let work, phase != .sheet, phase != .wrap, let task = work.task {
                 StationView(lesson: task, isLive: phase == .working, finish: finish).id([beat, round]).environment(\.timeIsUp, isOver)
                     .allowsHitTesting(phase == .working).disabled(phase != .working && !Device.canPoint).accessibilityHidden(phase != .working).environment(\.isCovered, phase != .working)
+                    // The verdict is read over it, so the work steps back into the dark.
+                    .opacity(phase == .working ? 1 : 0.14)
                 if phase == .working, !isTimed(task) { ClockLine(left: left, full: full) }
             } else {
                 StageView().ignoresSafeArea().opacity(hasSet ? 1 : 0).accessibilityHidden(true)
