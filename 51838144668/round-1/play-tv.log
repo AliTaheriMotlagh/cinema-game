@@ -794,3 +794,243 @@ Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' started.
     t =    14.23s Find the Target Application 'com.rollcredits.game'
     t =    14.33s On job.design (644.9625244140625, 373.0249938964844, 1188.074951171875, 114.45001220703125), going to premiere (220.0, 838.0, 238.0, 83.0)
     t =    14.33s Pressing Left button
+    t =    14.85s Find the Target Application 'com.rollcredits.game'
+    t =    15.00s On job.design (644.9625244140625, 373.0249938964844, 1188.074951171875, 114.45001220703125), going to premiere (220.0, 838.0, 238.0, 83.0)
+    t =    15.00s Pressing Down button
+    t =    15.53s Find the Target Application 'com.rollcredits.game'
+    t =    15.68s On job.direction (644.9625244140625, 475.5249938964844, 1188.074951171875, 114.44998168945312), going to premiere (220.0, 838.0, 238.0, 83.0)
+    t =    15.68s Pressing Left button
+    t =    16.20s Find the Target Application 'com.rollcredits.game'
+    t =    16.40s On job.direction (644.9625244140625, 475.5249938964844, 1188.074951171875, 114.44998168945312), going to premiere (220.0, 838.0, 238.0, 83.0)
+    t =    16.40s Pressing Down button
+    t =    16.93s Find the Target Application 'com.rollcredits.game'
+    t =    17.11s On job.lighting (644.9625244140625, 578.0250244140625, 1188.074951171875, 114.449951171875), going to premiere (220.0, 838.0, 238.0, 83.0)
+    t =    17.11s Pressing Left button
+    t =    17.74s Find the Target Application 'com.rollcredits.game'
+    t =    17.93s On filmTitle (215.99999272823334, 630.7512063682079, 422.0000145435333, 78.99758726358414), going to premiere (220.0, 838.0, 238.0, 83.0)
+    t =    17.93s Pressing Down button
+    t =    18.47s Find the Target Application 'com.rollcredits.game'
+    t =    18.66s Pressing Select button
+    t =    18.88s Waiting 400.0s for "toReviews" Any to exist
+    t =    19.91s     Checking `Expect predicate `existsNoRetry == 1` for object "toReviews" Any`
+    t =    19.91s         Checking existence of `"toReviews" Any`
+    t =    20.16s         Capturing element debug description
+    t =    20.91s     Checking `Expect predicate `existsNoRetry == 1` for object "toReviews" Any`
+    t =    20.91s         Checking existence of `"toReviews" Any`
+    t =    21.05s         Capturing element debug description
+    t =    21.91s     Checking `Expect predicate `existsNoRetry == 1` for object "toReviews" Any`
+    t =    21.91s         Checking existence of `"toReviews" Any`
+    t =    23.24s         Capturing element debug description
+    t =    23.92s     Checking `Expect predicate `existsNoRetry == 1` for object "toReviews" Any`
+    t =    23.92s         Checking existence of `"toReviews" Any`
+    t =    24.96s         Capturing element debug description
+    t =    25.92s     Checking `Expect predicate `existsNoRetry == 1` for object "toReviews" Any`
+    t =    25.92s         Checking existence of `"toReviews" Any`
+    t =    26.08s         Capturing element debug description
+<unknown>:0: warning: -[RollCreditsUITests.OtherDevicesUITests testFilmToReviews] : This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+    t =    26.97s     Checking `Expect predicate `existsNoRetry == 1` for object "toReviews" Any`
+    t =    26.97s         Checking existence of `"toReviews" Any`
+    t =    34.80s Find the Target Application 'com.rollcredits.game'
+    t =    36.00s Added attachment named 'The film'
+    t =    36.02s Waiting 40.0s for "toReviews" Any to exist
+    t =    37.03s     Checking `Expect predicate `existsNoRetry == 1` for object "toReviews" Any`
+    t =    37.03s         Checking existence of `"toReviews" Any`
+    t =    37.25s Find the Target Application 'com.rollcredits.game'
+    t =    37.38s On play (112.875, 887.375, 99.75, 99.75), going to toReviews (1530.5, 89.0, 280.5, 79.0)
+    t =    37.38s Pressing Right button
+    t =    37.92s Find the Target Application 'com.rollcredits.game'
+    t =    38.02s On subtitles (1707.375, 887.375, 99.75, 99.75), going to toReviews (1530.5, 89.0, 280.5, 79.0)
+    t =    38.02s Pressing Up button
+    t =    38.55s Find the Target Application 'com.rollcredits.game'
+    t =    38.62s Pressing Select button
+    t =    38.85s Waiting 120.0s for "reviews" Any to exist
+    t =    39.87s     Checking `Expect predicate `existsNoRetry == 1` for object "reviews" Any`
+    t =    39.87s         Checking existence of `"reviews" Any`
+    t =    39.99s Find the Target Application 'com.rollcredits.game'
+    t =    40.55s Added attachment named 'Reviews'
+    t =    40.55s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' passed (41.355 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testOwnFilm]' started.
+    t =     0.00s Start Test at 2026-12-25 21:03:10.031
+    t =     0.09s Set Up
+    t =     0.09s Open com.rollcredits.game
+    t =     0.09s     Launch com.rollcredits.game
+    t =     0.09s         Terminate com.rollcredits.game:98882
+2026-12-25 21:03:11.159 xcodebuild[92499:238509] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 21:03:11.159 xcodebuild[92499:238509] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.59s         Setting up automation session
+    t =     4.04s         Wait for com.rollcredits.game to idle
+    t =     5.72s Waiting 40.0s for "ownFilm" Any to exist
+    t =     6.76s     Checking `Expect predicate `existsNoRetry == 1` for object "ownFilm" Any`
+    t =     6.76s         Checking existence of `"ownFilm" Any`
+    t =     7.40s Find the Target Application 'com.rollcredits.game'
+    t =     7.51s Pressing Select button
+    t =     7.84s Waiting 40.0s for "example" Any to exist
+    t =     8.84s     Checking `Expect predicate `existsNoRetry == 1` for object "example" Any`
+    t =     8.84s         Checking existence of `"example" Any`
+    t =     9.30s Find the Target Application 'com.rollcredits.game'
+<unknown>:0: warning: -[RollCreditsUITests.OtherDevicesUITests testOwnFilm] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    11.14s On nothing (inf, inf, 0.0, 0.0), going to example (303.0, 182.5, 356.0, 79.5)
+    t =    11.14s Pressing Left button
+    t =    11.68s Find the Target Application 'com.rollcredits.game'
+    t =    11.79s Pressing Select button
+    t =    12.04s Waiting 40.0s for "scene.2" Any to exist
+    t =    13.05s     Checking `Expect predicate `existsNoRetry == 1` for object "scene.2" Any`
+    t =    13.06s         Checking existence of `"scene.2" Any`
+    t =    13.42s Waiting 40.0s for "location.The flat on the third floor" Any to exist
+    t =    14.43s     Checking `Expect predicate `existsNoRetry == 1` for object "location.The flat on the third floor" Any`
+    t =    14.43s         Checking existence of `"location.The flat on the third floor" Any`
+    t =    14.60s Find the Target Application 'com.rollcredits.game'
+    t =    14.70s On field.title (298.99999594688416, 216.9680129289627, 602.0000081062317, 80.06397414207458), going to location.The flat on the third floor (1030.0, 223.0, 399.0, 79.0)
+    t =    14.70s Pressing Right button
+    t =    15.24s Find the Target Application 'com.rollcredits.game'
+    t =    15.39s Pressing Select button
+    t =    15.62s Waiting 40.0s for "walkIn" Any to exist
+    t =    16.68s     Checking `Expect predicate `existsNoRetry == 1` for object "walkIn" Any`
+    t =    16.68s         Checking existence of `"walkIn" Any`
+    t =    16.76s Find the Target Application 'com.rollcredits.game'
+    t =    16.88s On field.placeName (198.50000023841858, 71.45751652121544, 619.9999995231628, 471.5849669575691), going to walkIn (1602.0, 266.0, 213.0, 82.5)
+    t =    16.88s Pressing Right button
+    t =    17.41s Find the Target Application 'com.rollcredits.game'
+    t =    17.54s On dropPlace (1494.375, 257.375, 99.75, 99.75), going to walkIn (1602.0, 266.0, 213.0, 82.5)
+    t =    17.54s Pressing Right button
+    t =    18.07s Find the Target Application 'com.rollcredits.game'
+    t =    18.15s Pressing Select button
+    t =    18.37s Waiting 60.0s for "walkFacts" Any to exist
+    t =    19.37s     Checking `Expect predicate `existsNoRetry == 1` for object "walkFacts" Any`
+    t =    19.38s         Checking existence of `"walkFacts" Any`
+    t =    23.56s Find the Target Application 'com.rollcredits.game'
+    t =    24.63s Added attachment named 'Inside the flat'
+    t =    24.66s Open com.rollcredits.game
+    t =    24.67s     Launch com.rollcredits.game
+    t =    24.67s         Terminate com.rollcredits.game:99948
+2026-12-25 21:03:36.719 xcodebuild[92499:238509] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 21:03:36.719 xcodebuild[92499:238509] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    27.13s         Setting up automation session
+    t =    29.31s         Wait for com.rollcredits.game to idle
+    t =    31.01s Waiting 500.0s for "overview" Any to exist
+    t =    32.02s     Checking `Expect predicate `existsNoRetry == 1` for object "overview" Any`
+    t =    32.02s         Checking existence of `"overview" Any`
+    t =    32.50s         Capturing element debug description
+    t =    33.05s     Checking `Expect predicate `existsNoRetry == 1` for object "overview" Any`
+    t =    33.05s         Checking existence of `"overview" Any`
+    t =    33.63s         Capturing element debug description
+    t =    34.03s     Checking `Expect predicate `existsNoRetry == 1` for object "overview" Any`
+    t =    34.06s         Checking existence of `"overview" Any`
+    t =    34.42s         Capturing element debug description
+    t =    35.08s     Checking `Expect predicate `existsNoRetry == 1` for object "overview" Any`
+    t =    35.08s         Checking existence of `"overview" Any`
+    t =    36.49s         Capturing element debug description
+    t =    37.07s     Checking `Expect predicate `existsNoRetry == 1` for object "overview" Any`
+    t =    37.07s         Checking existence of `"overview" Any`
+    t =    37.34s         Capturing element debug description
+    t =    38.05s     Checking `Expect predicate `existsNoRetry == 1` for object "overview" Any`
+    t =    38.05s         Checking existence of `"overview" Any`
+    t =    38.25s         Capturing element debug description
+    t =    39.06s     Checking `Expect predicate `existsNoRetry == 1` for object "overview" Any`
+    t =    39.06s         Checking existence of `"overview" Any`
+    t =    39.58s         Capturing element debug description
+    t =    40.05s     Checking `Expect predicate `existsNoRetry == 1` for object "overview" Any`
+    t =    40.05s         Checking existence of `"overview" Any`
+    t =    40.37s         Capturing element debug description
+    t =    41.07s     Checking `Expect predicate `existsNoRetry == 1` for object "overview" Any`
+    t =    41.07s         Checking existence of `"overview" Any`
+    t =    41.47s Find the Target Application 'com.rollcredits.game'
+    t =    42.30s Added attachment named 'What to expect'
+    t =    42.31s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testOwnFilm]' passed (43.110 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' started.
+    t =     0.00s Start Test at 2026-12-25 21:03:53.142
+    t =     0.06s Set Up
+    t =     0.10s Open com.rollcredits.game
+    t =     0.11s     Launch com.rollcredits.game
+    t =     0.11s         Terminate com.rollcredits.game:554
+2026-12-25 21:03:56.348 xcodebuild[92499:238509] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 21:03:56.349 xcodebuild[92499:238509] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     4.21s         Setting up automation session
+    t =     6.21s         Wait for com.rollcredits.game to idle
+<unknown>:0: warning: -[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =     8.08s Waiting 40.0s for "start" Any to exist
+    t =     9.17s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     9.17s         Checking existence of `"start" Any`
+    t =     9.46s Find the Target Application 'com.rollcredits.game'
+    t =     9.52s Pressing Select button
+    t =     9.74s Waiting 40.0s for "option.1" Any to exist
+    t =    10.77s     Checking `Expect predicate `existsNoRetry == 1` for object "option.1" Any`
+    t =    10.78s         Checking existence of `"option.1" Any`
+    t =    10.92s Find the Target Application 'com.rollcredits.game'
+    t =    10.95s On option.0 (233.66250610351562, 410.61248779296875, 1452.675048828125, 110.7750244140625), going to option.1 (276.0, 525.5, 1368.0, 90.0)
+    t =    10.96s Pressing Down button
+    t =    11.49s Find the Target Application 'com.rollcredits.game'
+    t =    11.52s Pressing Select button
+    t =    11.74s Waiting 40.0s for "advance" Any to exist
+    t =    12.77s     Checking `Expect predicate `existsNoRetry == 1` for object "advance" Any`
+    t =    12.77s         Checking existence of `"advance" Any`
+    t =    12.88s Find the Target Application 'com.rollcredits.game'
+    t =    12.93s On option.1 (233.66250610351562, 417.61248779296875, 1452.675048828125, 110.7750244140625), going to advance (276.0, 734.5, 303.0, 82.5)
+    t =    12.93s Pressing Left button
+    t =    13.46s Find the Target Application 'com.rollcredits.game'
+    t =    13.53s On option.1 (233.66250610351562, 417.61248779296875, 1452.675048828125, 110.7750244140625), going to advance (276.0, 734.5, 303.0, 82.5)
+    t =    13.53s Pressing Down button
+    t =    14.07s Find the Target Application 'com.rollcredits.game'
+    t =    14.14s Pressing Select button
+    t =    14.37s Waiting 40.0s for "option.1" Any to exist
+    t =    15.44s     Checking `Expect predicate `existsNoRetry == 1` for object "option.1" Any`
+    t =    15.44s         Checking existence of `"option.1" Any`
+    t =    15.58s Find the Target Application 'com.rollcredits.game'
+    t =    15.59s On option.0 (233.66250610351562, 410.61248779296875, 1452.675048828125, 110.7750244140625), going to option.1 (276.0, 525.5, 1368.0, 90.0)
+    t =    15.60s Pressing Down button
+    t =    16.13s Find the Target Application 'com.rollcredits.game'
+    t =    16.15s Pressing Select button
+    t =    16.38s Waiting 40.0s for "advance" Any to exist
+    t =    17.44s     Checking `Expect predicate `existsNoRetry == 1` for object "advance" Any`
+    t =    17.44s         Checking existence of `"advance" Any`
+    t =    17.93s Find the Target Application 'com.rollcredits.game'
+    t =    17.99s On option.1 (233.66250610351562, 433.11248779296875, 1452.675048828125, 110.7750244140625), going to advance (276.0, 719.0, 303.0, 83.0)
+    t =    17.99s Pressing Left button
+    t =    18.52s Find the Target Application 'com.rollcredits.game'
+    t =    18.57s On option.1 (233.66250610351562, 433.11248779296875, 1452.675048828125, 110.7750244140625), going to advance (276.0, 719.0, 303.0, 83.0)
+    t =    18.57s Pressing Down button
+    t =    19.09s Find the Target Application 'com.rollcredits.game'
+    t =    19.13s Pressing Select button
+    t =    19.35s Waiting 40.0s for "option.0" Any to exist
+    t =    20.37s     Checking `Expect predicate `existsNoRetry == 1` for object "option.0" Any`
+    t =    20.37s         Checking existence of `"option.0" Any`
+    t =    20.45s Find the Target Application 'com.rollcredits.game'
+    t =    20.48s Pressing Select button
+    t =    20.70s Waiting 40.0s for "advance" Any to exist
+    t =    21.82s     Checking `Expect predicate `existsNoRetry == 1` for object "advance" Any`
+    t =    21.82s         Checking existence of `"advance" Any`
+    t =    22.58s Find the Target Application 'com.rollcredits.game'
+    t =    22.63s On option.0 (233.66250610351562, 328.61248779296875, 1452.675048828125, 110.7750244140625), going to advance (276.0, 719.0, 351.0, 83.0)
+    t =    22.63s Pressing Left button
+    t =    23.16s Find the Target Application 'com.rollcredits.game'
+    t =    23.20s On option.0 (233.66250610351562, 328.61248779296875, 1452.675048828125, 110.7750244140625), going to advance (276.0, 719.0, 351.0, 83.0)
+    t =    23.20s Pressing Down button
+    t =    23.73s Find the Target Application 'com.rollcredits.game'
+    t =    23.76s Pressing Select button
+    t =    23.98s Waiting 20.0s for "score" Any to exist
+    t =    25.03s     Checking `Expect predicate `existsNoRetry == 1` for object "score" Any`
+    t =    25.03s         Checking existence of `"score" Any`
+    t =    25.20s Find the "score" Any
+    t =    25.33s Find the "score" StaticText
+    t =    25.43s Find the Target Application 'com.rollcredits.game'
+    t =    25.83s Added attachment named 'Questions answered'
+    t =    25.83s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' passed (26.075 seconds).
+Test Suite 'OtherDevicesUITests' passed at 2026-12-25 21:04:19.217.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 307.645 (307.658) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-25 21:04:19.217.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 307.645 (307.659) seconds
+Test Suite 'All tests' passed at 2026-12-25 21:04:19.217.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 307.645 (307.660) seconds
+2026-12-25 21:04:20.329 xcodebuild[92499:238509] [MT] IDETestOperationsObserverDebug: 328.371 elapsed -- Testing started completed.
+2026-12-25 21:04:20.329 xcodebuild[92499:238509] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 21:04:20.329 xcodebuild[92499:238509] [MT] IDETestOperationsObserverDebug: 328.371 sec, +328.371 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-play-tv.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

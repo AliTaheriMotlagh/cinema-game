@@ -1,0 +1,80 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "EEECF6DF-0C98-4EC2-9E08-A61990AA4D94",
+        "deviceName" : "Apple TV 4K (4th generation)",
+        "exportedFileName" : "0D336644-8C7F-4AC9-B7B4-42775F8AC13C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Goals met_0_F05DEE0F-1961-4EAB-B7E8-A4A7E533FDF4.png",
+        "timestamp" : 1798232535.312
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testExposureDialledIn()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testExposureDialledIn"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "EEECF6DF-0C98-4EC2-9E08-A61990AA4D94",
+        "deviceName" : "Apple TV 4K (4th generation)",
+        "exportedFileName" : "942423CC-6F53-4AF5-8249-F9D74F431B6B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Reviews_0_5A02F2A0-E97C-4597-A150-861DA6AE2EF3.png",
+        "timestamp" : 1798232589.219
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "EEECF6DF-0C98-4EC2-9E08-A61990AA4D94",
+        "deviceName" : "Apple TV 4K (4th generation)",
+        "exportedFileName" : "D1AD0B77-A20E-4CDF-8B41-FB3B68695694.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The film_0_3E38A7EC-DFA9-4255-8BD6-20B2B1DC24AA.png",
+        "timestamp" : 1798232584.676
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testFilmToReviews()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testFilmToReviews"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "EEECF6DF-0C98-4EC2-9E08-A61990AA4D94",
+        "deviceName" : "Apple TV 4K (4th generation)",
+        "exportedFileName" : "2E5FCDC0-B3F9-491C-AF96-BD8BF78842B8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "What to expect_0_8F26CE16-55BF-479A-9A62-AD586004A517.png",
+        "timestamp" : 1798232632.332
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "EEECF6DF-0C98-4EC2-9E08-A61990AA4D94",
+        "deviceName" : "Apple TV 4K (4th generation)",
+        "exportedFileName" : "9654D8A1-B653-4E93-9AC5-1D73852A6EBA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Inside the flat_0_FB465FB9-0AFB-40D5-8201-2D811C338CC8.png",
+        "timestamp" : 1798232614.662
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testOwnFilm()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testOwnFilm"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "EEECF6DF-0C98-4EC2-9E08-A61990AA4D94",
+        "deviceName" : "Apple TV 4K (4th generation)",
+        "exportedFileName" : "63D7E6AD-E22F-44C1-AD5C-5A8F51D48C70.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Questions answered_0_B83E1237-80D1-4D9D-B0CC-9C969AC617DF.png",
+        "timestamp" : 1798232658.966
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testQuestionsAnswered()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testQuestionsAnswered"
+  }
+]
