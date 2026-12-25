@@ -222,11 +222,12 @@ inline float3 strandResponse(thread const Surface& s, float3 L, float spread) {
     float offset = middle * (1.0 + bend * (0.6 - 0.8 * cosPhi));
     float entry = schlick(0.046, cosD * sqrt(saturate(1.0 - offset * offset)));
     float3 through = along.y * exp(-3.65 * cosPhi - 3.98) * square(1.0 - entry) * pow(body, 0.5 * sqrt(saturate(1.0 - square(offset * bend))) / cosD);
-    // Hair painted on a head has the head behind it, so nothing comes through.
-    float facing = s.model == MATERIAL_SKIN ? smoothstep(-0.2, 0.35, dot(s.smoothNormal, L)) : 1.0;
     // Neighbours catch the light at different heights, which is what makes a head of hair read as strands.
     float broken = mix(0.25, 1.35, s.single) * mix(0.55, 1.0, s.combed);
-    return ((outside + inside * 1.5) * broken + (s.model == MATERIAL_SKIN ? float3(0.0) : through * 0.6)) * facing;
+    // There is a head behind the hair. Light comes round it only at the rim, and through loose hair, not painted hair.
+    float facing = dot(s.smoothNormal, L), rim = 1.0 - saturate(abs(dot(s.smoothNormal, s.view)));
+    float loose = s.model == MATERIAL_HAIR ? smoothstep(0.35, 0.9, rim) : 0.0;
+    return (outside + inside * 1.5) * broken * max(smoothstep(-0.2, 0.35, facing), loose * 0.6) + through * 0.6 * loose;
 }
 
 struct LightResult {

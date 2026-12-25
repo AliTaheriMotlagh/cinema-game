@@ -298,8 +298,9 @@ class Desert:
         rock = {"budget": 14000}
         b.place("namaqualand_cliff_02", -13, -17, y=-0.3, yaw=18, item="cliffs", budget=22000, scale=1.25)
         b.place("namaqualand_cliff_01", 14, -13, y=-0.2, yaw=-30, item="cliffs", budget=16000, scale=1.3)
-        # The scans have cracks where their pieces meet. A second copy just behind keeps the sky from showing through.
+        # The scans have cracks where their pieces meet. Copies just behind keep the sky from showing through.
         b.place("namaqualand_cliff_02", -13.07, -17.49, y=-0.42, yaw=18, item="cliffs", budget=22000, scale=1.25, casts=False)
+        b.place("namaqualand_cliff_02", -13.62, -17.25, y=-0.18, yaw=18, item="cliffs", budget=22000, scale=1.25, casts=False)
         b.place("namaqualand_cliff_01", 14.44, -13.11, y=-0.32, yaw=-30, item="cliffs", budget=16000, scale=1.3, casts=False)
         b.place("mountainside", -34, -40, y=-1.5, yaw=25, item="mountains", budget=12000, scale=3.4)
         b.place("mountainside", 8, -58, y=-2, yaw=-10, item="mountains", budget=12000, scale=4.2)
