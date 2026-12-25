@@ -1535,3 +1535,111 @@ Touch /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-ip
     cd /Users/runner/work/cinema-game/cinema-game
     /usr/bin/touch -c /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest
 
+PruneExplicitPrecompiledModules /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/cinema-game/cinema-game/build/SDKExplicitPrecompiledModules
+
+2026-12-25 20:38:28.536 xcodebuild[2494:12260] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-25 20:38:53.873410+0000 RollCreditsUITests-Runner[26000:71480] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-25 20:39:09.032.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-25 20:39:09.038.
+Test Suite 'RollCreditsUITests' started at 2026-12-25 20:39:09.038.
+Test Case '-[RollCreditsUITests.RollCreditsUITests testBothLanguages]' started.
+    t =     0.01s Start Test at 2026-12-25 20:39:09.048
+    t =     1.18s Set Up
+    t =     1.19s Open com.rollcredits.game
+    t =     1.19s     Launch com.rollcredits.game
+2026-12-25 20:39:12.461 xcodebuild[2494:12260] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 20:39:12.465 xcodebuild[2494:12260] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[26000]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.GMTFCN/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x104a3c310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.GMTFCN/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x104a90398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-25 20:39:13.138 xcodebuild[2494:12260] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     8.51s         Interface orientation changed to Landscape Right
+    t =    10.93s         Setting up automation session
+    t =    17.64s         Wait for com.rollcredits.game to idle
+<unknown>:0: warning: -[RollCreditsUITests.RollCreditsUITests testBothLanguages] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    26.96s Waiting 40.0s for "name" Any to exist
+    t =    28.02s     Checking `Expect predicate `existsNoRetry == 1` for object "name" Any`
+    t =    28.03s         Checking existence of `"name" Any`
+    t =    28.61s Find the "language.en" Any
+    t =    28.94s Checking existence of `"Roll Credits" StaticText`
+    t =    29.04s Tap "language.fa" Any
+    t =    29.05s     Wait for com.rollcredits.game to idle
+    t =    29.06s     Find the "language.fa" Any
+    t =    29.48s     Check for interrupting elements affecting "language.fa" Button
+    t =    29.91s     Synthesize event
+    t =    30.49s     Wait for com.rollcredits.game to idle
+    t =    30.59s Waiting 10.0s for "تیتراژ" StaticText to exist
+    t =    31.65s     Checking `Expect predicate `existsNoRetry == 1` for object "تیتراژ" StaticText`
+    t =    31.65s         Checking existence of `"تیتراژ" StaticText`
+    t =    32.31s Added attachment named 'Persian'
+    t =    32.31s Tap "name" Any
+    t =    32.32s     Wait for com.rollcredits.game to idle
+    t =    32.36s     Find the "name" Any
+    t =    33.04s     Check for interrupting elements affecting "name" TextField
+    t =    33.57s     Synthesize event
+    t =    33.96s     Wait for com.rollcredits.game to idle
+    t =    38.84s Type 'Ada
+' into "name" TextField
+    t =    38.85s     Wait for com.rollcredits.game to idle
+    t =    39.14s     Find the "name" TextField
+    t =    43.67s     Check for interrupting elements affecting "name" TextField
+    t =    45.09s     Synthesize event
+    t =    45.54s     Wait for com.rollcredits.game to idle
+    t =    47.62s Waiting 20.0s for "start" Any to exist
+    t =    48.64s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    48.64s         Checking existence of `"start" Any`
+    t =    52.83s Get all elements bound by index for: Elements matching predicate '"back" IN identifiers'
+    t =    53.62s Find the "back" Any
+    t =    54.26s Find the "back" Button
+    t =    54.92s Find the "back" Button
+    t =    55.36s Find the "back" Any
+    t =    55.86s Find the "back" Button
+    t =    56.25s Find the "back" Button
+    t =    56.43s Find the Window (First Match)
+PROBE brief: ["(inf, inf, 0.0, 0.0) hit false برگشت", "(778.0, 12.0, 44.0, 44.0) hit true برگشت"] window (0.0, 0.0, 844.0, 390.0)
+    t =    59.51s Get all elements bound by index for: Elements matching predicate '"back" IN identifiers'
+    t =    59.98s Find the "back" Any
+    t =    60.41s Find the "back" Button
+    t =    61.42s Requesting snapshot of accessibility hierarchy for app with pid 26560
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:255: error: -[RollCreditsUITests.RollCreditsUITests testBothLanguages] : Failed to determine hittability of "back" Button: Activation point invalid and no suggested hit points based on element frame
+    t =    62.95s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testBothLanguages]' failed (67.450 seconds).
+2026-12-25 20:40:16.525999+0000 RollCreditsUITests-Runner[26000:71480] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-25 20:40:16.558890+0000 RollCreditsUITests-Runner[26000:72556] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-25 20:40:19.237 xcodebuild[2494:12260] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-25 20:40:19.274 xcodebuild[2494:12260] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-25 20:40:19.677 xcodebuild[2494:12260] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-25 20:40:21.151 xcodebuild[2494:12260] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-25 20:40:21.152 xcodebuild[2494:12260] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-25 20:40:21.152 xcodebuild[2494:12260] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-25 20:40:22.427 xcodebuild[2494:12260] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-25 20:40:24.862680+0000 RollCreditsUITests-Runner[27725:76425] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-25 20:40:34.821.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-25 20:40:34.825.
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-25 20:40:34.825.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-25 20:40:34.827.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.006) seconds
+2026-12-25 20:40:34.934 xcodebuild[2494:12260] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-25 20:40:34.935 xcodebuild[2494:12260] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-25 20:40:34.937 xcodebuild[2494:12260] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-25 20:40:36.867 xcodebuild[2494:12260] [MT] IDETestOperationsObserverDebug: 132.843 elapsed -- Testing started completed.
+2026-12-25 20:40:36.867 xcodebuild[2494:12260] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 20:40:36.867 xcodebuild[2494:12260] [MT] IDETestOperationsObserverDebug: 132.843 sec, +132.843 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-testBothLanguages.xcresult
+
+Failing tests:
+	RollCreditsUITests.testBothLanguages()
+
+** TEST FAILED **
+
+Testing started
