@@ -1,0 +1,5 @@
+53 pictures
+voices reel2: 3 lines, 0 new, 1.9 4.7 1.4 seconds, 3 with word times
+voices reel2: 3 lines, 3 new, 1.9 4.7 1.4 seconds, 3 with word times
+frames: 23 a second on average, 0 at worst
+graphics memory: 0 MB at most
