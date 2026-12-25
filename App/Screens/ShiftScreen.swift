@@ -26,7 +26,6 @@ struct ShiftScreen: View {
     @State private var full = 1.0
     @State private var isOver = false
     @State private var hasSet = false
-    @State private var hasEarnedCredit = false
     @State private var round = 0
 
     init(shift: Shift) {
@@ -221,12 +220,12 @@ struct ShiftScreen: View {
         if !Device.canPoint { full *= 1.5 }
         left = full
         guard full > 0, !isReadAloud else { return }
-        var last = Date()
+        var last = Date(), second = 6
         while left > 0, !Task.isCancelled {
             try? await Task.sleep(for: .milliseconds(100))
             let time = Date()
             if scenePhase == .active, game.guide == nil { left = max(0, left - time.timeIntervalSince(last)) }
-            if left < 5.05, left > 0.2, Int(left * 10) % 10 == 0, work == nil { game.sound.play(.tick, gain: 0.5) }
+            if work == nil, left > 0, Int(left) < min(second, 5) { second = Int(left); game.sound.play(.tick, gain: 0.5) }
             last = time
         }
         guard !Task.isCancelled, phase == .working else { return }

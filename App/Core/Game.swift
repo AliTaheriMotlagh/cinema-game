@@ -56,9 +56,11 @@ final class Game {
 
     private init(device: MTLDevice, vault: Vault) throws {
         self.vault = vault
-        progress = vault.loadProgress()
-        language = LaunchPlan.current.language ?? progress.language ?? .ofTheDevice
-        Wording.language = language
+        let past = vault.loadProgress(), spoken = LaunchPlan.current.language ?? past.language ?? .ofTheDevice
+        // First the words: a film's title is said while the films are read.
+        Wording.language = spoken
+        progress = past
+        language = spoken
         films = vault.loadFilms()
         content = StageContent(device: device, folder: StageContent.locate())
         renderer = try StageRenderer(content: content)
