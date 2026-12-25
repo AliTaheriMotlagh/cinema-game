@@ -1,0 +1,6 @@
+30 pictures
+mix 74 s, -16.1 LUFS, peak -1.0 dB, voices over music 0.0 dB
+voices 16C02E29-7A61-4361-85BB-2FBB0986B721: 0 lines, 0 new,  seconds, 0 with word times
+voices 456ADEC7-A321-4A1F-8E6A-610762BFC2D3: 0 lines, 0 new,  seconds, 0 with word times
+frames: 43 a second on average, 0 at worst
+graphics memory: 0 MB at most
