@@ -590,3 +590,194 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testFilmBuilderToPremiere]' s
     t =   127.18s Waiting 420.0s for "exported" Any to exist
     t =   128.24s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
     t =   128.26s         Checking existence of `"exported" Any`
+    t =   129.59s         Capturing element debug description
+    t =   130.22s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   130.22s         Checking existence of `"exported" Any`
+    t =   130.94s         Capturing element debug description
+    t =   131.26s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   131.27s         Checking existence of `"exported" Any`
+    t =   132.35s         Capturing element debug description
+    t =   133.20s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   133.21s         Checking existence of `"exported" Any`
+    t =   133.86s         Capturing element debug description
+    t =   134.27s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   134.27s         Checking existence of `"exported" Any`
+    t =   134.79s         Capturing element debug description
+    t =   135.20s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   135.20s         Checking existence of `"exported" Any`
+    t =   135.74s         Capturing element debug description
+    t =   136.24s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   136.24s         Checking existence of `"exported" Any`
+    t =   137.08s         Capturing element debug description
+    t =   137.19s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   137.19s         Checking existence of `"exported" Any`
+    t =   138.30s         Capturing element debug description
+    t =   139.22s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   139.23s         Checking existence of `"exported" Any`
+    t =   140.80s         Capturing element debug description
+    t =   141.20s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   141.20s         Checking existence of `"exported" Any`
+    t =   143.85s         Capturing element debug description
+    t =   144.27s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   144.27s         Checking existence of `"exported" Any`
+    t =   146.03s         Capturing element debug description
+    t =   146.25s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   146.25s         Checking existence of `"exported" Any`
+    t =   147.10s         Capturing element debug description
+    t =   147.20s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   147.20s         Checking existence of `"exported" Any`
+    t =   148.62s         Capturing element debug description
+    t =   149.22s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   149.23s         Checking existence of `"exported" Any`
+    t =   151.31s         Capturing element debug description
+    t =   152.24s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   152.24s         Checking existence of `"exported" Any`
+    t =   152.77s         Capturing element debug description
+    t =   153.19s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   153.19s         Checking existence of `"exported" Any`
+    t =   153.82s         Capturing element debug description
+    t =   154.22s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   154.23s         Checking existence of `"exported" Any`
+    t =   154.90s         Capturing element debug description
+    t =   155.20s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   155.20s         Checking existence of `"exported" Any`
+    t =   155.70s         Capturing element debug description
+    t =   156.20s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   156.21s         Checking existence of `"exported" Any`
+    t =   156.67s         Capturing element debug description
+    t =   157.19s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   157.19s         Checking existence of `"exported" Any`
+    t =   157.66s         Capturing element debug description
+    t =   158.27s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   158.27s         Checking existence of `"exported" Any`
+    t =   158.97s         Capturing element debug description
+    t =   159.27s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   159.27s         Checking existence of `"exported" Any`
+    t =   159.69s         Capturing element debug description
+    t =   160.22s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   160.23s         Checking existence of `"exported" Any`
+    t =   160.94s         Capturing element debug description
+    t =   161.22s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   161.22s         Checking existence of `"exported" Any`
+    t =   165.19s         Capturing element debug description
+    t =   166.23s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   166.23s         Checking existence of `"exported" Any`
+    t =   167.28s         Capturing element debug description
+    t =   168.20s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   168.20s         Checking existence of `"exported" Any`
+    t =   169.40s         Capturing element debug description
+    t =   170.22s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   170.23s         Checking existence of `"exported" Any`
+    t =   171.61s         Capturing element debug description
+    t =   172.22s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   172.22s         Checking existence of `"exported" Any`
+    t =   174.16s         Capturing element debug description
+    t =   174.22s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   174.22s         Checking existence of `"exported" Any`
+    t =   176.20s         Capturing element debug description
+    t =   177.24s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   177.24s         Checking existence of `"exported" Any`
+    t =   178.32s         Capturing element debug description
+    t =   179.27s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   179.27s         Checking existence of `"exported" Any`
+    t =   179.54s Added attachment named 'Exported'
+    t =   179.55s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFilmBuilderToPremiere]' passed (180.395 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstLaunchToFinishedLesson]' started.
+    t =     0.00s Start Test at 2026-12-25 17:45:46.339
+    t =     0.09s Set Up
+    t =     0.10s Open com.rollcredits.game
+    t =     0.10s     Launch com.rollcredits.game
+    t =     0.10s         Terminate com.rollcredits.game:48274
+2026-12-25 17:45:46.868 xcodebuild[39550:346466] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-25 17:45:46.876 xcodebuild[39550:346466] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-25 17:45:46.913 xcodebuild[39550:346466] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-25 17:45:48.579 xcodebuild[39550:346466] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 17:45:48.580 xcodebuild[39550:346466] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.49s         Interface orientation changed to Portrait
+2026-12-25 17:45:49.528 xcodebuild[39550:346466] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     4.04s         Interface orientation changed to Landscape Right
+    t =     5.39s         Setting up automation session
+    t =    12.96s         Wait for com.rollcredits.game to idle
+<unknown>:0: warning: -[RollCreditsUITests.RollCreditsUITests testFirstLaunchToFinishedLesson] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    18.97s Waiting 30.0s for "name" Any to exist
+    t =    20.01s     Checking `Expect predicate `existsNoRetry == 1` for object "name" Any`
+    t =    20.01s         Checking existence of `"name" Any`
+    t =    22.26s Tap "name" Any
+    t =    22.26s     Wait for com.rollcredits.game to idle
+    t =    22.64s     Find the "name" Any
+    t =    23.70s     Check for interrupting elements affecting "name" TextField
+    t =    24.91s     Synthesize event
+    t =    25.43s     Wait for com.rollcredits.game to idle
+    t =    34.74s Type 'Mara Lind
+' into "name" TextField
+    t =    34.74s     Wait for com.rollcredits.game to idle
+    t =    34.97s     Find the "name" TextField
+    t =    56.39s     Check for interrupting elements affecting "name" TextField
+    t =    71.01s     Synthesize event
+    t =    72.06s     Wait for com.rollcredits.game to idle
+    t =    73.71s Waiting 20.0s for "start" Any to exist
+    t =    74.86s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    74.98s         Checking existence of `"start" Any`
+    t =    80.21s Added attachment named 'First lesson'
+    t =    80.21s Waiting 20.0s for "back" Any to exist
+    t =    81.27s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    81.28s         Checking existence of `"back" Any`
+    t =    82.19s Tap "back" Any
+    t =    82.19s     Wait for com.rollcredits.game to idle
+    t =    82.21s     Find the "back" Any
+    t =    83.86s     Check for interrupting elements affecting "back" Button
+    t =    85.14s     Synthesize event
+    t =    85.52s         Failed: Failed to compute hit point for Button, {{inf, inf}, {0.0, 0.0}}, identifier: 'back', label: 'Back': Activation point invalid and no suggested hit points based on element frame
+    t =    85.52s         Requesting snapshot of accessibility hierarchy for app with pid 52156
+    t =    86.67s     Retrying `Tap "back" Any` (attempt #2)
+    t =    86.67s         Wait for com.rollcredits.game to idle
+    t =    86.69s         Find the "back" Button
+    t =    88.81s         Check for interrupting elements affecting "back" Button
+    t =    91.12s         Synthesize event
+    t =    91.37s             Scroll element to visible
+    t =    92.07s             Find the "back" Button
+    t =    93.83s             Computed hit point {-1, -1} after scrolling to visible
+    t =    97.31s         Wait for com.rollcredits.game to idle
+    t =    97.34s Checking existence of `"role.dp" Any`
+    t =    99.45s Swipe up Target Application 'com.rollcredits.game'
+    t =    99.46s     Wait for com.rollcredits.game to idle
+    t =    99.48s     Find the Target Application 'com.rollcredits.game'
+    t =    99.73s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    99.96s     Synthesize event
+    t =   102.10s     Wait for com.rollcredits.game to idle
+    t =   104.10s Checking existence of `"role.dp" Any`
+    t =   105.69s Find the "role.dp" Any
+    t =   106.46s Swipe up Target Application 'com.rollcredits.game'
+    t =   106.46s     Wait for com.rollcredits.game to idle
+    t =   106.47s     Find the Target Application 'com.rollcredits.game'
+    t =   106.52s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   106.59s     Synthesize event
+    t =   107.22s     Wait for com.rollcredits.game to idle
+    t =   109.25s Checking existence of `"role.dp" Button`
+    t =   109.54s Find the "role.dp" Button
+    t =   109.81s Checking existence of `"role.dp" Button`
+    t =   109.94s Find the "role.dp" Button
+    t =   110.17s Checking existence of `"role.dp" Button`
+    t =   110.31s Find the "role.dp" Button
+    t =   110.62s Checking existence of `"role.dp" Button`
+    t =   110.82s Find the "role.dp" Button
+    t =   111.23s Checking existence of `"role.dp" Button`
+    t =   111.46s Find the "role.dp" Button
+    t =   111.68s Checking existence of `"role.dp" Button`
+    t =   111.84s Find the "role.dp" Button
+    t =   112.13s Checking existence of `"role.dp" Button`
+    t =   112.33s Find the "role.dp" Button
+    t =   112.63s Checking existence of `"role.dp" Button`
+    t =   112.78s Find the "role.dp" Button
+    t =   113.00s Checking existence of `"role.dp" Button`
+    t =   113.15s Find the "role.dp" Button
+    t =   113.29s Checking existence of `"role.dp" Button`
+    t =   113.44s Find the "role.dp" Button
+    t =   113.61s Tap "role.dp" Button
+    t =   113.61s     Wait for com.rollcredits.game to idle
+    t =   113.62s     Find the "role.dp" Button
+    t =   113.74s     Check for interrupting elements affecting "role.dp" Button
+    t =   113.87s     Synthesize event
+    t =   114.21s     Wait for com.rollcredits.game to idle
+    t =   114.30s Waiting 20.0s for "lesson.dp.nd" Any to exist
