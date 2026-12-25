@@ -96,7 +96,7 @@ public struct Checklist: Hashable, Identifiable, Sendable {
             item("minors", "Nobody under age without a guardian", "Shorter hours, a parent in the room, and a permit in most places."),
             item("allergies", "Allergies, fears and injuries", "Ask everybody, in private, before you write the scene with the dog."),
         ]),
-        Checklist(id: "places", name: "Places", symbol: "mappin.and.ellipse", items: [
+        Checklist(id: "places", name: "Locations", symbol: "mappin.and.ellipse", items: [
             item("visit", "Seen at the hour of the shoot", "The same room is another room at four in the afternoon, and so is the traffic in front of it."),
             item("paper", "Permission on paper", "From whoever owns it, with the date, the hours and a telephone number. A nod is worth nothing at seven in the morning."),
             item("plan", "A floor plan with measures", "Doors, sockets, windows and which way is north. A lamp stand needs a metre, and so does the person behind it."),

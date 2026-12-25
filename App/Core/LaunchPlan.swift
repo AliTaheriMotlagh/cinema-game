@@ -17,7 +17,7 @@ import Wording
 ///     -tour                walks through every kind of screen, and -fullTour through every lesson too
 ///     -dayTour             plays the shooting days by itself
 ///     -ownTour             makes a film from an empty page to the plan for the real set
-///     -log                 prints the frame rate, the recorded voices and the loudness of mixes
+///     -log                 prints the frame rate, the recorded voices the loudness of mixes, and words that Persian lacks
 ///
 /// macOS reads the command line in pairs and takes what is left over for a file to open, and then no window comes. So on
 /// a Mac a switch in front of another one gets a value: -freshStart YES -openLesson op.closeup.
@@ -53,6 +53,9 @@ struct LaunchPlan {
 
     /// Prints a line for whoever runs the tests.
     static func log(_ text: @autoclosure () -> String) { if current.logs { FileHandle.standardOutput.write(Data((text() + "\n").utf8)) } }
+
+    /// Prints every English word that a player of the Persian game gets to see.
+    static func watchWords() { if current.logs { Wording.whenMissing { FileHandle.standardOutput.write(Data("unsaid \($0)\n".utf8)) } } }
 
     var goesSomewhere: Bool { opensOwnPlan || opensCareer || opensFilms || role != nil || lesson != nil || shift != nil || film != nil }
 }

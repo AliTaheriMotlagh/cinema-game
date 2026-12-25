@@ -60,7 +60,7 @@ struct PageScreen: View {
     }
 
     private func names(_ index: Int) -> [String: String] {
-        Dictionary(uniqueKeysWithValues: draft.scenes[index].marks.keys.map { ($0, draft.name(draft.scenes[index].character($0))) })
+        Dictionary(uniqueKeysWithValues: draft.scenes[index].marks.keys.map { ($0, draft.character(draft.scenes[index].character($0))) })
     }
 
     private func marks(_ index: Int) -> [Mark] { (try? game.content.manifest(draft.scenes[index].set).marks) ?? [] }
@@ -130,15 +130,15 @@ struct PageScreen: View {
     private func people(_ index: Int) -> some View {
         let page = draft.scenes[index], letters = draft.parts.keys.sorted(), free = marks(index).map(\.id)
         return VStack(alignment: .leading, spacing: px(13)) {
-            row("Who is here?", letters.map { ($0, draft.name($0)) }, Binding(get: { page.character("a") }, set: { draft.scenes[index].cast("a", as: $0, on: free) }))
+            row("Who is here?", letters.map { ($0, draft.character($0)) }, Binding(get: { page.character("a") }, set: { draft.scenes[index].cast("a", as: $0, on: free) }))
             standing(index, "a")
             clothes(index, "a")
             if letters.count > 1 {
-                row("And with them?", letters.filter { $0 != page.character("a") }.map { (String?.some($0), draft.name($0)) } + [(nil, "Nobody")], Binding(get: { page.marks["b"] == nil ? nil : page.character("b") }, set: { draft.scenes[index].cast("b", as: $0, on: free) }))
+                row("And with them?", letters.filter { $0 != page.character("a") }.map { (String?.some($0), draft.character($0)) } + [(nil, "Nobody")], Binding(get: { page.marks["b"] == nil ? nil : page.character("b") }, set: { draft.scenes[index].cast("b", as: $0, on: free) }))
                 if page.marks["b"] != nil {
                     standing(index, "b")
                     clothes(index, "b")
-                    row("Whose scene is it?", page.marks.keys.sorted().map { ($0, draft.name(page.character($0))) }, $draft.scenes[index].eyes)
+                    row("Whose scene is it?", page.marks.keys.sorted().map { ($0, draft.character(page.character($0))) }, $draft.scenes[index].eyes)
                 }
             }
         }
@@ -146,7 +146,7 @@ struct PageScreen: View {
 
     private func clothes(_ index: Int, _ part: String) -> some View {
         let letter = draft.scenes[index].character(part)
-        return PaperField(title: say("What does \(draft.name(letter)) wear?"), prompt: "Yesterday's coat, with a button missing", text: Binding(
+        return PaperField(title: say("What does \(draft.character(letter)) wear?"), prompt: "Yesterday's coat, with a button missing", text: Binding(
             get: { draft.scenes.indices.contains(index) ? draft.scenes[index].clothes?[letter] ?? "" : "" }, set: { draft.scenes[index].clothes = (draft.scenes[index].clothes ?? [:]).merging([letter: $0]) { $1 } }
         ), name: "clothes.\(part)")
     }
@@ -154,7 +154,7 @@ struct PageScreen: View {
     /// Where somebody stands when the scene begins. Two people cannot stand on one mark.
     private func standing(_ index: Int, _ part: String) -> some View {
         let page = draft.scenes[index]
-        return row(say("Where does \(draft.name(page.character(part))) begin?"), marks(index).map { ($0.id, $0.label) }, Binding(get: { page.marks[part] ?? "" }, set: { mark in
+        return row(say("Where does \(draft.character(page.character(part))) begin?"), marks(index).map { ($0.id, $0.label) }, Binding(get: { page.marks[part] ?? "" }, set: { mark in
             if let other = page.marks.first(where: { $0.value == mark && $0.key != part })?.key { draft.scenes[index].marks[other] = page.marks[part] }
             draft.scenes[index].marks[part] = mark
         }))

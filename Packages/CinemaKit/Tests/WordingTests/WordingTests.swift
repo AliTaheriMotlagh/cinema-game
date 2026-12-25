@@ -40,5 +40,14 @@ struct WordingTests {
         #expect(try JSONDecoder().decode([Phrase].self, from: Data(#"["Best Sound"]"#.utf8)) == ["Best Sound"])
     }
 
+    @Test func `A word that was forgotten is reported once, and still shown`() {
+        final class Notes: @unchecked Sendable { let lock = NSLock(); var all: [String] = [] }
+        let notes = Notes(), word = "Nobody ever translated this one"
+        Wording.whenMissing { word in notes.lock.withLock { notes.all.append(word) } }
+        persian { #expect(word.said == word && word.said == word && "Cut".said != "Cut") }
+        #expect(word.said == word)
+        #expect(notes.lock.withLock { notes.all.filter { $0 == word } }.count == 1)
+    }
+
     @Test func `The device chooses the first language`() { #expect(Language.allCases.contains(.ofTheDevice)) }
 }

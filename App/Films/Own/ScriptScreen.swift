@@ -122,7 +122,7 @@ struct ScriptScreen: View {
         VStack(alignment: .leading, spacing: px(10)) {
             places
             ForEach(Array(draft.scenes.enumerated()), id: \.element.id) { i, page in
-                Button { open(page.id) } label: { PageCard(number: i + 1, page: page, names: page.people.map(draft.name)) }.buttonStyle(Press()).accessibilityIdentifier("scene.\(i + 1)")
+                Button { open(page.id) } label: { PageCard(number: i + 1, page: page, names: page.people.map(draft.character)) }.buttonStyle(Press()).accessibilityIdentifier("scene.\(i + 1)")
             }
             Flow(spacing: px(10)) {
                 if draft.scenes.count < Story.mostScenes {
@@ -159,14 +159,6 @@ struct ScriptScreen: View {
         saving?.cancel()
         saving = nil
         game.rewrite(id, as: draft)
-    }
-}
-
-extension Story {
-    /// What somebody is called: the name on the page, or their letter until they have one.
-    func name(_ letter: String) -> String {
-        let name = character(letter).trimmingCharacters(in: .whitespaces)
-        return name.isEmpty ? letter.uppercased() : name
     }
 }
 

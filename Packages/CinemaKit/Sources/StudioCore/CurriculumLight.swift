@@ -31,7 +31,7 @@ extension Curriculum {
         steps: ["Switch on the back light and bring it above the face level.", "Raise the fill until the ratio sits between 2:1 and 5:1.", "Keep the key as it is."],
         tools: [.lights], goals: [Goal("Ratio 2:1 to 5:1", .contrast("a"), 2...5), Goal("Back light separates", .rim("a"), -0.5...3.5), Goal("Lit side near grey", .faceStops("a"), -0.7...0.9)],
         start: setup("stage", [("a", "theo", 0, 0.8, 0)], haze: 0.1, camera: camera(2.8, wb: 3200, lens: 65), practicals: dark),
-        prepare: all(frame(2.6, 0, lens: 65), lamp("key", "Key", "panel", 45, 30, 1.8, 0.1, kelvin: 3200), lamp("fill", "Fill", "book", -40, 8, 2.8, -6, kelvin: 3200), lamp("back", "Back", "fresnel650", 165, 42, 2.4, 0.6, beam: 26), set { $0.state.updateLight("back") { $0.isOn = false } }),
+        prepare: all(frame(2.6, 0, lens: 65), lamp("key", "Key", "panel", 45, 30, 1.8, 0.1, kelvin: 3200), lamp("fill", "Fill", "book", -40, 8, 2.8, -6, kelvin: 3200), lamp("back", "Back|a lamp", "fresnel650", 165, 42, 2.4, 0.6, beam: 26), set { $0.state.updateLight("back") { $0.isOn = false } }),
         solve: all(lamp("fill", "Fill", "book", -40, 8, 2.8, -1.9, kelvin: 3200), set { $0.state.updateLight("back") { $0.isOn = true }; $0.state.updateLight("key") { $0.isOn = true } })
     )
 
@@ -170,7 +170,7 @@ extension Curriculum {
         "mu.shine", "makeup", "Kill the shine", "Hot lamps make skin shine, and the camera reads shine as fear. That is a tool. Powder it for control; leave it when the character should sweat.",
         steps: ["He is calm in this scene. The forehead says otherwise.", "Add powder until the hot spot fades. Not so much that he turns to chalk."],
         tools: [.powder], goals: [Goal("Shine under control", .powder("a"), 0.55...0.9)], start: setup("office", office, haze: 0, camera: camera(2.8, lens: 75)),
-        prepare: all(lamp("key", "Key", "fresnel650", 28, 42, 1.8, 0.5), lamp("back", "Back", "fresnel650", -150, 40, 2, 0.8), frame(1.9, 8, lens: 75), set { $0.state.actors[0].powder = 0 }), solve: set { $0.state.actors[0].powder = 0.7 }
+        prepare: all(lamp("key", "Key", "fresnel650", 28, 42, 1.8, 0.5), lamp("back", "Back|a lamp", "fresnel650", -150, 40, 2, 0.8), frame(1.9, 8, lens: 75), set { $0.state.actors[0].powder = 0 }), solve: set { $0.state.actors[0].powder = 0.7 }
     )
 
     private static let coDays: Lesson = .init(
@@ -207,8 +207,8 @@ extension Curriculum {
         "fx.rain", "sfx", "Rain needs a back light", "Rain lit from the front is invisible. Light it from behind and every drop is a spark. The same goes for smoke: it shows the beam only when the beam comes towards you.",
         steps: ["Raise haze and water.", "Swing the lamp behind him, facing the lens."],
         tools: [.haze, .rain, .lights], goals: [Goal("Back lit", .rim("a"), 1...9), Goal("Smoke reads", .haze, 0.35...0.8), Goal("Ground soaked", .wetness, 0.7...1)],
-        start: setup("alley", [("a", "otis", 0.2, -2.4, 0)], haze: 0.05, camera: camera(2, wb: 4300, lens: 40)), prepare: all(frame(7, 5, lens: 40), lamp("key", "Beam", "daylight4k", 12, 25, 4.5, 1.2, beam: 34)),
-        solve: all(lamp("key", "Beam", "daylight4k", 172, 30, 5, 2, beam: 34), set { $0.state.atmosphere.haze = 0.55; $0.state.atmosphere.wetness = 0.95 })
+        start: setup("alley", [("a", "otis", 0.2, -2.4, 0)], haze: 0.05, camera: camera(2, wb: 4300, lens: 40)), prepare: all(frame(7, 5, lens: 40), lamp("key", "Beam|a lamp", "daylight4k", 12, 25, 4.5, 1.2, beam: 34)),
+        solve: all(lamp("key", "Beam|a lamp", "daylight4k", 172, 30, 5, 2, beam: 34), set { $0.state.atmosphere.haze = 0.55; $0.state.atmosphere.wetness = 0.95 })
     )
 
     private static let fxCue: Lesson = .init(

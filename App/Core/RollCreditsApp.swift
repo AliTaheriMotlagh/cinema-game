@@ -7,6 +7,7 @@ struct RollCreditsApp: App {
 
     init() {
         Wording.language = LaunchPlan.current.language ?? .ofTheDevice
+        LaunchPlan.watchWords()
         Typeface.register()
         _game = State(initialValue: Game.start())
     }

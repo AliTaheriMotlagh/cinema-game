@@ -54,8 +54,8 @@ enum SourceReader {
     private static func bare(_ key: String) -> String { key.replacing(/\{\d+\}/, with: "").trimmingCharacters(in: .whitespacesAndNewlines) }
     private static func hasLetter(_ key: String) -> Bool { key.unicodeScalars.contains(where: isLetter) }
     private static func hasWord(_ key: String) -> Bool { bare(key).firstMatch(of: /[A-Za-z]{2}/) != nil }
-    /// A sentence or a name has a space in it or begins with a capital. Everything else is an identifier.
-    private static func isHuman(_ key: String) -> Bool { hasWord(key) && (bare(key).contains(" ") || bare(key).firstMatch(of: /^[A-Z“(]/) != nil) }
+    /// A sentence or a name has a space in it, if only behind a number, or begins with a capital. Everything else is an identifier.
+    private static func isHuman(_ key: String) -> Bool { hasWord(key) && (key.contains(" ") || bare(key).firstMatch(of: /^[A-Z“(]/) != nil) }
 }
 
 /// Finds the string literals of a Swift file, with numbered blanks where something is filled in.

@@ -39,7 +39,7 @@ struct PlanScreen: View {
         VStack(spacing: px(6)) {
             HStack(spacing: px(8)) {
                 BackButton()
-                Text(say("The plan")).font(.title(22)).lineLimit(1).accessibilityAddTraits(.isHeader)
+                Text(say("The plan|of a film")).font(.title(22)).lineLimit(1).accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 0)
                 #if !os(tvOS)
                 if desk.plan != nil { BookButton(desk: desk) }
@@ -168,7 +168,7 @@ private struct Overview: View {
                 Figure(value: clock(plan.seconds), name: "Length")
                 Figure(value: numeral(plan.days.count), name: "Days of shooting")
                 Figure(value: numeral(plan.setups.count), name: "Setups")
-                Figure(value: numeral(plan.places.count), name: "Places")
+                Figure(value: numeral(plan.places.count), name: "Locations")
                 Figure(value: numeral(plan.calls.count), name: "Actors")
                 Figure(value: numeral(plan.crew), name: "Behind the camera")
             }
@@ -418,7 +418,7 @@ struct DaySheet: View {
     }
 
     private func people(_ day: ProductionPlan.Day) -> String {
-        let here = plan.calls.filter { $0.value.contains(day.number) }.keys.sorted().map { film.script.name($0) }
+        let here = plan.calls.filter { $0.value.contains(day.number) }.keys.sorted().map { film.script.character($0) }
         return here.isEmpty ? say("No actors") : say("With \(here.joined(separator: say(", ")))")
     }
 }

@@ -101,7 +101,18 @@ public struct Story: Codable, Hashable, Identifiable, Sendable {
     public var kit: Kit?
 
     /// The name of a character, in the language of the game: the first thing the cast list says about them.
-    public func character(_ part: String) -> String { String((parts[part] ?? part).said.prefix { $0 != "," && $0 != "،" }) }
+    public func character(_ part: String) -> String {
+        let name = (parts[part] ?? "").said.prefix { $0 != "," && $0 != "،" }.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard name.isEmpty else { return name }
+        // Until somebody has a name, they have a letter.
+        return switch part {
+        case "a": say("A|somebody without a name")
+        case "b": say("B|somebody without a name")
+        case "c": say("C|somebody without a name")
+        case "d": say("D|somebody without a name")
+        default: part
+        }
+    }
 
     public static let all: [Story] = [
         Story(id: "reel", title: "The Last Reel", logline: "A retired projectionist hides the only copy of a film that could reopen a case.", genre: "Noir",

@@ -129,7 +129,7 @@ struct ProductionBook {
                 fact(clock(plan.seconds), "Length")
                 fact(numeral(plan.days.count), "Days of shooting")
                 fact(numeral(plan.setups.count), "Setups")
-                fact(numeral(plan.places.count), "Places")
+                fact(numeral(plan.places.count), "Locations")
                 fact(numeral(plan.calls.count), "Actors")
                 fact(numeral(plan.crew), "Behind the camera")
             }
@@ -153,7 +153,7 @@ struct ProductionBook {
 
     private func script(_ scene: ProductionPlan.Scene, _ page: ScriptScene, _ beats: [ScriptScene.Beat], isFirst: Bool) -> some View {
         let marks = manifest(scene.set)?.marks ?? []
-        func name(_ part: String) -> String { film.script.name(page.character(part)) }
+        func name(_ part: String) -> String { film.script.character(page.character(part)) }
         return VStack(alignment: .leading, spacing: 9) {
             Text(say("\(scene.index + 1). \(scene.heading)")).font(.card(.scriptBold, 14))
             if isFirst {
@@ -227,7 +227,7 @@ struct ProductionBook {
                     HStack(alignment: .firstTextBaseline) { Text(say("Day \(day.number)")).font(.card(.title, 16)); if let date = film.own?.kit?.date(of: day.number) { Text(date).font(.card(.label, 11)) }; Spacer(); Text(say("\(clock(day.call)) to \(clock(day.wrap))")).font(.card(.gear, 16)) }
                     Text(day.place).font(.card(.label, 12))
                     ForEach(Array(day.slots.enumerated()), id: \.offset) { _, slot in Text(say("Scene \(slot.scene + 1), \(plan.scenes[slot.scene].setups.count) setups: \(slot.minutes) minutes")).font(.card(.script, 11)) }
-                    Text(plan.calls.filter { $0.value.contains(day.number) }.keys.sorted().map { film.script.name($0) }.joined(separator: say(", "))).font(.card(.script, 11)).foregroundStyle(Color(white: 0.4))
+                    Text(plan.calls.filter { $0.value.contains(day.number) }.keys.sorted().map { film.script.character($0) }.joined(separator: say(", "))).font(.card(.script, 11)).foregroundStyle(Color(white: 0.4))
                     Rectangle().fill(Color(white: 0.8)).frame(height: 0.6).padding(.vertical, 8)
                 }
             }

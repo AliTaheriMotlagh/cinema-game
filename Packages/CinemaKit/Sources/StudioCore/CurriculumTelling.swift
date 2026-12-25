@@ -59,7 +59,7 @@ extension Curriculum {
         steps: ["As long as we see both men, there is no question.", "Go closer to Theo until the other one is gone.", "Keep the empty space where he is looking."],
         tools: [.move, .lens, .focus], goals: [Goal("The other man unseen", .offScreen("b"), 1...1), Goal("Empty space where he looks", .leadRoom("a"), 0.85...1), Goal("Medium close-up", .headsInFrame("a"), 1.5...3.6), sharp],
         start: setup("alley", [("a", "theo", -0.7, -1.9, 65), ("b", "julian", 1.15, -1.05, -115)], haze: 0.4, wet: 0.9, camera: camera(2, lens: 35)),
-        prepare: all(lamp("key", "Key", "tube", 30, 40, 1.6, 0.1, kelvin: 3000), lamp("back", "Back", "fresnel650", 160, 45, 2.4, 0.2, beam: 30), frame(9, -58, lens: 28, eyes: SIMD2(0.35, 0.36))), solve: frame(2.5, -60, lens: 65, eyes: SIMD2(0.32, 0.36))
+        prepare: all(lamp("key", "Key", "tube", 30, 40, 1.6, 0.1, kelvin: 3000), lamp("back", "Back|a lamp", "fresnel650", 160, 45, 2.4, 0.2, beam: 30), frame(9, -58, lens: 28, eyes: SIMD2(0.35, 0.36))), solve: frame(2.5, -60, lens: 65, eyes: SIMD2(0.32, 0.36))
     )
 
     private static let genres: [SpotLesson.Still] = {
@@ -67,7 +67,7 @@ extension Curriculum {
         return [
             .init(setup("office", harlan, haze: 0.05, camera: camera(4, wb: 4300, lens: 32, aspect: .academy), look: "meadow"), .neutral, frame: all(frame(7.5, 0, lens: 32, eyes: SIMD2(0.5, 0.42)), lamp("key", "Key", "book", 12, 22, 2.4, 0, kelvin: 4300), lamp("fill", "Fill", "book", -35, 15, 2.6, -0.8, kelvin: 4300), shine("walls", "book", -0.4, 2.5, 2.2, at: SIMD3(0, 1.5, -2.5), -0.4, kelvin: 4300))),
             .init(setup("office", harlan, haze: 0.4, camera: camera(1.6, wb: 3800, lens: 85, aspect: .academy), look: "ember"), .tender, frame: all(frame(2.3, 28, lens: 85, eyes: SIMD2(0.42, 0.38)), lamp("key", "Key", "softbox", 50, 22, 1.8, 0, kelvin: 3000), lamp("rim", "Rim", "fresnel650", 150, 40, 2.2, 0.9, kelvin: 2900, beam: 30))),
-            .init(setup("office", harlan, haze: 0.55, camera: camera(2.8, wb: 3600, lens: 25, aspect: .academy), look: "harbour"), .suspicious, frame: all(frame(4.6, -24, raise: -0.6, lens: 25, eyes: SIMD2(0.62, 0.34)), lamp("key", "Key", "fresnel650", 96, 18, 2, 0.2, beam: 22), lamp("back", "Back", "fresnel650", 170, 50, 2.4, 0.4, kelvin: 5600, beam: 34))),
+            .init(setup("office", harlan, haze: 0.55, camera: camera(2.8, wb: 3600, lens: 25, aspect: .academy), look: "harbour"), .suspicious, frame: all(frame(4.6, -24, raise: -0.6, lens: 25, eyes: SIMD2(0.62, 0.34)), lamp("key", "Key", "fresnel650", 96, 18, 2, 0.2, beam: 22), lamp("back", "Back|a lamp", "fresnel650", 170, 50, 2.4, 0.4, kelvin: 5600, beam: 34))),
         ]
     }()
 

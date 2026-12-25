@@ -23,7 +23,7 @@ struct LocationScreen: View {
 
         var name: String {
             switch self {
-            case .shape: "Room"
+            case .shape: "Room|of a location"
             case .holes: "Doors, windows"
             case .props: "Furniture"
             case .marks: "People"

@@ -68,13 +68,27 @@ public enum Wording {
         return Phrase.Part.number(key).said
     }
 
+    nonisolated(unsafe) private static var listener: (@Sendable (String) -> Void)?
+    nonisolated(unsafe) private static var heard: Set<String> = []
+
+    /// Tells once about every English word that turns up in another language. Most of them are names, and the rest is a mistake.
+    public static func whenMissing(_ listener: @escaping @Sendable (String) -> Void) { lock.withLock { self.listener = listener } }
+
+    static func missing(_ key: String) -> String {
+        if language != .english, key.contains(where: { $0.isASCII && $0.isLetter }) {
+            let tell: (@Sendable (String) -> Void)? = lock.withLock { heard.insert(key).inserted ? listener : nil }
+            tell?(key)
+        }
+        return english(key)
+    }
+
     /// The English a key stands for, without the note about its meaning.
     static func english(_ key: String) -> String { key.firstIndex(of: "|").map { String(key[..<$0]) } ?? key }
 }
 
 public extension String {
     /// This sentence in the language of the game. Names, and anything else nobody translated, stay as they are.
-    var said: String { Wording.translation(of: self) ?? Wording.lettered(self) ?? Wording.figures(self) ?? Wording.english(self) }
+    var said: String { Wording.translation(of: self) ?? Wording.lettered(self) ?? Wording.figures(self) ?? Wording.missing(self) }
 }
 
 /// Words that somebody says or writes, in the quotation marks of the language.
