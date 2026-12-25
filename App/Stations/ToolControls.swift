@@ -151,6 +151,7 @@ struct ToolControl: View {
     @Environment(Stage.self) private var stage
     var tool: Tool
     var isFlat = false
+    var showsReading = true
 
     private static let moveHelp: String = {
         #if os(tvOS)
@@ -169,7 +170,7 @@ struct ToolControl: View {
         let binding = ToolBinding(stage: stage, tool: tool)
         Group {
             if let spec = binding.spec {
-                Dial(spec: spec, value: binding.value, isFlat: isFlat)
+                Dial(spec: spec, value: binding.value, isFlat: isFlat, showsReading: showsReading)
             } else {
                 switch tool {
                 case .aspect: Choices(options: FrameAspect.allCases.map { ($0, $0.name) }, selection: $stage.setup.camera.aspect)
@@ -216,7 +217,7 @@ struct ToolDesk: View {
     }
 
     @ViewBuilder private var row: some View { if tools.count > 1 { ToolRow(tools: tools, selection: $selection) } }
-    @ViewBuilder private var control: some View { if !selection.hasPanel { ToolControl(tool: selection, isFlat: isFlat).frame(maxWidth: px(640)) } }
+    @ViewBuilder private var control: some View { if !selection.hasPanel { ToolControl(tool: selection, isFlat: isFlat, showsReading: !isFlat || tools.count < 2).frame(maxWidth: px(640)) } }
 }
 
 /// The row of tools.

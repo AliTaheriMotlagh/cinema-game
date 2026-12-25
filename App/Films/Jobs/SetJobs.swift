@@ -279,7 +279,7 @@ struct LightingJob: View {
                     AngleRow(angle: $angle)
                 } else {
                     HStack { ToolRow(tools: tools, selection: $tool); AngleRow(angle: $angle).frame(maxWidth: px(260)) }
-                    if !tool.hasPanel { ToolControl(tool: tool, isFlat: room.isHandheld).frame(maxWidth: px(640)) }
+                    if !tool.hasPanel { ToolControl(tool: tool, isFlat: room.isHandheld, showsReading: !room.isHandheld).frame(maxWidth: px(640)) }
                 }
             }
         } stick: {

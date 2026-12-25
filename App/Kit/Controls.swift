@@ -24,13 +24,15 @@ struct Dial: View {
     @Binding var value: Double
     /// The reading stands beside the ring instead of over it.
     var isFlat = false
+    /// Off where a button beside the ring says the same already. The ring gets the room.
+    var showsReading = true
     @State private var origin: Double?
     @State private var place = 0.0
 
     var body: some View {
         let layout = isFlat ? AnyLayout(HStackLayout(spacing: px(10))) : AnyLayout(VStackLayout(spacing: px(3)))
         layout {
-            reading
+            if showsReading { reading }
             HStack(spacing: px(6)) {
                 if !Device.canPoint { step(-10, "backward.end.fill") }
                 if Device.hasSteps { step(-1, "chevron.left") }

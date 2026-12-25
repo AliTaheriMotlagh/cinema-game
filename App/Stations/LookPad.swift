@@ -210,7 +210,7 @@ struct SetScreen<Overlay: View, Top: View, Leading: View, Trailing: View, Bottom
                     leading
                     VStack(spacing: px(6)) {
                         finder
-                        HStack(alignment: .bottom, spacing: px(8)) { bottom; trailing.environment(\.liesDown, true); shutter }.padding(.trailing, reach)
+                        HStack(alignment: .bottom, spacing: px(8)) { bottom; trailing.environment(\.liesDown, true); shutter }.frame(maxWidth: .infinity, alignment: .trailing).padding(.trailing, reach)
                     }
                 }
                 .padding(.leading, side)

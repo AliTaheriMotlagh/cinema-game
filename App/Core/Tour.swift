@@ -23,6 +23,9 @@ enum Tour {
         await visit(game, "03-role", [.career, .role("dp")])
         await visit(game, "04-brief", [.career, .lesson("op.closeup")], seconds: 3)
         game.skipsBriefs = true
+        // The same lesson again, this time on the set: leave it once, or it stays at its brief.
+        game.path = []
+        try? await Task.sleep(for: .seconds(1))
         for id in isFull ? Curriculum.all.map(\.id) : samples { await visit(game, "lesson-\(id)", [.career, .lesson(id)], seconds: isTimed(id) ? 9 : isPictured(id) ? 6 : 3) }
 
         var film = game.newFilm(.named("inventory"))
