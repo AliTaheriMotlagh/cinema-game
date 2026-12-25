@@ -1,0 +1,13 @@
+diff --git a/Packages/CinemaKit/Tests/StudioCoreTests/OwnFilmTests.swift b/Packages/CinemaKit/Tests/StudioCoreTests/OwnFilmTests.swift
+index 73a35e0..6764406 100644
+--- a/Packages/CinemaKit/Tests/StudioCoreTests/OwnFilmTests.swift
++++ b/Packages/CinemaKit/Tests/StudioCoreTests/OwnFilmTests.swift
+@@ -126,7 +126,7 @@ struct OwnFilmTests {
+         #expect(try camera().whiteBalance < 4000)
+     }
+ 
+-    @Test func `On the set everybody goes by the name they have in the story`() throws {
++    @Test func `On the set everybody goes by the name they have in the story`() {
+         let story = Self.script(), film = FilmProject(story: story) { Self.manifest($0, story.locations ?? []) }
+         #expect(film.names(in: film.scenes[0]) == ["a": "Nour", "b": "Amir"])
+     }
