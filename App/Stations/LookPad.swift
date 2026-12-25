@@ -148,6 +148,7 @@ struct SetScreen<Overlay: View, Top: View, Leading: View, Trailing: View, Bottom
     @ViewBuilder var shutter: Shutter
     @State private var whole = CGRect.zero
     @State private var window = CGRect.zero
+    @State private var id = UUID()
 
     var body: some View {
         ZStack {
@@ -167,7 +168,8 @@ struct SetScreen<Overlay: View, Top: View, Leading: View, Trailing: View, Bottom
             .opacity(isCovered ? 0 : 1)
         }
         .keepsItsSides()
-        .onAppear(perform: place)
+        .onAppear { stage.screen = id; place() }
+        .onDisappear { if stage.screen == id { stage.screen = nil } }
         .onChange(of: stage.isReady) { place() }
     }
 
@@ -233,7 +235,7 @@ struct SetScreen<Overlay: View, Top: View, Leading: View, Trailing: View, Bottom
 
     /// Tells the stage which part of the view the recorded picture may use.
     private func place() {
-        guard whole.width > 1, window.width > 1 else { return }
+        guard whole.width > 1, window.width > 1, stage.screen == id || stage.screen == nil else { return }
         let new = EdgeInsets(top: window.minY - whole.minY, leading: window.minX - whole.minX, bottom: whole.maxY - window.maxY, trailing: whole.maxX - window.maxX)
         if stage.insets != new { stage.insets = new }
     }

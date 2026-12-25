@@ -22,6 +22,8 @@ final class Stage {
     var hidesGear = false
     /// Points kept free round the picture for controls.
     var insets = EdgeInsets()
+    /// The screen the picture stands on. While one screen fades into the next both are laid out, and only the new one has a say.
+    @ObservationIgnored var screen: UUID?
 
     // What the interface reads, refreshed ten times a second
     private(set) var reading: StageReading?
