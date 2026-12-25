@@ -395,6 +395,9 @@ private struct VoiceRow: View {
             }
             Text(note).font(.script(12)).opacity(0.7).fixedSize(horizontal: false, vertical: true)
         }
+        // Whoever writes on, or leaves the page, has stopped speaking.
+        .onChange(of: key) { tape.cut(sound: game.sound) }
+        .onDisappear { tape.cut(sound: game.sound) }
     }
 
     private var note: String {

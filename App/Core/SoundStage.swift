@@ -28,7 +28,7 @@ final class SoundStage {
         guard isShowing != isShow else { return }
         isShowing = isShow
         let session = AVAudioSession.sharedInstance()
-        if isShow { try? session.setCategory(.playback, mode: .moviePlayback) } else { try? session.setCategory(.ambient) }
+        if isShow { try? session.setCategory(.playback, mode: .moviePlayback) } else { try? session.setCategory(.ambient, mode: .default) }
         try? session.setActive(true)
         #endif
     }
@@ -45,7 +45,7 @@ final class SoundStage {
             #if os(iOS)
             try? session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
             #else
-            try? session.setCategory(.playAndRecord)
+            try? session.setCategory(.playAndRecord, mode: .default)
             #endif
             try? session.setActive(true)
         }

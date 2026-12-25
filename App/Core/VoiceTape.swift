@@ -45,6 +45,7 @@ final class VoiceTape {
     }
 
     private static func file(_ key: String) -> URL { folder.appending(path: "\(key).m4a") }
+    private static let fresh = folder.appending(path: "take.m4a")
 
     func has(_ key: String) -> Bool {
         _ = edition
@@ -77,19 +78,28 @@ final class VoiceTape {
         edition += 1
     }
 
+    /// The line that was there before stays until a new one is really on the tape. A slip of the finger is not a line.
+    private func keep(_ key: String) {
+        defer { edition += 1 }
+        guard let new = try? AVAudioFile(forReading: Self.fresh), Double(new.length) > new.processingFormat.sampleRate * 0.3 else { return }
+        try? FileManager.default.removeItem(at: Self.file(key))
+        try? FileManager.default.moveItem(at: Self.fresh, to: Self.file(key))
+        ready[key] = nil
+    }
+
     /// Asks for the microphone the first time, then rolls until somebody stops it. Half a minute is a long line.
     func roll(_ key: String, sound: SoundStage) async {
         #if !os(tvOS)
         guard state != .rolling(key) else { return }
+        cut(sound: sound)
         guard await AVAudioApplication.requestRecordPermission() else { state = .refused; return }
         sound.listens(true)
         try? FileManager.default.createDirectory(at: Self.folder, withIntermediateDirectories: true)
         let settings: [String: Any] = [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: 48000.0, AVNumberOfChannelsKey: 1, AVEncoderBitRateKey: 96000]
-        guard let new = try? AVAudioRecorder(url: Self.file(key), settings: settings) else { sound.listens(false); return }
+        guard let new = try? AVAudioRecorder(url: Self.fresh, settings: settings) else { sound.listens(false); return }
         new.isMeteringEnabled = true
         guard new.record(forDuration: 30) else { sound.listens(false); return }
         recorder = new
-        ready[key] = nil
         state = .rolling(key)
         watch = Task {
             while !Task.isCancelled, new.isRecording {
@@ -105,12 +115,12 @@ final class VoiceTape {
     func cut(sound: SoundStage) {
         #if !os(tvOS)
         watch?.cancel()
-        guard let recorder else { return }
+        guard let recorder, case let .rolling(key) = state else { return }
         recorder.stop()
         self.recorder = nil
         state = .idle
         level = 0
-        edition += 1
+        keep(key)
         sound.listens(false)
         #endif
     }
