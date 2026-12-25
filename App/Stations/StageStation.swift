@@ -10,6 +10,7 @@ struct StageStation: View {
     @Environment(\.room) private var size
     @Environment(Game.self) private var game
     @Environment(Stage.self) private var floor
+    @Environment(\.timeIsUp) private var timeIsUp
     var lesson: Lesson
     var stage: StageLesson
     var isLive: Bool
@@ -59,6 +60,7 @@ struct StageStation: View {
         .disabled(phase != .working || !isLive)
         .onAppear(perform: open)
         .onDisappear { job?.cancel() }
+        .onChange(of: timeIsUp) { if timeIsUp { stopHere() } }
         .onChange(of: isReady) { if isReady, phase == .working, isLive { Haptics.success(); game.sound.play(Foley.cut(), gain: 0.5) } }
         .animation(.easeOut(duration: 0.2), value: tool)
         .animation(.easeOut(duration: 0.2), value: phase)
@@ -152,6 +154,15 @@ struct StageStation: View {
             floor.allowsCamera = canMove
             phase = .working
         }
+    }
+
+    /// The clock has run out: whatever stands now is what gets filmed.
+    private func stopHere() {
+        job?.cancel()
+        let left = results
+        floor.monitor.view = .graded
+        finish(Take(score: Scoring.helped(Scoring.stage(left), helps: helps), notes: Review.stage(stage.goals, left, helps: helps), picture: floor.photograph(floor.setup)))
+        phase = .working
     }
 
     private func take() {

@@ -8,6 +8,7 @@ struct SpotStation: View {
     @Environment(\.room) private var size
     @Environment(Game.self) private var game
     @Environment(Stage.self) private var floor
+    @Environment(\.timeIsUp) private var timeIsUp
     var lesson: Lesson
     var spot: SpotLesson
     var finish: (Take) -> Void
@@ -50,6 +51,7 @@ struct SpotStation: View {
         .animation(.easeOut(duration: 0.2), value: chosen)
         .animation(.easeOut(duration: 0.25), value: round)
         .task(id: round) { await develop() }
+        .onChange(of: timeIsUp) { if timeIsUp { stopHere() } }
     }
 
     // MARK: Pictures
@@ -169,6 +171,12 @@ struct SpotStation: View {
         chosen.insert(i)
         last = i
         if now.options[i].isRight { Haptics.success() } else { Haptics.failure() }
+    }
+
+    /// Whatever has no answer yet counts as if every answer had been tried.
+    private func stopHere() {
+        while tries.count < spot.rounds.count { tries.append(tries.count == round && isAnswered ? chosen.count : spot.rounds[tries.count].options.count) }
+        finish(Take(score: Scoring.spot(tries: tries), notes: Review.spot(spot, tries: tries), picture: nil))
     }
 
     private func advance() {

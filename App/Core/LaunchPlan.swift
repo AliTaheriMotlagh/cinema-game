@@ -8,6 +8,7 @@ import Wording
 ///     -openCareer          the crew list
 ///     -openRole ID         one job
 ///     -openLesson ID       a lesson, and -walkOn to skip its brief
+///     -openShift ROLE      a day in one job
 ///     -openFilms           the list of films
 ///     -openFilm STORY      a new film, with -openJob JOB or -openPremiere to go on from there
 ///     -draftExport         exports small and fast
@@ -20,7 +21,7 @@ import Wording
 /// a Mac a switch in front of another one gets a value: -freshStart YES -openLesson op.closeup.
 struct LaunchPlan {
     var startsFresh = false, opensCareer = false, opensFilms = false, opensPremiere = false, skipsBrief = false, exportsDraft = false, logs = false, tours = false, toursFully = false, toursDays = false
-    var role: String?, lesson: String?, film: String?
+    var role: String?, lesson: String?, shift: String?, film: String?
     var job: FilmProject.Job?
     var language: Language?
 
@@ -40,6 +41,7 @@ struct LaunchPlan {
         logs = tours || arguments.contains("-log")
         role = value("-openRole")
         lesson = value("-openLesson")
+        shift = value("-openShift")
         film = value("-openFilm")
         language = value("-language").flatMap(Language.init)
         job = value("-openJob").flatMap(FilmProject.Job.init)
@@ -48,5 +50,5 @@ struct LaunchPlan {
     /// Prints a line for whoever runs the tests.
     static func log(_ text: @autoclosure () -> String) { if current.logs { FileHandle.standardOutput.write(Data((text() + "\n").utf8)) } }
 
-    var goesSomewhere: Bool { opensCareer || opensFilms || role != nil || lesson != nil || film != nil }
+    var goesSomewhere: Bool { opensCareer || opensFilms || role != nil || lesson != nil || shift != nil || film != nil }
 }

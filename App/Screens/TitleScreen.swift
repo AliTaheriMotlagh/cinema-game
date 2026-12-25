@@ -35,16 +35,25 @@ struct TitleScreen: View {
             LanguagePicker().padding(px(14)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
         }
         .onAppear(perform: open)
+        .onChange(of: game.path.isEmpty) { if !game.path.isEmpty { game.sound.theme(isOn: false) } }
     }
 
     private var menu: some View {
-        HStack(spacing: px(12)) {
+        VStack(alignment: .leading, spacing: px(8)) {
             if let next = game.progress.next {
-                ActionButton(title: game.progress.records.isEmpty ? say("Start learning") : say("Continue: \(next.title)"), symbol: "play.fill") { game.path = [.career, .lesson(next.id)] }.accessibilityIdentifier("continue")
+                Way(symbol: "play.fill", kind: say("Learn"), title: next.title.said, detail: Role.named(next.role).title.said, isFirst: true) { game.path = [.career, .lesson(next.id)] }.accessibilityIdentifier("continue")
             }
-            QuietButton(title: "The crew", symbol: "list.bullet") { game.path = [.career] }.accessibilityIdentifier("career")
-            QuietButton(title: "Make a film", symbol: "film") { game.path = [.films] }.accessibilityIdentifier("films")
-            MonitorButton(symbol: "info.circle", label: "Whose work this stands on") { game.path = [.notices] }.accessibilityIdentifier("notices")
+            let day = game.progress.nextShift
+            Way(symbol: "sun.horizon.fill", kind: say("A day on the job"), title: day.title.said, detail: Role.named(day.role).title.said) { game.path = [.career, .role(day.role), .shift(day.role)] }.accessibilityIdentifier("shift")
+            // Straight back to the film on the desk, if there is one.
+            let film = game.films.first { $0.premiere == nil }
+            Way(symbol: "film", kind: say("Make a film"), title: film?.title.said ?? say("Pick a script"), detail: film.map { say("\($0.done.count) of \(FilmProject.Job.allCases.count) jobs yours") } ?? say("Five to choose from")) { game.path = film.map { [.films, .film($0.id)] } ?? [.films] }.accessibilityIdentifier("films")
+            HStack(spacing: px(10)) {
+                QuietButton(title: "The whole crew", symbol: "list.bullet") { game.path = [.career] }.accessibilityIdentifier("career")
+                MonitorButton(symbol: game.isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill", label: game.isMuted ? "Music on" : "Music off") { game.isMuted.toggle(); game.sound.theme(isOn: !game.isMuted) }.accessibilityIdentifier("music")
+                MonitorButton(symbol: "info.circle", label: "Whose work this stands on") { game.path = [.notices] }.accessibilityIdentifier("notices")
+            }
+            .padding(.top, px(2))
         }
     }
 
@@ -92,7 +101,36 @@ struct TitleScreen: View {
             c.aim(at: Self.heart)
             return (c, false)
         }
-        game.sound.ambience(set: "office", isNight: true, gain: 0.7)
+        game.sound.ambience(set: "office", isNight: true, gain: 0.5)
+        if !game.isMuted, game.guide == nil { game.sound.theme(isOn: true) }
+    }
+}
+
+/// One of the three ways into the studio: what kind of thing it is, what comes next there, and whose job it is.
+private struct Way: View {
+    var symbol: String
+    var kind: String
+    var title: String
+    var detail: String
+    var isFirst = false
+    var action: () -> Void
+
+    var body: some View {
+        Button { action(); Haptics.click() } label: {
+            HStack(spacing: px(13)) {
+                Image(systemName: symbol).font(.symbol(17, .semibold)).frame(width: px(26))
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(kind).font(.label(12)).opacity(0.72)
+                    Text(title).font(.label(18)).lineLimit(1).minimumScaleFactor(0.75)
+                }
+                Spacer(minLength: px(10))
+                Text(detail).font(.label(13)).opacity(0.72).lineLimit(1)
+            }
+            .foregroundStyle(isFirst ? Theme.black : .white).padding(.horizontal, px(15)).frame(height: px(52)).frame(maxWidth: px(430))
+            .background(isFirst ? AnyShapeStyle(.white) : AnyShapeStyle(Theme.key), in: .rect(cornerRadius: px(7)))
+            .overlay(RoundedRectangle(cornerRadius: px(7)).stroke(isFirst ? .clear : Theme.line)).contentShape(.rect)
+        }
+        .buttonStyle(Press()).accessibilityElement(children: .combine)
     }
 }
 

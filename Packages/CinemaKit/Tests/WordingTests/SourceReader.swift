@@ -38,7 +38,7 @@ enum SourceReader {
     /// Code in front of a string that is not for players: identifiers, symbols, files, and what the system translates by itself.
     private static let technical = [
         #"accessibilityIdentifier\($"#, #"[sS]ystemImage(Name)?: $"#, #"systemName: $"#, #"[sS]ymbol: $"#, #"forResource: $"#, #"withExtension: $"#, #"LaunchPlan\.log\($"#, #"reason: $"#, #"pick\(.*$"#,
-        #"String\(format: .*$"#, #"fatalError\($"#, #"appending\(path: $"#, #"hasPrefix\($"#, #"IntentDescription\($"#, #"LocalizedStringResource = $"#, #"DisplayRepresentation = $"#, #"Parameter\(title: $"#,
+        #"String\(format: .*$"#, #"fatalError\($"#, #"appending\(path: $"#, #"hasPrefix\($"#, #"who\.contains\($"#, #"IntentDescription\($"#, #"LocalizedStringResource = $"#, #"DisplayRepresentation = $"#, #"Parameter\(title: $"#,
         #"phrases: .*$"#, #"shortTitle: $"#, #"Summary\($"#, #"setName\($"#, #"environment\[$"#, #"struck: \[$"#, #"forInfoDictionaryKey: $"#, #"CTFontCreateWithName\(\(name \?\? $"#,
     ].map { try! NSRegularExpression(pattern: $0) }
 

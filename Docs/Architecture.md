@@ -14,7 +14,8 @@ CinemaKit      a Swift package with no user interface
   StudioCore   lessons, goals, scoring, film projects, the automatic crew, the critics
   StageEngine  the Metal renderer
   StageModel   what stands on a set: camera, lamps, actors, performances
-  SoundLab     voices, foley, ambience, music, mixing, loudness
+  SoundLab     voices, recorded and made sounds, music, mixing, loudness
+  Wording      every sentence, in English and in Persian
   FilmScience  optics, exposure, colour, composition: pure maths
 ```
 
@@ -47,6 +48,21 @@ what is in the can. `FloorStation` only shows it and acts it out. The tests play
 
 **A road can pass through many jobs.** `DirectorsPath` gives the director twelve chapters whose lessons partly belong to
 other jobs. A lesson passed there is passed everywhere.
+
+**A day on the job is a list of calls.** `Shift` gives every role one day: three `Dilemma`s and one piece of work, which is
+a lesson that something has happened to (`Mishap`). `DayBook` keeps what is left of time, money, crew and film, and scores
+the day against the best and the worst one possible. `FilmCalls` uses the same calls while the player makes a film. The
+tests play every day well, badly and not at all, and prove that every spoilt set can be mended.
+
+**The English sentence is the key.** Source code says things in English. `say("…")` and `.said` look the sentence up in
+`fa.json` when the player reads Persian, blanks included. A word with two meanings carries a note after a bar
+(`"Cut|the command"`). `CompletenessTests` reads the source and fails when a sentence has no Persian, or the dictionary has
+one that nobody says any more. `.reads()` turns a screen round for Persian; `.keepsItsSides()` keeps anything that shows a
+place, a time or a dial the way it is.
+
+**Sounds are recorded where a recording is better.** `SoundKit` reads `Content/sounds` when somebody asks for a sound, and
+makes it by hand when there is no file. `Score` writes notes; `Orchestra` plays them from recorded instruments, and the
+desk brings every piece to the same loudness, so a mix never depends on who played.
 
 **One stage.** There is one `Stage`, one renderer and one sound stage in the app (see `Game`). A screen opens a setup on
 the stage when it appears. Nothing heavy waits behind the screen in front.

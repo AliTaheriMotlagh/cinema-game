@@ -35,7 +35,7 @@ struct RootView: View {
 
     private var isOnSet: Bool {
         switch game.path.last {
-        case .lesson, .job, .premiere: true
+        case .lesson, .shift, .job, .premiere: true
         default: false
         }
     }
@@ -46,9 +46,11 @@ struct RootView: View {
         case .career: CareerScreen()
         case let .role(id): RoleScreen(role: .named(id))
         case let .lesson(id): if let lesson = Lesson.named(id) { LessonScreen(lesson: lesson, isBriefed: game.skipsBriefs) }
+        case let .shift(id): if let shift = Shift.named(id) { ShiftScreen(shift: shift) }
         case .films: FilmsScreen()
         case let .film(id): if game.film(id) != nil { FilmScreen(id: id) }
         case let .job(id, job): if let film = game.film(id) { JobScreen(film: film, job: job) }
+        case let .call(id, job): if game.film(id) != nil { CallScreen(film: id, job: job) }
         case let .premiere(id): if let film = game.film(id) { PremiereScreen(film: film) }
         case .notices: NoticesScreen()
         }
@@ -65,6 +67,8 @@ struct RootView: View {
         game.setName("Ada Reel")
         if let id = plan.lesson, let lesson = Lesson.named(id) {
             game.path = [.career, .role(lesson.role), .lesson(id)]
+        } else if let role = plan.shift {
+            game.path = [.career, .role(role), .shift(role)]
         } else if let role = plan.role {
             game.path = [.career, .role(role)]
         } else if let story = plan.film {

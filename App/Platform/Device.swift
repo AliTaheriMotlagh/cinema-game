@@ -81,6 +81,8 @@ nonisolated func px(_ points: CGFloat) -> CGFloat { points * Device.scale }
 extension EnvironmentValues {
     @Entry var room: CGSize = .init(width: 844, height: 390)
     @Entry var isCovered: Bool = false
+    /// The clock of a working day has run out: hand in what there is.
+    @Entry var timeIsUp: Bool = false
     /// How far the corners of the glass reach past the safe area on either side. The cut-out for the camera sits halfway
     /// up, so what stands in a corner is clear of it.
     @Entry var wings: CGFloat = 0

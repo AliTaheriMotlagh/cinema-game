@@ -71,6 +71,20 @@ import Testing
         }
     }
 
+    @Test("Every mishap of a day on the job spoils the set, and the same work puts it right")
+    func mishaps() throws {
+        let bench = try StageBench(quality: .fine)
+        for shift in Shift.all {
+            for case let .work(work) in shift.beats where !work.mishaps.isEmpty {
+                guard let task = work.task, case let .stage(stage) = task.activity else { Issue.record("\(shift.role) has no set"); continue }
+                let found = try bench.rehearse(stage, solved: false, width: 480)
+                #expect(!found.isWon, "\(shift.role): nothing is wrong with \(work.lesson) after \(work.mishaps)")
+                let mended = try bench.rehearse(stage, solved: true, width: 480)
+                #expect(mended.isWon, "\(shift.role), \(work.lesson): \(mended.results.filter { !$0.result.isMet }.map { "\($0.goal.label) reads \($0.result.reading)" })")
+            }
+        }
+    }
+
     @Test("Timed lessons can be played, and mashing the button does not win")
     func cues() throws {
         let bench = try StageBench()

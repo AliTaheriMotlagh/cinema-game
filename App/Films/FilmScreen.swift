@@ -64,11 +64,44 @@ struct FilmScreen: View {
     private func board(_ film: FilmProject) -> some View {
         VStack(spacing: px(5)) {
             RuleStrip(film: film)
+            if film.premiere == nil, let job = film.ringing { Ringing(film: film, job: job) }
             ForEach(FilmProject.Job.allCases) { job in
                 Strip(film: film, job: job)
             }
+            if !film.decisions.isEmpty { Gauges(book: film.ledger, change: nil).padding(.top, px(8)).frame(maxWidth: .infinity, alignment: .leading) }
         }
         .frame(maxWidth: px(620))
+    }
+}
+
+/// Making a film is mostly answering the telephone.
+private struct Ringing: View {
+    @Environment(Game.self) private var game
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    var film: FilmProject
+    var job: FilmProject.Job
+    @State private var isLoud = false
+
+    var body: some View {
+        Button { game.path.append(.call(film.id, job)) } label: {
+            HStack(spacing: px(14)) {
+                Image(systemName: job.call.channel.symbol).font(.symbol(18)).frame(width: px(28)).rotationEffect(.degrees(isLoud ? 9 : -9))
+                VStack(alignment: .leading, spacing: px(1)) {
+                    Text(say("Somebody needs a decision")).font(.label(13)).opacity(0.8)
+                    Text(job.call.who.said).font(.label(18))
+                }
+                Spacer(minLength: px(8))
+                Image(systemName: "arrow.forward").font(.symbol(15, .semibold))
+            }
+            .foregroundStyle(.white).padding(.horizontal, px(14)).frame(minHeight: px(56)).background(Theme.record, in: .rect(cornerRadius: px(3))).contentShape(.rect)
+        }
+        .buttonStyle(Press()).padding(.bottom, px(6)).accessibilityIdentifier("ringing")
+        .onAppear {
+            game.sound.play(job.call.channel.sound, gain: 0.45)
+            guard !reduceMotion else { return }
+            withAnimation(.easeInOut(duration: 0.09).repeatCount(18, autoreverses: true)) { isLoud = true }
+        }
+        .id(job)
     }
 }
 

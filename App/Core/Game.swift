@@ -12,9 +12,11 @@ enum Route: Hashable {
     case career
     case role(String)
     case lesson(String)
+    case shift(String)
     case films
     case film(UUID)
     case job(UUID, FilmProject.Job)
+    case call(UUID, FilmProject.Job)
     case premiere(UUID)
     case notices
 }
@@ -81,6 +83,11 @@ final class Game {
         return !had && progress.hasEarned(lesson.role)
     }
 
+    func record(_ shift: Shift, score: Int) {
+        progress.record(shift.id, score: score)
+        save()
+    }
+
     func speak(_ language: Language) {
         guard language != self.language else { return }
         // First the words, then the screens that show them.
@@ -88,6 +95,12 @@ final class Game {
         self.language = language
         progress.language = language
         save()
+    }
+
+    /// The game's own tune can be turned off. Films and lessons keep their sound, because sound is half of them.
+    var isMuted: Bool {
+        get { progress.isMuted ?? false }
+        set { progress.isMuted = newValue; save() }
     }
 
     var playerName: String { progress.name.isEmpty ? say("You") : progress.name }

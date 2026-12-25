@@ -26,9 +26,9 @@ jobs:
       HOMEBREW_NO_AUTO_UPDATE: 1
       HOMEBREW_NO_INSTALL_CLEANUP: 1
     steps:
-      # A Mac can take a while to come. By then main has moved on.
+      # A Mac can take a while to come. By then the branch has moved on.
       - uses: actions/checkout@v5
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
       - run: Tools/ci/prepare.sh
       - run: Tools/ci/round.sh

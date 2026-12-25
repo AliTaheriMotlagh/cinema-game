@@ -97,6 +97,7 @@ struct RoleScreen: View {
                                 Text(role.title.said).font(.title(34)).accessibilityAddTraits(.isHeader)
                                 Text(role.pitch.said).font(.script(17)).fixedSize(horizontal: false, vertical: true)
                             }
+                            if let shift = Shift.named(role.id) { DayCard(shift: shift) }
                             if let chapters {
                                 ForEach(Array(chapters.enumerated()), id: \.element.id) { i, chapter in
                                     VStack(alignment: .leading, spacing: px(3)) {
@@ -157,6 +158,28 @@ struct RoleScreen: View {
                 Rectangle().fill(Theme.ink.opacity(0.18)).frame(height: px(1))
             }
         }
+    }
+}
+
+/// The way onto the set: a day in this job, with everything that goes wrong in one.
+private struct DayCard: View {
+    @Environment(Game.self) private var game
+    var shift: Shift
+
+    var body: some View {
+        Button { game.path.append(.shift(shift.role)) } label: {
+            HStack(spacing: px(14)) {
+                Image(systemName: "sun.horizon.fill").font(.symbol(20)).frame(width: px(30)).foregroundStyle(Theme.lamp)
+                VStack(alignment: .leading, spacing: px(2)) {
+                    Text(say("A day on the job")).font(.label(13)).foregroundStyle(.white.opacity(0.75))
+                    Text(shift.title.said).font(.label(19)).foregroundStyle(.white).multilineTextAlignment(.leading)
+                }
+                Spacer(minLength: px(8))
+                if game.progress.attempts(shift.id) > 0 { Stars(count: game.progress.stars(shift.id), size: 14) } else { Image(systemName: "arrow.forward").font(.symbol(15, .semibold)).foregroundStyle(.white) }
+            }
+            .padding(.horizontal, px(16)).frame(minHeight: px(62)).background(Theme.ink, in: .rect(cornerRadius: px(5))).contentShape(.rect)
+        }
+        .buttonStyle(Press()).accessibilityIdentifier("shift.\(shift.role)")
     }
 }
 

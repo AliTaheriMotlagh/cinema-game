@@ -14,10 +14,13 @@ public struct Progress: Codable, Hashable, Sendable {
     public var hasSeenWelcome = false
     /// The language the player picked. Until then the device decides.
     public var language: Language?
+    /// The player likes the first screen quiet.
+    public var isMuted: Bool?
 
     public init() {}
 
     public func best(_ lesson: String) -> Int { records[lesson]?.best ?? 0 }
+    public func attempts(_ lesson: String) -> Int { records[lesson]?.attempts ?? 0 }
     public func stars(_ lesson: String) -> Int { Scoring.stars(best(lesson)) }
     public func isPassed(_ lesson: String) -> Bool { best(lesson) >= Scoring.pass }
 
@@ -46,6 +49,12 @@ public struct Progress: Codable, Hashable, Sendable {
 
     /// The next lesson to take, in career order. Nil when everything is passed.
     public var next: Lesson? { Curriculum.path.first { !isPassed($0.id) } }
+
+    /// The next day on the job: first in the jobs the player has begun to learn, then in career order. When every day is done, the one that went worst.
+    public var nextShift: Shift {
+        let days = Curriculum.path.map(\.role).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }.compactMap(Shift.named)
+        return days.first { !isPassed($0.id) && share(of: $0.role) > 0 } ?? days.first { !isPassed($0.id) } ?? days.min { best($0.id) < best($1.id) }!
+    }
 }
 
 public extension Curriculum {

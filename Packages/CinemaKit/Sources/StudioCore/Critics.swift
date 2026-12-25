@@ -185,7 +185,12 @@ public enum Critics {
         case .internet: 0.6 + colour * 0.8
         case .cinemas: 0.4 + min(soundScore, framing) * 1.2
         }
-        report.audience = min(99, Int(Double(report.score) * 0.7 + reach * 20))
+        // Nobody in the cinema knows what happened behind the camera. Everybody can feel it.
+        let luck = film.decisions.reduce(0) { $0 + $1.effect.sum }
+        if let talk = film.decisions.filter({ $0.later != nil }).max(by: { abs($0.effect.sum) < abs($1.effect.sum) }), let later = talk.later {
+            report.reviews.append(.init(paper: "The Trade Paper", quote: Phrase(later), stars: min(max(stars + (talk.effect.sum > 0 ? 1 : -1), 1), 5)))
+        }
+        report.audience = min(max(Int(Double(report.score) * 0.7 + reach * 20) + min(max(luck / 8, -8), 8), 1), 99)
         report.tickets = Int(pow(Double(max(report.score, 10)) / 100, 2.2) * reach * 48000)
         return report
     }

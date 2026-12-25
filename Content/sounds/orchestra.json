@@ -1,0 +1,1280 @@
+{
+ "violins": {
+  "release": 0.35,
+  "zones": [
+   {
+    "file": "violins/G3-p.flac",
+    "pitch": 55.0,
+    "strength": 0.5502,
+    "start": 0.01,
+    "gain": 5.502,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violins/G3-f.flac",
+    "pitch": 55.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.314,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violins/A3-f.flac",
+    "pitch": 56.99,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.223,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violins/B3-f.flac",
+    "pitch": 59.03,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.176,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violins/D4-p.flac",
+    "pitch": 62.0,
+    "strength": 0.5502,
+    "start": 0.01,
+    "gain": 5.86,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violins/D4-f.flac",
+    "pitch": 61.99,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.139,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violins/Fs4-f.flac",
+    "pitch": 66.03,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.209,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violins/A4-p.flac",
+    "pitch": 69.01,
+    "strength": 0.5502,
+    "start": 0.01,
+    "gain": 5.656,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violins/A4-f.flac",
+    "pitch": 68.98,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.174,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violins/C5-f.flac",
+    "pitch": 72.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.17,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violins/E5-p.flac",
+    "pitch": 76.01,
+    "strength": 0.5502,
+    "start": 0.01,
+    "gain": 5.391,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violins/E5-f.flac",
+    "pitch": 76.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.148,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violins/G5-f.flac",
+    "pitch": 79.01,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.297,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violins/B5-p.flac",
+    "pitch": 83.0,
+    "strength": 0.5502,
+    "start": 0.01,
+    "gain": 6.065,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violins/B5-f.flac",
+    "pitch": 83.01,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.071,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violins/D6-p.flac",
+    "pitch": 85.97,
+    "strength": 0.5502,
+    "start": 0.01,
+    "gain": 5.021,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violins/D6-f.flac",
+    "pitch": 85.95,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.092,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   }
+  ]
+ },
+ "violas": {
+  "release": 0.35,
+  "zones": [
+   {
+    "file": "violas/C3.flac",
+    "pitch": 47.99,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.02,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violas/E3.flac",
+    "pitch": 51.98,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.019,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violas/G3.flac",
+    "pitch": 54.98,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.788,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violas/B3.flac",
+    "pitch": 59.01,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.962,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violas/D4.flac",
+    "pitch": 62.01,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.956,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violas/F4.flac",
+    "pitch": 64.98,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.893,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violas/A4.flac",
+    "pitch": 69.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.836,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violas/C5.flac",
+    "pitch": 72.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.872,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violas/E5.flac",
+    "pitch": 76.03,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.876,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violas/G5.flac",
+    "pitch": 78.98,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.798,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "violas/B5.flac",
+    "pitch": 82.97,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.872,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   }
+  ]
+ },
+ "celli": {
+  "release": 0.4,
+  "zones": [
+   {
+    "file": "celli/C2.flac",
+    "pitch": 36.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.185,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "celli/E2.flac",
+    "pitch": 40.03,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.047,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "celli/G2.flac",
+    "pitch": 43.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.135,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "celli/B2.flac",
+    "pitch": 47.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.032,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "celli/D3.flac",
+    "pitch": 50.02,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.997,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "celli/F3.flac",
+    "pitch": 52.96,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.006,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "celli/A3.flac",
+    "pitch": 57.03,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.003,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "celli/C4.flac",
+    "pitch": 60.01,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.013,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "celli/E4.flac",
+    "pitch": 64.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.028,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "celli/G4.flac",
+    "pitch": 66.99,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.858,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "celli/B4.flac",
+    "pitch": 70.98,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.926,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   }
+  ]
+ },
+ "basses": {
+  "release": 0.4,
+  "zones": [
+   {
+    "file": "basses/E1.flac",
+    "pitch": 28.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.115,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "basses/G1.flac",
+    "pitch": 31.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.979,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "basses/As1.flac",
+    "pitch": 34.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.194,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "basses/D2.flac",
+    "pitch": 38.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.533,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "basses/Fs2.flac",
+    "pitch": 42.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.278,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "basses/A2.flac",
+    "pitch": 45.01,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.372,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "basses/Cs3.flac",
+    "pitch": 49.01,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.091,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "basses/E3.flac",
+    "pitch": 52.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.019,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "basses/Gs3.flac",
+    "pitch": 56.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.022,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "basses/B3.flac",
+    "pitch": 59.02,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.005,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   }
+  ]
+ },
+ "celliPizz": {
+  "release": 0.15,
+  "zones": [
+   {
+    "file": "celliPizz/C2.flac",
+    "pitch": 35.97,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 2.687
+   },
+   {
+    "file": "celliPizz/E2.flac",
+    "pitch": 39.98,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 2.984
+   },
+   {
+    "file": "celliPizz/G2.flac",
+    "pitch": 42.98,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 2.476
+   },
+   {
+    "file": "celliPizz/B2.flac",
+    "pitch": 47.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 2.535
+   },
+   {
+    "file": "celliPizz/D3.flac",
+    "pitch": 50.03,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 2.67
+   },
+   {
+    "file": "celliPizz/F3.flac",
+    "pitch": 53.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 2.376
+   },
+   {
+    "file": "celliPizz/A3.flac",
+    "pitch": 56.99,
+    "strength": 1,
+    "start": 0.003,
+    "gain": 1.748
+   },
+   {
+    "file": "celliPizz/C4.flac",
+    "pitch": 59.98,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 2.257
+   },
+   {
+    "file": "celliPizz/E4.flac",
+    "pitch": 63.99,
+    "strength": 1,
+    "start": 0.002,
+    "gain": 2.216
+   },
+   {
+    "file": "celliPizz/G4.flac",
+    "pitch": 66.99,
+    "strength": 1,
+    "start": 0.004,
+    "gain": 2.097
+   },
+   {
+    "file": "celliPizz/B4.flac",
+    "pitch": 70.98,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.637
+   },
+   {
+    "file": "celliPizz/D5.flac",
+    "pitch": 74.0,
+    "strength": 1,
+    "start": 0.004,
+    "gain": 1.921
+   },
+   {
+    "file": "celliPizz/F5.flac",
+    "pitch": 77.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.722
+   }
+  ]
+ },
+ "harp": {
+  "release": 0.3,
+  "zones": [
+   {
+    "file": "harp/E1.flac",
+    "pitch": 28.12,
+    "strength": 1,
+    "start": 0.011,
+    "gain": 1.333
+   },
+   {
+    "file": "harp/B1.flac",
+    "pitch": 35.14,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.189
+   },
+   {
+    "file": "harp/F2.flac",
+    "pitch": 41.07,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.392
+   },
+   {
+    "file": "harp/C3.flac",
+    "pitch": 48.02,
+    "strength": 1,
+    "start": 0,
+    "gain": 1.544
+   },
+   {
+    "file": "harp/G3.flac",
+    "pitch": 55.07,
+    "strength": 1,
+    "start": 0.013,
+    "gain": 1.357
+   },
+   {
+    "file": "harp/D4.flac",
+    "pitch": 62.12,
+    "strength": 1,
+    "start": 0.013,
+    "gain": 1.863
+   },
+   {
+    "file": "harp/A4.flac",
+    "pitch": 69.1,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 2.487
+   },
+   {
+    "file": "harp/E5.flac",
+    "pitch": 76.11,
+    "strength": 1,
+    "start": 0.012,
+    "gain": 1.753
+   },
+   {
+    "file": "harp/B5.flac",
+    "pitch": 83.08,
+    "strength": 1,
+    "start": 0.011,
+    "gain": 1.879
+   },
+   {
+    "file": "harp/F6.flac",
+    "pitch": 89.05,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 2.245
+   },
+   {
+    "file": "harp/B6.flac",
+    "pitch": 95.08,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 2.975
+   },
+   {
+    "file": "harp/F7.flac",
+    "pitch": 101.27,
+    "strength": 1,
+    "start": 0.012,
+    "gain": 3.467
+   }
+  ]
+ },
+ "flute": {
+  "release": 0.2,
+  "zones": [
+   {
+    "file": "flute/C4.flac",
+    "pitch": 60.01,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.08,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "flute/E4.flac",
+    "pitch": 64.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.917,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "flute/A4.flac",
+    "pitch": 69.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.149,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "flute/C5.flac",
+    "pitch": 72.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.043,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "flute/E5.flac",
+    "pitch": 76.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.941,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "flute/A5.flac",
+    "pitch": 81.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.912,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "flute/C6.flac",
+    "pitch": 84.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.012,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "flute/E6.flac",
+    "pitch": 88.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.904,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "flute/A6.flac",
+    "pitch": 92.99,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.222,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   }
+  ]
+ },
+ "clarinet": {
+  "release": 0.2,
+  "zones": [
+   {
+    "file": "clarinet/D3.flac",
+    "pitch": 49.98,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.293,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "clarinet/F3.flac",
+    "pitch": 52.99,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.057,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "clarinet/As3.flac",
+    "pitch": 57.99,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.982,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "clarinet/D4.flac",
+    "pitch": 61.99,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.148,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "clarinet/F4.flac",
+    "pitch": 64.95,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.076,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "clarinet/As4.flac",
+    "pitch": 69.98,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.011,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "clarinet/D5.flac",
+    "pitch": 73.98,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.026,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "clarinet/F5.flac",
+    "pitch": 76.97,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.133,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "clarinet/As5.flac",
+    "pitch": 81.97,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.897,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "clarinet/D6.flac",
+    "pitch": 85.94,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.92,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "clarinet/F6.flac",
+    "pitch": 88.99,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.057,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   }
+  ]
+ },
+ "horn": {
+  "release": 0.3,
+  "zones": [
+   {
+    "file": "horn/A1.flac",
+    "pitch": 33.1,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.018,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "horn/C2.flac",
+    "pitch": 36.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.019,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "horn/Ds2.flac",
+    "pitch": 38.99,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.058,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "horn/G2.flac",
+    "pitch": 42.96,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.779,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "horn/As2.flac",
+    "pitch": 45.99,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.864,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "horn/D3.flac",
+    "pitch": 50.04,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.137,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "horn/F3.flac",
+    "pitch": 53.02,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.869,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "horn/A3.flac",
+    "pitch": 57.0,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 1.071,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "horn/C4.flac",
+    "pitch": 60.02,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.972,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "horn/D5.flac",
+    "pitch": 73.95,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.98,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   },
+   {
+    "file": "horn/F5.flac",
+    "pitch": 76.99,
+    "strength": 1,
+    "start": 0.01,
+    "gain": 0.996,
+    "loop": [
+     1.26,
+     2.86
+    ]
+   }
+  ]
+ },
+ "timpani": {
+  "release": 0.4,
+  "zones": [
+   {
+    "file": "timpani/F2.flac",
+    "pitch": 40.54,
+    "strength": 1,
+    "start": 0,
+    "gain": 2.325
+   },
+   {
+    "file": "timpani/B2.flac",
+    "pitch": 47.16,
+    "strength": 1,
+    "start": 0,
+    "gain": 3.558
+   },
+   {
+    "file": "timpani/Cs3.flac",
+    "pitch": 48.51,
+    "strength": 1,
+    "start": 0,
+    "gain": 2.436
+   },
+   {
+    "file": "timpani/E3.flac",
+    "pitch": 51.56,
+    "strength": 1,
+    "start": 0,
+    "gain": 2.517
+   },
+   {
+    "file": "timpani/G3.flac",
+    "pitch": 55.44,
+    "strength": 1,
+    "start": 0,
+    "gain": 2.448
+   }
+  ]
+ },
+ "piano": {
+  "release": 0.35,
+  "zones": [
+   {
+    "file": "piano/25.flac",
+    "pitch": 25,
+    "strength": 1,
+    "start": 0,
+    "gain": 0.489
+   },
+   {
+    "file": "piano/29.flac",
+    "pitch": 29,
+    "strength": 1,
+    "start": 0,
+    "gain": 0.5
+   },
+   {
+    "file": "piano/33.flac",
+    "pitch": 33,
+    "strength": 1,
+    "start": 0,
+    "gain": 0.389
+   },
+   {
+    "file": "piano/37.flac",
+    "pitch": 37,
+    "strength": 1,
+    "start": 0,
+    "gain": 0.662
+   },
+   {
+    "file": "piano/41.flac",
+    "pitch": 41,
+    "strength": 1,
+    "start": 0,
+    "gain": 0.641
+   },
+   {
+    "file": "piano/45.flac",
+    "pitch": 45,
+    "strength": 1,
+    "start": 0,
+    "gain": 0.508
+   },
+   {
+    "file": "piano/49.flac",
+    "pitch": 49,
+    "strength": 1,
+    "start": 0,
+    "gain": 0.609
+   },
+   {
+    "file": "piano/53.flac",
+    "pitch": 53,
+    "strength": 1,
+    "start": 0,
+    "gain": 0.599
+   },
+   {
+    "file": "piano/57.flac",
+    "pitch": 57,
+    "strength": 1,
+    "start": 0,
+    "gain": 1.121
+   },
+   {
+    "file": "piano/61.flac",
+    "pitch": 61,
+    "strength": 1,
+    "start": 0,
+    "gain": 0.571
+   },
+   {
+    "file": "piano/65.flac",
+    "pitch": 65,
+    "strength": 1,
+    "start": 0,
+    "gain": 0.559
+   },
+   {
+    "file": "piano/69.flac",
+    "pitch": 69,
+    "strength": 1,
+    "start": 0,
+    "gain": 0.512
+   },
+   {
+    "file": "piano/73.flac",
+    "pitch": 73,
+    "strength": 1,
+    "start": 0,
+    "gain": 0.72
+   },
+   {
+    "file": "piano/77.flac",
+    "pitch": 77,
+    "strength": 1,
+    "start": 0,
+    "gain": 1.203
+   },
+   {
+    "file": "piano/81.flac",
+    "pitch": 81,
+    "strength": 1,
+    "start": 0,
+    "gain": 1.152
+   },
+   {
+    "file": "piano/85.flac",
+    "pitch": 85,
+    "strength": 1,
+    "start": 0,
+    "gain": 1.516
+   },
+   {
+    "file": "piano/89.flac",
+    "pitch": 89,
+    "strength": 1,
+    "start": 0,
+    "gain": 0.661
+   },
+   {
+    "file": "piano/93.flac",
+    "pitch": 93,
+    "strength": 1,
+    "start": 0,
+    "gain": 1.164
+   },
+   {
+    "file": "piano/97.flac",
+    "pitch": 97,
+    "strength": 1,
+    "start": 0,
+    "gain": 1.388
+   }
+  ]
+ }
+}

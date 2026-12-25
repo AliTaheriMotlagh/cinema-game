@@ -169,6 +169,8 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
     public var premiere: FilmReport?
     /// Film time of the frame on the poster. Nil until somebody chooses one.
     public var posterTime: Double?
+    /// What the player said when the telephone rang, by job. Films from before the telephone have none.
+    public var answers: [String: Int]?
 
     public enum Campaign: String, Codable, CaseIterable, Sendable {
         case festival, internet, cinemas

@@ -1,13 +1,15 @@
 import AVFoundation
 import SoundLab
 
-/// Plays sounds made by SoundLab.
+/// Plays the sounds SoundLab makes or reads.
 final class SoundStage {
+    private let kit = SoundKit.shared
     private let engine = AVAudioEngine()
     private var spots: [AVAudioPlayerNode] = []
     private var next = 0
     private let bed = AVAudioPlayerNode()
     private let programme = AVAudioPlayerNode()
+    private let band = AVAudioPlayerNode()
     private var stems: [AVAudioPlayerNode] = []
     private let format = AVAudioFormat(standardFormatWithSampleRate: Audio.rate, channels: 2)!
     private var beds: [String: AVAudioPCMBuffer] = [:]
@@ -16,16 +18,27 @@ final class SoundStage {
     private var lastHeard = 0.0
     private var isPrepared = false
     private var bedTask: Task<Void, Never>?
+    private var bandTask: Task<Void, Never>?
+    private var isShowing: Bool?
 
-    private func prepare() -> Bool {
+    /// A film or a mix is heard whatever the switch on the side of the phone says, as in any player.
+    /// The music and the room behind a menu are only manners: they keep quiet when the phone is, and leave other people's music alone.
+    private func behave(isShow: Bool) {
+        #if !os(macOS)
+        guard isShowing != isShow else { return }
+        isShowing = isShow
+        let session = AVAudioSession.sharedInstance()
+        if isShow { try? session.setCategory(.playback, mode: .moviePlayback) } else { try? session.setCategory(.ambient) }
+        try? session.setActive(true)
+        #endif
+    }
+
+    private func prepare(isShow: Bool? = nil) -> Bool {
+        behave(isShow: isShow ?? isShowing ?? false)
         if !isPrepared {
-            #if !os(macOS)
-            try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
-            try? AVAudioSession.sharedInstance().setActive(true)
-            #endif
             spots = (0 ..< 8).map { _ in AVAudioPlayerNode() }
             stems = (0 ..< 4).map { _ in AVAudioPlayerNode() }
-            for node in spots + stems + [bed, programme] {
+            for node in spots + stems + [bed, programme, band] {
                 engine.attach(node)
                 engine.connect(node, to: engine.mainMixerNode, format: format)
             }
@@ -58,6 +71,38 @@ final class SoundStage {
         node.play()
     }
 
+    func play(_ effect: SoundKit.Effect, gain: Float = 1) { play(kit.effect(effect), gain: gain) }
+
+    /// The game's own tune, once, behind the first screen. Turned off, it takes its time to leave.
+    func theme(isOn: Bool) {
+        bandTask?.cancel()
+        bandTask = Task {
+            if isOn {
+                #if !os(macOS)
+                guard !AVAudioSession.sharedInstance().secondaryAudioShouldBeSilencedHint else { return }
+                #endif
+                guard !band.isPlaying else { band.volume = Self.bandLevel; return }
+                let kit = kit
+                let audio = await Task.detached(priority: .utility) { kit.theme() }.value
+                guard !Task.isCancelled, prepare(isShow: false), let whole = buffer(audio) else { return }
+                band.stop()
+                band.volume = Self.bandLevel
+                band.scheduleBuffer(whole)
+                band.play()
+            } else {
+                guard isPrepared, band.isPlaying else { return }
+                for step in stride(from: 1.0, to: 0, by: -0.05) {
+                    band.volume = Self.bandLevel * Float(step * step)
+                    try? await Task.sleep(for: .milliseconds(60))
+                    guard !Task.isCancelled else { return }
+                }
+                band.stop()
+            }
+        }
+    }
+
+    private static let bandLevel: Float = 0.75
+
     /// The sound of a place, looping quietly.
     func ambience(set: String?, isNight: Bool = false, gain: Float = 0.8) {
         bedTask?.cancel()
@@ -68,7 +113,7 @@ final class SoundStage {
         let key = "\(set)\(isNight)"
         bedTask = Task {
             if beds[key] == nil {
-                let audio = await Task.detached(priority: .utility) { Ambience.bed(set: set, isNight: isNight, seconds: 14) }.value
+                let audio = await Task.detached(priority: .utility) { [kit] in kit.bed(set: set, isNight: isNight) }.value
                 beds = [key: buffer(audio)].compactMapValues { $0 }
             }
             guard !Task.isCancelled, let b = beds[key], prepare() else { return }
@@ -87,7 +132,7 @@ final class SoundStage {
 
     func start(_ audio: Audio, from time: Double = 0) {
         stopProgramme()
-        guard prepare(), let whole = buffer(audio) else { return }
+        guard prepare(isShow: true), let whole = buffer(audio) else { return }
         programmeStart = time
         playing = audio
         lastHeard = time
@@ -128,7 +173,7 @@ final class SoundStage {
     // MARK: Live mixing: four looping stems with faders
 
     func loop(_ audios: [Audio]) {
-        guard prepare() else { return }
+        guard prepare(isShow: true) else { return }
         stopStems()
         for (node, audio) in zip(stems, audios) {
             guard let b = buffer(audio) else { continue }
@@ -142,8 +187,9 @@ final class SoundStage {
 
     func silence() {
         bedTask?.cancel()
+        bandTask?.cancel()
         playing = nil
         guard isPrepared else { return }
-        ([bed, programme] + stems + spots).forEach { $0.stop() }
+        ([bed, programme, band] + stems + spots).forEach { $0.stop() }
     }
 }

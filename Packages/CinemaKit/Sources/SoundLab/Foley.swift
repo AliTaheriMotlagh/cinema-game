@@ -134,6 +134,30 @@ public enum Foley {
         Audio(mono: sum([(burst(0.7, attack: 0.2, decay: 0.2, seed: 4, filter: .bandPass(240, q: 0.8), gain: 0.9), 0), (ring(0.2, [(330, 0.03, 0.05)]), 0.3)]))
     }
 
+    /// Water leaving the way of a shoe.
+    static func splash(seed: UInt64) -> Audio {
+        Audio(mono: burst(0.28, attack: 0.008, decay: 0.05, seed: seed, filter: .bandPass(4300, q: 0.9), gain: 0.16))
+    }
+
+    /// Stand-ins for the recorded effects.
+    static func made(_ effect: SoundKit.Effect) -> Audio {
+        switch effect {
+        case .telephone:
+            let bell = ring(1.6, [(1330, 0.5, 0.22), (1660, 0.45, 0.2), (2710, 0.2, 0.08)])
+            return Audio(mono: sum((0 ..< 14).map { (bell.map { $0 * 0.16 }, Double($0) * 0.05) }))
+        case .thunder: return Audio(mono: burst(3, attack: 0.03, decay: 0.8, seed: 61, filter: .lowPass(180), gain: 2))
+        case .shutter: return shutter()
+        case .plane: return plane()
+        case .fire: return Audio(mono: burst(2, attack: 0.3, decay: 0.9, seed: 62, filter: .bandPass(900, q: 0.4), gain: 0.3))
+        case .applause: return Audio(mono: burst(2.6, attack: 0.3, decay: 0.9, seed: 63, filter: .bandPass(1900, q: 0.4), gain: 0.4))
+        case .radio: return Audio(mono: burst(0.25, attack: 0.01, decay: 0.2, seed: 64, filter: .bandPass(2100, q: 0.8), gain: 0.2))
+        case .page1, .page2, .page3, .page4, .page5, .letter, .splice: return Audio(mono: burst(0.3, attack: 0.05, decay: 0.07, seed: 65, filter: .bandPass(3400, q: 0.5), gain: 0.25))
+        case .generator, .fridge: return Audio(mono: ring(2, [(50, 1.2, 0.2), (100, 1.2, 0.1)]))
+        case .stamp, .door, .powercut, .creak: return thump()
+        case .tick, .switch, .register: return cut()
+        }
+    }
+
     public static func thump() -> Audio { Audio(mono: ring(0.5, [(52, 0.12, 0.8), (88, 0.07, 0.35)])) }
 
     public static func named(_ name: String, surface: Surface = .wood, seed: UInt64 = 1) -> Audio {
@@ -236,7 +260,7 @@ public enum Ambience {
         return out
     }
 
-    private static func tick(_ isTick: Bool) -> Audio {
+    static func tick(_ isTick: Bool) -> Audio {
         let f = isTick ? 2300.0 : 1850
         let samples = (0 ..< Int(0.05 * Audio.rate)).map { i -> Float in
             let t = Double(i) / Audio.rate, turn: Double = 2 * .pi * f * t

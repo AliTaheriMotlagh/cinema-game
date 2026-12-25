@@ -165,6 +165,59 @@ final class RollCreditsUITests: XCTestCase {
         }
     }
 
+    /// A day in one job: three decisions, one piece of work, and what came of it.
+    func testDayOnTheJob() throws {
+        let shift = try XCTUnwrap(Shift.named("writer"))
+        launch("-openShift", shift.role)
+        tap("startShift", timeout: 60)
+        for beat in shift.beats {
+            switch beat {
+            case let .call(dilemma):
+                XCTAssertTrue(element("call").waitForExistence(timeout: 20), "Nobody called")
+                keep("A call")
+                let sums = dilemma.choices.map(\.effect.sum)
+                tap("choice.\(sums.firstIndex(of: sums.max() ?? 0) ?? 0)")
+            case let .work(work):
+                // A writer's work: which line hides the most?
+                guard case let .spot(spot)? = work.task?.activity else { return XCTFail("The work is no question") }
+                for round in spot.rounds {
+                    tap("option.\(round.options.firstIndex(where: \.isRight) ?? 0)")
+                    tap("advance")
+                }
+            }
+            tap("goOn")
+        }
+        XCTAssertTrue(element("wrap").waitForExistence(timeout: 20), "The day never ended")
+        let points = Int(element("shiftScore").label.split { !$0.isNumber }.first ?? "0") ?? 0
+        XCTAssertGreaterThanOrEqual(points, 85, "A good day scored \(element("shiftScore").label)")
+        keep("The wrap")
+        tap("leave")
+        XCTAssertTrue(element("shift.writer").waitForExistence(timeout: 10), "The day does not lead back to the job")
+    }
+
+    /// The whole game turns round for Persian, and back.
+    func testBothLanguages() {
+        launch("-language", "en")
+        XCTAssertTrue(element("name").waitForExistence(timeout: 40))
+        let english = element("language.en").frame, persian = element("language.fa")
+        XCTAssertTrue(app.staticTexts["Roll Credits"].exists)
+        persian.tap()
+        XCTAssertTrue(app.staticTexts["تیتراژ"].waitForExistence(timeout: 10), "The title stays English")
+        keep("Persian")
+        let name = element("name")
+        name.tap()
+        name.typeText("Ada\n")
+        XCTAssertTrue(element("start").waitForExistence(timeout: 20), "The first lesson did not open")
+        // The way out stands where reading begins.
+        XCTAssertGreaterThan(element("back").frame.midX, app.windows.firstMatch.frame.midX, "Nothing was turned round")
+        keep("A Persian lesson")
+        tap("back")
+        tap("back")
+        tap("language.en")
+        XCTAssertTrue(app.staticTexts["Roll Credits"].waitForExistence(timeout: 10), "There is no way back to English")
+        XCTAssertEqual(element("language.en").frame.width, english.width, accuracy: 2)
+    }
+
     /// Recasts a film, leaves the rest to the company, and sits through the premiere.
     func testFilmBuilderToPremiere() {
         launch("-openFilm", "inventory", "-draftExport")
@@ -177,6 +230,15 @@ final class RollCreditsUITests: XCTestCase {
         XCTAssertTrue(element("job.casting").waitForExistence(timeout: 10))
         XCTAssertTrue(element("job.casting").label.contains("done by you"), element("job.casting").label)
         XCTAssertTrue(element("job.casting").label.contains("Ruth Amsel"), element("job.casting").label)
+
+        // Whoever makes a film is telephoned.
+        tap("ringing")
+        XCTAssertTrue(element("call").waitForExistence(timeout: 10), "Nobody was on the telephone")
+        tap("choice.0")
+        keep("The telephone")
+        tap("goOn")
+        XCTAssertTrue(element("premiere").waitForExistence(timeout: 10))
+        XCTAssertFalse(element("ringing").exists, "It rings twice for the same thing")
 
         tap("premiere")
         let screen = element("screen")

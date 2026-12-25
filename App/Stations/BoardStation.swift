@@ -6,6 +6,7 @@ import Wording
 struct BoardStation: View {
     @Environment(\.room) private var size
     @Environment(Game.self) private var game
+    @Environment(\.timeIsUp) private var timeIsUp
     var lesson: Lesson
     var board: BoardLesson
     var finish: (Take) -> Void
@@ -49,7 +50,10 @@ struct BoardStation: View {
         }
         .coordinateSpace(.named(Self.space))
         .animation(.snappy(duration: 0.22), value: placed)
+        .onChange(of: timeIsUp) { if timeIsUp { hand(Scoring.board(board, placed)) } }
     }
+
+    private func hand(_ score: Int) { finish(Take(score: Scoring.helped(score, helps: max(0, checks - 1) + helps), notes: Review.board(board, placed, checks: max(checks, 1), helps: helps), picture: nil)) }
 
     private var cardHeight: CGFloat {
         let most = isTight ? size.height - px(118) : (size.height - px(190)) * (isTall ? 0.5 : 1)
@@ -196,7 +200,7 @@ struct BoardStation: View {
         let result = board.demands.map { board.isMet($0, by: placed) }
         checked = result
         if result.allSatisfy(\.self) {
-            finish(Take(score: Scoring.helped(100, helps: checks - 1 + helps), notes: Review.board(board, placed, checks: checks, helps: helps), picture: nil))
+            hand(100)
         } else {
             refusals += 1
             Haptics.failure()

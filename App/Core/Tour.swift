@@ -28,6 +28,14 @@ enum Tour {
         try? await Task.sleep(for: .seconds(1))
         for id in isFull ? Curriculum.all.map(\.id) : samples { await visit(game, "lesson-\(id)", [.career, .lesson(id)], seconds: isTimed(id) ? 9 : isPictured(id) ? 6 : 3) }
 
+        for role in isFull ? Shift.all.map(\.role) : ["gaffer", "producer"] {
+            var isOver = false
+            game.guide = { await stop("day-\(role)-\($0)", seconds: 0.8); isOver = $0 == "wrap" }
+            game.path = [.career, .role(role), .shift(role)]
+            await until(300) { isOver }
+            game.guide = nil
+        }
+
         var film = game.newFilm(.named("inventory"))
         let id = film.id
         film.obey(.oneLens)

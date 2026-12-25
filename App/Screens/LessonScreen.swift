@@ -10,6 +10,25 @@ struct Take {
     var picture: CGImage?
 }
 
+/// The place where one kind of work is done.
+struct StationView: View {
+    var lesson: Lesson
+    var isLive: Bool
+    var finish: (Take) -> Void
+
+    var body: some View {
+        switch lesson.activity {
+        case let .stage(l): StageStation(lesson: lesson, stage: l, isLive: isLive, finish: finish)
+        case let .cue(l): CueStation(lesson: lesson, cue: l, isLive: isLive, finish: finish)
+        case let .follow(l): FollowStation(lesson: lesson, follow: l, isLive: isLive, finish: finish)
+        case let .board(l): BoardStation(lesson: lesson, board: l, finish: finish)
+        case let .mix(l): MixStation(lesson: lesson, mix: l, isLive: isLive, finish: finish)
+        case let .spot(l): SpotStation(lesson: lesson, spot: l, finish: finish)
+        case let .floor(l): FloorStation(lesson: lesson, plan: l, isLive: isLive, finish: finish)
+        }
+    }
+}
+
 /// Brief, work, check the gate.
 struct LessonScreen: View {
     @Environment(Game.self) private var game
@@ -31,31 +50,20 @@ struct LessonScreen: View {
             Theme.black.ignoresSafeArea()
             let isCovered = !isBriefed || take != nil
             // A remote does not care what lies on top. It has to be told that the station is out of reach.
-            station.id(round).allowsHitTesting(!isCovered).disabled(isCovered && !Device.canPoint).accessibilityHidden(isCovered).environment(\.isCovered, isCovered)
+            StationView(lesson: lesson, isLive: isBriefed && take == nil, finish: finish).id(round).allowsHitTesting(!isCovered).disabled(isCovered && !Device.canPoint).accessibilityHidden(isCovered).environment(\.isCovered, isCovered)
             if !isBriefed { brief.transition(.opacity) }
             if let take { gate(take).transition(.opacity) }
         }
         .animation(.easeOut(duration: 0.3), value: isBriefed)
         .animation(.easeOut(duration: 0.3), value: take == nil)
+        .onAppear { if !isBriefed { game.sound.play(.page(lesson.title.count), gain: 0.4) } }
         .onDisappear { game.sound.silence() }
-    }
-
-    @ViewBuilder private var station: some View {
-        switch lesson.activity {
-        case let .stage(l): StageStation(lesson: lesson, stage: l, isLive: isBriefed && take == nil, finish: finish)
-        case let .cue(l): CueStation(lesson: lesson, cue: l, isLive: isBriefed && take == nil, finish: finish)
-        case let .follow(l): FollowStation(lesson: lesson, follow: l, isLive: isBriefed && take == nil, finish: finish)
-        case let .board(l): BoardStation(lesson: lesson, board: l, finish: finish)
-        case let .mix(l): MixStation(lesson: lesson, mix: l, isLive: isBriefed && take == nil, finish: finish)
-        case let .spot(l): SpotStation(lesson: lesson, spot: l, finish: finish)
-        case let .floor(l): FloorStation(lesson: lesson, plan: l, isLive: isBriefed && take == nil, finish: finish)
-        }
     }
 
     private func finish(_ take: Take) {
         hasEarnedCredit = game.finish(lesson, score: take.score)
         self.take = take
-        if take.score >= Scoring.pass { Haptics.success() } else { Haptics.failure() }
+        if take.score >= Scoring.pass { Haptics.success(); game.sound.play(.stamp, gain: 0.6) } else { Haptics.failure() }
     }
 
     private var role: Role { .named(lesson.role) }
@@ -120,14 +128,7 @@ struct LessonScreen: View {
                         Text(numeral(take.score)).font(.gear(64)).foregroundStyle(isPassed ? .white : Theme.record).accessibilityLabel(say("Score \(take.score) of 100")).accessibilityIdentifier("score")
                     }
                     if let picture = take.picture { Image(decorative: picture, scale: 1).resizable().scaledToFit().frame(maxHeight: px(170)).frame(maxWidth: .infinity) }
-                    VStack(alignment: .leading, spacing: px(8)) {
-                        ForEach(Array(take.notes.enumerated()), id: \.offset) { _, note in
-                            HStack(alignment: .firstTextBaseline, spacing: px(10)) {
-                                Image(systemName: note.isGood ? "checkmark" : "xmark").font(.symbol(13, .bold)).foregroundStyle(note.isGood ? Theme.good : Theme.record)
-                                Text(note.text).font(.label(16)).fixedSize(horizontal: false, vertical: true)
-                            }
-                        }
-                    }
+                    Notes(notes: take.notes)
                     if hasEarnedCredit {
                         VStack(alignment: .leading, spacing: px(4)) {
                             Text(say("New credit")).font(.label(14)).foregroundStyle(Theme.dim)

@@ -8,6 +8,7 @@ import Wording
 struct MixStation: View {
     @Environment(\.room) private var size
     @Environment(Game.self) private var game
+    @Environment(\.timeIsUp) private var timeIsUp
     var lesson: Lesson
     var mix: MixLesson
     var isLive: Bool
@@ -38,7 +39,7 @@ struct MixStation: View {
                 Spacer(minLength: px(6))
                 MonitorButton(symbol: "lightbulb", label: say("Show me. Costs \(Scoring.helpCost) points"), isOn: isShowing, action: show).accessibilityIdentifier("showMe").comesLast()
                 ActionButton(title: met == readings.count ? say("Print it") : say("\(met) of \(readings.count) in the window"), symbol: "record.circle", tint: met == readings.count ? .white : .white.opacity(0.55)) {
-                    finish(Take(score: Scoring.helped(Scoring.mix(readings), helps: helps), notes: Review.mix(readings, helps: helps), picture: nil))
+                    hand()
                 }
                 .accessibilityIdentifier("print")
             }
@@ -64,7 +65,10 @@ struct MixStation: View {
         .onChange(of: values) { adjust() }
         .onChange(of: met) { old, new in if new > old, isLive { Haptics.success() } }
         .onDisappear(perform: hush)
+        .onChange(of: timeIsUp) { if timeIsUp { hand() } }
     }
+
+    private func hand() { finish(Take(score: Scoring.helped(Scoring.mix(readings), helps: helps), notes: Review.mix(readings, helps: helps), picture: nil)) }
 
     private func show() {
         guard !isShowing else { return }
@@ -115,7 +119,7 @@ struct MixStation: View {
             sound = Task {
                 try? await Task.sleep(for: .milliseconds(450))
                 guard !Task.isCancelled else { return }
-                let audio = await Task.detached { Score.render(settings, seconds: 18) }.value
+                let audio = await Task.detached { SoundKit.shared.score(settings, seconds: 18) }.value
                 guard !Task.isCancelled else { return }
                 game.sound.loop([audio])
                 game.sound.setStem(0, gain: 0.9)
@@ -346,9 +350,11 @@ struct MixPicture: View {
         for note in notes where (28 ... 90).contains(note.pitch) {
             let colour: Color = switch note.voice {
             case .piano: .white
+            case .harp, .wind: Self.inks[0].opacity(0.8)
+            case .line, .horn: Self.inks[3].opacity(0.75)
             case .strings: Self.inks[1].opacity(0.45)
             case .bass: Self.inks[4].opacity(0.6)
-            case .pulse: Theme.record.opacity(0.8)
+            case .pulse, .drum: Theme.record.opacity(0.8)
             }
             let y = size.height * (1 - CGFloat(note.pitch - 28) / 62), x = size.width * note.time / seconds
             context.fill(Path(roundedRect: CGRect(x: x, y: y, width: max(3, size.width * note.length / seconds - 1), height: max(2.5, size.height / 62 * 1.3)), cornerRadius: 1.5), with: .color(colour))

@@ -128,6 +128,25 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## Recorded sounds: VSCO 2 Community Edition, SFX Kit, Kenney and others
+
+Everything in `Content/sounds` was cut, evened out and packed by `Tools/AssetPipeline/sounds.py` from recordings under
+CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/. No credit is required. It is given here with thanks.
+
+- **The orchestra and the piano** play every score in the game: VSCO 2 Community Edition by Versilian Studios (Sam
+  Gossner), https://github.com/sgossner/VSCO-2-CE. The game uses the edited notes of the package tiny-orchestra 0.2.0 by
+  Marian Becher and, for the upright piano, those of @minicut/music-samples 1.0.0.
+- **Telephone, thunder, switches, tape, stamp, shutter, applause and pen:** SFX Kit by Wyzowl,
+  https://github.com/wyzowl/sfx-kit, from the package @fastmotion/sfx 0.7.0. Its licence file for the sounds is CC0 1.0.
+- **Footsteps, door and creak:** Kenney, https://kenney.nl, from the package game-sound-effects 0.2.6.
+- **Pages, rain, wind, birds, crickets, fire and aeroplane:** authors on OpenGameArt, https://opengameart.org, and
+  **traffic, fridges, generator and drips:** authors on Freesound through the FSD50K data set,
+  https://zenodo.org/records/4060432, both from the package game-sound-effects 0.2.6. Its licence note says that every one
+  of them is CC0 1.0 and that only clips marked CC0 were taken from FSD50K. The page of each single recording was not
+  looked up again.
+
+What has no recording, like the slate, the wind machine and the dolly track, is made by the code in `SoundLab`.
+
 ## Persian letters: Vazirmatn and Lalezar
 
 Source: https://github.com/rastikerdar/vazirmatn, version 33.003, and https://github.com/BornaIz/Lalezar, version 1.004.

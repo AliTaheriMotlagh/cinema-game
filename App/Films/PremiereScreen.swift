@@ -120,6 +120,7 @@ struct PremiereScreen: View {
             film.premiere = await crew.judge(film, player: player, game: game)
             game.store(film)
             phase = .reviews
+            if let report = film.premiere, report.stars >= 3 { game.sound.play(.applause, gain: Float(report.stars) * 0.16) }
             Haptics.success()
         }
     }

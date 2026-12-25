@@ -41,7 +41,7 @@ enum Soundtrack {
         return Plan(scenes: scenes, duration: total, pictures: only == nil ? 0 ... (FilmProject.titleLength + film.picturesLength) : 0 ... total, music: scores || hasMusic == nil ? film.music : nil, scoresPictures: scores, mix: film.mix)
     }
 
-    nonisolated static func reel(_ plan: Plan) -> Reel {
+    nonisolated static func reel(_ plan: Plan, kit: SoundKit = .shared) -> Reel {
         var reel = Reel(duration: plan.duration)
         for scene in plan.scenes {
             let length = scene.range.upperBound - scene.range.lowerBound, room = Room.of(set: scene.set)
@@ -49,22 +49,22 @@ enum Soundtrack {
                 guard scene.range.contains(time) else { return }
                 reel.place(audio, on: stem, at: scene.start + time - scene.range.lowerBound, gain: gain)
             }
-            var bed = Ambience.bed(set: scene.set, isNight: scene.isNight, seconds: 16).looped(to: length + 0.8)
+            var bed = kit.bed(set: scene.set, isNight: scene.isNight).looped(to: length + 0.8)
             fade(&bed, 0.4)
             reel.place(bed, on: .room, at: max(0, scene.start - 0.4))
             for voice in scene.voices { place(room.apply(voice.audio, tail: 0.6), on: .voices, at: voice.time) }
             let surface = Foley.Surface.of(set: scene.set)
-            for step in scene.steps { place(room.apply(Foley.footstep(surface, seed: step.seed), tail: 0.5), on: .foley, at: step.time) }
+            for step in scene.steps { place(room.apply(kit.footstep(surface, seed: step.seed), tail: 0.5), on: .foley, at: step.time) }
         }
         if let music = plan.music {
-            if plan.scoresPictures { reel.place(Score.render(music, seconds: plan.pictures.upperBound), on: .music, at: 0) }
+            if plan.scoresPictures { reel.place(kit.score(music, seconds: plan.pictures.upperBound), on: .music, at: 0) }
             // The credits get the theme back, a little brighter.
             let left = plan.duration - plan.pictures.upperBound
             if left > 4 {
                 var end = music
                 end.tension *= 0.3
                 end.density = min(1, end.density + 0.25)
-                reel.place(Score.render(end, seconds: left), on: .music, at: plan.pictures.upperBound, gain: 7)
+                reel.place(kit.score(end, seconds: left), on: .music, at: plan.pictures.upperBound, gain: 7)
             }
         }
         return reel

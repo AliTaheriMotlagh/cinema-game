@@ -163,7 +163,7 @@ struct CueStation: View {
         let t = player.time
         taps.append(t)
         let set = floor.setup.state.set
-        game.sound.play(Foley.named(cue.sound, surface: .of(set: set), seed: UInt64(taps.count)))
+        game.sound.play(SoundKit.shared.named(cue.sound, surface: .of(set: set), seed: UInt64(taps.count)))
         Haptics.thump()
         if cue.sound == "gust" { gust() }
         let nearest = moments.min { abs($0 - t) < abs($1 - t) }

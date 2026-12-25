@@ -467,7 +467,7 @@ final class Accident {
             let height: Float = half * (1.3 - 0.52 * swell) + 0.12
             stage.microphone = StageFrame.Microphone(position: middle + up * height, target: middle - up * half)
         case .plane:
-            if !hasFlown, isPlaying { sound.play(Foley.plane(seconds: fault.length)); hasFlown = true }
+            if !hasFlown, isPlaying { sound.play(.plane); hasFlown = true }
             noise = Double(swell)
         case .focus: c.focusDistance = max(0.35, c.focusDistance * Double(1 - 0.62 * swell))
         case .bump:

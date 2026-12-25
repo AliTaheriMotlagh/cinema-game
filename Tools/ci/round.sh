@@ -256,7 +256,7 @@ publish "$out"
 # "[enough]" sends the Mac home.
 before=$(git rev-parse HEAD)
 for _ in $([ "$ROUND" -lt 30 ] && seq 1 60); do
-    git fetch -q origin main && [ "$(git rev-parse FETCH_HEAD)" != "$before" ] && break
+    git fetch -q origin "${GITHUB_REF_NAME:-main}" && [ "$(git rev-parse FETCH_HEAD)" != "$before" ] && break
     sleep 10
 done
 news=$(git log --format=%B "$before..FETCH_HEAD" 2> /dev/null)
