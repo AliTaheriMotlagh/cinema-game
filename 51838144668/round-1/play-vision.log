@@ -384,3 +384,100 @@ Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' started.
 Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' failed (89.167 seconds).
 2026-12-25 21:22:26.151611+0000 RollCreditsUITests-Runner[8925:286348] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
 2026-12-25 21:22:26.291720+0000 RollCreditsUITests-Runner[8925:286886] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-25 21:24:00.364952+0000 RollCreditsUITests-Runner[9697:289234] [Default] Running tests...
+2026-12-25 21:24:00.418673+0000 RollCreditsUITests-Runner[9697:289234] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+2026-12-25 21:24:01.056774+0000 RollCreditsUITests-Runner[9697:290005] [plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x102a64a80> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-25 21:24:01.289468+0000 RollCreditsUITests-Runner[9697:290007] [connection] nw_socket_copy_info [C1:2] getsockopt TCP_INFO failed [102: Operation not supported on socket]
+2026-12-25 21:24:01.289602+0000 RollCreditsUITests-Runner[9697:290007] [] nw_socket_copy_info getsockopt TCP_INFO failed [102: Operation not supported on socket]
+objc[9697]: Class AXMRUIAccessibilityAssertionService is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.XROS.SimulatorRuntime-v24.14.120.0.LFBe6T/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AccessibilityUIUtilities.framework/AccessibilityUIUtilities (0x1f0270428) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.XROS.SimulatorRuntime-v24.14.120.0.LFBe6T/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/MuseAccessibilityUI.framework/MuseAccessibilityUI (0x106704118). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-25 21:24:05.571392+0000 RollCreditsUITests-Runner[9697:289234] [AXCommon] Failed to load auxiliary bundle file:///private/var/run/com.apple.security.cryptexd/mnt/com.apple.XROS.SimulatorRuntime-v24.14.120.0.LFBe6T/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2027.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/MuseUIKit: (null)
+    t =      nans Interface orientation changed to Unknown
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-25 21:24:12.230.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-25 21:24:12.235.
+Test Suite 'OtherDevicesUITests' started at 2026-12-25 21:24:12.284.
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testOwnFilm]' started.
+    t =     0.07s Start Test at 2026-12-25 21:24:12.357
+2026-12-25 21:24:15.146 xcodebuild[3374:268712] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 21:24:15.149 xcodebuild[3374:268712] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.27s Set Up
+    t =     0.30s Open com.rollcredits.game
+    t =     0.30s     Launch com.rollcredits.game
+    t =    11.59s         Setting up automation session
+    t =    30.10s         Wait for com.rollcredits.game to idle
+    t =    46.91s Waiting 40.0s for "ownFilm" Any to exist
+    t =    47.93s     Checking `Expect predicate `existsNoRetry == 1` for object "ownFilm" Any`
+    t =    47.93s         Checking existence of `"ownFilm" Any`
+/Users/runner/work/cinema-game/cinema-game/AppUITests/OtherDevicesUITests.swift:210: error: -[RollCreditsUITests.OtherDevicesUITests testOwnFilm] : Failed to get matching snapshots: Timed out while evaluating UI query.
+    t =    86.95s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testOwnFilm]' failed (87.102 seconds).
+2026-12-25 21:25:39.473770+0000 RollCreditsUITests-Runner[9697:289234] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-25 21:25:40.942732+0000 RollCreditsUITests-Runner[9697:290573] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-25 21:26:52.907208+0000 RollCreditsUITests-Runner[10551:292621] [Default] Running tests...
+2026-12-25 21:26:52.989381+0000 RollCreditsUITests-Runner[10551:292621] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+2026-12-25 21:26:54.172631+0000 RollCreditsUITests-Runner[10551:292978] [assertions] failed to observe with mask <BLSXPCBacklightProxyObserverMask: 0x102f22600; didUpdateToState: YES; eventsArray: YES> error:<XPC error received on message reply handler (3:BSServiceConnectionErrorDomain) "The operation couldn’t be completed. XPC error received on message reply handler">
+2026-12-25 21:26:54.234933+0000 RollCreditsUITests-Runner[10551:292982] [plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x102e60940> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-25 21:26:54.463039+0000 RollCreditsUITests-Runner[10551:292978] [connection] nw_socket_copy_info [C1:2] getsockopt TCP_INFO failed [102: Operation not supported on socket]
+2026-12-25 21:26:54.463258+0000 RollCreditsUITests-Runner[10551:292978] [] nw_socket_copy_info getsockopt TCP_INFO failed [102: Operation not supported on socket]
+objc[10551]: Class AXMRUIAccessibilityAssertionService is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.XROS.SimulatorRuntime-v24.14.120.0.LFBe6T/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AccessibilityUIUtilities.framework/AccessibilityUIUtilities (0x1f0270428) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.XROS.SimulatorRuntime-v24.14.120.0.LFBe6T/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/MuseAccessibilityUI.framework/MuseAccessibilityUI (0x1069e4118). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-25 21:26:58.886826+0000 RollCreditsUITests-Runner[10551:292621] [AXCommon] Failed to load auxiliary bundle file:///private/var/run/com.apple.security.cryptexd/mnt/com.apple.XROS.SimulatorRuntime-v24.14.120.0.LFBe6T/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2027.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/MuseUIKit: (null)
+    t =      nans Interface orientation changed to Unknown
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-25 21:27:01.054.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-25 21:27:01.071.
+Test Suite 'OtherDevicesUITests' started at 2026-12-25 21:27:01.071.
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testPinchAndDrag]' started.
+    t =     0.32s Start Test at 2026-12-25 21:27:01.397
+    t =     0.40s Set Up
+    t =     0.42s Open com.rollcredits.game
+    t =     0.42s     Launch com.rollcredits.game
+2026-12-25 21:27:03.321 xcodebuild[3374:268712] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 21:27:03.322 xcodebuild[3374:268712] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     7.74s         Setting up automation session
+    t =    25.61s         Wait for com.rollcredits.game to idle
+<unknown>:0: warning: -[RollCreditsUITests.OtherDevicesUITests testPinchAndDrag] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    50.96s Waiting 40.0s for "start" Any to exist
+    t =    51.97s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    51.97s         Checking existence of `"start" Any`
+/Users/runner/work/cinema-game/cinema-game/AppUITests/OtherDevicesUITests.swift:156: error: -[RollCreditsUITests.OtherDevicesUITests testPinchAndDrag] : Failed to get matching snapshots: Timed out while evaluating UI query.
+    t =    87.87s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testPinchAndDrag]' failed (90.944 seconds).
+2026-12-25 21:28:32.352786+0000 RollCreditsUITests-Runner[10551:292621] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-25 21:28:32.603772+0000 RollCreditsUITests-Runner[10551:292986] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-25 21:29:11.362416+0000 RollCreditsUITests-Runner[10982:294689] [Default] Running tests...
+2026-12-25 21:29:11.406240+0000 RollCreditsUITests-Runner[10982:294689] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+2026-12-25 21:29:12.061405+0000 RollCreditsUITests-Runner[10982:295266] [plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x1032608e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-25 21:29:12.090069+0000 RollCreditsUITests-Runner[10982:295265] [assertions] failed to observe with mask <BLSXPCBacklightProxyObserverMask: 0x1060ce5e0; didUpdateToState: YES; eventsArray: YES> error:<XPC error received on message reply handler (3:BSServiceConnectionErrorDomain) "The operation couldn’t be completed. XPC error received on message reply handler">
+2026-12-25 21:29:12.230260+0000 RollCreditsUITests-Runner[10982:295266] [connection] nw_socket_copy_info [C1:2] getsockopt TCP_INFO failed [102: Operation not supported on socket]
+2026-12-25 21:29:12.230514+0000 RollCreditsUITests-Runner[10982:295266] [] nw_socket_copy_info getsockopt TCP_INFO failed [102: Operation not supported on socket]
+objc[10982]: Class AXMRUIAccessibilityAssertionService is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.XROS.SimulatorRuntime-v24.14.120.0.LFBe6T/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AccessibilityUIUtilities.framework/AccessibilityUIUtilities (0x1f0270428) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.XROS.SimulatorRuntime-v24.14.120.0.LFBe6T/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/MuseAccessibilityUI.framework/MuseAccessibilityUI (0x105f38118). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-25 21:29:15.284308+0000 RollCreditsUITests-Runner[10982:294689] [AXCommon] Failed to load auxiliary bundle file:///private/var/run/com.apple.security.cryptexd/mnt/com.apple.XROS.SimulatorRuntime-v24.14.120.0.LFBe6T/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2027.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/MuseUIKit: (null)
+    t =      nans Interface orientation changed to Unknown
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-25 21:29:17.053.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-25 21:29:17.055.
+Test Suite 'OtherDevicesUITests' started at 2026-12-25 21:29:17.056.
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' started.
+    t =     0.14s Start Test at 2026-12-25 21:29:17.198
+    t =     0.24s Set Up
+    t =     0.32s Open com.rollcredits.game
+    t =     0.33s     Launch com.rollcredits.game
+2026-12-25 21:29:19.579 xcodebuild[3374:268712] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 21:29:19.579 xcodebuild[3374:268712] [MT] IDELaunchParametersSnapshot: no debugger version
+/Users/runner/work/cinema-game/cinema-game/AppUITests/OtherDevicesUITests.swift:103: error: -[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered] : Application 'com.rollcredits.game' does not have a process ID
+    t =    78.02s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' failed (82.297 seconds).
+2026-12-25 21:30:39.501418+0000 RollCreditsUITests-Runner[10982:294689] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-25 21:30:39.521439+0000 RollCreditsUITests-Runner[10982:295364] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-25 21:31:32.088016+0000 RollCreditsUITests-Runner[11567:297479] [Default] Running tests...
+2026-12-25 21:31:32.274111+0000 RollCreditsUITests-Runner[11567:297479] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+2026-12-25 21:31:32.719024+0000 RollCreditsUITests-Runner[11567:297987] [assertions] failed to observe with mask <BLSXPCBacklightProxyObserverMask: 0x108071990; didUpdateToState: YES; eventsArray: YES> error:<XPC error received on message reply handler (3:BSServiceConnectionErrorDomain) "The operation couldn’t be completed. XPC error received on message reply handler">
+2026-12-25 21:31:32.795992+0000 RollCreditsUITests-Runner[11567:297988] [plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x105260960> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-25 21:31:32.874529+0000 RollCreditsUITests-Runner[11567:297987] [connection] nw_socket_copy_info [C1:2] getsockopt TCP_INFO failed [102: Operation not supported on socket]
+2026-12-25 21:31:32.874767+0000 RollCreditsUITests-Runner[11567:297987] [] nw_socket_copy_info getsockopt TCP_INFO failed [102: Operation not supported on socket]
