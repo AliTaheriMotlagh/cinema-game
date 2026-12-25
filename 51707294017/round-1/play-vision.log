@@ -693,3 +693,189 @@ Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' started.
     t =    46.11s         Capturing element debug description
     t =    46.31s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
     t =    46.31s         Checking existence of `"screen" Any`
+    t =    49.76s         Capturing element debug description
+    t =    50.29s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    50.29s         Checking existence of `"screen" Any`
+    t =    51.71s         Capturing element debug description
+    t =    52.23s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    52.23s         Checking existence of `"screen" Any`
+    t =    52.98s         Capturing element debug description
+    t =    53.29s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    53.29s         Checking existence of `"screen" Any`
+    t =    53.93s         Capturing element debug description
+    t =    54.24s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    54.24s         Checking existence of `"screen" Any`
+    t =    54.59s         Capturing element debug description
+    t =    55.24s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    55.24s         Checking existence of `"screen" Any`
+    t =    55.61s         Capturing element debug description
+    t =    56.24s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    56.24s         Checking existence of `"screen" Any`
+    t =    56.83s         Capturing element debug description
+    t =    57.25s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    57.25s         Checking existence of `"screen" Any`
+    t =    57.58s         Capturing element debug description
+    t =    58.23s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    58.23s         Checking existence of `"screen" Any`
+    t =    58.56s         Capturing element debug description
+    t =    59.30s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    59.31s         Checking existence of `"screen" Any`
+    t =    60.46s         Capturing element debug description
+    t =    61.31s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    61.31s         Checking existence of `"screen" Any`
+    t =    61.61s         Capturing element debug description
+    t =    62.24s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    62.24s         Checking existence of `"screen" Any`
+    t =    62.46s         Capturing element debug description
+    t =    63.31s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    63.31s         Checking existence of `"screen" Any`
+    t =    64.07s         Capturing element debug description
+    t =    64.25s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    64.26s         Checking existence of `"screen" Any`
+    t =    64.97s         Capturing element debug description
+    t =    65.27s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    65.28s         Checking existence of `"screen" Any`
+    t =    66.18s         Capturing element debug description
+    t =    66.25s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    66.25s         Checking existence of `"screen" Any`
+    t =    66.72s         Capturing element debug description
+    t =    67.29s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    67.29s         Checking existence of `"screen" Any`
+    t =    67.94s         Capturing element debug description
+    t =    68.26s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    68.26s         Checking existence of `"screen" Any`
+    t =    68.76s         Capturing element debug description
+    t =    69.30s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    69.30s         Checking existence of `"screen" Any`
+    t =    70.86s         Capturing element debug description
+    t =    71.25s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    71.25s         Checking existence of `"screen" Any`
+    t =    71.37s         Capturing element debug description
+    t =    72.33s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    72.33s         Checking existence of `"screen" Any`
+    t =    72.48s         Capturing element debug description
+    t =    73.30s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    73.31s         Checking existence of `"screen" Any`
+    t =    73.55s         Capturing element debug description
+    t =    74.25s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    74.25s         Checking existence of `"screen" Any`
+    t =    74.41s         Capturing element debug description
+    t =    75.25s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    75.25s         Checking existence of `"screen" Any`
+    t =    75.48s         Capturing element debug description
+    t =    76.31s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    76.31s         Checking existence of `"screen" Any`
+    t =    76.51s         Capturing element debug description
+    t =    77.25s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    77.25s         Checking existence of `"screen" Any`
+    t =    77.54s         Capturing element debug description
+    t =    78.25s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    78.25s         Checking existence of `"screen" Any`
+    t =    78.45s         Capturing element debug description
+    t =    79.31s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    79.31s         Checking existence of `"screen" Any`
+    t =    79.44s         Capturing element debug description
+    t =    80.27s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    80.27s         Checking existence of `"screen" Any`
+    t =    80.83s         Capturing element debug description
+    t =    81.25s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    81.25s         Checking existence of `"screen" Any`
+    t =    81.39s         Capturing element debug description
+    t =    82.33s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    82.33s         Checking existence of `"screen" Any`
+    t =    82.48s         Capturing element debug description
+    t =    83.25s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    83.26s         Checking existence of `"screen" Any`
+    t =    83.43s         Capturing element debug description
+    t =    84.25s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    84.25s         Checking existence of `"screen" Any`
+    t =    84.46s         Capturing element debug description
+    t =    85.31s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    85.43s         Checking existence of `"screen" Any`
+    t =    85.79s         Capturing element debug description
+    t =    86.31s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    86.31s         Checking existence of `"screen" Any`
+    t =    86.49s         Capturing element debug description
+    t =    87.25s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    87.25s         Checking existence of `"screen" Any`
+    t =    87.48s         Capturing element debug description
+    t =    88.23s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    88.24s         Checking existence of `"screen" Any`
+    t =    88.52s         Capturing element debug description
+    t =    89.29s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    89.29s         Checking existence of `"screen" Any`
+    t =    89.55s         Capturing element debug description
+    t =    90.29s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    90.29s         Checking existence of `"screen" Any`
+    t =    91.35s         Capturing element debug description
+    t =    92.27s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    92.27s         Checking existence of `"screen" Any`
+    t =    92.46s         Capturing element debug description
+    t =    93.29s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    93.29s         Checking existence of `"screen" Any`
+    t =    93.69s         Capturing element debug description
+    t =    94.31s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    94.31s         Checking existence of `"screen" Any`
+    t =    94.53s         Capturing element debug description
+    t =    95.30s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    95.31s         Checking existence of `"screen" Any`
+    t =    95.49s         Capturing element debug description
+    t =    96.24s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    96.24s         Checking existence of `"screen" Any`
+    t =    96.46s         Capturing element debug description
+    t =    97.30s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    97.31s         Checking existence of `"screen" Any`
+    t =    97.58s         Capturing element debug description
+    t =    98.30s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    98.30s         Checking existence of `"screen" Any`
+    t =    98.50s         Capturing element debug description
+    t =    99.23s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    99.24s         Checking existence of `"screen" Any`
+    t =    99.70s         Capturing element debug description
+    t =   100.24s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =   100.24s         Checking existence of `"screen" Any`
+    t =   100.76s         Capturing element debug description
+    t =   101.24s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =   101.24s         Checking existence of `"screen" Any`
+    t =   101.83s         Capturing element debug description
+    t =   102.25s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =   102.25s         Checking existence of `"screen" Any`
+    t =   104.89s         Capturing element debug description
+    t =   105.31s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =   105.31s         Checking existence of `"screen" Any`
+    t =   105.48s         Capturing element debug description
+    t =   106.30s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =   106.31s         Checking existence of `"screen" Any`
+    t =   117.18s         Capturing element debug description
+    t =   117.39s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =   117.39s         Checking existence of `"screen" Any`
+    t =   139.00s         Capturing element debug description
+    t =   140.82s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =   140.83s         Checking existence of `"screen" Any`
+2026-12-25 02:31:13.742316+0000 RollCreditsUITests-Runner[14785:47115] [AXLoading] Failed to load item AXCodeItem<0x10aba8af0> [Rank:6000] SpringBoardUIServices [AXBundle name:/Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices] [Platforms and Targets:{     iOS = SpringBoardUIServices; } Framework] [Excluded: (null)]. error: Error Domain=AXLoading Code=0 "URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle" UserInfo={NSLocalizedDescription=URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle}
+    t =   169.49s         Capturing element debug description
+    t =   170.33s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =   170.38s         Checking existence of `"screen" Any`
+    t =   198.47s         Capturing element debug description
+    t =   199.24s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =   199.27s         Checking existence of `"screen" Any`
+    t =   202.66s         Capturing element debug description
+    t =   203.25s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =   203.25s         Checking existence of `"screen" Any`
+    t =   207.51s         Capturing element debug description
+    t =   208.25s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =   208.25s         Checking existence of `"screen" Any`
+    t =   213.32s Waiting 40.0s for "screen" Any to exist
+    t =   214.32s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =   214.38s         Checking existence of `"screen" Any`
+    t =   215.59s Tap "screen" Any
+    t =   215.59s     Wait for com.rollcredits.game to idle
+    t =   216.19s     Find the "screen" Any
+    t =   218.17s     Check for interrupting elements affecting "screen" Button
+    t =   218.25s         Wait for com.apple.SurfBoard to idle
+    t =   218.63s     Synthesize event
+    t =   220.91s     Wait for com.rollcredits.game to idle
+    t =   228.25s Find the Target Application 'com.rollcredits.game'
+    t =   228.68s Screenshots of elements are not supported.
+    t =   228.86s Added attachment named 'The film'
+    t =   228.86s Waiting 40.0s for "toReviews" Any to exist
