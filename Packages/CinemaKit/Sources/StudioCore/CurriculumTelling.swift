@@ -59,7 +59,7 @@ extension Curriculum {
         steps: ["As long as we see both men, there is no question.", "Go closer to Theo until the other one is gone.", "Keep the empty space where he is looking."],
         tools: [.move, .lens, .focus], goals: [Goal("The other man unseen", .offScreen("b"), 1...1), Goal("Empty space where he looks", .leadRoom("a"), 0.85...1), Goal("Medium close-up", .headsInFrame("a"), 1.5...3.6), sharp],
         start: setup("alley", [("a", "theo", -0.7, -1.9, 65), ("b", "julian", 1.15, -1.05, -115)], haze: 0.4, wet: 0.9, camera: camera(2, lens: 35)),
-        prepare: all(lamp("key", "Key", "tube", 30, 35, 1.6, 0.1, kelvin: 3000), lamp("back", "Back", "fresnel650", 160, 45, 2.4, 0.2, beam: 30), frame(9, -58, lens: 28, eyes: SIMD2(0.35, 0.36))), solve: frame(2.5, -60, lens: 65, eyes: SIMD2(0.32, 0.36))
+        prepare: all(lamp("key", "Key", "tube", 30, 40, 1.6, 0.1, kelvin: 3000), lamp("back", "Back", "fresnel650", 160, 45, 2.4, 0.2, beam: 30), frame(9, -58, lens: 28, eyes: SIMD2(0.35, 0.36))), solve: frame(2.5, -60, lens: 65, eyes: SIMD2(0.32, 0.36))
     )
 
     private static let genres: [SpotLesson.Still] = {
@@ -299,7 +299,7 @@ extension Curriculum {
         steps: ["The room is only a room.", "Load Postcard, and let it speak at half strength or a little more.", "Take contrast out until the blacks turn milky, and keep her skin alive."],
         tools: [.grade], goals: [Goal("Postcard, half or more", .look("postcard"), 0.45...0.85), Goal("Soft contrast", .gradeContrast, 0.72...0.93), Goal("Warm, as he remembers it", .pictureWarmth, 0.05...0.4), Goal("Skin still alive", .pictureSaturation, 0.06...0.5)],
         start: Setup(state: setup("living", [("a", "ruth", -0.9, -0.4, -30)], hour: 10, haze: 0.2, camera: camera(4, wb: 5200, nd: 1, lens: 50)).state, grade: Grade(look: "neutral", lookStrength: 0.2)),
-        prepare: all(lamp("key", "Key", "softbox", 45, 22, 2, 0.1, kelvin: 5600), frame(3.6, 24, lens: 50, eyes: SIMD2(0.42, 0.36))), solve: set { $0.grade.look = "postcard"; $0.grade.lookStrength = 0.65; $0.grade.contrast = 0.84; $0.grade.temperature = 0.25 }
+        prepare: all(lamp("key", "Key", "softbox", 55, 5, 2.4, 0.1, kelvin: 5600), frame(3.6, 24, lens: 50, eyes: SIMD2(0.42, 0.36))), solve: set { $0.grade.look = "postcard"; $0.grade.lookStrength = 0.65; $0.grade.contrast = 0.84; $0.grade.temperature = 0.25 }
     )
 
     // MARK: Before and after

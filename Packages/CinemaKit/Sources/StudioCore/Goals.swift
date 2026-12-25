@@ -27,7 +27,8 @@ public struct StageReading: Sendable {
     public var gearInShot: [String] {
         let geometry = CameraGeometry(state.camera)
         func shows(_ centre: SIMD3<Float>, _ turn: simd_quatf, _ width: Float, _ height: Float) -> Bool {
-            let marks = (0 ... 24).map { Float($0) / 24 - 0.5 }
+            // The frame round the cloth is a little larger than the cloth.
+            let marks = (0 ... 24).map { (Float($0) / 24 - 0.5) * 1.08 }
             return marks.contains { x in
                 marks.contains { y in
                     guard let p = geometry.project(centre + turn.act(SIMD3(x * width, y * height, 0))) else { return false }
