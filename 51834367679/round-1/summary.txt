@@ -39,3 +39,5 @@ macro expansion #expect:1:56: [1;33mwarning: [1;39m'#require(_:_:)' is redunda
 ✔ Test run with 21 tests in 6 suites passed after 4.013 seconds.
 ◇ Test run started.
 ✔ Test run with 18 tests in 5 suites passed after 0.002 seconds.
+swiftlint: 0 warnings, 1 errors. swiftformat would change 3 files.
+FAIL lint (8 s)

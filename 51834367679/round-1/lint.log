@@ -1,0 +1,1 @@
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StudioCore/Plan.swift:312:50: error: Empty Count Violation: Prefer checking `isEmpty` over comparing `count` to zero (empty_count)
