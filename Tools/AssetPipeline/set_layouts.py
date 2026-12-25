@@ -298,6 +298,9 @@ class Desert:
         rock = {"budget": 14000}
         b.place("namaqualand_cliff_02", -13, -17, y=-0.3, yaw=18, item="cliffs", budget=22000, scale=1.25)
         b.place("namaqualand_cliff_01", 14, -13, y=-0.2, yaw=-30, item="cliffs", budget=16000, scale=1.3)
+        # The scans have cracks where their pieces meet. A second copy just behind keeps the sky from showing through.
+        b.place("namaqualand_cliff_02", -13.07, -17.49, y=-0.42, yaw=18, item="cliffs", budget=22000, scale=1.25, casts=False)
+        b.place("namaqualand_cliff_01", 14.44, -13.11, y=-0.32, yaw=-30, item="cliffs", budget=16000, scale=1.3, casts=False)
         b.place("mountainside", -34, -40, y=-1.5, yaw=25, item="mountains", budget=12000, scale=3.4)
         b.place("mountainside", 8, -58, y=-2, yaw=-10, item="mountains", budget=12000, scale=4.2)
         b.place("mountainside", 44, -36, y=-1.5, yaw=-50, item="mountains", budget=12000, scale=3.2)
@@ -344,7 +347,15 @@ class Stage:
         screen = []
         for (y0, z0), (y1, z1) in zip(curve, curve[1:]):
             screen.append([(-3.4, y1 + 0.005, z1), (3.4, y1 + 0.005, z1), (3.4, y0 + 0.005, z0), (-3.4, y0 + 0.005, z0)])
-        b.quads(green, screen, item="green screen")
+
+        def bend(p):
+            """Flat on the wall and on the floor, round in between."""
+            away = np.stack([np.zeros(len(p)), np.clip(0.905 - p[:, 1], 0, None), np.clip(-3.3 - p[:, 2], -10, None).clip(None, 0.9)], 1)
+            away[p[:, 1] > 0.9] = [0, 0, 1]
+            away[p[:, 2] > -3.301] = [0, 1, 0]
+            return (away / np.linalg.norm(away, axis=1, keepdims=True)).astype(np.float32)
+
+        b.quads(green, screen, item="green screen", smooth=bend)
         pipe = plain("grid pipe", [0.1, 0.1, 0.1], 0.5, 0.8)
         b.boxes(pipe, [((0, 5.7, z), (11, 0.05, 0.05)) for z in (-3, -1, 1, 3, 5)] + [((x, 5.75, 1), (0.05, 0.05, 11)) for x in (-4, -1.4, 1.4, 4)], item="lighting grid", casts=False, baked=False)
         b.boxes(pipe, [((x, 2.2, -4.25), (0.06, 4.4, 0.06)) for x in (-3.4, 3.4)] + [((0, 4.42, -4.22), (6.9, 0.06, 0.06))], item="green screen")
