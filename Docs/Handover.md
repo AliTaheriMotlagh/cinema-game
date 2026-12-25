@@ -33,15 +33,15 @@ What was run, and where, is in the table below. GitHub's Macs did all of it; sim
 
 | Where | What was run | What came of it |
 |---|---|---|
-| The engine on a Mac | 180 package tests: film science, every lesson won, every working day mended, every film made and judged, own films, both languages, picture, sound | 179 passed in the last whole run. The answer to one lesson did not put a dimmed lamp back; that is mended, and the next `Check` has to show it |
-| iPhone 17e, iOS 26.5 | 8 runs by touch: first launch to a finished lesson, both languages, a board, a shooting day, a day on the job, a film up to its movie file, an own film up to its book, every station both ways | 7 passed. In the run through both languages the test took hold of a button under the brief. The test is mended, and the next `Check` has to show it |
+| The engine on a Mac | 180 package tests: film science, every lesson won, every working day mended, every film made and judged, own films, both languages, picture, sound | all pass |
+| iPhone 17e, iOS 26.5 | 8 runs by touch: first launch to a finished lesson, both languages, a board, a shooting day, a day on the job, a film up to its movie file, an own film up to its book, every station both ways | 7 passed. The one through both languages did not get out of a Persian brief; `Docs/Continue.md` says what is known |
 | iPhone 16 Pro, iOS 27.2 | every kind of screen photographed, and the own film in both languages | looked at, one by one |
 | iPhone 17e | the Persian game and the Persian own film photographed | looked at, one by one |
-| Mac | 8 runs with a mouse and the menu bar, the own film among them. The Persian game and the English own film photographed | all pass, 50 frames a second |
-| iPad Pro 11 | the Persian own film photographed, standing up. The 5 older runs by touch passed this morning, before Persian and the own film came | pictures looked at. **The new runs by touch have not been made** |
-| Apple TV 4K, tvOS 27.2 | builds, and every kind of screen photographed in English. The older runs with the remote passed the day before | looked at, 18 frames a second. **No Persian, no own film, no new runs yet** |
-| Apple Vision Pro, visionOS 26.5 | builds. The older runs with a pinch passed this morning | **No Persian, no own film, no new runs yet** |
-| Archives for the App Store | iPhone and iPad, Mac, Apple TV, Vision Pro, unsigned, before Persian and the own film came | all four were complete: version, icons, shaders, sets, privacy and encryption answers |
+| Mac | 5 runs with a mouse and the menu bar, the own film among them. The Persian game and the English own film photographed | all pass, 50 frames a second |
+| iPad Pro 11 | the same 8 runs by touch as on the iPhone, and the Persian own film photographed, standing up | 7 passed, and the one through both languages failed as on the iPhone |
+| Apple TV 4K, tvOS 27.2 | 5 runs with the remote alone, the own film among them, and every kind of screen photographed in English | all pass, looked at, 18 frames a second. **Nobody has looked at Persian or at the own film there** |
+| Apple Vision Pro, visionOS 27.2 | builds, and every kind of screen photographed in English | what could be seen is right. The rented Mac was so slow that eight jobs of the film and the premiere show only the rehearsal, and all 5 runs with a pinch ended because the simulator no longer answered. **They have to be run again. No Persian and no own film looked at yet** |
+| Archives for the App Store | iPhone and iPad, Mac, Apple TV, Vision Pro, unsigned | all four complete: version, icons, shaders, sets, privacy and encryption answers |
 
 The frame rates come from simulators on rented Macs without a graphics chip of their own. Real devices should be faster, and
 the renderer lowers its resolution when they are not, but nobody has measured one.
@@ -60,7 +60,8 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 
 ## What is left, in order
 
-0. Finish the table above: `play-pad play-tv play-vision archive` and the tours `tour-fa-pad tour-fa-tv tour-fa-vision
+0. Find out why `testBothLanguages` fails, because nothing is released before it passes. Then finish the table above:
+   `play-vision` and the tours `tour-fa-pad tour-fa-tv tour-fa-vision
    tour-own-tv tour-own-vision` in the `Workshop` workflow, or the same on a Mac of your own. Look at every picture,
    Persian on Apple TV and Vision Pro first.
 1. Run it on your own devices, one lesson, one shooting day and one film to the end. Note the frame rate with `-log`.

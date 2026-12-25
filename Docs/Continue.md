@@ -46,17 +46,22 @@ everything you need is in this repository. Answer me in the language I write in,
 **What is not finished or not tested**
 
 - No real device has run any of this version. Everything was seen on simulators and on GitHub's Macs.
-- Persian and the own film were never opened on Apple TV and Vision Pro. The runs by touch, remote and pinch on iPad, Apple TV
-  and Vision Pro (`AppUITests`), and the App Store archives, are older than both. The commands are under "Building and testing" in the handover.
-- Two repairs of the last evening had not been seen on a Mac when this was written: the answer to the lesson `gf.three` in
-  `CurriculumLight.swift` (the test about mishaps in `CurriculumTests.swift` checks it), and `testBothLanguages` in
-  `RollCreditsUITests.swift`. The `Check` run on `main` decides about both.
+- Nobody has looked at Persian or at the own film on Apple TV and Vision Pro. On Apple TV the own film was played to its end by
+  a test. The runs by pinch on Vision Pro (`AppUITests`) ended because the rented simulator no longer answered, and have to be
+  run again. The commands are under "Building and testing" in the handover.
+- **The last `Check` on `main` (December 25) was red because of one test, so the download page still has the older version.** All
+  180 package tests, the Mac, the zip and 7 of 8 runs on the iPhone passed. `testBothLanguages` in `RollCreditsUITests.swift`
+  switches to Persian on the first screen, opens the first lesson and touches the X of its brief at the top right. The brief
+  stayed open. Nobody knows yet whether that is the test or the game. Try it by hand first, in both languages, and also with
+  `-openLesson op.closeup -language fa`. In Persian that X lies exactly over the "steps" button of the set underneath
+  (`SetScreen` in `LookPad.swift` keeps its sides), in English over the set's own X. The set is meant to be out of reach then
+  (`isCovered` in `LessonScreen.swift`), but its X still turned up in the accessibility tree with an infinite frame.
 - The faces are game models from 2020 and do not reach the rest of the picture. That is the largest gap to an AAA game.
 
 **Start with this, in this order**
 
 1. `git log -5`, then see on the Actions page of the repository whether the last `Check` on `main` is green. If it is red, read
-   its log and fix that before anything else. If it is green, the download page already has this version.
+   its log and fix that before anything else; what was known is above. If it is green, the download page already has this version.
 2. Build with `./install.sh` and run on the iPhone, iPad and Mac I have here. In Persian and in English: one lesson of every
    kind, one day on a job, one film from casting to its movie file, and "Your own film" from the example to the PDF. On the
    filming screens press every button along the edges. Record one line with the microphone and hear it in the film. Turn
