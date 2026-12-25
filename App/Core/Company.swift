@@ -32,11 +32,18 @@ final class Company {
 
     private static func key(_ member: CastMember, _ cue: SceneCue, _ text: String) -> String { "\(member.id) \(cue.emotion.rawValue) \(text)" }
 
+    /// Lines spoken by the player and their friends. They come before any voice of the device.
+    let tape = VoiceTape()
+
     /// Records every line of a scene as it is played now, each of them once.
     func record(_ work: SceneWork, manifest: SetManifest) async -> [Int: VoiceBooth.Recording] {
         var out: [Int: VoiceBooth.Recording] = [:], used: Set<String> = [], fresh = 0
         for (index, cue) in work.cues(manifest: manifest).enumerated() {
             guard case let .speak(text) = cue.action, let member = work.state.actor(cue.actor).map({ CastMember.named($0.cast) }) else { continue }
+            if let page = work.page, let own = tape.recording(of: text, by: page.character(cue.actor), in: page.id) {
+                out[index] = own
+                continue
+            }
             let key = Self.key(member, cue, text)
             used.insert(key)
             if recordings[key] == nil, Date() >= silentUntil {
@@ -47,6 +54,7 @@ final class Company {
                     id: index, text: text, isFemale: member.isFemale, part: part, pace: cue.emotion.pace * (1.06 - (age - 30) * 0.003), pitch: cue.emotion.pitch * (1.1 - (age - 24) * 0.0075)
                 )
                 recordings[key] = await booth.record(request)
+                if recordings[key] == nil, !VoiceBooth.speaks(request.language) { continue }
                 if recordings[key] == nil { silentUntil = Date().addingTimeInterval(30) } else { fresh += 1 }
             }
             out[index] = recordings[key]

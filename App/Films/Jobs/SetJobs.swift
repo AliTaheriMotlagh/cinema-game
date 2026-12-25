@@ -91,7 +91,7 @@ struct DesignJob: View {
                 bench.film.scenes[i].state.struck = now.struck
             }
         }
-        for actor in now.actors where old.actor(actor.id)?.wardrobe != actor.wardrobe { bench.film.dress(actor.id, in: actor.wardrobe) }
+        for actor in now.actors where old.actor(actor.id)?.wardrobe != actor.wardrobe { bench.film.dress(bench.film.scenes[index].script.character(actor.id), in: actor.wardrobe) }
     }
 }
 

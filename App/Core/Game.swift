@@ -18,6 +18,10 @@ enum Route: Hashable {
     case job(UUID, FilmProject.Job)
     case call(UUID, FilmProject.Job)
     case premiere(UUID)
+    /// The script of a player's own film, one page of it, and the plan for shooting it.
+    case script(UUID)
+    case page(UUID, String)
+    case plan(UUID)
     case notices
 }
 
@@ -44,6 +48,8 @@ final class Game {
     /// Posters and headshots already developed, so lists scroll without waiting for the lab.
     @ObservationIgnored var posters: [String: CGImage] = [:]
     @ObservationIgnored var headshots: [String: CGImage] = [:]
+    /// The scene that somebody wants to work on next. The first job that opens takes it.
+    @ObservationIgnored var sceneInHand = 0
 
     static func start() -> Game? {
         guard let device = MTLCreateSystemDefaultDevice() else { return nil }

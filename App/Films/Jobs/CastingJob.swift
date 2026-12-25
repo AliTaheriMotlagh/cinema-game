@@ -70,7 +70,7 @@ struct CastingJob: View {
     }
 
     private var firstLine: String {
-        for scene in bench.film.script.scenes { for beat in scene.beats where beat.part == part { if case let .line(text) = beat.kind { return say("“\(text)”") } } }
+        for scene in bench.film.script.scenes { for beat in scene.beats where scene.character(beat.part) == part { if case let .line(text) = beat.kind { return say("“\(text)”") } } }
         return ""
     }
 
@@ -84,19 +84,22 @@ struct CastingJob: View {
 
     /// Plays the part's first lines in close-up, on the real set and in the light of the scene.
     private func call() {
+        // The first scene in which they have something to say.
+        let scenes = bench.film.script.scenes
+        func speaks(_ page: ScriptScene) -> Bool { page.beats.contains { if case .line = $0.kind { page.character($0.part) == part } else { false } } }
+        guard let index = scenes.firstIndex(where: speaks) ?? scenes.firstIndex(where: { $0.people.contains(part) }), let part = scenes[index].marks.keys.first(where: { scenes[index].character($0) == part }) else { return }
         isCalling = true
-        let part = part
         job = Task {
             defer { isCalling = false }
             do {
                 var film = bench.film
-                film.scenes[0].performance = try await game.company.rehearse(film.scenes[0])
-                let call = try game.company.call(film.scenes[0])
-                call.light(&film.scenes[0], meter: stage.meter)
-                let lines = film.scenes[0].performance?.lines.filter { $0.actor == part } ?? []
+                film.scenes[index].performance = try await game.company.rehearse(film.scenes[index])
+                let call = try game.company.call(film.scenes[index])
+                call.light(&film.scenes[index], meter: stage.meter)
+                let lines = film.scenes[index].performance?.lines.filter { $0.actor == part } ?? []
                 guard let first = lines.first else { return }
                 let end = (lines.count > 1 ? lines[1] : first).line, manifest = call.manifest
-                let watch = FilmPlayer(game: game, film: film, only: 0), angle: AutoCrew.Angle = part == "a" ? .closeA : .closeB
+                let watch = FilmPlayer(game: game, film: film, only: index), angle: AutoCrew.Angle = part == "a" ? .closeA : .closeB
                 watch.hand = { [stage, weak watch] t, people in
                     if t > end.time + end.duration + 0.6 { Task { @MainActor in watch?.onEnd?() } }
                     return AutoCrew.camera(angle, base: stage.setup.camera, people: people, manifest: manifest)

@@ -33,6 +33,25 @@ final class SoundStage {
         #endif
     }
 
+    /// Makes room for the microphone, and takes the room back.
+    func listens(_ isOn: Bool) {
+        silence()
+        #if !os(macOS) && !os(tvOS)
+        // The engine was built for a session that only plays.
+        engine.stop()
+        isShowing = nil
+        let session = AVAudioSession.sharedInstance()
+        if isOn {
+            #if os(iOS)
+            try? session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
+            #else
+            try? session.setCategory(.playAndRecord)
+            #endif
+            try? session.setActive(true)
+        }
+        #endif
+    }
+
     private func prepare(isShow: Bool? = nil) -> Bool {
         behave(isShow: isShow ?? isShowing ?? false)
         if !isPrepared {

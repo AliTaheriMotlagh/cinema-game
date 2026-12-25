@@ -148,7 +148,6 @@ struct NoteCard: View {
     var close: () -> Void
     @State private var draft = Reading.Note()
 
-    private static let verbs = Emotion.allCases.sorted { $0.push > $1.push }
     private var isLine: Bool { if case .line = script.beats[beat].kind { true } else { false } }
 
     var body: some View {
@@ -189,19 +188,7 @@ struct NoteCard: View {
 
     private var verbs: some View {
         VStack(alignment: .leading, spacing: px(5)) {
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: px(6)), count: room.isNarrow ? 2 : 5), spacing: px(6)) {
-                ForEach(Self.verbs, id: \.self) { option in
-                    let isChosen = (draft.verb ?? verb) == option && !draft.isCut
-                    Button { draft.verb = option; draft.isCut = false; Haptics.click() } label: {
-                        VStack(spacing: px(2)) {
-                            Text(option.verb.said).font(.label(16)).lineLimit(1)
-                            Capsule().fill(isChosen ? .white : Theme.ink.opacity(0.5)).frame(width: px(6 + 34 * (option.push + 1) / 2), height: px(3))
-                        }
-                        .frame(maxWidth: .infinity, minHeight: px(44)).foregroundStyle(isChosen ? .white : Theme.ink).background(isChosen ? Theme.ink : Theme.ink.opacity(0.08), in: .rect(cornerRadius: px(4))).contentShape(.rect)
-                    }
-                    .buttonStyle(Press()).accessibilityLabel(option.direction.said).accessibilityAddTraits(isChosen ? .isSelected : []).accessibilityIdentifier("verb.\(option.rawValue)")
-                }
-            }
+            VerbGrid(chosen: draft.isCut ? nil : draft.verb ?? verb) { draft.verb = $0; draft.isCut = false }
             Text(draft.isCut ? say("They say nothing. The face does it.") : say("“\((draft.verb ?? verb).direction)”")).font(.script(14)).opacity(0.8)
         }
     }
@@ -218,6 +205,31 @@ struct NoteCard: View {
                 .frame(minHeight: px(44)).contentShape(.rect)
             }
             .buttonStyle(Press()).accessibilityAddTraits(isOn ? [.isToggle, .isSelected] : .isToggle).accessibilityIdentifier("tick.\(title)")
+        }
+    }
+}
+
+/// Ten things that one person can do to another with a line.
+struct VerbGrid: View {
+    @Environment(\.room) private var room
+    var chosen: Emotion?
+    var choose: (Emotion) -> Void
+
+    private static let verbs = Emotion.allCases.sorted { $0.push > $1.push }
+
+    var body: some View {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: px(6)), count: room.isNarrow ? 2 : 5), spacing: px(6)) {
+            ForEach(Self.verbs, id: \.self) { option in
+                let isChosen = chosen == option
+                Button { choose(option); Haptics.click() } label: {
+                    VStack(spacing: px(2)) {
+                        Text(option.verb.said).font(.label(16)).lineLimit(1).minimumScaleFactor(0.7)
+                        Capsule().fill(isChosen ? .white : Theme.ink.opacity(0.5)).frame(width: px(6 + 34 * (option.push + 1) / 2), height: px(3))
+                    }
+                    .frame(maxWidth: .infinity, minHeight: px(44)).foregroundStyle(isChosen ? .white : Theme.ink).background(isChosen ? Theme.ink : Theme.ink.opacity(0.08), in: .rect(cornerRadius: px(4))).contentShape(.rect)
+                }
+                .buttonStyle(Press()).accessibilityLabel(option.direction.said).accessibilityAddTraits(isChosen ? .isSelected : []).accessibilityIdentifier("verb.\(option.rawValue)")
+            }
         }
     }
 }

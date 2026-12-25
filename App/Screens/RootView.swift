@@ -52,6 +52,9 @@ struct RootView: View {
         case let .job(id, job): if let film = game.film(id) { JobScreen(film: film, job: job) }
         case let .call(id, job): if game.film(id) != nil { CallScreen(film: id, job: job) }
         case let .premiere(id): if let film = game.film(id) { PremiereScreen(film: film) }
+        case let .script(id): if let film = game.film(id), film.isOwn { ScriptScreen(film: film) }
+        case let .page(id, scene): if let film = game.film(id), film.isOwn { PageScreen(film: film, scene: scene) }
+        case let .plan(id): if let film = game.film(id) { PlanScreen(film: film) }
         case .notices: NoticesScreen()
         }
     }

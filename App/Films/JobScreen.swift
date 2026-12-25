@@ -61,6 +61,8 @@ struct JobScreen: View {
 
     private func prepare() async {
         guard !isReady else { return }
+        if bench.film.scenes.indices.contains(game.sceneInHand) { bench.scene = game.sceneInHand }
+        game.sceneInHand = 0
         if let need {
             do {
                 let film = try await crew.prepare(bench.film, for: need, game: game)
@@ -122,7 +124,7 @@ struct JobBar<Middle: View>: View {
             MonitorButton(symbol: "xmark", label: say("Leave \(title)")) { leave(false) }.accessibilityIdentifier("back").comesLast()
             Text(title.said).font(.label(17)).lineLimit(1).padding(.horizontal, px(10)).frame(minHeight: px(36)).background(.black.opacity(0.45), in: .rect(cornerRadius: px(5))).accessibilityAddTraits(.isHeader)
             if picksScene, bench.film.scenes.count > 1 {
-                Choices(options: bench.film.scenes.indices.map { ($0, say("Scene \($0 + 1)")) }, selection: $bench.scene).frame(maxWidth: px(210))
+                Choices(options: bench.film.scenes.indices.map { ($0, bench.film.scenes.count > 2 ? numeral($0 + 1) : say("Scene \($0 + 1)")) }, selection: $bench.scene).frame(maxWidth: px(210)).accessibilityIdentifier("scenes")
             }
             middle
             Spacer(minLength: 0)

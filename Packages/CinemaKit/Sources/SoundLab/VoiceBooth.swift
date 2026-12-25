@@ -14,6 +14,9 @@ public struct VoiceRequest: Hashable, Sendable {
     /// 1 is normal pitch.
     public var pitch: Double
 
+    /// The language the line is written in, by its letters.
+    public var language: String { text.unicodeScalars.contains { (0x600 ... 0x6FF).contains($0.value) } ? "fa" : "en" }
+
     public init(id: Int, text: String, isFemale: Bool, part: Int, pace: Double = 1, pitch: Double = 1) {
         self.id = id
         self.text = text
@@ -37,16 +40,19 @@ public actor VoiceBooth {
     public nonisolated var unownedExecutor: UnownedSerialExecutor { queue.asUnownedSerialExecutor() }
 
     private var ready: [VoiceRequest: Recording] = [:]
-    private var cast: [Bool: [AVSpeechSynthesisVoice]] = [:]
+    private var cast: [String: [AVSpeechSynthesisVoice]] = [:]
     /// The first line of all may wait for the device to load its voices.
     private var patience: Double
 
     public init(patience: Double = 20) { self.patience = patience }
 
-    /// Best English voices on this device, one list for each gender: premium first, then by name.
-    static func voices(isFemale: Bool) -> [AVSpeechSynthesisVoice] {
+    /// Whether any voice on this device speaks a language. English always does.
+    public static func speaks(_ language: String) -> Bool { language == "en" || AVSpeechSynthesisVoice.speechVoices().contains { $0.language.hasPrefix(language) } }
+
+    /// Best voices for a language on this device, one list for each gender: premium first, then by name.
+    static func voices(_ language: String, isFemale: Bool) -> [AVSpeechSynthesisVoice] {
         let odd: Set = ["Albert", "Bad News", "Bahh", "Bells", "Boing", "Bubbles", "Cellos", "Good News", "Jester", "Junior", "Organ", "Superstar", "Trinoids", "Whisper", "Wobble", "Zarvox", "Fred", "Ralph", "Kathy"]
-        let all = AVSpeechSynthesisVoice.speechVoices().filter { $0.language.hasPrefix("en") && !odd.contains($0.name) && !$0.identifier.contains("eloquence") }
+        let all = AVSpeechSynthesisVoice.speechVoices().filter { $0.language.hasPrefix(language) && !odd.contains($0.name) && !$0.identifier.contains("eloquence") }
         let match = all.filter { $0.gender == (isFemale ? .female : .male) }
         return (match.isEmpty ? all : match).sorted { ($0.quality.rawValue, $1.name) > ($1.quality.rawValue, $0.name) }
     }
@@ -54,8 +60,10 @@ public actor VoiceBooth {
     /// Records a line, or returns nil when the device cannot speak it.
     public func record(_ request: VoiceRequest) async -> Recording? {
         if let done = ready[request] { return done }
-        let voices = cast[request.isFemale] ?? Self.voices(isFemale: request.isFemale)
-        cast[request.isFemale] = voices
+        let key = "\(request.language)\(request.isFemale)", voices = cast[key] ?? Self.voices(request.language, isFemale: request.isFemale)
+        cast[key] = voices
+        // An English voice would only spell Persian.
+        guard !voices.isEmpty || request.language == "en" else { return nil }
         let utterance = AVSpeechUtterance(string: request.text)
         utterance.voice = voices.isEmpty ? AVSpeechSynthesisVoice(language: "en-US") : voices[request.part % voices.count]
         utterance.rate = min(max(AVSpeechUtteranceDefaultSpeechRate * Float(0.94 * request.pace), 0.3), 0.62)
@@ -68,6 +76,9 @@ public actor VoiceBooth {
         ready[request] = recording
         return recording
     }
+
+    /// A line that somebody spoke into the microphone, cleaned up like the others.
+    public static func cleaned(_ samples: [Float], rate: Double) -> Recording? { trimmed(samples, rate: rate, words: [], text: "") }
 
     /// Cuts the silence, evens the level and brings the take to 48 kHz.
     private static func trimmed(_ samples: [Float], rate: Double, words: [(NSRange, Double)], text: String) -> Recording? {

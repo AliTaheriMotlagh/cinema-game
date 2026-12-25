@@ -1,0 +1,108 @@
+import AVFoundation
+import Observation
+import SoundLab
+import StudioCore
+
+/// The lines of a player's own film in their own voice, or a friend's. One small file for each line, and none of them ever
+/// leaves the device.
+@Observable
+final class VoiceTape {
+    enum State: Equatable {
+        case idle
+        /// The line that is being spoken.
+        case rolling(String)
+        /// The player has said no to the microphone.
+        case refused
+    }
+
+    private(set) var state = State.idle
+    /// Changes whenever a line was recorded or thrown away, so that whoever shows a line looks again.
+    private(set) var edition = 0
+    /// How loud it is right now, 0 to 1.
+    private(set) var level = 0.0
+
+    @ObservationIgnored private var ready: [String: VoiceBooth.Recording] = [:]
+    #if !os(tvOS)
+    @ObservationIgnored private var recorder: AVAudioRecorder?
+    @ObservationIgnored private var watch: Task<Void, Never>?
+    #endif
+
+    /// An Apple TV has nothing to speak into.
+    static let isPossible: Bool = {
+        #if os(tvOS)
+        false
+        #else
+        true
+        #endif
+    }()
+
+    private static let folder = Vault.standard().folder.appending(path: "Voices", directoryHint: .isDirectory)
+
+    /// A name that stays the same for as long as the words do.
+    static func key(_ text: String, by character: String, in scene: String) -> String {
+        let print = text.utf8.reduce(UInt64(0xCBF2_9CE4_8422_2325)) { ($0 ^ UInt64($1)) &* 0x100_0000_01B3 }
+        return "\(scene)-\(character)-\(String(print, radix: 36))"
+    }
+
+    private static func file(_ key: String) -> URL { folder.appending(path: "\(key).m4a") }
+
+    func has(_ key: String) -> Bool {
+        _ = edition
+        return FileManager.default.fileExists(atPath: Self.file(key).path)
+    }
+
+    func recording(of text: String, by character: String, in scene: String) -> VoiceBooth.Recording? { take(Self.key(text, by: character, in: scene)) }
+
+    func take(_ key: String) -> VoiceBooth.Recording? {
+        if let done = ready[key] { return done }
+        guard let file = try? AVAudioFile(forReading: Self.file(key)), let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length)),
+              (try? file.read(into: buffer)) != nil, let channels = buffer.floatChannelData else { return nil }
+        let take = VoiceBooth.cleaned(Array(UnsafeBufferPointer(start: channels[0], count: Int(buffer.frameLength))), rate: file.processingFormat.sampleRate)
+        ready[key] = take
+        return take
+    }
+
+    func erase(_ key: String) {
+        try? FileManager.default.removeItem(at: Self.file(key))
+        ready[key] = nil
+        edition += 1
+    }
+
+    /// Asks for the microphone the first time, then rolls until somebody stops it. Half a minute is a long line.
+    func roll(_ key: String, sound: SoundStage) async {
+        #if !os(tvOS)
+        guard state != .rolling(key) else { return }
+        guard await AVAudioApplication.requestRecordPermission() else { state = .refused; return }
+        sound.listens(true)
+        try? FileManager.default.createDirectory(at: Self.folder, withIntermediateDirectories: true)
+        let settings: [String: Any] = [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: 48000.0, AVNumberOfChannelsKey: 1, AVEncoderBitRateKey: 96000]
+        guard let new = try? AVAudioRecorder(url: Self.file(key), settings: settings) else { sound.listens(false); return }
+        new.isMeteringEnabled = true
+        guard new.record(forDuration: 30) else { sound.listens(false); return }
+        recorder = new
+        ready[key] = nil
+        state = .rolling(key)
+        watch = Task {
+            while !Task.isCancelled, new.isRecording {
+                new.updateMeters()
+                level = min(max(Double(new.averagePower(forChannel: 0)) / 50 + 1, 0), 1)
+                try? await Task.sleep(for: .milliseconds(60))
+            }
+            if !Task.isCancelled { cut(sound: sound) }
+        }
+        #endif
+    }
+
+    func cut(sound: SoundStage) {
+        #if !os(tvOS)
+        watch?.cancel()
+        guard let recorder else { return }
+        recorder.stop()
+        self.recorder = nil
+        state = .idle
+        level = 0
+        edition += 1
+        sound.listens(false)
+        #endif
+    }
+}
