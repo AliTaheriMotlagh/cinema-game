@@ -22,7 +22,8 @@ if [ -d .git ]; then
     if [ -n "$(git status --porcelain 2> /dev/null)" ]; then
         say "You have changes of your own in this folder, so I leave the files as they are."
     else
-        git pull -q --ff-only 2> /dev/null && say "This is the newest version." || say "I could not fetch a newer version, so this one stays."
+        # Only the branch this folder is on. Another one holds more than a gigabyte of logs and pictures.
+        git pull -q --ff-only origin "$(git symbolic-ref -q --short HEAD)" 2> /dev/null && say "This is the newest version." || say "I could not fetch a newer version, so this one stays."
     fi
 fi
 

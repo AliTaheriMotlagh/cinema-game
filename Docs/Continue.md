@@ -43,9 +43,19 @@ everything you need is in this repository. Answer me in the language I write in,
 7. *The interface right and exact on every device, no bugs, best practice throughout.* This never ends. Every screen has to be
    looked at in both languages on iPhone, iPad, Mac, Apple TV and Vision Pro; the handover says which were.
 
+**What is not finished or not tested**
+
+- No real device has run any of this version. Everything was seen on simulators and on GitHub's Macs.
+- Persian and the own film were never opened on Apple TV and Vision Pro. The runs by touch, remote and pinch on iPad, Apple TV
+  and Vision Pro (`AppUITests`), and the App Store archives, are older than both. The commands are under "Building and testing" in the handover.
+- Two repairs of the last evening had not been seen on a Mac when this was written: the answer to the lesson `gf.three` in
+  `CurriculumLight.swift` (the test about mishaps in `CurriculumTests.swift` checks it), and `testBothLanguages` in
+  `RollCreditsUITests.swift`. The `Check` run on `main` decides about both.
+- The faces are game models from 2020 and do not reach the rest of the picture. That is the largest gap to an AAA game.
+
 **Start with this, in this order**
 
-1. `git log -5`, then see on GitHub whether the last `Check` run is green (`gh run list --branch main`). If it is red, read
+1. `git log -5`, then see on the Actions page of the repository whether the last `Check` on `main` is green. If it is red, read
    its log and fix that before anything else. If it is green, the download page already has this version.
 2. Build with `./install.sh` and run on the iPhone, iPad and Mac I have here. In Persian and in English: one lesson of every
    kind, one day on a job, one film from casting to its movie file, and "Your own film" from the example to the PDF. On the
@@ -70,6 +80,6 @@ never commit `RollCredits.xcodeproj` or `Team.xcconfig`.
 - The repository is public. No names, addresses, account numbers or private files in code, commits, issues or pages, and
   nothing copied out of a course, a book or a film.
 - Ask me before anything that costs money, makes something new public, or deletes what you did not make.
-- When a player would notice a change, add a line in Persian and English to `Site/news.json`.
+- When a player would notice a change, add a line in Persian and English to `Site/news.json`, under a new `id`.
 
 End with a short, honest report: what you ran, on which device, what you did not, and what is next.

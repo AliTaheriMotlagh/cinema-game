@@ -33,15 +33,15 @@ What was run, and where, is in the table below. GitHub's Macs did all of it; sim
 
 | Where | What was run | What came of it |
 |---|---|---|
-| The engine on a Mac | 126 package tests: film science, every lesson won, every film made and judged, picture, sound | all pass |
-| iPhone 17e, iOS 26.5 | 5 runs by touch: first launch to a finished lesson, a board, a shooting day, a film up to its movie file, every station both ways. The game played its five shooting days by itself | all pass, 32 frames a second on GitHub's Mac |
-| iPhone, iOS 27.2 | the same without the shooting day, on Xcode 27 | all pass |
-| iPhone 17 Pro Max | every lesson opened and photographed | looked at, one by one |
-| iPad Pro 11, iOS 26.5 | the same 5 runs by touch, and every kind of screen photographed | all pass, 40 frames a second |
-| Mac | 4 runs with a mouse and the keyboard, and the download opened from its zip | all pass, 50 frames a second |
-| Apple TV 4K, tvOS 27.2 | 4 runs with the remote alone | all pass, 19 to 26 frames a second |
-| Apple Vision Pro, visionOS 26.5 | 3 runs with a pinch, up to the reviews of a film, and every kind of screen photographed | all pass, 23 frames a second. It took GitHub's Mac 15 minutes, so be patient with it |
-| Archives for the App Store | iPhone and iPad, Mac, Apple TV, Vision Pro, unsigned | all four complete: version, icons, shaders, sets, privacy and encryption answers |
+| The engine on a Mac | 180 package tests: film science, every lesson won, every working day mended, every film made and judged, own films, both languages, picture, sound | 179 passed in the last whole run. The answer to one lesson did not put a dimmed lamp back; that is mended, and the next `Check` has to show it |
+| iPhone 17e, iOS 26.5 | 8 runs by touch: first launch to a finished lesson, both languages, a board, a shooting day, a day on the job, a film up to its movie file, an own film up to its book, every station both ways | 7 passed. In the run through both languages the test took hold of a button under the brief. The test is mended, and the next `Check` has to show it |
+| iPhone 16 Pro, iOS 27.2 | every kind of screen photographed, and the own film in both languages | looked at, one by one |
+| iPhone 17e | the Persian game and the Persian own film photographed | looked at, one by one |
+| Mac | 8 runs with a mouse and the menu bar, the own film among them. The Persian game and the English own film photographed | all pass, 50 frames a second |
+| iPad Pro 11 | the Persian own film photographed, standing up. The 5 older runs by touch passed this morning, before Persian and the own film came | pictures looked at. **The new runs by touch have not been made** |
+| Apple TV 4K, tvOS 27.2 | builds, and every kind of screen photographed in English. The older runs with the remote passed the day before | looked at, 18 frames a second. **No Persian, no own film, no new runs yet** |
+| Apple Vision Pro, visionOS 26.5 | builds. The older runs with a pinch passed this morning | **No Persian, no own film, no new runs yet** |
+| Archives for the App Store | iPhone and iPad, Mac, Apple TV, Vision Pro, unsigned, before Persian and the own film came | all four were complete: version, icons, shaders, sets, privacy and encryption answers |
 
 The frame rates come from simulators on rented Macs without a graphics chip of their own. Real devices should be faster, and
 the renderer lowers its resolution when they are not, but nobody has measured one.
@@ -60,6 +60,9 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 
 ## What is left, in order
 
+0. Finish the table above: `play-pad play-tv play-vision archive` and the tours `tour-fa-pad tour-fa-tv tour-fa-vision
+   tour-own-tv tour-own-vision` in the `Workshop` workflow, or the same on a Mac of your own. Look at every picture,
+   Persian on Apple TV and Vision Pro first.
 1. Run it on your own devices, one lesson, one shooting day and one film to the end. Note the frame rate with `-log`.
 2. Look at the faces up close. Light, hair, skin and sets are good; the heads are game models from 2020 and show it: stiff
    lids, no wrinkles that come and go, and little play in the cheeks. New heads with more expressions would help most.
@@ -104,9 +107,10 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 On GitHub, the `Workshop` workflow runs any list of these phases on one Mac and puts logs and pictures on the branch
 `workshop-results`, which it makes when it is not there: `ios mac tv vision devices archive package lint shots stills pictures play-small play-pad play-mac play-tv
 play-vision tour-small tour-pro tour-large tour-pad tour-mac tour-tv tour-vision tour-days tour-fa tour-fa-small tour-fa-pad
-tour-fa-mac tour-fa-days tour-own tour-fa-own tour-fa-own-pad tour-own-mac tour-own-tv tour-own-vision voices install pack`. It works on the branch it was started on. In a commit message `[again lint]` asks
+tour-fa-mac tour-fa-days tour-fa-tv tour-fa-vision tour-own tour-fa-own tour-fa-own-pad tour-own-mac tour-own-tv tour-own-vision voices install pack`. It works on the branch it was started on. In a commit message `[again lint]` asks
 for a phase once more, `[follow next]` sends the Mac to another branch, and `[enough]` sends it home.
 The branch holds nothing but those logs and pictures, over a gigabyte by now. Nothing needs it, so delete it whenever you like.
+The same goes for the branches `own`, `next` and `probe`: `main` has everything that was in them and works.
 
 When a run by touch fails with "Failed to get background assertion", the rented Mac was too slow to open the app. That says
 nothing about the game: use "Re-run failed jobs" on the run's page.

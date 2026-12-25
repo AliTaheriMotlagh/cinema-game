@@ -62,6 +62,7 @@ final class SoundStage {
                 engine.connect(node, to: engine.mainMixerNode, format: format)
             }
             isPrepared = true
+            if LaunchPlan.current.isHushed { engine.mainMixerNode.outputVolume = 0 }
             // Headphones pulled out or a call taken: the engine stops, and whatever was playing carries on from there.
             _ = NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { [weak self] _ in
                 MainActor.assumeIsolated { self?.resume() }

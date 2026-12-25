@@ -14,6 +14,7 @@ struct RootView: View {
                 screen.id(game.path).transition(.opacity)
             }
             .frame(width: geometry.size.width, height: geometry.size.height)
+            .overlay(alignment: .bottom) { ProbeLabel() }
             .environment(\.room, geometry.size)
             .environment(\.wings, max(0, min(geometry.safeAreaInsets.leading, geometry.safeAreaInsets.trailing) - px(22)))
         }
@@ -91,12 +92,43 @@ struct RootView: View {
     }
 }
 
+/// Which of several ways to build the way out is tried. Only on the branch "probe".
+enum Probe {
+    static let variant = Int(UserDefaults.standard.string(forKey: "variant") ?? "0") ?? 0
+    static var presses = 0
+}
+
+struct ProbeLabel: View {
+    @Environment(Game.self) private var game
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 0.4)) { _ in
+            Text(verbatim: "depth \(game.path.count) presses \(Probe.presses)").font(.system(size: 9)).accessibilityIdentifier("probe")
+        }
+        .allowsHitTesting(false)
+    }
+}
+
 /// Leaves a screen.
 struct BackButton: View {
     @Environment(Game.self) private var game
+    @Environment(\.isCovered) private var isCovered
     var symbol = "chevron.backward"
+
+    private func act() {
+        Probe.presses += 1
+        if !game.path.isEmpty { game.path.removeLast() }
+    }
+
     var body: some View {
-        MonitorButton(symbol: symbol, label: "Back") { if !game.path.isEmpty { game.path.removeLast() } }.accessibilityIdentifier("back").comesLast()
+        if Probe.variant == 1, isCovered {
+            Color.clear.frame(width: px(44), height: px(44)).accessibilityHidden(true)
+        } else if Probe.variant == 2 {
+            Button(action: act) { Image(systemName: symbol).frame(width: px(44), height: px(44)).background(.gray, in: .circle) }.buttonStyle(.plain).accessibilityIdentifier("back")
+        } else if Probe.variant == 3 {
+            Image(systemName: symbol).frame(width: px(44), height: px(44)).background(.gray, in: .circle).onTapGesture(perform: act).accessibilityIdentifier("back")
+        } else {
+            MonitorButton(symbol: symbol, label: "Back", action: act).accessibilityIdentifier("back").comesLast()
+        }
     }
 }
 
@@ -107,7 +139,7 @@ extension View {
 
 private struct Corner: ViewModifier {
     @Environment(\.wings) private var wings
-    func body(content: Content) -> some View { content.padding(.top, px(12)).padding(.leading, wings > 0 ? -wings : px(16)) }
+    func body(content: Content) -> some View { content.padding(.top, px(12)).padding(.leading, wings > 0 && Probe.variant != 4 ? -wings : px(16)) }
 }
 
 extension View {

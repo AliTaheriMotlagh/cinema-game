@@ -13,7 +13,7 @@ final class RollCreditsUITests: XCTestCase {
     }
 
     private func launch(_ arguments: String...) {
-        app.launchArguments = ["-freshStart"] + arguments
+        app.launchArguments = ["-hush", "YES", "-freshStart"] + arguments
         app.launch()
     }
 
@@ -24,6 +24,17 @@ final class RollCreditsUITests: XCTestCase {
         let target = element(id)
         XCTAssertTrue(target.waitForExistence(timeout: timeout), "\(id) never appeared", file: file, line: line)
         target.tap()
+    }
+
+    /// The way out that a hand can reach. The set under a brief has one of its own, which counts only once the brief is gone.
+    private func wayOut() -> XCUIElement {
+        let all = app.descendants(matching: .any).matching(identifier: "back")
+        for _ in 0 ..< 20 {
+            // What is hidden has no size, and asking whether a finger reaches it would be a mistake in itself.
+            if let near = all.allElementsBoundByIndex.first(where: { $0.frame.width > 0 && $0.isHittable }) { return near }
+            sleep(1)
+        }
+        return all.firstMatch
     }
 
     private func keep(_ name: String) {
@@ -250,22 +261,57 @@ final class RollCreditsUITests: XCTestCase {
         name.tap()
         name.typeText("Ada\n")
         XCTAssertTrue(element("start").waitForExistence(timeout: 20), "The first lesson did not open")
-        func look(_ when: String) {
-            let all = app.descendants(matching: .any).matching(identifier: "back").allElementsBoundByIndex
-            print("PROBE \(when): \(all.map { "\($0.frame) hit \($0.isHittable) \($0.label)" }) window \(app.windows.firstMatch.frame)")
-        }
-        look("brief"); sleep(3); look("later"); keep("Brief")
-        print("PROBE TREE\n" + app.debugDescription)
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.09)).tap(); sleep(2); look("after a touch at the right"); keep("Touched")
-        print("PROBE start \(element("start").exists) crew \(app.staticTexts.allElementsBoundByIndex.prefix(4).map(\.label))")
         // The way out stands where reading begins.
-        XCTAssertGreaterThan(element("back").frame.midX, app.windows.firstMatch.frame.midX, "Nothing was turned round")
+        XCTAssertGreaterThan(wayOut().frame.midX, app.windows.firstMatch.frame.midX, "Nothing was turned round")
         keep("A Persian lesson")
-        tap("back")
-        tap("back")
+        wayOut().tap()
+        XCTAssertTrue(element("start").waitForNonExistence(timeout: 10), "The way out leads nowhere")
+        wayOut().tap()
         tap("language.en")
         XCTAssertTrue(app.staticTexts["Roll Credits"].waitForExistence(timeout: 10), "There is no way back to English")
         XCTAssertEqual(element("language.en").frame.width, english.width, accuracy: 2)
+    }
+
+    /// Finds out why the way out of a Persian brief leads nowhere.
+    func testProbe() {
+        continueAfterFailure = true
+        func note(_ text: String) { XCTContext.runActivity(named: "NOTE \(text)") { _ in } }
+        func state() -> String { let e = element("probe"); return e.exists ? e.label : "no label" }
+        func press(_ what: String, right: Bool) {
+            let start = element("start"), window = app.windows.firstMatch.frame
+            for round in 1 ... 3 where start.exists {
+                app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: right ? window.width - 44 : 44, dy: 34)).tap()
+                let isGone = start.waitForNonExistence(timeout: 4)
+                note("\(what) tap \(round): \(isGone ? "OUT" : "STILL THERE") \(state())")
+                if isGone { break }
+            }
+        }
+        for (language, variant) in [("fa", 0), ("fa", 1), ("fa", 2), ("fa", 3), ("fa", 4), ("fa", 5), ("en", 0)] {
+            app.launchArguments = ["-freshStart", "-language", language, "-openLesson", "op.closeup", "-variant", "\(variant)"]
+            app.launch()
+            guard element("start").waitForExistence(timeout: 40) else { note("\(language) \(variant): no brief"); continue }
+            sleep(2)
+            press("\(language) variant \(variant)", right: language == "fa")
+        }
+        // The same as in the test that fails: the language changes while the game runs.
+        for variant in [0, 1] {
+            app.launchArguments = ["-freshStart", "-language", "en", "-variant", "\(variant)"]
+            app.launch()
+            guard element("name").waitForExistence(timeout: 40) else { note("no title"); continue }
+            element("language.fa").tap()
+            sleep(2)
+            element("name").tap(); element("name").typeText("Ada\n")
+            guard element("start").waitForExistence(timeout: 20) else { note("no lesson"); continue }
+            sleep(2)
+            press("switched, variant \(variant)", right: true)
+            note("then: back \(element("back").exists) \(state())")
+        }
+        app.launchArguments = ["-freshStart", "-language", "fa", "-openLesson", "op.closeup", "-variant", "0"]
+        app.launch()
+        if element("start").waitForExistence(timeout: 40) { sleep(2); element("start").tap(); note("walk on set: \(element("start").waitForNonExistence(timeout: 5) ? "ON SET" : "STILL AT THE BRIEF")") }
+        app.launchArguments = ["-freshStart", "-language", "fa", "-openRole", "dp", "-variant", "0"]
+        app.launch()
+        if element("back").waitForExistence(timeout: 40) { sleep(2); note("before \(state())"); element("back").tap(); sleep(2); note("role screen, after back: \(state())") }
     }
 
     /// Recasts a film, leaves the rest to the company, and sits through the premiere.

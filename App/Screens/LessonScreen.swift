@@ -101,8 +101,9 @@ struct LessonScreen: View {
                 }
                 .frame(maxWidth: px(620)).padding(.vertical, px(24)).padding(.horizontal, px(74)).frame(maxWidth: .infinity, minHeight: room.height)
             }
-            BackButton(symbol: "xmark").inCorner()
+            if Probe.variant != 5 { BackButton(symbol: "xmark").inCorner() }
         }
+        .overlay(alignment: .topLeading) { if Probe.variant == 5 { BackButton(symbol: "xmark").inCorner() } }
     }
 
     /// What to learn next: the job the player came from decides, and after its last lesson the whole crew list does.
