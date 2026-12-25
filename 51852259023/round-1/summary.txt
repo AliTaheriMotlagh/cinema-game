@@ -1,2 +1,3 @@
 fdf6e31 Look at the way out of a brief in both languages [skip ci]
 PASS vision (246 s)
+play-vision on Apple Vision Pro, xrOS-26-5
