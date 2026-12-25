@@ -11,3 +11,11 @@ frames: 52 a second on average, 0 at worst
 graphics memory: 263 MB at most
 PASS tour-own-mac (221 s)
 PASS ios (180 s)
+tour-fa-own on iPhone 17e, iOS-26-5
+30 pictures
+mix 74 s, -16.1 LUFS, peak -1.0 dB, voices over music 0.0 dB
+voices 0A53D2F6-73F8-49DE-9688-9E10DA3554CD: 0 lines, 0 new,  seconds, 0 with word times
+voices 1B5E036D-9742-498A-85BA-CE8D80457BD7: 0 lines, 0 new,  seconds, 0 with word times
+frames: 30 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-fa-own (717 s)
