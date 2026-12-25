@@ -279,39 +279,39 @@ final class RollCreditsUITests: XCTestCase {
         func state() -> String { let e = element("probe"); return e.exists ? e.label : "no label" }
         func press(_ what: String, right: Bool) {
             let start = element("start"), window = app.windows.firstMatch.frame
-            for round in 1 ... 3 where start.exists {
+            for round in 1 ... 2 where start.exists {
                 app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: right ? window.width - 44 : 44, dy: 34)).tap()
                 let isGone = start.waitForNonExistence(timeout: 4)
                 note("\(what) tap \(round): \(isGone ? "OUT" : "STILL THERE") \(state())")
                 if isGone { break }
             }
         }
-        for (language, variant) in [("fa", 0), ("fa", 1), ("fa", 2), ("fa", 3), ("fa", 4), ("fa", 5), ("en", 0)] {
-            app.launchArguments = ["-freshStart", "-language", language, "-openLesson", "op.closeup", "-variant", "\(variant)"]
+        // The first start of all builds the shaders, and nobody can be asked anything while it does.
+        app.launchArguments = ["-hush", "YES", "-freshStart", "-language", "en"]
+        app.launch()
+        sleep(45)
+        note("awake: \(element("name").waitForExistence(timeout: 60))")
+        for (language, variant) in [("fa", 0), ("en", 0), ("fa", 1), ("fa", 2), ("fa", 3), ("fa", 4), ("fa", 5)] {
+            app.launchArguments = ["-hush", "YES", "-freshStart", "-language", language, "-openLesson", "op.closeup", "-variant", "\(variant)"]
             app.launch()
-            guard element("start").waitForExistence(timeout: 40) else { note("\(language) \(variant): no brief"); continue }
-            sleep(2)
+            sleep(12)
+            guard element("start").waitForExistence(timeout: 25) else { note("\(language) \(variant): no brief"); continue }
             press("\(language) variant \(variant)", right: language == "fa")
         }
         // The same as in the test that fails: the language changes while the game runs.
         for variant in [0, 1] {
-            app.launchArguments = ["-freshStart", "-language", "en", "-variant", "\(variant)"]
+            app.launchArguments = ["-hush", "YES", "-freshStart", "-language", "en", "-variant", "\(variant)"]
             app.launch()
-            guard element("name").waitForExistence(timeout: 40) else { note("no title"); continue }
+            sleep(5)
+            guard element("name").waitForExistence(timeout: 25) else { note("no title"); continue }
             element("language.fa").tap()
             sleep(2)
             element("name").tap(); element("name").typeText("Ada\n")
+            sleep(8)
             guard element("start").waitForExistence(timeout: 20) else { note("no lesson"); continue }
-            sleep(2)
             press("switched, variant \(variant)", right: true)
-            note("then: back \(element("back").exists) \(state())")
         }
-        app.launchArguments = ["-freshStart", "-language", "fa", "-openLesson", "op.closeup", "-variant", "0"]
-        app.launch()
-        if element("start").waitForExistence(timeout: 40) { sleep(2); element("start").tap(); note("walk on set: \(element("start").waitForNonExistence(timeout: 5) ? "ON SET" : "STILL AT THE BRIEF")") }
-        app.launchArguments = ["-freshStart", "-language", "fa", "-openRole", "dp", "-variant", "0"]
-        app.launch()
-        if element("back").waitForExistence(timeout: 40) { sleep(2); note("before \(state())"); element("back").tap(); sleep(2); note("role screen, after back: \(state())") }
+        keep("The end")
     }
 
     /// Recasts a film, leaves the rest to the company, and sits through the premiere.

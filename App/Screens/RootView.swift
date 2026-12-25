@@ -93,20 +93,74 @@ struct RootView: View {
 }
 
 /// Which of several ways to build the way out is tried. Only on the branch "probe".
-enum Probe {
+@Observable @MainActor
+final class Probe {
     static let variant = Int(UserDefaults.standard.string(forKey: "variant") ?? "0") ?? 0
-    static var presses = 0
+    static let shared = Probe()
+    static var presses = 0 { didSet { shared.presses = presses } }
+    var presses = 0
+    var downs = 0
+    var touch = "no touch"
 }
 
 struct ProbeLabel: View {
     @Environment(Game.self) private var game
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 0.4)) { _ in
-            Text(verbatim: "depth \(game.path.count) presses \(Probe.presses)").font(.system(size: 9)).accessibilityIdentifier("probe")
-        }
-        .allowsHitTesting(false)
+        Text(verbatim: "depth \(game.path.count) presses \(Probe.shared.presses) downs \(Probe.shared.downs) \(Probe.shared.touch)").font(.system(size: 7)).accessibilityIdentifier("probe")
+            .allowsHitTesting(false)
+            #if os(iOS)
+            .background { SpyView().allowsHitTesting(false) }
+            #endif
     }
 }
+
+#if os(iOS)
+import UIKit
+
+/// Watches every finger on the window without taking part, and says which view it met and who else was listening.
+private struct SpyView: UIViewRepresentable {
+    final class Holder: UIView {
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            guard let window, !(window.gestureRecognizers ?? []).contains(where: { $0 is Spy }) else { return }
+            let spy = Spy()
+            spy.delegate = spy
+            spy.cancelsTouchesInView = false
+            spy.delaysTouchesEnded = false
+            window.addGestureRecognizer(spy)
+        }
+    }
+
+    func makeUIView(context _: Context) -> Holder { Holder() }
+    func updateUIView(_: Holder, context _: Context) {}
+}
+
+private final class Spy: UIGestureRecognizer, UIGestureRecognizerDelegate {
+    private var note = "", others: [UIGestureRecognizer] = []
+    func gestureRecognizer(_: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith _: UIGestureRecognizer) -> Bool { true }
+
+    private func short(_ thing: Any) -> String { String(String(describing: type(of: thing)).prefix(34)) }
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
+        guard let touch = touches.first, let window = view as? UIWindow else { return }
+        let at = touch.location(in: window)
+        var chain: [String] = [], next = touch.view
+        while let one = next, chain.count < 4 { chain.append(short(one)); next = one.superview }
+        others = touch.gestureRecognizers ?? []
+        note = "at \(Int(at.x)),\(Int(at.y)) of \(Int(window.bounds.width)) on \(chain.joined(separator: "<")) hears \(Set(others.map(short)).sorted().joined(separator: "+"))"
+        Probe.shared.touch = note
+    }
+
+    override func touchesEnded(_: Set<UITouch>, with _: UIEvent) { finish("up") }
+    override func touchesCancelled(_: Set<UITouch>, with _: UIEvent) { finish("cancelled") }
+
+    private func finish(_ how: String) {
+        let states = others.filter { !($0 is Spy) }.map { "\(short($0).prefix(18)):\($0.state.rawValue)" }.joined(separator: " ")
+        Probe.shared.touch = "\(how) \(note) states \(states)"
+        state = .failed
+    }
+}
+#endif
 
 /// Leaves a screen.
 struct BackButton: View {

@@ -109,7 +109,7 @@ struct Press: ButtonStyle {
     enum Shape { case rect, circle }
     var shape = Shape.rect
 
-    func makeBody(configuration: Configuration) -> some View { Face(configuration: configuration, shape: shape) }
+    func makeBody(configuration: Configuration) -> some View { Face(configuration: configuration, shape: shape).onChange(of: configuration.isPressed) { Probe.shared.downs += 1 } }
 
     private struct Face: View {
         @Environment(\.isFocused) private var isFocused
