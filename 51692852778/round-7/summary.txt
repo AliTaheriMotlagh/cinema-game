@@ -5,3 +5,4 @@ PASS package (31 s)
 swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
 PASS lint (1 s)
 PASS mac (54 s)
+PASS pictures (23 s)
