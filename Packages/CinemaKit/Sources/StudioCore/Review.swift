@@ -170,6 +170,7 @@ public extension Metric {
         case .support: ("The camera moves the way the scene feels.", "The way it moves tells the wrong story.")
         case .gap: ("The distance between them says it before they do.", "The space between them is telling a different story.")
         case .lampsOn: ("Every lamp has a reason.", "A lamp nobody can explain is a lamp the audience will notice.")
+        case .gearInShot: ("Nobody will ever know it was there.", "The audience sees your gear, and from then on they see nothing else.")
         case .wardrobeSaturation, .hueDistance, .paintBrightness, .pictureSaturation: ("The colours keep the person in front of the wall.", "When the clothes match the wall, the actor becomes furniture.")
         case .struck: ("What is left on the shelf tells the truth.", "Everything in shot is evidence. This piece lies.")
         case .powder: ("Calm skin for a calm scene.", "Shine reads as fear. Chalk reads as theatre.")

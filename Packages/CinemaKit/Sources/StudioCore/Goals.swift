@@ -23,6 +23,22 @@ public struct StageReading: Sendable {
 
     func framed(_ actor: String) -> FrameSubject? { people[actor]?.framed(by: state.camera) }
 
+    /// The crew's own lamps and boards that have a corner in the picture. Stands do not count: the grips hide those.
+    public var gearInShot: [String] {
+        let geometry = CameraGeometry(state.camera)
+        func shows(_ centre: SIMD3<Float>, _ turn: simd_quatf, _ width: Float, _ height: Float) -> Bool {
+            let marks = (0 ... 24).map { Float($0) / 24 - 0.5 }
+            return marks.contains { x in
+                marks.contains { y in
+                    guard let p = geometry.project(centre + turn.act(SIMD3(x * width, y * height, 0))) else { return false }
+                    return p.frame.x > 0 && p.frame.x < 1 && p.frame.y > 0 && p.frame.y < 1
+                }
+            }
+        }
+        let boards = state.grip.filter { shows($0.position, $0.orientation, $0.width, $0.height) }.map(\.id)
+        return boards + state.lights.filter { shows($0.facePosition, $0.orientation, Float($0.faceSize.x), Float($0.faceSize.y)) }.map(\.id)
+    }
+
     /// Meters every lighting goal needs: both cheeks and the front of each face.
     public static func meterRequests(_ people: [String: Landmarks]) -> [MeterRequest] {
         people.sorted { $0.key < $1.key }.flatMap { id, p -> [MeterRequest] in
@@ -106,6 +122,8 @@ public enum Metric: Hashable, Sendable {
     case gap(String, String)
     /// Count of film lamps switched on.
     case lampsOn
+    /// How many of the crew's own lamps and boards show in the picture.
+    case gearInShot
     case wardrobeSaturation(String)
     /// Hue distance between an actor's clothes and a paint group, in degrees.
     case hueDistance(String, String)
@@ -194,6 +212,7 @@ public enum Metric: Hashable, Sendable {
             guard let p = r.people[a], let q = r.people[b] else { return nil }
             return Double(simd_distance(SIMD2(p.feet.x, p.feet.z), SIMD2(q.feet.x, q.feet.z)))
         case .lampsOn: return Double(r.state.lights.count { $0.isOn && $0.dimmer > 0.01 })
+        case .gearInShot: return Double(r.gearInShot.count)
         case let .wardrobeSaturation(a): return r.state.actor(a).map { ColorScience.hsv($0.wardrobe).saturation }
         case let .hueDistance(a, group):
             guard let clothes = r.state.actor(a)?.wardrobe, let paint = r.state.paint[group] else { return 0 }
@@ -271,6 +290,7 @@ public enum Metric: Hashable, Sendable {
         case .hour: return String(format: "%02d:%02d", Int(v), Int(v * 60) % 60)
         case .aspect: return f(2, ":1")
         case .lampsOn: return f(0)
+        case .gearInShot: return v < 0.5 ? "out of shot" : "in shot!"
         }
     }
 }

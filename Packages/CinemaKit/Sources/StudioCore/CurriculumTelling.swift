@@ -59,7 +59,7 @@ extension Curriculum {
         steps: ["As long as we see both men, there is no question.", "Go closer to Theo until the other one is gone.", "Keep the empty space where he is looking."],
         tools: [.move, .lens, .focus], goals: [Goal("The other man unseen", .offScreen("b"), 1...1), Goal("Empty space where he looks", .leadRoom("a"), 0.85...1), Goal("Medium close-up", .headsInFrame("a"), 1.5...3.6), sharp],
         start: setup("alley", [("a", "theo", -0.7, -1.9, 65), ("b", "julian", 1.15, -1.05, -115)], haze: 0.4, wet: 0.9, camera: camera(2, lens: 35)),
-        prepare: all(lamp("key", "Key", "tube", 30, 22, 1.6, 0.1, kelvin: 3000), lamp("back", "Back", "fresnel650", 160, 45, 2.4, 0.2, beam: 30), frame(9, -58, lens: 28, eyes: SIMD2(0.35, 0.36))), solve: frame(2.5, -60, lens: 65, eyes: SIMD2(0.32, 0.36))
+        prepare: all(lamp("key", "Key", "tube", 30, 35, 1.6, 0.1, kelvin: 3000), lamp("back", "Back", "fresnel650", 160, 45, 2.4, 0.2, beam: 30), frame(9, -58, lens: 28, eyes: SIMD2(0.35, 0.36))), solve: frame(2.5, -60, lens: 65, eyes: SIMD2(0.32, 0.36))
     )
 
     private static let genres: [SpotLesson.Still] = {

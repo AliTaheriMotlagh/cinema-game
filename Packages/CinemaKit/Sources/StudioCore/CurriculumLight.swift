@@ -62,9 +62,9 @@ extension Curriculum {
     private static let gfWindow: Lesson = stage(
         "gf.window", "gaffer", "Hold the window", "Outside is brighter than inside, always. Expose for the face and the window burns; expose for the window and the face is a hole. The answer is more light inside.",
         steps: ["The iris is set for the window. Leave it.", "Bring in a large, strong daylight source beside the camera.", "Lift the face to within a stop and a half of grey."],
-        tools: [.lights], goals: [Goal("Face lifted", .faceStops("a"), -1.5...0.5), Goal("Window not burnt", .clipped, 0...6), Goal("Soft source", .keySize("a"), 18...160)],
+        tools: [.lights], goals: [Goal("Face lifted", .faceStops("a"), -1.5...0.5), Goal("Window not burnt", .clipped, 0...6), Goal("Soft source", .keySize("a"), 18...160), Goal("Lamp out of shot", .gearInShot, 0...0)],
         start: setup("living", [("a", "mara", -0.9, -0.2, 95)], hour: 11, haze: 0.1, cloud: 0.95, camera: camera(11, wb: 5600, lens: 35)),
-        prepare: all(frame(4.6, 22, lens: 35, eyes: SIMD2(0.62, 0.38)), lamp("key", "Key", "softbox", 50, 25, 2.4, -5, kelvin: 5600)), solve: lamp("key", "Key", "softbox", 50, 25, 1.5, -0.4, kelvin: 5600)
+        prepare: all(frame(4.6, 22, lens: 35, eyes: SIMD2(0.62, 0.38)), lamp("key", "Key", "softbox", 50, 25, 2.4, -5, kelvin: 5600)), solve: lamp("key", "Key", "softbox", 55, 15, 1.8, -0.4, kelvin: 5600)
     )
 
     private static let gfNight: Lesson = stage(
@@ -85,7 +85,7 @@ extension Curriculum {
     private static let grNegative: Lesson = stage(
         "gr.negative", "grip", "Taking light away", "White walls fill every shadow for free, and you did not ask them to. A black flag close to the dark cheek drinks that light and brings the shape back.",
         steps: ["Bring the flag to her dark side, just out of frame.", "Closer is darker.", "Push the ratio above 5:1."],
-        tools: [.grip, .lights], goals: [Goal("5:1 or more", .contrast("a"), 5...64), Goal("Lit side holds", .faceStops("a"), -1...0.9)],
+        tools: [.grip, .lights], goals: [Goal("5:1 or more", .contrast("a"), 5...64), Goal("Lit side holds", .faceStops("a"), -1...0.9), Goal("Flag out of shot", .gearInShot, 0...0)],
         start: setup("living", [("a", "mara", 0.1, 0.1, 0)], hour: 23, haze: 0, camera: camera(2.8, wb: 5400, lens: 65), practicals: ["lamp": .init(isOn: false), "pendant": .init(isOn: false), "window": .init(isOn: false)]),
         prepare: { s, people in
             frame(2.3, 0, lens: 65)(&s, people)
@@ -95,28 +95,28 @@ extension Curriculum {
         }, solve: { s, people in
             let p = people["a"]!, lamp = s.state.lights.first { $0.id == "fill" }!
             let toward = simd_normalize(lamp.facePosition - p.eyes)
-            s.state.grip = [GripPiece(id: "flag", kind: .flag, position: p.eyes + toward * 0.95, target: p.eyes, width: 1.6, height: 1.6)]
+            s.state.grip = [GripPiece(id: "flag", kind: .flag, position: p.eyes + toward, target: p.eyes, width: 1.1, height: 1.4)]
         }
     )
 
     private static let grBounce: Lesson = stage(
         "gr.bounce", "grip", "Light for nothing", "A white board needs no cable. Hold it where the sun can hit it and it hands the light back, soft and at the right colour.",
-        steps: ["Her face is in shadow with the sun behind her.", "Stand the white board in front of her, tilted to catch the sun.", "Come close until the face lifts."],
-        tools: [.grip], goals: [Goal("Face lifted", .faceStops("a"), -1.9...1), Goal("Sun still on her hair", .rim("a"), 0.5...8)],
+        steps: ["Her face is in shadow with the sun behind her.", "Stand the white board in front of her, tilted to catch the sun.", "Come close until the face lifts, but stay under the frame."],
+        tools: [.grip], goals: [Goal("Face lifted", .faceStops("a"), -1.9...1), Goal("Sun still on her hair", .rim("a"), 0.5...8), Goal("Board out of shot", .gearInShot, 0...0)],
         start: setup("desert", [("a", "ruth", 0.7, 1.5, 100)], hour: 16.6, haze: 0.05, camera: camera(5.6, wb: 5600, ei: 400, nd: 6, lens: 65)),
         prepare: { s, people in
             frame(2.8, 25, lens: 65)(&s, people)
             s.state.grip = [GripPiece(id: "board", kind: .bounce, position: people["a"]!.eyes + SIMD3(4, 1, 3), target: people["a"]!.eyes + SIMD3(9, 0, 9))]
         }, solve: { s, people in
             let p = people["a"]!
-            s.state.grip = [GripPiece(id: "board", kind: .bounce, position: p.eyes + p.facing * 0.7 + SIMD3(0, -0.7, 0) + simd_normalize(simd_cross(SIMD3(0, 1, 0), p.facing)) * 0.75, target: p.eyes, width: 2.4, height: 1.4)]
+            s.state.grip = [GripPiece(id: "board", kind: .bounce, position: p.eyes + p.facing * 0.6 + SIMD3(0, -0.9, 0) + simd_normalize(simd_cross(SIMD3(0, 1, 0), p.facing)) * 0.75, target: p.eyes, width: 3, height: 1.4)]
         }
     )
 
     private static let grSilk: Lesson = stage(
         "gr.silk", "grip", "A smaller sky", "Noon sun digs holes for eyes. Stretch a silk overhead and the sun becomes the silk: large, close and kind.",
         steps: ["Hold the silk between the sun and her head.", "Keep it low and close, but out of shot.", "Open the iris to pay for what the silk took."],
-        tools: [.grip, .iris, .filter], goals: [Goal("Sun no longer strikes her", .contrast("a"), 1...3), Goal("Face exposed", .faceStops("a"), -1.2...1)],
+        tools: [.grip, .iris, .filter], goals: [Goal("Sun no longer strikes her", .contrast("a"), 1...3), Goal("Face exposed", .faceStops("a"), -1.2...1), Goal("Silk out of shot", .gearInShot, 0...0)],
         start: setup("desert", [("a", "ruth", 0.7, 1.5, 20)], hour: 13.5, haze: 0.05, camera: camera(5.6, wb: 5600, ei: 400, nd: 6, lens: 65)),
         prepare: { s, people in
             frame(2.8, 15, lens: 65)(&s, people)
@@ -155,7 +155,7 @@ extension Curriculum {
         "sd.evidence", "props", "Every object testifies", "Set dressing is biography. Remove anything that could belong to anybody. Harlan is a projectionist hiding from a fire: what stays on his shelf, and what never would?",
         steps: ["Strike the wine: he does not drink any more.", "Strike the moving boxes: he is not leaving.", "Keep the projector. It is the whole story."],
         tools: [.dressing], goals: [Goal("Bottles gone", .struck("bottles"), 1...1), Goal("Boxes gone", .struck("boxes"), 1...1), Goal("Projector stays", .struck("projector"), 0...0), Goal("Books stay", .struck("books"), 0...0)],
-        start: setup("office", office, haze: 0.2, camera: camera(4, lens: 28)), prepare: all(lamp("key", "Key", "book", 30, 35, 2.4, 0.6, kelvin: 3400), frame(9, 8, lens: 25)), solve: set { $0.state.struck = ["bottles", "boxes"] }
+        start: setup("office", office, haze: 0.2, camera: camera(4, lens: 28)), prepare: all(lamp("key", "Key", "softbox", -25, 10, 3, 0.6, kelvin: 3400), frame(9, 8, lens: 25)), solve: set { $0.state.struck = ["bottles", "boxes"] }
     )
 
     private static let coSeparate: Lesson = stage(

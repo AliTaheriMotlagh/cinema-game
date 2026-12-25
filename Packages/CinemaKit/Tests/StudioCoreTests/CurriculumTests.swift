@@ -67,6 +67,7 @@ import Testing
             let after = try bench.rehearse(stage, solved: true, width: 480)
             #expect(after.isWon, "\(lesson.id): \(after.results.filter { !$0.result.isMet }.map { "\($0.goal.label) reads \($0.result.reading)" })")
             #expect(Scoring.stage(after.results.map(\.result)) == 100)
+            #expect(after.reading.gearInShot.isEmpty, "\(lesson.id): the answer shows \(after.reading.gearInShot)")
         }
     }
 

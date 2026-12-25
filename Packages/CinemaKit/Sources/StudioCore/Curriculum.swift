@@ -198,7 +198,7 @@ public enum Curriculum {
         "op.high", "operator", "Above the eyes", "From above, a person is a small thing on a large floor. Use it when the world is winning.",
         steps: ["Raise the camera well above her eyes.", "Tilt down.", "Leave space around her: a wide or cowboy shot."],
         tools: [.move, .height, .lens, .focus], goals: [Goal("Camera above the eyes", .heightAboveEyes("a"), 0.6...2.5), Goal("Tilting down", .tilt, -50...(-12)), Goal("Loose frame", .headsInFrame("a"), 5...14)],
-        start: setup("living", [("a", "ruth", 0.1, 0.1, 0)], hour: 10, camera: camera(4, wb: 5400, nd: 2)), prepare: all(lamp("key", "Key", "softbox", 45, 35, 2.4, 0.2, kelvin: 5600), frame(4, 10)), solve: frame(8, 10, raise: 1.35, lens: 35, eyes: SIMD2(0.5, 0.36))
+        start: setup("living", [("a", "ruth", 0.1, 0.1, 0)], hour: 10, camera: camera(4, wb: 5400, nd: 2)), prepare: all(lamp("key", "Key", "softbox", 55, 10, 2.8, 0.2, kelvin: 5600), frame(4, 10)), solve: frame(8, 10, raise: 1.35, lens: 35, eyes: SIMD2(0.5, 0.36))
     )
 
     private static let opDutch: Lesson = stage(

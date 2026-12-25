@@ -141,6 +141,10 @@ public struct FilmLight: Codable, Hashable, Identifiable, Sendable {
 
     public var direction: SIMD3<Float> { SIMD3(-sin(yaw) * cos(pitch), sin(pitch), -cos(yaw) * cos(pitch)) }
 
+    public var orientation: simd_quatf {
+        simd_quatf(angle: yaw, axis: SIMD3(0, 1, 0)) * simd_quatf(angle: pitch, axis: SIMD3(1, 0, 0))
+    }
+
     public mutating func aim(at target: SIMD3<Float>) {
         let d = target - position
         yaw = atan2(-d.x, -d.z)

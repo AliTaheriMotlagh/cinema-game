@@ -15,7 +15,7 @@ extension Curriculum {
         steps: ["They stand too far apart for this confession.", "Move them until they are about a metre apart.", "Frame them together."],
         tools: [.blocking, .move, .lens], goals: [Goal("About a metre apart", .gap("a", "b"), 0.7...1.35), Goal("Nell in frame", .inFrame("a"), 1...1), Goal("Danny in frame", .inFrame("b"), 1...1), Goal("Tight enough to read", .headsInFrame("a"), 2...8)],
         start: setup("living", [("a", "mara", -1.3, -1.0, 60), ("b", "sam", 1.7, 0.9, -120)], hour: 10, camera: camera(4, wb: 5400, nd: 2, lens: 28)),
-        prepare: all(lamp("key", "Key", "book", 40, 25, 2.4, 0.2, kelvin: 5600), frame(8, -20, lens: 28)),
+        prepare: all(lamp("key", "Key", "softbox", 30, 10, 2.8, 0.2, kelvin: 5600), frame(8, -20, lens: 28)),
         solve: { s, _ in
             s.state.actors[0].position = SIMD3(-0.4, 0, -0.2)
             s.state.actors[1].position = SIMD3(0.55, 0, 0.1)

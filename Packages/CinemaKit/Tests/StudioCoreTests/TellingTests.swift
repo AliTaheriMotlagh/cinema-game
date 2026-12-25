@@ -27,6 +27,18 @@ import simd
         #expect(Metric.offScreen("b").value(wide) == 0 && Metric.inFrame("b").value(wide) == 1)
         #expect(Metric.offScreen("nobody").value(wide) == 1)
     }
+
+    @Test("Our own gear counts as soon as a corner of it is in the picture")
+    func gear() {
+        var reading = Self.reading(camera: 0, 1.68, 5)
+        #expect(Metric.gearInShot.value(reading) == 0)
+        let face = SIMD3<Float>(0, 1.68, 0)
+        reading.state.grip = [GripPiece(id: "low", kind: .bounce, position: SIMD3(0, 0.1, 3), target: face), GripPiece(id: "behind", kind: .flag, position: SIMD3(0, 1.68, 7), target: face)]
+        #expect(reading.gearInShot.isEmpty)
+        reading.state.grip.append(GripPiece(id: "corner", kind: .flag, position: SIMD3(1.4, 1.68, 2), target: face))
+        reading.state.lights = [FilmLight(id: "key", name: "Key", fixture: "softbox", position: SIMD3(0.2, 2, 1), target: face)]
+        #expect(reading.gearInShot == ["corner", "key"])
+    }
 }
 
 @Suite("Moments in a scene") struct MomentTests {
