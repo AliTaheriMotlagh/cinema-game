@@ -105,6 +105,10 @@ struct DirectionJob: View {
     @State private var isRehearsing = false
     @State private var player: FilmPlayer?
     @State private var job: Task<Void, Never>?
+    @State private var beat: Int?
+    @State private var tab = Tab.lines
+
+    private enum Tab: Hashable { case lines, places }
 
     private var hasNews: Bool { intensity != bench.work.intensity || stage.setup.state.actors != bench.work.state.actors }
 
@@ -115,34 +119,61 @@ struct DirectionJob: View {
             JobBar(title: "Direction") { stopWatching(); collect(bench.scene); leave($0) }
         } leading: {
             if player == nil {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: px(12)) {
-                        script
-                        if bench.work.state.actors.count > 1 { eyes }
-                        BlockingPanel()
-                        Fader(title: "How big they play it", value: $intensity, range: 0.5 ... 1.6, label: { $0 < 0.8 ? "A whisper" : $0 < 1.2 ? "As written" : $0 < 1.4 ? "Big" : "To the back row" })
-                        if bench.work.hasPlayersShots, hasNews {
-                            Text("New staging means new shots. The takes you filmed for this scene will go.").font(.label(13)).foregroundStyle(Theme.lamp).fixedSize(horizontal: false, vertical: true)
-                        }
+                VStack(spacing: px(6)) {
+                    Choices(options: [(Tab.lines, "Lines"), (.places, "Places")], selection: $tab)
+                    switch tab {
+                    case .lines: ScriptPage(script: bench.work.script, reading: bench.work.reading ?? Reading(), names: bench.work.names, beat: $beat)
+                    case .places: places
                     }
-                    .padding(px(12))
                 }
-                .scrollIndicators(.never).background(.black.opacity(0.72), in: .rect(cornerRadius: px(10))).frame(width: px(isTight ? 260 : 310))
+                .frame(width: px(isTight ? 280 : 330))
             }
         } trailing: {
             VStack { Spacer(); if player == nil { WalkControl() } }
         } bottom: {
             HStack(spacing: px(12)) {
-                if player == nil { AngleRow(angle: $angle) }
+                if player == nil { AngleRow(angle: $angle) } else { LinePrompt(script: bench.work.script, reading: bench.work.reading ?? Reading(), names: bench.work.names, performance: bench.work.performance, time: player?.time ?? 0) }
                 Spacer(minLength: 0)
                 ActionButton(title: player == nil ? "Rehearse" : "Cut", symbol: player == nil ? "play.fill" : "stop.fill") { player == nil ? rehearse() : stopWatching() }.accessibilityIdentifier("rehearse")
             }
         }
+        .overlay { note }
         .overlay { if isRehearsing { Working(text: "They run their lines") } }
         .disabled(isRehearsing)
+        .animation(.easeOut(duration: 0.2), value: beat)
         .onAppear { open() }
-        .onChange(of: bench.scene) { old, _ in stopWatching(); collect(old); open() }
+        .onChange(of: bench.scene) { old, _ in beat = nil; stopWatching(); collect(old); open() }
         .onDisappear { job?.cancel(); player?.stop() }
+    }
+
+    @ViewBuilder private var note: some View {
+        if let beat, bench.work.script.beats.indices.contains(beat) {
+            let work = bench.work, reading = work.reading ?? Reading()
+            NoteCard(
+                script: work.script, beat: beat, name: work.names[work.script.beats[beat].part] ?? "", current: reading[beat], verb: work.script.verb(beat, in: reading),
+                give: { note in
+                    collect(bench.scene)
+                    bench.film.direct(bench.scene, beat, note)
+                    self.beat = nil
+                    Haptics.thump()
+                }, close: { self.beat = nil }
+            ).id(beat)
+        }
+    }
+
+    private var places: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: px(12)) {
+                if bench.work.state.actors.count > 1 { eyes }
+                BlockingPanel()
+                Fader(title: "How big they play it", value: $intensity, range: 0.5 ... 1.6, label: { $0 < 0.8 ? "A whisper" : $0 < 1.2 ? "As written" : $0 < 1.4 ? "Big" : "To the back row" })
+                if bench.work.hasPlayersShots, hasNews {
+                    Text("New staging means new shots. The takes you filmed for this scene will go.").font(.label(13)).foregroundStyle(Theme.lamp).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .padding(px(12))
+        }
+        .scrollIndicators(.never).background(.black.opacity(0.72), in: .rect(cornerRadius: px(10)))
     }
 
     /// Whose scene it is. The company cuts it from that side, and the press will ask.
@@ -154,14 +185,6 @@ struct DirectionJob: View {
             ))
             Text(bench.work.eyes == nil ? "We watch from outside, and take no side." : "We stay with this face, most of all when the other one is talking.").font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
         }
-    }
-
-    private var script: some View {
-        VStack(alignment: .leading, spacing: px(4)) {
-            Text(bench.work.script.heading).font(.script(12, bold: true))
-            Text(bench.work.script.action).font(.script(12))
-        }
-        .foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true).padding(px(9)).frame(maxWidth: .infinity, alignment: .leading).background(Theme.paper(.direction), in: .rect(cornerRadius: px(2)))
     }
 
     private func open() {

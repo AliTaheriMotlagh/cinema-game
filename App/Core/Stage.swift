@@ -52,6 +52,8 @@ final class Stage {
     @ObservationIgnored var onTick: ((Double, People) -> Void)?
     @ObservationIgnored private(set) var livePeople: People = [:]
     @ObservationIgnored var showsFlicker = false
+    /// The microphone, when it is anywhere near the picture.
+    @ObservationIgnored var microphone: StageFrame.Microphone?
 
     @ObservationIgnored private let content: StageContent
     @ObservationIgnored private let renderer: StageRenderer
@@ -98,6 +100,7 @@ final class Stage {
         hidesGear = false
         allowsCamera = true
         showsFlicker = false
+        microphone = nil
         monitor = Monitor()
         stick = .zero
         rise = 0
@@ -299,6 +302,7 @@ final class Stage {
         frame.meters = StageReading.meterRequests(livePeople)
         frame.isCut = cutNow
         frame.viewer = viewer
+        frame.microphone = microphone
         if showsFlicker {
             let e = setup.camera.exposure, depth = Exposure.flicker(shutterAngle: e.shutterAngle, frameRate: e.frameRate, mains: 50, lampDepth: 0.9)
             frame.flicker = 1 + depth * 2.2 * sin(idleTime * 2 * .pi * 3.4)

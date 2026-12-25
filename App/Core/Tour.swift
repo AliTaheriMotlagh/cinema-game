@@ -7,8 +7,14 @@ import StudioCore
 enum Tour {
     private static let samples = ["op.closeup", "dp.nd", "gf.three", "pd.palette", "vx.key", "cl.balance", "di.block", "op.pan", "fp.rack", "so.boom", "op.zolly", "gr.dolly", "ac.clap", "fo.steps", "ad.day", "pr.budget", "sd.mix", "cm.score", "st.fall", "wr.subtext", "sc.continuity", "ca.read", "di.eyes", "di.rhyme", "ed.join", "ar.caption", "wr.secret", "ac.small", "id.pitch", "op.moment", "ed.hold"]
 
-    static func run(_ game: Game, isFull: Bool) async {
+    static func run(_ game: Game, isFull: Bool, isDays: Bool) async {
         try? await Task.sleep(for: .seconds(3))
+        if isDays {
+            game.setName("Ada Reel")
+            await days(game)
+            LaunchPlan.log("tour over")
+            return
+        }
         await stop("00-welcome", seconds: 1)
         game.setName("Ada Reel")
         for id in ["dp.nd", "dp.exposure", "op.closeup", "ac.slate", "ac.clap"] { if let lesson = Lesson.named(id) { game.finish(lesson, score: 94) } }
@@ -50,6 +56,24 @@ enum Tour {
         LaunchPlan.log("tour over")
     }
 
+    /// The director's road, and every day on it from the first note to the screening.
+    private static func days(_ game: Game) async {
+        await visit(game, "00-road", [.career, .role("director")])
+        for id in ["id.sort", "id.second", "id.keep", "id.pitch"] { if let lesson = Lesson.named(id) { game.finish(lesson, score: 94) } }
+        await visit(game, "01-road", [.career, .role("director")])
+        game.skipsBriefs = true
+        for lesson in Curriculum.all {
+            guard case .floor = lesson.activity else { continue }
+            game.guide = { await stop("\(lesson.id)-\($0)", seconds: 0.8) }
+            game.path = [.career, .role("director"), .lesson(lesson.id)]
+            await until(600) { game.progress.records[lesson.id] != nil }
+            game.guide = nil
+            await stop("\(lesson.id)-review", seconds: 1.5)
+        }
+        let film = game.newFilm(.named("reel"))
+        await visit(game, "10-direction", [.films, .film(film.id), .job(film.id, .direction)], seconds: 4)
+    }
+
     /// Makes a small movie file of the film, to be watched afterwards.
     private static func export(_ game: Game, _ id: UUID) async {
         guard let film = game.film(id), film.isShot, let plan = try? await Soundtrack.plan(film, company: game.company) else { return }
@@ -70,7 +94,7 @@ enum Tour {
     /// Lessons that have to rehearse a scene before they show anything.
     private static func isTimed(_ id: String) -> Bool {
         switch Lesson.named(id)?.activity {
-        case .cue, .follow, .mix: true
+        case .cue, .follow, .mix, .floor: true
         default: false
         }
     }

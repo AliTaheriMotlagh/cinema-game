@@ -194,4 +194,27 @@ import simd
         #expect(!text.contains("viewpoint") && !text.contains("\"rule\""))
         #expect(try JSONDecoder().decode(FilmProject.self, from: data) == film && film.scenes[0].eyes == "a")
     }
+
+    @Test("What the actors are given to do is noticed", arguments: Story.all.flatMap(\.scenes).map(\.id))
+    func acting(scene: String) {
+        var work = SceneWork(scene: scene, state: StageState(set: "office"))
+        let page = Critics.judgeActing(work)
+        work.reading = Reading(verbs: Dictionary(uniqueKeysWithValues: work.script.beats.indices.map { ($0, Emotion.sad) }))
+        let flat = Critics.judgeActing(work)
+        #expect(page.score >= 0.5 && flat.score < 0.4 && !page.note.isEmpty, "\(scene): page \(page), flat \(flat)")
+    }
+
+    @Test("A note for one line sends the scene back to rehearsal, and handing the job back takes it away")
+    func notes() {
+        var film = FilmProject(story: .named("reel")) { _ in nil }
+        film.scenes = [SceneWork(scene: "reel1", state: StageState(set: "office"))]
+        film.scenes[0].performance = Performance(duration: 10, tracks: [:])
+        film.direct(0, 1, .init(verb: .warm))
+        #expect(film.scenes[0].reading?[1].verb == .warm && film.scenes[0].performance == nil)
+        film.direct(0, 1, .init())
+        #expect(film.scenes[0].reading == nil)
+        film.direct(0, 4, .init(isCut: true))
+        film.leaveToCrew(.direction)
+        #expect(film.scenes[0].reading == nil)
+    }
 }

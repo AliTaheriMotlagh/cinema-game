@@ -17,6 +17,8 @@ final class FilmPlayer {
 
     /// Holds the camera instead of the edit: a player operating a shot, or a lesson that wants its own angle.
     @ObservationIgnored var hand: ((Double, People) -> CameraState)?
+    /// Changes the camera of a finished shot on its way to the screen: accidents that were printed.
+    @ObservationIgnored var touch: ((CameraState, Shot, Double) -> CameraState)?
     @ObservationIgnored var onEnd: (() -> Void)?
 
     @ObservationIgnored private let game: Game
@@ -162,17 +164,19 @@ final class FilmPlayer {
             guard let cut = live.cut(at: t), let shot = live.shot(cut.shot) else { return (work.state.camera, false) }
             let isCut = shot.id != lastShot
             lastShot = shot.id
-            return (shot.take.camera(at: t), isCut)
+            let camera = shot.take.camera(at: t)
+            return (touch?(camera, shot, t) ?? camera, isCut)
         }
     }
 }
 
 extension Game {
     /// A scene with its first cast: acted, voiced and lit, for lessons that need something to happen.
-    func rehearsal(of scene: String) async throws -> (film: FilmProject, index: Int) {
+    func rehearsal(of scene: String, reading: Reading? = nil) async throws -> (film: FilmProject, index: Int) {
         let story = Story.all.first { $0.scenes.contains { $0.id == scene } } ?? Story.all[0]
         var film = FilmProject(story: story) { try? self.content.manifest($0) }
         guard let index = film.scenes.firstIndex(where: { $0.scene == scene }) else { throw CocoaError(.fileNoSuchFile) }
+        film.scenes[index].reading = reading
         film.scenes[index].performance = try await company.rehearse(film.scenes[index])
         try company.call(film.scenes[index]).light(&film.scenes[index], meter: stage.meter)
         film.scenes[index].isLitByPlayer = true

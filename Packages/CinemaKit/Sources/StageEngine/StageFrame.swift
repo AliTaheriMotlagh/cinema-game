@@ -63,6 +63,19 @@ public struct StageFrame: Sendable {
     public var viewer: CameraState?
     /// Brightness multiplier from lamps that pulse with the mains.
     public var flicker = 1.0
+    /// The microphone on its pole. It is drawn even when the other gear is painted out: seeing it is the point.
+    public var microphone: Microphone?
+
+    public struct Microphone: Hashable, Sendable {
+        public var position: SIMD3<Float>
+        /// What it points at.
+        public var target: SIMD3<Float>
+
+        public init(position: SIMD3<Float>, target: SIMD3<Float>) {
+            self.position = position
+            self.target = target
+        }
+    }
 
     public init(state: StageState, poses: [String: BodyPose], time: Double) {
         self.state = state

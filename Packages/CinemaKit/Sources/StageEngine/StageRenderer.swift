@@ -624,8 +624,8 @@ public final class StageRenderer {
     }
 
     private func gatherGear(_ frame: StageFrame, plan: LightingPlan, into list: inout [Drawable]) {
-        if frame.hidesGear, frame.viewer == nil { return }
         var transforms: [String: simd_float4x4] = [:]
+        defer { gearTransforms = transforms }
         func add(_ parts: [GearPart], _ transform: simd_float4x4, id: String, radius: Float, owner: String? = nil, glow: SIMD4<Float> = .zero) {
             transforms[id] = transform
             let before = frame.isCut ? transform : gearTransforms[id] ?? transform
@@ -647,6 +647,14 @@ public final class StageRenderer {
             let foot = SIMD3(position.x, 0, position.z)
             add(gear.stand(height: position.y - 0.05), simd_float4x4(translation: foot), id: "\(id)-stand", radius: max(position.y, 0.6), owner: owner)
         }
+        if let microphone = frame.microphone {
+            // Hangs from the far end of the room, so the pole leaves the picture at the top.
+            let away = simd_normalize(SIMD3(microphone.position.x - frame.camera.position.x, 0, microphone.position.z - frame.camera.position.z) + SIMD3(0, 0, 1e-4))
+            let down = simd_normalize(microphone.target - microphone.position), side = simd_normalize(simd_cross(down, away) + SIMD3(1e-4, 0, 0)), up = simd_cross(side, down)
+            let turn = simd_quatf(simd_float3x3(simd_cross(up, -down), up, -down))
+            add(gear.boom(), simd_float4x4(position: microphone.position, rotation: turn), id: "microphone", radius: 2.8)
+        }
+        if frame.hidesGear, frame.viewer == nil { return }
         for lamp in frame.state.lights {
             let rotation = simd_quatf(angle: lamp.yaw, axis: SIMD3(0, 1, 0)) * simd_quatf(angle: lamp.pitch, axis: SIMD3(1, 0, 0))
             let area = lamp.faceSize.x * lamp.faceSize.y * (lamp.kind.shape == .lantern ? .pi / 4 : 1)
@@ -665,7 +673,6 @@ public final class StageRenderer {
             add(gear.camera(), simd_float4x4(position: camera.position, rotation: camera.orientation), id: "camera", radius: 0.9)
             if camera.support != .drone { stand(under: camera.position - SIMD3(0, 0.1, 0) - camera.forward * 0.24, id: "camera", owner: "camera") }
         }
-        gearTransforms = transforms
     }
 
     // MARK: Scene encoding

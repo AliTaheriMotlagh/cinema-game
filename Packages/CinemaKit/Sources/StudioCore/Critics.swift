@@ -136,7 +136,9 @@ public enum Critics {
         let n = max(camera.count, 1), framing = camera.framing / n, focus = camera.focus / n
         let lighting = mean(light, 0.55) * 0.65 + mean(contrasts, 0.55) * 0.35
         let casting = mean(film.cast.map { fit(CastMember.named($1), story: film.story, part: $0) }, 0.5)
-        let direction = casting * 0.7 + 0.3 * mean(film.scenes.map { Composition.falloff($0.intensity, inside: 0.8 ... 1.15, softness: 0.5) }, 1)
+        let played = film.scenes.map(judgeActing), acting = mean(played.map(\.score), 0.5)
+        let actingNote = (acting >= 0.7 ? played.max { $0.score < $1.score } : played.min { $0.score < $1.score })?.note ?? ""
+        let direction = casting * 0.45 + acting * 0.4 + 0.15 * mean(film.scenes.map { Composition.falloff($0.intensity, inside: 0.8 ... 1.15, softness: 0.5) }, 1)
 
         var soundScore = 0.45, soundNote = "There is no soundtrack to speak of."
         if let s = sound {
@@ -154,7 +156,7 @@ public enum Critics {
         }
         let crafts = [
             craft("Story", telling, toldNote, toldNote),
-            craft("Direction", direction, "The cast belong in these rooms.", "The casting fights the script."),
+            craft("Direction", direction, acting >= 0.6 ? actingNote : "The cast belong in these rooms.", casting < acting ? "The casting fights the script." : actingNote),
             craft("Camera", framing * 0.6 + focus * 0.4, focus < 0.75 ? "Handsome frames, not always sharp." : "Every frame knows where to look.", focus < 0.6 ? "Eyes keep slipping out of focus." : "Heads drift to the edges and stay there."),
             craft("Light", lighting, "The light has an opinion.", mean(light, 1) < 0.5 ? "Faces are lost: too dark or burnt away." : "Evenly lit, and evenly dull."),
             craft("Editing", cutScore, cutNote, cutNote),

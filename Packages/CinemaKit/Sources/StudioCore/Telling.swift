@@ -139,6 +139,27 @@ public extension Critics {
         return (score, worst.score < 0.6 || good.isEmpty ? worst.poor : good[play.lines.count % good.count])
     }
 
+    /// What the actors were given to do, 0 to 1: whether anybody changes, whether they pull against each other, and
+    /// whether the scene ends somewhere else than where it began.
+    static func judgeActing(_ work: SceneWork) -> (score: Double, note: String) {
+        let lines = work.script.spoken(in: work.reading ?? Reading())
+        guard lines.count > 1 else { return (0.3, "Nobody says anything, and nobody seems to mind.") }
+        var pairs = 0.0, fresh = 0.0, pulls: [Double] = []
+        for (i, line) in lines.enumerated() {
+            if let last = lines[..<i].last(where: { $0.part == line.part }) { pairs += 1; if last.verb != line.verb { fresh += 1 } }
+            if i > 0, lines[i - 1].part != line.part { pulls.append(abs(lines[i - 1].verb.push - line.verb.push)) }
+        }
+        let leads = lines.map { $0.part == "a" ? $0.verb.push : -$0.verb.push }, half = (leads.count + 1) / 2
+        func mean(_ v: some Collection<Double>) -> Double { v.isEmpty ? 0 : v.reduce(0, +) / Double(v.count) }
+        let marks: [(score: Double, good: String, poor: String)] = [
+            (pairs == 0 ? 0.6 : fresh / pairs, "Nobody plays the same thing twice.", "They play one note, and hold it."),
+            (pulls.isEmpty ? 0.7 : min(1, mean(pulls) / 0.55), "They really do want something from each other.", "They agree about everything, which is no use to us."),
+            (min(1, abs(mean(leads[..<half]) - mean(leads[half...])) / 0.35), "By the end, somebody else has the upper hand.", "It ends exactly where it began."),
+        ]
+        let score = mean(marks.map(\.score)), worst = marks.min { $0.score < $1.score }!, best = marks.max { $0.score < $1.score }!
+        return (score, worst.score < 0.6 ? worst.poor : best.good)
+    }
+
     /// What the press says about a promise.
     static func judge(_ rule: Rule, in film: FilmProject) -> FilmReport.Promise {
         let isKept = film.keeps(rule)

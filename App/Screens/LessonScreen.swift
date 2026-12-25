@@ -47,6 +47,7 @@ struct LessonScreen: View {
         case let .board(l): BoardStation(lesson: lesson, board: l, finish: finish)
         case let .mix(l): MixStation(lesson: lesson, mix: l, isLive: isBriefed && take == nil, finish: finish)
         case let .spot(l): SpotStation(lesson: lesson, spot: l, finish: finish)
+        case let .floor(l): FloorStation(lesson: lesson, plan: l, isLive: isBriefed && take == nil, finish: finish)
         }
     }
 
@@ -61,7 +62,7 @@ struct LessonScreen: View {
     /// A set may show through the review. Rows of words may not.
     private var isOnSet: Bool {
         switch lesson.activity {
-        case .stage, .cue, .follow: true
+        case .stage, .cue, .follow, .floor: true
         case .board, .mix, .spot: false
         }
     }
@@ -95,10 +96,16 @@ struct LessonScreen: View {
         }
     }
 
+    /// What to learn next: the job the player came from decides, and after its last lesson the whole crew list does.
+    private var next: Lesson? {
+        for case let .role(id) in game.path { if let next = lesson.next(for: id) { return next } }
+        return Curriculum.path.firstIndex { $0.id == lesson.id }.flatMap { i in Curriculum.path.indices.contains(i + 1) ? Curriculum.path[i + 1] : nil }
+    }
+
     /// After every take the camera assistant looks for hairs in the gate. Here it is the marks.
     private func gate(_ take: Take) -> some View {
         let stars = Scoring.stars(take.score), isPassed = take.score >= Scoring.pass
-        let next = Curriculum.path.firstIndex { $0.id == lesson.id }.flatMap { i in Curriculum.path.indices.contains(i + 1) ? Curriculum.path[i + 1] : nil }
+        let next = next
         return ZStack {
             Color.black.opacity(isOnSet ? 0.8 : 0.95).ignoresSafeArea()
             ScrollView {

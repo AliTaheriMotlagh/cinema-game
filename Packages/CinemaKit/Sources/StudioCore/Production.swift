@@ -65,6 +65,18 @@ public extension FilmProject {
     /// The next job a player would naturally take.
     var nextJob: Job? { Job.allCases.first { !done.contains($0) } }
 
+    /// Gives an actor a note for one line. They play the scene again, so every shot of it is made again.
+    mutating func direct(_ scene: Int, _ beat: Int, _ note: Reading.Note) {
+        guard scenes.indices.contains(scene) else { return }
+        var reading = scenes[scene].reading ?? Reading()
+        guard reading[beat] != note else { return }
+        reading[beat] = note
+        scenes[scene].reading = reading.isEmpty ? nil : reading
+        if !scenes[scene].isLitByPlayer { scenes[scene].state.lights = [] }
+        scenes[scene].restage()
+        premiere = nil
+    }
+
     mutating func finish(_ job: Job) {
         done.insert(job)
         premiere = nil
@@ -88,6 +100,7 @@ public extension FilmProject {
             for i in scenes.indices {
                 scenes[i].intensity = 1
                 scenes[i].viewpoint = nil
+                scenes[i].reading = nil
                 scenes[i].restage()
             }
         case .lighting:

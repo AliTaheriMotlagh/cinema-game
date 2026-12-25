@@ -106,6 +106,37 @@ final class RollCreditsUITests: XCTestCase {
         XCTAssertEqual(element("score").label, "Score 100 of 100")
     }
 
+    /// A day on the floor: a note, a rehearsal, one print, and home.
+    func testShootingDay() {
+        launch("-openLesson", "di.day.turn")
+        tap("start", timeout: 60)
+        tap("choice.Script", timeout: 90)
+        tap("beat.0")
+        tap("verb.determined")
+        keep("A note")
+        tap("giveNote")
+        XCTAssertTrue(element("beat.0").label.contains("Make them agree"), element("beat.0").label)
+        tap("rehearse")
+        tap("cut", timeout: 90)
+        tap("choice.Shots", timeout: 30)
+        tap("shot.closeA")
+        tap("roll")
+        XCTAssertTrue(element("cut").waitForExistence(timeout: 90), "The camera never rolled")
+        keep("Rolling")
+        // The whole take, and then a decision.
+        tap("print", timeout: 90)
+        answerWhoeverAsks()
+        XCTAssertTrue(element("shot.closeA").label.contains("printed"), element("shot.closeA").label)
+        tap("wrap")
+        tap("skip", timeout: 90)
+        XCTAssertTrue(element("score").waitForExistence(timeout: 30), "No review after the day")
+        keep("The morning after")
+    }
+
+    private func answerWhoeverAsks() {
+        while element("answer.0").waitForExistence(timeout: 2) { element("answer.0").tap() }
+    }
+
     /// Turns the device while working. Every control has to stay on the glass and under a finger.
     func testEveryStationFitsBothWays() {
         let stations: [(lesson: String, controls: [String])] = [

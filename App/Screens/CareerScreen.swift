@@ -85,47 +85,77 @@ struct RoleScreen: View {
     var role: Role
 
     var body: some View {
-        let lessons = Lesson.lessons(for: role.id)
+        let chapters = Chapter.path(of: role.id)
         ZStack(alignment: .topLeading) {
-            ScrollView {
-                Paper(colour: Theme.paper(role.department)) {
-                    VStack(alignment: .leading, spacing: px(18)) {
-                        VStack(alignment: .leading, spacing: px(6)) {
-                            Text(role.department.name).font(.label(15)).opacity(0.65)
-                            Text(role.title).font(.title(34)).accessibilityAddTraits(.isHeader)
-                            Text(role.pitch).font(.script(17)).fixedSize(horizontal: false, vertical: true)
-                        }
-                        VStack(spacing: 0) {
-                            ForEach(lessons) { lesson in
-                                Button { game.path.append(.lesson(lesson.id)) } label: {
-                                    HStack(spacing: px(14)) {
-                                        Image(systemName: lesson.symbol).font(.symbol(18)).frame(width: px(28)).opacity(0.75)
-                                        Text(lesson.title).font(.label(19)).multilineTextAlignment(.leading)
-                                        Spacer()
-                                        if game.progress.isPassed(lesson.id) {
-                                            PaperStars(count: game.progress.stars(lesson.id))
-                                        } else {
-                                            Image(systemName: "arrow.right").font(.symbol(15, .semibold))
+            ScrollViewReader { proxy in
+                ScrollView {
+                    Paper(colour: Theme.paper(role.department)) {
+                        VStack(alignment: .leading, spacing: px(18)) {
+                            VStack(alignment: .leading, spacing: px(6)) {
+                                Text(role.department.name).font(.label(15)).opacity(0.65)
+                                Text(role.title).font(.title(34)).accessibilityAddTraits(.isHeader)
+                                Text(role.pitch).font(.script(17)).fixedSize(horizontal: false, vertical: true)
+                            }
+                            if let chapters {
+                                ForEach(Array(chapters.enumerated()), id: \.element.id) { i, chapter in
+                                    VStack(alignment: .leading, spacing: px(3)) {
+                                        HStack(alignment: .firstTextBaseline, spacing: px(12)) {
+                                            Text("\(i + 1)").font(.gear(22)).frame(width: px(28), alignment: .leading)
+                                            Text(chapter.title).font(.title(21))
                                         }
+                                        .accessibilityElement(children: .combine).accessibilityAddTraits(.isHeader)
+                                        Text(chapter.line).font(.script(14)).opacity(0.85).fixedSize(horizontal: false, vertical: true).padding(.leading, px(40)).padding(.bottom, px(4))
+                                        list(chapter.lessons.compactMap(Lesson.named))
                                     }
-                                    .frame(minHeight: px(52)).contentShape(.rect)
+                                    .padding(.top, px(6)).id(chapter.id)
                                 }
-                                .buttonStyle(Press())
-                                .accessibilityIdentifier("lesson.\(lesson.id)")
-                                Rectangle().fill(Theme.ink.opacity(0.18)).frame(height: px(1))
+                            } else {
+                                list(Lesson.lessons(for: role.id))
+                            }
+                            if game.progress.hasEarned(role.id) {
+                                Text("Your name is in the credits. Every film you make from now on says so.").font(.script(15))
                             }
                         }
-                        if game.progress.hasEarned(role.id) {
-                            Text("Your name is in the credits. Every film you make from now on says so.").font(.script(15))
-                        }
                     }
+                    .frame(maxWidth: px(660)).padding(.vertical, px(26)).padding(.horizontal, px(74))
+                    .frame(maxWidth: .infinity)
                 }
-                .frame(maxWidth: px(660)).padding(.vertical, px(26)).padding(.horizontal, px(74))
-                .frame(maxWidth: .infinity)
+                .onAppear {
+                    // A long road opens where the player stopped.
+                    guard let chapters, let here = chapters.first(where: { $0.lessons.contains { !game.progress.isPassed($0) } }), here.id != chapters[0].id else { return }
+                    proxy.scrollTo(here.id, anchor: .top)
+                }
             }
             BackButton().padding(px(16))
         }
         .background(Theme.black)
+    }
+
+    private func list(_ lessons: [Lesson]) -> some View {
+        VStack(spacing: 0) {
+            ForEach(lessons) { lesson in
+                Button { game.path.append(.lesson(lesson.id)) } label: {
+                    HStack(spacing: px(14)) {
+                        Image(systemName: lesson.symbol).font(.symbol(18)).frame(width: px(28)).opacity(0.75)
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text(lesson.title).font(.label(19)).multilineTextAlignment(.leading)
+                            // On somebody else's road it helps to know whose job this is.
+                            if lesson.role != role.id { Text(Role.named(lesson.role).title).font(.label(13)).opacity(0.6) }
+                        }
+                        Spacer()
+                        if game.progress.isPassed(lesson.id) {
+                            PaperStars(count: game.progress.stars(lesson.id))
+                        } else {
+                            Image(systemName: "arrow.right").font(.symbol(15, .semibold))
+                        }
+                    }
+                    .frame(minHeight: px(52)).contentShape(.rect)
+                }
+                .buttonStyle(Press())
+                .accessibilityIdentifier("lesson.\(lesson.id)")
+                Rectangle().fill(Theme.ink.opacity(0.18)).frame(height: px(1))
+            }
+        }
     }
 }
 
@@ -146,6 +176,7 @@ extension Lesson {
         case .board: "rectangle.stack"
         case .mix: "slider.horizontal.3"
         case .spot: "eye"
+        case .floor: "megaphone"
         }
     }
 }

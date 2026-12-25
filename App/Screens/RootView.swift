@@ -45,7 +45,7 @@ struct RootView: View {
     private func openRequestedScreen() {
         let plan = LaunchPlan.current
         if plan.tours {
-            Task { await Tour.run(game, isFull: plan.toursFully) }
+            Task { await Tour.run(game, isFull: plan.toursFully, isDays: plan.toursDays) }
             return
         }
         guard plan.goesSomewhere else { return }

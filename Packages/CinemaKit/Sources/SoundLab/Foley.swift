@@ -103,6 +103,27 @@ public enum Foley {
         return out
     }
 
+    /// A propeller aeroplane on its way somewhere else, over the best line of the scene.
+    public static func plane(seconds: Double = 4.5, seed: UInt64 = 5) -> Audio {
+        let n = Int(seconds * Audio.rate)
+        var dice = Dice(seed), low: Float = 0, air: Float = 0, phase = 0.0
+        var out = Audio(seconds: seconds)
+        for i in 0 ..< n {
+            let t = Double(i) / Double(n), swell = Float(pow(sin(t * .pi), 1.3))
+            // It drops in pitch as it passes.
+            phase += (118 - 26 * (0.5 + 0.5 * tanh((t - 0.5) * 5))) / Audio.rate
+            var hum: Double = 0
+            for k in 1 ... 7 { hum += sin(phase * Double(k) * 2 * .pi + Double(k * k)) / Double(k) }
+            let beat = 0.75 + 0.25 * sin(phase * 0.031 * 2 * .pi * 3)
+            low += (dice.noise() - low) * 0.03
+            air += (low - air) * 0.2
+            let x = (Float(hum * beat) * 0.16 + air * 1.1) * swell * 0.55, side = Float(0.5 + 0.35 * tanh((t - 0.5) * 4))
+            out.left[i] = x * (1.1 - side)
+            out.right[i] = x * (0.1 + side)
+        }
+        return out
+    }
+
     /// The breath before a line.
     public static func breath() -> Audio {
         Audio(mono: burst(0.4, attack: 0.14, decay: 0.09, seed: 21, filter: .bandPass(1700, q: 0.5), gain: 0.25))
@@ -121,6 +142,7 @@ public enum Foley {
         case "cut", "hold": cut()
         case "shutter": shutter()
         case "gust": gust(seed: seed)
+        case "plane": plane(seed: seed)
         case "breath": breath()
         case "track": track()
         case "step": footstep(surface, seed: seed)
