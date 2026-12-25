@@ -66,13 +66,10 @@ struct CameraJob: View {
                 if !isTight { if phase != .rolling { TakeInfo() } } else if phase == .framing { AngleRow(angle: $angle, angles: AutoCrew.Angle.allCases, lens: bench.film.rule?.lens) }
             }
             .disabled(phase == .slate || phase == .rolling)
-        } leading: {
-            VStack { Spacer(); if phase != .watching { WalkControl() } }
-        } trailing: {
-            VStack(alignment: .trailing, spacing: px(8)) {
+        } leading: { EmptyView() } trailing: {
+            VStack {
                 if phase == .framing || phase == .watching { list }
                 Spacer(minLength: 0)
-                roll
             }
         } bottom: {
             VStack(spacing: px(4)) {
@@ -80,11 +77,13 @@ struct CameraJob: View {
                     ProgressView(value: recorder.progress).tint(Theme.record).frame(maxWidth: px(520)).opacity(phase == .rolling ? 1 : 0)
                 } else {
                     if !isTight { AngleRow(angle: $angle, angles: AutoCrew.Angle.allCases, lens: bench.film.rule?.lens) }
-                    ToolRow(tools: tools, selection: $tool)
-                    ToolControl(tool: tool).frame(maxWidth: px(640))
+                    ToolDesk(tools: tools, selection: $tool)
                 }
             }
-        }
+            .frame(maxWidth: .infinity)
+        } stick: {
+            if phase != .watching { WalkControl() }
+        } shutter: { roll }
         .overlay { if phase == .slate { Slate(scene: bench.work.script.heading, take: takes) } }
         .onAppear { open() }
         .onChange(of: bench.scene) { open() }

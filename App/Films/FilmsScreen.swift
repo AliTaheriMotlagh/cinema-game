@@ -32,7 +32,7 @@ struct FilmsScreen: View {
                 }
                 .padding(.horizontal, px(20)).padding(.top, px(20)).padding(.bottom, px(40))
             }
-            BackButton().padding(px(16))
+            BackButton().inCorner()
         }
         .background(Theme.black)
         .onAppear { game.sound.ambience(set: nil) }

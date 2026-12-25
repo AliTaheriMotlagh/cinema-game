@@ -121,18 +121,30 @@ struct FrameLines: View {
 }
 
 /// The set, the picture's place on it, and controls laid round that place.
-struct SetScreen<Overlay: View, Top: View, Leading: View, Trailing: View, Bottom: View>: View {
+///
+/// With room, panels stand on both sides of the picture. On a phone the stick and the shutter go into the corners, where
+/// the thumbs are, and everything between them belongs to the picture.
+struct SetScreen<Overlay: View, Top: View, Leading: View, Trailing: View, Bottom: View, Stick: View, Shutter: View>: View {
     @Environment(Stage.self) private var stage
     @Environment(\.room) private var room
+    @Environment(\.wings) private var wings
     @Environment(\.isCovered) private var isCovered
     var canLook = false
     var showsThirds = false
     var isRolling = false
+    /// The leading side holds a panel that wants all the height it can get.
+    var hasPanel = false
+    /// What stands under the picture needs the whole width, panel or not.
+    var isDeskWide = false
     @ViewBuilder var overlay: (CGSize) -> Overlay
     @ViewBuilder var top: Top
     @ViewBuilder var leading: Leading
     @ViewBuilder var trailing: Trailing
     @ViewBuilder var bottom: Bottom
+    /// Walks the camera. On a phone it gives way to an open panel.
+    @ViewBuilder var stick: Stick
+    /// The button that rolls.
+    @ViewBuilder var shutter: Shutter
     @State private var whole = CGRect.zero
     @State private var window = CGRect.zero
 
@@ -146,26 +158,18 @@ struct SetScreen<Overlay: View, Top: View, Leading: View, Trailing: View, Bottom
             }
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { whole = $0; place() }
             .ignoresSafeArea()
-            VStack(spacing: px(6)) {
-                top.remoteRegion()
-                if room.isTall {
-                    // Standing up, the picture takes the top of the glass and the tools lie under it.
-                    finder
-                    if hasSides { HStack(alignment: .bottom, spacing: px(8)) { leading; Spacer(minLength: 0); trailing }.frame(height: room.height * 0.42) }
-                } else {
-                    HStack(spacing: px(8)) { leading.remoteRegion(fills: false); finder; trailing.remoteRegion(fills: false) }.remoteRegion()
-                }
-                bottom.remoteRegion()
+            Group {
+                if room.isTall { standing } else if room.isHandheld { handheld } else { roomy }
             }
-            .padding(.horizontal, px(10)).padding(.vertical, px(8))
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            // Exactly the room there is. Whatever is too big for it runs out at the bottom, never over the way out at the top.
+            .frame(width: room.width, height: room.height, alignment: .top)
             .opacity(isCovered ? 0 : 1)
         }
         .onAppear(perform: place)
         .onChange(of: stage.isReady) { place() }
     }
 
-    private var hasSides: Bool { Leading.self != EmptyView.self || Trailing.self != EmptyView.self }
+    private var hasSides: Bool { Leading.self != EmptyView.self || Trailing.self != EmptyView.self || Stick.self != EmptyView.self || Shutter.self != EmptyView.self }
 
     /// The gap between the controls, which is where the picture goes.
     private var finder: some View {
@@ -173,10 +177,82 @@ struct SetScreen<Overlay: View, Top: View, Leading: View, Trailing: View, Bottom
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { window = $0; place() }
     }
 
+    private var left: some View { VStack(alignment: .leading, spacing: px(8)) { leading; if !hasPanel { Spacer(minLength: 0); stick } } }
+    private var right: some View { VStack(alignment: .trailing, spacing: px(8)) { trailing; shutter } }
+
+    private var roomy: some View {
+        VStack(spacing: px(6)) {
+            top.remoteRegion()
+            HStack(spacing: px(8)) { left.remoteRegion(fills: false); finder; right.remoteRegion(fills: false) }.remoteRegion()
+            bottom.remoteRegion()
+        }
+        .padding(.horizontal, px(10)).padding(.vertical, px(8))
+    }
+
+    /// Standing up, the picture takes the top of the glass and the tools lie under it.
+    private var standing: some View {
+        VStack(spacing: px(6)) {
+            top
+            finder
+            if hasSides { HStack(alignment: .bottom, spacing: px(8)) { left; Spacer(minLength: 0); right }.frame(height: room.height * 0.42) }
+            bottom
+        }
+        .padding(.horizontal, px(10)).padding(.vertical, px(8))
+    }
+
+    private var handheld: some View {
+        // Rows along the top and the bottom reach into the corners of the glass. The middle keeps clear of the cut-out.
+        let reach = wings > 0 ? -wings : px(10), side = wings > 0 ? 0 : px(10)
+        return VStack(spacing: px(6)) {
+            top.padding(.horizontal, reach)
+            if hasPanel, !isDeskWide {
+                HStack(spacing: px(8)) {
+                    leading
+                    VStack(spacing: px(6)) {
+                        finder
+                        HStack(alignment: .bottom, spacing: px(8)) { bottom; trailing.environment(\.liesDown, true); shutter }.padding(.trailing, reach)
+                    }
+                }
+                .padding(.leading, side)
+            } else {
+                HStack(spacing: px(8)) {
+                    // The stick stands a little higher than its row. The picture keeps clear of it, and stays in the middle.
+                    if Stick.self != EmptyView.self, !hasPanel { Color.clear.frame(width: px(44)) }
+                    leading
+                    finder
+                    trailing
+                }
+                .padding(.horizontal, side)
+                HStack(alignment: .bottom, spacing: px(10)) { if !hasPanel { stick }; bottom; shutter }.padding(.horizontal, reach)
+            }
+        }
+        .padding(.top, px(10))
+    }
+
     /// Tells the stage which part of the view the recorded picture may use.
     private func place() {
         guard whole.width > 1, window.width > 1 else { return }
         let new = EdgeInsets(top: window.minY - whole.minY, leading: window.minX - whole.minX, bottom: whole.maxY - window.maxY, trailing: whole.maxX - window.maxX)
         if stage.insets != new { stage.insets = new }
+    }
+}
+
+extension SetScreen where Stick == EmptyView, Shutter == EmptyView {
+    init(
+        canLook: Bool = false, showsThirds: Bool = false, isRolling: Bool = false, hasPanel: Bool = false, isDeskWide: Bool = false, @ViewBuilder overlay: @escaping (CGSize) -> Overlay,
+        @ViewBuilder top: () -> Top, @ViewBuilder leading: () -> Leading, @ViewBuilder trailing: () -> Trailing, @ViewBuilder bottom: () -> Bottom
+    ) {
+        self.init(canLook: canLook, showsThirds: showsThirds, isRolling: isRolling, hasPanel: hasPanel, isDeskWide: isDeskWide, overlay: overlay, top: top, leading: leading, trailing: trailing, bottom: bottom, stick: { EmptyView() }, shutter: { EmptyView() })
+    }
+}
+
+/// Small round buttons beside a picture: a column where there is height, a row where there is none.
+struct SideButtons<Content: View>: View {
+    @Environment(\.liesDown) private var liesDown
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        let layout = liesDown ? AnyLayout(HStackLayout(spacing: px(6))) : AnyLayout(VStackLayout(spacing: px(6)))
+        layout { content }
     }
 }

@@ -14,6 +14,7 @@ struct RootView: View {
             }
             .frame(width: geometry.size.width, height: geometry.size.height)
             .environment(\.room, geometry.size)
+            .environment(\.wings, max(0, min(geometry.safeAreaInsets.leading, geometry.safeAreaInsets.trailing) - px(22)))
         }
         .safeAreaPadding(.all, Device.margin)
         .background(Theme.black.ignoresSafeArea())
@@ -81,6 +82,16 @@ struct BackButton: View {
     var body: some View {
         MonitorButton(symbol: symbol, label: "Back") { if !game.path.isEmpty { game.path.removeLast() } }.accessibilityIdentifier("back").comesLast()
     }
+}
+
+extension View {
+    /// The way out stands in the corner of the glass, not in the corner of the safe area.
+    func inCorner() -> some View { modifier(Corner()) }
+}
+
+private struct Corner: ViewModifier {
+    @Environment(\.wings) private var wings
+    func body(content: Content) -> some View { content.padding(.top, px(12)).padding(.leading, wings > 0 ? -wings : px(16)) }
 }
 
 /// A remote starts on the first thing it can reach, which would be the way out or a hint that costs points. So those

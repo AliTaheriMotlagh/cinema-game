@@ -121,7 +121,8 @@ struct MonitorButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: symbol).font(.symbol(17, .medium)).foregroundStyle(isOn ? Theme.black : .white).frame(width: px(44), height: px(44))
-                .background(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(.black.opacity(0.45)), in: .circle)
+                .background(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(Theme.key), in: .circle)
+                .overlay(Circle().stroke(.white.opacity(isOn ? 0 : 0.3), lineWidth: px(1)))
                 .contentShape(.circle)
         }
         .buttonStyle(Press(shape: .circle))

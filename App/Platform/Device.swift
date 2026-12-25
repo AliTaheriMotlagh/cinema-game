@@ -81,11 +81,18 @@ nonisolated func px(_ points: CGFloat) -> CGFloat { points * Device.scale }
 extension EnvironmentValues {
     @Entry var room: CGSize = .init(width: 844, height: 390)
     @Entry var isCovered: Bool = false
+    /// How far the corners of the glass reach past the safe area on either side. The cut-out for the camera sits halfway
+    /// up, so what stands in a corner is clear of it.
+    @Entry var wings: CGFloat = 0
+    /// Small buttons that stand in a column beside a picture lie in a row where there is no room for a column.
+    @Entry var liesDown: Bool = false
 }
 
 extension CGSize {
     /// A phone on its side.
     var isShallow: Bool { height < px(560) }
+    /// A phone on its side, held in two hands: no room above or below, and thumbs in the lower corners.
+    var isHandheld: Bool { isShallow && Device.canPoint }
     /// No room for panels on both sides of a picture worth looking at.
     var isSnug: Bool { isShallow || width < px(1100) }
     /// A phone or a slim window standing up.

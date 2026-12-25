@@ -25,7 +25,7 @@ struct FilmScreen: View {
                     }
                     .padding(.leading, px(isTight ? 20 : 74)).padding(.trailing, px(20)).padding(.top, px(isTight ? 74 : 20)).padding(.bottom, px(30))
                 }
-                BackButton().padding(px(16))
+                BackButton().inCorner()
             }
             .background(Theme.black)
             .onAppear { title = film.title; game.sound.ambience(set: nil) }

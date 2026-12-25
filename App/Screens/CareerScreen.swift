@@ -26,7 +26,7 @@ struct CareerScreen: View {
                 }
                 .onAppear { if let next = game.progress.next, !game.progress.records.isEmpty { proxy.scrollTo(next.role, anchor: .center) } }
             }
-            BackButton().padding(px(16))
+            BackButton().inCorner()
             if let next = game.progress.next {
                 HStack {
                     Spacer()
@@ -126,7 +126,7 @@ struct RoleScreen: View {
                     proxy.scrollTo(here.id, anchor: .top)
                 }
             }
-            BackButton().padding(px(16))
+            BackButton().inCorner()
         }
         .background(Theme.black)
     }

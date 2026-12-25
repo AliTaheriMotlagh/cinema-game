@@ -150,6 +150,7 @@ struct ToolBinding {
 struct ToolControl: View {
     @Environment(Stage.self) private var stage
     var tool: Tool
+    var isFlat = false
 
     private static let moveHelp: String = {
         #if os(tvOS)
@@ -168,7 +169,7 @@ struct ToolControl: View {
         let binding = ToolBinding(stage: stage, tool: tool)
         Group {
             if let spec = binding.spec {
-                Dial(spec: spec, value: binding.value)
+                Dial(spec: spec, value: binding.value, isFlat: isFlat)
             } else {
                 switch tool {
                 case .aspect: Choices(options: FrameAspect.allCases.map { ($0, $0.name) }, selection: $stage.setup.camera.aspect)
@@ -187,31 +188,70 @@ struct ToolControl: View {
     }
 }
 
+/// The tools of a job and the control of the one in hand. On a phone they share a line when they fit.
+struct ToolDesk: View {
+    @Environment(\.room) private var room
+    var tools: [Tool]
+    @Binding var selection: Tool
+
+    private var isFlat: Bool { room.isHandheld }
+
+    var body: some View {
+        Group {
+            if !isFlat {
+                VStack(spacing: px(2)) { row; control }
+            } else if selection.hasPanel {
+                row
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: px(12)) {
+                        if tools.count > 1 { ToolRow(tools: tools, selection: $selection, isWhole: true) }
+                        control.frame(minWidth: px(250), idealWidth: px(250), maxWidth: .infinity)
+                    }
+                    VStack(spacing: px(2)) { row; control }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    @ViewBuilder private var row: some View { if tools.count > 1 { ToolRow(tools: tools, selection: $selection) } }
+    @ViewBuilder private var control: some View { if !selection.hasPanel { ToolControl(tool: selection, isFlat: isFlat).frame(maxWidth: px(640)) } }
+}
+
 /// The row of tools.
 struct ToolRow: View {
     @Environment(Stage.self) private var stage
     var tools: [Tool]
     @Binding var selection: Tool
+    /// Shows every tool, and takes the width that needs.
+    var isWhole = false
 
     var body: some View {
-        ScrollView(.horizontal) {
-            HStack(spacing: px(5)) {
-                ForEach(tools, id: \.self) { tool in
-                    let isOn = tool == selection, reading = ToolBinding(stage: stage, tool: tool).reading
-                    Button { selection = tool; Haptics.click() } label: {
-                        HStack(spacing: px(6)) {
-                            Text(tool.name).font(.label(13)).foregroundStyle(isOn ? Theme.black.opacity(0.6) : Theme.dim)
-                            if !reading.isEmpty { Text(reading).font(.gear(17)).foregroundStyle(isOn ? Theme.black : .white) }
-                        }
-                        .lineLimit(1).padding(.horizontal, px(11)).frame(height: px(36)).background(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(.black.opacity(0.62)), in: .rect(cornerRadius: px(5))).frame(minHeight: px(44)).contentShape(.rect)
+        if isWhole {
+            buttons.fixedSize()
+        } else {
+            ScrollView(.horizontal) { buttons }
+                .scrollIndicators(.never)
+                .scrollClipDisabled(!Device.canPoint)
+                .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+        }
+    }
+
+    private var buttons: some View {
+        HStack(spacing: px(5)) {
+            ForEach(tools, id: \.self) { tool in
+                let isOn = tool == selection, reading = ToolBinding(stage: stage, tool: tool).reading
+                Button { selection = tool; Haptics.click() } label: {
+                    HStack(spacing: px(6)) {
+                        Text(tool.name).font(.label(13)).foregroundStyle(isOn ? Theme.black.opacity(0.6) : Theme.dim)
+                        if !reading.isEmpty { Text(reading).font(.gear(17)).foregroundStyle(isOn ? Theme.black : .white) }
                     }
-                    .buttonStyle(Press())
-                    .accessibilityLabel(tool.name).accessibilityValue(reading).accessibilityAddTraits(isOn ? .isSelected : []).accessibilityIdentifier("tool.\(tool.rawValue)")
+                    .lineLimit(1).padding(.horizontal, px(11)).frame(height: px(36)).background(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(Theme.key), in: .rect(cornerRadius: px(5))).frame(minHeight: px(44)).contentShape(.rect)
                 }
+                .buttonStyle(Press())
+                .accessibilityLabel(tool.name).accessibilityValue(reading).accessibilityAddTraits(isOn ? .isSelected : []).accessibilityIdentifier("tool.\(tool.rawValue)")
             }
         }
-        .scrollIndicators(.never)
-        .scrollClipDisabled(!Device.canPoint)
-        .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
     }
 }

@@ -21,7 +21,7 @@ struct NoticesScreen: View {
                 }
                 .frame(maxWidth: px(680), alignment: .leading).padding(.vertical, px(24)).padding(.horizontal, px(74)).frame(maxWidth: .infinity)
             }
-            BackButton().padding(px(16))
+            BackButton().inCorner()
         }
         .background(Theme.black)
         .accessibilityIdentifier("notices")

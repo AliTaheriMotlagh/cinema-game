@@ -41,7 +41,7 @@ struct PremiereScreen: View {
             Working(text: phase == .judging ? "The papers go to print" : crew.note.isEmpty ? "The house fills up" : crew.note, share: phase == .judging ? nil : crew.share)
         }
         .padding(px(24)).frame(maxWidth: .infinity, maxHeight: .infinity)
-        .overlay(alignment: .topLeading) { BackButton(symbol: "xmark").padding(px(16)) }
+        .overlay(alignment: .topLeading) { BackButton(symbol: "xmark").inCorner() }
     }
 
     // MARK: The screening
@@ -217,7 +217,7 @@ private struct Papers: View {
                 }
                 .frame(maxWidth: px(760)).padding(px(20)).padding(.leading, px(54)).frame(maxWidth: .infinity)
             }
-            BackButton().padding(px(16))
+            BackButton().inCorner()
         }
         .background(Theme.black)
         .onDisappear { exporter.cancel() }

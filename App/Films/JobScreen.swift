@@ -27,7 +27,7 @@ struct JobScreen: View {
                     Working(text: crew.note.isEmpty ? "Opening the set" : crew.note, share: crew.share)
                 }
                 .padding(px(24)).frame(maxWidth: .infinity, maxHeight: .infinity)
-                .overlay(alignment: .topLeading) { BackButton(symbol: "xmark").padding(px(16)) }
+                .overlay(alignment: .topLeading) { BackButton(symbol: "xmark").inCorner() }
             }
         }
         .task { await prepare() }

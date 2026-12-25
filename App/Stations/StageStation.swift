@@ -28,38 +28,30 @@ struct StageStation: View {
     private var isReady: Bool { floor.reading != nil && results.allSatisfy(\.isMet) }
 
     var body: some View {
-        SetScreen(canLook: stage.tools.contains(.move) && phase == .working && isLive, showsThirds: lesson.role == "operator", isRolling: phase == .rolling) { _ in
+        let hasPanel = tool.hasPanel && phase != .showing
+        SetScreen(canLook: stage.tools.contains(.move) && phase == .working && isLive, showsThirds: lesson.role == "operator", isRolling: phase == .rolling, hasPanel: hasPanel) { _ in
             EmptyView()
         } top: {
             HStack(alignment: .top, spacing: px(8)) {
                 BackButton(symbol: "xmark")
                 if isTight { GoalStrip(goals: stage.goals, results: results, refusals: refusals) } else { TakeInfo(isRolling: phase == .rolling); Spacer(minLength: 0) }
                 if isTight { Spacer(minLength: 0) }
+                MonitorButton(symbol: "lightbulb", label: "Show me. Costs \(Scoring.helpCost) points", isOn: phase == .showing) { show() }.accessibilityIdentifier("showMe").comesLast()
                 MonitorButton(symbol: "list.number", label: "Steps", isOn: showsSteps) { showsSteps.toggle() }.accessibilityIdentifier("steps").comesLast()
             }
         } leading: {
-            VStack(alignment: .leading, spacing: px(8)) {
-                if tool.hasPanel, phase != .showing {
-                    SetPanel(tool: tool).frame(width: px(isTight ? 250 : 300))
-                } else {
-                    Spacer(minLength: 0)
-                    if stage.tools.contains(.move) { walk }
-                }
-            }
+            if hasPanel { SetPanel(tool: tool).frame(width: px(isTight ? 250 : 300)) }
         } trailing: {
-            VStack(alignment: .trailing, spacing: px(8)) {
-                if !isTight { GoalList(goals: stage.goals, results: results, refusals: refusals).frame(width: px(250)) }
-                if !isTight, showsScope, size.height > px(720) { WaveformView().frame(width: px(250), height: px(110)) }
-                Spacer(minLength: 0)
-                monitorButtons
-                takeButton
-            }
+            if !isTight { GoalList(goals: stage.goals, results: results, refusals: refusals).frame(width: px(250)) }
+            if !isTight, showsScope, size.height > px(720) { WaveformView().frame(width: px(250), height: px(110)) }
+            if !size.isHandheld { Spacer(minLength: 0) }
+            monitorButtons
         } bottom: {
-            VStack(spacing: px(2)) {
-                if stage.tools.count > 1 { ToolRow(tools: stage.tools, selection: $tool) }
-                if !tool.hasPanel { ToolControl(tool: tool).frame(maxWidth: px(640)) }
-            }
-            .frame(maxWidth: .infinity)
+            ToolDesk(tools: stage.tools, selection: $tool)
+        } stick: {
+            if stage.tools.contains(.move) { walk }
+        } shutter: {
+            takeButton
         }
         .overlay { if showsSteps { StepsCard(lesson: lesson) { showsSteps = false } } }
         .overlay { banner }
@@ -86,7 +78,7 @@ struct StageStation: View {
     private var showsScope: Bool { isAboutExposure || stage.tools.contains(.grade) }
 
     private var monitorButtons: some View {
-        VStack(spacing: px(6)) {
+        SideButtons {
             if isAboutExposure {
                 MonitorButton(symbol: "circle.lefthalf.filled", label: "False colour", isOn: floor.monitor.view == .falseColour) { floor.monitor.view = floor.monitor.view == .falseColour ? .graded : .falseColour }.accessibilityIdentifier("falseColour")
                 if !isTight { MonitorButton(symbol: "line.diagonal", label: "Zebra", isOn: floor.monitor.zebra != nil) { floor.monitor.zebra = floor.monitor.zebra == nil ? 0.95 : nil } }
@@ -97,7 +89,6 @@ struct StageStation: View {
             if stage.tools.contains(.move), Device.canHold {
                 MonitorButton(symbol: "iphone.gen3.radiowaves.left.and.right", label: "Move the camera with your hands", isOn: floor.usesMotion) { floor.usesMotion.toggle() }
             }
-            MonitorButton(symbol: "lightbulb", label: "Show me. Costs \(Scoring.helpCost) points", isOn: phase == .showing) { show() }.accessibilityIdentifier("showMe").comesLast()
         }
     }
 
@@ -222,15 +213,17 @@ struct GoalStrip: View {
     var refusals: Int
 
     var body: some View {
-        Flow(spacing: 5) {
+        // Up to three goals can be as large as the rest of the monitor. More have to share the room.
+        let isRoomy = goals.count < 4
+        Flow(spacing: px(5)) {
             ForEach(Array(zip(goals, results).enumerated()), id: \.offset) { _, item in
                 let (goal, result) = item
                 HStack(spacing: px(5)) {
                     GoalMark(result: result)
-                    Text(goal.label).font(.label(12)).foregroundStyle(result.isMet ? .white.opacity(0.7) : .white)
-                    Text(result.reading).font(.gear(15)).foregroundStyle(result.isMet ? Theme.good : Theme.lamp)
+                    Text(goal.label).font(.label(isRoomy ? 13.5 : 12.5)).foregroundStyle(result.isMet ? .white.opacity(0.7) : .white)
+                    Text(result.reading).font(.gear(isRoomy ? 17 : 15.5)).foregroundStyle(result.isMet ? Theme.good : Theme.lamp)
                 }
-                .lineLimit(1).padding(.horizontal, px(8)).frame(height: px(24)).background(.black.opacity(0.62), in: .rect(cornerRadius: px(5)))
+                .lineLimit(1).padding(.horizontal, px(9)).frame(height: px(isRoomy ? 32 : 26)).background(Theme.key, in: .rect(cornerRadius: px(6)))
                 .modifier(GoalWords(goal: goal, result: result))
             }
         }

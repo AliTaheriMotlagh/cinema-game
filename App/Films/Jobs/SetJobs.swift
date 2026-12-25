@@ -61,12 +61,13 @@ struct DesignJob: View {
     private var isTight: Bool { room.isShallow }
 
     var body: some View {
-        SetScreen(canLook: true) { _ in EmptyView() } top: {
+        SetScreen(canLook: true, hasPanel: true) { _ in EmptyView() } top: {
             JobBar(title: "Design") { collect(bench.scene); leave($0) }
         } leading: {
             SetPanel(tool: tool).frame(width: px(isTight ? 250 : 300))
         } trailing: {
-            VStack { Spacer(); WalkControl() }
+            // On a phone a thumb on the picture is enough, and the angles below do the walking.
+            if !room.isHandheld { VStack { Spacer(); WalkControl() } }
         } bottom: {
             HStack { ToolRow(tools: [.paint, .wardrobe, .dressing], selection: $tool); AngleRow(angle: $angle) }
         }
@@ -115,7 +116,7 @@ struct DirectionJob: View {
     private var isTight: Bool { room.isShallow }
 
     var body: some View {
-        SetScreen(canLook: player == nil) { _ in EmptyView() } top: {
+        SetScreen(canLook: player == nil, hasPanel: player == nil) { _ in EmptyView() } top: {
             JobBar(title: "Direction") { stopWatching(); collect(bench.scene); leave($0) }
         } leading: {
             if player == nil {
@@ -129,7 +130,7 @@ struct DirectionJob: View {
                 .frame(width: px(isTight ? 280 : 330))
             }
         } trailing: {
-            VStack { Spacer(); if player == nil { WalkControl() } }
+            if !room.isHandheld { VStack { Spacer(); if player == nil { WalkControl() } } }
         } bottom: {
             HStack(spacing: px(12)) {
                 if player == nil { AngleRow(angle: $angle) } else { LinePrompt(script: bench.work.script, reading: bench.work.reading ?? Reading(), names: bench.work.names, performance: bench.work.performance, time: player?.time ?? 0) }
@@ -254,28 +255,37 @@ struct LightingJob: View {
 
     var body: some View {
         let goals = goals, results = goals.map { goal in stage.reading.map(goal.check) ?? Goal.Result(isMet: false, closeness: 0, reading: "…") }
-        SetScreen(canLook: true) { _ in EmptyView() } top: {
+        SetScreen(canLook: true, hasPanel: tool.hasPanel) { _ in EmptyView() } top: {
             HStack(alignment: .top) {
                 JobBar(title: "Lighting") { collect(bench.scene); leave($0) } middle: { if isTight { GoalStrip(goals: goals, results: results, refusals: 0) } }
             }
         } leading: {
-            if tool.hasPanel { SetPanel(tool: tool, ordersLamps: true).frame(width: px(isTight ? 250 : 300)) } else { VStack { Spacer(); WalkControl() } }
+            if tool.hasPanel { SetPanel(tool: tool, ordersLamps: true).frame(width: px(isTight ? 250 : 300)) }
         } trailing: {
-            VStack(alignment: .trailing, spacing: px(8)) {
-                if !isTight {
-                    GoalList(goals: goals, results: results, refusals: 0).frame(width: px(250))
-                    WaveformView().frame(width: px(250), height: px(110))
-                }
-                Spacer(minLength: 0)
+            if !isTight {
+                GoalList(goals: goals, results: results, refusals: 0).frame(width: px(250))
+                WaveformView().frame(width: px(250), height: px(110))
+            }
+            if !room.isHandheld { Spacer(minLength: 0) }
+            SideButtons {
                 MonitorButton(symbol: "circle.lefthalf.filled", label: "False colour", isOn: stage.monitor.view == .falseColour) { stage.monitor.view = stage.monitor.view == .falseColour ? .graded : .falseColour }.accessibilityIdentifier("falseColour")
                 MonitorButton(symbol: "moon", label: "Switch every lamp off") { clear() }.accessibilityIdentifier("dark")
                 MonitorButton(symbol: "person.2.badge.gearshape", label: "Let the gaffer light it") { gaffer() }.accessibilityIdentifier("gaffer")
             }
         } bottom: {
             VStack(spacing: px(2)) {
-                HStack { ToolRow(tools: tools, selection: $tool); AngleRow(angle: $angle).frame(maxWidth: px(260)) }
-                if !tool.hasPanel { ToolControl(tool: tool).frame(maxWidth: px(640)) }
+                if room.isHandheld, tool.hasPanel {
+                    ToolRow(tools: tools, selection: $tool)
+                    AngleRow(angle: $angle)
+                } else {
+                    HStack { ToolRow(tools: tools, selection: $tool); AngleRow(angle: $angle).frame(maxWidth: px(260)) }
+                    if !tool.hasPanel { ToolControl(tool: tool, isFlat: room.isHandheld).frame(maxWidth: px(640)) }
+                }
             }
+        } stick: {
+            WalkControl()
+        } shutter: {
+            EmptyView()
         }
         .onAppear { open() }
         .onChange(of: bench.scene) { old, _ in collect(old); open() }
@@ -335,7 +345,7 @@ struct ColourJob: View {
     private var isTight: Bool { room.isSnug }
 
     var body: some View {
-        SetScreen { _ in EmptyView() } top: {
+        SetScreen(hasPanel: true) { _ in EmptyView() } top: {
             JobBar(title: "Colour") { collect(); leave($0) }
         } leading: {
             SetPanelWithWheels().frame(width: px(isTight ? 250 : 310)).disabled(isBefore)

@@ -51,7 +51,7 @@ struct FloorStation: View {
     private var isTrouble: Trouble? { if act == .floor, case let .trouble(trouble) = day.phase { trouble } else { nil } }
 
     var body: some View {
-        SetScreen(canLook: isOnFloor && isLive, isRolling: act == .rolling) { _ in EmptyView() } top: { bar } leading: {
+        SetScreen(canLook: isOnFloor && isLive, isRolling: act == .rolling, hasPanel: isOnFloor, isDeskWide: true) { _ in EmptyView() } top: { bar } leading: {
             if isOnFloor {
                 VStack(spacing: px(6)) {
                     if isTight { Choices(options: [(Tab.aims, "Scene"), (.script, "Script"), (.shots, "Shots")], selection: $tab) }

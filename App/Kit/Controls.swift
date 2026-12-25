@@ -22,15 +22,15 @@ struct DialSpec {
 struct Dial: View {
     var spec: DialSpec
     @Binding var value: Double
+    /// The reading stands beside the ring instead of over it.
+    var isFlat = false
     @State private var origin: Double?
     @State private var place = 0.0
 
     var body: some View {
-        VStack(spacing: px(3)) {
-            HStack(alignment: .firstTextBaseline, spacing: px(8)) {
-                Text(spec.title).font(.label(13)).foregroundStyle(Theme.dim)
-                Text(spec.label(value)).font(.gear(25)).foregroundStyle(.white).contentTransition(.numericText())
-            }
+        let layout = isFlat ? AnyLayout(HStackLayout(spacing: px(10))) : AnyLayout(VStackLayout(spacing: px(3)))
+        layout {
+            reading
             HStack(spacing: px(6)) {
                 if !Device.canPoint { step(-10, "backward.end.fill") }
                 if Device.hasSteps { step(-1, "chevron.left") }
@@ -49,6 +49,15 @@ struct Dial: View {
         .accessibilityAdjustableAction { turn($0 == .increment ? 1 : -1) }
     }
 
+    private var reading: some View {
+        let layout = isFlat ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: px(8)))
+        return layout {
+            Text(spec.title).font(.label(isFlat ? 12 : 13)).foregroundStyle(Theme.dim)
+            Text(spec.label(value)).font(.gear(isFlat ? 22 : 25)).foregroundStyle(.white).contentTransition(.numericText())
+        }
+        .lineLimit(1).minimumScaleFactor(0.7).frame(width: isFlat ? px(88) : nil, alignment: .leading)
+    }
+
     private var ring: some View {
         Canvas { context, size in
             let middle = size.width / 2, gap = spec.gap
@@ -56,10 +65,12 @@ struct Dial: View {
                 let x = middle + (Double(i) - place) * gap
                 guard x > -40, x < size.width + 40 else { continue }
                 let fade = 1 - min(1, abs(x - middle) / middle), major = spec.isMajor(spec.values[i])
-                context.stroke(Path { $0.move(to: CGPoint(x: x, y: px(2))); $0.addLine(to: CGPoint(x: x, y: px(major ? 15 : 9))) }, with: .color(.white.opacity(0.25 + 0.7 * fade)), lineWidth: major ? px(1.6) : px(1))
-                if major { context.draw(Text(spec.label(spec.values[i])).font(.gear(13)).foregroundStyle(.white.opacity(0.15 + 0.7 * fade)), at: CGPoint(x: x, y: px(25))) }
+                context.stroke(Path { $0.move(to: CGPoint(x: x, y: px(8))); $0.addLine(to: CGPoint(x: x, y: px(major ? 20 : 14))) }, with: .color(.white.opacity(0.25 + 0.7 * fade)), lineWidth: major ? px(1.6) : px(1))
+                if major { context.draw(Text(spec.label(spec.values[i])).font(.gear(13)).foregroundStyle(.white.opacity(0.15 + 0.7 * fade)), at: CGPoint(x: x, y: px(28.5))) }
             }
-            context.fill(Path { $0.move(to: CGPoint(x: middle - px(5), y: px(36))); $0.addLine(to: CGPoint(x: middle + px(5), y: px(36))); $0.addLine(to: CGPoint(x: middle, y: 0)); $0.closeSubpath() }, with: .color(Theme.record.opacity(0.9)))
+            // The pointer stops above the numbers, so the one it points at can be read.
+            context.fill(Path { $0.move(to: CGPoint(x: middle - px(6), y: 0)); $0.addLine(to: CGPoint(x: middle + px(6), y: 0)); $0.addLine(to: CGPoint(x: middle, y: px(11))); $0.closeSubpath() }, with: .color(Theme.record))
+            context.stroke(Path { $0.move(to: CGPoint(x: middle, y: px(8))); $0.addLine(to: CGPoint(x: middle, y: px(20))) }, with: .color(Theme.record), lineWidth: px(2))
         }
         .frame(height: px(36))
         .contentShape(.rect)

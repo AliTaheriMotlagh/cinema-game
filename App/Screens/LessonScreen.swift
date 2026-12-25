@@ -92,7 +92,7 @@ struct LessonScreen: View {
                 }
                 .frame(maxWidth: px(620)).padding(.vertical, px(24)).padding(.horizontal, px(74)).frame(maxWidth: .infinity, minHeight: room.height)
             }
-            BackButton(symbol: "xmark").padding(px(16))
+            BackButton(symbol: "xmark").inCorner()
         }
     }
 
