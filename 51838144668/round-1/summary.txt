@@ -17,3 +17,20 @@ voices reel2: 3 lines, 3 new, 1.9 4.7 1.4 seconds, 3 with word times
 frames: 18 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-tv (604 s)
+tour-vision on Apple Vision Pro, xrOS-27-2
+The game went quiet after: frames 30 a second, slowest twentieth 66 ms, 0 MB of pictures
+0 pictures
+frames: 27 a second on average, 0 at worst
+graphics memory: 0 MB at most
+No crash report. Once more, now that the simulator is awake.
+73 pictures
+voices reel1: 6 lines, 0 new, 3.8 1.0 2.7 1.7 1.9 2.0 seconds, 6 with word times
+voices reel1: 6 lines, 5 new, 3.8 1.0 2.7 1.7 1.9 2.0 seconds, 5 with word times
+voices reel1: 6 lines, 5 new, 3.8 1.0 2.7 1.7 1.9 2.0 seconds, 6 with word times
+voices reel1: 6 lines, 6 new, 3.8 1.0 2.7 1.7 1.9 2.0 seconds, 3 with word times
+voices reel1: 6 lines, 6 new, 3.8 1.0 2.7 1.7 1.9 2.0 seconds, 5 with word times
+voices reel2: 3 lines, 0 new, 1.9 4.7 1.4 seconds, 3 with word times
+voices reel2: 3 lines, 3 new, 1.9 4.7 1.4 seconds, 3 with word times
+frames: 28 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-vision (2955 s)
