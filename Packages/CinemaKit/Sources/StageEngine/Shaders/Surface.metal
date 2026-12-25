@@ -226,7 +226,8 @@ fragment SurfaceOutput surfaceFragment(
         direct += diffuse * s.albedo * pow(1.0 - NoV, 4.0) * 0.5;
     }
     float3 glow = material.emissive.rgb * in.tint.w * frame.exposure;
-    if (material.model == MATERIAL_EMISSIVE) { glow *= (material.maps & MAP_BASE) ? base.rgb : in.tint.rgb; }
+    // Paper and glass are thicker towards the edge, seen from the side, so a lit globe looks round.
+    if (material.model == MATERIAL_EMISSIVE) { glow *= ((material.maps & MAP_BASE) ? base.rgb : in.tint.rgb) * mix(0.6, 1.08, sqrt(NoV)); }
     direct += glow;
 
     SurfaceOutput out;

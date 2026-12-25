@@ -244,17 +244,12 @@ class Builder:
                       [p(-1, 1, 1), p(1, 1, 1), p(1, 1, -1), p(-1, 1, -1)], [p(-1, -1, -1), p(1, -1, -1), p(1, -1, 1), p(-1, -1, 1)]]
         self.quads(material, quads, **options)
 
-    def turned(self, material, centre, profile, sides=28, item="set", casts=True, inside=False, baked=True):
-        """A shape spun round a vertical axis from (radius, height) pairs."""
-        quads, normals = [], []
-        for (r0, y0), (r1, y1) in zip(profile, profile[1:]):
-            for s in range(sides):
-                a, b = 2 * math.pi * s / sides, 2 * math.pi * (s + 1) / sides
-                ring = [(r0, y0, b), (r0, y0, a), (r1, y1, a), (r1, y1, b)]
-                if inside:
-                    ring = ring[::-1]
-                quads.append([(centre[0] + r * math.cos(t), centre[1] + y, centre[2] + r * math.sin(t)) for r, y, t in ring])
-        self.quads(material, quads, item=item, casts=casts, baked=baked)
+    def turned(self, material, centre, profile, sides=48, item="set", casts=True, baked=True):
+        """A shape spun round a vertical axis from (radius, height) pairs, bottom first."""
+        position, normal, tangent, uv, triangles = kit.lathe(profile, sides)
+        index = self.material(material)
+        mesh, shape = self.add_mesh((item, len(self.meshes)), index, position + np.asarray(centre, np.float32), normal, tangent, np.full(len(position), 1.0), uv, triangles)
+        self.add_instance(mesh, shape, np.eye(4), item, casts, index, baked)
 
     def ground(self, material, size, step, height, tile, item="ground"):
         """Uneven ground from a height function."""

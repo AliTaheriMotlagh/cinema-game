@@ -116,3 +116,34 @@ def compress_all(jobs):
 
 def write_json(path, value):
     pathlib.Path(path).write_text(json.dumps(value, separators=(",", ":")))
+
+
+def lathe(profile, sides=48, crease=50):
+    """A shape spun round the vertical axis from (radius, height) pairs, bottom first: positions, normals, tangents, uvs and
+    triangles. Corners sharper than `crease` degrees stay sharp, the rest is round."""
+    profile = np.asarray(profile, np.float64)
+    steps = np.diff(profile, axis=0)
+    out = np.stack([steps[:, 1], -steps[:, 0]], 1) / np.maximum(np.linalg.norm(steps, axis=1, keepdims=True), 1e-9)
+    limit = np.cos(np.radians(crease))
+
+    def shared(i, j):
+        if not 0 <= j < len(out) or out[i] @ out[j] < limit:
+            return out[i]
+        both = out[i] + out[j]
+        return both / np.linalg.norm(both)
+
+    turn = np.linspace(0, 2 * np.pi, sides + 1)
+    around = np.stack([np.cos(turn), np.zeros_like(turn), np.sin(turn)], 1)
+    position, normal, tangent, uv, triangles = [], [], [], [], []
+    for i in range(len(steps)):
+        start = len(position) * (sides + 1)
+        for end, bend in ((i, shared(i, i - 1)), (i + 1, shared(i, i + 1))):
+            r, y = profile[end]
+            position.append(around * r + [0, y, 0])
+            normal.append(around * bend[0] + [0, bend[1], 0])
+            tangent.append(np.stack([-np.sin(turn), np.zeros_like(turn), np.cos(turn)], 1))
+            uv.append(np.stack([turn / (2 * np.pi), np.full(sides + 1, 1 - y)], 1))
+        a = start + np.arange(sides)
+        b = a + sides + 1
+        triangles.append(np.concatenate([np.stack([a, b, b + 1], 1), np.stack([a, b + 1, a + 1], 1)]))
+    return tuple(np.concatenate(v).astype(np.float32) for v in (position, normal, tangent, uv)) + (np.concatenate(triangles),)

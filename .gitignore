@@ -152,3 +152,6 @@ results/
 # Made by install.sh
 RollCredits.xcodeproj/
 Team.xcconfig
+
+# Python
+__pycache__/

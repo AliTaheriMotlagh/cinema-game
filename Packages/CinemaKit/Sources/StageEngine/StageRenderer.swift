@@ -952,8 +952,7 @@ public final class StageRenderer {
     // MARK: The looking glass
 
     private func visibleMirror(_ state: StageState, eye: SIMD3<Float>, frustum: Frustum) -> SetManifest.Mirror? {
-        guard quality.hasReflections, let mirror = set?.manifest.mirror, !state.struck.contains(mirror.item) else { return nil }
-        guard simd_dot(eye - mirror.centre, mirror.normal) > 0.05, frustum.sees(mirror.centre - mirror.radius, mirror.centre + mirror.radius) else { return nil }
+        guard quality.hasReflections, let mirror = set?.manifest.mirror, !state.struck.contains(mirror.item), simd_dot(eye - mirror.centre, mirror.normal) > 0.05, frustum.sees(mirror.centre - mirror.radius, mirror.centre + mirror.radius) else { return nil }
         return mirror
     }
 

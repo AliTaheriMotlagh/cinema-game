@@ -32,6 +32,17 @@ def glowing(name, emissive, practical=None):
     return m
 
 
+# A turned brass foot, from the table up.
+LAMP_FOOT = [(0.088, 0), (0.09, 0.004), (0.09, 0.012), (0.082, 0.018), (0.05, 0.024), (0.026, 0.034), (0.022, 0.05), (0.034, 0.075), (0.045, 0.105),
+             (0.043, 0.135), (0.03, 0.17), (0.02, 0.2), (0.022, 0.206), (0.014, 0.214), (0.012, 0.3)]
+
+
+def paper_globe(radius, height, ribs=11):
+    """A paper lantern: round, with its wire showing as shallow ribs."""
+    turns = [math.pi * (0.06 + 0.88 * i / (ribs * 6)) for i in range(ribs * 6 + 1)]
+    return [(radius * math.sin(t) * (0.985 + 0.015 * abs(math.sin((t / math.pi - 0.06) / 0.88 * math.pi * ribs))), height / 2 * (1 - math.cos(t))) for t in turns]
+
+
 # Painted views beyond the sets, made by paint_backings.py. Corners run anticlockwise from the bottom left as seen from the
 # set. `glow` is how bright white in the night picture is, in candelas per square metre.
 BACKINGS = {
@@ -86,10 +97,10 @@ def skirting(b, material, low, high, height=0.12):
 def table_lamp(b, x, y, z, id, kelvin_tint=(1, 0.62, 0.3), glow=300):
     """A lamp with a lit cloth shade. Returns where its light comes from."""
     brass = plain("lamp brass", [0.62, 0.45, 0.2], 0.3, 1.0)
-    b.turned(brass, (x, y, z), [(0.09, 0), (0.09, 0.015), (0.03, 0.03), (0.045, 0.12), (0.02, 0.2), (0.012, 0.3)], item=f"{id} lamp", baked=False)
+    b.turned(brass, (x, y, z), LAMP_FOOT, item=f"{id} lamp", baked=False)
     shade = glowing(f"{id} shade", [glow * c for c in kelvin_tint], id)
     shade["doubleSided"] = True
-    b.turned(shade, (x, y + 0.27, z), [(0.17, 0), (0.115, 0.21)], item=f"{id} lamp", casts=False, baked=False)
+    b.turned(shade, (x, y + 0.27, z), [(0.17, 0), (0.171, 0.004), (0.116, 0.206), (0.115, 0.21)], item=f"{id} lamp", casts=False, baked=False)
     return [x, round(y + 0.37, 3), z]
 
 
@@ -120,7 +131,7 @@ class Office:
         b.boxes(plain("blinds", [0.62, 0.58, 0.48], 0.45), [((0.2, 1.0 + i * 0.052, -2.68), (2.16, 0.003, 0.046), 0, 34) for i in range(26)], item="blinds", baked=False)
         b.boxes(dark, [((-3.17, 1.03, 1.75), (0.06, 2.06, 0.94)), ((-3.15, 1.03, 1.22), (0.09, 2.12, 0.1)), ((-3.15, 1.03, 2.28), (0.09, 2.12, 0.1)),
                        ((-3.15, 2.12, 1.75), (0.09, 0.1, 1.16))], item="door", tile=0.9)
-        b.turned(plain("door knob", [0.7, 0.52, 0.25], 0.28, 1.0), (-3.09, 1.0, 1.42), [(0.001, 0.06), (0.03, 0.03), (0.001, 0)], item="door", baked=False)
+        b.turned(plain("door knob", [0.7, 0.52, 0.25], 0.28, 1.0), (-3.09, 1.0, 1.42), [(0.001, 0), (0.024, 0.008), (0.032, 0.03), (0.024, 0.052), (0.001, 0.06)], item="door", baked=False)
 
         b.place("metal_office_desk", 0.55, -0.85, yaw=180, item="desk")
         b.place("GreenChair_01", 1.35, -2.0, yaw=-20, item="desk chair")
@@ -206,7 +217,7 @@ class Living:
         table_lamp(b, 2.05, 0.55, -2.25, "lamp")
         b.boxes(plain("flex", [0.05, 0.05, 0.05], 0.6), [((1.95, 2.42, 1.55), (0.012, 0.66, 0.012))], item="pendant", baked=False)
         shade = glowing("pendant glass", [330, 210, 110], "pendant")
-        b.turned(shade, (1.95, 1.8, 1.55), [(0.001, 0), (0.1, 0.03), (0.15, 0.14), (0.12, 0.25), (0.03, 0.3)], item="pendant", casts=False, baked=False)
+        b.turned(shade, (1.95, 1.8, 1.55), paper_globe(0.155, 0.3), item="pendant", casts=False, baked=False)
 
 
 class Alley:

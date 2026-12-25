@@ -158,6 +158,11 @@ for phase in $left; do
         good=0
         for platform in iOS tvOS visionOS; do build "$platform" "$out/device-$platform.log" build && good=$((good + 1)) || say "$platform does not build for real devices"; problems "$out/device-$platform.log" 40 | tee -a "$out/summary.txt"; done
         [ $good = 3 ] && passed devices || failed devices;;
+    archive)
+        # What the App Store would get, unsigned: made and looked into for every kind of device.
+        good=0
+        for kind in ios macos tvos visionos; do say "archive for $kind"; Tools/testflight.sh check $kind > "$out/archive-$kind.log" 2>&1 && good=$((good + 1)); grep -E "^(ok|MISSING|The archive)|unpacked$|error:" "$out/archive-$kind.log" | tee -a "$out/summary.txt"; done
+        [ $good = 4 ] && passed archive || failed archive;;
     pack)
         # The download: whole, zipped, and then opened from the zip the way somebody finds it.
         rm -rf out/pack out/found; mkdir -p out/pack out/found
