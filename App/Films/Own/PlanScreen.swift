@@ -289,7 +289,7 @@ private struct LightSheet: View {
             ForEach(plan.scenes) { scene in
                 let layout = room.isNarrow ? AnyLayout(VStackLayout(alignment: .leading, spacing: px(10))) : AnyLayout(HStackLayout(alignment: .top, spacing: px(16)))
                 layout {
-                    LightPlan(work: film.scenes[scene.index], manifest: try? game.content.manifest(scene.set), location: film.own?.location(scene.set), setups: scene.setups)
+                    LightPlan(work: film.scenes[scene.index], manifest: try? game.content.manifest(scene.set), location: film.own?.location(scene.set), setups: scene.setups, names: film.names(in: film.scenes[scene.index]))
                         .frame(maxWidth: room.isNarrow ? .infinity : px(380)).aspectRatio(1.05, contentMode: .fit)
                     VStack(alignment: .leading, spacing: px(6)) {
                         Text(say("\(scene.index + 1). \(scene.heading)")).font(.script(15, bold: true)).fixedSize(horizontal: false, vertical: true)

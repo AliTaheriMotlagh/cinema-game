@@ -265,7 +265,7 @@ public enum AutoCrew {
     }
 
     /// Key, fill and back light for two people, chosen by mood and set to the camera's stop.
-    public static func light(_ state: inout StageState, people: People, manifest: SetManifest, mood: Mood) {
+    public static func light(_ state: inout StageState, people: People, manifest: SetManifest, mood: Mood, isDaylit: Bool = false) {
         guard let a = people["a"] ?? people.values.first else { return }
         let camera = state.camera
         let ratio: Double = switch mood {
@@ -274,7 +274,8 @@ public enum AutoCrew {
         case .tense: -3.4
         case .warm: -1.4
         }
-        let kelvin: Double = mood == .day ? 5600 : mood == .warm ? 3000 : 3400
+        // Lamps that stand beside a window have its colour, or nearly.
+        let kelvin: Double = mood == .day ? 5600 : isDaylit ? 5000 : mood == .warm ? 3000 : 3400
         var lights: [FilmLight] = []
         let middle = people["b"].map { (a.eyes + $0.eyes) / 2 } ?? a.eyes
         let toRoom = (manifest.low + manifest.high) / 2 - middle

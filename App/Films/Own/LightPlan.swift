@@ -10,6 +10,7 @@ struct LightPlan: View {
     var manifest: SetManifest?
     var location: Location?
     var setups: [ProductionPlan.Setup]
+    var names: [String: String]
     /// Dark on light, for paper.
     var isPrinted = false
 
@@ -52,7 +53,7 @@ struct LightPlan: View {
             let p = point(actor.position.x, actor.position.z), nose = CGPoint(x: p.x + CGFloat(sin(actor.facing)) * px(13), y: p.y + CGFloat(cos(actor.facing)) * px(13))
             context.stroke(Path { $0.move(to: p); $0.addLine(to: nose) }, with: .color(ink), lineWidth: px(2))
             context.fill(Path(ellipseIn: CGRect(x: p.x - px(8), y: p.y - px(8), width: px(16), height: px(16))), with: .color(ink))
-            context.draw(Text(CastMember.named(actor.cast).firstName.prefix(1)).font(.label(11)).foregroundStyle(paper), at: p)
+            context.draw(Text((names[actor.id] ?? "").prefix(1)).font(.label(11)).foregroundStyle(paper), at: p)
         }
         for (number, position, yaw) in cameras {
             let p = point(position.x, position.z), reach = px(20)

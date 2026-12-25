@@ -255,7 +255,11 @@ public extension FilmProject {
             if old.hour != page.hour || old.mood != page.mood || old.weather != page.weather { work.state.atmosphere = page.atmosphere() }
             // Notes belong to lines, and the lines have moved.
             if old.beats.count != page.beats.count { work.reading = nil }
-            if !work.isLitByPlayer { work.state.lights = [] }
+            if !work.isLitByPlayer {
+                let stock = AutoCrew.stock(for: page, manifest: manifest)
+                work.state.lights = []
+                work.expose(stock.exposure, whiteBalance: stock.whiteBalance)
+            }
             work.restage()
             return work
         }
@@ -264,7 +268,7 @@ public extension FilmProject {
 
     internal func scene(_ page: ScriptScene, manifest: SetManifest, rule: Rule? = nil) -> SceneWork {
         let state = StageState(
-            set: page.set, camera: AutoCrew.stock(for: page), actors: page.actors(cast: cast, manifest: manifest, wardrobe: wardrobe), practicals: page.practicals, atmosphere: page.atmosphere(), struck: page.struck
+            set: page.set, camera: AutoCrew.stock(for: page, manifest: manifest), actors: page.actors(cast: cast, manifest: manifest, wardrobe: wardrobe), practicals: page.practicals, atmosphere: page.atmosphere(), struck: page.struck
         )
         var work = SceneWork(scene: page.id, state: state)
         if isOwn { work.page = page }

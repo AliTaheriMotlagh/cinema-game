@@ -104,6 +104,9 @@ final class Bench {
         set { film.scenes[scene] = newValue }
     }
 
+    /// Everybody in this scene, by the name they have in the story.
+    var names: [String: String] { film.names(in: work) }
+
     func start(with film: FilmProject) {
         self.film = film
         before = film

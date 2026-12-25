@@ -19,6 +19,7 @@ extension Stage {
 /// Angles to look at the set from.
 struct AngleRow: View {
     @Environment(Stage.self) private var stage
+    @Environment(Bench.self) private var bench
     @Binding var angle: AutoCrew.Angle
     var angles: [AutoCrew.Angle] = [.master, .closeA, .closeB]
     var lens: Double?
@@ -28,8 +29,7 @@ struct AngleRow: View {
     }
 
     private func name(_ angle: AutoCrew.Angle) -> String {
-        guard let part = angle.favours, let actor = stage.setup.state.actor(part) else { return angle == .master ? say("Wide") : say("Profile") }
-        let first = CastMember.named(actor.cast).firstName
+        guard let part = angle.favours, let first = bench.names[part] else { return angle == .master ? say("Wide") : say("Profile") }
         return angle == .overA || angle == .overB ? say("Over, on \(first)") : first
     }
 }
@@ -124,7 +124,7 @@ struct DirectionJob: View {
                 VStack(spacing: px(6)) {
                     Choices(options: [(Tab.lines, "Lines"), (.places, "Places")], selection: $tab)
                     switch tab {
-                    case .lines: ScriptPage(script: bench.work.script, reading: bench.work.reading ?? Reading(), names: bench.work.names, beat: $beat)
+                    case .lines: ScriptPage(script: bench.work.script, reading: bench.work.reading ?? Reading(), names: bench.names, beat: $beat)
                     case .places: places
                     }
                 }
@@ -134,7 +134,7 @@ struct DirectionJob: View {
             if !room.isHandheld { VStack { Spacer(); if player == nil { WalkControl() } } }
         } bottom: {
             HStack(spacing: px(12)) {
-                if player == nil { AngleRow(angle: $angle) } else { LinePrompt(script: bench.work.script, reading: bench.work.reading ?? Reading(), names: bench.work.names, performance: bench.work.performance, time: player?.time ?? 0) }
+                if player == nil { AngleRow(angle: $angle) } else { LinePrompt(script: bench.work.script, reading: bench.work.reading ?? Reading(), names: bench.names, performance: bench.work.performance, time: player?.time ?? 0) }
                 Spacer(minLength: 0)
                 ActionButton(title: player == nil ? say("Rehearse") : say("Cut|the command"), symbol: player == nil ? "play.fill" : "stop.fill") { player == nil ? rehearse() : stopWatching() }.accessibilityIdentifier("rehearse")
             }
@@ -152,7 +152,7 @@ struct DirectionJob: View {
         if let beat, bench.work.script.beats.indices.contains(beat) {
             let work = bench.work, reading = work.reading ?? Reading()
             NoteCard(
-                script: work.script, beat: beat, name: work.names[work.script.beats[beat].part] ?? "", current: reading[beat], verb: work.script.verb(beat, in: reading),
+                script: work.script, beat: beat, name: bench.names[work.script.beats[beat].part] ?? "", current: reading[beat], verb: work.script.verb(beat, in: reading),
                 give: { note in
                     collect(bench.scene)
                     bench.film.direct(bench.scene, beat, note)
@@ -182,7 +182,7 @@ struct DirectionJob: View {
     private var eyes: some View {
         VStack(alignment: .leading, spacing: px(5)) {
             Text(say("Whose scene is it?")).font(.label(15))
-            Choices(options: bench.work.state.actors.map { ($0.id, CastMember.named($0.cast).firstName) } + [(SceneWork.nobody, "Nobody’s")], selection: Binding(
+            Choices(options: bench.work.state.actors.map { ($0.id, bench.names[$0.id] ?? "") } + [(SceneWork.nobody, "Nobody’s")], selection: Binding(
                 get: { bench.work.eyes ?? SceneWork.nobody }, set: { bench.film.tell(bench.scene, through: $0) }
             ))
             Text(bench.work.eyes == nil ? say("We watch from outside, and take no side.") : say("We stay with this face, most of all when the other one is talking.")).font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
@@ -248,8 +248,7 @@ struct LightingJob: View {
 
     private var tools: [Tool] { [.lights, .practicals, .iris, .filter, .sensitivity, .whiteBalance, .haze] + (stage.manifest?.isExterior == true ? [.hour, .rain] : []) }
     private var goals: [Goal] {
-        let names = Dictionary(uniqueKeysWithValues: stage.setup.state.actors.map { ($0.id, CastMember.named($0.cast).firstName) })
-        return Critics.lightGoals(bench.work.script.mood, parts: names)
+        Critics.lightGoals(bench.work.script.mood, parts: bench.names)
     }
 
     private var isTight: Bool { room.isSnug }

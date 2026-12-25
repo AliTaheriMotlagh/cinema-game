@@ -245,7 +245,7 @@ extension FilmProject {
             return struck + painted == 0 ? say("As it was found") : say("\(painted) painted, \(struck) struck")
         case .direction:
             let level = scenes.map(\.intensity).reduce(0, +) / Double(max(scenes.count, 1))
-            let names = scenes.map { work in work.eyes.flatMap { cast[work.script.character($0)] }.map { CastMember.named($0).firstName } }
+            let names = scenes.map { work in work.eyes.flatMap { self.names(in: work)[$0] } }
             let play = level < 0.85 ? say("Played quietly") : level > 1.15 ? say("Played big") : say("Played as written")
             guard Set(names).count == 1 else { return play }
             return names[0].map { say("\(play), on \($0)’s side") } ?? say("\(play), on nobody’s side")

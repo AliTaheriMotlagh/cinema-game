@@ -46,9 +46,12 @@ public struct CrewCall: Sendable {
     public func light(_ work: inout SceneWork, meter: MeterReader) {
         guard let play = work.performance else { return }
         let time = lightingMoment(play), poses = poses(work.state, play, at: time), people = people(work.state, poses)
-        let isDay = manifest.isExterior && (6 ... 17.9).contains(work.state.atmosphere.hour)
+        let isDay = manifest.isExterior && (6 ... 17.9).contains(work.state.atmosphere.hour), isMeasured = manifest.id.isMeasuredSet
+        let isDaylit = AutoCrew.daylight(in: manifest) != nil && (6 ... 17.3).contains(work.state.atmosphere.hour)
+        let stock = AutoCrew.stock(for: work.script, manifest: manifest), under = isDaylit && [.tense, .night].contains(work.script.mood) ? -1.9 : -0.9
         work.state.lights = []
-        work.state.camera.exposure = AutoCrew.stock(for: work.script).exposure
+        work.state.camera.exposure = stock.exposure
+        work.state.camera.whiteBalance = stock.whiteBalance
         func read() -> Double? {
             let meters = meter(Setup(state: work.state), poses, people)
             let reading = StageReading(state: work.state, people: people, meters: meters)
@@ -58,10 +61,12 @@ public struct CrewCall: Sendable {
         if isDay {
             for _ in 0 ..< 2 { if let stops = read() { work.state.camera.exposure = AutoCrew.expose(work.state.camera.exposure, faceStops: stops, target: -0.3) } }
         } else {
-            if work.script.mood == .day, let stops = read(), stops > -0.8 {
-                work.state.camera.exposure = AutoCrew.expose(work.state.camera.exposure, faceStops: stops, target: -0.9)
+            if work.script.mood == .day || isMeasured, let stops = read(), stops > under + 0.1 || isDaylit {
+                work.state.camera.exposure = AutoCrew.expose(work.state.camera.exposure, faceStops: stops, target: under)
+                // What the window doesn't give comes from lamps, and not from a noisy picture.
+                work.state.camera.exposure.exposureIndex = min(work.state.camera.exposure.exposureIndex, 800)
             }
-            AutoCrew.light(&work.state, people: people, manifest: manifest, mood: work.script.mood)
+            AutoCrew.light(&work.state, people: people, manifest: manifest, mood: work.script.mood, isDaylit: isDaylit)
             if let stops = read(), stops > (manifest.isExterior ? -0.4 : 0.5) { work.state.camera.exposure = AutoCrew.expose(work.state.camera.exposure, faceStops: stops, target: manifest.isExterior && work.script.mood == .warm ? -0.6 : 0) }
         }
         work.isLitByPlayer = false

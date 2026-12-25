@@ -23,6 +23,10 @@ struct PlanTests {
         let (film, plan) = try example()
         #expect(plan.scenes.count == 2 && plan.scenes[0].light == .day && plan.scenes[1].light == .night && plan.scenes[1].isExterior)
         #expect(plan.setups.count >= 6 && Set(plan.setups.map(\.number)).count == plan.setups.count)
+        // The crew has set the camera for the window in the flat, and nobody burns out where the lamps were set.
+        #expect(film.scenes[0].state.camera.whiteBalance > 6000 && film.scenes[0].state.camera.exposure.neutralDensity > 0)
+        let first = try #require(film.scenes[0].shots.first { $0.angle == .closeA })
+        #expect((-1.5 ... 1).contains(first.faceStops ?? 0))
         // Everything that is on the screen is shot once, and nothing is planned that nobody will see.
         #expect(abs(plan.seconds - film.scenes.map { $0.range.upperBound - $0.range.lowerBound }.reduce(0, +)) < 1.5)
         #expect(Set(plan.days.flatMap { $0.slots.map(\.scene) }) == [0, 1])

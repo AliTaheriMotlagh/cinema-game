@@ -210,7 +210,7 @@ struct ProductionBook {
     private func light(_ scene: ProductionPlan.Scene, _ work: SceneWork) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             heading(say("Scene \(scene.index + 1), plan and light"))
-            LightPlan(work: work, manifest: manifest(scene.set), location: film.own?.location(scene.set), setups: scene.setups, isPrinted: true).frame(height: 440)
+            LightPlan(work: work, manifest: manifest(scene.set), location: film.own?.location(scene.set), setups: scene.setups, names: film.names(in: work), isPrinted: true).frame(height: 440)
             ForEach(work.state.lights.filter(\.isOn)) { lamp in
                 Text(say("\(lamp.name.said): \(Fixture.named(lamp.fixture).name), \(Double(lamp.position.y), digits: 1) m high, \(lamp.dimmer * 100, digits: 0)%")).font(.card(.script, 11))
             }

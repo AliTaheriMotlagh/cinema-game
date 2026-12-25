@@ -99,6 +99,35 @@ struct OwnFilmTests {
         #expect(film.scenes[0].state.lights.map(\.id) == ["mine"])
     }
 
+    @Test func `A measured room is filmed by the light of its windows`() throws {
+        var flat = Location.room(named: "Flat"), page = Story.blank(title: "Light").scenes[0]
+        func camera() throws -> CameraState {
+            let manifest = try #require(Self.manifest(flat.id, [flat]))
+            page.set = flat.id
+            return AutoCrew.stock(for: page, manifest: manifest)
+        }
+        page.hour = 11
+        page.mood = .day
+        let small = try camera()
+        flat.openings[0].width = 2.8
+        flat.openings[0].height = 2
+        let big = try camera()
+        #expect(big.exposure.neutralDensity > small.exposure.neutralDensity)
+        page.mood = .warm
+        #expect(try camera().whiteBalance > big.whiteBalance)
+        // At night, or without a window, it is the lamps that count.
+        page.hour = 22
+        #expect(try camera().whiteBalance < 4000)
+        page.hour = 11
+        flat.openings.removeAll { !$0.isDoor }
+        #expect(try camera().whiteBalance < 4000)
+    }
+
+    @Test func `On the set everybody goes by the name they have in the story`() throws {
+        let story = Self.script(), film = FilmProject(story: story) { Self.manifest($0, story.locations ?? []) }
+        #expect(film.names(in: film.scenes[0]) == ["a": "Nour", "b": "Amir"])
+    }
+
     @Test func `Dropping a location sends its scenes to the stage`() throws {
         var story = Self.script()
         let flat = try #require(story.locations?.first)

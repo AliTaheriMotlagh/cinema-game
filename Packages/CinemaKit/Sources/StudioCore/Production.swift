@@ -105,6 +105,7 @@ public extension FilmProject {
                 scenes[i].restage()
             }
         case .lighting:
+            // The crew sets the camera again when it has read its meter.
             for i in scenes.indices {
                 scenes[i].isLitByPlayer = false
                 scenes[i].state.lights = []

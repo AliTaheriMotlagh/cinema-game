@@ -2,4 +2,7 @@ public extension String {
     /// The set of the studio that a place resembles. Somebody's own location is called `alley~` and a key, so that it
     /// can sound like an alley and be walked in like one without anybody looking it up.
     var setFamily: String { String(prefix { $0 != "~" }) }
+
+    /// Whether somebody measured this set. The studio's own sets have no key.
+    var isMeasuredSet: Bool { contains("~") }
 }

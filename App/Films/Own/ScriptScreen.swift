@@ -1,3 +1,4 @@
+import FilmScience
 import StageModel
 import StudioCore
 import SwiftUI
@@ -249,7 +250,7 @@ extension ScriptScene {
 
     /// What a set is good for, for somebody who is looking for a place and not for a set.
     static func setName(_ set: String) -> String {
-        guard !set.contains("~") else { return "Your location" }
+        guard !set.isMeasuredSet else { return "Your location" }
         return switch set {
         case "office": "An office"
         case "alley": "A back street"

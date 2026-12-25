@@ -45,14 +45,14 @@ struct EditingJob: View {
                         ZStack(alignment: .bottomLeading) {
                             Color.black
                             if let still = stills[shot.id] { Image(decorative: still, scale: 1).resizable().scaledToFill() }
-                            Text(bench.work.title(of: shot)).font(.label(11)).foregroundStyle(.white).lineLimit(1).padding(.horizontal, px(5)).padding(.vertical, px(2)).background(.black.opacity(0.7))
+                            Text(bench.work.title(of: shot, names: bench.names)).font(.label(11)).foregroundStyle(.white).lineLimit(1).padding(.horizontal, px(5)).padding(.vertical, px(2)).background(.black.opacity(0.7))
                         }
                         .frame(width: px(isTight ? 104 : 140), height: px(isTight ? 46 : 60)).clipShape(.rect(cornerRadius: px(4)))
                         .overlay(RoundedRectangle(cornerRadius: px(4)).stroke(isOn ? Theme.record : shot.isPlayers ? Theme.lamp.opacity(0.7) : Theme.line, lineWidth: px(isOn ? 3 : 1)))
                         .contentShape(.rect)
                     }
                     .buttonStyle(Press())
-                    .accessibilityLabel(shot.isPlayers ? say("Cut to \(bench.work.title(of: shot)), your take") : say("Cut to \(bench.work.title(of: shot))")).accessibilityAddTraits(isOn ? .isSelected : []).accessibilityIdentifier("angle.\(shot.angle?.rawValue ?? shot.id)\(shot.isPlayers ? ".mine" : "")")
+                    .accessibilityLabel(shot.isPlayers ? say("Cut to \(bench.work.title(of: shot, names: bench.names)), your take") : say("Cut to \(bench.work.title(of: shot, names: bench.names))")).accessibilityAddTraits(isOn ? .isSelected : []).accessibilityIdentifier("angle.\(shot.angle?.rawValue ?? shot.id)\(shot.isPlayers ? ".mine" : "")")
                 }
             }
             .padding(px(3))
@@ -133,9 +133,9 @@ struct EditingJob: View {
 
 extension SceneWork {
     /// An angle by the name of who is in it.
-    func title(of shot: Shot) -> String {
+    func title(of shot: Shot, names: [String: String]) -> String {
         guard let angle = shot.angle else { return shot.name.said }
-        let who = angle.favours.flatMap { state.actor($0) }.map { CastMember.named($0.cast).firstName } ?? ""
+        let who = angle.favours.flatMap { names[$0] } ?? ""
         return switch angle {
         case .master: say("Wide")
         case .insert: say("Profile")
@@ -174,7 +174,7 @@ private struct Timeline: View {
                     if box.width > px(30), let shot {
                         context.drawLayer { layer in
                             layer.clip(to: Path(box))
-                            layer.draw(Text(work.title(of: shot)).font(.label(11)).foregroundStyle(picked == i ? Theme.black : .white), at: CGPoint(x: box.minX + px(5), y: box.midY), anchor: .leading)
+                            layer.draw(Text(work.title(of: shot, names: bench.names)).font(.label(11)).foregroundStyle(picked == i ? Theme.black : .white), at: CGPoint(x: box.minX + px(5), y: box.midY), anchor: .leading)
                         }
                     }
                 }

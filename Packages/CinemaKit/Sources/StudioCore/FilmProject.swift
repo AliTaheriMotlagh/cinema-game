@@ -285,6 +285,11 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
 
     public var isShot: Bool { !scenes.isEmpty && scenes.allSatisfy { scene in !scene.cuts.isEmpty && scene.performance != nil && scene.cuts.allSatisfy { scene.shot($0.shot) != nil } } }
 
+    /// What the people in a scene are called in the story, by part. On a set that is what everybody calls them.
+    public func names(in work: SceneWork) -> [String: String] {
+        Dictionary(uniqueKeysWithValues: work.state.actors.map { ($0.id, script.character(work.script.character($0.id))) })
+    }
+
     /// Two columns for the end titles: the job, and who did it.
     public func credits(player: String, earned: Set<String>) -> [(role: Role, name: String)] {
         let byPlayer = Set(done.flatMap(\.roles)).union(isOwn ? ["story", "writer"] : [])
@@ -303,12 +308,17 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
 
 public extension AutoCrew {
     /// Lens, stop and filters a camera team would load for a scene.
-    static func stock(for scene: ScriptScene) -> CameraState {
+    static func stock(for scene: ScriptScene, manifest: SetManifest? = nil) -> CameraState {
         var c = CameraState(focalLength: 40, whiteBalance: 3600, aspect: .scope)
         c.exposure = ExposureSettings(tStop: 2.8, exposureIndex: 800, neutralDensity: 0)
         let family = scene.set.setFamily, isDay = (6 ... 17.3).contains(scene.hour), isOutside = ["alley", "desert"].contains(family)
-        // Whoever measures a room usually wants its windows.
-        switch !isOutside && scene.mood == .day && scene.place != nil ? "living" : family {
+        if let manifest, !isOutside, isDay, let light = daylight(in: manifest) {
+            c.exposure = ExposureSettings(tStop: 4, exposureIndex: 800, neutralDensity: min(max((2 + log2(light / 0.13)).rounded(), 0), 6))
+            // Light from a window is blue beside the sun, and a warm scene wants none of that.
+            c.whiteBalance = scene.mood == .warm ? 6600 : scene.mood == .day ? 5800 : 5000
+            return c
+        }
+        switch family {
         case "living":
             c.exposure = ExposureSettings(tStop: 4, exposureIndex: 800, neutralDensity: 2)
             c.whiteBalance = 5400
@@ -321,6 +331,13 @@ public extension AutoCrew {
         default: break
         }
         return c
+    }
+
+    /// How big the windows of a room somebody measured are for its floor. The studio's own sets are lit as they were built.
+    static func daylight(in manifest: SetManifest) -> Double? {
+        guard manifest.id.isMeasuredSet, !manifest.isExterior else { return nil }
+        let glass = manifest.practicals.filter(\.isWindow).map { $0.width * $0.height }.reduce(0, +), floor = Double((manifest.high.x - manifest.low.x) * (manifest.high.z - manifest.low.z))
+        return glass > 0.05 && floor > 0 ? glass / floor : nil
     }
 
     /// Corrects the exposure after a meter reading: glass first, then iris, then sensitivity.
