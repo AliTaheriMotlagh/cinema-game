@@ -197,7 +197,7 @@ public struct ProductionPlan: Sendable {
             setups[i].minutes = Int(((Double(ready) + takes) * (manifest.isExterior && light == .night ? 1.2 : 1) / 5).rounded(.up)) * 5
         }
         return Scene(
-            id: work.scene, index: index, heading: page.heading, place: page.place.flatMap { $0.isEmpty ? nil : $0 } ?? manifest.name, set: page.set, isExterior: manifest.isExterior, light: light,
+            id: work.scene, index: index, heading: page.title, place: page.place.flatMap { $0.isEmpty ? nil : $0 } ?? manifest.name, set: page.set, isExterior: manifest.isExterior, light: light,
             seconds: work.performance == nil ? page.length : work.length, people: page.people, setups: setups, lamps: lamps, minutes: setups.reduce(0) { $0 + $1.minutes }
         )
     }

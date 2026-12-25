@@ -1,4 +1,3 @@
-import FilmScience
 import StageModel
 import StudioCore
 import SwiftUI
@@ -231,36 +230,6 @@ private struct PageCard: View {
         .multilineTextAlignment(.leading).foregroundStyle(Theme.ink).padding(px(14)).frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.paper(.story), in: .rect(cornerRadius: px(3))).contentShape(.rect).accessibilityElement(children: .combine)
     }
-}
-
-extension ScriptScene {
-    /// The first line of a page, in the language of the game: inside or outside, where, and when.
-    var slugline: String {
-        let name = place.flatMap { $0.allSatisfy(\.isWhitespace) ? nil : $0 } ?? Self.setName(set).said
-        let isOutside = ["alley", "desert"].contains(set.setFamily)
-        return switch (isOutside, hour) {
-        case (true, 6 ..< 17.3): say("EXT. \(name) — DAY")
-        case (true, 17.3 ..< 19): say("EXT. \(name) — DUSK")
-        case (true, _): say("EXT. \(name) — NIGHT")
-        case (false, 6 ..< 17.3): say("INT. \(name) — DAY")
-        case (false, 17.3 ..< 19): say("INT. \(name) — DUSK")
-        case (false, _): say("INT. \(name) — NIGHT")
-        }
-    }
-
-    /// What a set is good for, for somebody who is looking for a place and not for a set.
-    static func setName(_ set: String) -> String {
-        guard !set.isMeasuredSet else { return "Your location" }
-        return switch set {
-        case "office": "An office"
-        case "alley": "A back street"
-        case "living": "A living room"
-        case "desert": "Open country"
-        default: "An empty stage"
-        }
-    }
-
-    static let sets = ["living", "office", "alley", "desert", "stage"]
 }
 
 /// Somebody's face, small.

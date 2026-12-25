@@ -32,7 +32,9 @@ struct PlanTests {
         #expect(Set(plan.days.flatMap { $0.slots.map(\.scene) }) == [0, 1])
         for day in plan.days { #expect(day.wrap > day.call && day.wrap - day.call <= 12, "day \(day.number)") }
         #expect(Set(plan.calls.keys) == ["a", "b"] && plan.crew >= 4)
-        #expect(!plan.lamps.isEmpty && plan.scenes[1].watts > 0)
+        // Nobody carries a truck of lamps up to the third floor.
+        #expect(!plan.lamps.isEmpty && plan.scenes[1].watts > 0 && plan.scenes[0].watts < 1300)
+        #expect(plan.scenes.allSatisfy { !$0.heading.isEmpty })
         // The evening sun in the window is worth a word, and nobody stands in the sofa.
         #expect(!warnings(plan, "beam").isEmpty && warnings(plan, "stands").isEmpty)
         #expect(Set(plan.warnings.map(\.id)).count == plan.warnings.count)

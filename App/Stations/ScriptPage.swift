@@ -22,7 +22,7 @@ struct ScriptPage: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 VStack(alignment: .leading, spacing: px(3)) {
-                    Text(script.heading.said).font(.script(12, bold: true))
+                    Text(script.title).font(.script(12, bold: true))
                     Text(script.action.said).font(.script(11))
                 }
                 .fixedSize(horizontal: false, vertical: true).padding(.bottom, px(8))

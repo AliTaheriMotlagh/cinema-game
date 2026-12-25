@@ -22,7 +22,7 @@ struct LocationPlan: View {
         var middle: CGPoint
 
         init(_ place: Location, in size: CGSize) {
-            let margin = px(34)
+            let margin = px(38)
             metre = max(min((size.width - margin * 2) / CGFloat(place.width), (size.height - margin * 2) / CGFloat(place.depth)), 1)
             middle = CGPoint(x: size.width / 2, y: size.height / 2)
         }
@@ -242,10 +242,11 @@ struct FloorPlan {
 
     /// North, so that the sun comes from where it will come from.
     private func compass(_ context: GraphicsContext, _ point: (Float, Float) -> CGPoint) {
-        let corner = point(place.width / 2, place.depth / 2), c = CGPoint(x: corner.x - px(2), y: corner.y + px(18)), a = -place.facing * .pi / 180, r = px(11)
-        let tip = CGPoint(x: c.x + CGFloat(sin(a)) * r, y: c.y - CGFloat(cos(a)) * r), tail = CGPoint(x: c.x - CGFloat(sin(a)) * r, y: c.y + CGFloat(cos(a)) * r)
-        context.stroke(Path { $0.move(to: tail); $0.addLine(to: tip) }, with: .color(ink), lineWidth: px(1.5))
-        context.fill(Path(ellipseIn: CGRect(x: tip.x - px(3), y: tip.y - px(3), width: px(6), height: px(6))), with: .color(Theme.record))
-        context.draw(Text(say("N|north on a plan")).font(.gear(12)).foregroundStyle(ink), at: CGPoint(x: c.x - px(18), y: c.y))
+        let corner = point(place.width / 2, place.depth / 2), c = CGPoint(x: corner.x - px(16), y: corner.y + px(20)), a = -place.facing * .pi / 180, r = px(8)
+        func away(_ angle: Double, _ length: CGFloat) -> CGPoint { CGPoint(x: c.x + CGFloat(sin(angle)) * length, y: c.y - CGFloat(cos(angle)) * length) }
+        context.stroke(Path { $0.move(to: away(a + .pi, r)); $0.addLine(to: c) }, with: .color(ink), lineWidth: px(1.5))
+        context.fill(Path { $0.move(to: away(a, r)); $0.addLine(to: away(a + .pi / 2, px(4))); $0.addLine(to: away(a - .pi / 2, px(4))); $0.closeSubpath() }, with: .color(Theme.record))
+        // The letter stands where the needle points.
+        context.draw(Text(say("N|north on a plan")).font(.gear(12)).foregroundStyle(ink), at: away(a, r + px(6)))
     }
 }

@@ -85,7 +85,7 @@ struct CameraJob: View {
         } stick: {
             if phase != .watching { WalkControl() }
         } shutter: { roll }
-            .overlay { if phase == .slate { Slate(scene: bench.work.script.heading, take: takes) } }
+            .overlay { if phase == .slate { Slate(scene: bench.work.script.title, take: takes) } }
             .onAppear { open() }
             .onChange(of: bench.scene) { open() }
             .onDisappear { job?.cancel(); stage.onTick = nil }

@@ -152,6 +152,39 @@ public extension Story {
 }
 
 public extension ScriptScene {
+    /// The first line of a page as a writer types it: inside or outside, where, and when.
+    var slugline: String {
+        let name = place.flatMap { $0.allSatisfy(\.isWhitespace) ? nil : $0 } ?? Self.setName(set).said
+        let isOutside = ["alley", "desert"].contains(set.setFamily)
+        return switch (isOutside, hour) {
+        case (true, 6 ..< 17.3): say("EXT. \(name) — DAY")
+        case (true, 17.3 ..< 19): say("EXT. \(name) — DUSK")
+        case (true, _): say("EXT. \(name) — NIGHT")
+        case (false, 6 ..< 17.3): say("INT. \(name) — DAY")
+        case (false, 17.3 ..< 19): say("INT. \(name) — DUSK")
+        case (false, _): say("INT. \(name) — NIGHT")
+        }
+    }
+
+    /// What a scene is called wherever it has to be found again: on the page, on the slate and in the plan.
+    var title: String { heading.isEmpty ? slugline : heading.said }
+
+    /// What a set is good for, for somebody who is looking for a place and not for a set.
+    static func setName(_ set: String) -> String {
+        guard !set.isMeasuredSet else { return "Your location" }
+        return switch set {
+        case "office": "An office"
+        case "alley": "A back street"
+        case "living": "A living room"
+        case "desert": "Open country"
+        default: "An empty stage"
+        }
+    }
+
+    static let sets = ["living", "office", "alley", "desert", "stage"]
+}
+
+public extension ScriptScene {
     /// Who of the film plays the first or second part here. The camera only ever deals with a and b.
     func character(_ part: String) -> String { who?[part] ?? part }
 
