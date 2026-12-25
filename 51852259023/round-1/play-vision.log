@@ -976,3 +976,183 @@ DRAG fader.Level: 1.5% to 1.5%
     t =    92.03s Waiting 40.0s for "start" Any to exist
     t =    93.05s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
     t =    93.05s         Checking existence of `"start" Any`
+    t =   103.14s Tap "start" Any
+    t =   103.14s     Wait for com.rollcredits.game to idle
+    t =   103.21s     Find the "start" Any
+    t =   106.75s     Check for interrupting elements affecting "start" Button
+    t =   106.81s         Wait for com.apple.SurfBoard to idle
+    t =   107.50s     Synthesize event
+    t =   110.05s     Wait for com.rollcredits.game to idle
+    t =   110.07s Waiting 40.0s for "tool.iris" Any to exist
+    t =   111.11s     Checking `Expect predicate `existsNoRetry == 1` for object "tool.iris" Any`
+    t =   111.11s         Checking existence of `"tool.iris" Any`
+    t =   113.99s Tap "tool.iris" Any
+    t =   113.99s     Wait for com.rollcredits.game to idle
+    t =   114.00s     Find the "tool.iris" Any
+    t =   121.55s     Check for interrupting elements affecting "tool.iris" Button
+    t =   121.63s         Wait for com.apple.SurfBoard to idle
+    t =   122.06s     Synthesize event
+    t =   123.89s     Wait for com.rollcredits.game to idle
+    t =   123.92s Waiting 40.0s for "dial.Iris" Any to exist
+    t =   124.94s     Checking `Expect predicate `existsNoRetry == 1` for object "dial.Iris" Any`
+    t =   124.94s         Checking existence of `"dial.Iris" Any`
+    t =   125.99s Find the "dial.Iris" Any
+    t =   126.71s Press "dial.Iris" Other[0.50, 0.75] for 0.2 seconds, then drag to "dial.Iris" Other[0.50, 0.75] -> (-140.0, 0.0) with velocity of 250.00 pixels per second, and then hold for 0.3 seconds 
+    t =   126.71s     Wait for com.rollcredits.game to idle
+    t =   126.73s     Find the "dial.Iris" Other
+    t =   127.45s     Check for interrupting elements affecting "dial.Iris" Other
+    t =   127.47s         Wait for com.apple.SurfBoard to idle
+    t =   127.67s     Synthesize event
+    t =   127.67s         Find the "dial.Iris" Other
+    t =   128.40s         Find the "dial.Iris" Other
+    t =   131.74s         Find the "dial.Iris" Other
+    t =   132.90s         Find the "dial.Iris" Other
+    t =   133.72s         Find the "dial.Iris" Other
+    t =   136.02s     Wait for com.rollcredits.game to idle
+    t =   138.03s Find the "dial.Iris" Other
+    t =   138.39s Find the "dial.Iris" Other
+DRAG dial.Iris: T4 to T4
+    t =   138.69s Find the "dial.Iris" Other
+    t =   138.91s Press "dial.Iris" Other[0.35, 0.75] for 0.2 seconds, then drag to "dial.Iris" Other[0.35, 0.75] -> (-140.0, 0.0) with velocity of 250.00 pixels per second, and then hold for 0.3 seconds 
+    t =   138.91s     Wait for com.rollcredits.game to idle
+    t =   138.91s     Find the "dial.Iris" Other
+    t =   139.30s     Check for interrupting elements affecting "dial.Iris" Other
+    t =   139.33s         Wait for com.apple.SurfBoard to idle
+    t =   139.53s     Synthesize event
+    t =   139.54s         Find the "dial.Iris" Other
+    t =   139.85s         Find the "dial.Iris" Other
+    t =   142.04s         Find the "dial.Iris" Other
+    t =   142.55s         Find the "dial.Iris" Other
+    t =   142.97s         Find the "dial.Iris" Other
+    t =   144.95s     Wait for com.rollcredits.game to idle
+    t =   146.97s Find the "dial.Iris" Other
+    t =   147.64s Find the "dial.Iris" Other
+DRAG dial.Iris: T4 to T4
+    t =   148.35s Find the "dial.Iris" Other
+    t =   149.82s Press "dial.Iris" Other[0.50, 0.60] for 0.2 seconds, then drag to "dial.Iris" Other[0.50, 0.60] -> (-140.0, 0.0) with velocity of 250.00 pixels per second, and then hold for 0.3 seconds 
+    t =   149.82s     Wait for com.rollcredits.game to idle
+    t =   149.83s     Find the "dial.Iris" Other
+    t =   153.75s     Check for interrupting elements affecting "dial.Iris" Other
+    t =   153.77s         Wait for com.apple.SurfBoard to idle
+    t =   154.26s     Synthesize event
+    t =   154.26s         Find the "dial.Iris" Other
+    t =   155.05s         Find the "dial.Iris" Other
+    t =   155.63s         Find the "dial.Iris" Other
+    t =   156.08s         Find the "dial.Iris" Other
+    t =   156.41s         Find the "dial.Iris" Other
+    t =   159.28s     Wait for com.rollcredits.game to idle
+    t =   161.36s Find the "dial.Iris" Other
+    t =   164.02s Find the "dial.Iris" Other
+DRAG dial.Iris: T4 to T4
+DRAG Apple's slider false, the ring false
+    t =   164.87s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testPinchAndDrag]' passed (166.508 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' started.
+    t =     0.00s Start Test at 2026-12-25 22:13:30.110
+    t =     0.07s Set Up
+    t =     0.19s Open com.rollcredits.game
+    t =     0.19s     Launch com.rollcredits.game
+    t =     0.19s         Terminate com.rollcredits.game:32192
+2026-12-25 22:13:32.350 xcodebuild[13509:43380] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 22:13:32.362 xcodebuild[13509:43380] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     6.47s         Setting up automation session
+    t =     9.62s         Wait for com.rollcredits.game to idle
+    t =    17.36s Waiting 40.0s for "start" Any to exist
+    t =    18.43s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    18.43s         Checking existence of `"start" Any`
+    t =    21.90s Tap "start" Any
+    t =    21.90s     Wait for com.rollcredits.game to idle
+    t =    21.94s     Find the "start" Any
+    t =    24.41s     Check for interrupting elements affecting "start" Button
+    t =    24.43s         Wait for com.apple.SurfBoard to idle
+    t =    24.70s     Synthesize event
+    t =    25.31s     Wait for com.rollcredits.game to idle
+    t =    25.32s Waiting 40.0s for "option.1" Any to exist
+    t =    26.33s     Checking `Expect predicate `existsNoRetry == 1` for object "option.1" Any`
+    t =    26.33s         Checking existence of `"option.1" Any`
+    t =    27.41s Tap "option.1" Any
+    t =    27.41s     Wait for com.rollcredits.game to idle
+    t =    27.43s     Find the "option.1" Any
+    t =    28.63s     Check for interrupting elements affecting "option.1" Button
+    t =    28.65s         Wait for com.apple.SurfBoard to idle
+    t =    28.89s     Synthesize event
+    t =    29.43s     Wait for com.rollcredits.game to idle
+    t =    29.47s Waiting 40.0s for "advance" Any to exist
+    t =    30.53s     Checking `Expect predicate `existsNoRetry == 1` for object "advance" Any`
+    t =    30.54s         Checking existence of `"advance" Any`
+    t =    31.01s Tap "advance" Any
+    t =    31.01s     Wait for com.rollcredits.game to idle
+    t =    31.01s     Find the "advance" Any
+    t =    31.43s     Check for interrupting elements affecting "advance" Button
+    t =    31.46s         Wait for com.apple.SurfBoard to idle
+    t =    31.67s     Synthesize event
+    t =    32.16s     Wait for com.rollcredits.game to idle
+    t =    32.20s Waiting 40.0s for "option.1" Any to exist
+    t =    33.21s     Checking `Expect predicate `existsNoRetry == 1` for object "option.1" Any`
+    t =    33.21s         Checking existence of `"option.1" Any`
+    t =    33.72s Tap "option.1" Any
+    t =    33.72s     Wait for com.rollcredits.game to idle
+    t =    33.73s     Find the "option.1" Any
+    t =    34.19s     Check for interrupting elements affecting "option.1" Button
+    t =    34.21s         Wait for com.apple.SurfBoard to idle
+    t =    34.45s     Synthesize event
+    t =    34.93s     Wait for com.rollcredits.game to idle
+    t =    34.94s Waiting 40.0s for "advance" Any to exist
+    t =    35.95s     Checking `Expect predicate `existsNoRetry == 1` for object "advance" Any`
+    t =    35.95s         Checking existence of `"advance" Any`
+    t =    39.21s Tap "advance" Any
+    t =    39.21s     Wait for com.rollcredits.game to idle
+    t =    39.22s     Find the "advance" Any
+    t =    42.79s     Check for interrupting elements affecting "advance" Button
+    t =    42.90s         Wait for com.apple.SurfBoard to idle
+    t =    43.17s     Synthesize event
+    t =    43.64s     Wait for com.rollcredits.game to idle
+    t =    43.65s Waiting 40.0s for "option.0" Any to exist
+    t =    44.67s     Checking `Expect predicate `existsNoRetry == 1` for object "option.0" Any`
+    t =    44.67s         Checking existence of `"option.0" Any`
+    t =    46.44s Tap "option.0" Any
+    t =    46.44s     Wait for com.rollcredits.game to idle
+    t =    46.51s     Find the "option.0" Any
+    t =    53.54s     Check for interrupting elements affecting "option.0" Button
+    t =    53.56s         Wait for com.apple.SurfBoard to idle
+    t =    53.80s     Synthesize event
+    t =    54.31s     Wait for com.rollcredits.game to idle
+    t =    54.34s Waiting 40.0s for "advance" Any to exist
+    t =    55.35s     Checking `Expect predicate `existsNoRetry == 1` for object "advance" Any`
+    t =    55.35s         Checking existence of `"advance" Any`
+    t =    58.16s Tap "advance" Any
+    t =    58.16s     Wait for com.rollcredits.game to idle
+    t =    58.21s     Find the "advance" Any
+    t =    61.59s     Check for interrupting elements affecting "advance" Button
+    t =    61.62s         Wait for com.apple.SurfBoard to idle
+    t =    61.85s     Synthesize event
+    t =    62.43s     Wait for com.rollcredits.game to idle
+    t =    62.45s Waiting 20.0s for "score" Any to exist
+    t =    63.54s     Checking `Expect predicate `existsNoRetry == 1` for object "score" Any`
+    t =    63.54s         Checking existence of `"score" Any`
+    t =    66.69s Find the "score" Any
+    t =    67.79s Find the "score" StaticText
+    t =    69.73s Find the Target Application 'com.rollcredits.game'
+    t =    69.86s Screenshots of elements are not supported.
+    t =    69.92s Added attachment named 'Questions answered'
+    t =    69.92s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' passed (71.026 seconds).
+Test Suite 'OtherDevicesUITests' passed at 2026-12-25 22:14:41.135.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 496.052 (496.106) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-25 22:14:41.139.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 496.052 (496.110) seconds
+Test Suite 'Selected tests' passed at 2026-12-25 22:14:41.141.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 496.052 (496.112) seconds
+2026-12-25 22:15:07.025 xcodebuild[13509:43380] [MT] IDETestOperationsObserverDebug: 1131.084 elapsed -- Testing started completed.
+2026-12-25 22:15:07.025 xcodebuild[13509:43380] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 22:15:07.026 xcodebuild[13509:43380] [MT] IDETestOperationsObserverDebug: 1131.084 sec, +1131.084 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-play-vision.xcresult
+
+Failing tests:
+	OtherDevicesUITests.testExposureDialledIn()
+
+** TEST FAILED **
+
+Testing started
