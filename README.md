@@ -3,6 +3,13 @@
 A cinema simulation for iPhone, iPad, Mac, Apple TV and Apple Vision Pro. Pick any job on a film crew, learn it by doing
 it on a live set, then make a whole film with every job at once.
 
+![A wet alley at night with a picture house at its end](Site/pictures/alley.jpg)
+
+| | |
+|---|---|
+| ![A take is rolling on the shooting day](Site/pictures/day.jpg) | ![A note for one line of the script](Site/pictures/note.jpg) |
+| ![A woman in front of a mirror](Site/pictures/mirror.jpg) | ![Two people and a covered car in the desert](Site/pictures/desert.jpg) |
+
 - **Learn:** 31 jobs and 113 lessons, from the first idea to letting the film go: story, writing, directing, camera, focus,
   light, grip, sound, editing, archive pictures, design, colour and more. Pass every lesson of a job and your name appears
   in the credits.
@@ -21,7 +28,8 @@ lets lamps shine past white on screens that can.
 ## Run it
 
 You need a Mac with Apple silicon, Xcode 26 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen)
-(`brew install xcodegen`).
+(`brew install xcodegen`). Only want to play on a Mac? Take the finished game from the
+[download page](https://alitaherimotlagh.github.io/cinema-game/).
 
 ```sh
 git clone --depth 1 https://github.com/AliTaheriMotlagh/cinema-game.git ~/RollCredits
@@ -69,4 +77,5 @@ every picture that belongs to a question, and `stageshot film <folder>` every cu
 ## Read on
 
 - [How it is built](Docs/Architecture.md)
+- [Where it stands and what is left](Docs/Handover.md), and [a prompt to go on with](Docs/Continue.md)
 - [Work by others](THIRD_PARTY.md)
