@@ -1,0 +1,2 @@
+7c97fd7 Merge the picture's place
+PASS mac (252 s)
