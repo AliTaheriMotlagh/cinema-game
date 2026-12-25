@@ -1,4 +1,5 @@
 @preconcurrency import AVFoundation
+import Dispatch
 import Foundation
 
 /// One line to record.
@@ -24,18 +25,23 @@ public struct VoiceRequest: Hashable, Sendable {
 }
 
 /// Records dialogue with the voices on the device. Nothing leaves the phone.
-@MainActor
-public final class VoiceBooth: NSObject {
+///
+/// Waking the voices can hold up whoever asks for seconds, so the booth has a queue of its own and the picture runs on.
+public actor VoiceBooth {
     public struct Recording: Sendable {
         public var audio: Audio
         public var words: [(range: Range<String.Index>, start: Double, end: Double)]
     }
 
+    private let queue = DispatchSerialQueue(label: "voices", qos: .userInitiated)
+    public nonisolated var unownedExecutor: UnownedSerialExecutor { queue.asUnownedSerialExecutor() }
+
     private var ready: [VoiceRequest: Recording] = [:]
+    private var cast: [Bool: [AVSpeechSynthesisVoice]] = [:]
     /// The first line of all may wait for the device to load its voices.
     private var patience = 20.0
 
-    public override init() { super.init() }
+    public init() {}
 
     /// Best English voices on this device, one list for each gender: premium first, then by name.
     static func voices(isFemale: Bool) -> [AVSpeechSynthesisVoice] {
@@ -48,7 +54,8 @@ public final class VoiceBooth: NSObject {
     /// Records a line, or returns nil when the device cannot speak it.
     public func record(_ request: VoiceRequest) async -> Recording? {
         if let done = ready[request] { return done }
-        let voices = Self.voices(isFemale: request.isFemale)
+        let voices = cast[request.isFemale] ?? Self.voices(isFemale: request.isFemale)
+        cast[request.isFemale] = voices
         let utterance = AVSpeechUtterance(string: request.text)
         utterance.voice = voices.isEmpty ? AVSpeechSynthesisVoice(language: "en-US") : voices[request.part % voices.count]
         utterance.rate = min(max(AVSpeechUtteranceDefaultSpeechRate * Float(0.94 * request.pace), 0.3), 0.62)
@@ -96,12 +103,11 @@ private final class Taker: NSObject, AVSpeechSynthesizerDelegate, @unchecked Sen
     private var words: [(NSRange, Double)] = []
     private var continuation: CheckedContinuation<(samples: [Float], rate: Double, words: [(NSRange, Double)])?, Never>?
 
-    @MainActor
-    func take(_ utterance: AVSpeechUtterance, patience: Double) async -> (samples: [Float], rate: Double, words: [(NSRange, Double)])? {
+    func take(_ utterance: AVSpeechUtterance, patience: Double, isolation: isolated (any Actor)? = #isolation) async -> (samples: [Float], rate: Double, words: [(NSRange, Double)])? {
         synthesizer.delegate = self
         return await withCheckedContinuation { done in
             continuation = done
-            synthesizer.write(utterance) { [self] buffer in
+            synthesizer.write(utterance) { @Sendable [self] buffer in
                 guard let pcm = buffer as? AVAudioPCMBuffer, pcm.frameLength > 0 else {
                     finish()
                     return
@@ -109,7 +115,7 @@ private final class Taker: NSObject, AVSpeechSynthesizerDelegate, @unchecked Sen
                 collect(pcm)
             }
             // A voice that never answers must not stop the film.
-            Task { @MainActor [self] in
+            Task.detached { [self] in
                 try? await Task.sleep(for: .seconds(patience))
                 finish()
             }

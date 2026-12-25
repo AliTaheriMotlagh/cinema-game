@@ -27,7 +27,7 @@ What was run, and where, is in the table below. GitHub's Macs did all of it; sim
 
 | Where | What was run | What came of it |
 |---|---|---|
-| The engine on a Mac | 125 package tests: film science, every lesson won, every film made and judged, picture, sound | all pass |
+| The engine on a Mac | 126 package tests: film science, every lesson won, every film made and judged, picture, sound | all pass |
 | iPhone 17e, iOS 26.5 | 5 runs by touch: first launch to a finished lesson, a board, a shooting day, a film up to its movie file, every station both ways. The game played its five shooting days by itself | all pass, 32 frames a second on GitHub's Mac |
 | iPhone, iOS 27.2 | the same without the shooting day, on Xcode 27 | all pass |
 | iPhone 17 Pro Max | every lesson opened and photographed | looked at, one by one |

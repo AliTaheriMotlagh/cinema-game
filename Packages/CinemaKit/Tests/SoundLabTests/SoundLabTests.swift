@@ -120,3 +120,26 @@ private func tone(_ frequency: Double, gain: Float, seconds: Double = 3) -> Audi
         #expect(abs((r.voiceOverMusic ?? 0) - 12) < 0.2)
     }
 }
+
+@Suite("Voices") struct VoiceTests {
+    @Test("A line is recorded once, with its words in order, and nobody else has to wait for it", .timeLimit(.minutes(2)))
+    @MainActor func line() async throws {
+        let booth = VoiceBooth(), request = VoiceRequest(id: 0, text: "Leave the light on.", isFemale: true, part: 0)
+        // The picture is drawn by the main actor. While the voices wake up, it has to keep running.
+        let picture = Task { @MainActor in
+            var last = ContinuousClock.now, longest = Duration.zero
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .milliseconds(10))
+                longest = max(longest, .now - last)
+                last = .now
+            }
+            return longest
+        }
+        let recording = try #require(await booth.record(request), "This Mac has no voice")
+        picture.cancel()
+        #expect(await picture.value < .seconds(2))
+        #expect(recording.audio.duration > 0.6 && recording.audio.duration < 4)
+        #expect(zip(recording.words, recording.words.dropFirst()).allSatisfy { $0.start <= $1.start })
+        #expect(await booth.record(request)?.audio.duration == recording.audio.duration)
+    }
+}
