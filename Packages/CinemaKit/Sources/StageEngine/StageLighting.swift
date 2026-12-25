@@ -17,6 +17,14 @@ struct LightingPlan {
     var skySun: Float = 0
     var night = SIMD4<Float>.zero
 
+    /// How a white wall across the street looks in open shade, and how far the lights in its windows have come on.
+    func beyond(exposure: Float) -> SIMD4<Float> {
+        let wall = (skyColor + groundColor) * 0.5, brightness = simd_dot(wall, SIMD3(0.2126, 0.7152, 0.0722))
+        // Rooms are lit from dusk, when the street falls under a few hundred candelas, and count for nothing at noon.
+        let dark = 1 - log2(max(brightness, 1e-3) / 12) / log2(30)
+        return SIMD4(wall * exposure, min(max(dark, 0), 1))
+    }
+
     mutating func add(_ light: LightUniforms, id: String) {
         guard lights.count < Int(STAGE_MAX_LIGHTS) else { return }
         lights.append(light)

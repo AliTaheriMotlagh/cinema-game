@@ -24,6 +24,8 @@
 #define MATERIAL_GLASS 5
 #define MATERIAL_EMISSIVE 6
 #define MATERIAL_GROUND 7
+// A painted view beyond the set: one picture by daylight, and one of what glows after dark.
+#define MATERIAL_BACKING 8
 
 // MaterialUniforms.maps
 #define MAP_BASE 1
@@ -52,6 +54,7 @@ typedef struct {
     vector_float4 ambient;                  // exposed, used where there are no probes
     vector_float4 haze;                     // rgb scatter colour, w density per metre
     vector_float4 sunDirection;             // xyz towards the sun, w: exposed sky scale
+    vector_float4 beyond;                   // rgb: a white wall outdoors in open shade, exposed, w: how dark it is out there, 0 to 1
     vector_float2 resolution;
     float exposure;
     float frameIndex;

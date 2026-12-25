@@ -102,6 +102,22 @@ fragment SurfaceOutput surfaceFragment(
         normal = normalize(tangent * detail.x + bitangent * detail.y + smoothNormal * detail.z);
     }
 
+    if (material.model == MATERIAL_BACKING) {
+        // Too far away for the lamps on the set: only the sky lights it, and its own windows after dark.
+        float3 light = frame.beyond.rgb;
+        for (int i = 0; i < frame.lightCount; ++i) {
+            if (int(lights[i].direction.w) == LIGHT_KIND_SUN) { light += lights[i].radiance.rgb * saturate(dot(smoothNormal, -lights[i].direction.xyz)) * 0.6; }
+        }
+        float3 windows = surfaceMap.sample(linearRepeat, uv, bias(frame.mipBias)).rgb * material.emissive.rgb * frame.beyond.w * frame.exposure;
+        float3 seen = base.rgb * light + windows;
+        SurfaceOutput far;
+        far.direct = capturePass ? float4(min(seen * frame.reflectionCentre.w, 30000.0), 1.0) : float4(min(seen, 30000.0), 0.0);
+        far.ambient = capturePass ? float4(0.0) : float4(0.0, 0.0, 0.0, 1.0);
+        far.normal = capturePass ? float4(0.0) : float4(encodeNormal(smoothNormal), 1.0, 0.0);
+        far.velocity = capturePass ? float2(0.0) : (in.current.xy / in.current.w - in.previous.xy / in.previous.w) * float2(0.5, -0.5);
+        return far;
+    }
+
     float3 packed = float3(1.0);
     if (material.maps & MAP_SURFACE) { packed = surfaceMap.sample(linearRepeat, uv, bias(frame.mipBias)).rgb; }
     float occlusion = packed.r;

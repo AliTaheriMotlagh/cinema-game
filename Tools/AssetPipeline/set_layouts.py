@@ -32,6 +32,26 @@ def glowing(name, emissive, practical=None):
     return m
 
 
+# Painted views beyond the sets, made by paint_backings.py. Corners run anticlockwise from the bottom left as seen from the
+# set. `glow` is how bright white in the night picture is, in candelas per square metre.
+BACKINGS = {
+    "alley": {"name": "cinema", "item": "picture house", "glow": 60, "replaces": ["house windows"],
+              "corners": [(-12, 0, -20.9), (12, 0, -20.9), (12, 12, -20.9), (-12, 12, -20.9)]},
+    "living": {"name": "street", "item": "street", "glow": 26, "isCut": True, "replaces": ["street wall"],
+               "corners": [(-12.5, -6.5, 12), (-12.5, -6.5, -12), (-12.5, 5.5, -12), (-12.5, 5.5, 12)]},
+    "office": {"name": "skyline", "item": "city", "glow": 22, "replaces": ["towers", "lit windows warm", "lit windows cool"],
+               "corners": [(-13, -3, -13), (13, -3, -13), (13, 10, -13), (-13, 10, -13)]},
+}
+
+
+def backing_material(backing):
+    out = {"name": f"view: {backing['name']}", "model": "backing", "base": f"backing_{backing['name']}_day", "surface": f"backing_{backing['name']}_night",
+           "tint": [1, 1, 1], "emissive": [backing["glow"]] * 3, "roughness": 1, "metallic": 0}
+    if backing.get("isCut"):
+        out["cutoff"] = 0.5
+    return out
+
+
 def room(b, low, high, wall, floor, ceiling, openings=(), wall_tile=2.0, floor_tile=2.0, front_casts=False):
     """Four walls, floor and ceiling facing inward. Seen from behind they vanish, like a wild wall that has been
     rolled away for the camera. Openings are holes in the back ('z') or left ('x') wall: (wall, low, high)."""
@@ -100,7 +120,6 @@ class Office:
         b.boxes(dark, [((-3.17, 1.03, 1.75), (0.06, 2.06, 0.94)), ((-3.15, 1.03, 1.22), (0.09, 2.12, 0.1)), ((-3.15, 1.03, 2.28), (0.09, 2.12, 0.1)),
                        ((-3.15, 2.12, 1.75), (0.09, 0.1, 1.16))], item="door", tile=0.9)
         b.turned(plain("door knob", [0.7, 0.52, 0.25], 0.28, 1.0), (-3.09, 1.0, 1.42), [(0.001, 0.06), (0.03, 0.03), (0.001, 0)], item="door", baked=False)
-        city(b, -9.5, 17, 9, 0.2)
 
         b.place("metal_office_desk", 0.55, -0.85, yaw=180, item="desk")
         b.place("GreenChair_01", 1.35, -2.0, yaw=-20, item="desk chair")
@@ -126,27 +145,6 @@ class Office:
         b.place("cardboard_box_01", 2.15, -2.33, y=0.34, yaw=-9, item="boxes", budget=2500)
         b.boxes(plain("rug", [0.24, 0.07, 0.055], 0.98, model="fabric", paint="rug"), [((-0.1, 0.006, 0.9), (3.0, 0.012, 2.0))], item="rug")
         table_lamp(b, -0.12, 0.79, -0.95, "desk")
-
-
-def city(b, z, width, height, base):
-    """Night skyline beyond a window: dark towers with some rooms still lit."""
-    random = np.random.default_rng(7)
-    dark = plain("towers", [0.02, 0.022, 0.03], 0.9)
-    towers, warm, cool = [], [], []
-    x = -width
-    while x < width:
-        w, h, depth = random.uniform(1.6, 3.2), random.uniform(3.0, height), random.uniform(0, 5)
-        towers.append(((x + w / 2, h / 2 + base - 3, z - depth), (w, h + 6, 1.0)))
-        for row in np.arange(base, h, 0.42):
-            for column in np.arange(0.22, w - 0.2, 0.36):
-                if random.random() < 0.26:
-                    centre = (x + column, row, z - depth + 0.51)
-                    quad = [(centre[0] - 0.09, row, centre[2]), (centre[0] + 0.09, row, centre[2]), (centre[0] + 0.09, row + 0.2, centre[2]), (centre[0] - 0.09, row + 0.2, centre[2])]
-                    (warm if random.random() < 0.7 else cool).append(quad)
-        x += w + random.uniform(-0.1, 0.5)
-    b.boxes(dark, towers, item="city", casts=False, baked=False)
-    b.quads(glowing("lit windows warm", [16, 9, 3.4]), warm, item="city", casts=False, baked=False)
-    b.quads(glowing("lit windows cool", [5, 8.5, 11]), cool, item="city", casts=False, baked=False)
 
 
 class Living:
@@ -176,8 +174,6 @@ class Living:
                 xa, xc = -3.38 + 0.045 * math.sin(a * 46), -3.38 + 0.045 * math.sin(c * 46)
                 folds.append([(xc, 0.08, z0 + c), (xa, 0.08, z0 + a), (xa, 2.5, z0 + a), (xc, 2.5, z0 + c)])
             b.quads(cloth, folds, item="curtains", tile=0.5)
-        # The street outside: something for the window to look at.
-        b.quads(plain("street wall", [0.42, 0.34, 0.27], 0.95), [[(-11, -6, 9), (-11, -6, -9), (-11, 1.6, -9), (-11, 1.6, 9)]], item="street", casts=False, baked=False)
 
         b.place("Sofa_01", 0.35, -2.35, item="sofa", scale=1.18)
         b.place("throw_pillows_01", 0.25, -2.3, y=0.66, item="sofa", budget=4000, scale=0.85)
@@ -233,10 +229,8 @@ class Alley:
         concrete = lib.surface("concrete_wall_008", tint=[0.62, 0.61, 0.6])
         b.boxes(concrete, [((x0 + 0.14, 0.11, -0.8), (0.28, 0.22, 19.4)), ((x1 - 0.14, 0.11, -0.8), (0.28, 0.22, 19.4)),
                            ((x0 + 0.05, 4.1, -0.8), (0.12, 0.22, 19.4)), ((x1 - 0.05, 4.6, -0.8), (0.12, 0.22, 19.4))], item="kerb", tile=1.6)
-        # Houses across the street close the view.
+        # A wall across the street closes the view. The picture house hangs in front of it.
         b.quads(lib.surface("red_brick_03", tint=[0.45, 0.4, 0.38]), [[(-12, 0, -21), (12, 0, -21), (12, 12, -21), (-12, 12, -21)]], item="street", tile=2.4)
-        lit = [[(x, y, -20.95), (x + 0.9, y, -20.95), (x + 0.9, y + 1.3, -20.95), (x, y + 1.3, -20.95)] for x, y in [(-3.4, 1.4), (-0.8, 4.6), (1.9, 1.4), (1.9, 7.6), (-3.4, 7.6)]]
-        b.quads(glowing("house windows", [14, 8, 3.4]), lit, item="street", casts=False)
         for y in (2.2, 5.4, 8.6):
             for z in (-8, -4.8, 0.4, 3.6):
                 b.boxes(plain("dark glass", [0.012, 0.014, 0.018], 0.08), [((x1 - 0.02, y + 3.2, z), (0.06, 1.5, 0.95))], item="windows")

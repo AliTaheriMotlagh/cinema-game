@@ -459,6 +459,7 @@ public final class StageRenderer {
         u.hazeAnisotropy = 0.55
         u.hazeHeight = set.manifest.isExterior ? 0.12 : 0
         u.sunDirection = SIMD4(plan.sunDirection, exposure * 1000)
+        u.beyond = plan.beyond(exposure: exposure)
         u.flags |= FRAME_HAS_SKY
         u.resolution = SIMD2(Float(targets.width), Float(targets.height))
         u.exposure = exposure
