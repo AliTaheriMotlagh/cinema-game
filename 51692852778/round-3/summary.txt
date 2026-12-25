@@ -7,3 +7,10 @@ PASS lint (1 s)
 FAIL mac (28 s)
 App/Platform/Shortcuts.swift:40:34: error: 'nonisolated' cannot be applied to mutable stored properties
 PASS pictures (23 s)
+FAIL ios (71 s)
+App/Platform/Shortcuts.swift:40:34: error: 'nonisolated' cannot be applied to mutable stored properties
+error: The file “RollCredits.abi.json” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftdoc” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftmodule” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: the following command failed with exit code 1 but produced no further output
