@@ -83,10 +83,12 @@ struct ProductionBook {
     private func pages() -> [AnyView] {
         var out = [AnyView(cover)]
         for part in chunks(plan.warnings, 9) { out.append(AnyView(warnings(part))) }
+        let lists = Breakdown.all(in: film, plan: plan)
         for scene in plan.scenes {
             let work = film.scenes[scene.index]
             for (i, beats) in chunks(work.script.beats, 22).enumerated() { out.append(AnyView(script(scene, work.script, beats, isFirst: i == 0))) }
             for part in chunks(scene.setups, 6) { out.append(AnyView(board(scene, part))) }
+            if let list = lists.first(where: { $0.id == scene.index }) { out.append(AnyView(things(scene, list))) }
             out.append(AnyView(light(scene, work)))
         }
         for part in chunks(plan.days, 5) { out.append(AnyView(days(part))) }
@@ -186,6 +188,24 @@ struct ProductionBook {
             }
         }
     }
+
+    private func things(_ scene: ProductionPlan.Scene, _ list: Breakdown) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            heading(say("Scene \(scene.index + 1), set and clothes"))
+            if let picture = plan.widest(scene.index).flatMap({ stills[$0.id] }) { Image(decorative: picture, scale: 1).resizable().scaledToFit().frame(maxWidth: .infinity) }
+            ForEach(list.people) { person in
+                HStack(alignment: .top, spacing: 10) {
+                    if let dye = person.dye { Rectangle().fill(Color(dye)).frame(width: 14, height: 14) } else { Rectangle().stroke(.gray, lineWidth: 0.6).frame(width: 14, height: 14) }
+                    VStack(alignment: .leading, spacing: 1) { Text(person.name).font(.card(.label, 13)); Text(person.clothes.isEmpty ? " " : person.clothes).font(.card(.script, 12)) }.fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            if !list.objects.isEmpty { note("In their hands", list.objects) }
+            if !list.things.isEmpty { note("In the room", list.things.map { $0.count == 1 ? $0.name.said : say("\($0.count) × \($0.name)") }.joined(separator: say(", "))) }
+            HStack(spacing: 14) { ForEach(list.paint) { paint in HStack(spacing: 6) { Rectangle().fill(Color(paint.colour)).frame(width: 14, height: 14); Text(paint.id.said).font(.card(.script, 11)) } } }
+        }
+    }
+
+    private func note(_ title: String, _ text: String) -> some View { VStack(alignment: .leading, spacing: 1) { Text(title.said).font(.card(.label, 11)).foregroundStyle(.gray); Text(text).font(.card(.script, 12)).fixedSize(horizontal: false, vertical: true) } }
 
     private func light(_ scene: ProductionPlan.Scene, _ work: SceneWork) -> some View {
         VStack(alignment: .leading, spacing: 8) {

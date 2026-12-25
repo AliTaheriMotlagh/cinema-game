@@ -133,6 +133,48 @@ final class RollCreditsUITests: XCTestCase {
         keep("The morning after")
     }
 
+    /// Somebody brings an idea along: writes a line, walks through the flat they want to rent, and takes the plan home.
+    func testOwnFilm() {
+        launch("-openFilms")
+        tap("ownFilm")
+        let title = element("field.title")
+        XCTAssertTrue(title.waitForExistence(timeout: 20), "The empty script never appeared")
+        tap("example")
+        // The words of the page belong to whoever holds it.
+        tap("scene.1")
+        tap("beat.3")
+        let line = element("lineText")
+        XCTAssertTrue(line.waitForExistence(timeout: 10), "The line cannot be written")
+        line.tap()
+        line.typeText(" Say it")
+        tap("verb.angry")
+        tap("beatDone")
+        XCTAssertTrue(element("beat.3").label.contains("Say it"), element("beat.3").label)
+        keep("A page")
+        tap("back")
+        tap("location.The flat on the third floor")
+        XCTAssertTrue(element("walkIn").waitForExistence(timeout: 20), "The floor plan never appeared")
+        keep("The floor plan")
+        tap("walkIn")
+        tap("nextCorner", timeout: 60)
+        XCTAssertTrue(element("walkFacts").label.contains("mm"), element("walkFacts").label)
+        keep("Inside the flat")
+        tap("backToPlan")
+        tap("back")
+        XCTAssertTrue(element("scene.1").waitForExistence(timeout: 20))
+        for _ in 0 ..< 6 where !(element("makeIt").exists && element("makeIt").isHittable) { app.swipeUp(velocity: .slow) }
+        tap("makeIt")
+        for _ in 0 ..< 6 where !(element("plan").exists && element("plan").isHittable) { app.swipeUp(velocity: .slow) }
+        tap("plan")
+        XCTAssertTrue(element("overview").waitForExistence(timeout: 400), "The plan was never finished")
+        keep("What to expect")
+        tap("choice.Storyboard")
+        XCTAssertTrue(element("storyboard").waitForExistence(timeout: 20), "No storyboard")
+        tap("printBook", timeout: 60)
+        XCTAssertTrue(element("shareBook").waitForExistence(timeout: 60), "The book was not printed")
+        keep("The book")
+    }
+
     private func answerWhoeverAsks() {
         while element("answer.0").waitForExistence(timeout: 2) { element("answer.0").tap() }
     }

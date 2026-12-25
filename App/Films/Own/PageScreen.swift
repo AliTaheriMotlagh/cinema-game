@@ -112,6 +112,7 @@ struct PageScreen: View {
                 row("The weather", Weather.allCases.map { ($0, $0.name) }, Binding(get: { page.wrappedValue.weather ?? .dry }, set: { page.wrappedValue.weather = $0 }))
                 people(index)
                 PaperField(title: "What do we see?", prompt: "Two cups on the table. Only one of them is full.", text: page.action, name: "action")
+                PaperField(title: "What does somebody touch?", prompt: "Two cups, a key, a letter that is torn up", text: Binding(get: { page.wrappedValue.objects ?? "" }, set: { page.wrappedValue.objects = $0 }), name: "objects")
                 PaperField(title: "What has changed when it is over?", prompt: "She knows that he knows", text: Binding(get: { page.wrappedValue.aim ?? "" }, set: { page.wrappedValue.aim = $0 }), name: "aim")
             }
             .padding(.bottom, px(30))
@@ -131,14 +132,23 @@ struct PageScreen: View {
         return VStack(alignment: .leading, spacing: px(13)) {
             row("Who is here?", letters.map { ($0, draft.name($0)) }, Binding(get: { page.character("a") }, set: { draft.scenes[index].cast("a", as: $0, on: free) }))
             standing(index, "a")
+            clothes(index, "a")
             if letters.count > 1 {
                 row("And with them?", letters.filter { $0 != page.character("a") }.map { (String?.some($0), draft.name($0)) } + [(nil, "Nobody")], Binding(get: { page.marks["b"] == nil ? nil : page.character("b") }, set: { draft.scenes[index].cast("b", as: $0, on: free) }))
                 if page.marks["b"] != nil {
                     standing(index, "b")
+                    clothes(index, "b")
                     row("Whose scene is it?", page.marks.keys.sorted().map { ($0, draft.name(page.character($0))) }, $draft.scenes[index].eyes)
                 }
             }
         }
+    }
+
+    private func clothes(_ index: Int, _ part: String) -> some View {
+        let letter = draft.scenes[index].character(part)
+        return PaperField(title: say("What does \(draft.name(letter)) wear?"), prompt: "Yesterday's coat, with a button missing", text: Binding(
+            get: { draft.scenes.indices.contains(index) ? draft.scenes[index].clothes?[letter] ?? "" : "" }, set: { draft.scenes[index].clothes = (draft.scenes[index].clothes ?? [:]).merging([letter: $0]) { $1 } }
+        ), name: "clothes.\(part)")
     }
 
     /// Where somebody stands when the scene begins. Two people cannot stand on one mark.
@@ -370,7 +380,7 @@ private struct VoiceRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: px(6)) {
             HStack(spacing: px(10)) {
-                Button { isRolling ? tape.cut(sound: game.sound) : roll() } label: {
+                Button { if isRolling { tape.cut(sound: game.sound) } else { roll() } } label: {
                     HStack(spacing: px(8)) {
                         Image(systemName: isRolling ? "stop.fill" : "mic.fill").foregroundStyle(isRolling ? .white : Theme.record).scaleEffect(isRolling ? 1 + tape.level * 0.5 : 1)
                         Text(isRolling ? say("Stop") : tape.has(key) ? say("Say it again") : say("Say it yourself"))

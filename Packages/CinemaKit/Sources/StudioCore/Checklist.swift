@@ -34,6 +34,9 @@ public struct Checklist: Hashable, Identifiable, Sendable {
         if film.isPlayers(.casting) { out.insert("faces") }
         if film.isPlayers(.direction) { out.formUnion(["reading", "blocking"]) }
         if film.isPlayers(.design) { out.insert("palette") }
+        let pages = film.script.scenes
+        if !pages.isEmpty, pages.allSatisfy({ $0.objects?.isEmpty == false }) { out.insert("proplist") }
+        if !pages.isEmpty, pages.allSatisfy({ page in page.marks.keys.allSatisfy { page.clothes?[page.character($0)]?.isEmpty == false } }) { out.insert("days") }
         if film.isPlayers(.camera) { out.formUnion(["shots", "storyboard"]) }
         if film.isPlayers(.lighting) { out.insert("lightplan") }
         if film.isPlayers(.editing) { out.insert("animatic") }

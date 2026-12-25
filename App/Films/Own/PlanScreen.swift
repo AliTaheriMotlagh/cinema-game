@@ -14,12 +14,13 @@ struct PlanScreen: View {
     @State private var tab = Tab.overview
 
     enum Tab: String, CaseIterable {
-        case overview, shots, light, days, todo, kit, money
+        case overview, shots, things, light, days, todo, kit, money
 
         var name: String {
             switch self {
             case .overview: "What to expect"
             case .shots: "Storyboard"
+            case .things: "Set and clothes"
             case .light: "Light and power"
             case .days: "Days"
             case .todo: "Do not forget"
@@ -64,6 +65,7 @@ struct PlanScreen: View {
         switch tab {
         case .overview: Overview(film: desk.film, plan: plan)
         case .shots: Storyboard(desk: desk, plan: plan)
+        case .things: ThingsSheet(desk: desk, plan: plan)
         case .light: LightSheet(film: desk.film, plan: plan)
         case .days: DaySheet(film: desk.film, plan: plan)
         case .todo: TodoSheet(desk: desk, plan: plan)
@@ -303,6 +305,77 @@ private struct LightSheet: View {
         }
         .accessibilityIdentifier("lightSheet")
     }
+}
+
+// MARK: Set and clothes
+
+private struct ThingsSheet: View {
+    @Environment(\.room) private var room
+    var desk: PlanDesk
+    var plan: ProductionPlan
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: px(18)) {
+            ForEach(Breakdown.all(in: desk.film, plan: plan)) { scene in
+                let layout = room.isNarrow ? AnyLayout(VStackLayout(alignment: .leading, spacing: px(10))) : AnyLayout(HStackLayout(alignment: .top, spacing: px(16)))
+                layout {
+                    if let picture = plan.widest(scene.id).flatMap({ desk.stills[$0.id] }) {
+                        Image(decorative: picture, scale: 1).resizable().scaledToFit().clipShape(.rect(cornerRadius: px(3))).frame(maxWidth: room.isNarrow ? .infinity : px(380))
+                    }
+                    BreakdownList(scene: scene).frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .accessibilityElement(children: .combine).readByRemote()
+            }
+        }
+        .accessibilityIdentifier("things")
+    }
+}
+
+/// People, clothes, objects, furniture and colours of one scene.
+private struct BreakdownList: View {
+    var scene: Breakdown
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: px(8)) {
+            Text(say("\(scene.id + 1). \(scene.heading)")).font(.script(15, bold: true)).fixedSize(horizontal: false, vertical: true)
+            ForEach(scene.people) { person in
+                HStack(spacing: px(10)) {
+                    Face(member: .named(person.member)).frame(width: px(40), height: px(40))
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(person.name).font(.label(15))
+                        Text(person.clothes.isEmpty ? say("Nobody has written what they wear.") : person.clothes).font(.script(13)).foregroundStyle(person.clothes.isEmpty ? Theme.dim : .white.opacity(0.85)).fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer(minLength: 0)
+                    if let dye = person.dye { Swatch(colour: dye) }
+                }
+            }
+            line("In their hands", scene.objects)
+            line("In the room", scene.things.map { $0.count == 1 ? $0.name.said : say("\($0.count) × \($0.name)") }.joined(separator: say(", ")))
+            if !scene.paint.isEmpty {
+                HStack(spacing: px(12)) { ForEach(scene.paint) { paint in HStack(spacing: px(6)) { Swatch(colour: paint.colour); Text(paint.id.said).font(.label(13)) } } }
+            }
+        }
+    }
+
+    @ViewBuilder private func line(_ title: String, _ text: String) -> some View {
+        if !text.isEmpty {
+            VStack(alignment: .leading, spacing: 0) {
+                Text(title.said).font(.label(12)).foregroundStyle(Theme.dim)
+                Text(text).font(.script(13)).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+}
+
+struct Swatch: View {
+    var colour: RGB
+
+    var body: some View { RoundedRectangle(cornerRadius: px(3)).fill(Color(colour)).frame(width: px(24), height: px(24)).overlay(RoundedRectangle(cornerRadius: px(3)).stroke(.white.opacity(0.4), lineWidth: px(1))) }
+}
+
+extension ProductionPlan {
+    /// The setup that shows most of the set.
+    func widest(_ scene: Int) -> Setup? { setups.filter { $0.scene == scene }.min { ($0.angle == .master ? 0 : 1, $0.lens) < ($1.angle == .master ? 0 : 1, $1.lens) } }
 }
 
 // MARK: Days

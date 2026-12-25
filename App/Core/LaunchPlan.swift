@@ -11,6 +11,7 @@ import Wording
 ///     -openShift ROLE      a day in one job
 ///     -openFilms           the list of films
 ///     -openFilm STORY      a new film, with -openJob JOB or -openPremiere to go on from there
+///     -ownPlan             the plan of the film that the game brings along as an example
 ///     -draftExport         exports small and fast
 ///     -language fa         speaks Persian, or en for English, whatever the device and the player say
 ///     -tour                walks through every kind of screen, and -fullTour through every lesson too
@@ -21,7 +22,7 @@ import Wording
 /// macOS reads the command line in pairs and takes what is left over for a file to open, and then no window comes. So on
 /// a Mac a switch in front of another one gets a value: -freshStart YES -openLesson op.closeup.
 struct LaunchPlan {
-    var startsFresh = false, opensCareer = false, opensFilms = false, opensPremiere = false, skipsBrief = false, exportsDraft = false, logs = false, tours = false, toursFully = false, toursDays = false, toursOwn = false
+    var startsFresh = false, opensCareer = false, opensFilms = false, opensPremiere = false, skipsBrief = false, exportsDraft = false, logs = false, tours = false, toursFully = false, toursDays = false, toursOwn = false, opensOwnPlan = false
     var role: String?, lesson: String?, shift: String?, film: String?
     var job: FilmProject.Job?
     var language: Language?
@@ -39,6 +40,7 @@ struct LaunchPlan {
         toursFully = arguments.contains("-fullTour")
         toursDays = arguments.contains("-dayTour")
         toursOwn = arguments.contains("-ownTour")
+        opensOwnPlan = arguments.contains("-ownPlan")
         tours = toursFully || toursDays || toursOwn || arguments.contains("-tour")
         logs = tours || arguments.contains("-log")
         role = value("-openRole")
@@ -52,5 +54,5 @@ struct LaunchPlan {
     /// Prints a line for whoever runs the tests.
     static func log(_ text: @autoclosure () -> String) { if current.logs { FileHandle.standardOutput.write(Data((text() + "\n").utf8)) } }
 
-    var goesSomewhere: Bool { opensCareer || opensFilms || role != nil || lesson != nil || shift != nil || film != nil }
+    var goesSomewhere: Bool { opensOwnPlan || opensCareer || opensFilms || role != nil || lesson != nil || shift != nil || film != nil }
 }

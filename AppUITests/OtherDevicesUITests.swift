@@ -204,6 +204,22 @@ final class OtherDevicesUITests: XCTestCase {
         #endif
     }
 
+    /// The example of an own film, from the empty page to the plan for the real set.
+    func testOwnFilm() {
+        launch("-openFilms", "YES")
+        press("ownFilm")
+        press("example")
+        XCTAssertTrue(element("scene.2").waitForExistence(timeout: 40), "The example has no second scene")
+        press("location.The flat on the third floor")
+        press("walkIn")
+        XCTAssertTrue(element("walkFacts").waitForExistence(timeout: 60), "Nobody got into the flat")
+        Thread.sleep(forTimeInterval: 4)
+        keep("Inside the flat")
+        launch("-ownPlan", "YES")
+        XCTAssertTrue(element("overview").waitForExistence(timeout: 500), "The plan was never finished")
+        keep("What to expect")
+    }
+
     #if os(tvOS)
     /// A button that the highlight cannot get to does not exist for somebody on a sofa.
     func testEveryButtonIsInReach() {

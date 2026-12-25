@@ -79,6 +79,10 @@ struct RootView: View {
             let film = game.newFilm(.named(story))
             game.path = [.films, .film(film.id)]
             if let job = plan.job { game.path.append(.job(film.id, job)) } else if plan.opensPremiere { game.path.append(.premiere(film.id)) }
+        } else if plan.opensOwnPlan {
+            let id = game.newFilm(.blank(title: "")).id
+            game.rewrite(id, as: .example())
+            game.path = [.films, .film(id), .plan(id)]
         } else if plan.opensCareer {
             game.path = [.career]
         } else if plan.opensFilms {

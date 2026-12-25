@@ -26,6 +26,10 @@ public struct ScriptScene: Codable, Hashable, Identifiable, Sendable {
     /// Which of the film's characters stand in parts a and b.
     public var who: [String: String]?
     public var weather: Weather?
+    /// What each of the film's characters wears here, in the writer's words.
+    public var clothes: [String: String]?
+    /// What somebody picks up, opens, breaks or eats.
+    public var objects: String?
 
     public struct Beat: Codable, Hashable, Sendable {
         public enum Kind: Codable, Hashable, Sendable {

@@ -28,6 +28,8 @@ public extension Story {
         story.scenes[0].marks = ["a": "centre", "b": "sofa"]
         story.scenes[0].hour = 17
         story.scenes[0].mood = .warm
+        story.scenes[0].clothes = ["a": say("A coat she has not taken off yet"), "b": say("A dressing gown, at five in the afternoon")]
+        story.scenes[0].objects = say("Two cups, one envelope with nothing in it")
         story.scenes[0].aim = say("Nora finds out that there is no money, and that she is not as angry as she should be.")
         story.scenes[0].beats = [
             .init(part: "a", kind: .line(say("The landlord comes at ten. Tell me you have your half.")), emotion: .nervous),
@@ -47,6 +49,8 @@ public extension Story {
         street.hour = 22.5
         street.mood = .night
         street.weather = .wet
+        street.clothes = ["a": say("The same coat, and no watch"), "b": say("His good jacket, wet at the shoulders")]
+        street.objects = say("A set of keys")
         street.aim = say("Ben learns what the week has cost her.")
         street.eyes = "b"
         street.beats = [
