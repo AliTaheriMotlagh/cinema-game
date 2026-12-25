@@ -19,9 +19,11 @@ one thing at a time: package tests, or one simulator, or one build.
 
 ## What works
 
-Everything in the plan: seven kinds of lesson, 113 lessons for 31 jobs, the director's road with five shooting days, five
-stories, ten jobs in the film builder, premiere, reviews, credits, export and sharing, on iPhone, iPad, Mac, Apple TV and
-Apple Vision Pro.
+Everything in the plan: seven kinds of lesson, 113 lessons for 31 jobs, the director's road with five shooting days, a
+working day for each of the 31 jobs, five stories, ten jobs in the film builder with a call to answer after each, premiere,
+reviews, credits, export and sharing, on iPhone, iPad, Mac, Apple TV and Apple Vision Pro. All of it in English and in
+Persian, with one switch on the first screen. The actors speak English in both: no Persian voice comes with the systems
+that were looked at.
 
 What was run, and where, is in the table below. GitHub's Macs did all of it; simulators are not devices.
 
@@ -66,6 +68,12 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 - Never weaken a test to get green. The tests play every lesson and every film, so a red one is usually a real fault.
 - Scoring stays in `StudioCore`, in pure functions, with tests. Views show; they never decide.
 - An answer to a lesson never shows the crew's own lamps and boards (`gearInShot`). The tests look for them.
+- Every sentence a player reads goes through `say("…")` or `.said`, in English. Its Persian belongs in
+  `Packages/CinemaKit/Sources/Wording/Resources/fa.json`, and a test fails when one is missing. Rows of words get `.reads()`,
+  and whatever has a real left and right, like a floor plan, gets `.keepsItsSides()`.
+- Persian film terms stay the same everywhere: قاب, نما, برداشت, نمای نزدیک, خط فرضی, نور اصلی, دیافراگم, منشی صحنه.
+- A good decision is seldom free. One answer in `Shifts*.swift` and `FilmCalls.swift` is the wise one, nearly always at a
+  price, and tests see to it.
 - Anything that can wake slowly, like the voices, stays off the main actor. A picture that stops is worse than a late line.
 - After touching the picture, run `stageshot` and look. After touching a screen, run `Tools/tour.sh` and look.
 - Add a line to `Site/news.json` when a player would notice the change.
@@ -76,13 +84,15 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 |---|---|---|
 | Engine, lessons, films | `cd Packages/CinemaKit && swift build -c release --build-tests && swift test -c release --skip-build` | 4 min on an M1, then 30 s |
 | Screens by touch | `xcodebuild test -project RollCredits.xcodeproj -scheme RollCredits -destination 'platform=iOS Simulator,name=iPhone 17e'` | 10 min |
-| Every screen as a picture | `Tools/tour.sh <simulator> <RollCredits.app> <folder>`, with `full` for every lesson or `days` for the shooting days | 6 to 20 min |
+| Every screen as a picture | `Tools/tour.sh <simulator> <RollCredits.app> <folder>`, with `full` for every lesson or `days` for the shooting days, and `fa` for Persian | 6 to 20 min |
 | Large stills | `cd Packages/CinemaKit && swift run -c release stageshot living living.png --width 1920 --samples 16` | seconds |
 | Style | `swiftlint --strict && swiftformat --lint .` | seconds |
 
 On GitHub, the `Workshop` workflow runs any list of these phases on one Mac and puts logs and pictures on the branch
 `workshop-results`, which it makes when it is not there: `ios mac tv vision devices archive package lint shots stills pictures play-small play-pad play-mac play-tv
-play-vision tour-small tour-large tour-pad tour-mac tour-tv tour-vision tour-days install pack`.
+play-vision tour-small tour-pro tour-large tour-pad tour-mac tour-tv tour-vision tour-days tour-fa tour-fa-small tour-fa-pad
+tour-fa-mac tour-fa-days voices install pack`. It works on the branch it was started on. In a commit message `[again lint]` asks
+for a phase once more, `[follow next]` sends the Mac to another branch, and `[enough]` sends it home.
 The branch holds nothing but those logs and pictures, over a gigabyte by now. Nothing needs it, so delete it whenever you like.
 
 When a run by touch fails with "Failed to get background assertion", the rented Mac was too slow to open the app. That says
