@@ -5,3 +5,34 @@ PASS package (35 s)
 swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
 PASS lint (1 s)
 PASS pictures (25 s)
+archive for ios
+ok   a version and a build number: 1.0 (202612250048)
+ok   a name of its own: com.rollcredits.game
+ok   an answer about encryption: false
+ok   the privacy manifest
+ok   the icons
+ok   the shaders
+ok   the sets and actors
+211M unpacked
+archive for macos
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageEngine/StageContent.swift:221:110: error: no exact matches in call to initializer 
+The archive could not be made.
+archive for tvos
+ok   a version and a build number: 1.0 (202612250050)
+ok   a name of its own: com.rollcredits.game
+ok   an answer about encryption: false
+ok   the privacy manifest
+ok   the icons
+ok   the shaders
+ok   the sets and actors
+211M unpacked
+archive for visionos
+ok   a version and a build number: 1.0 (202612250051)
+ok   a name of its own: com.rollcredits.game
+ok   an answer about encryption: false
+ok   the privacy manifest
+ok   the icons
+ok   the shaders
+ok   the sets and actors
+214M unpacked
+FAIL archive (318 s)
