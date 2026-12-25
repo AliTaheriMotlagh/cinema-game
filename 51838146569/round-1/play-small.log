@@ -1,0 +1,182 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test -project RollCredits.xcodeproj -scheme RollCredits -configuration Release -destination id=A1A70056-8531-4E08-904B-B405ED12AC34 -derivedDataPath build -resultBundlePath out/1-play-small.xcresult -collect-test-diagnostics never -test-timeouts-enabled YES -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 900 CODE_SIGNING_ALLOWED=NO CODE_SIGN_STYLE=Manual COMPILER_INDEX_STORE_ENABLE=NO
+
+Build settings from command line:
+    CODE_SIGN_STYLE = Manual
+    CODE_SIGNING_ALLOWED = NO
+    COMPILER_INDEX_STORE_ENABLE = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  CinemaKit: /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit
+
+Writing result bundle at path:
+	/Users/runner/work/cinema-game/cinema-game/out/1-play-small.xcresult
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (17 targets)
+    Target 'RollCreditsUITests' in project 'RollCredits'
+        ➜ Explicit dependency on target 'RollCredits' in project 'RollCredits'
+        ➜ Explicit dependency on target 'StudioCore' in project 'CinemaKit'
+    Target 'RollCredits' in project 'RollCredits'
+        ➜ Explicit dependency on target 'Wording' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageEngine' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'SoundLab' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StudioCore' in project 'CinemaKit'
+    Target 'StudioCore' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StudioCore' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'Wording' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'SoundLab' in project 'CinemaKit'
+    Target 'StudioCore' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'Wording' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'SoundLab' in project 'CinemaKit'
+    Target 'SoundLab' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'SoundLab' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'Wording' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+    Target 'SoundLab' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'Wording' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+    Target 'StageEngine' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageEngine' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'CinemaKit_StageEngine' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'Wording' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageShared' in project 'CinemaKit'
+    Target 'StageEngine' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'CinemaKit_StageEngine' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'Wording' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageShared' in project 'CinemaKit'
+    Target 'StageShared' in project 'CinemaKit' (no dependencies)
+    Target 'CinemaKit_StageEngine' in project 'CinemaKit' (no dependencies)
+    Target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'Wording' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+    Target 'StageModel' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'Wording' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+    Target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'Wording' in project 'CinemaKit'
+    Target 'FilmScience' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'Wording' in project 'CinemaKit'
+    Target 'Wording' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'Wording' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'CinemaKit_Wording' in project 'CinemaKit'
+    Target 'Wording' in project 'CinemaKit'
+        ➜ Explicit dependency on target 'CinemaKit_Wording' in project 'CinemaKit'
+    Target 'CinemaKit_Wording' in project 'CinemaKit' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/cinema-game/cinema-game/App/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: 93fd39f71c0ad4f49bee8cd6595e9dcf
+Build description path: /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/XCBuildData/93fd39f71c0ad4f49bee8cd6595e9dcf.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/work/cinema-game/cinema-game/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/cinema-game/cinema-game/RollCredits.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/work/cinema-game/cinema-game/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+ProcessInfoPlistFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/CinemaKit_Wording.bundle/Info.plist /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release-iphonesimulator/CinemaKit_Wording.build/empty-CinemaKit_Wording.plist (in target 'CinemaKit_Wording' from project 'CinemaKit')
+    cd /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit
+    builtin-infoPlistUtility /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release-iphonesimulator/CinemaKit_Wording.build/empty-CinemaKit_Wording.plist -producttype com.apple.product-type.bundle -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/CinemaKit_Wording.bundle/Info.plist
+
+ProcessInfoPlistFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/CinemaKit_StageEngine.bundle/Info.plist /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release-iphonesimulator/CinemaKit_StageEngine.build/empty-CinemaKit_StageEngine.plist (in target 'CinemaKit_StageEngine' from project 'CinemaKit')
+    cd /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit
+    builtin-infoPlistUtility /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release-iphonesimulator/CinemaKit_StageEngine.build/empty-CinemaKit_StageEngine.plist -producttype com.apple.product-type.bundle -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/CinemaKit_StageEngine.bundle/Info.plist
+
+Copy /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/CinemaKit_Wording.bundle /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/CinemaKit_Wording.bundle (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/CinemaKit_Wording.bundle /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app
+
+CompileAssetCatalogVariant thinned /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app /Users/runner/work/cinema-game/cinema-game/App/Assets.xcassets (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/cinema-game/cinema-game/App/Assets.xcassets --compile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --filter-for-thinning-device-configuration iPhone18,5 --filter-for-device-os-version 26.5 --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/thinned/Assets.car
+
+
+Copy /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/CinemaKit_StageEngine.bundle /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/CinemaKit_StageEngine.bundle (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/CinemaKit_StageEngine.bundle /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app
+
+LinkAssetCatalog /Users/runner/work/cinema-game/cinema-game/App/Assets.xcassets (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-linkAssetCatalog --thinned /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app --plist-output /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Assets.car (in target 'RollCredits' from project 'RollCredits')
+note: Emplaced /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/AppIcon60x60@2x.png (in target 'RollCredits' from project 'RollCredits')
+note: Emplaced /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/AppIcon76x76@2x~ipad.png (in target 'RollCredits' from project 'RollCredits')
+
+ProcessInfoPlistFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Info.plist /Users/runner/work/cinema-game/cinema-game/App/Info.plist (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-infoPlistUtility /Users/runner/work/cinema-game/cinema-game/App/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/CinemaKit_StageEngine.bundle -scanforprivacyfile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/CinemaKit_Wording.bundle -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Info.plist
+
+CopySwiftLibs /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/RollCredits --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Frameworks --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/PlugIns --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/SystemExtensions --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.HputWd/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+Copy /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/CinemaKit_Wording.bundle /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/CinemaKit_Wording.bundle (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/CinemaKit_Wording.bundle /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest
+
+ProcessInfoPlistFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Info.plist /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/empty-RollCreditsUITests.plist (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-infoPlistUtility /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/empty-RollCreditsUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/ProductTypeInfoPlistAdditions.plist -scanforprivacyfile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/CinemaKit_Wording.bundle -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Info.plist
+
+CopySwiftLibs /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/RollCreditsUITests --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Frameworks --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/PlugIns --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.HputWd/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+2026-12-25 20:08:04.934016+0000 RollCreditsUITests-Runner[50417:130568] [Default] Running tests...
+2026-12-25 20:08:05.098896+0000 RollCreditsUITests-Runner[50417:131001] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-25 20:08:05.142407+0000 RollCreditsUITests-Runner[50417:131004] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[50417]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109c48310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x109cd0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-25 20:08:13.994.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-25 20:08:14.010.
+Test Suite 'RollCreditsUITests' started at 2026-12-25 20:08:14.010.
+Test Case '-[RollCreditsUITests.RollCreditsUITests testBothLanguages]' started.
+    t =     0.00s Start Test at 2026-12-25 20:08:14.013
+    t =     1.21s Set Up
+    t =     1.22s Open com.rollcredits.game
+    t =     1.22s     Launch com.rollcredits.game
