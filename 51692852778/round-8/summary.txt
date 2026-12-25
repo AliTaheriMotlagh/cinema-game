@@ -5,3 +5,40 @@ PASS package (26 s)
 swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
 PASS lint (1 s)
 PASS pictures (24 s)
+archive for ios
+ok   a version and a build number: 1.0 (202612250103)
+ok   a name of its own: com.rollcredits.game
+ok   an answer about encryption: false
+ok   the privacy manifest
+ok   the icons
+ok   the shaders
+ok   the sets and actors
+211M unpacked
+archive for macos
+ok   a version and a build number: 1.0 (202612250105)
+ok   a name of its own: com.rollcredits.game
+ok   an answer about encryption: false
+ok   the privacy manifest
+ok   the icons
+ok   the shaders
+ok   the sets and actors
+211M unpacked
+archive for tvos
+ok   a version and a build number: 1.0 (202612250106)
+ok   a name of its own: com.rollcredits.game
+ok   an answer about encryption: false
+ok   the privacy manifest
+ok   the icons
+ok   the shaders
+ok   the sets and actors
+211M unpacked
+archive for visionos
+ok   a version and a build number: 1.0 (202612250108)
+ok   a name of its own: com.rollcredits.game
+ok   an answer about encryption: false
+ok   the privacy manifest
+ok   the icons
+ok   the shaders
+ok   the sets and actors
+214M unpacked
+PASS archive (368 s)
