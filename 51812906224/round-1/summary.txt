@@ -1,0 +1,2 @@
+b82fd9d The simulator shows the button that only a real phone had [skip ci]
+PASS ios (176 s)
