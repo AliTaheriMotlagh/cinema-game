@@ -25,3 +25,4 @@ voices reel1: 5 lines, 0 new, 3.7 1.0 2.7 1.9 2.0 seconds, 5 with word times
 frames: 32 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-days (989 s)
+play-small on iPhone 17e, iOS-26-5
