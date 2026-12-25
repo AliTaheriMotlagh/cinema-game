@@ -1,0 +1,97 @@
+frames 1 a second, slowest twentieth 1445 ms, 216 MB of pictures
+frames 31 a second, slowest twentieth 73 ms, 173 MB of pictures
+shoot 00-films
+shoot 01-empty
+shoot 02-empty-page
+shoot 03-script
+shoot 04-faces
+shoot 05-page
+shoot 06-beat
+shoot 07-place-shape
+shoot 07-place-holes
+shoot 07-place-props
+shoot 07-place-marks
+shoot 07-place-sun
+frames 0 a second, slowest twentieth 33519 ms, 213 MB of pictures
+frames 53 a second, slowest twentieth 26 ms, 243 MB of pictures
+frames 59 a second, slowest twentieth 19 ms, 251 MB of pictures
+frames 59 a second, slowest twentieth 20 ms, 236 MB of pictures
+shoot 08-walk
+frames 59 a second, slowest twentieth 20 ms, 235 MB of pictures
+shoot 09-yard
+frames 10 a second, slowest twentieth 131 ms, 235 MB of pictures
+frames 55 a second, slowest twentieth 30 ms, 244 MB of pictures
+frames 59 a second, slowest twentieth 22 ms, 263 MB of pictures
+frames 60 a second, slowest twentieth 19 ms, 248 MB of pictures
+shoot 10-yard-walk
+frames 60 a second, slowest twentieth 20 ms, 252 MB of pictures
+shoot 11-board
+frames 12 a second, slowest twentieth 56 ms, 222 MB of pictures
+frames 58 a second, slowest twentieth 19 ms, 232 MB of pictures
+frames 60 a second, slowest twentieth 19 ms, 232 MB of pictures
+frames 60 a second, slowest twentieth 19 ms, 232 MB of pictures
+shoot 12-direction
+voices A34EE38D-D16B-440B-B2CC-20B22EDFE05A: 5 lines, 5 new, 2.3 1.3 0.7 2.3 2.0 seconds, 5 with word times
+voices 6E4A6171-18E2-40E2-ACFA-92D72BD96E07: 4 lines, 4 new, 1.1 2.8 1.3 2.6 seconds, 4 with word times
+shoot 13-plan-overview
+shoot 13-plan-shots
+shoot 13-plan-things
+shoot 13-plan-light
+shoot 13-plan-days
+shoot 13-plan-todo
+shoot 13-plan-kit
+shoot 13-plan-money
+book /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/Half the rent.pdf
+shoot 14-book
+voices A34EE38D-D16B-440B-B2CC-20B22EDFE05A: 5 lines, 0 new, 2.3 1.3 0.7 2.3 2.0 seconds, 5 with word times
+voices 6E4A6171-18E2-40E2-ACFA-92D72BD96E07: 4 lines, 0 new, 1.1 2.8 1.3 2.6 seconds, 4 with word times
+mix 64 s, -16.0 LUFS, peak -1.0 dB, voices over music 8.8 dB
+frames 2 a second, slowest twentieth 27 ms, 221 MB of pictures
+shoot 15-title
+frames 44 a second, slowest twentieth 54 ms, 231 MB of pictures
+frames 58 a second, slowest twentieth 22 ms, 231 MB of pictures
+frames 60 a second, slowest twentieth 19 ms, 231 MB of pictures
+frames 60 a second, slowest twentieth 19 ms, 231 MB of pictures
+shoot 16-screening
+frames 59 a second, slowest twentieth 19 ms, 232 MB of pictures
+frames 60 a second, slowest twentieth 19 ms, 231 MB of pictures
+frames 58 a second, slowest twentieth 19 ms, 231 MB of pictures
+frames 58 a second, slowest twentieth 22 ms, 231 MB of pictures
+frames 60 a second, slowest twentieth 20 ms, 232 MB of pictures
+frames 58 a second, slowest twentieth 20 ms, 242 MB of pictures
+frames 59 a second, slowest twentieth 20 ms, 242 MB of pictures
+frames 60 a second, slowest twentieth 20 ms, 242 MB of pictures
+frames 59 a second, slowest twentieth 21 ms, 242 MB of pictures
+frames 57 a second, slowest twentieth 24 ms, 242 MB of pictures
+frames 58 a second, slowest twentieth 21 ms, 242 MB of pictures
+frames 60 a second, slowest twentieth 20 ms, 242 MB of pictures
+frames 60 a second, slowest twentieth 19 ms, 242 MB of pictures
+frames 60 a second, slowest twentieth 19 ms, 242 MB of pictures
+frames 60 a second, slowest twentieth 20 ms, 242 MB of pictures
+frames 55 a second, slowest twentieth 31 ms, 242 MB of pictures
+frames 52 a second, slowest twentieth 32 ms, 242 MB of pictures
+frames 54 a second, slowest twentieth 30 ms, 242 MB of pictures
+frames 56 a second, slowest twentieth 27 ms, 242 MB of pictures
+frames 54 a second, slowest twentieth 29 ms, 242 MB of pictures
+frames 56 a second, slowest twentieth 28 ms, 242 MB of pictures
+frames 59 a second, slowest twentieth 22 ms, 242 MB of pictures
+frames 59 a second, slowest twentieth 22 ms, 242 MB of pictures
+frames 60 a second, slowest twentieth 19 ms, 242 MB of pictures
+frames 59 a second, slowest twentieth 19 ms, 242 MB of pictures
+frames 60 a second, slowest twentieth 19 ms, 242 MB of pictures
+frames 60 a second, slowest twentieth 20 ms, 242 MB of pictures
+frames 56 a second, slowest twentieth 20 ms, 242 MB of pictures
+shoot 17-reviews
+shoot 18-notices
+voices A34EE38D-D16B-440B-B2CC-20B22EDFE05A: 5 lines, 0 new, 2.3 1.3 0.7 2.3 2.0 seconds, 5 with word times
+voices 6E4A6171-18E2-40E2-ACFA-92D72BD96E07: 4 lines, 0 new, 1.1 2.8 1.3 2.6 seconds, 4 with word times
+printed 10%
+printed 20%
+printed 30%
+printed 40%
+printed 50%
+printed 70%
+printed 80%
+printed 90%
+movie /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/Half the rent.mov
+tour over
