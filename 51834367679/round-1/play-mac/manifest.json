@@ -1,0 +1,80 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "c16c9255f7dc999d4adbc24efacf5431f338bc2a",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "DBBB1ED2-1FB5-47B9-9A99-79CAE25A339C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Goals met_0_FDCABC2D-A170-4C5E-99A2-7CF0B81FA936.png",
+        "timestamp" : 1798228958.495
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testExposureDialledIn()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testExposureDialledIn"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "c16c9255f7dc999d4adbc24efacf5431f338bc2a",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "C93769F7-196A-4BDF-AE92-E194DBE155EE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Reviews_0_27D29639-1115-4863-B195-02241929B74F.png",
+        "timestamp" : 1798228992.305
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "c16c9255f7dc999d4adbc24efacf5431f338bc2a",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "425A0C23-C985-41B4-A2BB-687C5CA3FF21.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The film_0_7130DF9D-4C57-4B3A-8048-40D32EBE338E.png",
+        "timestamp" : 1798228989.274
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testFilmToReviews()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testFilmToReviews"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "c16c9255f7dc999d4adbc24efacf5431f338bc2a",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "04CCBCD8-A7C9-4920-94AA-D08D295C015D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "What to expect_0_BAE84BB9-D305-4FC7-B02C-C8DD22206259.png",
+        "timestamp" : 1798229044.667
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "c16c9255f7dc999d4adbc24efacf5431f338bc2a",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "E8DFCC62-6A30-4D42-83D6-11FEB4A0CFF8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Inside the flat_0_663797AC-1540-4C8C-A6C2-2C02DEC5EB4B.png",
+        "timestamp" : 1798229034.748
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testOwnFilm()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testOwnFilm"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "c16c9255f7dc999d4adbc24efacf5431f338bc2a",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "1144CBDE-D3A7-4488-BABE-BF1613A1BE57.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Questions answered_0_F86179F7-58DD-4A3F-BA5C-0C2A65D0339F.png",
+        "timestamp" : 1798229061.822
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testQuestionsAnswered()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testQuestionsAnswered"
+  }
+]

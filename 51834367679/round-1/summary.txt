@@ -50,3 +50,12 @@ frames: 31 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-fa-own (799 s)
 play-mac on mac
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' passed (35.254 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' passed (40.922 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testMenuBar]' passed (11.411 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testOwnFilm]' passed (27.740 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' passed (17.164 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 132.490 (132.497) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 132.490 (132.499) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 132.490 (132.500) seconds
+PASS play-mac (225 s)
