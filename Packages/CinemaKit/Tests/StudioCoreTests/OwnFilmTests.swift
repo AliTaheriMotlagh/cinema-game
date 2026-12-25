@@ -118,6 +118,9 @@ struct OwnFilmTests {
         // At night, or without a window, it is the lamps that count.
         page.hour = 22
         #expect(try camera().whiteBalance < 4000)
+        flat.pieces.append(.init(prop: "clock", x: 1, z: 1))
+        #expect(flat.id.setFamily == "living")
+        #expect(try camera().whiteBalance < 4000 && camera().exposure.neutralDensity == 0)
         page.hour = 11
         flat.openings.removeAll { !$0.isDoor }
         #expect(try camera().whiteBalance < 4000)

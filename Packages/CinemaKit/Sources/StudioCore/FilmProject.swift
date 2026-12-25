@@ -318,7 +318,11 @@ public extension AutoCrew {
             c.whiteBalance = scene.mood == .warm ? 6600 : scene.mood == .day ? 5800 : 5000
             return c
         }
-        switch family {
+        // A room of one's own by night is lit by its lamps, whatever stands in it.
+        let isOwnNight = !isOutside && scene.place != nil && !isDay
+        // Whoever plays a bright scene of their own in one of the studio's rooms wants its windows.
+        let isBright = !isOutside && isDay && scene.mood == .day && scene.place != nil && !scene.set.isMeasuredSet
+        switch isBright ? "living" : isOwnNight || scene.set.isMeasuredSet && !isOutside ? "room" : family {
         case "living":
             c.exposure = ExposureSettings(tStop: 4, exposureIndex: 800, neutralDensity: 2)
             c.whiteBalance = 5400
