@@ -58,7 +58,10 @@ nonisolated enum Device {
 
     /// The camera can follow the device in the player's hands.
     @MainActor static var canHold: Bool {
-        #if os(iOS)
+        #if os(iOS) && targetEnvironment(simulator)
+        // A simulator cannot be held, but it has to show what somebody with a phone gets to see.
+        LaunchPlan.current.logs
+        #elseif os(iOS)
         Stage.hasMotion
         #else
         false
