@@ -30,7 +30,7 @@ FA = {
             "روی دستگاه، در <b>Settings &gt; Privacy &amp; Security</b>، <b>Developer Mode</b> را روشن کن. دستگاه یک بار خاموش و روشن می‌شود و بعد تأیید می‌خواهد.",
             "بالای پنجره‌ی Xcode دستگاهت را انتخاب کن و دکمه‌ی <b>Run</b> را بزن.",
             "اگر دستگاه نوشت Untrusted Developer، در <b>Settings &gt; General &gt; VPN &amp; Device Management</b> اسم خودت را بزن و <b>Trust</b> را انتخاب کن.",
-        ], "با حساب رایگان، بازی <a href=\"https://developer.apple.com/support/compare-memberships/\">هفت روز</a> باز می‌شود. بعد از آن دوباره وصل کن و Run را بزن؛ پیشرفتت سر جایش می‌ماند. Xcode بار اول برای هر دستگاه چند گیگابایت فایل برمی‌دارد، پس حدود ۱۲ گیگابایت جای خالی داشته باش."),
+        ], "با حساب رایگان، بازی <a href=\"https://developer.apple.com/support/compare-memberships/\">هفت روز</a> باز می‌شود. بعد از آن دوباره وصل کن و Run را بزن؛ پیشرفتت سر جایش می‌ماند. هر حساب رایگان هم‌زمان تا سه دستگاه را می‌پذیرد، پس اگر آیفون و آیپد خانواده بیشتر است، هر کس با Apple ID خودش نصب کند. Xcode بار اول برای هر دستگاه چند گیگابایت فایل برمی‌دارد، پس حدود ۱۲ گیگابایت جای خالی داشته باش."),
         ("yellow", "اپل تی‌وی و ویژن پرو", "tvOS 17 یا visionOS 1 به بالا، بقیه مثل آیفون", [
             "سه قدم اول آیفون را برو.",
             "در Xcode از منوی دستگاه‌ها <b>Manage Devices</b> را بزن، بعد <b>+</b> و <b>Pair Nearby Device</b>. روی تلویزیون <b>Settings &gt; Remotes and Devices &gt; Remote App and Devices</b> و روی ویژن پرو <b>Settings &gt; General &gt; Remote Devices</b> را باز کن.",
@@ -73,7 +73,7 @@ EN = {
             "On the device, turn on <b>Developer Mode</b> under <b>Settings &gt; Privacy &amp; Security</b>. It restarts once and then asks you to confirm.",
             "Pick your device at the top of the Xcode window and press <b>Run</b>.",
             "If the device says Untrusted Developer, tap your name under <b>Settings &gt; General &gt; VPN &amp; Device Management</b> and choose <b>Trust</b>.",
-        ], "With a free account the game opens for <a href=\"https://developer.apple.com/support/compare-memberships/\">seven days</a>. Then connect the device and press Run again; your progress stays. The first time, Xcode copies several GB from each device, so keep about 12 GB free."),
+        ], "With a free account the game opens for <a href=\"https://developer.apple.com/support/compare-memberships/\">seven days</a>. Then connect the device and press Run again; your progress stays. One free account takes up to three devices at a time, so a family with more than that uses an Apple ID for each person. The first time, Xcode copies several GB from each device, so keep about 12 GB free."),
         ("yellow", "Apple TV and Vision Pro", "tvOS 17 or visionOS 1 or later, the rest as for iPhone", [
             "Take the first three steps for iPhone.",
             "In Xcode’s device menu choose <b>Manage Devices</b>, then <b>+</b> and <b>Pair Nearby Device</b>. On the TV open <b>Settings &gt; Remotes and Devices &gt; Remote App and Devices</b>, on Vision Pro <b>Settings &gt; General &gt; Remote Devices</b>.",
