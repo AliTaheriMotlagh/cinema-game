@@ -28,7 +28,7 @@ final class SoundStage {
         guard isShowing != isShow else { return }
         isShowing = isShow
         let session = AVAudioSession.sharedInstance()
-        if isShow { try? session.setCategory(.playback, mode: .moviePlayback) } else { try? session.setCategory(.ambient) }
+        if isShow { try? session.setCategory(.playback, mode: .moviePlayback) } else { try? session.setCategory(.ambient, mode: .default) }
         try? session.setActive(true)
         #endif
     }
