@@ -1,0 +1,2 @@
+404a3a3 Rings turn with two buttons on Vision Pro, and a quick flick counts to its end [skip ci] [again vision play-vision]
+PASS vision (105 s)
