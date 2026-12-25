@@ -2,3 +2,5 @@ e572f7e A mirror that shows the room and the people in it, shoulders in every sh
 PASS package (72 s)
 ◇ Test run started.
 ✔ Test run with 124 tests in 31 suites passed after 17.901 seconds.
+swiftlint: 0 warnings, 0 errors. swiftformat would change 1 files.
+FAIL lint (1 s)
