@@ -44,3 +44,4 @@ Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' pass
 	 Executed 5 tests, with 0 failures (0 unexpected) in 307.645 (307.659) seconds
 	 Executed 5 tests, with 0 failures (0 unexpected) in 307.645 (307.660) seconds
 PASS play-tv (447 s)
+play-vision on Apple Vision Pro, xrOS-27-2
