@@ -1,0 +1,5 @@
+3374682 The handover knows both languages and the days on the job [skip ci]
+FAIL ios (106 s)
+    |                 |- error: expression is 'async' but is not marked with 'await'
+App/Core/SoundStage.swift:90:17: error: expression is 'async' but is not marked with 'await'
+error: the following command failed with exit code 1 but produced no further output
