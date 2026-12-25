@@ -54,6 +54,19 @@ a lesson that something has happened to (`Mishap`). `DayBook` keeps what is left
 the day against the best and the worst one possible. `FilmCalls` uses the same calls while the player makes a film. The
 tests play every day well, badly and not at all, and prove that every spoilt set can be mended.
 
+**Somebody's own film is a film like any other.** A `Story` with faces is one that the player wrote. `OwnFilm.swift` holds
+what only such a story has, and `FilmProject.rewrite` changes a film that is already lit and shot: a new line keeps the
+lamps, a new place starts the scene again. All ten jobs, the crew and the critics work on it without knowing the difference.
+
+**A real place is a few numbers.** `Location` is a room or a street in metres: walls, openings, furniture from `PropStore`,
+marks, compass, day and fuse. `SetBuilder` makes geometry and a `SetManifest` out of it while the game runs, borrowing
+furniture and surfaces from the cooked sets, and `Bounce` bakes the light that the walls throw back. Its name is
+`family~key`: whatever has to know what kind of place it is, like the sound, asks `setFamily`.
+
+**The plan is measured, not typed.** `ProductionPlan` reads the finished film (lenses, distances, stops, lamps, walks) and
+works out setups, days, calls and power. Its warnings compare that with the `Kit`, which is what the player really owns.
+`Breakdown`, `Budget` and `Checklist` are made from the same plan, and `ProductionBook` prints all of it.
+
 **The English sentence is the key.** Source code says things in English. `say("…")` and `.said` look the sentence up in
 `fa.json` when the player reads Persian, blanks included. A word with two meanings carries a note after a bar
 (`"Cut|the command"`). `CompletenessTests` reads the source and fails when a sentence has no Persian, or the dictionary has

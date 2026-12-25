@@ -21,11 +21,16 @@ it on a live set, then make a whole film with every job at once.
 - **Make a film:** five scripts and ten jobs, from casting to release. The company does every job you leave open. Decide
   whose scene it is, and give the film a rule of its own: one lens, no music, or three cuts a scene. After every job of
   yours somebody telephones, and wants a decision.
+- **Make your own film, before you make it:** write your scenes, build the real flat or street to its measures and walk
+  through it with a lens and an hour of the day, then cast, light, shoot and cut it like any other film here. The game
+  turns it into a plan for the real set: storyboard, lighting plans, power, clothes and props, days, money, a list of what
+  people forget, and a warning for whatever does not work with the lenses, lamps and hands that you have. It fits into one
+  PDF. Speak the lines yourself if you like; the recordings stay on the device.
 - **Premiere:** the film plays with its titles and rolling credits, the papers review what they could measure, and the
   film can be saved as a movie file.
 
 The whole game is in English and in Persian, from right to left, with the words that are used on a Persian set. The actors
-speak English.
+speak English. Lines of your own are spoken in your voice, or in one that the device has for their language.
 
 Nothing is prerendered. The sets, the light, the lenses, the voices and the music are all worked out on the device, by a
 Metal renderer and a sound engine written for this game. Recorded instruments play the notes. There is no account and no network use. The game answers to Siri,
