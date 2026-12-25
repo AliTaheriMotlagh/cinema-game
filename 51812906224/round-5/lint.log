@@ -1,0 +1,6 @@
+/Users/runner/work/cinema-game/cinema-game/App/Films/CallScreen.swift:37:32: warning: Void Function in Ternary Violation: Using ternary to call Void functions should be avoided (void_function_in_ternary)
+/Users/runner/work/cinema-game/cinema-game/App/Screens/ShiftScreen.swift:180:40: warning: Void Function in Ternary Violation: Using ternary to call Void functions should be avoided (void_function_in_ternary)
+/Users/runner/work/cinema-game/cinema-game/App/Screens/ShiftScreen.swift:188:36: warning: Void Function in Ternary Violation: Using ternary to call Void functions should be avoided (void_function_in_ternary)
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StudioCore/Shift.swift:127:9: error: Shorthand Operator Violation: Prefer shorthand operators (+=, -=, *=, /=) over doing the operation and assigning (shorthand_operator)
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StudioCore/Shift.swift:136:9: error: Shorthand Operator Violation: Prefer shorthand operators (+=, -=, *=, /=) over doing the operation and assigning (shorthand_operator)
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Tests/WordingTests/SourceReader.swift:43:13: error: Force Try Violation: Force tries should be avoided (force_try)
