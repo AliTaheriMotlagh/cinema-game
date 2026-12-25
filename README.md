@@ -13,15 +13,22 @@ it on a live set, then make a whole film with every job at once.
 - **Learn:** 31 jobs and 113 lessons, from the first idea to letting the film go: story, writing, directing, camera, focus,
   light, grip, sound, editing, archive pictures, design, colour and more. Pass every lesson of a job and your name appears
   in the credits.
+- **Work a day:** every job has a day of its own. Three people want something from you while the clock runs, and once you
+  have to mend a set that somebody has spoilt. There is seldom one right answer: everything costs time, money, the crew or
+  the film, and what came of it is told after the wrap.
 - **Direct:** the director's road runs through twelve chapters and ends on the floor: five shooting days with a scene, two
   actors, a clock and things that go wrong. Give every line a verb, choose the angle, watch the take, print it or go again.
 - **Make a film:** five scripts and ten jobs, from casting to release. The company does every job you leave open. Decide
-  whose scene it is, and give the film a rule of its own: one lens, no music, or three cuts a scene.
+  whose scene it is, and give the film a rule of its own: one lens, no music, or three cuts a scene. After every job of
+  yours somebody telephones, and wants a decision.
 - **Premiere:** the film plays with its titles and rolling credits, the papers review what they could measure, and the
   film can be saved as a movie file.
 
+The whole game is in English and in Persian, from right to left, with the words that are used on a Persian set. The actors
+speak English.
+
 Nothing is prerendered. The sets, the light, the lenses, the voices and the music are all worked out on the device, by a
-Metal renderer and a sound engine written for this game. There is no account and no network use. The game answers to Siri,
+Metal renderer and a sound engine written for this game. Recorded instruments play the notes. There is no account and no network use. The game answers to Siri,
 Shortcuts and Spotlight, a game controller, a keyboard and a mouse, moves the camera with the device in your hands, and
 lets lamps shine past white on screens that can.
 

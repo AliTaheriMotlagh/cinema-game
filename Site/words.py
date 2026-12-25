@@ -5,7 +5,7 @@ CLONE = "git clone --depth 1 https://github.com/{repo}.git ~/RollCredits\n~/Roll
 FA = {
     "lang": "fa", "dir": "rtl", "other_lang": "en", "other_name": "English",
     "title_tail": "دانلود و نصب",
-    "lead": "یک بازی برای یاد گرفتن فیلم‌سازی با خودِ فیلم ساختن: ۳۱ شغل، ۱۱۳ درس و پنج فیلم‌نامه که از انتخاب بازیگر تا اکران دست خودت است.",
+    "lead": "یک بازی برای یاد گرفتن فیلم‌سازی با خودِ فیلم ساختن: ۳۱ شغل، ۱۱۳ درس، برای هر شغل یک روز کاریِ واقعی و پنج فیلم‌نامه که از انتخاب بازیگر تا اکران دست خودت است. کامل به فارسی و انگلیسی.",
     "hero_alt": "صحنه‌ای از بازی: دو بازیگر کنار ماشین در کویر، نزدیک غروب",
     "nav_install": "نصب", "nav_new": "تازه‌ها", "nav_tested": "آزمون‌ها",
     "download_button": "دانلود برای مک", "other_devices": "نصب روی آیفون و آیپد",
@@ -42,14 +42,14 @@ FA = {
     "nothing_new": "هنوز نسخه‌ای بیرون نیامده.", "small_things": "ایرادهای کوچک برطرف شد.",
     "tested_title": "چی کجا آزمون شده", "tested_lead": "آزمون‌های «همین نسخه» با هر تغییر دوباره اجرا می‌شوند. اگر یکی رد شود، دانلود قبلی سر جایش می‌ماند.",
     "col_device": "دستگاه", "col_what": "چی اجرا شد", "col_when": "کِی", "this_build": "همین نسخه",
-    "untested": "همه‌ی این‌ها روی مک واقعی و دستگاه‌های شبیه‌سازی‌شده بوده. روی آیفون، آیپد، اپل تی‌وی و ویژن پروی واقعی، و با ژیروسکوپ و لرزش، هنوز امتحان نشده.",
-    "footer": "<a href=\"https://github.com/{repo}\">کد بازی</a> باز است. بازیگرها از Microsoft Rocketbox و صحنه‌ها از Poly Haven؛ <a href=\"https://github.com/{repo}/blob/main/THIRD_PARTY.md\">فهرست کامل</a>.",
+    "untested": "همه‌ی این‌ها روی مک واقعی و دستگاه‌های شبیه‌سازی‌شده بوده. روی یک آیفون ۱۶ پروی واقعی بازی شده، ولی هیچ‌کدام از این آزمون‌ها روی آیفون، آیپد، اپل تی‌وی یا ویژن پروی واقعی اجرا نشده.",
+    "footer": "<a href=\"https://github.com/{repo}\">کد بازی</a> باز است. بازیگرها از Microsoft Rocketbox، صحنه‌ها از Poly Haven و ارکستر از VSCO 2 Community Edition؛ <a href=\"https://github.com/{repo}/blob/main/THIRD_PARTY.md\">فهرست کامل</a>.",
 }
 
 EN = {
     "lang": "en", "dir": "ltr", "other_lang": "fa", "other_name": "فارسی",
     "title_tail": "download and install",
-    "lead": "Learn filmmaking by making films: 31 jobs, 113 lessons, and five scripts that are yours from casting to release.",
+    "lead": "Learn filmmaking by making films: 31 jobs, 113 lessons, a real working day for every job, and five scripts that are yours from casting to release. In English and in Persian throughout.",
     "hero_alt": "A scene from the game: two actors by a car in the desert, close to sunset",
     "nav_install": "Install", "nav_new": "What’s new", "nav_tested": "Tests",
     "download_button": "Download for Mac", "other_devices": "Install on iPhone and iPad",
@@ -86,6 +86,6 @@ EN = {
     "nothing_new": "No version is out yet.", "small_things": "Small things were put right.",
     "tested_title": "What was tested where", "tested_lead": "Rows that say “this version” run again with every change. If one fails, the last good download stays.",
     "col_device": "Device", "col_what": "What ran", "col_when": "When", "this_build": "This version",
-    "untested": "All of this ran on real Macs and on simulated devices. It has not been tried on a real iPhone, iPad, Apple TV or Vision Pro, nor with the gyroscope or haptics.",
-    "footer": "<a href=\"https://github.com/{repo}\">The code</a> is open. Actors from Microsoft Rocketbox, sets from Poly Haven; <a href=\"https://github.com/{repo}/blob/main/THIRD_PARTY.md\">the full list</a>.",
+    "untested": "All of this ran on real Macs and on simulated devices. The game has been played on one real iPhone 16 Pro, but none of these tests has run on a real iPhone, iPad, Apple TV or Vision Pro.",
+    "footer": "<a href=\"https://github.com/{repo}\">The code</a> is open. Actors from Microsoft Rocketbox, sets from Poly Haven, the orchestra from VSCO 2 Community Edition; <a href=\"https://github.com/{repo}/blob/main/THIRD_PARTY.md\">the full list</a>.",
 }
