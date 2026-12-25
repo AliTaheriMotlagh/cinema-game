@@ -184,7 +184,7 @@ struct PaintPanel: View {
             if groups.isEmpty {
                 Text(say("Nothing here takes paint. The desert is as it is.")).font(.label(14)).foregroundStyle(Theme.dim)
             } else {
-                if groups.count > 1 { Choices(options: groups.map { ($0, $0.capitalized) }, selection: $group) }
+                if groups.count > 1 { Choices(options: groups.map { ($0, $0.said.capitalized) }, selection: $group) }
                 ColourWheel(title: say("Paint for the \(group)"), colour: Binding(get: { stage.setup.state.paint[group] ?? .one }, set: { stage.setup.state.paint[group] = $0 }), other: stage.setup.state.actors.first?.wardrobe)
                 QuietButton(title: say("Bare \(group)"), symbol: "arrow.uturn.backward") { stage.setup.state.paint[group] = nil }
             }

@@ -202,7 +202,7 @@ struct NoteCard: View {
                     .buttonStyle(Press()).accessibilityLabel(option.direction.said).accessibilityAddTraits(isChosen ? .isSelected : []).accessibilityIdentifier("verb.\(option.rawValue)")
                 }
             }
-            Text(draft.isCut ? say("They say nothing. The face does it.") : say("“\((draft.verb ?? verb).direction)”")).font(.script(14)).opacity(0.8)
+            Text(draft.isCut ? say("They say nothing. The face does it.") : quoted((draft.verb ?? verb).direction.said)).font(.script(14)).opacity(0.8)
         }
     }
 

@@ -61,6 +61,7 @@ public struct Effect: Hashable, Codable, Sendable {
 
     public var sum: Int { time + money + crew + film }
     public static func + (a: Effect, b: Effect) -> Effect { Effect(time: a.time + b.time, money: a.money + b.money, crew: a.crew + b.crew, film: a.film + b.film) }
+    public static func += (a: inout Effect, b: Effect) { a = a + b }
 
     /// What happens when nobody decides.
     public static let silence = Effect(time: -8, crew: -8, film: -4)
@@ -84,7 +85,7 @@ public struct DayBook: Hashable, Sendable {
             switch self {
             case .time: "Time"
             case .money: "Money"
-            case .crew: "Crew"
+            case .crew: "Crew|the people, on a gauge"
             case .film: "Film"
             }
         }
@@ -124,7 +125,7 @@ public struct DayBook: Hashable, Sendable {
     public mutating func answer(_ dilemma: Dilemma, call: Int, choice: Int?) -> Effect {
         let effect = choice.map { dilemma.choices[$0].effect } ?? .silence
         entries.append(Entry(call: call, choice: choice))
-        total = total + effect
+        total += effect
         return effect
     }
 
@@ -133,7 +134,7 @@ public struct DayBook: Hashable, Sendable {
     public mutating func work(score: Int, share: Double) -> Effect {
         let effect = Effect(time: Int((4 - 10 * min(max(share, 0), 1)).rounded()), film: Int((Double(score - 60) / 3.4).rounded()))
         works.append(score)
-        total = total + effect
+        total += effect
         return effect
     }
 

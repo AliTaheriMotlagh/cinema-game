@@ -49,24 +49,24 @@ struct ShiftTests {
         }
     }
 
-    @Test func `A day that runs out of something is lost`() {
-        let shift = Shift.named("dit")!
+    @Test func `A day that runs out of something is lost`() throws {
+        let shift = try #require(Shift.named("dit"))
         var book = DayBook(shift)
         for _ in 0 ..< 8 { book.answer(shift.calls[0], call: 0, choice: nil) }
         #expect(book.broken != nil && book.score(shift) < Scoring.pass)
         #expect(book.level(.money) == 60)
     }
 
-    @Test func `What somebody did comes back at night`() {
-        let shift = Shift.named("dit")!, call = shift.calls[0]
+    @Test func `What somebody did comes back at night`() throws {
+        let shift = try #require(Shift.named("dit")), call = shift.calls[0]
         var book = DayBook(shift)
         book.answer(call, call: 0, choice: call.choices.firstIndex { $0.later != nil && $0.effect.sum < 0 })
         let echoes = book.echoes(shift)
         #expect(echoes.count == 1 && echoes[0].isGood == false)
     }
 
-    @Test func `Good work that took all day is still good work, and it took all day`() {
-        let shift = Shift.named("gaffer")!
+    @Test func `Good work that took all day is still good work, and it took all day`() throws {
+        let shift = try #require(Shift.named("gaffer"))
         var quick = DayBook(shift), slow = DayBook(shift)
         quick.work(score: 95, share: 0.2)
         slow.work(score: 95, share: 1)

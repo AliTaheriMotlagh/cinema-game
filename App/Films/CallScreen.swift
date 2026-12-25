@@ -34,6 +34,6 @@ struct CallScreen: View {
         choice = index
         change = new.answer(job, with: index)
         game.store(new)
-        (change?.sum ?? 0) > 0 ? Haptics.success() : Haptics.failure()
+        Haptics.verdict((change?.sum ?? 0) > 0)
     }
 }

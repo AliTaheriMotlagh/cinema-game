@@ -40,7 +40,7 @@ enum SourceReader {
         #"accessibilityIdentifier\($"#, #"[sS]ystemImage(Name)?: $"#, #"systemName: $"#, #"[sS]ymbol: $"#, #"forResource: $"#, #"withExtension: $"#, #"LaunchPlan\.log\($"#, #"reason: $"#, #"pick\(.*$"#,
         #"String\(format: .*$"#, #"fatalError\($"#, #"appending\(path: $"#, #"hasPrefix\($"#, #"who\.contains\($"#, #"IntentDescription\($"#, #"LocalizedStringResource = $"#, #"DisplayRepresentation = $"#, #"Parameter\(title: $"#,
         #"phrases: .*$"#, #"shortTitle: $"#, #"Summary\($"#, #"setName\($"#, #"environment\[$"#, #"struck: \[$"#, #"forInfoDictionaryKey: $"#, #"CTFontCreateWithName\(\(name \?\? $"#,
-    ].map { try! NSRegularExpression(pattern: $0) }
+    ].compactMap { try? NSRegularExpression(pattern: $0) }
 
     private static func isForPlayers(_ literal: Lexer.Literal) -> Bool {
         guard !literal.before.hasSuffix("say("), !names.contains(literal.key) else { return !names.contains(literal.key) }

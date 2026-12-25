@@ -56,14 +56,23 @@ public enum Wording {
         }
     }
 
+    /// Things that are told apart by a letter: "Back A" is a "Back {0}" with a letter on it.
+    static func lettered(_ key: String) -> String? {
+        guard language != .english, let letter = key.last, letter.isASCII, letter.isUppercase, key.dropLast().last == " " else { return nil }
+        return translation(of: key.dropLast() + "{0}")?.replacingOccurrences(of: "{0}", with: Script.isolated(String(letter)))
+    }
+
     /// The English a key stands for, without the note about its meaning.
     static func english(_ key: String) -> String { key.firstIndex(of: "|").map { String(key[..<$0]) } ?? key }
 }
 
 public extension String {
     /// This sentence in the language of the game. Names, and anything else nobody translated, stay as they are.
-    var said: String { Wording.translation(of: self) ?? Wording.english(self) }
+    var said: String { Wording.translation(of: self) ?? Wording.lettered(self) ?? Wording.english(self) }
 }
+
+/// Words that somebody says or writes, in the quotation marks of the language.
+public func quoted(_ words: String) -> String { Wording.language == .persian ? "«\(words)»" : "“\(words)”" }
 
 /// Says a sentence in the language of the game: `say("Take \(number) printed")`.
 public func say(_ phrase: Phrase) -> String { phrase.said }

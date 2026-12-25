@@ -70,7 +70,7 @@ struct CastingJob: View {
     }
 
     private var firstLine: String {
-        for scene in bench.film.script.scenes { for beat in scene.beats where beat.part == part { if case let .line(text) = beat.kind { return say("“\(text)”") } } }
+        for scene in bench.film.script.scenes { for beat in scene.beats where beat.part == part { if case let .line(text) = beat.kind { return quoted(text.said) } } }
         return ""
     }
 

@@ -289,7 +289,7 @@ private struct Clipping: View {
         VStack(alignment: .leading, spacing: px(8)) {
             Text(review.paper.said).font(.title(16)).foregroundStyle(Theme.ink)
             Rectangle().fill(Theme.ink.opacity(0.35)).frame(height: 1)
-            Text(say("“\(review.quote)”")).font(.script(14)).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
+            Text(quoted(say(review.quote))).font(.script(14)).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
             HStack(spacing: px(2)) { ForEach(0 ..< 5, id: \.self) { Image(systemName: $0 < review.stars ? "star.fill" : "star").font(.symbol(11)).foregroundStyle(Theme.ink.opacity($0 < review.stars ? 0.9 : 0.3)) } }
         }
         .padding(px(14)).frame(maxWidth: .infinity, alignment: .leading).background(Color(red: 0.93, green: 0.91, blue: 0.86), in: .rect(cornerRadius: px(1)))

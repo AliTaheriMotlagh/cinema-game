@@ -19,6 +19,9 @@ struct WordingTests {
             #expect(numeral(2026) == "۲۰۲۶")
             #expect(bare(numeral(-1.5, digits: 1, isSigned: true)) == "-۱٫۵")
             #expect(numerals("07:30").contains("۰۷:۳۰"))
+            // The minus sign stays in front of its number, with and without a decimal mark.
+            #expect(numeral(-1.5, digits: 1).first == "\u{2066}" && numeral(-3, digits: 0).first == "\u{2066}")
+            #expect(quoted("کات") == "«کات»")
         }
     }
 

@@ -270,7 +270,6 @@ public enum Metric: Hashable, Sendable {
         // What stands engraved on the gear is read the same way in every language.
         func gear(_ unit: String) -> String { String(format: "%.0f ", v) + unit }
         func f(_ digits: Int, _ unit: String = "") -> String { numeral(v, digits: digits, unit: unit) }
-        func either(_ isFirst: Bool, _ one: String, _ other: String) -> String { (isFirst ? one : other).said }
         switch self {
         case .headsInFrame: return ShotSize.classify(headsInFrame: v).name.said
         case .headroom, .leadRoom, .thirds, .eyeX, .eyeY, .haze, .wetness, .powder, .wardrobeSaturation, .paintBrightness, .flicker, .plateBlur, .spill,
@@ -286,16 +285,16 @@ public enum Metric: Hashable, Sendable {
         case .softness, .softnessAt: return v < 1 ? say("sharp") : v < 2.5 ? say("a little soft") : v < 8 ? say("soft") : say("very soft")
         case .faceStops, .rim, .pictureStops, .pictureContrast, .plateExposure: return say("\(v, digits: 1, isSigned: true) stops")
         case .contrast: return f(1, ":1")
-        case .warmth: return abs(v) < 12 ? say("neutral") : either(v > 0, "warm", "cool")
-        case .pictureWarmth: return abs(v) < 0.02 ? say("neutral") : either(v > 0, "warm", "cool")
-        case .sameSide: return either(v > 0.5, "same side", "crossed!")
+        case .warmth: return abs(v) < 12 ? say("neutral") : v > 0 ? say("warm") : say("cool")
+        case .pictureWarmth: return abs(v) < 0.02 ? say("neutral") : v > 0 ? say("warm") : say("cool")
+        case .sameSide: return v > 0.5 ? say("same side") : say("crossed!")
         case .sizeRatio: return f(1, "×")
-        case .inFrame, .offScreen, .lensFamily, .support, .struck: return either(v > 0.5, "yes", "no")
+        case .inFrame, .offScreen, .lensFamily, .support, .struck: return v > 0.5 ? say("yes") : say("no")
         case .clipped, .greenLeft: return say("\(v, digits: 1)%")
         case .hour: return numerals(String(format: "%02d:%02d", Int(v), Int(v * 60) % 60))
         case .aspect: return f(2, ":1")
         case .lampsOn: return f(0)
-        case .gearInShot: return either(v < 0.5, "out of shot", "in shot!")
+        case .gearInShot: return v < 0.5 ? say("out of shot") : say("in shot!")
         }
     }
 }

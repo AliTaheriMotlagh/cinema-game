@@ -5,14 +5,14 @@ import Foundation
 package enum Script {
     private static let open: Character = "\u{2066}", close: Character = "\u{2069}"
 
-    package static func isPersian(_ c: Unicode.Scalar) -> Bool { (0x0600 ... 0x06EF).contains(c.value) || (0x06FA ... 0x06FF).contains(c.value) || (0xFB50 ... 0xFEFC).contains(c.value) }
+    /// Letters only. Figures and the decimal mark belong to the number, which may still need its minus sign kept in place.
+    package static func isPersian(_ c: Unicode.Scalar) -> Bool { (0x0600 ... 0x065F).contains(c.value) || (0x066E ... 0x06EF).contains(c.value) || (0x06FA ... 0x06FF).contains(c.value) || (0xFB50 ... 0xFEFC).contains(c.value) }
     private static func isLatin(_ c: Unicode.Scalar) -> Bool { (0x41 ... 0x5A).contains(c.value) || (0x61 ... 0x7A).contains(c.value) || (0xC0 ... 0x24F).contains(c.value) }
 
     /// Latin words, signed numbers and readings off equipment go into the line as one piece.
     package static func isolated(_ text: String) -> String {
         let scalars = text.unicodeScalars
-        guard !scalars.contains(where: isPersian) else { return text }
-        guard scalars.contains(where: { isLatin($0) || "+−-±:/×°".unicodeScalars.contains($0) }), scalars.first != "\u{2066}" else { return text }
+        guard !scalars.contains(where: isPersian), scalars.contains(where: { isLatin($0) || "+−-±:/×°".unicodeScalars.contains($0) }), scalars.first != "\u{2066}" else { return text }
         return "\(open)\(text)\(close)"
     }
 
