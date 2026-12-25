@@ -250,6 +250,14 @@ final class RollCreditsUITests: XCTestCase {
         name.tap()
         name.typeText("Ada\n")
         XCTAssertTrue(element("start").waitForExistence(timeout: 20), "The first lesson did not open")
+        func look(_ when: String) {
+            let all = app.descendants(matching: .any).matching(identifier: "back").allElementsBoundByIndex
+            print("PROBE \(when): \(all.map { "\($0.frame) hit \($0.isHittable) \($0.label)" }) window \(app.windows.firstMatch.frame)")
+        }
+        look("brief"); sleep(3); look("later"); keep("Brief")
+        print("PROBE TREE\n" + app.debugDescription)
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.09)).tap(); sleep(2); look("after a touch at the right"); keep("Touched")
+        print("PROBE start \(element("start").exists) crew \(app.staticTexts.allElementsBoundByIndex.prefix(4).map(\.label))")
         // The way out stands where reading begins.
         XCTAssertGreaterThan(element("back").frame.midX, app.windows.firstMatch.frame.midX, "Nothing was turned round")
         keep("A Persian lesson")

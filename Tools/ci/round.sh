@@ -82,7 +82,8 @@ tour() { # phase, products folder, how long, device names
     [ "$over" = 0 ] && ! grep -q "CRASHED\|no picture\|^problem" "$out/$phase.txt"
 }
 play() { # phase, device names or mac
-    local phase=$1 target found signing=CODE_SIGNING_ALLOWED=NO; shift
+    local phase=$1 target found signing=CODE_SIGNING_ALLOWED=NO only=(); shift
+    [[ $phase = try-* ]] && only=("-only-testing:RollCreditsUITests/RollCreditsUITests/${phase#try-}")
     if [ "$1" = mac ]; then
         # The test runner of a Mac has to be signed, if only by this machine. That also tries the game in its sandbox.
         target="platform=macOS,arch=arm64" signing=CODE_SIGN_IDENTITY=-; say "$phase on mac"
@@ -92,7 +93,7 @@ play() { # phase, device names or mac
         # A simulator that starts for the first time is too slow for the test runner to wait for.
         wake "${found%%|*}"
     fi
-    xcodebuild test -project RollCredits.xcodeproj -scheme RollCredits -configuration Release -destination "$target" -derivedDataPath build -resultBundlePath "out/$round-$phase.xcresult" \
+    xcodebuild test -project RollCredits.xcodeproj -scheme RollCredits -configuration Release -destination "$target" -derivedDataPath build -resultBundlePath "out/$round-$phase.xcresult" ${only[@]+"${only[@]}"} \
         -collect-test-diagnostics never -test-timeouts-enabled YES -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 900 \
         "$signing" CODE_SIGN_STYLE=Manual COMPILER_INDEX_STORE_ENABLE=NO > "$out/$phase.log" 2>&1 &
     # Every two minutes it shows how far it is and what is on the screen.
@@ -252,6 +253,8 @@ print(json.dumps({'version': plistlib.load(open('build/Build/Products/Release/Ro
     tour-tv) tour tour-tv Release-appletvsimulator short "Apple TV 4K" && passed "$phase" || failed "$phase";;
     tour-vision) tour tour-vision Release-xrsimulator short "Vision Pro" && passed "$phase" || failed "$phase";;
     play-small) play play-small "iPhone 1[6-9]e" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
+    # One test alone: "try-testBothLanguages".
+    try-*) play "$phase" "iPhone 1[6-9]e" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
     play-pad) play play-pad "iPad Pro 11" "iPad Pro" && passed "$phase" || failed "$phase";;
     play-mac) play play-mac mac && passed "$phase" || failed "$phase";;
     play-tv) play play-tv "Apple TV 4K" && passed "$phase" || failed "$phase";;
