@@ -6,3 +6,4 @@ swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
 PASS lint (1 s)
 FAIL mac (28 s)
 App/Platform/Shortcuts.swift:40:34: error: 'nonisolated' cannot be applied to mutable stored properties
+PASS pictures (23 s)
