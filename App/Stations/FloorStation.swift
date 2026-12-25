@@ -92,7 +92,7 @@ struct FloorStation: View {
                 HStack(spacing: px(7)) {
                     Circle().fill(act == .rolling ? Theme.record : .white.opacity(0.35)).frame(width: px(10), height: px(10))
                     Text("Take \(day.takes)").font(.gear(20))
-                    if let angle = day.angle { Text(angle.name).font(.label(14)).foregroundStyle(Theme.dim).lineLimit(1) }
+                    if let angle = day.angle { Text(day.name(angle)).font(.label(14)).foregroundStyle(Theme.dim).lineLimit(1) }
                 }
                 .monitorPanel(8)
             } else {

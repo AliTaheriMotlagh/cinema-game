@@ -161,7 +161,9 @@ public enum AutoCrew {
             let place: SIMD3<Float>
             if isOver {
                 c.focalLength = lens ?? 50
-                place = back.eyes + away * 0.75 + outward * 0.42 + SIMD3(0, 0.06, 0)
+                let near = max(0.35, Double(simd_dot(inside(back.eyes + away * 0.75 + outward * 0.42, manifest) - back.eyes, away)))
+                let step = shoulderStep(near: near, line: line, view: c.horizontalFieldOfView)
+                place = back.eyes + away * Float(near) + outward * Float(step) + SIMD3(0, 0.06, 0)
             } else {
                 c.focalLength = lens ?? 75
                 let height = Double(simd_distance(face.headTop, face.chin))
@@ -176,6 +178,17 @@ public enum AutoCrew {
             c.focusDistance = Operator.focusDistance(c, to: face.eyes)
         }
         return c
+    }
+
+    /// How far to step aside behind somebody so that half their head stays at the edge of the picture. The further apart two
+    /// people stand, the smaller the step.
+    static func shoulderStep(near: Double, line: Double, view: Double) -> Double {
+        var low = 0.05, high = 0.7
+        for _ in 0 ..< 20 {
+            let step = (low + high) / 2, between = atan2(step, near) - atan2(step, near + line)
+            if between < view * 0.6 { low = step } else { high = step }
+        }
+        return (low + high) / 2
     }
 
     /// Straight out from the line between two people.

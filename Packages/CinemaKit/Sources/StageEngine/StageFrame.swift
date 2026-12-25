@@ -181,8 +181,27 @@ final class RenderTargets {
     let bloom: [MTLTexture]
     let flare: MTLTexture
     let sum: MTLTexture
+    private let device: MTLDevice
+    private var glass: [Int: (colour: MTLTexture, depth: MTLTexture)] = [:]
+
+    /// Where the room seen in a looking glass is drawn. Most sets have none, so it is made when the first one shows.
+    func mirror(divide: Int) throws -> (colour: MTLTexture, depth: MTLTexture) {
+        if let glass = glass[divide] { return glass }
+        func make(_ format: MTLPixelFormat, _ usage: MTLTextureUsage) throws -> MTLTexture {
+            let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: format, width: max(1, width / divide), height: max(1, height / divide), mipmapped: false)
+            d.usage = usage
+            d.storageMode = .private
+            guard let texture = device.makeTexture(descriptor: d) else { throw StageError.allocationFailed("mirror") }
+            texture.label = "mirror"
+            return texture
+        }
+        let made = try (make(.rgba16Float, [.renderTarget, .shaderRead]), make(.depth32Float, .renderTarget))
+        glass[divide] = made
+        return made
+    }
 
     init(device: MTLDevice, width: Int, height: Int) throws {
+        self.device = device
         self.width = width
         self.height = height
         func make(_ label: String, _ format: MTLPixelFormat, divide: Int = 1, mips: Int = 1) throws -> MTLTexture {

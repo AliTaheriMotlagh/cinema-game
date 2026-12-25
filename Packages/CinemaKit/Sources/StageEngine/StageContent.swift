@@ -90,6 +90,7 @@ struct SurfaceMaterial {
         case "emissive": MATERIAL_EMISSIVE
         case "ground": MATERIAL_GROUND
         case "backing": MATERIAL_BACKING
+        case "mirror": MATERIAL_MIRROR
         default: MATERIAL_STANDARD
         }
     }

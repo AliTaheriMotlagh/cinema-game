@@ -130,7 +130,7 @@ class Library:
         if "glass" in lower and m.get("alphaMode") == "BLEND" or lower.endswith("_film") or "unit_02" in lower or "rusted_02" in lower:
             return None
         size = 1024 if prop in set_layouts.LARGE else 512
-        out = {"name": name, "model": "standard", "tint": [1, 1, 1], "roughness": 1, "metallic": 1}
+        out = {"name": name, "model": "mirror" if "mirror" in name else "standard", "tint": [1, 1, 1], "roughness": 1, "metallic": 1}
         base = path(pbr.get("baseColorTexture"))
         if base:
             out["base"] = self.texture(base, "color", size)
@@ -355,7 +355,7 @@ class Builder:
         kit.write_json(folder / f"{name}.json", {
             "id": name, "name": layout.name, "note": layout.note, "isExterior": layout.is_exterior, "low": layout.low, "high": layout.high,
             "reflectionCentre": layout.centre, "materials": self.materials, "meshes": self.meshes, "instances": self.instances,
-            "marks": layout.marks, "practicals": layout.practicals, "probes": probes, "vertexCount": self.vertex_count, "indexCount": self.index_count,
+            "marks": layout.marks, "practicals": layout.practicals, "probes": probes, "mirror": layout.mirror, "vertexCount": self.vertex_count, "indexCount": self.index_count,
         })
         triangles = sum(self.meshes[i["mesh"]]["indexCount"] // 3 for i in self.instances)
         print(f"COOKED {name}: {len(self.instances)} pieces, {triangles} triangles, {len(self.materials)} materials, {len(blob) // 1024} KB")

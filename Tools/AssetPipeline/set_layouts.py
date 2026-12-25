@@ -96,6 +96,7 @@ def table_lamp(b, x, y, z, id, kelvin_tint=(1, 0.62, 0.3), glow=300):
 class Office:
     name, note, is_exterior = "Night office", "A detective's room after hours. Blinds, one lamp, too many files.", False
     low, high, centre = [-3.05, 0.2, -2.55], [3.05, 2.75, 5.5], [0, 1.45, 0.2]
+    mirror = None
     probes = {"low": [-3.0, 0.2, -2.65], "high": [3.0, 2.8, 2.7], "spacing": 0.6, "rays": 144, "patch": 0.3}
     marks = [mark("desk", "Behind the desk", 0.55, -1.75, 0), mark("visitor", "In front of the desk", 0.35, 0.35, 180),
              mark("window", "At the window", -0.75, -2.1, 25), mark("door", "At the door", -2.45, 1.75, 100),
@@ -151,6 +152,7 @@ class Living:
     name, note, is_exterior = "Family apartment", "A mother's living room, half packed into boxes. Big window, honest daylight.", False
     low, high, centre = [-3.3, 0.2, -2.8], [3.3, 2.6, 5.6], [0, 1.4, 0]
     probes = {"low": [-3.4, 0.2, -2.9], "high": [3.4, 2.6, 2.9], "spacing": 0.62, "rays": 144, "patch": 0.32}
+    mirror = {"item": "mirror", "centre": [1.75, 1.6033, -2.9511], "normal": [0, 0, 1], "radius": 0.5}  # the glass of ornate_mirror_01
     marks = [mark("window", "At the window", -2.55, -0.4, -80), mark("sofa", "In front of the sofa", 0.6, -1.0, 0),
              mark("table", "By the round table", 1.9, 0.75, -120), mark("chair", "By the armchair", -1.0, 0.75, 60),
              mark("cabinet", "At the cabinet", 2.35, -1.55, -60), mark("centre", "Centre of the room", 0.1, 0.6, 0)]
@@ -210,6 +212,7 @@ class Living:
 class Alley:
     name, note, is_exterior = "Back alley", "Brick, rust and one bad lamp. Best after rain.", True
     low, high, centre = [-2.7, 0.2, -9.5], [2.7, 6.5, 7.5], [0, 1.6, -2]
+    mirror = None
     probes = {"low": [-2.7, 0.3, -10], "high": [2.7, 5.4, 6.5], "spacing": 1.0, "rays": 128, "patch": 0.55}
     marks = [mark("lamp", "Under the wall lamp", -1.3, -2.6, 60), mark("shutter", "By the shutter", 1.5, -3.6, -70),
              mark("deep", "Deep in the alley", 0.2, -7.5, 0), mark("mouth", "Mouth of the alley", 0.3, 1.6, 180),
@@ -272,6 +275,7 @@ def dunes(x, z):
 class Desert:
     name, note, is_exterior = "Desert road", "Rock, scrub and a car under a tarpaulin. The sun is your key light.", True
     low, high, centre = [-9, 0.3, -9], [9, 14, 11], [0, 1.6, 0]
+    mirror = None
     probes = {"low": [-9, 0.4, -9], "high": [9, 6.4, 9], "spacing": 2.0, "rays": 128, "patch": 1.0}
     marks = [mark("fire", "By the fire pit", -0.9, 0.2, 40), mark("car", "Beside the car", 1.5, -2.0, -40), mark("rock", "Against the rock", -3.3, -2.4, 60),
              mark("open", "Out in the open", 0.7, 1.5, 0), mark("far", "Far away", 1.5, -8.0, 0), mark("tree", "Under the tree", 4.0, 0.6, -90)]
@@ -314,6 +318,7 @@ class Desert:
 class Stage:
     name, note, is_exterior = "Sound stage", "An empty stage with a green screen. Anything can go behind.", False
     low, high, centre = [-5.5, 0.2, -4.5], [5.5, 5.5, 6.5], [0, 1.7, 0]
+    mirror = None
     probes = {"low": [-5.6, 0.3, -4.7], "high": [5.6, 5.3, 6.5], "spacing": 1.2, "rays": 128, "patch": 0.6}
     marks = [mark("a", "Centre mark", 0, 0.6, 0), mark("b", "Left mark", -0.9, 0.6, 60), mark("c", "Right mark", 0.9, 0.6, -60), mark("deep", "Near the screen", 0, -2.2, 0)]
     practicals = [practical("work", "Work lights", [0, 5.6, 1.5], [0, -1, 0], (2.4, 1.2), 14000, 4300, 150),

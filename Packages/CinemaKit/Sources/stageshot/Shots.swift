@@ -74,6 +74,14 @@ struct Shot {
             ),
             grade: Grade(look: "neutral"))
         },
+        "mirror": {
+            var camera = CameraState(position: SIMD3(1.32, 1.6, -0.75), family: .modern, focalLength: 40, exposure: ExposureSettings(tStop: 2.8, exposureIndex: 800, neutralDensity: 1.2), whiteBalance: 4600, aspect: .scope)
+            camera.aim(at: SIMD3(1.68, 1.58, -2.95))
+            camera.focusDistance = 3.3
+            return Shot(state: StageState(set: "living", camera: camera, actors: [
+                ActorState(id: "a", cast: "mara", position: SIMD3(1.8, 0, -1.95), facing: 3.3), ActorState(id: "b", cast: "julian", position: SIMD3(1.0, 0, 0.6), facing: 2.7),
+            ], atmosphere: Atmosphere(hour: 16, haze: 0.15)))
+        },
         "office": {
             var camera = CameraState(position: SIMD3(0.2, 1.5, 4.6), family: .modern, focalLength: 32, exposure: ExposureSettings(tStop: 2.8, exposureIndex: 800, neutralDensity: 0), whiteBalance: 3400, aspect: .scope)
             camera.aim(at: SIMD3(0.1, 1.25, -1))

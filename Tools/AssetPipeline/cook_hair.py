@@ -80,7 +80,7 @@ def strands(colour, cover):
     light = np.log(linear(colour) @ [0.2126, 0.7152, 0.0722] + 0.004) * np.minimum(cover, 1)
     fine = light - soften(light, 6)
     y, x = np.gradient(soften(light, 0.8))
-    xx, yy, xy = (soften(v, 5) for v in (x * x, y * y, x * y))
+    xx, yy, xy = (soften(v, 14) for v in (x * x, y * y, x * y))
     strength = np.sqrt((xx - yy) ** 2 + 4 * xy * xy) + 1e-7
     return -(xx - yy) / strength, -2 * xy / strength, np.clip(0.5 + fine * 0.9, 0, 1)
 

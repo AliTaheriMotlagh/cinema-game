@@ -14,7 +14,7 @@ struct DayClock: View {
                 Image(systemName: "sun.horizon.fill").font(.symbol(15)).foregroundStyle(Theme.lamp)
                 Text(String(format: "%d:%02d", Int(hour), Int(hour * 60) % 60)).font(.gear(18)).foregroundStyle(Theme.lamp)
             }
-            Text("\(left / 60) h \(left % 60) min left").font(.gear(18)).foregroundStyle(isLate ? Theme.record : .white).contentTransition(.numericText()).fixedSize()
+            Text(left < 60 ? "\(left) min left" : "\(left / 60) h \(left % 60) min left").font(.gear(18)).foregroundStyle(isLate ? Theme.record : .white).contentTransition(.numericText()).fixedSize()
             Capsule().fill(.white.opacity(0.2)).frame(width: px(70), height: px(5)).overlay(alignment: .leading) { Capsule().fill(isLate ? Theme.record : Theme.lamp).frame(width: px(70) * share, height: px(5)) }
         }
         .monitorPanel(9).animation(.easeOut(duration: 0.3), value: left)

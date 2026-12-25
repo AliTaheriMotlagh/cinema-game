@@ -5,7 +5,7 @@
 ```
 App            SwiftUI screens, one target for every platform
   Screens      title, crew list, lesson frame
-  Stations     the six kinds of lesson
+  Stations     the seven kinds of lesson
   Films        the film builder: ten jobs and the premiere
   Core         the game's memory, the live stage, sound, playback, export
   Kit          controls and the look
@@ -37,6 +37,16 @@ functions of those numbers, with tests. No view decides whether something is goo
 **The crew can do everything.** `AutoCrew` and `CrewCall` light, shoot and cut a scene from the script alone. That is what
 lets a player take one job and leave nine, and it is also how the tests prove that every lesson can be won and every film
 finished.
+
+**Directing is verbs.** A `Reading` gives lines a verb (to beg, to corner, to brush off), and the verb decides the voice, the
+face and the pauses. Films, lessons and shooting days all play a scene from the same reading, so a note changes what is
+seen and heard, and the critics judge how the scene turns.
+
+**A shooting day is a machine without a screen.** `ShootingDay` knows the clock, the actors' tempers, what goes wrong and
+what is in the can. `FloorStation` only shows it and acts it out. The tests play whole days in milliseconds, well and badly.
+
+**A road can pass through many jobs.** `DirectorsPath` gives the director twelve chapters whose lessons partly belong to
+other jobs. A lesson passed there is passed everywhere.
 
 **One stage.** There is one `Stage`, one renderer and one sound stage in the app (see `Game`). A screen opens a setup on
 the stage when it appears. Nothing heavy waits behind the screen in front.
@@ -70,11 +80,35 @@ stands up.
 everything else: every platform, every tour, and another round whenever new code arrives. Its results land on the branch
 `workshop-results`.
 
+## Picture
+
+`StageRenderer` draws in this order: bodies and sky, shadows, bounce light, the captured room, the looking glass, surfaces,
+screen effects, lens, lab. Things worth knowing before changing it:
+
+- Light is in real units all the way. A lamp has lumens, the lab has stops, and the meters read what the picture shows.
+- Hair is lit strand by strand (`strandResponse`). Which way it lies comes from `*_surface` textures that `cook_hair.py`
+  works out from the photographs.
+- `MATERIAL_BACKING` is the painted view beyond a set, lit by the hour of the day. `MATERIAL_MIRROR` reads a second
+  picture of the room, drawn only while the glass can be seen.
+- `StageFrame.headroom` lets lamps go past white on screens that can. Meters, scopes and movie files never see it.
+
+## The ways in
+
+`Doors` takes a wish from outside, such as a shortcut, Siri, the system's search or the menu bar, and the game goes there
+once it has a window. `Shortcuts` holds the App Intents.
+
+## The download page
+
+`Site/` makes one page in Persian and English. A push that passes `Check` becomes a release with the Mac app in it, and the
+page follows by itself. What is new comes from `Site/news.json`, in a player's words: add an entry with the next id when
+something changes that a player would notice. `Site/tested.json` says what was seen on which device.
+
 ## Content
 
 `Content/` holds compiled assets: meshes and set manifests, ASTC textures and one file of animation clips.
-`Tools/AssetPipeline` makes them from the sources named in `manifest.json` with Blender. `Tools/Icon/make_icon.py` draws
-the icons.
+`Tools/AssetPipeline` makes them from the sources named in `manifest.json` with Blender: `cook_actor.py`, then `cook_hair.py`
+for people, `cook_set.py` for sets, `paint_backings.py` and `hang_backings.py` for the views beyond them.
+`Tools/Icon/make_icon.py` draws the icons.
 
 ## Adding a lesson
 

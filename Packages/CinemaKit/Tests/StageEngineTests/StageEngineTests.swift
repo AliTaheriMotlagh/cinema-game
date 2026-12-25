@@ -112,6 +112,26 @@ import Testing
         #expect(calm.count > 2000 && change < 0.03, "\(calm.count), \(change)")
     }
 
+    @Test("The mirror shows somebody who stands behind the camera")
+    func mirror() throws {
+        var c = CameraState(position: SIMD3(1.2, 1.6, -0.8), focalLength: 50)
+        c.aim(at: SIMD3(1.75, 1.6, -2.95))
+        c.exposure = ExposureSettings(tStop: 4, exposureIndex: 800, neutralDensity: 0.6)
+        let troupe = try Troupe(content: bench.content.folder, cast: ["walter"])
+        func brightness(_ actors: [ActorState]) throws -> [Double] {
+            let state = StageState(set: "living", camera: c, actors: actors, atmosphere: Atmosphere(hour: 14, haze: 0))
+            let poses = troupe.poses(actors, performance: .waiting(actors, isFemale: { _ in false }), time: 1)
+            var frame = StageFrame(state: state, poses: poses, time: 1)
+            frame.hidesGear = true
+            let image = try bench.renderer.still(frame, width: 160, height: 90)
+            let bytes = try #require(image.dataProvider?.data as Data?)
+            return (30 ..< 60).flatMap { y in (65 ..< 95).map { x in Double(bytes[(y * 160 + x) * 4 + 1]) / 255 } }
+        }
+        let empty = try brightness([]), present = try brightness([ActorState(id: "a", cast: "walter", position: SIMD3(2.35, 0, -0.35), facing: .pi)])
+        let change = zip(empty, present).map { abs($0 - $1) }.reduce(0, +) / Double(empty.count)
+        #expect(change > 0.05, "\(change)")
+    }
+
     @Test("A picture that cannot be made is an error, and the next ones still come")
     func recovers() throws {
         let missing = StageFrame(state: StageState(set: "nowhere"), poses: [:], time: 0)

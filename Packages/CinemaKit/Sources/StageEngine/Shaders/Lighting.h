@@ -190,8 +190,8 @@ inline float3 diffuseResponse(thread const Surface& s, float3 direction, float s
     float plain = size > 0.0 ? horizonClip(cosine, size, table2) * size : saturate(cosine);
     if (s.model != MATERIAL_SKIN && s.model != MATERIAL_HAIR) { return float3(plain); }
     float smoothCosine = dot(s.smoothNormal, direction);
-    float3 wrap = mix(float3(0.12, 0.055, 0.04), float3(0.12), s.hair) * s.scatter;
-    float3 mixed = mix(float3(cosine), float3(smoothCosine), float3(0.4, 0.25, 0.2) * s.scatter);
+    float3 wrap = mix(float3(0.095, 0.055, 0.045), float3(0.12), s.hair) * s.scatter;
+    float3 mixed = mix(float3(cosine), float3(smoothCosine), float3(0.36, 0.25, 0.21) * s.scatter);
     float3 wrapped = saturate((mixed + wrap) / square(1.0 + wrap));
     return mix(float3(plain), wrapped * amount, saturate(1.0 - size));
 }
@@ -207,12 +207,14 @@ inline float3 strandResponse(thread const Surface& s, float3 L, float spread) {
     float3 aroundL = L - sinL * s.strand, aroundV = s.view - sinV * s.strand;
     float cosPhi = dot(aroundL, aroundV) * rsqrt(dot(aroundL, aroundL) * dot(aroundV, aroundV) + 1e-4);
     float middle = sqrt(saturate(0.5 + 0.5 * cosPhi));
-    float shift = 0.035 + (s.single - 0.5) * 0.10;
-    float3 width = sqrt(square(float3(0.17, 0.11, 0.30)) + square(spread));
+    float shift = 0.035 + (s.single - 0.5) * 0.08;
+    float3 width = sqrt(square(float3(0.26, 0.17, 0.38)) + square(spread));
     float3 along = exp(-0.5 * square((sinL + sinV - float3(-2.0 * shift, shift, 4.0 * shift)) / width)) / (2.5066 * width);
     float3 body = clamp(s.albedo, 0.004, 0.95);
 
-    float3 outside = float3(along.x * 0.25 * middle * schlick(0.046, sqrt(saturate(0.5 + 0.5 * dot(s.view, L)))));
+    // A head of hair shades itself: light from behind gets less far than on a single strand.
+    float behind = saturate(-dot(s.view, L));
+    float3 outside = float3(along.x * 0.25 * middle * schlick(0.046, sqrt(saturate(0.5 + 0.5 * dot(s.view, L)))) * mix(0.8, 0.14, behind));
     float bounce = schlick(0.046, cosD * 0.5);
     float3 inside = along.z * exp(17.0 * cosPhi - 16.78) * square(1.0 - bounce) * bounce * pow(body, 0.8 / cosD);
     float bend = 1.0 / (1.19 / cosD + 0.36 * cosD);
@@ -221,7 +223,7 @@ inline float3 strandResponse(thread const Surface& s, float3 L, float spread) {
     float3 through = along.y * exp(-3.65 * cosPhi - 3.98) * square(1.0 - entry) * pow(body, 0.5 * sqrt(saturate(1.0 - square(offset * bend))) / cosD);
     // Hair painted on a head has the head behind it, so nothing comes through.
     float facing = s.model == MATERIAL_SKIN ? smoothstep(-0.2, 0.35, dot(s.smoothNormal, L)) : 1.0;
-    return (outside + inside * 2.0 + (s.model == MATERIAL_SKIN ? float3(0.0) : through)) * facing;
+    return (outside + inside * 1.5 + (s.model == MATERIAL_SKIN ? float3(0.0) : through * 0.6)) * facing;
 }
 
 struct LightResult {

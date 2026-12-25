@@ -139,6 +139,8 @@ public final class StageRenderer {
         var camera: CameraState
         var delta: Double
         var isMaster: Bool
+        /// The looking glass, when it can be seen.
+        var mirror: SetManifest.Mirror?
     }
 
     // MARK: Setup
@@ -461,6 +463,8 @@ public final class StageRenderer {
         u.sunDirection = SIMD4(plan.sunDirection, exposure * 1000)
         u.beyond = plan.beyond(exposure: exposure)
         u.flags |= FRAME_HAS_SKY
+        let mirror = visibleMirror(state, eye: eye, frustum: Frustum(steadyViewProjection, isBounded: false))
+        if mirror != nil { u.flags |= FRAME_HAS_MIRROR }
         u.resolution = SIMD2(Float(targets.width), Float(targets.height))
         u.exposure = exposure
         u.frameIndex = Float(frameIndex % 4096)
@@ -476,7 +480,7 @@ public final class StageRenderer {
         let prepared = Prepared(
             frame: frame, uniforms: u, uniformSlice: arena.upload(u), lights: arena.upload(plan.lights.isEmpty ? [LightUniforms()] : plan.lights),
             plan: plan, solid: solid, movers: movers, glass: glass, viewProjection: viewProjection, jitter: jitter, exposure: exposure,
-            exposureRatio: ratio, camera: camera, delta: delta, isMaster: isMaster
+            exposureRatio: ratio, camera: camera, delta: delta, isMaster: isMaster, mirror: mirror
         )
         previousViewProjection = steadyViewProjection
         previousExposure = exposure
@@ -684,7 +688,8 @@ public final class StageRenderer {
         try encodeShadows(p, commands: commands)
         let meterSlice = try encodeBounce(p, commands: commands, iterations: iterations)
         try encodeCapture(p, commands: commands, all: iterations > 1)
-        try encodeSurfaces(p, targets: targets, commands: commands)
+        let mirror = try encodeMirror(p, targets: targets, commands: commands)
+        try encodeSurfaces(p, targets: targets, mirror: mirror, commands: commands)
         try encodeScreenEffects(p, targets: targets, commands: commands)
         return meterSlice
     }
@@ -944,6 +949,60 @@ public final class StageRenderer {
         encoder.endEncoding()
     }
 
+    // MARK: The looking glass
+
+    private func visibleMirror(_ state: StageState, eye: SIMD3<Float>, frustum: Frustum) -> SetManifest.Mirror? {
+        guard quality.hasReflections, let mirror = set?.manifest.mirror, !state.struck.contains(mirror.item) else { return nil }
+        guard simd_dot(eye - mirror.centre, mirror.normal) > 0.05, frustum.sees(mirror.centre - mirror.radius, mirror.centre + mirror.radius) else { return nil }
+        return mirror
+    }
+
+    /// Draws the room as it looks from behind the glass. A point of the glass sits at the same place in both pictures, so the
+    /// surface can read what it reflects straight from here.
+    private func encodeMirror(_ p: Prepared, targets: RenderTargets, commands: MTLCommandBuffer) throws -> MTLTexture? {
+        guard let mirror = p.mirror else { return nil }
+        let n = mirror.normal, distance = simd_dot(n, mirror.centre)
+        func row(_ axis: SIMD3<Float>) -> SIMD4<Float> { SIMD4(axis - 2 * simd_dot(axis, n) * n, 2 * distance * simd_dot(axis, n)) }
+        let flip = simd_float4x4(rows: [row(SIMD3(1, 0, 0)), row(SIMD3(0, 1, 0)), row(SIMD3(0, 0, 1)), SIMD4(0, 0, 0, 1)])
+        let viewProjection = p.uniforms.steadyViewProjection * flip
+        var u = p.uniforms
+        u.viewProjection = viewProjection
+        u.inverseViewProjection = viewProjection.inverse
+        u.steadyViewProjection = viewProjection
+        u.previousViewProjection = viewProjection
+        let eye = flip * SIMD4(SIMD3(u.cameraPosition.x, u.cameraPosition.y, u.cameraPosition.z), 1)
+        u.cameraPosition = SIMD4(eye.x, eye.y, eye.z, u.cameraPosition.w)
+        u.reflectionCentre.w = 1
+        u.mirrorPlane = SIMD4(n, -distance - 0.004)
+        u.flags = (u.flags | FRAME_CAPTURE) & ~(FRAME_HAS_REFLECTIONS | FRAME_HAS_MIRROR)
+        let slice = arena.upload(u), target = try targets.mirror(divide: p.isMaster ? 1 : 2)
+
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = target.colour
+        pass.colorAttachments[0].loadAction = .dontCare
+        pass.colorAttachments[0].storeAction = .store
+        pass.depthAttachment.texture = target.depth
+        pass.depthAttachment.loadAction = .clear
+        pass.depthAttachment.clearDepth = 0
+        pass.depthAttachment.storeAction = .dontCare
+        guard let encoder = commands.makeRenderCommandEncoder(descriptor: pass) else { return nil }
+        encoder.label = "looking glass"
+        try encoder.setRenderPipelineState(library.screen("captureSkyFragment", format: .rgba16Float, depth: .depth32Float))
+        encoder.setFragmentBuffer(slice.buffer, offset: slice.offset, index: 3)
+        encoder.setFragmentTexture(sky, index: 7)
+        encoder.setDepthStencilState(alwaysPass)
+        encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
+
+        encoder.setDepthStencilState(depthWrite)
+        encoder.setFrontFacing(.clockwise)
+        bindSurfaces(p, frame: slice, to: encoder)
+        let frustum = Frustum(viewProjection, isBounded: false)
+        try draw(p.movers, frustum: frustum, variant: .init(capture: true), colors: [.rgba16Float], with: encoder)
+        try draw(p.solid, frustum: frustum, variant: .init(capture: true), colors: [.rgba16Float], with: encoder)
+        encoder.endEncoding()
+        return target.colour
+    }
+
     private lazy var alwaysPass: MTLDepthStencilState? = {
         let d = MTLDepthStencilDescriptor()
         d.depthCompareFunction = .always
@@ -953,7 +1012,7 @@ public final class StageRenderer {
 
     // MARK: Surfaces
 
-    private func bindSurfaces(_ p: Prepared, frame: FrameArena.Slice, to encoder: MTLRenderCommandEncoder) {
+    private func bindSurfaces(_ p: Prepared, frame: FrameArena.Slice, mirror: MTLTexture? = nil, to encoder: MTLRenderCommandEncoder) {
         encoder.setVertexBuffer(frame.buffer, offset: frame.offset, index: 3)
         encoder.setFragmentBuffer(frame.buffer, offset: frame.offset, index: 3)
         encoder.setFragmentBuffer(p.lights.buffer, offset: p.lights.offset, index: 4)
@@ -962,6 +1021,7 @@ public final class StageRenderer {
         encoder.setFragmentTexture(shadowLive, index: 5)
         for i in 0 ..< 3 { encoder.setFragmentTexture(probes.isEmpty ? emptyVolume : probes[i], index: 6 + i) }
         encoder.setFragmentTexture(hasCapture ? filtered : emptyCube, index: 9)
+        encoder.setFragmentTexture(mirror ?? emptyColor, index: 10)
     }
 
     private func draw(
@@ -988,7 +1048,7 @@ public final class StageRenderer {
         }
     }
 
-    private func encodeSurfaces(_ p: Prepared, targets t: RenderTargets, commands: MTLCommandBuffer) throws {
+    private func encodeSurfaces(_ p: Prepared, targets t: RenderTargets, mirror: MTLTexture?, commands: MTLCommandBuffer) throws {
         let pass = MTLRenderPassDescriptor()
         for (i, texture) in [t.direct, t.ambient, t.normals, t.velocity].enumerated() {
             pass.colorAttachments[i].texture = texture
@@ -1003,7 +1063,7 @@ public final class StageRenderer {
         encoder.label = "surfaces"
         encoder.setDepthStencilState(depthWrite)
         encoder.setFrontFacing(.counterClockwise)
-        bindSurfaces(p, frame: p.uniformSlice, to: encoder)
+        bindSurfaces(p, frame: p.uniformSlice, mirror: mirror, to: encoder)
         let frustum = Frustum(p.viewProjection, isBounded: false)
         let formats: [MTLPixelFormat] = [.rgba16Float, .rg11b10Float, .rgb10a2Unorm, .rg16Float]
         try draw(p.movers, frustum: frustum, variant: .init(), colors: formats, with: encoder)

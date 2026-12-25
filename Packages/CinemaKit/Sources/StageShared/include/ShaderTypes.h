@@ -26,6 +26,7 @@
 #define MATERIAL_GROUND 7
 // A painted view beyond the set: one picture by daylight, and one of what glows after dark.
 #define MATERIAL_BACKING 8
+#define MATERIAL_MIRROR 9
 
 // MaterialUniforms.maps
 #define MAP_BASE 1
@@ -37,6 +38,7 @@
 #define FRAME_HAS_SKY 2
 #define FRAME_HAS_REFLECTIONS 4
 #define FRAME_CAPTURE 8
+#define FRAME_HAS_MIRROR 16
 
 typedef struct {
     matrix_float4x4 view;
@@ -55,6 +57,7 @@ typedef struct {
     vector_float4 haze;                     // rgb scatter colour, w density per metre
     vector_float4 sunDirection;             // xyz towards the sun, w: exposed sky scale
     vector_float4 beyond;                   // rgb: a white wall outdoors in open shade, exposed, w: how dark it is out there, 0 to 1
+    vector_float4 mirrorPlane;              // only what is in front of it is drawn; zero draws everything
     vector_float2 resolution;
     float exposure;
     float frameIndex;

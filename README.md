@@ -3,16 +3,20 @@
 A cinema simulation for iPhone, iPad, Mac, Apple TV and Apple Vision Pro. Pick any job on a film crew, learn it by doing
 it on a live set, then make a whole film with every job at once.
 
-- **Learn:** 31 jobs and 108 lessons, from the first idea to letting the film go: story, writing, directing, camera, focus,
+- **Learn:** 31 jobs and 113 lessons, from the first idea to letting the film go: story, writing, directing, camera, focus,
   light, grip, sound, editing, archive pictures, design, colour and more. Pass every lesson of a job and your name appears
   in the credits.
+- **Direct:** the director's road runs through twelve chapters and ends on the floor: five shooting days with a scene, two
+  actors, a clock and things that go wrong. Give every line a verb, choose the angle, watch the take, print it or go again.
 - **Make a film:** five scripts and ten jobs, from casting to release. The company does every job you leave open. Decide
   whose scene it is, and give the film a rule of its own: one lens, no music, or three cuts a scene.
 - **Premiere:** the film plays with its titles and rolling credits, the papers review what they could measure, and the
   film can be saved as a movie file.
 
 Nothing is prerendered. The sets, the light, the lenses, the voices and the music are all worked out on the device, by a
-Metal renderer and a sound engine written for this game. There is no account and no network use.
+Metal renderer and a sound engine written for this game. There is no account and no network use. The game answers to Siri,
+Shortcuts and Spotlight, a game controller, a keyboard and a mouse, moves the camera with the device in your hands, and
+lets lamps shine past white on screens that can.
 
 ## Run it
 

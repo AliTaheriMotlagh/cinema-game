@@ -208,6 +208,14 @@ public struct SetManifest: Codable, Sendable {
         public var hitOffset: Int
     }
 
+    /// A looking glass: it shows the room and whoever stands in it.
+    public struct Mirror: Codable, Sendable {
+        public var item: String
+        public var centre: SIMD3<Float>
+        public var normal: SIMD3<Float>
+        public var radius: Float
+    }
+
     public var id: String
     public var name: String
     public var note: String
@@ -222,6 +230,7 @@ public struct SetManifest: Codable, Sendable {
     public var marks: [Mark]
     public var practicals: [Practical]
     public var probes: Probes?
+    public var mirror: Mirror?
     public var vertexCount: Int
     public var indexCount: Int
 

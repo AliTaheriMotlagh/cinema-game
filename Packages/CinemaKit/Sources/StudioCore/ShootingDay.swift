@@ -353,7 +353,7 @@ public struct ShootingDay: Sendable {
     public mutating func place(_ next: AutoCrew.Angle) {
         guard phase == .floor, next != angle, !isDark(next) else { return }
         minute += cost(of: next)
-        word = angle.map { $0.favours == next.favours && next.favours != nil } == true ? "Same light. The camera only had to come closer." : "\(next.name). The lamps have moved round."
+        word = angle.map { $0.favours == next.favours && next.favours != nil } == true ? "Same light. The camera only had to come closer." : "\(name(next)). The lamps have moved round."
         angle = next
         settle()
     }
@@ -415,7 +415,7 @@ public struct ShootingDay: Sendable {
         phase = .floor
         if isPrinted {
             prints[take.angle] = take
-            word = "Printed: \(take.angle.name.lowercased()), take \(take.number)."
+            word = "Printed: \(name(take.angle).asLater), take \(take.number)."
         } else if let fault = take.fault {
             goodCuts += 1
             word = "Right. \(fault.note)."
@@ -459,6 +459,12 @@ public struct ShootingDay: Sendable {
             troubles.removeFirst()
             phase = .trouble(next)
         }
+    }
+
+    /// What the crew calls an angle, with the name of whoever is in it.
+    public func name(_ angle: AutoCrew.Angle) -> String {
+        guard let part = angle.favours, let player = players[part] else { return angle == .master ? "Wide" : "Two-shot in profile" }
+        return angle == .overA || angle == .overB ? "Over the shoulder, on \(first(player.member))" : "Close-up of \(first(player.member))"
     }
 
     private func first(_ member: String) -> String { CastMember.named(member).name.components(separatedBy: " ")[0] }
@@ -515,11 +521,11 @@ public extension ShootingDay {
             isMet(aim) ? ReviewNote(aim.text, isGood: true) : ReviewNote("\(aim.text): not yet. \(aim.why)", isGood: false)
         }
         let have = Set(kept.map(\.angle)), missing = lesson.needs.filter { !have.contains($0) }
-        out.append(missing.isEmpty ? ReviewNote("The editor has every angle the scene needs.", isGood: true) : ReviewNote("The editor is missing: \(missing.map { $0.name.lowercased() }.joined(separator: ", ")).", isGood: false))
-        for angle in lesson.avoids where have.contains(angle) { out.append(ReviewNote("There is a \(angle.name.lowercased()) in the can, and now somebody will use it.", isGood: false)) }
+        out.append(missing.isEmpty ? ReviewNote("The editor has every angle the scene needs.", isGood: true) : ReviewNote("The editor is missing: \(missing.map { name($0).asLater }.joined(separator: ", ")).", isGood: false))
+        for angle in lesson.avoids where have.contains(angle) { out.append(ReviewNote("\(name(angle)) is in the can, and now somebody will use it.", isGood: false)) }
         let lost = prints.values.count { !isMatching($0) }
         if lost > 0 { out.append(ReviewNote("\(lost == 1 ? "One print was" : "\(lost) prints were") played another way, and cannot be cut with the rest.", isGood: false)) }
-        for take in kept { if let fault = take.fault { out.append(ReviewNote("\(fault.note), and you printed it: \(take.angle.name.lowercased()), take \(take.number).", isGood: false)) } }
+        for take in kept { if let fault = take.fault { out.append(ReviewNote("\(fault.note), and you printed it: \(name(take.angle).asLater), take \(take.number).", isGood: false)) } }
         let average = kept.map(\.quality).reduce(0, +) / Double(kept.count)
         out.append(ReviewNote(average >= 0.85 ? "You caught them at their best." : "You caught them on the wrong take. Some start at their best, and some have to find it.", isGood: average >= 0.85))
         if badCuts > 0 { out.append(ReviewNote("You stopped \(badCuts == 1 ? "a good take" : "\(badCuts) good takes").", isGood: false)) }
@@ -534,7 +540,7 @@ public extension ShootingDay {
     func assemble(_ work: inout SceneWork, shoot: (AutoCrew.Angle) -> Shot) {
         work.shots = usable.map { take in
             var shot = shoot(take.angle)
-            shot.name = "\(take.angle.name), take \(take.number)"
+            shot.name = "\(name(take.angle)), take \(take.number)"
             shot.isPlayers = true
             return shot
         }
@@ -555,4 +561,9 @@ struct Dice: Sendable {
         z = (z ^ (z >> 27)) &* 0x94D0_49BB_1331_11EB
         return Double((z ^ (z >> 31)) >> 11) / Double(UInt64(1) << 53)
     }
+}
+
+private extension String {
+    /// The same words in the middle of a sentence.
+    var asLater: String { prefix(1).lowercased() + dropFirst() }
 }

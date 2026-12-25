@@ -96,6 +96,22 @@ import Testing
         #expect(careless.score < report.score - 12)
     }
 
+    @Test("A shot over the shoulder has a shoulder in it", arguments: Story.all.map(\.id))
+    func shoulders(id: String) throws {
+        let bench = try StageBench(), film = FilmProject(story: .named(id)) { try? bench.content.manifest($0) }
+        for work in film.scenes where work.state.actors.count == 2 {
+            let manifest = try bench.content.manifest(work.state.set)
+            let call = try CrewCall(troupe: Troupe(content: bench.content.folder, cast: work.state.actors.map(\.cast)), manifest: manifest)
+            let performance = call.rehearse(work), people = call.people(work.state, performance, at: call.lightingMoment(performance))
+            for (angle, back) in [(AutoCrew.Angle.overA, "b"), (.overB, "a")] {
+                let camera = AutoCrew.camera(angle, base: work.state.camera, people: people, manifest: manifest)
+                let near = try #require(people[back]), place = CameraGeometry(camera).project(near.eyes)?.frame.x
+                let fromEdge = place.map { min(abs($0), abs(1 - $0)) } ?? 1
+                #expect(fromEdge < 0.2, "\(work.scene) \(angle): \(place ?? .nan)")
+            }
+        }
+    }
+
     @Test("Recasting throws away what was shot, and credits name whoever did the job")
     func recast() throws {
         let bench = try StageBench()

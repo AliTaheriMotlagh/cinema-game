@@ -78,8 +78,10 @@ fragment SurfaceOutput surfaceFragment(
     texture3d<float> probeRed [[texture(6)]],
     texture3d<float> probeGreen [[texture(7)]],
     texture3d<float> probeBlue [[texture(8)]],
-    texturecube<float> reflections [[texture(9)]]
+    texturecube<float> reflections [[texture(9)]],
+    texture2d<float> mirrorMap [[texture(10)]]
 ) {
+    if (capturePass && dot(frame.mirrorPlane, float4(in.world, 1.0)) < 0.0) { discard_fragment(); }
     float2 uv = in.uv * material.uv.xy + material.uv.zw;
     float4 base = material.baseColor;
     base.rgb *= in.tint.rgb;
@@ -167,7 +169,7 @@ fragment SurfaceOutput surfaceFragment(
     if (material.model == MATERIAL_SKIN) { dielectric = mix(0.028, 0.018, hair); }
     if (material.model == MATERIAL_EYE) { roughness = 0.06; dielectric = 0.04; s.normal = normalize(mix(normal, smoothNormal, 0.8)); }
     s.roughness = roughness;
-    s.albedo = base.rgb * (1.0 - metallic);
+    s.albedo = base.rgb * (1.0 - metallic) * (material.model == MATERIAL_EYE ? 0.76 : 1.0);  // lids and lashes keep an eye darker than a sheet of paper
     s.f0 = mix(float3(dielectric), base.rgb, metallic);
 
     float NoV = saturate(dot(s.normal, s.view));
@@ -203,6 +205,13 @@ fragment SurfaceOutput surfaceFragment(
         float3 room = reflections.sample(linearClamp, direction, level(mip)).rgb * frame.reflectionCentre.w;
         ambientSpecular = mix(room, ambientSpecular, smoothstep(0.55, 0.95, roughness));
     }
+    // The glass of a mirror shows the room as it is now, people and all. Its frame stays an ordinary surface.
+    float silvered = 0.0;
+    if (!capturePass && material.model == MATERIAL_MIRROR && (frame.flags & FRAME_HAS_MIRROR)) {
+        silvered = metallic * smoothstep(0.3, 0.1, roughness);
+        float2 at = in.current.xy / in.current.w * float2(0.5, -0.5) + 0.5;
+        ambientSpecular = mix(ambientSpecular, mirrorMap.sample(linearClamp, at + (normal.xy - smoothNormal.xy) * 0.02, level(0)).rgb, silvered);
+    }
 
     float3 response = environmentResponse(s.f0, roughness, NoV);
     float horizon = saturate(1.0 + dot(reflected, smoothNormal));
@@ -236,7 +245,7 @@ fragment SurfaceOutput surfaceFragment(
         out.velocity = 0.0;
         return out;
     }
-    out.direct = float4(min(direct, 30000.0), luminance(response) * specularOcclusion);
+    out.direct = float4(min(direct, 30000.0), luminance(response) * specularOcclusion * (1.0 - silvered));
     out.ambient = float4(min(ambient + mirrored, 30000.0), 1.0);
     out.normal = float4(encodeNormal(s.normal), roughness, material.model == MATERIAL_SKIN ? 1.0 - hair : 0.0);
     float2 now = in.current.xy / in.current.w, then = in.previous.xy / in.previous.w;
