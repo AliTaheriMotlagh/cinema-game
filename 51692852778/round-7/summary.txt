@@ -38,3 +38,12 @@ ok   the shaders
 ok   the sets and actors
 214M unpacked
 FAIL archive (285 s)
+play-mac on mac
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' passed (31.019 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' passed (32.356 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testMenuBar]' passed (9.034 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' passed (14.285 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 86.695 (86.698) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 86.695 (86.700) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 86.695 (86.702) seconds
+PASS play-mac (103 s)
