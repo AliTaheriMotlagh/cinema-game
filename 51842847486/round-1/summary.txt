@@ -1,0 +1,2 @@
+b6a0069 Look at the way out of a Persian brief [skip ci]
+try-testBothLanguages on iPhone 17e, iOS-27-2
