@@ -8,3 +8,11 @@ error: The file “WordingTests.swiftmodule” couldn’t be opened because ther
 error: Copy Packages/CinemaKit/.build/out/Products/Release/WordingTests.swiftmodule/arm64-apple-macos.swiftmodule Packages/CinemaKit/.build/out/Intermediates.noindex/CinemaKit.build/Release/WordingTests-p.build/Objects-normal/arm64/WordingTests.swiftmodule failed with a nonzero exit code. Command line:     cd Packages/CinemaKit
 error: Build failed
 play-mac on mac
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' passed (46.290 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' passed (52.532 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testMenuBar]' passed (19.955 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' passed (18.693 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 137.470 (137.476) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 137.470 (137.479) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 137.470 (137.482) seconds
+PASS play-mac (177 s)

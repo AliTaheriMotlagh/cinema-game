@@ -751,3 +751,193 @@ Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' started.
     t =    43.68s         Capturing element debug description
     t =    44.40s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
     t =    44.40s         Checking existence of `"exported" Any`
+    t =    44.81s         Capturing element debug description
+    t =    45.33s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    45.33s         Checking existence of `"exported" Any`
+    t =    45.61s         Capturing element debug description
+    t =    46.33s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    46.33s         Checking existence of `"exported" Any`
+    t =    46.59s         Capturing element debug description
+    t =    47.31s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    47.31s         Checking existence of `"exported" Any`
+    t =    47.47s         Capturing element debug description
+    t =    48.40s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    48.40s         Checking existence of `"exported" Any`
+    t =    48.62s         Capturing element debug description
+    t =    49.33s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    49.33s         Checking existence of `"exported" Any`
+    t =    49.50s         Capturing element debug description
+    t =    50.32s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    50.32s         Checking existence of `"exported" Any`
+    t =    50.54s         Capturing element debug description
+    t =    51.37s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    51.37s         Checking existence of `"exported" Any`
+    t =    51.63s         Capturing element debug description
+    t =    52.35s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    52.35s         Checking existence of `"exported" Any`
+    t =    52.39s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' passed (52.532 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testMenuBar]' started.
+    t =     0.00s Start Test at 2026-12-25 18:19:46.356
+    t =     0.14s Set Up
+    t =     0.15s Open com.rollcredits.game
+    t =     0.15s     Launch com.rollcredits.game
+    t =     0.15s         Terminate com.rollcredits.game:21313
+2026-12-25 18:19:47.587 xcodebuild[18865:54701] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 18:19:47.588 xcodebuild[18865:54701] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.78s         Wait for accessibility to load
+    t =     5.95s         Setting up automation session
+    t =     6.00s         Wait for com.rollcredits.game to idle
+    t =     6.04s Waiting 40.0s for "back" Any to exist
+    t =     7.04s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =     7.04s         Checking existence of `"back" Any`
+    t =     7.30s Type '2' key with modifiers '⌘' (0x10)
+    t =     7.31s     Wait for com.rollcredits.game to idle
+    t =     7.33s     Find the Target Application 'com.rollcredits.game'
+    t =     7.63s     Check for interrupting elements affecting "RollCredits" Application
+    t =     7.63s     Synthesize event
+2026-12-25 18:19:53.994314+0000 RollCreditsUITests-Runner[19686:57036] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-25 18:19:53.996770+0000 RollCreditsUITests-Runner[19686:57036] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =     8.33s     Wait for com.rollcredits.game to idle
+    t =     8.34s Waiting 20.0s for "story.inventory" Any to exist
+    t =     9.36s     Checking `Expect predicate `existsNoRetry == 1` for object "story.inventory" Any`
+    t =     9.36s         Checking existence of `"story.inventory" Any`
+    t =     9.45s Click "Go" MenuBarItem
+    t =     9.45s     Wait for com.rollcredits.game to idle
+    t =     9.46s     Find the "Go" MenuBarItem
+    t =     9.53s     Check for interrupting elements affecting "Go" MenuBarItem
+    t =     9.53s     Synthesize event
+2026-12-25 18:19:55.884944+0000 RollCreditsUITests-Runner[19686:57036] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    15.03s     Wait for com.rollcredits.game to idle
+    t =    15.04s Click "Title" MenuItem
+    t =    15.04s     Wait for com.rollcredits.game to idle
+    t =    15.04s     Find the "Title" MenuItem
+    t =    15.17s     Check for interrupting elements affecting "menuAction:" MenuItem
+    t =    15.17s     Synthesize event
+2026-12-25 18:20:01.526889+0000 RollCreditsUITests-Runner[19686:57036] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    15.18s         Checking existence of `"menuAction:" MenuItem`
+    t =    15.23s         Hover menu item 'Title'
+    t =    15.23s             Wait for com.rollcredits.game to idle
+    t =    15.24s             Find the "menuAction:" MenuItem
+    t =    15.29s             Check for interrupting elements affecting "menuAction:" MenuItem
+    t =    15.29s             Synthesize event
+2026-12-25 18:20:01.646870+0000 RollCreditsUITests-Runner[19686:57036] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    15.52s             Wait for com.rollcredits.game to idle
+    t =    15.52s         Find the "menuAction:" MenuItem
+    t =    16.43s     Wait for com.rollcredits.game to idle
+    t =    16.47s Waiting 20.0s for "continue" Any to exist
+    t =    17.50s     Checking `Expect predicate `existsNoRetry == 1` for object "continue" Any`
+    t =    17.50s         Checking existence of `"continue" Any`
+    t =    17.55s Type 'n' key with modifiers '⌘' (0x10)
+    t =    17.55s     Wait for com.rollcredits.game to idle
+    t =    17.56s     Find the Target Application 'com.rollcredits.game'
+    t =    17.93s     Check for interrupting elements affecting "RollCredits" Application
+    t =    17.93s     Synthesize event
+2026-12-25 18:20:04.336057+0000 RollCreditsUITests-Runner[19686:57036] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-25 18:20:04.338080+0000 RollCreditsUITests-Runner[19686:57036] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    18.67s     Wait for com.rollcredits.game to idle
+    t =    18.76s Waiting 20.0s for "start" Any to exist
+    t =    19.77s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    19.77s         Checking existence of `"start" Any`
+    t =    19.87s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testMenuBar]' passed (19.955 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' started.
+    t =     0.00s Start Test at 2026-12-25 18:20:06.313
+    t =     0.18s Set Up
+    t =     0.20s Open com.rollcredits.game
+    t =     0.22s     Launch com.rollcredits.game
+    t =     0.22s         Terminate com.rollcredits.game:23090
+2026-12-25 18:20:07.646 xcodebuild[18865:54701] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 18:20:07.647 xcodebuild[18865:54701] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.98s         Wait for accessibility to load
+    t =     5.30s         Setting up automation session
+    t =     5.47s         Wait for com.rollcredits.game to idle
+    t =     5.47s Waiting 40.0s for "start" Any to exist
+    t =     6.49s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     6.49s         Checking existence of `"start" Any`
+    t =     6.59s Click "start" Any
+    t =     6.59s     Wait for com.rollcredits.game to idle
+    t =     6.60s     Find the "start" Any
+    t =     6.67s     Check for interrupting elements affecting "start" Button
+    t =     6.84s     Synthesize event
+    t =     7.32s     Wait for com.rollcredits.game to idle
+    t =     7.32s Waiting 40.0s for "option.1" Any to exist
+    t =     8.32s     Checking `Expect predicate `existsNoRetry == 1` for object "option.1" Any`
+    t =     8.32s         Checking existence of `"option.1" Any`
+    t =     8.35s Click "option.1" Any
+    t =     8.35s     Wait for com.rollcredits.game to idle
+    t =     8.35s     Find the "option.1" Any
+    t =     8.37s     Check for interrupting elements affecting "option.1" Button
+    t =     8.40s     Synthesize event
+    t =     8.93s     Wait for com.rollcredits.game to idle
+    t =     8.93s Waiting 40.0s for "advance" Any to exist
+    t =     9.94s     Checking `Expect predicate `existsNoRetry == 1` for object "advance" Any`
+    t =     9.94s         Checking existence of `"advance" Any`
+    t =     9.98s Click "advance" Any
+    t =     9.98s     Wait for com.rollcredits.game to idle
+    t =     9.98s     Find the "advance" Any
+    t =    10.01s     Check for interrupting elements affecting "advance" Button
+    t =    10.03s     Synthesize event
+    t =    10.57s     Wait for com.rollcredits.game to idle
+    t =    10.59s Waiting 40.0s for "option.1" Any to exist
+    t =    11.61s     Checking `Expect predicate `existsNoRetry == 1` for object "option.1" Any`
+    t =    11.61s         Checking existence of `"option.1" Any`
+    t =    11.65s Click "option.1" Any
+    t =    11.65s     Wait for com.rollcredits.game to idle
+    t =    11.65s     Find the "option.1" Any
+    t =    11.67s     Check for interrupting elements affecting "option.1" Button
+    t =    11.69s     Synthesize event
+    t =    12.17s     Wait for com.rollcredits.game to idle
+    t =    12.18s Waiting 40.0s for "advance" Any to exist
+    t =    13.19s     Checking `Expect predicate `existsNoRetry == 1` for object "advance" Any`
+    t =    13.19s         Checking existence of `"advance" Any`
+    t =    13.21s Click "advance" Any
+    t =    13.21s     Wait for com.rollcredits.game to idle
+    t =    13.23s     Find the "advance" Any
+    t =    13.25s     Check for interrupting elements affecting "advance" Button
+    t =    13.27s     Synthesize event
+    t =    13.73s     Wait for com.rollcredits.game to idle
+    t =    13.92s Waiting 40.0s for "option.0" Any to exist
+    t =    14.94s     Checking `Expect predicate `existsNoRetry == 1` for object "option.0" Any`
+    t =    14.94s         Checking existence of `"option.0" Any`
+    t =    14.97s Click "option.0" Any
+    t =    14.97s     Wait for com.rollcredits.game to idle
+    t =    14.98s     Find the "option.0" Any
+    t =    15.00s     Check for interrupting elements affecting "option.0" Button
+    t =    15.03s     Synthesize event
+    t =    15.52s     Wait for com.rollcredits.game to idle
+    t =    15.53s Waiting 40.0s for "advance" Any to exist
+    t =    16.57s     Checking `Expect predicate `existsNoRetry == 1` for object "advance" Any`
+    t =    16.57s         Checking existence of `"advance" Any`
+    t =    16.61s Click "advance" Any
+    t =    16.61s     Wait for com.rollcredits.game to idle
+    t =    16.61s     Find the "advance" Any
+    t =    16.64s     Check for interrupting elements affecting "advance" Button
+    t =    16.66s     Synthesize event
+    t =    17.24s     Wait for com.rollcredits.game to idle
+    t =    17.25s Waiting 20.0s for "score" Any to exist
+    t =    18.27s     Checking `Expect predicate `existsNoRetry == 1` for object "score" Any`
+    t =    18.27s         Checking existence of `"score" Any`
+    t =    18.29s Find the "score" Any
+    t =    18.32s Find the "score" StaticText
+    t =    18.35s Find the Target Application 'com.rollcredits.game'
+2026-12-25 18:20:24.847707+0000 RollCreditsUITests-Runner[19686:57036] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    18.60s Added attachment named 'Questions answered'
+    t =    18.60s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' passed (18.693 seconds).
+Test Suite 'OtherDevicesUITests' passed at 2026-12-25 18:20:25.006.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 137.470 (137.476) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-25 18:20:25.008.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 137.470 (137.479) seconds
+Test Suite 'All tests' passed at 2026-12-25 18:20:25.009.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 137.470 (137.482) seconds
+2026-12-25 18:20:25.789 xcodebuild[18865:54701] [MT] IDETestOperationsObserverDebug: 143.114 elapsed -- Testing started completed.
+2026-12-25 18:20:25.789 xcodebuild[18865:54701] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 18:20:25.789 xcodebuild[18865:54701] [MT] IDETestOperationsObserverDebug: 143.114 sec, +143.114 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/2-play-mac.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
