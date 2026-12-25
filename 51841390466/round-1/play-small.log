@@ -167,3 +167,138 @@ CopySwiftLibs /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Re
     builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/RollCreditsUITests --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Frameworks --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/PlugIns --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.vleb3Q/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
 Ignoring --strip-bitcode because --sign was not passed
 
+2026-12-25 20:29:10.337740+0000 RollCreditsUITests-Runner[33572:94025] [Default] Running tests...
+2026-12-25 20:29:10.441563+0000 RollCreditsUITests-Runner[33572:94230] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-25 20:29:10.486569+0000 RollCreditsUITests-Runner[33572:94233] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[33572]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108128310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108da0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-25 20:29:17.740.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-25 20:29:17.741.
+Test Suite 'RollCreditsUITests' started at 2026-12-25 20:29:17.742.
+Test Case '-[RollCreditsUITests.RollCreditsUITests testBothLanguages]' started.
+    t =     0.00s Start Test at 2026-12-25 20:29:17.743
+    t =     1.39s Set Up
+    t =     1.41s Open com.rollcredits.game
+    t =     1.41s     Launch com.rollcredits.game
+2026-12-25 20:29:21.200 xcodebuild[29446:82678] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 20:29:21.201 xcodebuild[29446:82678] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     9.77s         Interface orientation changed to Landscape Right
+    t =    12.93s         Setting up automation session
+    t =    13.37s         Wait for com.rollcredits.game to idle
+    t =    21.43s Waiting 40.0s for "name" Any to exist
+    t =    22.44s     Checking `Expect predicate `existsNoRetry == 1` for object "name" Any`
+    t =    22.44s         Checking existence of `"name" Any`
+    t =    22.99s Find the "language.en" Any
+    t =    29.60s Checking existence of `"Roll Credits" StaticText`
+    t =    29.93s Tap "language.fa" Any
+    t =    29.93s     Wait for com.rollcredits.game to idle
+    t =    29.97s     Find the "language.fa" Any
+    t =    30.29s     Check for interrupting elements affecting "language.fa" Button
+    t =    30.69s     Synthesize event
+    t =    31.23s     Wait for com.rollcredits.game to idle
+    t =    31.28s Waiting 10.0s for "تیتراژ" StaticText to exist
+    t =    32.36s     Checking `Expect predicate `existsNoRetry == 1` for object "تیتراژ" StaticText`
+    t =    32.36s         Checking existence of `"تیتراژ" StaticText`
+    t =    32.95s Added attachment named 'Persian'
+    t =    32.96s Tap "name" Any
+    t =    32.96s     Wait for com.rollcredits.game to idle
+    t =    32.99s     Find the "name" Any
+    t =    33.08s     Check for interrupting elements affecting "name" TextField
+    t =    33.38s     Synthesize event
+    t =    33.90s     Wait for com.rollcredits.game to idle
+    t =    36.43s Type 'Ada
+' into "name" TextField
+    t =    36.43s     Wait for com.rollcredits.game to idle
+    t =    36.94s     Find the "name" TextField
+    t =    37.83s     Check for interrupting elements affecting "name" TextField
+    t =    38.64s     Synthesize event
+    t =    39.23s     Wait for com.rollcredits.game to idle
+    t =    41.18s Waiting 20.0s for "start" Any to exist
+    t =    42.25s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    42.25s         Checking existence of `"start" Any`
+    t =    44.05s Find the "back" Any
+    t =    45.15s Find the Window (First Match)
+    t =    45.82s Added attachment named 'A Persian lesson'
+    t =    45.82s Waiting 20.0s for "back" Any to exist
+    t =    46.82s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    46.83s         Checking existence of `"back" Any`
+    t =    47.01s Tap "back" Any
+    t =    47.01s     Wait for com.rollcredits.game to idle
+    t =    47.02s     Find the "back" Any
+    t =    47.74s     Check for interrupting elements affecting "back" Button
+    t =    50.15s     Synthesize event
+    t =    51.03s         Failed: Failed to compute hit point for Button, {{inf, inf}, {0.0, 0.0}}, identifier: 'back', label: 'برگشت': Activation point invalid and no suggested hit points based on element frame
+    t =    51.03s         Requesting snapshot of accessibility hierarchy for app with pid 34278
+    t =    52.33s     Retrying `Tap "back" Any` (attempt #2)
+    t =    52.33s         Wait for com.rollcredits.game to idle
+    t =    52.34s         Find the "back" Button
+    t =    52.89s         Check for interrupting elements affecting "back" Button
+    t =    53.19s         Synthesize event
+    t =    53.27s             Failed: Failed to compute hit point for Button, {{inf, inf}, {0.0, 0.0}}, identifier: 'back', label: 'برگشت': Activation point invalid and no suggested hit points based on element frame
+    t =    53.27s             Requesting snapshot of accessibility hierarchy for app with pid 34278
+    t =    54.48s     Retrying `Tap "back" Any` (attempt #3)
+    t =    54.57s         Wait for com.rollcredits.game to idle
+    t =    54.64s         Find the "back" Button
+    t =    55.01s         Check for interrupting elements affecting "back" Button
+    t =    55.37s         Synthesize event
+    t =    55.45s             Scroll element to visible
+    t =    55.54s             Find the "back" Button
+    t =    56.31s             Computed hit point {0, 0} after scrolling to visible
+    t =    56.31s             Failed: Failed to scroll to visible (by AX action) Button, {{inf, inf}, {0.0, 0.0}}, identifier: 'back', label: 'برگشت', error: Error kAXErrorCannotComplete performing AXAction kAXScrollToVisibleAction on element AX element pid: 34278, elementOrHash.elementID: 4480647616.99
+    t =    56.32s Requesting snapshot of accessibility hierarchy for app with pid 34278
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:256: error: -[RollCreditsUITests.RollCreditsUITests testBothLanguages] : Failed to failed to scroll to visible (by AX action) Button, {{inf, inf}, {0.0, 0.0}}, identifier: 'back', label: 'برگشت', error: Error kAXErrorCannotComplete performing AXAction kAXScrollToVisibleAction on element AX element pid: 34278, elementOrHash.elementID: 4480647616.99. (Underlying Error: Error kAXErrorCannotComplete performing AXAction kAXScrollToVisibleAction on element AX element pid: 34278, elementOrHash.elementID: 4480647616.99)
+    t =    71.23s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testBothLanguages]' failed (73.704 seconds).
+2026-12-25 20:30:31.452416+0000 RollCreditsUITests-Runner[33572:94025] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-25 20:30:31.454843+0000 RollCreditsUITests-Runner[33572:94232] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-25 20:30:38.168588+0000 RollCreditsUITests-Runner[35629:99989] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-25 20:30:40.495.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-25 20:30:40.496.
+Test Suite 'RollCreditsUITests' started at 2026-12-25 20:30:40.496.
+Test Case '-[RollCreditsUITests.RollCreditsUITests testDayOnTheJob]' started.
+    t =     0.03s Start Test at 2026-12-25 20:30:40.526
+    t =     0.12s Set Up
+    t =     0.14s Open com.rollcredits.game
+    t =     0.14s     Launch com.rollcredits.game
+2026-12-25 20:30:40.740 xcodebuild[29446:82678] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 20:30:40.740 xcodebuild[29446:82678] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[35629]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1096f8310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1097a0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     0.73s         Interface orientation changed to Landscape Right
+    t =     2.16s         Setting up automation session
+    t =     4.19s         Wait for com.rollcredits.game to idle
+    t =    10.42s Waiting 60.0s for "startShift" Any to exist
+    t =    11.48s     Checking `Expect predicate `existsNoRetry == 1` for object "startShift" Any`
+    t =    11.48s         Checking existence of `"startShift" Any`
+    t =    12.15s Tap "startShift" Any
+    t =    12.15s     Wait for com.rollcredits.game to idle
+    t =    12.19s     Find the "startShift" Any
+    t =    13.50s     Check for interrupting elements affecting "startShift" Button
+    t =    14.91s     Synthesize event
+    t =    15.32s     Wait for com.rollcredits.game to idle
+    t =    15.56s Waiting 20.0s for "call" Any to exist
+    t =    16.60s     Checking `Expect predicate `existsNoRetry == 1` for object "call" Any`
+    t =    16.61s         Checking existence of `"call" Any`
+    t =    17.23s Added attachment named 'A call'
+    t =    17.23s Waiting 20.0s for "choice.0" Any to exist
+    t =    18.28s     Checking `Expect predicate `existsNoRetry == 1` for object "choice.0" Any`
+    t =    18.29s         Checking existence of `"choice.0" Any`
+    t =    18.72s Tap "choice.0" Any
+    t =    18.72s     Wait for com.rollcredits.game to idle
+    t =    18.77s     Find the "choice.0" Any
+    t =    18.97s     Check for interrupting elements affecting "choice.0" Button
+    t =    19.04s     Synthesize event
+    t =    19.37s     Wait for com.rollcredits.game to idle
+    t =    19.38s Waiting 20.0s for "goOn" Any to exist
+    t =    20.44s     Checking `Expect predicate `existsNoRetry == 1` for object "goOn" Any`
+    t =    20.44s         Checking existence of `"goOn" Any`
+    t =    20.66s Tap "goOn" Any
+    t =    20.66s     Wait for com.rollcredits.game to idle
+    t =    20.68s     Find the "goOn" Any
+    t =    21.33s     Check for interrupting elements affecting "goOn" Button
+    t =    21.53s     Synthesize event
+    t =    21.91s     Wait for com.rollcredits.game to idle
+    t =    21.95s Waiting 20.0s for "option.1" Any to exist
