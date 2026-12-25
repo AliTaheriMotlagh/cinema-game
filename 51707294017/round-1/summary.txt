@@ -1,2 +1,3 @@
 1c8fdbc Clone one branch, and two rules learnt on Vision Pro [skip ci]
 PASS vision (170 s)
+play-vision on Apple Vision Pro, xrOS-26-5
