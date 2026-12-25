@@ -1,3 +1,9 @@
 c87cb7a The band waits for nobody [again ios] [skip ci]
 PASS ios (101 s)
 PASS mac (197 s)
+FAIL package (46 s)
+error: Packages/CinemaKit/Tests/WordingTests/CompletenessTests.swift:3:18 unable to resolve Swift module dependency to a compatible module: 'Wording'
+error: SwiftDriver WordingTests normal arm64 com.apple.xcode.tools.swift.compiler failed with a nonzero exit code. Command line:     cd Packages
+error: The file “WordingTests.swiftmodule” couldn’t be opened because there is no such file.
+error: Copy Packages/CinemaKit/.build/out/Products/Release/WordingTests.swiftmodule/arm64-apple-macos.swiftmodule Packages/CinemaKit/.build/out/Intermediates.noindex/CinemaKit.build/Release/WordingTests-p.build/Objects-normal/arm64/WordingTests.swiftmodule failed with a nonzero exit code. Command line:     cd Packages/CinemaKit
+error: Build failed

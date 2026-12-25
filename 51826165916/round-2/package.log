@@ -1,0 +1,37 @@
+Building for production...
+[Computing dependencies]
+[Pre-planning 1 / 676]
+[Planning deferred tasks]
+[74 / 283] StageEngineTests-product
+[138 / 283] CinemaKit_Wording
+[140 / 283]
+[142 / 284] StageShared
+[147 / 295]
+[149 / 295]
+[152 / 295]
+[153 / 295]
+[155 / 295] Wording
+[160 / 330]
+[165 / 330]
+[166 / 330]
+[168 / 330]
+[173 / 330]
+[174 / 330]
+[175 / 330]
+[179 / 330]
+[181 / 330]
+[184 / 330]
+[187 / 330]
+[188 / 330]
+[189 / 330]
+[190 / 330]
+[191 / 330] Wording
+[203 / 332]
+[203 / 332] FilmScience
+error: /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Tests/WordingTests/CompletenessTests.swift:3:18 unable to resolve Swift module dependency to a compatible module: 'Wording'
+error: SwiftDriver WordingTests normal arm64 com.apple.xcode.tools.swift.compiler failed with a nonzero exit code. Command line:     cd /Users/runner/work/cinema-game/cinema-game/Packages
+    builtin-SwiftDriver -- /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name WordingTests -O -whole-module-optimization @/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/out/Intermediates.noindex/CinemaKit.build/Release/WordingTests-p.build/Objects-normal/arm64/WordingTests.SwiftFileList -DSWIFT_PACKAGE -DXcode -plugin-path /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.1.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos14.0 -g -module-cache-path /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 6 -I /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/out/Products/Release -Isystem /Applications/Xcode_27.1.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/out/Products/Release/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/out/Products/Release -F /Applications/Xcode_27.1.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a34621a33692987793de5955334bf0a0a8.sdkstatcache -output-file-map /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/out/Intermediates.noindex/CinemaKit.build/Release/WordingTests-p.build/Objects-normal/arm64/WordingTests-OutputFileMap.json -save-temps -color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/out/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/out/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/out/Intermediates.noindex/CinemaKit.build/Release/WordingTests-p.build/Objects-normal/arm64/WordingTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/out/Intermediates.noindex/CinemaKit.build/Release/WordingTests-p.build/Objects-normal/arm64/WordingTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name cinemakit -emit-const-values -const-gather-protocols-list /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/out/Intermediates.noindex/CinemaKit.build/Release/WordingTests-p.build/Objects-normal/arm64/WordingTests_const_extract_protocols.json -Xcc -I/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/out/Products/Release/include -Xcc -I/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/out/Intermediates.noindex/CinemaKit.build/Release/WordingTests-p.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/out/Intermediates.noindex/CinemaKit.build/Release/WordingTests-p.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/out/Intermediates.noindex/CinemaKit.build/Release/WordingTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -working-directory /Users/runner/work/cinema-game/cinema-game/Packages -no-emit-module-separately-wmo
+error: The file “WordingTests.swiftmodule” couldn’t be opened because there is no such file.
+error: Copy /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/out/Products/Release/WordingTests.swiftmodule/arm64-apple-macos.swiftmodule /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/out/Intermediates.noindex/CinemaKit.build/Release/WordingTests-p.build/Objects-normal/arm64/WordingTests.swiftmodule failed with a nonzero exit code. Command line:     cd /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/out/Intermediates.noindex/CinemaKit.build/Release/WordingTests-p.build/Objects-normal/arm64/WordingTests.swiftmodule /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/out/Products/Release/WordingTests.swiftmodule/arm64-apple-macos.swiftmodule
+error: Build failed
