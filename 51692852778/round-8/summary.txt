@@ -2,3 +2,5 @@
 PASS package (26 s)
 ◇ Test run started.
 ✔ Test run with 124 tests in 31 suites passed after 18.495 seconds.
+swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
+PASS lint (1 s)
