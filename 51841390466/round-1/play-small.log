@@ -302,3 +302,327 @@ objc[35629]: Class UIAccessibilityLoaderWebShared is implemented in both /Librar
     t =    21.53s     Synthesize event
     t =    21.91s     Wait for com.rollcredits.game to idle
     t =    21.95s Waiting 20.0s for "option.1" Any to exist
+    t =    22.97s     Checking `Expect predicate `existsNoRetry == 1` for object "option.1" Any`
+    t =    22.97s         Checking existence of `"option.1" Any`
+    t =    23.07s Tap "option.1" Any
+    t =    23.07s     Wait for com.rollcredits.game to idle
+    t =    23.08s     Find the "option.1" Any
+    t =    23.14s     Check for interrupting elements affecting "option.1" Button
+    t =    23.20s     Synthesize event
+    t =    23.51s     Wait for com.rollcredits.game to idle
+    t =    23.52s Waiting 20.0s for "advance" Any to exist
+    t =    24.57s     Checking `Expect predicate `existsNoRetry == 1` for object "advance" Any`
+    t =    24.57s         Checking existence of `"advance" Any`
+    t =    24.68s Tap "advance" Any
+    t =    24.69s     Wait for com.rollcredits.game to idle
+    t =    24.69s     Find the "advance" Any
+    t =    24.77s     Check for interrupting elements affecting "advance" Button
+    t =    24.85s     Synthesize event
+    t =    25.16s     Wait for com.rollcredits.game to idle
+    t =    25.16s Waiting 20.0s for "option.0" Any to exist
+    t =    26.21s     Checking `Expect predicate `existsNoRetry == 1` for object "option.0" Any`
+    t =    26.21s         Checking existence of `"option.0" Any`
+    t =    26.24s Tap "option.0" Any
+    t =    26.24s     Wait for com.rollcredits.game to idle
+    t =    26.24s     Find the "option.0" Any
+    t =    26.28s     Check for interrupting elements affecting "option.0" Button
+    t =    26.33s     Synthesize event
+    t =    26.63s     Wait for com.rollcredits.game to idle
+    t =    26.64s Waiting 20.0s for "advance" Any to exist
+    t =    27.69s     Checking `Expect predicate `existsNoRetry == 1` for object "advance" Any`
+    t =    27.69s         Checking existence of `"advance" Any`
+    t =    27.75s Tap "advance" Any
+    t =    27.75s     Wait for com.rollcredits.game to idle
+    t =    27.75s     Find the "advance" Any
+    t =    27.80s     Check for interrupting elements affecting "advance" Button
+    t =    27.85s     Synthesize event
+    t =    28.16s     Wait for com.rollcredits.game to idle
+    t =    28.16s Waiting 20.0s for "goOn" Any to exist
+    t =    29.23s     Checking `Expect predicate `existsNoRetry == 1` for object "goOn" Any`
+    t =    29.23s         Checking existence of `"goOn" Any`
+    t =    29.36s Tap "goOn" Any
+    t =    29.36s     Wait for com.rollcredits.game to idle
+    t =    29.37s     Find the "goOn" Any
+    t =    29.48s     Check for interrupting elements affecting "goOn" Button
+    t =    29.53s     Synthesize event
+    t =    29.85s     Wait for com.rollcredits.game to idle
+    t =    30.20s Waiting 20.0s for "call" Any to exist
+    t =    31.30s     Checking `Expect predicate `existsNoRetry == 1` for object "call" Any`
+    t =    31.30s         Checking existence of `"call" Any`
+    t =    31.88s Added attachment named 'A call'
+    t =    31.88s Waiting 20.0s for "choice.0" Any to exist
+    t =    32.90s     Checking `Expect predicate `existsNoRetry == 1` for object "choice.0" Any`
+    t =    32.90s         Checking existence of `"choice.0" Any`
+    t =    33.24s Tap "choice.0" Any
+    t =    33.24s     Wait for com.rollcredits.game to idle
+    t =    33.24s     Find the "choice.0" Any
+    t =    33.43s     Check for interrupting elements affecting "choice.0" Button
+    t =    33.60s     Synthesize event
+    t =    33.92s     Wait for com.rollcredits.game to idle
+    t =    33.95s Waiting 20.0s for "goOn" Any to exist
+    t =    34.99s     Checking `Expect predicate `existsNoRetry == 1` for object "goOn" Any`
+    t =    34.99s         Checking existence of `"goOn" Any`
+    t =    35.29s Tap "goOn" Any
+    t =    35.29s     Wait for com.rollcredits.game to idle
+    t =    35.30s     Find the "goOn" Any
+    t =    35.52s     Check for interrupting elements affecting "goOn" Button
+    t =    35.84s     Synthesize event
+    t =    36.17s     Wait for com.rollcredits.game to idle
+    t =    36.18s Waiting 20.0s for "call" Any to exist
+    t =    37.24s     Checking `Expect predicate `existsNoRetry == 1` for object "call" Any`
+    t =    37.24s         Checking existence of `"call" Any`
+    t =    37.79s Added attachment named 'A call'
+    t =    37.80s Waiting 20.0s for "choice.0" Any to exist
+    t =    38.85s     Checking `Expect predicate `existsNoRetry == 1` for object "choice.0" Any`
+    t =    38.85s         Checking existence of `"choice.0" Any`
+    t =    39.24s Tap "choice.0" Any
+    t =    39.24s     Wait for com.rollcredits.game to idle
+    t =    39.25s     Find the "choice.0" Any
+    t =    39.53s     Check for interrupting elements affecting "choice.0" Button
+    t =    39.77s     Synthesize event
+    t =    40.17s     Wait for com.rollcredits.game to idle
+    t =    40.19s Waiting 20.0s for "goOn" Any to exist
+    t =    41.25s     Checking `Expect predicate `existsNoRetry == 1` for object "goOn" Any`
+    t =    41.25s         Checking existence of `"goOn" Any`
+    t =    41.72s Tap "goOn" Any
+    t =    41.72s     Wait for com.rollcredits.game to idle
+    t =    41.73s     Find the "goOn" Any
+    t =    42.03s     Check for interrupting elements affecting "goOn" Button
+    t =    42.24s     Synthesize event
+    t =    42.59s     Wait for com.rollcredits.game to idle
+    t =    42.59s Waiting 20.0s for "wrap" Any to exist
+    t =    43.65s     Checking `Expect predicate `existsNoRetry == 1` for object "wrap" Any`
+    t =    43.65s         Checking existence of `"wrap" Any`
+    t =    43.87s Find the "shiftScore" Any
+    t =    44.38s Added attachment named 'The wrap'
+    t =    44.38s Waiting 20.0s for "leave" Any to exist
+    t =    45.43s     Checking `Expect predicate `existsNoRetry == 1` for object "leave" Any`
+    t =    45.44s         Checking existence of `"leave" Any`
+    t =    45.88s Tap "leave" Any
+    t =    45.88s     Wait for com.rollcredits.game to idle
+    t =    45.89s     Find the "leave" Any
+    t =    46.05s     Check for interrupting elements affecting "leave" Button
+    t =    46.17s     Synthesize event
+    t =    46.51s     Wait for com.rollcredits.game to idle
+    t =    46.52s Waiting 10.0s for "shift.writer" Any to exist
+    t =    47.55s     Checking `Expect predicate `existsNoRetry == 1` for object "shift.writer" Any`
+    t =    47.56s         Checking existence of `"shift.writer" Any`
+    t =    47.62s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testDayOnTheJob]' passed (48.153 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryStationFitsBothWays]' started.
+    t =     0.00s Start Test at 2026-12-25 20:31:28.683
+    t =     0.10s Set Up
+    t =     0.10s Open com.rollcredits.game
+    t =     0.10s     Launch com.rollcredits.game
+    t =     0.10s         Terminate com.rollcredits.game:35860
+    t =     0.80s             Interface orientation changed to Portrait
+2026-12-25 20:31:30.089 xcodebuild[29446:82678] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 20:31:30.164 xcodebuild[29446:82678] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.91s         Interface orientation changed to Landscape Right
+    t =     2.61s         Setting up automation session
+    t =     4.86s         Wait for com.rollcredits.game to idle
+    t =    14.30s Waiting 30.0s for "back" Any to exist
+    t =    15.33s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    15.38s         Checking existence of `"back" Any`
+    t =    16.24s Setting device orientation to Landscape Right
+    t =    16.27s     Device orientation changed to Landscape Right
+    t =    16.40s     Interface orientation changed to Landscape Left
+    t =    16.52s     Wait for com.rollcredits.game to idle
+    t =    18.66s Find the Window (First Match)
+    t =    18.77s Waiting 10.0s for "back" Any to exist
+    t =    19.82s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    19.82s         Checking existence of `"back" Any`
+    t =    19.90s Find the "back" Any
+    t =    20.00s Waiting 10.0s for "steps" Any to exist
+    t =    21.01s     Checking `Expect predicate `existsNoRetry == 1` for object "steps" Any`
+    t =    21.01s         Checking existence of `"steps" Any`
+    t =    21.13s Find the "steps" Any
+    t =    21.24s Waiting 10.0s for "stick" Any to exist
+    t =    22.28s     Checking `Expect predicate `existsNoRetry == 1` for object "stick" Any`
+    t =    22.29s         Checking existence of `"stick" Any`
+    t =    22.44s Find the "stick" Any
+    t =    22.55s Waiting 10.0s for "tool.lens" Any to exist
+    t =    23.58s     Checking `Expect predicate `existsNoRetry == 1` for object "tool.lens" Any`
+    t =    23.58s         Checking existence of `"tool.lens" Any`
+    t =    23.75s Find the "tool.lens" Any
+    t =    23.93s Waiting 10.0s for "dial.Focal length" Any to exist
+    t =    24.98s     Checking `Expect predicate `existsNoRetry == 1` for object "dial.Focal length" Any`
+    t =    24.98s         Checking existence of `"dial.Focal length" Any`
+    t =    25.19s Find the "dial.Focal length" Any
+    t =    25.32s Waiting 10.0s for "showMe" Any to exist
+    t =    26.37s     Checking `Expect predicate `existsNoRetry == 1` for object "showMe" Any`
+    t =    26.38s         Checking existence of `"showMe" Any`
+    t =    26.48s Find the "showMe" Any
+    t =    26.55s Waiting 10.0s for "take" Any to exist
+    t =    27.62s     Checking `Expect predicate `existsNoRetry == 1` for object "take" Any`
+    t =    27.62s         Checking existence of `"take" Any`
+    t =    27.75s Find the "take" Any
+    t =    28.23s Added attachment named 'op.closeup lying'
+    t =    28.23s Setting device orientation to Landscape Left
+    t =    28.24s     Device orientation changed to Landscape Left
+    t =    28.34s     Interface orientation changed to Landscape Right
+    t =    28.35s     Wait for com.rollcredits.game to idle
+    t =    30.36s Find the Window (First Match)
+    t =    30.41s Waiting 10.0s for "back" Any to exist
+    t =    31.45s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    31.45s         Checking existence of `"back" Any`
+    t =    31.63s Find the "back" Any
+    t =    31.75s Waiting 10.0s for "steps" Any to exist
+    t =    32.79s     Checking `Expect predicate `existsNoRetry == 1` for object "steps" Any`
+    t =    32.79s         Checking existence of `"steps" Any`
+    t =    32.95s Find the "steps" Any
+    t =    33.08s Waiting 10.0s for "stick" Any to exist
+    t =    34.10s     Checking `Expect predicate `existsNoRetry == 1` for object "stick" Any`
+    t =    34.10s         Checking existence of `"stick" Any`
+    t =    34.48s Find the "stick" Any
+    t =    34.57s Waiting 10.0s for "tool.lens" Any to exist
+    t =    35.62s     Checking `Expect predicate `existsNoRetry == 1` for object "tool.lens" Any`
+    t =    35.62s         Checking existence of `"tool.lens" Any`
+    t =    35.79s Find the "tool.lens" Any
+    t =    35.92s Waiting 10.0s for "dial.Focal length" Any to exist
+    t =    36.97s     Checking `Expect predicate `existsNoRetry == 1` for object "dial.Focal length" Any`
+    t =    36.97s         Checking existence of `"dial.Focal length" Any`
+    t =    37.25s Find the "dial.Focal length" Any
+    t =    37.50s Waiting 10.0s for "showMe" Any to exist
+    t =    38.52s     Checking `Expect predicate `existsNoRetry == 1` for object "showMe" Any`
+    t =    38.52s         Checking existence of `"showMe" Any`
+    t =    38.95s Find the "showMe" Any
+    t =    39.09s Waiting 10.0s for "take" Any to exist
+    t =    40.14s     Checking `Expect predicate `existsNoRetry == 1` for object "take" Any`
+    t =    40.15s         Checking existence of `"take" Any`
+    t =    40.50s Find the "take" Any
+    t =    41.09s Added attachment named 'op.closeup lying'
+    t =    41.11s Open com.rollcredits.game
+    t =    41.11s     Launch com.rollcredits.game
+    t =    41.11s         Terminate com.rollcredits.game:37501
+    t =    41.54s             Interface orientation changed to Portrait
+2026-12-25 20:32:10.832 xcodebuild[29446:82678] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 20:32:10.833 xcodebuild[29446:82678] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    42.76s         Interface orientation changed to Landscape Right
+    t =    43.45s         Setting up automation session
+    t =    45.48s         Wait for com.rollcredits.game to idle
+    t =    48.54s Waiting 30.0s for "back" Any to exist
+    t =    49.61s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    49.61s         Checking existence of `"back" Any`
+    t =    49.98s Setting device orientation to Landscape Right
+    t =    50.00s     Device orientation changed to Landscape Right
+    t =    50.11s     Interface orientation changed to Landscape Left
+    t =    50.17s     Wait for com.rollcredits.game to idle
+    t =    52.23s Find the Window (First Match)
+    t =    52.43s Waiting 10.0s for "back" Any to exist
+    t =    53.46s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    53.47s         Checking existence of `"back" Any`
+    t =    53.71s Find the "back" Any
+    t =    53.83s Waiting 10.0s for "plan" Any to exist
+    t =    54.87s     Checking `Expect predicate `existsNoRetry == 1` for object "plan" Any`
+    t =    54.87s         Checking existence of `"plan" Any`
+    t =    55.11s Find the "plan" Any
+    t =    55.38s Waiting 10.0s for "showMe" Any to exist
+    t =    56.43s     Checking `Expect predicate `existsNoRetry == 1` for object "showMe" Any`
+    t =    56.43s         Checking existence of `"showMe" Any`
+    t =    56.66s Find the "showMe" Any
+    t =    56.80s Waiting 10.0s for "take" Any to exist
+    t =    57.88s     Checking `Expect predicate `existsNoRetry == 1` for object "take" Any`
+    t =    57.88s         Checking existence of `"take" Any`
+    t =    58.08s Find the "take" Any
+    t =    58.70s Added attachment named 'gf.three lying'
+    t =    58.71s Setting device orientation to Landscape Left
+    t =    58.86s     Device orientation changed to Landscape Left
+    t =    58.92s     Interface orientation changed to Landscape Right
+    t =    58.96s     Wait for com.rollcredits.game to idle
+    t =    61.06s Find the Window (First Match)
+    t =    61.12s Waiting 10.0s for "back" Any to exist
+    t =    62.19s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    62.19s         Checking existence of `"back" Any`
+    t =    62.33s Find the "back" Any
+    t =    62.44s Waiting 10.0s for "plan" Any to exist
+    t =    63.45s     Checking `Expect predicate `existsNoRetry == 1` for object "plan" Any`
+    t =    63.45s         Checking existence of `"plan" Any`
+    t =    63.74s Find the "plan" Any
+    t =    63.96s Waiting 10.0s for "showMe" Any to exist
+    t =    64.99s     Checking `Expect predicate `existsNoRetry == 1` for object "showMe" Any`
+    t =    64.99s         Checking existence of `"showMe" Any`
+    t =    65.18s Find the "showMe" Any
+    t =    65.32s Waiting 10.0s for "take" Any to exist
+    t =    66.36s     Checking `Expect predicate `existsNoRetry == 1` for object "take" Any`
+    t =    66.36s         Checking existence of `"take" Any`
+    t =    66.58s Find the "take" Any
+    t =    67.10s Added attachment named 'gf.three lying'
+    t =    67.10s Open com.rollcredits.game
+    t =    67.10s     Launch com.rollcredits.game
+    t =    67.10s         Terminate com.rollcredits.game:38689
+    t =    67.63s             Interface orientation changed to Portrait
+2026-12-25 20:32:36.861 xcodebuild[29446:82678] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 20:32:36.862 xcodebuild[29446:82678] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    68.55s         Interface orientation changed to Landscape Right
+    t =    69.12s         Setting up automation session
+    t =    72.56s         Wait for com.rollcredits.game to idle
+    t =    79.17s Waiting 30.0s for "back" Any to exist
+    t =    80.22s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    80.22s         Checking existence of `"back" Any`
+    t =    80.43s Setting device orientation to Landscape Right
+    t =    80.46s     Device orientation changed to Landscape Right
+    t =    80.50s     Interface orientation changed to Landscape Left
+    t =    80.52s     Wait for com.rollcredits.game to idle
+    t =    82.54s Find the Window (First Match)
+    t =    82.56s Waiting 10.0s for "back" Any to exist
+    t =    83.57s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    83.57s         Checking existence of `"back" Any`
+    t =    83.62s Find the "back" Any
+    t =    83.67s Waiting 10.0s for "print" Any to exist
+    t =    84.70s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    84.70s         Checking existence of `"print" Any`
+    t =    84.80s Find the "print" Any
+    t =    84.86s Waiting 10.0s for "reading.Voices" Any to exist
+    t =    85.91s     Checking `Expect predicate `existsNoRetry == 1` for object "reading.Voices" Any`
+    t =    85.91s         Checking existence of `"reading.Voices" Any`
+    t =    85.97s Find the "reading.Voices" Any
+    t =    86.04s Waiting 10.0s for "channel.voice" Any to exist
+    t =    87.09s     Checking `Expect predicate `existsNoRetry == 1` for object "channel.voice" Any`
+    t =    87.09s         Checking existence of `"channel.voice" Any`
+    t =    87.18s Find the "channel.voice" Any
+    t =    87.41s Added attachment named 'sd.mix lying'
+    t =    87.41s Setting device orientation to Landscape Left
+    t =    87.42s     Device orientation changed to Landscape Left
+    t =    87.54s     Interface orientation changed to Landscape Right
+    t =    87.54s     Wait for com.rollcredits.game to idle
+    t =    89.57s Find the Window (First Match)
+    t =    89.60s Waiting 10.0s for "back" Any to exist
+    t =    90.65s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    90.66s         Checking existence of `"back" Any`
+    t =    90.68s Find the "back" Any
+    t =    90.71s Waiting 10.0s for "print" Any to exist
+    t =    91.72s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    91.72s         Checking existence of `"print" Any`
+    t =    91.77s Find the "print" Any
+    t =    91.84s Waiting 10.0s for "reading.Voices" Any to exist
+    t =    92.89s     Checking `Expect predicate `existsNoRetry == 1` for object "reading.Voices" Any`
+    t =    92.89s         Checking existence of `"reading.Voices" Any`
+    t =    92.93s Find the "reading.Voices" Any
+    t =    93.01s Waiting 10.0s for "channel.voice" Any to exist
+    t =    94.05s     Checking `Expect predicate `existsNoRetry == 1` for object "channel.voice" Any`
+    t =    94.05s         Checking existence of `"channel.voice" Any`
+    t =    94.11s Find the "channel.voice" Any
+    t =    94.40s Added attachment named 'sd.mix lying'
+    t =    94.40s Open com.rollcredits.game
+    t =    94.41s     Launch com.rollcredits.game
+    t =    94.41s         Terminate com.rollcredits.game:39494
+    t =    94.78s             Interface orientation changed to Portrait
+2026-12-25 20:33:04.216 xcodebuild[29446:82678] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 20:33:04.216 xcodebuild[29446:82678] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    96.01s         Interface orientation changed to Landscape Right
+    t =    96.84s         Setting up automation session
+    t =    98.92s         Wait for com.rollcredits.game to idle
+    t =   100.96s Waiting 30.0s for "back" Any to exist
+    t =   101.98s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =   101.99s         Checking existence of `"back" Any`
+    t =   103.12s Setting device orientation to Landscape Right
+    t =   103.22s     Device orientation changed to Landscape Right
+    t =   103.28s     Interface orientation changed to Landscape Left
+    t =   103.37s     Wait for com.rollcredits.game to idle
+    t =   105.43s Find the Window (First Match)
+    t =   105.49s Waiting 10.0s for "back" Any to exist
+    t =   106.54s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =   106.54s         Checking existence of `"back" Any`
+    t =   106.92s Find the "back" Any
+    t =   107.12s Waiting 10.0s for "check" Any to exist
