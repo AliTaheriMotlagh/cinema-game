@@ -165,9 +165,9 @@ extension Game {
     }
 
     /// A shot of a scene at a scene time.
-    func still(_ work: SceneWork, shot: Shot, at time: Double, grade: Grade, width: Int, cut shape: Double? = nil) -> CGImage? {
+    func still(_ work: SceneWork, shot: Shot, at time: Double, grade: Grade, width: Int, samples: Int = 1, cut shape: Double? = nil) -> CGImage? {
         var setup = Setup(state: work.state, grade: grade)
         setup.camera = shot.take.camera(at: time)
-        return stage.photograph(setup, performance: work.performance, time: time, width: width, cut: shape)
+        return stage.photograph(setup, performance: work.performance, time: time, width: width, samples: samples, cut: shape)
     }
 }

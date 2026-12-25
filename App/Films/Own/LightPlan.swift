@@ -18,7 +18,7 @@ struct LightPlan: View {
     private var paper: Color { isPrinted ? .white : Color(red: 0.07, green: 0.13, blue: 0.22) }
 
     var body: some View {
-        Canvas { context, size in draw(context, size) }.background(paper, in: .rect(cornerRadius: px(4))).keepsItsSides()
+        Canvas { context, size in draw(context, size) }.clipped().background(paper, in: .rect(cornerRadius: px(4))).keepsItsSides()
             .accessibilityElement().accessibilityLabel(say("Lighting plan of the scene"))
     }
 
@@ -47,7 +47,7 @@ struct LightPlan: View {
             let p = point(lamp.position.x, lamp.position.z), d = lamp.direction, end = CGPoint(x: p.x + CGFloat(d.x) * metre * 0.8, y: p.y + CGFloat(d.z) * metre * 0.8), colour = isPrinted ? Color(red: 0.75, green: 0.42, blue: 0) : Theme.lamp
             context.stroke(Path { $0.move(to: p); $0.addLine(to: end) }, with: .color(colour), style: StrokeStyle(lineWidth: px(1.5), dash: [px(4), px(3)]))
             context.fill(Path(ellipseIn: CGRect(x: p.x - px(6), y: p.y - px(6), width: px(12), height: px(12))), with: .color(colour))
-            context.draw(Text(lamp.name.said).font(.label(11)).foregroundStyle(colour), at: CGPoint(x: p.x, y: p.y - px(13)))
+            context.draw(Text(lamp.name.said).font(.label(11)).foregroundStyle(colour), at: CGPoint(x: p.x - CGFloat(d.x) * px(24), y: p.y - CGFloat(d.z) * px(14)))
         }
         for actor in work.state.actors {
             let p = point(actor.position.x, actor.position.z), nose = CGPoint(x: p.x + CGFloat(sin(actor.facing)) * px(13), y: p.y + CGFloat(cos(actor.facing)) * px(13))

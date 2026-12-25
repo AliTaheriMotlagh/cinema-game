@@ -76,6 +76,8 @@ struct LocationTests {
     @Test func `A window is a hole of the size that was measured`() throws {
         var place = Location.room(named: "Flat")
         place.pieces = []
+        // As seen from inside: behind the corners the walls run on a little.
+        let room = (low: SIMD3(-place.width / 2, 0, -place.depth / 2), high: SIMD3(place.width / 2, place.height, place.depth / 2))
         func area(_ m: SetManifest, _ data: Data) -> Float {
             var sum: Float = 0
             for part in m.instances where part.item == "walls" {
@@ -84,7 +86,11 @@ struct LocationTests {
                     let k = data.withUnsafeBytes { $0.loadUnaligned(fromByteOffset: m.vertexCount * 28 + (mesh.indexStart + i) * 4, as: UInt32.self) }, at = (mesh.vertexStart + Int(k)) * 28
                     return data.withUnsafeBytes { SIMD3($0.loadUnaligned(fromByteOffset: at, as: Float.self), $0.loadUnaligned(fromByteOffset: at + 4, as: Float.self), $0.loadUnaligned(fromByteOffset: at + 8, as: Float.self)) }
                 }
-                for t in 0 ..< mesh.indexCount / 3 { sum += simd_length(simd_cross(corner(t * 3 + 1) - corner(t * 3), corner(t * 3 + 2) - corner(t * 3))) / 2 }
+                for face in 0 ..< mesh.indexCount / 6 {
+                    let corners = (0 ..< 6).map { simd_clamp(corner(face * 6 + $0), room.low, room.high) }, size = corners.reduce(corners[0], simd_max) - corners.reduce(corners[0], simd_min)
+                    let sides = [size.x, size.y, size.z].sorted()
+                    sum += sides[1] * sides[2]
+                }
             }
             return sum
         }
@@ -94,6 +100,9 @@ struct LocationTests {
         let without = try SetBuilder.build(place, store: Self.store)
         #expect(abs(area(without.manifest, without.data) - 2 * (place.width + place.depth) * place.height) < 0.01)
         #expect(abs(area(without.manifest, without.data) - area(with.manifest, with.data) - hole) < 0.01)
+        // No sun through the corners: walls and ceiling cover each other's edges.
+        let walls = without.manifest.meshes.filter { mesh in without.manifest.instances.contains { $0.item == "walls" && without.manifest.meshes[$0.mesh].indexStart == mesh.indexStart } }
+        #expect(walls.allSatisfy { $0.high.y > place.height + 0.1 && max($0.high.x - $0.low.x - place.width, $0.high.z - $0.low.z - place.depth) > 0.2 })
     }
 
     @Test func `Walls look into the room`() {

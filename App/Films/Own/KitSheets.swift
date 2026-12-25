@@ -45,7 +45,7 @@ struct KitSheet: View {
         .frame(maxWidth: px(640), alignment: .leading).frame(maxWidth: .infinity, alignment: .leading).accessibilityIdentifier("kitSheet")
     }
 
-    @ViewBuilder private func firstDay(_ kit: Kit) -> some View {
+    private func firstDay(_ kit: Kit) -> some View {
         #if os(tvOS)
         Measure(title: "First day, from today", value: Binding(get: { Float(Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: .now), to: kit.firstDay ?? .now).day ?? 0) }, set: { value in
             desk.change(game) { $0.firstDay = Calendar.current.date(byAdding: .day, value: Int(value), to: Calendar.current.startOfDay(for: .now)) }

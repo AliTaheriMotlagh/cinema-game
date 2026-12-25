@@ -62,10 +62,11 @@ import Testing
         let bench = try StageBench(quality: .fine)
         for lesson in Curriculum.all {
             guard case let .stage(stage) = lesson.activity else { continue }
-            let before = try bench.rehearse(stage, solved: false, width: 480)
-            #expect(!before.isWon, "\(lesson.id) is already won")
-            let after = try bench.rehearse(stage, solved: true, width: 480)
-            #expect(after.isWon, "\(lesson.id): \(after.results.filter { !$0.result.isMet }.map { "\($0.goal.label) reads \($0.result.reading)" })")
+            // Only verdicts go into the log. A whole rehearsal holds a picture, dot by dot.
+            let isBefore = try bench.rehearse(stage, solved: false, width: 480).isWon
+            #expect(!isBefore, "\(lesson.id) is already won")
+            let after = try bench.rehearse(stage, solved: true, width: 480), isAfter = after.isWon
+            #expect(isAfter, "\(lesson.id): \(after.results.filter { !$0.result.isMet }.map { "\($0.goal.label) reads \($0.result.reading)" })")
             #expect(Scoring.stage(after.results.map(\.result)) == 100)
             #expect(after.reading.gearInShot.isEmpty, "\(lesson.id): the answer shows \(after.reading.gearInShot)")
         }
@@ -77,10 +78,11 @@ import Testing
         for shift in Shift.all {
             for case let .work(work) in shift.beats where !work.mishaps.isEmpty {
                 guard let task = work.task, case let .stage(stage) = task.activity else { Issue.record("\(shift.role) has no set"); continue }
-                let found = try bench.rehearse(stage, solved: false, width: 480)
-                #expect(!found.isWon, "\(shift.role): nothing is wrong with \(work.lesson) after \(work.mishaps)")
-                let mended = try bench.rehearse(stage, solved: true, width: 480)
-                #expect(mended.isWon, "\(shift.role), \(work.lesson): \(mended.results.filter { !$0.result.isMet }.map { "\($0.goal.label) reads \($0.result.reading)" })")
+                // Only the verdict goes into the log. A whole rehearsal holds a picture, dot by dot.
+                let isFound = try bench.rehearse(stage, solved: false, width: 480).isWon
+                #expect(!isFound, "\(shift.role): nothing is wrong with \(work.lesson) after \(work.mishaps)")
+                let mended = try bench.rehearse(stage, solved: true, width: 480), isMended = mended.isWon
+                #expect(isMended, "\(shift.role), \(work.lesson): \(mended.results.filter { !$0.result.isMet }.map { "\($0.goal.label) reads \($0.result.reading)" })")
             }
         }
     }

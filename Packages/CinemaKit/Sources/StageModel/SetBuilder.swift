@@ -72,11 +72,6 @@ public struct SetBuilder {
         return try builder.build()
     }
 
-    private init(place: Location, store: @escaping Store) {
-        self.place = place
-        self.store = store
-    }
-
     private mutating func build() throws -> BuiltSet {
         try putUpWalls()
         try cutOpenings()
@@ -157,21 +152,26 @@ public struct SetBuilder {
         return (material, tile)
     }
 
+    /// How far a wall runs on behind its neighbour, in metres.
+    private static let seal: Float = 0.25
+
     private mutating func putUpWalls() throws {
         let (floor, floorTile) = try ground(), (surface, tile) = try wall()
         if place.isOutside {
             let far: Float = 70
             quads(floor, [[SIMD3(-far, 0, far), SIMD3(far, 0, far), SIMD3(far, 0, -far), SIMD3(-far, 0, -far)]], item: "ground", tile: floorTile)
         } else {
-            let x = place.width / 2, z = place.depth / 2, h = place.height
+            let x = place.width / 2, z = place.depth / 2, h = place.height, s = Self.seal, front = place.opensUp ? z : z + s
             quads(floor, [[SIMD3(-x, 0, z), SIMD3(x, 0, z), SIMD3(x, 0, -z), SIMD3(-x, 0, -z)]], item: "floor", tile: floorTile)
-            quads(Self.plain("ceiling", [0.8, 0.79, 0.76], 0.95), [[SIMD3(-x, h, -z), SIMD3(x, h, -z), SIMD3(x, h, z), SIMD3(-x, h, z)]], item: "ceiling", tile: 2)
+            quads(Self.plain("ceiling", [0.8, 0.79, 0.76], 0.95), [[SIMD3(-x - s, h, -z - s), SIMD3(x + s, h, -z - s), SIMD3(x + s, h, front), SIMD3(-x - s, h, front)]], item: "ceiling", tile: 2)
         }
         for wall in Location.Wall.allCases where place.standing.contains(wall) {
             let frame = place.frame(of: wall), half = place.length(of: wall) / 2, holes = place.openings.filter { $0.wall == wall }
+            // Inside, walls and ceiling run on behind each other, or the sun would draw a bright line along every corner.
+            func end(_ side: Float) -> Float { place.isOutside || place.opensUp && frame.point(side * half, 0, 0).z > place.depth / 2 - 0.01 ? side * half : side * (half + Self.seal) }
             // The wall is cut along every edge of every hole, and what lies in a hole is left out.
-            let across = ([-half, half] + holes.flatMap { [$0.offset - $0.width / 2, $0.offset + $0.width / 2] }).sorted()
-            let up = ([0, place.height] + holes.flatMap { [$0.sill, $0.sill + $0.height] }).sorted()
+            let across = ([end(-1), end(1)] + holes.flatMap { [$0.offset - $0.width / 2, $0.offset + $0.width / 2] }).sorted()
+            let up = ([0, place.isOutside ? place.height : place.height + Self.seal] + holes.flatMap { [$0.sill, $0.sill + $0.height] }).sorted()
             var faces: [[SIMD3<Float>]] = []
             for (a, b) in zip(across, across.dropFirst()) where b - a > 0.001 {
                 for (c, d) in zip(up, up.dropFirst()) where d - c > 0.001 {

@@ -264,8 +264,9 @@ public enum AutoCrew {
         public var name: String { rawValue.capitalized }
     }
 
-    /// Key, fill and back light for two people, chosen by mood and set to the camera's stop.
-    public static func light(_ state: inout StageState, people: People, manifest: SetManifest, mood: Mood, isDaylit: Bool = false) {
+    /// Key, fill and back light for two people, chosen by mood and set to the camera's stop. A film that will be shot outside
+    /// this game is `isFrugal`: every lamp has to be rented and carried.
+    public static func light(_ state: inout StageState, people: People, manifest: SetManifest, mood: Mood, isDaylit: Bool = false, isFrugal: Bool = false) {
         guard let a = people["a"] ?? people.values.first else { return }
         let camera = state.camera
         let ratio: Double = switch mood {
@@ -280,10 +281,9 @@ public enum AutoCrew {
         let middle = people["b"].map { (a.eyes + $0.eyes) / 2 } ?? a.eyes
         let toRoom = (manifest.low + manifest.high) / 2 - middle
         let front = people["b"].map { across(a, $0) * side(a, $0, manifest) } ?? simd_normalize(SIMD3(toRoom.x, 0, toRoom.z + 0.6))
-        // On the studio's sets the truck is full. Somebody's flat has a fuse and a staircase, so there the smallest lamp that is enough comes along.
-        let isMeasured = manifest.id.isMeasuredSet
+        // On a stage the truck is full. For somebody's flat with a fuse and a staircase, the smallest lamp that is enough comes along.
         func smallest(_ fixtures: [String], or usual: String, _ lamp: (String) -> FilmLight) -> FilmLight {
-            guard isMeasured else { return lamp(usual) }
+            guard isFrugal else { return lamp(usual) }
             let tried = fixtures.map(lamp)
             return tried.first { $0.dimmer < 0.98 } ?? tried[tried.count - 1]
         }

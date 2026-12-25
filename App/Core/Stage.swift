@@ -354,7 +354,7 @@ final class Stage {
     }
 
     /// A finished picture of a setup, off screen.
-    func photograph(_ setup: Setup, frame prepare: (@Sendable (inout Setup, People) -> Void)? = nil, emotion: Emotion = .neutral, performance: Performance? = nil, time: Double = 2, width: Int = 640, cut shape: Double? = nil) -> CGImage? {
+    func photograph(_ setup: Setup, frame prepare: (@Sendable (inout Setup, People) -> Void)? = nil, emotion: Emotion = .neutral, performance: Performance? = nil, time: Double = 2, width: Int = 640, samples: Int = 1, cut shape: Double? = nil) -> CGImage? {
         guard let troupe = try? company.troupe(setup.state.actors.map(\.cast)) else { return nil }
         var setup = setup
         let play = performance ?? .waiting(setup.state.actors, isFemale: { CastMember.named($0).isFemale }, emotion: emotion)
@@ -369,7 +369,7 @@ final class Stage {
         frame.hidesGear = true
         frame.meters = StageReading.meterRequests(people)
         defer { isCut = true }
-        guard let picture = try? renderer.still(frame, width: width, height: Int((Double(width) / setup.camera.aspect.rawValue / 2).rounded()) * 2) else { return nil }
+        guard let picture = try? renderer.still(frame, width: width, height: Int((Double(width) / setup.camera.aspect.rawValue / 2).rounded()) * 2, samples: samples) else { return nil }
         guard let shape else { return picture }
         // Whoever the focus puller holds is who the picture is about.
         let geometry = CameraGeometry(setup.camera), focus = setup.camera.focusDistance

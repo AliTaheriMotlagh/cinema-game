@@ -109,7 +109,7 @@ struct ProductionBook {
         var body: some View {
             VStack(alignment: .leading, spacing: 0) {
                 content.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                HStack { Text(title); Spacer(); Text(say("\(number) of \(count)")) }.font(.card(.script, 9)).foregroundStyle(.gray)
+                HStack { Text(title); Spacer(); Text(say("\(number) of \(count)")) }.font(.card(.script, 9)).foregroundStyle(Color(white: 0.4))
             }
             .padding(EdgeInsets(top: 46, leading: 48, bottom: 30, trailing: 48)).foregroundStyle(.black).background(.white)
         }
@@ -137,15 +137,15 @@ struct ProductionBook {
         }
     }
 
-    private func fact(_ value: String, _ name: String) -> some View { VStack(alignment: .leading, spacing: 0) { Text(value).font(.card(.gear, 26)); Text(name.said).font(.card(.label, 11)).foregroundStyle(.gray) } }
+    private func fact(_ value: String, _ name: String) -> some View { VStack(alignment: .leading, spacing: 0) { Text(value).font(.card(.gear, 26)); Text(name.said).font(.card(.label, 11)).foregroundStyle(Color(white: 0.4)) } }
 
     private func warnings(_ part: [ProductionPlan.Warning]) -> some View {
         VStack(alignment: .leading, spacing: 11) {
             heading(say("What will not work by itself"))
             ForEach(part) { warning in
                 HStack(alignment: .top, spacing: 9) {
-                    Image(systemName: warning.weight.symbol).font(.system(size: 12)).foregroundStyle(warning.weight == .mind ? .gray : .red).frame(width: 16)
-                    VStack(alignment: .leading, spacing: 2) { Text(warning.title.said).font(.card(.label, 13)); Text(warning.advice.said).font(.card(.script, 11)).foregroundStyle(Color(white: 0.3)) }.fixedSize(horizontal: false, vertical: true)
+                    Image(systemName: warning.weight.symbol).font(.system(size: 12)).foregroundStyle(warning.weight == .mind ? Color(white: 0.4) : .red).frame(width: 16)
+                    VStack(alignment: .leading, spacing: 2) { Text(warning.title.said).font(.card(.label, 13)); Text(warning.advice.said).font(.card(.script, 11)).foregroundStyle(Color(white: 0.2)) }.fixedSize(horizontal: false, vertical: true)
                 }
             }
         }
@@ -158,7 +158,7 @@ struct ProductionBook {
             Text(say("\(scene.index + 1). \(scene.heading)")).font(.card(.scriptBold, 14))
             if isFirst {
                 if !page.action.isEmpty { Text(page.action.said).font(.card(.script, 12)).fixedSize(horizontal: false, vertical: true) }
-                if let aim = page.aim, !aim.isEmpty { Text(say("What has changed when it is over: \(aim)")).font(.card(.script, 11)).foregroundStyle(.gray).fixedSize(horizontal: false, vertical: true) }
+                if let aim = page.aim, !aim.isEmpty { Text(say("What has changed when it is over: \(aim)")).font(.card(.script, 11)).foregroundStyle(Color(white: 0.4)).fixedSize(horizontal: false, vertical: true) }
             }
             ForEach(Array(beats.enumerated()), id: \.offset) { _, beat in
                 switch beat.kind {
@@ -180,7 +180,7 @@ struct ProductionBook {
                     VStack(alignment: .leading, spacing: 4) {
                         if let picture = stills[setup.id] { Image(decorative: picture, scale: 1).resizable().scaledToFit() }
                         HStack(alignment: .firstTextBaseline) { Text(setup.number).font(.card(.gear, 18)); Text(setup.title).font(.card(.label, 12)); Spacer(minLength: 0); Text(say("\(setup.minutes) min")).font(.card(.gear, 12)) }
-                        Text(setup.camera).font(.card(.script, 9.5)).foregroundStyle(Color(white: 0.3)).fixedSize(horizontal: false, vertical: true)
+                        Text(setup.camera).font(.card(.script, 9.5)).foregroundStyle(Color(white: 0.2)).fixedSize(horizontal: false, vertical: true)
                         // Three lines to write on.
                         ForEach(0 ..< 2, id: \.self) { _ in Rectangle().fill(Color(white: 0.85)).frame(height: 0.6).padding(.top, 11) }
                     }
@@ -205,7 +205,7 @@ struct ProductionBook {
         }
     }
 
-    private func note(_ title: String, _ text: String) -> some View { VStack(alignment: .leading, spacing: 1) { Text(title.said).font(.card(.label, 11)).foregroundStyle(.gray); Text(text).font(.card(.script, 12)).fixedSize(horizontal: false, vertical: true) } }
+    private func note(_ title: String, _ text: String) -> some View { VStack(alignment: .leading, spacing: 1) { Text(title.said).font(.card(.label, 11)).foregroundStyle(Color(white: 0.4)); Text(text).font(.card(.script, 12)).fixedSize(horizontal: false, vertical: true) } }
 
     private func light(_ scene: ProductionPlan.Scene, _ work: SceneWork) -> some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -224,9 +224,10 @@ struct ProductionBook {
             // The same sheet as on the screen, in ink.
             ForEach(part) { day in
                 VStack(alignment: .leading, spacing: 3) {
-                    HStack(alignment: .firstTextBaseline) { Text(say("Day \(day.number)")).font(.card(.title, 16)); if let date = film.own?.kit?.date(of: day.number) { Text(date).font(.card(.label, 11)) }; Spacer(); Text(day.place).font(.card(.label, 12)) }
+                    HStack(alignment: .firstTextBaseline) { Text(say("Day \(day.number)")).font(.card(.title, 16)); if let date = film.own?.kit?.date(of: day.number) { Text(date).font(.card(.label, 11)) }; Spacer(); Text(say("\(clock(day.call)) to \(clock(day.wrap))")).font(.card(.gear, 16)) }
+                    Text(day.place).font(.card(.label, 12))
                     ForEach(Array(day.slots.enumerated()), id: \.offset) { _, slot in Text(say("Scene \(slot.scene + 1), \(plan.scenes[slot.scene].setups.count) setups: \(slot.minutes) minutes")).font(.card(.script, 11)) }
-                    Text(plan.calls.filter { $0.value.contains(day.number) }.keys.sorted().map { film.script.name($0) }.joined(separator: say(", "))).font(.card(.script, 11)).foregroundStyle(.gray)
+                    Text(plan.calls.filter { $0.value.contains(day.number) }.keys.sorted().map { film.script.name($0) }.joined(separator: say(", "))).font(.card(.script, 11)).foregroundStyle(Color(white: 0.4))
                     Rectangle().fill(Color(white: 0.8)).frame(height: 0.6).padding(.vertical, 8)
                 }
             }
@@ -249,7 +250,7 @@ struct ProductionBook {
         let budget = Budget(plan, kit: film.own?.kit)
         return VStack(alignment: .leading, spacing: 9) {
             heading(say("Money"))
-            ForEach(budget.lines) { line in HStack { Text(line.name.said).font(.card(.label, 13)); Text(line.unit.said).font(.card(.script, 10)).foregroundStyle(.gray); Spacer(); Text(money(line.total)).font(.card(.gear, 15)) } }
+            ForEach(budget.lines) { line in HStack { Text(line.name.said).font(.card(.label, 13)); Text(line.unit.said).font(.card(.script, 10)).foregroundStyle(Color(white: 0.4)); Spacer(); Text(money(line.total)).font(.card(.gear, 15)) } }
             Rectangle().fill(.black).frame(height: 1)
             HStack { Text(say("For whatever you have forgotten, ten per cent")).font(.card(.label, 12)); Spacer(); Text(money(budget.reserve)).font(.card(.gear, 14)) }
             HStack { Text(say("Together")).font(.card(.label, 16)); Spacer(); Text(money(budget.total)).font(.card(.gear, 22)) }

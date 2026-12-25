@@ -66,7 +66,7 @@ public struct CrewCall: Sendable {
                 // What the window doesn't give comes from lamps, and not from a noisy picture.
                 work.state.camera.exposure.exposureIndex = min(work.state.camera.exposure.exposureIndex, 800)
             }
-            AutoCrew.light(&work.state, people: people, manifest: manifest, mood: work.script.mood, isDaylit: isDaylit)
+            AutoCrew.light(&work.state, people: people, manifest: manifest, mood: work.script.mood, isDaylit: isDaylit, isFrugal: work.page != nil)
             if let stops = read(), stops > (manifest.isExterior ? -0.4 : 0.5) { work.state.camera.exposure = AutoCrew.expose(work.state.camera.exposure, faceStops: stops, target: manifest.isExterior && work.script.mood == .warm ? -0.6 : 0) }
         }
         work.isLitByPlayer = false

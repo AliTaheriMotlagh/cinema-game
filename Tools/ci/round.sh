@@ -149,7 +149,7 @@ for phase in $left; do
             [ $beats = 120 ] && sample "$(pgrep -f 'swiftpm-testing-helper' | tail -1)" 4 -file "$out/sample-$beats.txt" > /dev/null 2>&1
         done
         wait $tests && passed package || failed package
-        grep -E "error:|✘|recorded an issue|Test run|warning:" "$out/package.log" | sed "s|$PWD/||g" | head -60 | tee -a "$out/summary.txt";;
+        grep -E "error:|✘|↳|recorded an issue|Test run|warning:" "$out/package.log" | cut -c1-900 | sed "s|$PWD/||g" | head -60 | tee -a "$out/summary.txt";;
     shots)
         # Every second of the lessons that need a steady hand, and every cut of the films the company makes.
         mkdir -p "$out/shots"

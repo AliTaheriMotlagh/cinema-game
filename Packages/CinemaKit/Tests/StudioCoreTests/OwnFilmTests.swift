@@ -40,7 +40,7 @@ struct OwnFilmTests {
         return story
     }
 
-    @Test func `A blank script can be staged at once`() throws {
+    @Test func `A blank script can be staged at once`() {
         let story = Story.blank(title: "Untitled")
         #expect(story.isOwn && story.scenes.count == 1 && story.scenes[0].isBlank)
         let film = FilmProject(story: story) { Self.manifest($0) }
@@ -59,7 +59,7 @@ struct OwnFilmTests {
                     for beat in scene.script.beats { if case let .walk(mark) = beat.kind { #expect(marks.contains(mark)) } }
                 }
                 // The evening sun comes in through the window.
-                #expect(flat.sunlit(through: try #require(flat.openings.first { !$0.isDoor })).contains { $0.contains(17) })
+                #expect(try flat.sunlit(through: #require(flat.openings.first { !$0.isDoor })).contains { $0.contains(17) })
                 #expect(story.isPersian == (language == .persian))
             }
         }
@@ -76,7 +76,7 @@ struct OwnFilmTests {
         film.rewrite(story) { Self.manifest($0, places) }
         #expect(film.scenes[0].state.lights.map(\.id) == ["mine"])
         #expect(film.scenes[0].script.beats[0].kind == .line("You knew it was sugar."))
-        story.scenes[0].move(to: Self.manifest("office")!)
+        try story.scenes[0].move(to: #require(Self.manifest("office")))
         film.rewrite(story) { Self.manifest($0, places) }
         #expect(film.scenes[0].state.set == "office" && film.scenes[0].state.lights.isEmpty)
     }
@@ -95,7 +95,7 @@ struct OwnFilmTests {
         #expect(story.scenes[0].set == flat.id && story.scenes[0].set.setFamily == "stage")
         film.rewrite(story) { [places = story.locations ?? []] in Self.manifest($0, places) }
         #expect(film.scenes[0].state.set == flat.id)
-        #expect(simd_distance(try #require(film.scenes[0].state.actor("a")).position, SIMD3(1.2, 0, 1.1)) < 0.01)
+        #expect(try simd_distance(#require(film.scenes[0].state.actor("a")).position, SIMD3(1.2, 0, 1.1)) < 0.01)
         #expect(film.scenes[0].state.lights.map(\.id) == ["mine"])
     }
 
@@ -131,7 +131,7 @@ struct OwnFilmTests {
     @Test func `Dropping a location sends its scenes to the stage`() throws {
         var story = Self.script()
         let flat = try #require(story.locations?.first)
-        story.drop(flat, for: Self.manifest("stage")!)
+        try story.drop(flat, for: #require(Self.manifest("stage")))
         #expect(story.locations?.isEmpty == true && story.scenes[0].set == "stage")
         #expect(Set(story.scenes[0].marks.values).isSubset(of: ["a", "b", "c", "deep"]))
     }

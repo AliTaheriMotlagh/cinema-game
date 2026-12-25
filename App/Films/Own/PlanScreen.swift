@@ -115,7 +115,7 @@ final class PlanDesk {
         for setup in plan?.setups ?? [] {
             try? await Task.sleep(for: .milliseconds(30))
             guard !Task.isCancelled, let shot = film.scenes[setup.scene].shot(setup.shot) else { return }
-            stills[setup.id] = game.still(film.scenes[setup.scene], shot: shot, at: setup.time, grade: film.grade, width: 720)
+            stills[setup.id] = game.still(film.scenes[setup.scene], shot: shot, at: setup.time, grade: film.grade, width: 800, samples: 4)
         }
     }
 

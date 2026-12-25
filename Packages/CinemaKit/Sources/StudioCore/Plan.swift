@@ -309,7 +309,7 @@ public struct ProductionPlan: Sendable {
             if scene.isExterior, location.map({ $0.pieces.contains { $0.prop == "car" } }) ?? true, !work.state.struck.contains("covered car") { warn("car", .mind, i, "There is a car in scene \(n).", "Whose is it, who may drive it, is it insured, and where is the second key?") }
             if scene.isExterior { warn("noise", .mind, i, "Scene \(n) is outside, and so is everybody else.", "Stand there for ten minutes at the same hour on the same day of the week, with headphones on, before you sign for the place.") }
             if walks, !page.isBlank { warn("walk", .mind, i, "Somebody walks and talks in scene \(n).", "Put a radio microphone on them, and walk the boom's way before you lay the rail.") }
-            if page.weather == .wet, page.people.count > 0 { warn("clothes", .costs, i, "Clothes get wet in scene \(n).", "Two of everything they wear, three if they fall. And a warm room with a door that shuts.") }
+            if page.weather == .wet, !page.people.isEmpty { warn("clothes", .costs, i, "Clothes get wet in scene \(n).", "Two of everything they wear, three if they fall. And a warm room with a door that shuts.") }
         }
         for day in days {
             let count = day.slots.reduce(0) { n, slot in n + scenes[slot.scene].setups.count * slot.minutes / max(scenes[slot.scene].minutes, 1) }

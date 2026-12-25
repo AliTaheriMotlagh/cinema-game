@@ -333,6 +333,8 @@ private struct BeatCard: View {
                             MonitorButton(symbol: "arrow.up", label: "Earlier") { move(-1) }.disabled(beat == 0)
                             MonitorButton(symbol: "arrow.down", label: "Later") { move(1) }.disabled(beat == page.beats.count - 1)
                             MonitorButton(symbol: "trash", label: "Take it out", action: erase).accessibilityIdentifier("eraseBeat")
+                            // Up here it stays in sight on a phone, with the keyboard open too.
+                            Button(action: finish) { Text(say("Done")).font(.label(17)).lineLimit(1).fixedSize().foregroundStyle(.white).padding(.horizontal, px(16)).frame(minHeight: px(44)).background(Theme.ink, in: .rect(cornerRadius: px(4))) }.buttonStyle(Press()).accessibilityIdentifier("beatDone")
                         }
                         switch item.wrappedValue.kind {
                         case let .line(text): line(text)
@@ -340,7 +342,6 @@ private struct BeatCard: View {
                         case let .walk(mark): Choices(options: marks.map { ($0.id, $0.label) }, selection: Binding(get: { mark }, set: { item.wrappedValue.kind = .walk($0) }))
                         case .lookAway: Text(say("(\(names[item.wrappedValue.part] ?? "") looks away)")).font(.script(16))
                         }
-                        Button(action: finish) { Text(say("Done")).font(.label(17)).foregroundStyle(.white).padding(.horizontal, px(24)).frame(minHeight: px(46)).background(Theme.ink, in: .rect(cornerRadius: px(4))) }.buttonStyle(Press()).accessibilityIdentifier("beatDone")
                     }
                 }
                 .frame(maxWidth: px(620)).padding(px(14)).frame(maxWidth: .infinity, minHeight: room.height)
