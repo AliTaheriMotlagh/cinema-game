@@ -95,7 +95,7 @@ extension Curriculum {
         }, solve: { s, people in
             let p = people["a"]!, lamp = s.state.lights.first { $0.id == "fill" }!
             let toward = simd_normalize(lamp.facePosition - p.eyes)
-            s.state.grip = [GripPiece(id: "flag", kind: .flag, position: p.eyes + toward * 0.95, target: p.eyes, width: 0.9, height: 1.4)]
+            s.state.grip = [GripPiece(id: "flag", kind: .flag, position: p.eyes + toward - p.facing * 0.2, target: p.eyes, width: 1, height: 1.4)]
         }
     )
 
