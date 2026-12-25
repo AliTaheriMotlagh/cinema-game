@@ -21,9 +21,9 @@ one thing at a time: package tests, or one simulator, or one build.
 
 Everything in the plan: seven kinds of lesson, 113 lessons for 31 jobs, the director's road with five shooting days, a
 working day for each of the 31 jobs, five stories, ten jobs in the film builder with a call to answer after each, premiere,
-reviews, credits, export and sharing, on iPhone, iPad, Mac, Apple TV and Apple Vision Pro. All of it in English and in
+reviews, credits, export and sharing, a film of your own from the first sentence to a printed plan for the real set, on iPhone, iPad, Mac, Apple TV and Apple Vision Pro. All of it in English and in
 Persian, with one switch on the first screen. The actors speak English in both: no Persian voice comes with the systems
-that were looked at.
+that were looked at. Lines that a player writes in Persian are spoken by the player, or shown as subtitles.
 
 What was run, and where, is in the table below. GitHub's Macs did all of it; simulators are not devices.
 
@@ -46,6 +46,8 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 
 - A real iPhone, iPad, Apple TV or Vision Pro: installing, the real frame rate, heat, the gyroscope, haptics, the voices of
   the device, and lamps that go past white.
+- A real microphone. The own film records lines (`VoiceTape`), and no simulator has anything to say into it.
+- The production book on real paper. It was opened as a file and looked at, not printed.
 - Dragging on Apple Vision Pro. In its simulator a test cannot even move Apple's own slider, so rings were turned with the
   buttons beside them, and the camera, the floor plan and the colour wheel still have to be pulled by a real hand.
 - An Intel Mac cannot run the game: the renderer needs Apple silicon.
@@ -75,6 +77,8 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 - A good decision is seldom free. One answer in `Shifts*.swift` and `FilmCalls.swift` is the wise one, nearly always at a
   price, and tests see to it.
 - Anything that can wake slowly, like the voices, stays off the main actor. A picture that stops is worse than a late line.
+- What a real place looks like is made by `SetBuilder` while the game runs. `SetBuilder.build` takes a tenth of a second or two on
+  a phone, so call it when somebody has stopped moving things, not while they do.
 - After touching the picture, run `stageshot` and look. After touching a screen, run `Tools/tour.sh` and look.
 - Add a line to `Site/news.json` when a player would notice the change.
 
@@ -84,14 +88,14 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 |---|---|---|
 | Engine, lessons, films | `cd Packages/CinemaKit && swift build -c release --build-tests && swift test -c release --skip-build` | 4 min on an M1, then 30 s |
 | Screens by touch | `xcodebuild test -project RollCredits.xcodeproj -scheme RollCredits -destination 'platform=iOS Simulator,name=iPhone 17e'` | 10 min |
-| Every screen as a picture | `Tools/tour.sh <simulator> <RollCredits.app> <folder>`, with `full` for every lesson or `days` for the shooting days, and `fa` for Persian | 6 to 20 min |
+| Every screen as a picture | `Tools/tour.sh <simulator> <RollCredits.app> <folder>`, with `full` for every lesson, `days` for the shooting days or `own` for a film of one's own, and `fa` for Persian | 6 to 20 min |
 | Large stills | `cd Packages/CinemaKit && swift run -c release stageshot living living.png --width 1920 --samples 16` | seconds |
 | Style | `swiftlint --strict && swiftformat --lint .` | seconds |
 
 On GitHub, the `Workshop` workflow runs any list of these phases on one Mac and puts logs and pictures on the branch
 `workshop-results`, which it makes when it is not there: `ios mac tv vision devices archive package lint shots stills pictures play-small play-pad play-mac play-tv
 play-vision tour-small tour-pro tour-large tour-pad tour-mac tour-tv tour-vision tour-days tour-fa tour-fa-small tour-fa-pad
-tour-fa-mac tour-fa-days voices install pack`. It works on the branch it was started on. In a commit message `[again lint]` asks
+tour-fa-mac tour-fa-days tour-own tour-fa-own tour-fa-own-pad tour-own-mac tour-own-tv tour-own-vision voices install pack`. It works on the branch it was started on. In a commit message `[again lint]` asks
 for a phase once more, `[follow next]` sends the Mac to another branch, and `[enough]` sends it home.
 The branch holds nothing but those logs and pictures, over a gigabyte by now. Nothing needs it, so delete it whenever you like.
 
