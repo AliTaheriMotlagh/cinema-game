@@ -147,3 +147,31 @@ def lathe(profile, sides=48, crease=50):
         b = a + sides + 1
         triangles.append(np.concatenate([np.stack([a, b, b + 1], 1), np.stack([a, b + 1, a + 1], 1)]))
     return tuple(np.concatenate(v).astype(np.float32) for v in (position, normal, tangent, uv)) + (np.concatenate(triangles),)
+
+
+def skirts(position, triangles, width, sink=0.5):
+    """Strips along every open edge that reach across the crack beside it, a little behind the surface.
+
+    Thinning out a scan pulls its texture islands apart, and the sky shows through the cracks. Gives the new corners, the
+    corner each one takes its texture from, and the new triangles, which count on from the corners there are.
+    """
+    _, welded = np.unique(np.round(position, 5), axis=0, return_inverse=True)
+    welded = welded.reshape(-1)
+    edges = np.concatenate([triangles[:, [0, 1]], triangles[:, [1, 2]], triangles[:, [2, 0]]])
+    across = np.concatenate([triangles[:, 2], triangles[:, 0], triangles[:, 1]])
+    pairs = np.sort(welded[edges], axis=1)
+    _, where, count = np.unique(pairs[:, 0].astype(np.int64) * (welded.max() + 1) + pairs[:, 1], return_index=True, return_counts=True)
+    where = where[count == 1]
+    edges, across = edges[where], across[where]
+    a, b, c = position[edges[:, 0]], position[edges[:, 1]], position[across]
+    face, along = normalize(np.cross(b - a, c - a)), normalize(b - a)
+    step = (np.cross(along, face) - face * sink) * width
+    # Neighbouring strips share their outer corners, so nothing opens between them.
+    outer = np.zeros((welded.max() + 1, 3))
+    for side in (0, 1):
+        np.add.at(outer, welded[edges[:, side]], step)
+    kept, place = np.unique(edges.reshape(-1), return_inverse=True)
+    place = place.reshape(-1, 2) + len(position)
+    corners = position[kept] + normalize(outer[welded[kept]]) * width * np.sqrt(1 + sink * sink)
+    strips = np.concatenate([np.stack([edges[:, 1], edges[:, 0], place[:, 0]], axis=1), np.stack([edges[:, 1], place[:, 0], place[:, 1]], axis=1)])
+    return corners.astype(np.float32), kept, strips

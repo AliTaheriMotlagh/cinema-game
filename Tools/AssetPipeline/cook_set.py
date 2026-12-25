@@ -197,14 +197,19 @@ class Builder:
             self.world_triangles.append(world.astype(np.float32))
             self.world_material.append(np.full(len(world), material))
 
-    def place(self, prop, x, z, y=0.0, yaw=0.0, scale=1.0, item=None, budget=9000, casts=True, tilt=0.0, only=None, **changes):
+    def place(self, prop, x, z, y=0.0, yaw=0.0, scale=1.0, item=None, budget=9000, casts=True, tilt=0.0, only=None, skirt=0.0, **changes):
         matrix = transform(x, y, z, yaw, tilt, scale)
         for i, (m, world, vertex, n, t, sign, uv, triangles) in enumerate(self.library.prop(prop, budget)):
             if only and only not in m["name"]:
                 continue
             m = {**m, **changes}
             index = self.material(m)
-            mesh, shape = self.add_mesh((prop, i, budget, index), index, world[vertex], n, t, sign, uv, triangles)
+            position = world[vertex]
+            if skirt:
+                corners, source, strips = kit.skirts(position, triangles, skirt)
+                position, triangles = np.concatenate([position, corners]), np.concatenate([triangles, strips])
+                n, t, sign, uv = (np.concatenate([v, v[source]]) for v in (n, t, sign, uv))
+            mesh, shape = self.add_mesh((prop, i, budget, index), index, position, n, t, sign, uv, triangles)
             self.add_instance(mesh, shape, matrix, item or prop, casts, index, prop not in set_layouts.FOLIAGE)
 
     def quads(self, material, quads, item="set", tile=1.0, casts=True, smooth=None, baked=True):

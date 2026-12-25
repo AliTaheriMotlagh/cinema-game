@@ -66,7 +66,7 @@ inline float puddleMask(float2 p, float wetness) {
 
 // Pores, creases and lips, read from the photograph of the skin: what is darker than its surroundings lies a little deeper.
 inline float3 poreNormal(float3 normal, float3 world, float3 view, float2 uv, float3 texel, float mipBias, texture2d<float> photograph) {
-    const float depth = 0.0011;  // metres, from the darkest pore to the skin round it
+    const float depth = 0.0009;  // metres, from the darkest pore to the skin round it
     float2 stepX = dfdx(uv), stepY = dfdy(uv);
     float3 across = dfdx(world), down = dfdy(world);
     float here = luminance(texel), around = luminance(photograph.sample(linearRepeat, uv, bias(mipBias + 3.0)).rgb) + 0.03;

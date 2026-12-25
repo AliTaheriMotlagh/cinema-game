@@ -51,8 +51,8 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 ## What is left, in order
 
 1. Run it on your own devices, one lesson, one shooting day and one film to the end. Note the frame rate with `-log`.
-2. Look at the faces up close. Light, hair and sets are good; the faces are from 2020 and show it (skin without pores,
-   stiff lids). New head textures or a pore map in `cook_actor.py` would help most.
+2. Look at the faces up close. Light, hair, skin and sets are good; the heads are game models from 2020 and show it: stiff
+   lids, no wrinkles that come and go, and little play in the cheeks. New heads with more expressions would help most.
 3. A small Apple Watch companion, if wanted: 39 of the 113 lessons are questions, boards and mixes that need no set.
    `StudioCore` runs on a watch as it is; `StageEngine` cannot, because watchOS has no Metal.
 4. TestFlight, once there is a paid Apple Developer account. See below.
