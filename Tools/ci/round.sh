@@ -48,6 +48,10 @@ for want in sys.argv[1:]:
     if hits:
         r, d = max(hits, key=lambda h: [int(n) for n in re.findall(r'\d+', h[0].split('.')[-1])]); print(d['udid'] + '|' + d['name'] + ', ' + r.split('.')[-1]); break" "$@"
 }
+make() { # model: a phone that Xcode did not set up
+    xcrun simctl list devices available | grep -q "$1 (" && return
+    xcrun simctl create "$1" "$1" > /dev/null 2>&1 || say "This Xcode has no $1."
+}
 wake() { # simulator: a boot that fails would be waited for without end
     local why; why=$(xcrun simctl boot "$1" 2>&1) || say "$why"
     limit 420 xcrun simctl bootstatus "$1" > /dev/null || say "The simulator is not awake after seven minutes."
@@ -217,6 +221,12 @@ print(json.dumps({'version': plistlib.load(open('build/Build/Products/Release/Ro
         [ $good = yes ] && passed install || failed install;;
     vision) build "visionOS Simulator" "$out/vision.log" build && passed vision && git rev-parse HEAD > "$state/made-Release-xrsimulator" || failed vision; problems "$out/vision.log" 60 | tee -a "$out/summary.txt";;
     tour-small) tour tour-small Release-iphonesimulator short "iPhone 1[6-9]e" "iPhone SE" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
+    tour-pro) make "iPhone 16 Pro"; tour tour-pro Release-iphonesimulator short "iPhone 16 Pro$" "iPhone 17 Pro$" && passed "$phase" || failed "$phase";;
+    voices)
+        # Which voices and faces a language would find on a fresh system.
+        /usr/bin/say -v '?' | grep -iE "fa_IR|ar_" | tee -a "$out/summary.txt"
+        for word in "Lalezar" "Vazir" "Geeza" "Damascus" "SFArabic"; do fc-list 2> /dev/null | grep -i "$word" | head -2; ls /System/Library/Fonts /System/Library/Fonts/Supplemental | grep -i "$word"; done >> "$out/summary.txt"
+        passed voices;;
     tour-large) tour tour-large Release-iphonesimulator full "iPhone 1[78] Pro Max" "Pro Max" && passed "$phase" || failed "$phase";;
     tour-days) tour tour-days Release-iphonesimulator days "iPhone 1[6-9]e" "iPhone SE" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
     tour-pad) tour tour-pad Release-iphonesimulator short "iPad Pro 11" "iPad Pro" && passed "$phase" || failed "$phase";;
