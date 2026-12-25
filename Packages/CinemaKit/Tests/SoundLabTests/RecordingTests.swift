@@ -76,7 +76,7 @@ import AVFoundation
     #if canImport(AVFoundation)
     @Test("The recordings open, and the orchestra plays them at the right loudness")
     func played() throws {
-        let kit = SoundKit(listing: try Data(contentsOf: Self.folder.appending(path: "orchestra.json"))) { name in
+        let kit = try SoundKit(listing: Data(contentsOf: Self.folder.appending(path: "orchestra.json"))) { name in
             guard let file = try? AVAudioFile(forReading: Self.folder.appending(path: name)), let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length)),
                   (try? file.read(into: buffer)) != nil, let channels = buffer.floatChannelData else { return nil }
             let count = Int(buffer.frameLength), left = Array(UnsafeBufferPointer(start: channels[0], count: count))

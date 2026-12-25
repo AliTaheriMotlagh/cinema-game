@@ -19,12 +19,12 @@ struct FilmCallTests {
         #expect(film.answer(.sound, with: 7) == Effect())
     }
 
-    @Test func `Every call is a decision: three answers, one of them wise, and the wise one seldom free`() {
+    @Test func `Every call is a decision: three answers, one of them wise, and the wise one seldom free`() throws {
         var free = 0
         for job in FilmProject.Job.allCases {
-            let call = job.call, sums = call.choices.map(\.effect.sum), best = call.choices[sums.firstIndex(of: sums.max()!)!].effect
+            let call = job.call, sums = call.choices.map(\.effect.sum), best = try call.choices[sums.firstIndex(of: #require(sums.max()))!].effect
             #expect(call.choices.count == 3 && Set(call.choices.map(\.title)).count == 3, "\(job)")
-            #expect(sums.max()! > 0 && sums.min()! < -5, "\(job)")
+            #expect(try #require(sums.max()) > 0 && #require(sums.min()) < -5, "\(job)")
             if min(best.time, best.money, best.crew, best.film) >= 0 { free += 1 }
         }
         #expect(free <= 3)

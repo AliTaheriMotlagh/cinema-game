@@ -189,7 +189,7 @@ struct NoteCard: View {
     private var verbs: some View {
         VStack(alignment: .leading, spacing: px(5)) {
             VerbGrid(chosen: draft.isCut ? nil : draft.verb ?? verb) { draft.verb = $0; draft.isCut = false }
-            Text(draft.isCut ? say("They say nothing. The face does it.") : say("“\((draft.verb ?? verb).direction)”")).font(.script(14)).opacity(0.8)
+            Text(draft.isCut ? say("They say nothing. The face does it.") : quoted((draft.verb ?? verb).direction.said)).font(.script(14)).opacity(0.8)
         }
     }
 

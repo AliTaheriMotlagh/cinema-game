@@ -27,4 +27,6 @@ enum Haptics {
     static func success() {}
     static func failure() {}
     #endif
+
+    static func verdict(_ isGood: Bool) { if isGood { success() } else { failure() } }
 }

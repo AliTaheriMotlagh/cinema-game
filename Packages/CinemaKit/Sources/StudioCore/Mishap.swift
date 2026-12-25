@@ -34,12 +34,12 @@ public enum Mishap: Hashable, Sendable {
         case .filter:
             now.camera.exposure.neutralDensity = max(0, now.camera.exposure.neutralDensity - 4)
         case .lampMoved: lamp(&now) { light, heart in
-            // Round by a third of a circle, and lower.
-            let from = light.position - heart, turn = simd_quatf(angle: 1.1, axis: SIMD3(0, 1, 0))
-            light.position = heart + turn.act(from)
-            light.position.y = max(1.1, light.position.y - 0.7)
-            light.aim(at: heart)
-        }
+                // Round by a third of a circle, and lower.
+                let from = light.position - heart, turn = simd_quatf(angle: 1.1, axis: SIMD3(0, 1, 0))
+                light.position = heart + turn.act(from)
+                light.position.y = max(1.1, light.position.y - 0.7)
+                light.aim(at: heart)
+            }
         case .lampDimmed: lamp(&now) { light, _ in light.dimmer *= 0.2 }
         case .lampOut: lamp(&now) { light, _ in light.isOn = false }
         case .drifted:

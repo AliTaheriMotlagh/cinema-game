@@ -179,7 +179,7 @@ struct ShiftScreen: View {
         choice = index
         change = book.answer(dilemma, call: shift.beats[..<beat].count { if case .call = $0 { true } else { false } }, choice: index)
         phase = .answered
-        index != nil && change.sum > 0 ? Haptics.success() : Haptics.failure()
+        Haptics.verdict(index != nil && change.sum > 0)
     }
 
     private func finish(_ take: Take) {
@@ -187,7 +187,7 @@ struct ShiftScreen: View {
         self.take = take
         change = book.work(score: take.score, share: work?.task.map(isTimed) == true ? 0.4 : 1 - left / full)
         phase = .answered
-        take.score >= Scoring.pass ? Haptics.success() : Haptics.failure()
+        Haptics.verdict(take.score >= Scoring.pass)
     }
 
     private func goOn() {
