@@ -1,0 +1,56 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "B7722366-F113-4F60-87FE-3CE724AA8F6E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Goals met_0_8E009F8A-0DEE-42D4-B9EF-4FD33F4250A7.png",
+        "timestamp" : 1798165713.614
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testExposureDialledIn()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testExposureDialledIn"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "01F7C01B-0A6A-40F0-B0D4-8A493B533A8B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Reviews_0_50ABD608-D979-42E2-95D2-11B09AA6C52A.png",
+        "timestamp" : 1798165969.318
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "ADED4583-A2EC-4820-A7B3-15B839EDDF50.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The film_0_ECEFC79E-F7F6-488C-A616-80318A07FF47.png",
+        "timestamp" : 1798165961.735
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testFilmToReviews()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testFilmToReviews"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3",
+        "deviceName" : "Apple Vision Pro",
+        "exportedFileName" : "5C66C9F2-96D5-4767-AF77-DC881EE245C4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Questions answered_0_5D70FE84-8A24-4691-8239-127E0DF16EB3.png",
+        "timestamp" : 1798166197.403
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testQuestionsAnswered()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testQuestionsAnswered"
+  }
+]
