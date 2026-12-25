@@ -77,8 +77,8 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 - A good decision is seldom free. One answer in `Shifts*.swift` and `FilmCalls.swift` is the wise one, nearly always at a
   price, and tests see to it.
 - Anything that can wake slowly, like the voices, stays off the main actor. A picture that stops is worse than a late line.
-- What a real place looks like is made by `SetBuilder` while the game runs. `SetBuilder.build` takes a tenth of a second or two on
-  a phone, so call it when somebody has stopped moving things, not while they do.
+- What a real place looks like is made by `SetBuilder` while the game runs. It took 0.1 to 0.3 seconds on a
+  server, and nobody has timed a phone, so call it when somebody has stopped moving things, not while they do.
 - After touching the picture, run `stageshot` and look. After touching a screen, run `Tools/tour.sh` and look.
 - Add a line to `Site/news.json` when a player would notice the change.
 
