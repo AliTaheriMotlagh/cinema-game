@@ -1,0 +1,14 @@
+28353 102272  36.2    19:10 /Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/backboardd
+28389  10464  28.9    19:07 /Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/diagnosticd
+28286  13344  19.4    19:11 /Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/SimRenderingServices.simdeviceio/Contents/XPCServices/SimMetalHost.xpc/Contents/MacOS/SimMetalHost
+28396  30288  17.9    19:06 /Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/ApplePushService.framework/apsd
+28393   3856  17.4    19:07 /usr/libexec/diagnosticd
+ 1064  24528  17.0 01:20:31 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd3451066003
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4008.
+Pages active:                                  72678.
+Pages inactive:                                67828.
+Pages speculative:                              4425.
+Pages throttled:                                   0.
+Pages wired down:                             203802.
+Pages purgeable:                                 847.

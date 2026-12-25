@@ -1,0 +1,1 @@
+bfbab56 Vision Pro: does a drag reach the ring, and no test may hold a Mac for hours [skip ci] [again package stills lint mac tour-mac vision play-vision]
