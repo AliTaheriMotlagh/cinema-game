@@ -85,6 +85,9 @@ On GitHub, the `Workshop` workflow runs any list of these phases on one Mac and 
 play-vision tour-small tour-large tour-pad tour-mac tour-tv tour-vision tour-days install pack`.
 The branch holds nothing but those logs and pictures, over a gigabyte by now. Nothing needs it, so delete it whenever you like.
 
+When a run by touch fails with "Failed to get background assertion", the rented Mac was too slow to open the app. That says
+nothing about the game: use "Re-run failed jobs" on the run's page.
+
 ## TestFlight
 
 The project is ready for it: a name per team, a rising build number, icons for every platform, a privacy manifest that
