@@ -109,7 +109,7 @@ struct ProbeLabel: View {
         Text(verbatim: "depth \(game.path.count) presses \(Probe.shared.presses) downs \(Probe.shared.downs) \(Probe.shared.touch)").font(.system(size: 7)).accessibilityIdentifier("probe")
             .allowsHitTesting(false)
             #if os(iOS)
-            .background { SpyView().allowsHitTesting(false) }
+            .background { if UserDefaults.standard.string(forKey: "spy") != nil { SpyView().allowsHitTesting(false) } }
             #endif
     }
 }

@@ -272,46 +272,35 @@ final class RollCreditsUITests: XCTestCase {
         XCTAssertEqual(element("language.en").frame.width, english.width, accuracy: 2)
     }
 
-    /// Finds out why the way out of a Persian brief leads nowhere.
+    /// Finds out how often the way out of a Persian brief leads nowhere: the steps of the test that failed, again and again.
     func testProbe() {
         continueAfterFailure = true
         func note(_ text: String) { XCTContext.runActivity(named: "NOTE \(text)") { _ in } }
-        func state() -> String { let e = element("probe"); return e.exists ? e.label : "no label" }
-        func press(_ what: String, right: Bool) {
-            let start = element("start"), window = app.windows.firstMatch.frame
-            for round in 1 ... 2 where start.exists {
-                app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: right ? window.width - 44 : 44, dy: 34)).tap()
-                let isGone = start.waitForNonExistence(timeout: 4)
-                note("\(what) tap \(round): \(isGone ? "OUT" : "STILL THERE") \(state())")
-                if isGone { break }
-            }
-        }
-        // The first start of all builds the shaders, and nobody can be asked anything while it does.
         app.launchArguments = ["-hush", "YES", "-freshStart", "-language", "en"]
         app.launch()
-        sleep(45)
+        sleep(40)
         note("awake: \(element("name").waitForExistence(timeout: 60))")
-        for (language, variant) in [("fa", 0), ("en", 0), ("fa", 1), ("fa", 2), ("fa", 3), ("fa", 4), ("fa", 5)] {
-            app.launchArguments = ["-hush", "YES", "-freshStart", "-language", language, "-openLesson", "op.closeup", "-variant", "\(variant)"]
-            app.launch()
-            sleep(12)
-            guard element("start").waitForExistence(timeout: 25) else { note("\(language) \(variant): no brief"); continue }
-            press("\(language) variant \(variant)", right: language == "fa")
+        for round in 1 ... 6 {
+            for variant in [0, 1, 2] {
+                app.launchArguments = ["-hush", "YES", "-freshStart", "-language", "en", "-variant", "\(variant)"]
+                app.launch()
+                guard element("name").waitForExistence(timeout: 40) else { note("\(round) variant \(variant): no title"); continue }
+                element("language.fa").tap()
+                _ = app.staticTexts["تیتراژ"].waitForExistence(timeout: 10)
+                let name = element("name")
+                name.tap()
+                name.typeText("Ada\n")
+                guard element("start").waitForExistence(timeout: 20) else { note("\(round) variant \(variant): no lesson"); continue }
+                _ = wayOut().frame
+                keep("\(round) variant \(variant)")
+                for turn in 1 ... 3 where element("start").exists {
+                    wayOut().tap()
+                    let isGone = element("start").waitForNonExistence(timeout: 5)
+                    note("\(round) variant \(variant) tap \(turn): \(isGone ? "OUT" : "STILL THERE")")
+                    if isGone { break }
+                }
+            }
         }
-        // The same as in the test that fails: the language changes while the game runs.
-        for variant in [0, 1] {
-            app.launchArguments = ["-hush", "YES", "-freshStart", "-language", "en", "-variant", "\(variant)"]
-            app.launch()
-            sleep(5)
-            guard element("name").waitForExistence(timeout: 25) else { note("no title"); continue }
-            element("language.fa").tap()
-            sleep(2)
-            element("name").tap(); element("name").typeText("Ada\n")
-            sleep(8)
-            guard element("start").waitForExistence(timeout: 20) else { note("no lesson"); continue }
-            press("switched, variant \(variant)", right: true)
-        }
-        keep("The end")
     }
 
     /// Recasts a film, leaves the rest to the company, and sits through the premiere.
