@@ -1,0 +1,2 @@
+d7ae0e3 The experiment waits for the simulator, and watches where the finger lands [skip ci]
+try-testProbe on iPhone 17e, iOS-26-5
