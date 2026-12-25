@@ -34,7 +34,7 @@ What was run, and where, is in the table below. GitHub's Macs did all of it; sim
 | iPad Pro 11, iOS 26.5 | the runs by touch, and every kind of screen photographed | all pass, 40 frames a second |
 | Mac | 4 runs with a mouse and the keyboard, and the download opened from its zip | all pass, 50 frames a second |
 | Apple TV 4K, tvOS 27.2 | 4 runs with the remote alone | all pass, 19 to 26 frames a second |
-| Apple Vision Pro | every kind of screen photographed, 3 runs with a pinch | one passed; two were cut off by the simulator, which hangs on GitHub's Macs. 23 frames a second |
+| Apple Vision Pro, visionOS 26.5 | 3 runs with a pinch, up to the reviews of a film, and every kind of screen photographed | all pass, 23 frames a second. It took GitHub's Mac 15 minutes, so be patient with it |
 | Archives for the App Store | iPhone and iPad, Mac, Apple TV, Vision Pro, unsigned | all four complete: version, icons, shaders, sets, privacy and encryption answers |
 
 The frame rates come from simulators on rented Macs without a graphics chip of their own. Real devices should be faster, and

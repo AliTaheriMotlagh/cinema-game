@@ -124,7 +124,7 @@ private func tone(_ frequency: Double, gain: Float, seconds: Double = 3) -> Audi
 @Suite("Voices") struct VoiceTests {
     @Test("A line is recorded once, with its words in order, and nobody else has to wait for it", .timeLimit(.minutes(2)))
     @MainActor func line() async throws {
-        let booth = VoiceBooth(), request = VoiceRequest(id: 0, text: "Leave the light on.", isFemale: true, part: 0)
+        let booth = VoiceBooth(patience: 100), request = VoiceRequest(id: 0, text: "Leave the light on.", isFemale: true, part: 0)
         // The picture is drawn by the main actor. While the voices wake up, it has to keep running.
         let picture = Task { @MainActor in
             var last = ContinuousClock.now, longest = Duration.zero

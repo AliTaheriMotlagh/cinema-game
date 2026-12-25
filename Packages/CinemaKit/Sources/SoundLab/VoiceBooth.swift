@@ -39,9 +39,9 @@ public actor VoiceBooth {
     private var ready: [VoiceRequest: Recording] = [:]
     private var cast: [Bool: [AVSpeechSynthesisVoice]] = [:]
     /// The first line of all may wait for the device to load its voices.
-    private var patience = 20.0
+    private var patience: Double
 
-    public init() {}
+    public init(patience: Double = 20) { self.patience = patience }
 
     /// Best English voices on this device, one list for each gender: premium first, then by name.
     static func voices(isFemale: Bool) -> [AVSpeechSynthesisVoice] {

@@ -64,7 +64,7 @@ extension Curriculum {
         steps: ["The iris is set for the window. Leave it.", "Bring in a large, strong daylight source beside the camera.", "Lift the face to within a stop and a half of grey."],
         tools: [.lights], goals: [Goal("Face lifted", .faceStops("a"), -1.5...0.5), Goal("Window not burnt", .clipped, 0...6), Goal("Soft source", .keySize("a"), 18...160), Goal("Lamp out of shot", .gearInShot, 0...0)],
         start: setup("living", [("a", "mara", -0.9, -0.2, 95)], hour: 11, haze: 0.1, cloud: 0.95, camera: camera(11, wb: 5600, lens: 35)),
-        prepare: all(frame(4.6, 22, lens: 35, eyes: SIMD2(0.62, 0.38)), lamp("key", "Key", "softbox", 50, 25, 2.4, -5, kelvin: 5600)), solve: lamp("key", "Key", "softbox", 55, 15, 1.8, -0.4, kelvin: 5600)
+        prepare: all(frame(4.6, 22, lens: 35, eyes: SIMD2(0.62, 0.38)), lamp("key", "Key", "softbox", 50, 25, 2.4, -5, kelvin: 5600)), solve: lamp("key", "Key", "softbox", 60, 10, 1.8, -0.4, kelvin: 5600)
     )
 
     private static let gfNight: Lesson = stage(
@@ -155,7 +155,7 @@ extension Curriculum {
         "sd.evidence", "props", "Every object testifies", "Set dressing is biography. Remove anything that could belong to anybody. Harlan is a projectionist hiding from a fire: what stays on his shelf, and what never would?",
         steps: ["Strike the wine: he does not drink any more.", "Strike the moving boxes: he is not leaving.", "Keep the projector. It is the whole story."],
         tools: [.dressing], goals: [Goal("Bottles gone", .struck("bottles"), 1...1), Goal("Boxes gone", .struck("boxes"), 1...1), Goal("Projector stays", .struck("projector"), 0...0), Goal("Books stay", .struck("books"), 0...0)],
-        start: setup("office", office, haze: 0.2, camera: camera(4, lens: 28)), prepare: all(lamp("key", "Key", "softbox", -25, 10, 3, 0.6, kelvin: 3400), frame(9, 8, lens: 25)), solve: set { $0.state.struck = ["bottles", "boxes"] }
+        start: setup("office", office, haze: 0.2, camera: camera(4, lens: 28)), prepare: all(lamp("key", "Key", "softbox", -35, 5, 3, 0.6, kelvin: 3400), frame(9, 8, lens: 25)), solve: set { $0.state.struck = ["bottles", "boxes"] }
     )
 
     private static let coSeparate: Lesson = stage(

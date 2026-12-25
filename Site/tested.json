@@ -8,6 +8,6 @@
   ],
   "by_hand": [
     {"device": {"fa": "اپل تی‌وی (شبیه‌ساز)", "en": "Apple TV (simulator)"}, "where": "Apple TV 4K, tvOS 27.2", "what": {"fa": "۴ آزمون فقط با کنترل، و همه‌ی جور صفحه‌ها نگاه شد", "en": "4 runs with the remote alone, and every kind of screen looked at"}, "date": "2026-12-24"},
-    {"device": {"fa": "اپل ویژن پرو (شبیه‌ساز)", "en": "Apple Vision Pro (simulator)"}, "where": "visionOS 26.5", "what": {"fa": "همه‌ی جور صفحه‌ها باز و نگاه شد", "en": "every kind of screen opened and looked at"}, "date": "2026-12-24"}
+    {"device": {"fa": "اپل ویژن پرو (شبیه‌ساز)", "en": "Apple Vision Pro (simulator)"}, "where": "visionOS 26.5", "what": {"fa": "۳ آزمون با نگاه و نیشگون تا نقدهای یک فیلم کامل، و همه‌ی جور صفحه‌ها نگاه شد", "en": "3 runs with a look and a pinch up to the reviews of a whole film, and every kind of screen looked at"}, "date": "2026-12-25"}
   ]
 }

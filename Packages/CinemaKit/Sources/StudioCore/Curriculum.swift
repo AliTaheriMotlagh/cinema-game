@@ -135,7 +135,7 @@ public enum Curriculum {
         steps: ["Close the iris to T11 or so, and take out the ND.", "Use a wide lens.", "Pull focus between them until both are sharp."],
         tools: [.lens, .iris, .filter, .focus], goals: [Goal("Front sharp", .softness("a"), 0...1), Goal("Back sharp", .softness("b"), 0...1), Goal("Both in frame", .inFrame("b"), 1...1)],
         start: setup("living", [("a", "mara", 0.7, 1.4, -10), ("b", "sam", -0.6, -1.3, 20)], hour: 10, camera: camera(2.8, wb: 5400, nd: 3)),
-        prepare: all(lamp("key", "Key", "book", 30, 25, 2.4, 0.4, kelvin: 5600), frame(4.4, 0, lens: 35, eyes: SIMD2(0.7, 0.36))),
+        prepare: all(lamp("key", "Key", "softbox", 45, 10, 2, 0.4, kelvin: 5600), frame(4.4, 0, lens: 35, eyes: SIMD2(0.7, 0.36))),
         solve: { s, _ in
             s.camera.exposure.tStop = 11
             s.camera.exposure.neutralDensity = 0
@@ -198,7 +198,7 @@ public enum Curriculum {
         "op.high", "operator", "Above the eyes", "From above, a person is a small thing on a large floor. Use it when the world is winning.",
         steps: ["Raise the camera well above her eyes.", "Tilt down.", "Leave space around her: a wide or cowboy shot."],
         tools: [.move, .height, .lens, .focus], goals: [Goal("Camera above the eyes", .heightAboveEyes("a"), 0.6...2.5), Goal("Tilting down", .tilt, -50...(-12)), Goal("Loose frame", .headsInFrame("a"), 5...14)],
-        start: setup("living", [("a", "ruth", 0.1, 0.1, 0)], hour: 10, camera: camera(4, wb: 5400, nd: 2)), prepare: all(lamp("key", "Key", "softbox", 55, 10, 2.8, 0.2, kelvin: 5600), frame(4, 10)), solve: frame(8, 10, raise: 1.35, lens: 35, eyes: SIMD2(0.5, 0.36))
+        start: setup("living", [("a", "ruth", 0.1, 0.1, 0)], hour: 10, camera: camera(4, wb: 5400, nd: 2)), prepare: all(lamp("key", "Key", "softbox", 55, 5, 3, 0.2, kelvin: 5600), frame(4, 10)), solve: frame(8, 10, raise: 1.35, lens: 35, eyes: SIMD2(0.5, 0.36))
     )
 
     private static let opDutch: Lesson = stage(
