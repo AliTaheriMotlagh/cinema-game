@@ -36,8 +36,14 @@ public final class StageContent {
 
     /// Takes in a location, or its newest version. Whoever has it on screen sees the change with the next picture.
     public func add(_ location: Location) {
-        guard locations[location.id] != location else { return }
+        var old = locations[location.id]
+        guard old != location else { return }
         locations[location.id] = location
+        // Another name is no reason to build the walls again.
+        old?.name = location.name
+        manifests[location.id]?.name = location.name
+        if built?.manifest.id == location.id { built?.manifest.name = location.name }
+        guard old != location else { return }
         manifests[location.id] = nil
         if built?.manifest.id == location.id { built = nil }
         sets[location.id] = nil
