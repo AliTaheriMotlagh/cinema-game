@@ -1786,3 +1786,186 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testProbe]' started.
     t =   218.10s     Checking `Expect predicate `existsNoRetry == 0` for object "start" Any`
     t =   218.10s         Checking existence of `"start" Any`
     t =   218.52s         Capturing element debug description
+    t =   219.05s     Checking `Expect predicate `existsNoRetry == 0` for object "start" Any`
+    t =   219.06s         Checking existence of `"start" Any`
+    t =   219.37s     Checking existence of `"start" Any`
+    t =   219.98s Collecting debug information to assist test failure triage
+    t =   219.98s     Requesting snapshot of accessibility hierarchy for app with pid 31153
+    t =   220.11s Checking existence of `"probe" Any`
+    t =   220.28s Find the "probe" Any
+    t =   220.38s NOTE fa variant 4 tap 1: STILL THERE depth 3 presses 0 downs 0 up at 800,34 of 844 on PlatformGroupContainer<HostingScrollView<PlatformContainer<_UIHostingView<ModifiedContent<Any hears Spy+UIScrollViewDelayedTouchesBeganGes+UIScrollViewPanGestureRecognizer+_UISystemGestureGateGestureRecogni states UIScrollViewDelaye:0 UIScrollViewPanGes:5 _UISystemGestureGa:0 _UISystemGestureGa:0
+    t =   220.39s Checking existence of `"start" Any`
+    t =   220.65s Tap Target Application 'com.rollcredits.game'[0.00, 0.00] -> (800.0, 34.0)
+    t =   220.65s     Wait for com.rollcredits.game to idle
+    t =   220.66s     Find the Target Application 'com.rollcredits.game'
+    t =   220.74s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   220.95s     Synthesize event
+    t =   220.96s         Find the Target Application 'com.rollcredits.game'
+    t =   221.09s         Find the Target Application 'com.rollcredits.game'
+    t =   221.15s         Find the Target Application 'com.rollcredits.game'
+    t =   221.52s     Wait for com.rollcredits.game to idle
+    t =   221.57s Waiting 4.0s for "start" Any to not exist
+    t =   222.63s     Checking `Expect predicate `existsNoRetry == 0` for object "start" Any`
+    t =   222.63s         Checking existence of `"start" Any`
+    t =   223.84s         Capturing element debug description
+    t =   224.58s     Checking `Expect predicate `existsNoRetry == 0` for object "start" Any`
+    t =   224.58s         Checking existence of `"start" Any`
+    t =   225.16s         Capturing element debug description
+    t =   225.58s     Checking `Expect predicate `existsNoRetry == 0` for object "start" Any`
+    t =   225.58s         Checking existence of `"start" Any`
+    t =   225.90s     Checking existence of `"start" Any`
+    t =   226.33s Collecting debug information to assist test failure triage
+    t =   226.33s     Requesting snapshot of accessibility hierarchy for app with pid 31153
+    t =   226.42s Checking existence of `"probe" Any`
+    t =   226.53s Find the "probe" Any
+    t =   226.64s NOTE fa variant 4 tap 2: STILL THERE depth 3 presses 0 downs 0 up at 800,34 of 844 on PlatformGroupContainer<HostingScrollView<PlatformContainer<_UIHostingView<ModifiedContent<Any hears Spy+UIScrollViewDelayedTouchesBeganGes+UIScrollViewPanGestureRecognizer+_UISystemGestureGateGestureRecogni states UIScrollViewDelaye:0 UIScrollViewPanGes:5 _UISystemGestureGa:0 _UISystemGestureGa:0
+    t =   226.65s Open com.rollcredits.game
+    t =   226.65s     Launch com.rollcredits.game
+    t =   226.65s         Terminate com.rollcredits.game:31153
+    t =   226.93s             Interface orientation changed to Portrait
+2026-12-25 23:55:52.888 xcodebuild[5625:21846] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 23:55:52.889 xcodebuild[5625:21846] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   228.25s         Interface orientation changed to Landscape Right
+    t =   228.75s         Setting up automation session
+    t =   230.72s         Wait for com.rollcredits.game to idle
+    t =   244.99s Waiting 25.0s for "start" Any to exist
+    t =   246.03s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =   246.03s         Checking existence of `"start" Any`
+    t =   246.57s Find the Window (First Match)
+    t =   246.61s Checking existence of `"start" Any`
+    t =   246.84s Tap Target Application 'com.rollcredits.game'[0.00, 0.00] -> (800.0, 34.0)
+    t =   246.84s     Wait for com.rollcredits.game to idle
+    t =   246.84s     Find the Target Application 'com.rollcredits.game'
+    t =   246.89s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   246.96s     Synthesize event
+    t =   246.96s         Find the Target Application 'com.rollcredits.game'
+    t =   247.01s         Find the Target Application 'com.rollcredits.game'
+    t =   247.06s         Find the Target Application 'com.rollcredits.game'
+    t =   247.41s     Wait for com.rollcredits.game to idle
+    t =   247.41s Waiting 4.0s for "start" Any to not exist
+    t =   248.45s     Checking `Expect predicate `existsNoRetry == 0` for object "start" Any`
+    t =   248.45s         Checking existence of `"start" Any`
+    t =   248.70s Checking existence of `"probe" Any`
+    t =   248.73s Find the "probe" Any
+    t =   248.75s NOTE fa variant 5 tap 1: OUT depth 2 presses 1 downs 2 up at 800,34 of 844 on _UIHostingView<ModifiedContent<Any<UIDropShadowView<UITransitionView<UIWindow hears Spy+UIKitResponderGestureRecognizer+_UISystemGestureGateGestureRecogni states UIKitResponderGest:3 UIKitResponderGest:5 _UISystemGestureGa:0 _UISystemGestureGa:0
+    t =   248.75s Open com.rollcredits.game
+    t =   248.75s     Launch com.rollcredits.game
+    t =   248.75s         Terminate com.rollcredits.game:32138
+    t =   248.87s             Interface orientation changed to Portrait
+2026-12-25 23:56:15.018 xcodebuild[5625:21846] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 23:56:15.018 xcodebuild[5625:21846] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   250.15s         Interface orientation changed to Landscape Right
+    t =   250.85s         Setting up automation session
+    t =   252.61s         Wait for com.rollcredits.game to idle
+    t =   262.13s Waiting 25.0s for "name" Any to exist
+    t =   263.16s     Checking `Expect predicate `existsNoRetry == 1` for object "name" Any`
+    t =   263.16s         Checking existence of `"name" Any`
+    t =   263.39s Tap "language.fa" Any
+    t =   263.39s     Wait for com.rollcredits.game to idle
+    t =   263.43s     Find the "language.fa" Any
+    t =   263.65s     Check for interrupting elements affecting "language.fa" Button
+    t =   264.02s     Synthesize event
+    t =   264.60s     Wait for com.rollcredits.game to idle
+    t =   266.75s Tap "name" Any
+    t =   266.76s     Wait for com.rollcredits.game to idle
+    t =   266.78s     Find the "name" Any
+    t =   267.10s     Check for interrupting elements affecting "name" TextField
+    t =   267.48s     Synthesize event
+    t =   267.91s     Wait for com.rollcredits.game to idle
+    t =   270.29s Type 'Ada
+' into "name" Any
+    t =   270.29s     Wait for com.rollcredits.game to idle
+    t =   271.99s     Find the "name" Any
+    t =   272.97s     Check for interrupting elements affecting "name" TextField
+    t =   273.51s     Synthesize event
+    t =   273.88s     Wait for com.rollcredits.game to idle
+    t =   283.94s Waiting 20.0s for "start" Any to exist
+    t =   285.00s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =   285.01s         Checking existence of `"start" Any`
+    t =   285.43s Find the Window (First Match)
+    t =   285.45s Checking existence of `"start" Any`
+    t =   285.68s Tap Target Application 'com.rollcredits.game'[0.00, 0.00] -> (800.0, 34.0)
+    t =   285.68s     Wait for com.rollcredits.game to idle
+    t =   285.69s     Find the Target Application 'com.rollcredits.game'
+    t =   285.78s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   285.88s     Synthesize event
+    t =   285.89s         Find the Target Application 'com.rollcredits.game'
+    t =   285.93s         Find the Target Application 'com.rollcredits.game'
+    t =   286.00s         Find the Target Application 'com.rollcredits.game'
+    t =   286.35s     Wait for com.rollcredits.game to idle
+    t =   286.35s Waiting 4.0s for "start" Any to not exist
+    t =   287.42s     Checking `Expect predicate `existsNoRetry == 0` for object "start" Any`
+    t =   287.43s         Checking existence of `"start" Any`
+    t =   288.05s Checking existence of `"probe" Any`
+    t =   288.11s Find the "probe" Any
+    t =   288.15s NOTE switched, variant 0 tap 1: OUT depth 1 presses 1 downs 4 up at 800,34 of 844 on _UIHostingView<ModifiedContent<Any<UIDropShadowView<UITransitionView<UIWindow hears Spy+UIKitResponderGestureRecognizer+_UISystemGestureGateGestureRecogni states UIKitResponderGest:3 UIKitResponderGest:5 _UISystemGestureGa:0
+    t =   288.15s Open com.rollcredits.game
+    t =   288.16s     Launch com.rollcredits.game
+    t =   288.16s         Terminate com.rollcredits.game:32950
+    t =   288.46s             Interface orientation changed to Portrait
+2026-12-25 23:56:54.608 xcodebuild[5625:21846] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 23:56:54.608 xcodebuild[5625:21846] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   289.70s         Interface orientation changed to Landscape Right
+    t =   289.98s         Setting up automation session
+    t =   291.67s         Wait for com.rollcredits.game to idle
+    t =   300.31s Waiting 25.0s for "name" Any to exist
+    t =   301.36s     Checking `Expect predicate `existsNoRetry == 1` for object "name" Any`
+    t =   301.37s         Checking existence of `"name" Any`
+    t =   301.82s Tap "language.fa" Any
+    t =   301.82s     Wait for com.rollcredits.game to idle
+    t =   301.83s     Find the "language.fa" Any
+    t =   302.08s     Check for interrupting elements affecting "language.fa" Button
+    t =   302.30s     Synthesize event
+    t =   302.68s     Wait for com.rollcredits.game to idle
+    t =   304.73s Tap "name" Any
+    t =   304.73s     Wait for com.rollcredits.game to idle
+    t =   304.74s     Find the "name" Any
+    t =   304.89s     Check for interrupting elements affecting "name" TextField
+    t =   305.05s     Synthesize event
+    t =   305.47s     Wait for com.rollcredits.game to idle
+    t =   306.50s Type 'Ada
+' into "name" Any
+    t =   306.50s     Wait for com.rollcredits.game to idle
+    t =   306.78s     Find the "name" Any
+    t =   307.04s     Check for interrupting elements affecting "name" TextField
+    t =   307.52s     Synthesize event
+    t =   307.85s     Wait for com.rollcredits.game to idle
+    t =   316.70s Waiting 20.0s for "start" Any to exist
+    t =   317.76s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =   317.76s         Checking existence of `"start" Any`
+    t =   318.15s Find the Window (First Match)
+    t =   318.17s Checking existence of `"start" Any`
+    t =   318.39s Tap Target Application 'com.rollcredits.game'[0.00, 0.00] -> (800.0, 34.0)
+    t =   318.39s     Wait for com.rollcredits.game to idle
+    t =   318.39s     Find the Target Application 'com.rollcredits.game'
+    t =   318.44s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   318.53s     Synthesize event
+    t =   318.53s         Find the Target Application 'com.rollcredits.game'
+    t =   318.60s         Find the Target Application 'com.rollcredits.game'
+    t =   318.66s         Find the Target Application 'com.rollcredits.game'
+    t =   319.01s     Wait for com.rollcredits.game to idle
+    t =   319.02s Waiting 4.0s for "start" Any to not exist
+    t =   320.03s     Checking `Expect predicate `existsNoRetry == 0` for object "start" Any`
+    t =   320.03s         Checking existence of `"start" Any`
+    t =   320.18s Checking existence of `"probe" Any`
+    t =   320.21s Find the "probe" Any
+    t =   320.25s NOTE switched, variant 1 tap 1: OUT depth 1 presses 1 downs 4 up at 800,34 of 844 on _UIHostingView<ModifiedContent<Any<UIDropShadowView<UITransitionView<UIWindow hears Spy+UIKitResponderGestureRecognizer+_UISystemGestureGateGestureRecogni states UIKitResponderGest:3 UIKitResponderGest:5 _UISystemGestureGa:0
+    t =   320.47s Added attachment named 'The end'
+    t =   320.47s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testProbe]' passed (322.312 seconds).
+Test Suite 'RollCreditsUITests' passed at 2026-12-25 23:57:27.532.
+	 Executed 1 test, with 0 failures (0 unexpected) in 322.312 (322.317) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-25 23:57:27.533.
+	 Executed 1 test, with 0 failures (0 unexpected) in 322.312 (322.318) seconds
+Test Suite 'Selected tests' passed at 2026-12-25 23:57:27.533.
+	 Executed 1 test, with 0 failures (0 unexpected) in 322.312 (322.320) seconds
+2026-12-25 23:57:28.471 xcodebuild[5625:21846] [MT] IDETestOperationsObserverDebug: 355.985 elapsed -- Testing started completed.
+2026-12-25 23:57:28.471 xcodebuild[5625:21846] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 23:57:28.471 xcodebuild[5625:21846] [MT] IDETestOperationsObserverDebug: 355.985 sec, +355.985 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-testProbe.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

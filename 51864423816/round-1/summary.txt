@@ -1,2 +1,7 @@
 d7ae0e3 The experiment waits for the simulator, and watches where the finger lands [skip ci]
 try-testProbe on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.RollCreditsUITests testProbe]' passed (322.312 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 322.312 (322.317) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 322.312 (322.318) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 322.312 (322.320) seconds
+PASS try-testProbe (1051 s)
