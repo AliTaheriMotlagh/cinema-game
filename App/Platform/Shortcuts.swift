@@ -32,7 +32,7 @@ nonisolated struct NextLesson: AppIntent {
     }
 }
 
-nonisolated struct LearnJob: AppIntent {
+struct LearnJob: AppIntent {
     static let title: LocalizedStringResource = "Learn a Job"
     static let description = IntentDescription("Opens the lessons of one job on a film.")
     static let openAppWhenRun = true
