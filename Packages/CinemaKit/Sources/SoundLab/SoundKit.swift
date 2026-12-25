@@ -63,12 +63,12 @@ public final class SoundKit: @unchecked Sendable {
         var dice = Dice(seed &+ 177)
         guard let step = recorded("effects/step-\(name)\(seed % 5).flac") else { return Foley.footstep(surface, seed: seed) }
         // Nobody steps equally hard twice.
-        var out = step.scaled(dice.pick(0.75 ... 1.05))
-        if surface == .wet {
-            let splash = Foley.splash(seed: seed)
-            if splash.count > out.count { out.left += [Float](repeating: 0, count: splash.count - out.count); out.right += [Float](repeating: 0, count: splash.count - out.count) }
-            out.add(splash, at: 0.012)
-        }
+        let weight = dice.pick(0.75 ... 1.05)
+        guard surface == .wet else { return step.scaled(weight) }
+        let splash = Foley.splash(seed: seed)
+        var out = Audio(seconds: max(step.duration, splash.duration + 0.02))
+        out.add(step, at: 0, gain: weight)
+        out.add(splash, at: 0.012)
         return out
     }
 

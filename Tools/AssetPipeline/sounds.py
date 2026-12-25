@@ -150,12 +150,13 @@ def bed(name, layers, seconds=14.0, level=-34.0):
     write(out / f"beds/{name}.flac", mix.reshape(-1), channels=2)
 
 
+# Each as loud as the place should be under a voice: rain and traffic more, a desert less.
 air = games / "opengameart"
 bed("office-night", [(air / "rain-2.mp3", -30), (games / "freesound/traffic-3.mp3", -36), (games / "freesound/fridge-1.mp3", -44)])
 bed("office-day", [(games / "freesound/traffic-1.mp3", -32), (games / "freesound/fridge-1.mp3", -40)])
-bed("living-day", [(air / "forest-2.mp3", -36), (games / "freesound/traffic-2.mp3", -38)])
-bed("living-night", [(games / "freesound/traffic-3.mp3", -36), (games / "freesound/fridge-1.mp3", -38)])
-bed("alley", [(air / "rain-3.mp3", -36), (games / "freesound/traffic-4.mp3", -32), (games / "freesound/drip-3.mp3", -36)])
-bed("desert-day", [(air / "wind-4.mp3", -30)])
-bed("desert-night", [(air / "wind-4.mp3", -34), (air / "crickets-2.mp3", -36)])
-bed("stage", [(games / "freesound/fridge-3.mp3", -36)])
+bed("living-day", [(air / "forest-2.mp3", -36), (games / "freesound/traffic-2.mp3", -38)], level=-39)
+bed("living-night", [(games / "freesound/traffic-3.mp3", -36), (games / "freesound/fridge-1.mp3", -38)], level=-39)
+bed("alley", [(air / "rain-3.mp3", -36), (games / "freesound/traffic-4.mp3", -32), (games / "freesound/drip-3.mp3", -36)], level=-37)
+bed("desert-day", [(air / "wind-4.mp3", -30)], level=-42)
+bed("desert-night", [(air / "wind-4.mp3", -34), (air / "crickets-2.mp3", -36)], level=-41)
+bed("stage", [(games / "freesound/fridge-3.mp3", -36)], level=-42)

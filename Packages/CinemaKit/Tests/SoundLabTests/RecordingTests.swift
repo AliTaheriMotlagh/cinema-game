@@ -37,6 +37,14 @@ import AVFoundation
         #expect(kit.footstep(.wood, seed: 3) == Foley.footstep(.wood, seed: 3))
     }
 
+    @Test("A recorded step sounds on every ground, and a wet one splashes", arguments: Foley.Surface.allCases)
+    func steps(surface: Foley.Surface) {
+        let kit = SoundKit { _ in Recording(left: [Float](repeating: 0.2, count: 6000), right: [Float](repeating: 0.2, count: 6000), rate: Audio.rate) }
+        let step = kit.footstep(surface, seed: 4)
+        #expect(step.left.count == step.right.count && step.peak > 0.1)
+        #expect((step.count > 6000) == (surface == .wet))
+    }
+
     @Test("Half an orchestra is refused")
     func missing() throws {
         let listing = try Data(contentsOf: Self.folder.appending(path: "orchestra.json"))
@@ -80,7 +88,7 @@ import AVFoundation
         for effect in SoundKit.Effect.allCases { #expect(kit.effect(effect).peak > 0.01, "\(effect)") }
         for set in ["office", "living", "alley", "desert", "stage"] {
             let level = Loudness.integrated(kit.bed(set: set, isNight: true))
-            #expect(level > -50 && level < -26, "\(set) reads \(level)")
+            #expect(level > -52 && level < -26, "\(set) reads \(level)")
         }
         let steps = (0 ..< 5).map { kit.footstep(.concrete, seed: $0) }
         #expect(Set(steps).count == 5)
