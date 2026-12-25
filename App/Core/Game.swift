@@ -139,6 +139,7 @@ final class Game {
 
     func delete(_ film: FilmProject) {
         films.removeAll { $0.id == film.id }
+        if let story = film.own { company.tape.erase(scenes: story.scenes.map(\.id)) }
         do { try vault.delete(film) } catch { problem = say("The film could not be deleted. \(error.localizedDescription)") }
     }
 }

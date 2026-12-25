@@ -68,6 +68,15 @@ final class VoiceTape {
         edition += 1
     }
 
+    /// Every line of some scenes, when their film is thrown away.
+    func erase(scenes: [String]) {
+        for file in (try? FileManager.default.contentsOfDirectory(at: Self.folder, includingPropertiesForKeys: nil)) ?? [] where scenes.contains(where: { file.lastPathComponent.hasPrefix("\($0)-") }) {
+            try? FileManager.default.removeItem(at: file)
+        }
+        ready = ready.filter { line in !scenes.contains { line.key.hasPrefix("\($0)-") } }
+        edition += 1
+    }
+
     /// Asks for the microphone the first time, then rolls until somebody stops it. Half a minute is a long line.
     func roll(_ key: String, sound: SoundStage) async {
         #if !os(tvOS)
