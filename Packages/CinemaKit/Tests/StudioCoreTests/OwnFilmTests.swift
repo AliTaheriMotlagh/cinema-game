@@ -126,7 +126,7 @@ struct OwnFilmTests {
         #expect(try camera().whiteBalance < 4000)
     }
 
-    @Test func `On the set everybody goes by the name they have in the story`() throws {
+    @Test func `On the set everybody goes by the name they have in the story`() {
         let story = Self.script(), film = FilmProject(story: story) { Self.manifest($0, story.locations ?? []) }
         #expect(film.names(in: film.scenes[0]) == ["a": "Nour", "b": "Amir"])
     }
