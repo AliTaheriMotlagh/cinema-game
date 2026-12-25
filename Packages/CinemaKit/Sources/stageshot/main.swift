@@ -106,16 +106,20 @@ if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "film" {
 }
 
 guard CommandLine.arguments.count >= 3, let device = MTLCreateSystemDefaultDevice() else {
-    print("usage: stageshot SHOT OUT.png [--width N] [--samples N] [--view NAME]\nshots: \(Shot.all.keys.sorted().joined(separator: ", "))")
+    print("usage: stageshot SHOT OUT.png [--width N] [--samples N] [--view NAME]\nshots: \(Shot.all.keys.sorted().joined(separator: ", ")), head.ACTOR")
     exit(2)
 }
-guard let make = Shot.all[CommandLine.arguments[1]] else {
-    print("unknown shot; choose from \(Shot.all.keys.sorted().joined(separator: ", "))")
+let content = StageContent(device: device, folder: StageContent.locate())
+let name = CommandLine.arguments[1]
+let folder = content.folder
+let heightOfActor = { (id: String) -> Float? in
+    (try? Data(contentsOf: folder.appending(path: "actors/\(id).json"))).flatMap { try? JSONDecoder().decode(ActorManifest.self, from: $0) }.map(\.height)
+}
+guard let shot = Shot.all[name]?() ?? Shot.headshot(name, height: heightOfActor) else {
+    print("unknown shot; choose from \(Shot.all.keys.sorted().joined(separator: ", ")) or head.ACTOR")
     exit(2)
 }
 
-let shot = make()
-let content = StageContent(device: device, folder: StageContent.locate())
 let renderer = try StageRenderer(content: content, quality: .master)
 let troupe = try Troupe(content: content.folder, cast: shot.state.actors.map(\.cast))
 let performance = shot.performance ?? .waiting(shot.state.actors, isFemale: { Shot.women.contains($0) })

@@ -226,9 +226,11 @@ final class ActorAsset {
         var names: [String] = []
         materials = try manifest.submeshes.map { part in
             var material = SurfaceMaterial.plain(color: .one, roughness: 1, model: SurfaceMaterial.model(part.model))
-            names.append("\(part.texture)_base")
+            names += ["\(part.texture)_base", "\(part.texture)_surface"]
             material.base = try content.texture("\(part.texture)_base")
-            material.uniforms.maps = MAP_BASE
+            material.surface = try content.texture("\(part.texture)_surface")
+            material.uniforms.maps = MAP_BASE | MAP_SURFACE
+            material.uniforms.metallic = 0
             if part.model == "hair" {
                 material.uniforms.roughness = 0.62
                 material.uniforms.alphaCutoff = 0.42
@@ -236,11 +238,9 @@ final class ActorAsset {
                 material.isAlphaTested = true
                 material.isDoubleSided = true
             } else {
-                names += ["\(part.texture)_normal", "\(part.texture)_surface"]
+                names.append("\(part.texture)_normal")
                 material.normal = try content.texture("\(part.texture)_normal")
-                material.surface = try content.texture("\(part.texture)_surface")
-                material.uniforms.maps |= MAP_NORMAL | MAP_SURFACE
-                material.uniforms.metallic = 0
+                material.uniforms.maps |= MAP_NORMAL
             }
             if part.model == "fabric" { material.paint = "wardrobe" }
             return material

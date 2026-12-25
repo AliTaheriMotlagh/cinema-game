@@ -81,6 +81,37 @@ import Testing
         #expect(s.averageStops > -7 && s.averageStops < 3 && s.spread > 1, "\(s)")
     }
 
+    @Test("A bright screen shows lamps brighter than white, and everything else as before")
+    func headroom() throws {
+        var c = CameraState(position: SIMD3(0.9, 1.35, 1.2), focalLength: 35)
+        c.aim(at: SIMD3(-0.12, 1.1, -0.95))
+        c.exposure = ExposureSettings(tStop: 2.8, exposureIndex: 800)
+        var frame = StageFrame(state: StageState(set: "office", camera: c, atmosphere: Atmosphere(hour: 23, haze: 0)), poses: [:], time: 0)
+        frame.hidesGear = true
+        let width = 160, height = 90
+        func pixels(_ headroom: Float) throws -> [Float16] {
+            let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba16Float, width: width, height: height, mipmapped: false)
+            d.usage = [.renderTarget, .shaderRead]
+            d.storageMode = .shared
+            let target = try #require(bench.renderer.device.makeTexture(descriptor: d))
+            frame.headroom = headroom
+            for i in 0 ..< 5 {
+                frame.isCut = i == 0
+                try bench.renderer.draw(frame, to: target)
+                bench.renderer.waitUntilIdle()
+            }
+            var out = [Float16](repeating: 0, count: width * height * 4)
+            out.withUnsafeMutableBytes { target.getBytes($0.baseAddress!, bytesPerRow: width * 8, from: MTLRegionMake2D(0, 0, width, height), mipmapLevel: 0) }
+            return out
+        }
+        let plain = try pixels(1), bright = try pixels(4)
+        let whitest = plain.max() ?? 0, glow = stride(from: 0, to: bright.count, by: 4).map { bright[$0] }.max() ?? 0
+        #expect(whitest <= 1 && glow > 1.25, "\(whitest), \(glow)")
+        let calm = stride(from: 0, to: plain.count, by: 4).filter { plain[$0] < 0.5 && plain[$0 + 1] < 0.5 }
+        let change = calm.map { Double(abs(plain[$0] - bright[$0])) }.reduce(0, +) / Double(max(calm.count, 1))
+        #expect(calm.count > 2000 && change < 0.03, "\(calm.count), \(change)")
+    }
+
     @Test("A picture that cannot be made is an error, and the next ones still come")
     func recovers() throws {
         let missing = StageFrame(state: StageState(set: "nowhere"), poses: [:], time: 0)

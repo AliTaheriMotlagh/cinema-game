@@ -12,6 +12,25 @@ struct Shot {
 
     static let women: Set<String> = ["mara", "ines", "ruth"]
 
+    /// "head.ines": one of the company close up, lit from the front, the side and behind, to judge hair and skin.
+    static func headshot(_ name: String, height: (String) -> Float?) -> Shot? {
+        guard name.hasPrefix("head."), case let cast = String(name.dropFirst(5)), let tall = height(cast) else { return nil }
+        let eyes = tall - 0.12
+        var camera = CameraState(position: SIMD3(0.75, eyes + 0.1, 1.25), focalLength: 60, exposure: ExposureSettings(tStop: 4), whiteBalance: 5600, aspect: .academy)
+        camera.aim(at: SIMD3(0, eyes, 0.02))
+        camera.focusDistance = 1.4
+        return Shot(state: StageState(
+            set: Limbo.id, camera: camera,
+            lights: [
+                FilmLight(id: "key", name: "Key", fixture: "softbox", position: SIMD3(-1.0, tall + 0.6, 1.9), target: SIMD3(0, eyes, 0), dimmer: 0.26, kelvin: 5600),
+                FilmLight(id: "fill", name: "Fill", fixture: "book", position: SIMD3(2.0, eyes, 1.4), target: SIMD3(0, eyes, 0), dimmer: 0.05, kelvin: 5600),
+                FilmLight(id: "back", name: "Back", fixture: "fresnel650", position: SIMD3(-0.6, tall + 0.9, -1.9), target: SIMD3(0, eyes + 0.05, 0), dimmer: 0.35, kelvin: 4300),
+            ],
+            actors: [ActorState(id: "a", cast: cast, position: .zero, facing: 0.1)], atmosphere: Atmosphere(hour: 23, haze: 0)
+        ),
+        grade: Grade(look: "neutral"))
+    }
+
     static let all: [String: @Sendable () -> Shot] = [
         "portrait": {
             var camera = CameraState(position: SIMD3(0.35, 1.62, 2.1), focalLength: 50, exposure: ExposureSettings(tStop: 2), whiteBalance: 4300)

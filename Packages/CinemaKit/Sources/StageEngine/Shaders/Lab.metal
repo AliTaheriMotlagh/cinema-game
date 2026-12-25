@@ -123,6 +123,7 @@ fragment float4 labFragment(
     }
 
     float3 graded;
+    float glow = 1.0;
     float signal = luminance(color);
     if (lab.view == MONITOR_FALSE_COLOR) {
         graded = falseColor(log2(max(signal, 1e-6) / 0.18), log2(lab.clip / 0.18));
@@ -153,7 +154,13 @@ fragment float4 labFragment(
         look = lookGrey + chroma * lab.lookMix.x;
         c = mix(c, look, lab.lookMix.w);
 
-        graded = printTransform(max(logDecode(c), 0.0));
+        float3 light = max(logDecode(c), 0.0);
+        graded = printTransform(light);
+        // On a screen that can go past white, lamps and windows do. Everything up to a bright face stays as it was.
+        if (lab.headroom > 1.0 && lab.view == MONITOR_GRADED) {
+            float over = log2(max(luminance(light), 1e-6) / 0.18);
+            glow = pow(mix(1.0, min(lab.headroom, 6.0), square(smoothstep(2.6, 7.0, over))), 1.0 / 2.2);
+        }
         graded = lab.lookShadow.w + saturate(graded) * (1.0 - lab.lookShadow.w);
         if (lab.view == MONITOR_BLACK_AND_WHITE) { graded = float3(luminance(graded)); }
     }
@@ -179,9 +186,9 @@ fragment float4 labFragment(
         float stripe = step(0.5, fract((in.position.x + in.position.y + lab.frameIndex * 0.6) / 14.0));
         if (luminance(saturate(graded)) > lab.zebraLevel) { graded = mix(graded, float3(stripe), 0.65); }
     }
-    graded *= lab.fade;
+    graded = saturate(graded) * glow * lab.fade;
     if (outside) { graded = mix(float3(luminance(graded)), graded, 0.4) * lab.outsideDim; }
     // One bit of noise hides banding in smooth gradients.
     graded += (hash12(in.position.xy + fmod(lab.frameIndex, 61.0) * 3.1) - 0.5) / 255.0;
-    return float4(saturate(graded), 1.0);
+    return float4(clamp(graded, 0.0, max(1.0, lab.headroom)), 1.0);
 }

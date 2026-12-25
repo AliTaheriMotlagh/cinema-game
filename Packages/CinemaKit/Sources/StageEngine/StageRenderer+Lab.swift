@@ -182,6 +182,7 @@ extension StageRenderer {
         u.grain = isMeasuring ? 0 : Float(look.grain * grade.lookStrength)
         u.grainSize = Float(look.grainSize)
         u.fade = isMeasuring ? 1 : Float(p.frame.monitor.fade)
+        u.headroom = isMeasuring ? 1 : max(1, p.frame.headroom)
         u.flicker = Float(p.frame.flicker)
         u.outsideDim = Float(p.frame.monitor.outsideDim)
         u.view = p.frame.monitor.view.rawValue

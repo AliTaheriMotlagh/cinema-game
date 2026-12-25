@@ -63,6 +63,8 @@ public struct StageFrame: Sendable {
     public var viewer: CameraState?
     /// Brightness multiplier from lamps that pulse with the mains.
     public var flicker = 1.0
+    /// How many times brighter than white the screen can go right now. 1 on an ordinary screen, and in every file.
+    public var headroom: Float = 1
     /// The microphone on its pole. It is drawn even when the other gear is painted out: seeing it is the point.
     public var microphone: Microphone?
 

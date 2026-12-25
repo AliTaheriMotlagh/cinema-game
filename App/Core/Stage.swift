@@ -303,6 +303,7 @@ final class Stage {
         frame.isCut = cutNow
         frame.viewer = viewer
         frame.microphone = microphone
+        frame.headroom = view.headroom
         if showsFlicker {
             let e = setup.camera.exposure, depth = Exposure.flicker(shutterAngle: e.shutterAngle, frameRate: e.frameRate, mains: 50, lampDepth: 0.9)
             frame.flicker = 1 + depth * 2.2 * sin(idleTime * 2 * .pi * 3.4)

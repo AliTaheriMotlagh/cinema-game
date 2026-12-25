@@ -9,12 +9,11 @@ struct StageView {
 
     private func makeView(_ coordinator: Coordinator) -> MTKView {
         let view = MonitorView(frame: .zero, device: MTLCreateSystemDefaultDevice())
-        view.colorPixelFormat = .bgra8Unorm
+        view.prepare(for: nil)
         view.depthStencilPixelFormat = .invalid
         view.framebufferOnly = true
         view.preferredFramesPerSecond = 60
         view.delegate = coordinator
-        (view.layer as? CAMetalLayer)?.colorspace = CGColorSpace(name: CGColorSpace.sRGB)
         return view
     }
 
@@ -31,6 +30,30 @@ struct StageView {
     }
 }
 
+extension MTKView {
+    /// A screen that can go past white gets pictures with room for it. Others get the usual kind, which costs half as much.
+    fileprivate func prepare(for brightest: CGFloat?) {
+        let isBright = (brightest ?? 1) > 1.4, layer = layer as? CAMetalLayer
+        colorPixelFormat = isBright ? .rgba16Float : .bgra8Unorm
+        layer?.colorspace = CGColorSpace(name: isBright ? CGColorSpace.extendedSRGB : CGColorSpace.sRGB)
+        #if os(iOS) || os(macOS)
+        layer?.wantsExtendedDynamicRangeContent = isBright
+        #endif
+    }
+
+    /// How far past white the screen can go at this moment. It changes with the brightness of the room and the battery.
+    var headroom: Float {
+        guard colorPixelFormat == .rgba16Float else { return 1 }
+        #if os(iOS)
+        return Float(window?.screen.currentEDRHeadroom ?? 1)
+        #elseif os(macOS)
+        return Float(window?.screen?.maximumExtendedDynamicRangeColorComponentValue ?? 1)
+        #else
+        return 1
+        #endif
+    }
+}
+
 #if os(macOS)
 extension StageView: NSViewRepresentable {
     func makeNSView(context: Context) -> MTKView { makeView(context.coordinator) }
@@ -44,6 +67,7 @@ private final class MonitorView: MTKView {
     override func viewDidMoveToWindow() {
         super.viewDidMoveToWindow()
         window?.makeFirstResponder(self)
+        prepare(for: window?.screen?.maximumPotentialExtendedDynamicRangeColorComponentValue)
     }
 
     override func keyDown(with event: NSEvent) {
@@ -66,5 +90,12 @@ extension StageView: UIViewRepresentable {
     static func dismantleUIView(_ view: MTKView, coordinator _: Coordinator) { close(view) }
 }
 
-private final class MonitorView: MTKView {}
+private final class MonitorView: MTKView {
+    #if os(iOS)
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        prepare(for: window?.screen.potentialEDRHeadroom)
+    }
+    #endif
+}
 #endif

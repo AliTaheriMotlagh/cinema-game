@@ -221,6 +221,7 @@ typedef struct {
     float keyTolerance;
     float keySpill;
     float keySoftness;
+    float headroom;                     // how many times brighter than white the screen can go, 1 on an ordinary one
 } LabUniforms;
 
 typedef struct {

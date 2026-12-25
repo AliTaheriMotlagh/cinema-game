@@ -25,6 +25,8 @@
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Roll Credits saves your finished films to Photos when you ask it to.</string>
 	<key>GCSupportsControllerUserInteraction</key><true/>
+	<key>GCSupportsGameMode</key><true/>
+	<key>LSSupportsGameMode</key><true/>
 	<key>GCSupportedGameControllers</key>
 	<array><dict><key>ProfileName</key><string>ExtendedGamepad</string></dict></array>
 	<key>ITSAppUsesNonExemptEncryption</key><false/>

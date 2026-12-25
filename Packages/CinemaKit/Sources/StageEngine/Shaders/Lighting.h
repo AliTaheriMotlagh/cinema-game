@@ -158,6 +158,9 @@ struct Surface {
     float roughness;
     int model;
     float scatter;
+    float hair;          // how much of this is hair, painted or cut out
+    float single;        // one strand against the next, 0.5 in the middle
+    float3 strand;       // the way the hair lies
 };
 
 struct SpecularFrame {
@@ -187,10 +190,38 @@ inline float3 diffuseResponse(thread const Surface& s, float3 direction, float s
     float plain = size > 0.0 ? horizonClip(cosine, size, table2) * size : saturate(cosine);
     if (s.model != MATERIAL_SKIN && s.model != MATERIAL_HAIR) { return float3(plain); }
     float smoothCosine = dot(s.smoothNormal, direction);
-    float3 wrap = (s.model == MATERIAL_SKIN ? float3(0.12, 0.055, 0.04) : float3(0.12)) * s.scatter;
+    float3 wrap = mix(float3(0.12, 0.055, 0.04), float3(0.12), s.hair) * s.scatter;
     float3 mixed = mix(float3(cosine), float3(smoothCosine), float3(0.4, 0.25, 0.2) * s.scatter);
     float3 wrapped = saturate((mixed + wrap) / square(1.0 + wrap));
     return mix(float3(plain), wrapped * amount, saturate(1.0 - size));
+}
+
+// Light on strands of hair, after Marschner's three paths in the short form of Brian Karis (Epic Games, SIGGRAPH 2016):
+// off the outside, through the strand, and back out after a bounce inside, which takes on the colour of the hair.
+// `spread` is how wide the source is. The result is per unit of illuminance.
+inline float schlick(float f0, float cosine) { return f0 + (1.0 - f0) * pow(1.0 - saturate(cosine), 5.0); }
+
+inline float3 strandResponse(thread const Surface& s, float3 L, float spread) {
+    float sinL = clamp(dot(s.strand, L), -1.0, 1.0), sinV = clamp(dot(s.strand, s.view), -1.0, 1.0);
+    float cosD = max(cos(0.5 * abs(asin(sinV) - asin(sinL))), 0.1);
+    float3 aroundL = L - sinL * s.strand, aroundV = s.view - sinV * s.strand;
+    float cosPhi = dot(aroundL, aroundV) * rsqrt(dot(aroundL, aroundL) * dot(aroundV, aroundV) + 1e-4);
+    float middle = sqrt(saturate(0.5 + 0.5 * cosPhi));
+    float shift = 0.035 + (s.single - 0.5) * 0.10;
+    float3 width = sqrt(square(float3(0.17, 0.11, 0.30)) + square(spread));
+    float3 along = exp(-0.5 * square((sinL + sinV - float3(-2.0 * shift, shift, 4.0 * shift)) / width)) / (2.5066 * width);
+    float3 body = clamp(s.albedo, 0.004, 0.95);
+
+    float3 outside = float3(along.x * 0.25 * middle * schlick(0.046, sqrt(saturate(0.5 + 0.5 * dot(s.view, L)))));
+    float bounce = schlick(0.046, cosD * 0.5);
+    float3 inside = along.z * exp(17.0 * cosPhi - 16.78) * square(1.0 - bounce) * bounce * pow(body, 0.8 / cosD);
+    float bend = 1.0 / (1.19 / cosD + 0.36 * cosD);
+    float offset = middle * (1.0 + bend * (0.6 - 0.8 * cosPhi));
+    float entry = schlick(0.046, cosD * sqrt(saturate(1.0 - offset * offset)));
+    float3 through = along.y * exp(-3.65 * cosPhi - 3.98) * square(1.0 - entry) * pow(body, 0.5 * sqrt(saturate(1.0 - square(offset * bend))) / cosD);
+    // Hair painted on a head has the head behind it, so nothing comes through.
+    float facing = s.model == MATERIAL_SKIN ? smoothstep(-0.2, 0.35, dot(s.smoothNormal, L)) : 1.0;
+    return (outside + inside * 2.0 + (s.model == MATERIAL_SKIN ? float3(0.0) : through)) * facing;
 }
 
 struct LightResult {
@@ -206,7 +237,7 @@ inline LightResult evaluateLight(
     if (light.direction.w == LIGHT_KIND_SUN) {
         float3 L = -light.direction.xyz;
         float3 response = diffuseResponse(s, L, 0.0, table2);
-        if (all(response <= 0.0)) { return r; }
+        if (all(response <= 0.0) && s.hair <= 0.0) { return r; }
         float visible = shadowVisibility(light, s.position, s.smoothNormal, shadows, query);
         if (visible <= 0.0) { return r; }
         // radiance.rgb holds illuminance / pi, so diffuse matches the panels below.
@@ -218,6 +249,7 @@ inline LightResult evaluateLight(
         float visibility = 0.5 / (NoL * sqrt(NoV * NoV * (1.0 - a2) + a2) + NoV * sqrt(NoL * NoL * (1.0 - a2) + a2) + 1e-5);
         float3 fresnel = s.f0 + (1.0 - s.f0) * pow(1.0 - saturate(dot(s.view, H)), 5.0);
         r.specular = light.radiance.rgb * kPi * min(d * visibility, 400.0) * fresnel * NoL * visible;
+        if (s.hair > 0.0) { r.specular = mix(r.specular, light.radiance.rgb * kPi * strandResponse(s, L, 0.0) * visible, s.hair); }
         return r;
     }
 
@@ -242,10 +274,14 @@ inline LightResult evaluateLight(
     g = dot(g, centre) < 0.0 ? -g : g;
     float specular = horizonClip(g.z / max(gloss, 1e-6), gloss, table2) * gloss;
 
-    if (all(response <= 1e-6) && specular <= 1e-6) { return r; }
+    if (all(response <= 1e-6) && specular <= 1e-6 && s.hair <= 0.0) { return r; }
     float visible = shadowVisibility(light, s.position, s.smoothNormal, shadows, query);
     r.diffuse = light.radiance.rgb * response * shape * visible;
     r.specular = light.radiance.rgb * specular * frame.scale * shape * visible;
+    if (s.hair > 0.0) {
+        float3 shine = kPi * size * strandResponse(s, f / max(size, 1e-6), 0.5 * sqrt(size));
+        r.specular = mix(r.specular, light.radiance.rgb * shine * shape * visible, s.hair);
+    }
     return r;
 }
 

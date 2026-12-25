@@ -8,7 +8,7 @@ struct RollCreditsApp: App {
         WindowGroup {
             Group {
                 if let game {
-                    RootView().environment(game).environment(game.stage)
+                    RootView().opensDoors(game).environment(game).environment(game.stage)
                 } else {
                     VStack(spacing: px(12)) {
                         Text("Roll Credits").font(.title(34, heavy: true))
@@ -29,6 +29,9 @@ struct RollCreditsApp: App {
         .defaultSize(width: 1280, height: 760)
         #elseif os(visionOS)
         .defaultSize(width: 1600, height: 900)
+        #endif
+        #if !os(tvOS)
+        .commands { GoMenu(game: game) }
         #endif
     }
 }

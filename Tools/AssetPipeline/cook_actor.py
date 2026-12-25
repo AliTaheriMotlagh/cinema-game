@@ -248,23 +248,13 @@ def main():
     # Textures: gloss maps become roughness, everything goes to ASTC.
     temporary = pathlib.Path(bpy.app.tempdir)
     jobs = []
-    for name, size in (("head", 2048), ("body", 2048), ("opacity", 1024)):
+    for name in ("head", "body"):  # cook_hair.py makes the cut-out hair
         stem = str(textures[name])
-        if not pathlib.Path(f"{stem}_color.tga").exists():
-            continue  # some actors have modelled hair instead of a cut-out texture
-        color = {"head": head_color, "body": body_color}.get(name)
-        if color is None:
-            color = image(f"{stem}_color.tga")
-        if name != "opacity":
-            color[:, :, 3] = 1
-        else:
-            color = halve(color)
+        color = {"head": head_color, "body": body_color}[name]
+        color[:, :, 3] = 1
         png = temporary / f"{actor}_{name}_base.png"
         save_png(color, png)
-        quality = "ASTC5x5" if name == "opacity" else "ASTC6x6"
-        jobs.append(((png, out / "textures" / f"{actor}_{name}_base.ktx", "color"), {"quality": quality, "size": size}))
-        if name == "opacity":
-            continue
+        jobs.append(((png, out / "textures" / f"{actor}_{name}_base.ktx", "color"), {"size": 2048}))
         gloss = halve(image(f"{stem}_specular.tga"))[:, :, :3].mean(axis=2)
         rough = np.clip(0.80 - 0.95 * gloss, 0.40, 0.84) if name == "head" else np.clip(0.93 - 1.5 * gloss, 0.22, 0.95)
         surface = np.stack([np.ones_like(rough), rough, np.zeros_like(rough), np.ones_like(rough)], axis=2)

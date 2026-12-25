@@ -87,7 +87,7 @@ fragment SurfaceOutput surfaceFragment(
     if (alphaTested) {
         // Dithered edges look like fine strands once frames are blended together.
         float noise = interleavedNoise(in.position.xy, frame.frameIndex);
-        if (base.a < mix(material.alphaCutoff, noise, 0.35)) { discard_fragment(); }
+        if (base.a < mix(material.alphaCutoff, noise, 0.55)) { discard_fragment(); }
     }
 
     float3 smoothNormal = normalize(in.normal);
@@ -118,10 +118,24 @@ fragment SurfaceOutput surfaceFragment(
         return far;
     }
 
-    float3 packed = float3(1.0);
-    if (material.maps & MAP_SURFACE) { packed = surfaceMap.sample(linearRepeat, uv, bias(frame.mipBias)).rgb; }
+    float4 packed = float4(1.0);
+    if (material.maps & MAP_SURFACE) { packed = surfaceMap.sample(linearRepeat, uv, bias(frame.mipBias)); }
     float occlusion = packed.r;
     float roughness = saturate(packed.g * material.roughness);
+    // People keep the lie of their hair where props keep their shadows and metal. See Tools/AssetPipeline/cook_hair.py.
+    float hair = 0.0;
+    float3 strand = smoothNormal;
+    if ((material.model == MATERIAL_SKIN || material.model == MATERIAL_HAIR) && (material.maps & MAP_SURFACE)) {
+        occlusion = 1.0;
+        hair = packed.b;
+        if (hair > 0.01) {
+            float2 lie = packed.ra * 2.0 - 1.0;
+            float angle = 0.5 * atan2(lie.y, lie.x + 1e-4);
+            float3 across = normalize(in.tangent.xyz - smoothNormal * dot(in.tangent.xyz, smoothNormal) + 1e-6);
+            strand = normalize(across * cos(angle) + cross(smoothNormal, across) * in.tangent.w * sin(angle) + normal * 0.02);
+            roughness = mix(roughness, 0.62, hair);
+        }
+    }
     float metallic = (material.maps & MAP_SURFACE) ? packed.b * material.metallic : material.metallic;
     float dielectric = 0.04 * material.specular;
 
@@ -147,7 +161,10 @@ fragment SurfaceOutput surfaceFragment(
     s.view = normalize(frame.cameraPosition.xyz - in.world);
     s.model = material.model;
     s.scatter = frame.skinScatter;
-    if (material.model == MATERIAL_SKIN) { dielectric = 0.028; }
+    s.hair = hair;
+    s.single = packed.g;
+    s.strand = strand;
+    if (material.model == MATERIAL_SKIN) { dielectric = mix(0.028, 0.018, hair); }
     if (material.model == MATERIAL_EYE) { roughness = 0.06; dielectric = 0.04; s.normal = normalize(mix(normal, smoothNormal, 0.8)); }
     s.roughness = roughness;
     s.albedo = base.rgb * (1.0 - metallic);
@@ -221,7 +238,7 @@ fragment SurfaceOutput surfaceFragment(
     }
     out.direct = float4(min(direct, 30000.0), luminance(response) * specularOcclusion);
     out.ambient = float4(min(ambient + mirrored, 30000.0), 1.0);
-    out.normal = float4(encodeNormal(s.normal), roughness, material.model == MATERIAL_SKIN ? 1.0 : 0.0);
+    out.normal = float4(encodeNormal(s.normal), roughness, material.model == MATERIAL_SKIN ? 1.0 - hair : 0.0);
     float2 now = in.current.xy / in.current.w, then = in.previous.xy / in.previous.w;
     out.velocity = (now - then) * float2(0.5, -0.5);
     return out;
