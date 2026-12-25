@@ -1,4 +1,5 @@
 import Foundation
+import Wording
 
 /// The branches of a film crew, in the order a production meets them.
 public enum Department: String, Codable, CaseIterable, Sendable, Identifiable {
@@ -95,6 +96,9 @@ public struct CastMember: Identifiable, Hashable, Sendable {
         CastMember(id: "otis", name: "Otis Falk", isFemale: false, note: "A big presence with a gentle voice.", playingAge: 35...50, warmth: 0.75, menace: 0.5, comedy: 0.8, stillness: 0.55, dayRate: 1100),
         CastMember(id: "sam", name: "Sam Ferro", isFemale: false, note: "Restless, funny, never the same take twice.", playingAge: 22...32, warmth: 0.7, menace: 0.3, comedy: 0.9, stillness: 0.2, dayRate: 800),
     ]
+
+    /// What the floor calls them, in the language of the game.
+    public var firstName: String { String(name.said.prefix { $0 != " " }) }
 
     public static func named(_ id: String) -> CastMember { all.first { $0.id == id } ?? all[0] }
 }

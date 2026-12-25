@@ -1,5 +1,6 @@
 import StudioCore
 import SwiftUI
+import Wording
 
 /// The production board: cards go in columns until every note is satisfied.
 struct BoardStation: View {
@@ -40,9 +41,10 @@ struct BoardStation: View {
         .padding(.horizontal, px(12)).padding(.vertical, px(8))
         .background(Theme.slate.ignoresSafeArea())
         .overlay(alignment: .topLeading) {
+            // The finger knows no language: places on the glass are counted from the left.
             if let drag {
                 BoardCard(card: card(drag.id), unit: board.unit, isPicked: true).frame(width: px(190), height: cardHeight).rotationEffect(.degrees(-2)).shadow(radius: 12)
-                    .position(drag.place).allowsHitTesting(false)
+                    .position(drag.place).allowsHitTesting(false).keepsItsSides()
             }
         }
         .coordinateSpace(.named(Self.space))
@@ -58,10 +60,10 @@ struct BoardStation: View {
     private var header: some View {
         HStack(spacing: px(10)) {
             BackButton(symbol: "xmark")
-            Text(board.prompt).font(.title(isTight ? 19 : 24)).lineLimit(1).minimumScaleFactor(0.7).accessibilityAddTraits(.isHeader)
+            Text(board.prompt.said).font(.title(isTight ? 19 : 24)).lineLimit(1).minimumScaleFactor(0.7).accessibilityAddTraits(.isHeader)
             Spacer(minLength: px(6))
-            MonitorButton(symbol: "lightbulb", label: "Place one card for me. Costs \(Scoring.helpCost) points", action: help).accessibilityIdentifier("showMe").comesLast()
-            ActionButton(title: loose.isEmpty ? "Check the board" : "\(loose.count) left", symbol: "checkmark") { check() }.disabled(!loose.isEmpty && !leavesSomething).accessibilityIdentifier("check")
+            MonitorButton(symbol: "lightbulb", label: say("Place one card for me. Costs \(Scoring.helpCost) points"), action: help).accessibilityIdentifier("showMe").comesLast()
+            ActionButton(title: loose.isEmpty ? say("Check the board") : say("\(loose.count) left"), symbol: "checkmark") { check() }.disabled(!loose.isEmpty && !leavesSomething).accessibilityIdentifier("check")
         }
     }
 
@@ -78,7 +80,7 @@ struct BoardStation: View {
         .scrollIndicators(.never).scrollDisabled(drag != nil)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.black.opacity(0.28), in: .rect(cornerRadius: px(6)))
-        .overlay { if loose.isEmpty { Text("All placed").font(.label(14)).foregroundStyle(Theme.dim) } }
+        .overlay { if loose.isEmpty { Text(say("All placed")).font(.label(14)).foregroundStyle(Theme.dim) } }
         .contentShape(.rect)
         .onTapGesture { if let picked { put(picked, in: nil, at: 0) } }
         .modifier(DropFrame(id: "bin", space: Self.space, frames: $frames))
@@ -95,9 +97,9 @@ struct BoardStation: View {
         let ids = placed[slot.id] ?? [], load = ids.reduce(0) { $0 + card($1).size }, isOver = load > slot.capacity + 1e-9
         return VStack(alignment: .leading, spacing: px(5)) {
             HStack(alignment: .firstTextBaseline) {
-                Text(slot.title).font(.label(14)).lineLimit(2).minimumScaleFactor(0.7)
+                Text(slot.title.said).font(.label(14)).lineLimit(2).minimumScaleFactor(0.7)
                 Spacer(minLength: 2)
-                if slot.capacity < 100, board.slots.count > 1 || !board.unit.isEmpty { Text("\(load.formatted())/\(slot.capacity.formatted())\(board.unit)").font(.gear(16)).foregroundStyle(isOver ? Theme.record : Theme.dim) }
+                if slot.capacity < 100, board.slots.count > 1 || !board.unit.isEmpty { Text(BoardCard.amount(load, of: slot.capacity, board.unit)).font(.gear(16)).foregroundStyle(isOver ? Theme.record : Theme.dim) }
             }
             .frame(minHeight: px(24))
             ForEach(ids, id: \.self) { cell(card($0)) }
@@ -105,7 +107,7 @@ struct BoardStation: View {
                 Button { if let picked { put(picked, in: slot.id, at: ids.count) } } label: {
                     RoundedRectangle(cornerRadius: px(4)).strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [6, 4])).foregroundStyle(.white.opacity(0.4)).frame(height: min(cardHeight, px(40))).contentShape(.rect)
                 }
-                .buttonStyle(Press()).accessibilityLabel("Place in \(slot.title)").accessibilityIdentifier("place.\(slot.id)")
+                .buttonStyle(Press()).accessibilityLabel(say("Place in \(slot.title)")).accessibilityIdentifier("place.\(slot.id)")
             }
             Spacer(minLength: 0)
         }
@@ -115,22 +117,22 @@ struct BoardStation: View {
         .contentShape(.rect)
         .onTapGesture { if let picked { put(picked, in: slot.id, at: ids.count) } }
         .modifier(DropFrame(id: slot.id, space: Self.space, frames: $frames))
-        .accessibilityElement(children: .contain).accessibilityLabel(slot.title).accessibilityIdentifier("slot.\(slot.id)")
+        .accessibilityElement(children: .contain).accessibilityLabel(slot.title.said).accessibilityIdentifier("slot.\(slot.id)")
     }
 
     private var notes: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: px(isTight ? 6 : 9)) {
-                Text("Notes from the office").font(.label(13)).foregroundStyle(Theme.dim)
+                Text(say("Notes from the office")).font(.label(13)).foregroundStyle(Theme.dim)
                 ForEach(Array(board.demands.enumerated()), id: \.offset) { i, demand in
                     HStack(alignment: .firstTextBaseline, spacing: px(7)) {
                         let state = checked?[i]
                         Image(systemName: state == nil ? "circle" : state == true ? "checkmark" : "xmark").font(.symbol(11, .bold)).foregroundStyle(state == nil ? Theme.dim : state == true ? Theme.good : Theme.record).frame(width: px(14))
-                        Text(demand.text).font(.label(isTight ? 13 : 15)).foregroundStyle(state == false ? .white : .white.opacity(0.8)).fixedSize(horizontal: false, vertical: true)
+                        Text(demand.text.said).font(.label(isTight ? 13 : 15)).foregroundStyle(state == false ? .white : .white.opacity(0.8)).fixedSize(horizontal: false, vertical: true)
                     }
-                    .accessibilityElement(children: .combine).accessibilityValue(checked.map { $0[i] ? "satisfied" : "not satisfied" } ?? "not checked yet")
+                    .accessibilityElement(children: .combine).accessibilityValue(checked.map { $0[i] ? say("satisfied") : say("not satisfied") } ?? say("not checked yet"))
                 }
-                if checks > 0, checked?.allSatisfy(\.self) == false { Text("Each check costs \(Scoring.helpCost) points.").font(.label(12)).foregroundStyle(Theme.lamp) }
+                if checks > 0, checked?.allSatisfy(\.self) == false { Text(say("Each check costs \(Scoring.helpCost) points.")).font(.label(12)).foregroundStyle(Theme.lamp) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -152,8 +154,8 @@ struct BoardStation: View {
                 drop(card.id, at: g.location)
             })
             #endif
-            .accessibilityLabel("\(card.title). \(card.detail)\(board.unit.isEmpty ? "" : ". \(card.size.formatted()) \(board.unit)")").accessibilityAddTraits(picked == card.id ? .isSelected : []).accessibilityIdentifier("card.\(card.id)")
-            .accessibilityActions { ForEach(board.slots) { slot in Button("Move to \(slot.title)") { put(card.id, in: slot.id, at: placed[slot.id]?.count ?? 0) } } }
+            .accessibilityLabel([card.title.said, card.detail.said, board.unit.isEmpty ? "" : BoardCard.amount(card.size, board.unit)].filter { !$0.isEmpty }.joined(separator: ". ")).accessibilityAddTraits(picked == card.id ? .isSelected : []).accessibilityIdentifier("card.\(card.id)")
+            .accessibilityActions { ForEach(board.slots) { slot in Button(say("Move to \(slot.title)")) { put(card.id, in: slot.id, at: placed[slot.id]?.count ?? 0) } } }
     }
 
     // MARK: Moves
@@ -228,18 +230,25 @@ struct BoardCard: View {
     var unit: String
     var isPicked = false
 
+    /// How much room a card takes, and how much of the column is used.
+    static func amount(_ size: Double, of whole: Double? = nil, _ unit: String) -> String {
+        func number(_ v: Double) -> String { numeral(v, digits: v == v.rounded() ? 0 : 1) }
+        guard let whole else { return say("\(number(size)) \(unit)") }
+        return unit.isEmpty ? say("\(number(size)) of \(number(whole))") : say("\(number(size)) of \(number(whole)) \(unit)")
+    }
+
     /// The colours of production strips.
     private static let tints: [Color] = [Color(red: 0.97, green: 0.96, blue: 0.92), Color(red: 0.99, green: 0.89, blue: 0.55), Color(red: 0.66, green: 0.80, blue: 0.93), Color(red: 0.72, green: 0.88, blue: 0.70), Color(red: 0.96, green: 0.74, blue: 0.64), Color(red: 0.85, green: 0.74, blue: 0.90)]
 
     var body: some View {
         HStack(spacing: px(8)) {
             VStack(alignment: .leading, spacing: 0) {
-                Text(card.title).font(.label(13.5)).lineLimit(2).minimumScaleFactor(0.65)
-                if !card.detail.isEmpty { Text(card.detail).font(.script(10.5)).opacity(0.75).lineLimit(1).minimumScaleFactor(0.7) }
+                Text(card.title.said).font(.label(13.5)).lineLimit(2).minimumScaleFactor(0.65)
+                if !card.detail.isEmpty { Text(card.detail.said).font(.script(10.5)).opacity(0.75).lineLimit(1).minimumScaleFactor(0.7) }
             }
             .multilineTextAlignment(.leading)
             Spacer(minLength: 0)
-            if !unit.isEmpty { Text("\(card.size.formatted())\(unit)").font(.gear(17)) }
+            if !unit.isEmpty { Text(Self.amount(card.size, unit)).font(.gear(17)) }
         }
         .foregroundStyle(Theme.ink).padding(.horizontal, px(9)).padding(.vertical, px(3)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .background(Self.tints[card.tint % Self.tints.count], in: .rect(cornerRadius: px(3)))

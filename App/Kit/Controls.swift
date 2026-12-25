@@ -1,5 +1,6 @@
 import StudioCore
 import SwiftUI
+import Wording
 
 /// A row of values on a ring, like the ring on a lens.
 struct DialSpec {
@@ -41,11 +42,12 @@ struct Dial: View {
                 if !Device.canPoint { step(10, "forward.end.fill") }
             }
         }
+        .keepsItsSides()
         .onAppear { place = Double(spec.nearest(value)) }
         .onChange(of: value) { if origin == nil { withAnimation(.snappy(duration: 0.15)) { place = Double(spec.nearest(value)) } } }
         .onChange(of: spec.title) { place = Double(spec.nearest(value)) }
         .accessibilityElement(children: Device.hasSteps ? .contain : .ignore)
-        .accessibilityLabel(spec.title)
+        .accessibilityLabel(spec.title.said)
         .accessibilityValue(spec.label(value))
         .accessibilityIdentifier("dial.\(spec.title)")
         .accessibilityAdjustableAction { turn($0 == .increment ? 1 : -1) }
@@ -54,7 +56,7 @@ struct Dial: View {
     private var reading: some View {
         let layout = isFlat ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: px(8)))
         return layout {
-            Text(spec.title).font(.label(isFlat ? 12 : 13)).foregroundStyle(Theme.dim)
+            Text(spec.title.said).font(.label(isFlat ? 12 : 13)).foregroundStyle(Theme.dim)
             Text(spec.label(value)).font(.gear(isFlat ? 22 : 25)).foregroundStyle(.white).contentTransition(.numericText())
         }
         .lineLimit(1).minimumScaleFactor(0.7).frame(width: isFlat ? px(88) : nil, alignment: .leading)
@@ -101,7 +103,7 @@ struct Dial: View {
     private func step(_ clicks: Int, _ symbol: String) -> some View {
         Button { turn(clicks) } label: { Image(systemName: symbol).font(.symbol(13, .bold)).foregroundStyle(.white).frame(width: px(Device.canPoint ? 40 : 30), height: px(36)).background(.white.opacity(0.12), in: .rect(cornerRadius: px(5))) }
             .buttonStyle(Press()).buttonRepeatBehavior(.enabled)
-            .accessibilityLabel("\(spec.title) \(clicks > 0 ? "up" : "down")").accessibilityIdentifier("dial.\(spec.title).\(clicks > 0 ? "up" : "down")\(abs(clicks) > 1 ? ".fast" : "")")
+            .accessibilityLabel(clicks > 0 ? say("\(spec.title) up") : say("\(spec.title) down")).accessibilityIdentifier("dial.\(spec.title).\(clicks > 0 ? "up" : "down")\(abs(clicks) > 1 ? ".fast" : "")")
     }
 
     private func turn(_ clicks: Int) {
@@ -115,18 +117,18 @@ struct Fader: View {
     var title: String
     @Binding var value: Double
     var range: ClosedRange<Double> = 0 ... 1
-    var label: (Double) -> String = { String(format: "%.0f%%", $0 * 100) }
+    var label: (Double) -> String = { say("\($0 * 100, digits: 0)%") }
     var onEnd: () -> Void = {}
 
     var body: some View {
         VStack(alignment: .leading, spacing: px(2)) {
             HStack {
-                Text(title).font(.label(13)).foregroundStyle(Theme.dim).lineLimit(1)
+                Text(title.said).font(.label(13)).foregroundStyle(Theme.dim).lineLimit(1)
                 Spacer(minLength: px(6))
                 Text(label(value)).font(.gear(17)).foregroundStyle(.white)
             }
             .accessibilityHidden(true)
-            track
+            track.keepsItsSides()
         }
     }
 
@@ -155,7 +157,7 @@ struct Fader: View {
         #else
         Slider(value: $value, in: range) { if !$0 { onEnd() } }
             .labelsHidden().tint(Self.fill).frame(minHeight: 34)
-            .accessibilityLabel(title).accessibilityValue(label(value)).accessibilityIdentifier("fader.\(title)")
+            .accessibilityLabel(title.said).accessibilityValue(label(value)).accessibilityIdentifier("fader.\(title)")
         #endif
     }
 
@@ -164,7 +166,7 @@ struct Fader: View {
             value = min(max(value + way * (range.upperBound - range.lowerBound) / 25, range.lowerBound), range.upperBound)
             onEnd()
         } label: { Image(systemName: symbol).font(.symbol(12, .bold)).foregroundStyle(.white).frame(width: px(28), height: px(28)).background(.white.opacity(0.14), in: .circle) }
-            .buttonStyle(Press(shape: .circle)).buttonRepeatBehavior(.enabled).accessibilityLabel("\(title) \(way > 0 ? "up" : "down")")
+            .buttonStyle(Press(shape: .circle)).buttonRepeatBehavior(.enabled).accessibilityLabel(way > 0 ? say("\(title) up") : say("\(title) down"))
     }
 }
 
@@ -182,7 +184,7 @@ struct Choices<Value: Hashable>: View {
             HStack(spacing: px(6)) {
                 ForEach(options, id: \.value) { option in
                     Button { selection = option.value; Haptics.click() } label: {
-                        Text(option.name).font(.label(14)).foregroundStyle(option.value == selection ? Theme.black : .white).lineLimit(1).padding(.horizontal, px(12)).frame(height: px(38))
+                        Text(option.name.said).font(.label(14)).foregroundStyle(option.value == selection ? Theme.black : .white).lineLimit(1).padding(.horizontal, px(12)).frame(height: px(38))
                             .background(option.value == selection ? Color.white : Theme.key, in: .rect(cornerRadius: px(5))).frame(minHeight: px(44))
                             .contentShape(.rect)
                     }
@@ -210,13 +212,13 @@ struct Breaker: View {
                     RoundedRectangle(cornerRadius: px(3)).fill(.white.opacity(0.14)).frame(width: px(16), height: px(28))
                     RoundedRectangle(cornerRadius: px(2.5)).fill(isOn ? Theme.lamp : .white.opacity(0.5)).frame(width: px(12), height: px(12)).padding(px(2))
                 }
-                Text(title).font(.label(15)).foregroundStyle(isOn ? .white : Theme.dim).lineLimit(1)
+                Text(title.said).font(.label(15)).foregroundStyle(isOn ? .white : Theme.dim).lineLimit(1)
                 Spacer(minLength: 0)
             }
             .frame(minHeight: px(44)).contentShape(.rect)
         }
         .buttonStyle(Press())
-        .accessibilityLabel(title).accessibilityValue(isOn ? "On" : "Off").accessibilityAddTraits(.isToggle).accessibilityIdentifier("breaker.\(title)")
+        .accessibilityLabel(title.said).accessibilityValue(isOn ? say("On") : say("Off")).accessibilityAddTraits(.isToggle).accessibilityIdentifier("breaker.\(title)")
     }
 }
 
@@ -233,6 +235,7 @@ struct ThumbStick: View {
                 .opacity(vector == .zero ? 0.25 : 1)
         }
         .frame(width: size, height: size)
+        .keepsItsSides()
         .contentShape(.circle)
         #if !os(tvOS)
         .gesture(DragGesture(minimumDistance: 0).onChanged { g in
@@ -243,13 +246,13 @@ struct ThumbStick: View {
         }.onEnded { _ in vector = .zero })
         #endif
         .accessibilityElement()
-        .accessibilityLabel("Walk the camera")
-        .accessibilityHint("Drag to move the camera across the floor")
+        .accessibilityLabel(say("Walk the camera"))
+        .accessibilityHint(say("Drag to move the camera across the floor"))
         .accessibilityIdentifier("stick")
-        .accessibilityAction(named: "Step forward") { nudge(SIMD2(0, 1)) }
-        .accessibilityAction(named: "Step back") { nudge(SIMD2(0, -1)) }
-        .accessibilityAction(named: "Step left") { nudge(SIMD2(-1, 0)) }
-        .accessibilityAction(named: "Step right") { nudge(SIMD2(1, 0)) }
+        .accessibilityAction(named: say("Step forward")) { nudge(SIMD2(0, 1)) }
+        .accessibilityAction(named: say("Step back")) { nudge(SIMD2(0, -1)) }
+        .accessibilityAction(named: say("Step left")) { nudge(SIMD2(-1, 0)) }
+        .accessibilityAction(named: say("Step right")) { nudge(SIMD2(1, 0)) }
     }
 
     /// One step for players who cannot drag.

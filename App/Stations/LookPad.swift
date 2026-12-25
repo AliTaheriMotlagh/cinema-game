@@ -1,5 +1,6 @@
 import StageModel
 import SwiftUI
+import Wording
 
 /// The picture as a handle: drag to pan and tilt, pinch or scroll to push in. A remote takes hold of the camera first.
 struct LookPad: View {
@@ -15,15 +16,15 @@ struct LookPad: View {
         #else
         Color.clear.contentShape(.rect)
             .gesture(drag.simultaneously(with: pinch), isEnabled: isEnabled)
-            .accessibilityElement().accessibilityLabel("The picture").accessibilityHint("Actions turn the camera").accessibilityIdentifier("picture")
+            .accessibilityElement().accessibilityLabel(say("The picture")).accessibilityHint(say("Actions turn the camera")).accessibilityIdentifier("picture")
             .accessibilityActions {
                 if isEnabled {
-                    Button("Pan left") { stage.look(0.1, 0) }
-                    Button("Pan right") { stage.look(-0.1, 0) }
-                    Button("Tilt up") { stage.look(0, 0.1) }
-                    Button("Tilt down") { stage.look(0, -0.1) }
-                    Button("Push in") { stage.push(0.25) }
-                    Button("Pull out") { stage.push(-0.25) }
+                    Button(say("Pan left")) { stage.look(0.1, 0) }
+                    Button(say("Pan right")) { stage.look(-0.1, 0) }
+                    Button(say("Tilt up")) { stage.look(0, 0.1) }
+                    Button(say("Tilt down")) { stage.look(0, -0.1) }
+                    Button(say("Push in")) { stage.push(0.25) }
+                    Button(say("Pull out")) { stage.push(-0.25) }
                 }
             }
             #if os(macOS)
@@ -60,7 +61,7 @@ struct OperateButton: View {
         Button { stage.remote = isHolding ? nil : .aim } label: {
             HStack(spacing: px(8)) {
                 Image(systemName: isHolding ? "video.fill" : "video").font(.symbol(15))
-                Text(label).font(.label(15)).lineLimit(1)
+                Text(label.said).font(.label(15)).lineLimit(1)
             }
             .foregroundStyle(isHolding ? Theme.black : .white).padding(.horizontal, px(14)).frame(minHeight: px(40))
             .background(isHolding ? AnyShapeStyle(Theme.lamp) : AnyShapeStyle(.black.opacity(0.5)), in: .rect(cornerRadius: px(5)))
@@ -76,10 +77,10 @@ struct OperateButton: View {
 
     private var label: String {
         switch stage.remote {
-        case nil: "Operate"
-        case .aim: "Swipe to aim"
-        case .walk: "Swipe to walk"
-        case .lift: "Swipe to lift"
+        case nil: say("Operate")
+        case .aim: say("Swipe to aim")
+        case .walk: say("Swipe to walk")
+        case .lift: say("Swipe to lift")
         }
     }
 }
@@ -165,6 +166,7 @@ struct SetScreen<Overlay: View, Top: View, Leading: View, Trailing: View, Bottom
             .frame(width: room.width, height: room.height, alignment: .top)
             .opacity(isCovered ? 0 : 1)
         }
+        .keepsItsSides()
         .onAppear(perform: place)
         .onChange(of: stage.isReady) { place() }
     }

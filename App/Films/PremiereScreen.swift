@@ -2,6 +2,7 @@ import SoundLab
 import StageModel
 import StudioCore
 import SwiftUI
+import Wording
 
 /// Lights down. The crew finishes what is open, the film plays with its credits, and then the papers arrive.
 struct PremiereScreen: View {
@@ -37,8 +38,8 @@ struct PremiereScreen: View {
 
     private var curtain: some View {
         VStack(spacing: px(20)) {
-            Text(film.title).font(.title(38)).multilineTextAlignment(.center).accessibilityAddTraits(.isHeader)
-            Working(text: phase == .judging ? "The papers go to print" : crew.note.isEmpty ? "The house fills up" : crew.note, share: phase == .judging ? nil : crew.share)
+            Text(film.title.said).font(.title(38)).multilineTextAlignment(.center).accessibilityAddTraits(.isHeader)
+            Working(text: phase == .judging ? say("The papers go to print") : crew.note.isEmpty ? say("The house fills up") : crew.note, share: phase == .judging ? nil : crew.share)
         }
         .padding(px(24)).frame(maxWidth: .infinity, maxHeight: .infinity)
         .overlay(alignment: .topLeading) { BackButton(symbol: "xmark").inCorner() }
@@ -52,7 +53,7 @@ struct PremiereScreen: View {
             Marquee(film: film, moment: player.moment, credits: film.credits(player: game.playerName, earned: game.progress.earned))
             #if !os(tvOS)
             Color.clear.contentShape(.rect).onTapGesture { withAnimation(.easeOut(duration: 0.2)) { showsControls.toggle() } }
-                .accessibilityElement().accessibilityLabel("The film").accessibilityHint("Shows the controls").accessibilityAddTraits(.isButton).accessibilityIdentifier("screen")
+                .accessibilityElement().accessibilityLabel(say("The film")).accessibilityHint(say("Shows the controls")).accessibilityAddTraits(.isButton).accessibilityIdentifier("screen")
             #endif
             if showsControls || !Device.canPoint { controls(player).transition(.opacity) }
         }
@@ -67,20 +68,21 @@ struct PremiereScreen: View {
             }
             Spacer()
             HStack(spacing: px(12)) {
-                MonitorButton(symbol: player.isPlaying ? "pause.fill" : "play.fill", label: player.isPlaying ? "Pause" : "Play") { player.isPlaying ? player.pause() : player.play() }.accessibilityIdentifier("play")
+                MonitorButton(symbol: player.isPlaying ? "pause.fill" : "play.fill", label: player.isPlaying ? say("Pause") : say("Play")) { player.isPlaying ? player.pause() : player.play() }.accessibilityIdentifier("play")
                 #if !os(tvOS)
-                Slider(value: Binding(get: { player.time }, set: { player.seek($0) }), in: 0 ... max(player.duration, 1)).tint(.white).accessibilityLabel("Place in the film")
+                Slider(value: Binding(get: { player.time }, set: { player.seek($0) }), in: 0 ... max(player.duration, 1)).tint(.white).accessibilityLabel(say("Place in the film"))
                 #else
                 ProgressView(value: min(player.time, player.duration), total: max(player.duration, 1)).tint(.white)
                 #endif
                 Text("\(clock(player.time)) / \(clock(player.duration))").font(.gear(17)).monospacedDigit()
             }
+            .keepsItsSides()
             .monitorPanel(8)
         }
         .padding(px(16))
     }
 
-    private func clock(_ t: Double) -> String { String(format: "%d:%02d", Int(t) / 60, Int(t) % 60) }
+    private func clock(_ t: Double) -> String { numerals(String(format: "%d:%02d", Int(t) / 60, Int(t) % 60)) }
 
     // MARK: Work
 
@@ -89,7 +91,7 @@ struct PremiereScreen: View {
         do {
             film = try await crew.prepare(film, for: .shots, game: game)
         } catch is CancellationError { return } catch {
-            game.problem = "The film could not be finished. \(error.localizedDescription)"
+            game.problem = say("The film could not be finished. \(error.localizedDescription)")
             if !game.path.isEmpty { game.path.removeLast() }
             return
         }
@@ -137,20 +139,20 @@ struct Marquee: View {
                 switch moment {
                 case let .title(t):
                     Color.black
-                    Text(film.title).font(.custom("Futura-Medium", size: 88 * unit)).kerning(2 * unit).multilineTextAlignment(.center).opacity(min(1, t / 0.8) * min(1, max(0, (FilmProject.titleLength - 0.4 - t) / 0.6)))
+                    Text(film.title.said).font(.card(.title, 88 * unit)).kerning(Typeface.tracking(2 * unit)).multilineTextAlignment(.center).opacity(min(1, t / 0.8) * min(1, max(0, (FilmProject.titleLength - 0.4 - t) / 0.6)))
                 case let .credits(t):
                     Color.black
                     let y = CreditsLayout.scroll(at: t, length: film.creditsLength, rows: credits.count)
                     ZStack {
-                        Text(film.title).font(.custom("Futura-Medium", size: 60 * unit)).position(x: g.size.width / 2, y: h * y)
+                        Text(film.title.said).font(.card(.title, 60 * unit)).position(x: g.size.width / 2, y: h * y)
                         ForEach(Array(credits.enumerated()), id: \.offset) { i, credit in
                             let row = h * (y + CreditsLayout.head + Double(i) * CreditsLayout.row)
                             if row > -80, row < h + 80 {
                                 HStack(spacing: 48 * unit) {
-                                    Text(credit.role.credit).foregroundStyle(.white.opacity(0.68)).frame(maxWidth: .infinity, alignment: .trailing)
-                                    Text(credit.name).frame(maxWidth: .infinity, alignment: .leading)
+                                    Text(credit.role.credit.said).foregroundStyle(.white.opacity(0.68)).frame(maxWidth: .infinity, alignment: .trailing)
+                                    Text(credit.name.said).frame(maxWidth: .infinity, alignment: .leading)
                                 }
-                                .font(.custom("Futura-Medium", size: 30 * unit)).lineLimit(1).position(x: g.size.width / 2, y: row)
+                                .reads().font(.card(.title, 30 * unit)).lineLimit(1).position(x: g.size.width / 2, y: row)
                             }
                         }
                     }
@@ -161,6 +163,7 @@ struct Marquee: View {
             }
             .foregroundStyle(.white).frame(width: g.size.width, height: g.size.height)
         }
+        .keepsItsSides()
         .ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true)
     }
 }
@@ -173,8 +176,8 @@ private struct PromiseLine: View {
         HStack(alignment: .firstTextBaseline, spacing: px(10)) {
             Image(systemName: promise.isKept ? "hand.raised.fill" : "hand.raised.slash").font(.symbol(15)).foregroundStyle(promise.isKept ? Theme.good : Theme.record)
             VStack(alignment: .leading, spacing: px(2)) {
-                Text("\(promise.name): \(promise.isKept ? "kept" : "broken")").font(.label(16))
-                Text(promise.note).font(.script(14)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
+                Text(promise.isKept ? say("\(promise.name): kept") : say("\(promise.name): broken")).font(.label(16))
+                Text(promise.note.said).font(.script(14)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
             }
         }
         .accessibilityElement(children: .combine).accessibilityIdentifier("promise")
@@ -201,11 +204,11 @@ private struct Papers: View {
                     HStack(alignment: .top, spacing: px(20)) {
                         if !isTight { Poster(film: film).frame(width: px(150), height: px(225)) }
                         VStack(alignment: .leading, spacing: px(8)) {
-                            Text(film.title).font(.title(32)).accessibilityAddTraits(.isHeader).accessibilityIdentifier("reviews")
+                            Text(film.title.said).font(.title(32)).accessibilityAddTraits(.isHeader).accessibilityIdentifier("reviews")
                             HStack(spacing: px(4)) { ForEach(0 ..< 5, id: \.self) { Image(systemName: $0 < report.stars ? "star.fill" : "star").font(.symbol(18)).foregroundStyle($0 < report.stars ? Theme.lamp : .white.opacity(0.3)) } }
-                                .accessibilityElement().accessibilityLabel("\(report.stars) of 5 stars")
-                            Text("\(report.tickets.formatted()) tickets. \(report.audience)% of the audience would see it again.").font(.label(16)).foregroundStyle(Theme.dim)
-                            ForEach(report.awards, id: \.self) { award in Label(award, systemImage: "laurel.leading").font(.label(16)).foregroundStyle(Theme.lamp) }
+                                .accessibilityElement().accessibilityLabel(say("\(report.stars) of 5 stars"))
+                            Text(say("\(report.tickets.formatted(.number.locale(Wording.language.locale))) tickets. \(report.audience)% of the audience would see it again.")).font(.label(16)).foregroundStyle(Theme.dim)
+                            ForEach(report.awards, id: \.self) { award in Label(award.said, systemImage: "laurel.leading").font(.label(16)).foregroundStyle(Theme.lamp) }
                         }
                     }
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: px(230)), spacing: px(12), alignment: .top)], spacing: px(12)) {
@@ -236,13 +239,13 @@ private struct Papers: View {
                 case .working: QuietButton(title: "Stop", symbol: "xmark") { exporter.cancel() }.accessibilityIdentifier("stopExport")
                 case let .done(url):
                     #if !os(tvOS)
-                    ShareLink(item: url, preview: SharePreview(film.title)) {
-                        HStack(spacing: px(7)) { Image(systemName: "square.and.arrow.up"); Text("Share") }.font(.label(16)).foregroundStyle(.white).padding(.horizontal, px(15)).frame(minHeight: px(44)).overlay(RoundedRectangle(cornerRadius: px(5)).stroke(Theme.line)).contentShape(.rect)
+                    ShareLink(item: url, preview: SharePreview(film.title.said)) {
+                        HStack(spacing: px(7)) { Image(systemName: "square.and.arrow.up"); Text(say("Share")) }.font(.label(16)).foregroundStyle(.white).padding(.horizontal, px(15)).frame(minHeight: px(44)).overlay(RoundedRectangle(cornerRadius: px(5)).stroke(Theme.line)).contentShape(.rect)
                     }
                     .buttonStyle(Press()).accessibilityIdentifier("share")
                     #endif
                     if Exporter.canSaveToPhotos {
-                        QuietButton(title: "Save to Photos", symbol: "photo") { Task { note = await Exporter.saveToPhotos(url) ? "The film is in Photos." : "Photos did not take the film. Allow Roll Credits to add to your library in Settings." } }.accessibilityIdentifier("savePhotos")
+                        QuietButton(title: "Save to Photos", symbol: "photo") { Task { note = await Exporter.saveToPhotos(url) ? say("The film is in Photos.") : say("Photos did not take the film. Allow Roll Credits to add to your library in Settings.") } }.accessibilityIdentifier("savePhotos")
                     }
                 }
             }
@@ -250,11 +253,11 @@ private struct Papers: View {
             case let .working(share):
                 VStack(alignment: .leading, spacing: px(5)) {
                     ProgressView(value: share).tint(Theme.lamp)
-                    Text("The lab prints every frame: \(Int(share * 100))%. Keep the game open.").font(.label(14)).foregroundStyle(Theme.dim)
+                    Text(say("The lab prints every frame: \(Int(share * 100))%. Keep the game open.")).font(.label(14)).foregroundStyle(Theme.dim)
                 }
                 .accessibilityElement(children: .combine).accessibilityIdentifier("exporting")
-            case let .failed(why): Text("The lab stopped. \(why)").font(.label(15)).foregroundStyle(Theme.record).fixedSize(horizontal: false, vertical: true)
-            case .done: Text(note ?? "The movie file is ready.").font(.label(15)).foregroundStyle(Theme.good).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("exported")
+            case let .failed(why): Text(say("The lab stopped. \(why)")).font(.label(15)).foregroundStyle(Theme.record).fixedSize(horizontal: false, vertical: true)
+            case .done: Text(note ?? say("The movie file is ready.")).font(.label(15)).foregroundStyle(Theme.good).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("exported")
             case .idle: EmptyView()
             }
         }
@@ -273,13 +276,13 @@ private struct Clipping: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: px(8)) {
-            Text(review.paper).font(.title(16)).foregroundStyle(Theme.ink)
+            Text(review.paper.said).font(.title(16)).foregroundStyle(Theme.ink)
             Rectangle().fill(Theme.ink.opacity(0.35)).frame(height: 1)
-            Text("“\(review.quote)”").font(.script(14)).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
+            Text(say("“\(review.quote)”")).font(.script(14)).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
             HStack(spacing: px(2)) { ForEach(0 ..< 5, id: \.self) { Image(systemName: $0 < review.stars ? "star.fill" : "star").font(.symbol(11)).foregroundStyle(Theme.ink.opacity($0 < review.stars ? 0.9 : 0.3)) } }
         }
         .padding(px(14)).frame(maxWidth: .infinity, alignment: .leading).background(Color(red: 0.93, green: 0.91, blue: 0.86), in: .rect(cornerRadius: px(1)))
-        .accessibilityElement(children: .ignore).accessibilityLabel("\(review.paper): \(review.quote) \(review.stars) of 5 stars")
+        .accessibilityElement(children: .ignore).accessibilityLabel(say("\(review.paper): \(review.quote) \(review.stars) of 5 stars"))
     }
 }
 
@@ -288,9 +291,9 @@ private struct CraftLine: View {
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: px(14)) {
-            Text(craft.name).font(.label(16)).frame(width: px(90), alignment: .leading)
-            Text("\(craft.score)").font(.gear(22)).foregroundStyle(craft.score >= 70 ? Theme.good : craft.score >= 50 ? Theme.lamp : Theme.record).frame(width: px(36), alignment: .trailing)
-            Text(craft.note).font(.label(14)).foregroundStyle(Theme.dim).frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
+            Text(craft.name.said).font(.label(16)).frame(width: px(90), alignment: .leading)
+            Text(numeral(craft.score)).font(.gear(22)).foregroundStyle(craft.score >= 70 ? Theme.good : craft.score >= 50 ? Theme.lamp : Theme.record).frame(width: px(36), alignment: .trailing)
+            Text(craft.note.said).font(.label(14)).foregroundStyle(Theme.dim).frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .combine)
     }

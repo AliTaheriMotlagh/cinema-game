@@ -192,7 +192,7 @@ enum Player {
                 guard let take = day.roll() else { continue }
                 let trust = day.players["a"]?.trust ?? 0
                 day.cut(at: 0.8)
-                let word = day.word
+                let word = day.word.english
                 Player.answer(&day)
                 let after = day.players["a"]?.trust ?? .nan
                 if take.fault == nil { bad += 1; #expect(after < trust) } else { good += 1; #expect(word.contains("Good eyes") || day.isOver) }

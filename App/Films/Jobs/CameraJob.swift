@@ -5,6 +5,7 @@ import SoundLab
 import StageModel
 import StudioCore
 import SwiftUI
+import Wording
 
 /// Pick an angle, roll, and operate it while the scene plays. The take is what the hands did.
 struct CameraJob: View {
@@ -95,24 +96,24 @@ struct CameraJob: View {
     private var list: some View {
         VStack(alignment: .leading, spacing: px(6)) {
             Button { hasPuller.toggle(); if !tools.contains(tool) { tool = tools[0] } } label: {
-                Label(hasPuller ? "Focus puller on" : "You pull focus", systemImage: "scope").font(.label(14)).foregroundStyle(.white).frame(minHeight: px(40))
+                Label(hasPuller ? say("Focus puller on") : say("You pull focus"), systemImage: "scope").font(.label(14)).foregroundStyle(.white).frame(minHeight: px(40))
             }
             .buttonStyle(Press()).accessibilityIdentifier("puller")
-            if let lens = bench.film.rule?.lens { RuleNote(text: "One lens: \(Int(lens)) mm. Walk instead.") }
+            if let lens = bench.film.rule?.lens { RuleNote(text: say("One lens: \(Int(lens)) mm. Walk instead.")) }
             if mine.isEmpty {
-                Text("The company films every angle you leave.").font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
+                Text(say("The company films every angle you leave.")).font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
             } else {
                 ScrollView {
                     VStack(spacing: px(4)) {
                         ForEach(mine) { shot in
                             HStack(spacing: px(6)) {
                                 Button { watch(shot) } label: {
-                                    HStack { Image(systemName: shown == shot.id ? "stop.fill" : "play.fill").font(.symbol(11)); Text(shot.name).font(.label(14)).lineLimit(1).minimumScaleFactor(0.7); Spacer(minLength: 0) }
+                                    HStack { Image(systemName: shown == shot.id ? "stop.fill" : "play.fill").font(.symbol(11)); Text(shot.name.said).font(.label(14)).lineLimit(1).minimumScaleFactor(0.7); Spacer(minLength: 0) }
                                         .foregroundStyle(.white).frame(minHeight: px(40)).contentShape(.rect)
                                 }
                                 .buttonStyle(Press()).accessibilityIdentifier("shot.\(shot.name)")
                                 Button { bench.work.removeShot(shot.id); Haptics.click() } label: { Image(systemName: "trash").font(.symbol(13)).foregroundStyle(Theme.dim).frame(width: px(34), height: px(40)) }
-                                    .buttonStyle(Press()).accessibilityLabel("Throw away \(shot.name)")
+                                    .buttonStyle(Press()).accessibilityLabel(say("Throw away \(shot.name)"))
                             }
                         }
                     }
@@ -132,7 +133,7 @@ struct CameraJob: View {
             .frame(width: px(66), height: px(66)).contentShape(.circle)
         }
         .buttonStyle(Press(shape: .circle)).disabled(phase == .slate)
-        .accessibilityLabel(phase == .framing ? "Roll" : "Cut").accessibilityIdentifier("take")
+        .accessibilityLabel(phase == .framing ? say("Roll|the command") : say("Cut|the command")).accessibilityIdentifier("take")
     }
 
     // MARK: Work

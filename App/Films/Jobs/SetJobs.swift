@@ -2,6 +2,7 @@ import FilmScience
 import StageModel
 import StudioCore
 import SwiftUI
+import Wording
 
 extension Stage {
     /// Brings on a scene from a film, at the moment everybody has reached their marks, seen from the master angle.
@@ -27,9 +28,9 @@ struct AngleRow: View {
     }
 
     private func name(_ angle: AutoCrew.Angle) -> String {
-        guard let part = angle.favours, let actor = stage.setup.state.actor(part) else { return angle == .master ? "Wide" : "Profile" }
-        let first = CastMember.named(actor.cast).name.components(separatedBy: " ")[0]
-        return angle == .overA || angle == .overB ? "Over, on \(first)" : first
+        guard let part = angle.favours, let actor = stage.setup.state.actor(part) else { return angle == .master ? say("Wide") : say("Profile") }
+        let first = CastMember.named(actor.cast).firstName
+        return angle == .overA || angle == .overB ? say("Over, on \(first)") : first
     }
 }
 
@@ -135,7 +136,7 @@ struct DirectionJob: View {
             HStack(spacing: px(12)) {
                 if player == nil { AngleRow(angle: $angle) } else { LinePrompt(script: bench.work.script, reading: bench.work.reading ?? Reading(), names: bench.work.names, performance: bench.work.performance, time: player?.time ?? 0) }
                 Spacer(minLength: 0)
-                ActionButton(title: player == nil ? "Rehearse" : "Cut", symbol: player == nil ? "play.fill" : "stop.fill") { player == nil ? rehearse() : stopWatching() }.accessibilityIdentifier("rehearse")
+                ActionButton(title: player == nil ? say("Rehearse") : say("Cut|the command"), symbol: player == nil ? "play.fill" : "stop.fill") { player == nil ? rehearse() : stopWatching() }.accessibilityIdentifier("rehearse")
             }
         }
         .overlay { note }
@@ -167,9 +168,9 @@ struct DirectionJob: View {
             VStack(alignment: .leading, spacing: px(12)) {
                 if bench.work.state.actors.count > 1 { eyes }
                 BlockingPanel()
-                Fader(title: "How big they play it", value: $intensity, range: 0.5 ... 1.6, label: { $0 < 0.8 ? "A whisper" : $0 < 1.2 ? "As written" : $0 < 1.4 ? "Big" : "To the back row" })
+                Fader(title: "How big they play it", value: $intensity, range: 0.5 ... 1.6, label: { $0 < 0.8 ? say("A whisper") : $0 < 1.2 ? say("As written") : $0 < 1.4 ? say("Big") : say("To the back row") })
                 if bench.work.hasPlayersShots, hasNews {
-                    Text("New staging means new shots. The takes you filmed for this scene will go.").font(.label(13)).foregroundStyle(Theme.lamp).fixedSize(horizontal: false, vertical: true)
+                    Text(say("New staging means new shots. The takes you filmed for this scene will go.")).font(.label(13)).foregroundStyle(Theme.lamp).fixedSize(horizontal: false, vertical: true)
                 }
             }
             .padding(px(12))
@@ -180,11 +181,11 @@ struct DirectionJob: View {
     /// Whose scene it is. The company cuts it from that side, and the press will ask.
     private var eyes: some View {
         VStack(alignment: .leading, spacing: px(5)) {
-            Text("Whose scene is it?").font(.label(15))
-            Choices(options: bench.work.state.actors.map { ($0.id, CastMember.named($0.cast).name.components(separatedBy: " ")[0]) } + [(SceneWork.nobody, "Nobody’s")], selection: Binding(
+            Text(say("Whose scene is it?")).font(.label(15))
+            Choices(options: bench.work.state.actors.map { ($0.id, CastMember.named($0.cast).firstName) } + [(SceneWork.nobody, "Nobody’s")], selection: Binding(
                 get: { bench.work.eyes ?? SceneWork.nobody }, set: { bench.film.tell(bench.scene, through: $0) }
             ))
-            Text(bench.work.eyes == nil ? "We watch from outside, and take no side." : "We stay with this face, most of all when the other one is talking.").font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
+            Text(bench.work.eyes == nil ? say("We watch from outside, and take no side.") : say("We stay with this face, most of all when the other one is talking.")).font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -223,7 +224,7 @@ struct DirectionJob: View {
                 guard !Task.isCancelled else { return }
                 player = watch
                 watch.play(from: 0)
-            } catch { game.problem = "The rehearsal stopped. \(error.localizedDescription)" }
+            } catch { game.problem = say("The rehearsal stopped. \(error.localizedDescription)") }
         }
     }
 
@@ -247,7 +248,7 @@ struct LightingJob: View {
 
     private var tools: [Tool] { [.lights, .practicals, .iris, .filter, .sensitivity, .whiteBalance, .haze] + (stage.manifest?.isExterior == true ? [.hour, .rain] : []) }
     private var goals: [Goal] {
-        let names = Dictionary(uniqueKeysWithValues: stage.setup.state.actors.map { ($0.id, CastMember.named($0.cast).name.components(separatedBy: " ")[0]) })
+        let names = Dictionary(uniqueKeysWithValues: stage.setup.state.actors.map { ($0.id, CastMember.named($0.cast).firstName) })
         return Critics.lightGoals(bench.work.script.mood, parts: names)
     }
 
@@ -356,7 +357,7 @@ struct ColourJob: View {
                 MonitorButton(symbol: "square.split.2x1", label: "Show it ungraded", isOn: isBefore, action: compare).accessibilityIdentifier("compare")
             }
         } bottom: {
-            Fader(title: "Moment", value: $time, range: bench.work.range, label: { String(format: "%.1f s", $0) }).frame(maxWidth: px(620))
+            Fader(title: "Moment", value: $time, range: bench.work.range, label: { say("\($0, digits: 1) s") }).frame(maxWidth: px(620))
         }
         .onAppear { open() }
         .onChange(of: bench.scene) { collect(); open() }

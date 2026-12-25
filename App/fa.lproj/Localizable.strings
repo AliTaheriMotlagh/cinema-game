@@ -1,0 +1,15 @@
+/* Siri and the Shortcuts app. The words of the game itself are in Packages/CinemaKit/Sources/Wording. */
+"Job on a Film" = "یک شغل در فیلم";
+"Take the Next Lesson" = "درس بعدی را شروع کن";
+"Opens Roll Credits on the lesson that comes next." = "تیتراژ را روی درس بعدی باز می‌کند.";
+"Learn a Job" = "یک شغل یاد بگیر";
+"Opens the lessons of one job on a film." = "درس‌های یک شغل فیلم را باز می‌کند.";
+"Job" = "شغل";
+"Learn to be the ${job}" = "یاد بگیر ${job} باشی";
+"Work on My Films" = "کار روی فیلم‌های من";
+"Opens the films you are making." = "فیلم‌هایی را که می‌سازی باز می‌کند.";
+"Count My Credits" = "شمردن عنوان‌های من";
+"Says which credits you have earned and what comes next." = "می‌گوید چه عنوان‌هایی در تیتراژ گرفته‌ای و بعدی چیست.";
+"Next Lesson" = "درس بعدی";
+"My Films" = "فیلم‌های من";
+"My Credits" = "عنوان‌های من";

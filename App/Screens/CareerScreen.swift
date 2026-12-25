@@ -1,5 +1,6 @@
 import StudioCore
 import SwiftUI
+import Wording
 
 /// The end credits of a film nobody has made yet. Every vacant line is a job to learn.
 struct CareerScreen: View {
@@ -11,13 +12,13 @@ struct CareerScreen: View {
                 ScrollView {
                     LazyVStack(spacing: 0) {
                         VStack(spacing: px(6)) {
-                            Text("Crew").font(.title(34)).accessibilityAddTraits(.isHeader)
-                            Text("\(game.progress.earned.count) of \(Role.all.count) credits earned").font(.label(16)).foregroundStyle(Theme.dim)
+                            Text(say("Crew")).font(.title(34)).accessibilityAddTraits(.isHeader)
+                            Text(say("\(game.progress.earned.count) of \(Role.all.count) credits earned")).font(.label(16)).foregroundStyle(Theme.dim)
                         }
                         .padding(.top, px(34)).padding(.bottom, px(26))
                         ForEach(Department.allCases) { department in
                             let roles = Role.all.filter { $0.department == department }
-                            Text(department.name).font(.title(19)).foregroundStyle(Theme.paper(department)).padding(.top, px(24)).padding(.bottom, px(6)).accessibilityAddTraits(.isHeader)
+                            Text(department.name.said).font(.title(19)).foregroundStyle(Theme.paper(department)).padding(.top, px(24)).padding(.bottom, px(6)).accessibilityAddTraits(.isHeader)
                             ForEach(roles) { role in CreditLine(role: role).padding(.horizontal, Device.canPoint ? 0 : px(240)).id(role.id) }
                         }
                         Color.clear.frame(height: px(110))
@@ -32,7 +33,7 @@ struct CareerScreen: View {
                     Spacer()
                     VStack {
                         Spacer()
-                        ActionButton(title: "Next: \(next.title)", symbol: "play.fill") { game.path.append(.lesson(next.id)) }.accessibilityIdentifier("next")
+                        ActionButton(title: say("Next: \(next.title)"), symbol: "play.fill") { game.path.append(.lesson(next.id)) }.accessibilityIdentifier("next")
                     }
                     .remoteRegion(fills: false)
                 }
@@ -52,7 +53,7 @@ private struct CreditLine: View {
         let hasEarned = game.progress.hasEarned(role.id), share = game.progress.share(of: role.id), lessons = Lesson.lessons(for: role.id)
         Button { game.path.append(.role(role.id)) } label: {
             HStack(alignment: .firstTextBaseline, spacing: px(22)) {
-                Text(role.credit).foregroundStyle(hasEarned ? .white.opacity(0.75) : .white.opacity(0.6)).frame(maxWidth: .infinity, alignment: .trailing).multilineTextAlignment(.trailing)
+                Text(role.credit.said).foregroundStyle(hasEarned ? .white.opacity(0.75) : .white.opacity(0.6)).frame(maxWidth: .infinity, alignment: .trailing).multilineTextAlignment(.trailing)
                 HStack(spacing: px(12)) {
                     if hasEarned {
                         Text(game.playerName).foregroundStyle(.white)
@@ -73,7 +74,7 @@ private struct CreditLine: View {
         }
         .buttonStyle(Press())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(role.title). \(hasEarned ? "Credit earned" : "\(Int(share * Double(lessons.count))) of \(lessons.count) lessons passed")")
+        .accessibilityLabel(hasEarned ? say("\(role.title). Credit earned") : say("\(role.title). \(Int((share * Double(lessons.count)).rounded())) of \(lessons.count) lessons passed"))
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier("role.\(role.id)")
     }
@@ -92,19 +93,19 @@ struct RoleScreen: View {
                     Paper(colour: Theme.paper(role.department)) {
                         VStack(alignment: .leading, spacing: px(18)) {
                             VStack(alignment: .leading, spacing: px(6)) {
-                                Text(role.department.name).font(.label(15)).opacity(0.65)
-                                Text(role.title).font(.title(34)).accessibilityAddTraits(.isHeader)
-                                Text(role.pitch).font(.script(17)).fixedSize(horizontal: false, vertical: true)
+                                Text(role.department.name.said).font(.label(15)).opacity(0.65)
+                                Text(role.title.said).font(.title(34)).accessibilityAddTraits(.isHeader)
+                                Text(role.pitch.said).font(.script(17)).fixedSize(horizontal: false, vertical: true)
                             }
                             if let chapters {
                                 ForEach(Array(chapters.enumerated()), id: \.element.id) { i, chapter in
                                     VStack(alignment: .leading, spacing: px(3)) {
                                         HStack(alignment: .firstTextBaseline, spacing: px(12)) {
-                                            Text("\(i + 1)").font(.gear(22)).frame(width: px(28), alignment: .leading)
-                                            Text(chapter.title).font(.title(21))
+                                            Text(numeral(i + 1)).font(.gear(22)).frame(width: px(28), alignment: .leading)
+                                            Text(chapter.title.said).font(.title(21))
                                         }
                                         .accessibilityElement(children: .combine).accessibilityAddTraits(.isHeader)
-                                        Text(chapter.line).font(.script(14)).opacity(0.85).fixedSize(horizontal: false, vertical: true).padding(.leading, px(40)).padding(.bottom, px(4))
+                                        Text(chapter.line.said).font(.script(14)).opacity(0.85).fixedSize(horizontal: false, vertical: true).padding(.leading, px(40)).padding(.bottom, px(4))
                                         list(chapter.lessons.compactMap(Lesson.named))
                                     }
                                     .padding(.top, px(6)).id(chapter.id)
@@ -113,7 +114,7 @@ struct RoleScreen: View {
                                 list(Lesson.lessons(for: role.id))
                             }
                             if game.progress.hasEarned(role.id) {
-                                Text("Your name is in the credits. Every film you make from now on says so.").font(.script(15))
+                                Text(say("Your name is in the credits. Every film you make from now on says so.")).font(.script(15))
                             }
                         }
                     }
@@ -138,15 +139,15 @@ struct RoleScreen: View {
                     HStack(spacing: px(14)) {
                         Image(systemName: lesson.symbol).font(.symbol(18)).frame(width: px(28)).opacity(0.75)
                         VStack(alignment: .leading, spacing: 0) {
-                            Text(lesson.title).font(.label(19)).multilineTextAlignment(.leading)
+                            Text(lesson.title.said).font(.label(19)).multilineTextAlignment(.leading)
                             // On somebody else's road it helps to know whose job this is.
-                            if lesson.role != role.id { Text(Role.named(lesson.role).title).font(.label(13)).opacity(0.6) }
+                            if lesson.role != role.id { Text(Role.named(lesson.role).title.said).font(.label(13)).opacity(0.6) }
                         }
                         Spacer()
                         if game.progress.isPassed(lesson.id) {
                             PaperStars(count: game.progress.stars(lesson.id))
                         } else {
-                            Image(systemName: "arrow.right").font(.symbol(15, .semibold))
+                            Image(systemName: "arrow.forward").font(.symbol(15, .semibold))
                         }
                     }
                     .frame(minHeight: px(52)).contentShape(.rect)
@@ -163,7 +164,7 @@ struct PaperStars: View {
     var count: Int
     var body: some View {
         HStack(spacing: px(3)) { ForEach(0 ..< 3, id: \.self) { Image(systemName: $0 < count ? "star.fill" : "star").font(.symbol(13)).opacity($0 < count ? 0.9 : 0.3) } }
-            .accessibilityElement().accessibilityLabel("\(count) of 3 stars")
+            .accessibilityElement().accessibilityLabel(say("\(count) of 3 stars"))
     }
 }
 

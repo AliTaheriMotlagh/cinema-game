@@ -1,6 +1,7 @@
 import Observation
 import StudioCore
 import SwiftUI
+import Wording
 
 /// Work on one job of a film. Whatever changes here is the player's, and is kept when they leave.
 struct JobScreen: View {
@@ -22,9 +23,9 @@ struct JobScreen: View {
                 work.environment(bench)
             } else {
                 VStack(spacing: px(18)) {
-                    Text(job.title).font(.title(30)).accessibilityAddTraits(.isHeader)
-                    Text(job.brief).font(.script(16)).foregroundStyle(Theme.dim).multilineTextAlignment(.center)
-                    Working(text: crew.note.isEmpty ? "Opening the set" : crew.note, share: crew.share)
+                    Text(job.title.said).font(.title(30)).accessibilityAddTraits(.isHeader)
+                    Text(job.brief.said).font(.script(16)).foregroundStyle(Theme.dim).multilineTextAlignment(.center)
+                    Working(text: crew.note.isEmpty ? say("Opening the set") : crew.note, share: crew.share)
                 }
                 .padding(px(24)).frame(maxWidth: .infinity, maxHeight: .infinity)
                 .overlay(alignment: .topLeading) { BackButton(symbol: "xmark").inCorner() }
@@ -67,7 +68,7 @@ struct JobScreen: View {
                 // The crew's work is kept, so nobody waits for it twice.
                 game.store(film)
             } catch is CancellationError { return } catch {
-                game.problem = "The set could not be prepared. \(error.localizedDescription)"
+                game.problem = say("The set could not be prepared. \(error.localizedDescription)")
                 if !game.path.isEmpty { game.path.removeLast() }
                 return
             }
@@ -118,10 +119,10 @@ struct JobBar<Middle: View>: View {
     var body: some View {
         @Bindable var bench = bench
         HStack(spacing: px(8)) {
-            MonitorButton(symbol: "xmark", label: "Leave \(title)") { leave(false) }.accessibilityIdentifier("back").comesLast()
-            Text(title).font(.label(17)).lineLimit(1).padding(.horizontal, px(10)).frame(minHeight: px(36)).background(.black.opacity(0.45), in: .rect(cornerRadius: px(5))).accessibilityAddTraits(.isHeader)
+            MonitorButton(symbol: "xmark", label: say("Leave \(title)")) { leave(false) }.accessibilityIdentifier("back").comesLast()
+            Text(title.said).font(.label(17)).lineLimit(1).padding(.horizontal, px(10)).frame(minHeight: px(36)).background(.black.opacity(0.45), in: .rect(cornerRadius: px(5))).accessibilityAddTraits(.isHeader)
             if picksScene, bench.film.scenes.count > 1 {
-                Choices(options: bench.film.scenes.indices.map { ($0, "Scene \($0 + 1)") }, selection: $bench.scene).frame(maxWidth: px(210))
+                Choices(options: bench.film.scenes.indices.map { ($0, say("Scene \($0 + 1)")) }, selection: $bench.scene).frame(maxWidth: px(210))
             }
             middle
             Spacer(minLength: 0)

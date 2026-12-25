@@ -1,7 +1,8 @@
-import Foundation
 import FilmScience
-import StageModel
+import Foundation
 import simd
+import StageModel
+import Wording
 
 /// A scene as the crew receives it: where, when, who and what is said.
 public struct ScriptScene: Codable, Hashable, Identifiable, Sendable {
@@ -66,6 +67,9 @@ public struct Story: Codable, Hashable, Identifiable, Sendable {
     public var parts: [String: String]
     public var scenes: [ScriptScene]
     public var look: String
+
+    /// The name of a character, in the language of the game: the first thing the cast list says about them.
+    public func character(_ part: String) -> String { String((parts[part] ?? part).said.prefix { $0 != "," && $0 != "،" }) }
 
     public static let all: [Story] = [
         Story(id: "reel", title: "The Last Reel", logline: "A retired projectionist hides the only copy of a film that could reopen a case.", genre: "Noir",

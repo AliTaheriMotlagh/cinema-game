@@ -1,5 +1,6 @@
 import StudioCore
 import SwiftUI
+import Wording
 
 /// What is left of the day.
 struct DayClock: View {
@@ -12,13 +13,13 @@ struct DayClock: View {
         HStack(spacing: px(9)) {
             if let hour = day.hour {
                 Image(systemName: "sun.horizon.fill").font(.symbol(15)).foregroundStyle(Theme.lamp)
-                Text(String(format: "%d:%02d", Int(hour), Int(hour * 60) % 60)).font(.gear(18)).foregroundStyle(Theme.lamp)
+                Text(numerals(String(format: "%d:%02d", Int(hour), Int(hour * 60) % 60))).font(.gear(18)).foregroundStyle(Theme.lamp)
             }
-            Text(left < 60 ? "\(left) min left" : "\(left / 60) h \(left % 60) min left").font(.gear(18)).foregroundStyle(isLate ? Theme.record : .white).contentTransition(.numericText()).fixedSize()
+            Text(left < 60 ? say("\(left) min left") : say("\(left / 60) h \(left % 60) min left")).font(.gear(18)).foregroundStyle(isLate ? Theme.record : .white).contentTransition(.numericText()).fixedSize()
             Capsule().fill(.white.opacity(0.2)).frame(width: px(70), height: px(5)).overlay(alignment: .leading) { Capsule().fill(isLate ? Theme.record : Theme.lamp).frame(width: px(70) * share, height: px(5)) }
         }
         .monitorPanel(9).animation(.easeOut(duration: 0.3), value: left)
-        .accessibilityElement(children: .ignore).accessibilityLabel("\(left) minutes left").accessibilityIdentifier("clock")
+        .accessibilityElement(children: .ignore).accessibilityLabel(say("\(left) minutes left")).accessibilityIdentifier("clock")
     }
 }
 
@@ -39,16 +40,16 @@ struct AimList: View {
                             if isMet { Image(systemName: "checkmark").font(.symbol(7, .black)).foregroundStyle(Theme.good) }
                         }
                         .frame(width: px(14), height: px(14)).alignmentGuide(.firstTextBaseline) { $0[.bottom] - px(2) }
-                        Text(aim.text).font(.label(14)).foregroundStyle(isMet ? .white.opacity(0.7) : .white).fixedSize(horizontal: false, vertical: true)
+                        Text(aim.text.said).font(.label(14)).foregroundStyle(isMet ? .white.opacity(0.7) : .white).fixedSize(horizontal: false, vertical: true)
                     }
-                    .accessibilityElement(children: .ignore).accessibilityLabel(aim.text).accessibilityValue(isMet ? "There" : "Not yet")
+                    .accessibilityElement(children: .ignore).accessibilityLabel(aim.text.said).accessibilityValue(isMet ? say("There") : say("Not yet"))
                 }
                 Rectangle().fill(Theme.line).frame(height: 1)
                 ForEach(day.players.values.sorted { $0.part < $1.part }, id: \.part) { player in
                     HStack(alignment: .top, spacing: px(9)) {
                         VStack(alignment: .leading, spacing: px(1)) {
                             Text(names[player.part] ?? "").font(.label(14))
-                            Text(player.temper.note).font(.label(12)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
+                            Text(player.temper.note.said).font(.label(12)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
                         }
                         Spacer(minLength: 0)
                         VStack(alignment: .trailing, spacing: px(4)) {
@@ -60,12 +61,12 @@ struct AimList: View {
                             }
                         }
                     }
-                    .accessibilityElement(children: .ignore).accessibilityLabel(names[player.part] ?? "").accessibilityValue("\(Int(player.quality * 100)) percent. \(player.temper.note) Carrying \(player.carrying) of \(ShootingDay.notesAtOnce) notes")
+                    .accessibilityElement(children: .ignore).accessibilityLabel(names[player.part] ?? "").accessibilityValue(say("\(Int(player.quality * 100)) percent. \(player.temper.note) Carrying \(player.carrying) of \(ShootingDay.notesAtOnce) notes"))
                 }
             }
             .padding(px(12)).frame(maxWidth: .infinity, alignment: .leading)
         }
-        .scrollIndicators(.never).scrollBounceBehavior(.basedOnSize).readByRemote()
+        .scrollIndicators(.never).scrollBounceBehavior(.basedOnSize).readByRemote().reads()
         .background(.black.opacity(0.68), in: .rect(cornerRadius: px(8))).overlay(RoundedRectangle(cornerRadius: px(8)).stroke(Theme.line))
     }
 
@@ -94,13 +95,13 @@ struct ShotList: View {
             }
             .padding(px(8))
         }
-        .scrollIndicators(.never)
+        .scrollIndicators(.never).reads()
         .background(.black.opacity(0.68), in: .rect(cornerRadius: px(8))).overlay(RoundedRectangle(cornerRadius: px(8)).stroke(Theme.line))
     }
 
     private func row(_ angle: AutoCrew.Angle) -> some View {
         let isHere = day.angle == angle, isDark = day.isDark(angle), print = day.prints[angle], isGood = print.map(day.isMatching) ?? false, isWanted = day.lesson.needs.contains(angle)
-        let state = isDark ? "No sky left" : print.map { isGood ? "Take \($0.number) printed" : "Played another way" } ?? (isHere ? "Camera is here" : "\(day.cost(of: angle)) min")
+        let state = isDark ? say("No sky left") : print.map { isGood ? say("Take \($0.number) printed") : say("Played another way") } ?? (isHere ? say("Camera is here") : say("\(day.cost(of: angle)) min"))
         return Button { choose(angle) } label: {
             HStack(spacing: px(9)) {
                 Group {
@@ -120,13 +121,13 @@ struct ShotList: View {
             .padding(px(4)).background(isHere ? .white.opacity(0.14) : .clear, in: .rect(cornerRadius: px(5))).contentShape(.rect)
         }
         .buttonStyle(Press()).disabled(isDark)
-        .accessibilityLabel("\(name(angle)). \(state)\(isWanted ? ". The editor needs it" : "")").accessibilityAddTraits(isHere ? .isSelected : []).accessibilityIdentifier("shot.\(angle.rawValue)")
+        .accessibilityLabel(isWanted ? say("\(name(angle)). \(state). The editor needs it") : say("\(name(angle)). \(state)")).accessibilityAddTraits(isHere ? .isSelected : []).accessibilityIdentifier("shot.\(angle.rawValue)")
     }
 
     private func name(_ angle: AutoCrew.Angle) -> String {
-        guard let part = angle.favours, let player = day.players[part] else { return angle == .master ? "Wide" : "Profile" }
-        let first = CastMember.named(player.member).name.components(separatedBy: " ")[0]
-        return angle == .overA || angle == .overB ? "Over, on \(first)" : "Close, \(first)"
+        guard let part = angle.favours, let player = day.players[part] else { return angle == .master ? say("Wide") : say("Profile") }
+        let first = CastMember.named(player.member).firstName
+        return angle == .overA || angle == .overB ? say("Over, on \(first)") : say("Close, \(first)")
     }
 }
 
@@ -141,12 +142,12 @@ struct TroubleCard: View {
             Color.black.opacity(0.55).ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: px(13)) {
-                    Text(trouble.who).font(.label(15)).foregroundStyle(Theme.lamp)
-                    Text(trouble.text).font(.title(21)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+                    Text(trouble.who.said).font(.label(15)).foregroundStyle(Theme.lamp)
+                    Text(trouble.text.said).font(.title(21)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
                     VStack(spacing: px(7)) {
                         ForEach(Array(trouble.answers.enumerated()), id: \.offset) { i, option in
                             Button { answer(i) } label: {
-                                Text(option.text).font(.label(16)).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, minHeight: px(44), alignment: .leading)
+                                Text(option.text.said).font(.label(16)).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, minHeight: px(44), alignment: .leading)
                                     .padding(.horizontal, px(14)).padding(.vertical, px(3)).background(Theme.key, in: .rect(cornerRadius: px(6))).contentShape(.rect)
                             }
                             .buttonStyle(Press()).accessibilityIdentifier("answer.\(i)")
@@ -158,6 +159,7 @@ struct TroubleCard: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
+        .reads()
         .transition(.opacity)
         .onAppear { Haptics.failure() }
     }

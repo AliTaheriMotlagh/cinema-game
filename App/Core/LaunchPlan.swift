@@ -1,5 +1,6 @@
 import Foundation
 import StudioCore
+import Wording
 
 /// What the command line asked for. Only tests and screenshots use this.
 ///
@@ -10,6 +11,7 @@ import StudioCore
 ///     -openFilms           the list of films
 ///     -openFilm STORY      a new film, with -openJob JOB or -openPremiere to go on from there
 ///     -draftExport         exports small and fast
+///     -language fa         speaks Persian, or en for English, whatever the device and the player say
 ///     -tour                walks through every kind of screen, and -fullTour through every lesson too
 ///     -dayTour             plays the shooting days by itself
 ///     -log                 prints the frame rate, the recorded voices and the loudness of mixes
@@ -20,6 +22,7 @@ struct LaunchPlan {
     var startsFresh = false, opensCareer = false, opensFilms = false, opensPremiere = false, skipsBrief = false, exportsDraft = false, logs = false, tours = false, toursFully = false, toursDays = false
     var role: String?, lesson: String?, film: String?
     var job: FilmProject.Job?
+    var language: Language?
 
     static let current = LaunchPlan(ProcessInfo.processInfo.arguments)
 
@@ -38,6 +41,7 @@ struct LaunchPlan {
         role = value("-openRole")
         lesson = value("-openLesson")
         film = value("-openFilm")
+        language = value("-language").flatMap(Language.init)
         job = value("-openJob").flatMap(FilmProject.Job.init)
     }
 

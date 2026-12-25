@@ -6,6 +6,7 @@ import StageEngine
 import StageModel
 import StudioCore
 import SwiftUI
+import Wording
 
 enum Route: Hashable {
     case career
@@ -25,6 +26,8 @@ final class Game {
     private(set) var progress: StudioCore.Progress
     private(set) var films: [FilmProject]
     var path: [Route] = []
+    /// What the game speaks. Every screen is made afresh when it changes.
+    private(set) var language: Language
 
     @ObservationIgnored let content: StageContent
     @ObservationIgnored let renderer: StageRenderer
@@ -52,6 +55,8 @@ final class Game {
     private init(device: MTLDevice, vault: Vault) throws {
         self.vault = vault
         progress = vault.loadProgress()
+        language = LaunchPlan.current.language ?? progress.language ?? .ofTheDevice
+        Wording.language = language
         films = vault.loadFilms()
         content = StageContent(device: device, folder: StageContent.locate())
         renderer = try StageRenderer(content: content)
@@ -76,10 +81,19 @@ final class Game {
         return !had && progress.hasEarned(lesson.role)
     }
 
-    var playerName: String { progress.name.isEmpty ? "You" : progress.name }
+    func speak(_ language: Language) {
+        guard language != self.language else { return }
+        // First the words, then the screens that show them.
+        Wording.language = language
+        self.language = language
+        progress.language = language
+        save()
+    }
+
+    var playerName: String { progress.name.isEmpty ? say("You") : progress.name }
 
     private func save() {
-        do { try vault.save(progress) } catch { problem = "Your progress could not be saved. \(error.localizedDescription)" }
+        do { try vault.save(progress) } catch { problem = say("Your progress could not be saved. \(error.localizedDescription)") }
     }
 
     // MARK: Films
@@ -94,11 +108,11 @@ final class Game {
 
     func store(_ film: FilmProject) {
         if let i = films.firstIndex(where: { $0.id == film.id }) { films[i] = film } else { films.insert(film, at: 0) }
-        do { try vault.save(film) } catch { problem = "The film could not be saved. \(error.localizedDescription)" }
+        do { try vault.save(film) } catch { problem = say("The film could not be saved. \(error.localizedDescription)") }
     }
 
     func delete(_ film: FilmProject) {
         films.removeAll { $0.id == film.id }
-        do { try vault.delete(film) } catch { problem = "The film could not be deleted. \(error.localizedDescription)" }
+        do { try vault.delete(film) } catch { problem = say("The film could not be deleted. \(error.localizedDescription)") }
     }
 }

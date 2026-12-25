@@ -4,6 +4,7 @@ import SoundLab
 import StageModel
 import StudioCore
 import SwiftUI
+import Wording
 
 /// Keep something right from the first frame to the last: focus, frame, boom or dolly.
 struct FollowStation: View {
@@ -73,10 +74,10 @@ struct FollowStation: View {
         } top: {
             HStack(spacing: px(10)) {
                 BackButton(symbol: "xmark").id(hand == nil)
-                Text(follow.prompt).font(.label(17)).lineLimit(1).minimumScaleFactor(0.7).monitorPanel(9)
+                Text(follow.prompt.said).font(.label(17)).lineLimit(1).minimumScaleFactor(0.7).monitorPanel(9)
                 Spacer()
                 if let hand { Steadiness(value: hand.right, score: hand.session.samples.isEmpty ? nil : hand.session.score) }
-                MonitorButton(symbol: "lightbulb", label: "Show me the mark. Costs \(Scoring.helpCost) points", isOn: isHinting, action: hint).accessibilityIdentifier("showMe").comesLast().id(hand == nil)
+                MonitorButton(symbol: "lightbulb", label: say("Show me the mark. Costs \(Scoring.helpCost) points"), isOn: isHinting, action: hint).accessibilityIdentifier("showMe").comesLast().id(hand == nil)
             }
         } leading: { EmptyView() } trailing: {
             if let hand, isVertical { Throttle(value: Binding(get: { hand.x }, set: { hand.x = $0 }), title: "Dolly", ideal: isHinting ? hand.ideal.x : nil).frame(width: px(92)) }
@@ -104,14 +105,14 @@ struct FollowStation: View {
         case .boom:
             BoomPad(x: Binding(get: { hand.x }, set: { hand.x = $0 }), y: Binding(get: { hand.y }, set: { hand.y = $0 }), range: range.y, ideal: isHinting ? hand.ideal : nil)
         case .dolly:
-            Text("The zoom is widening by itself. You are the dolly.").font(.label(15)).foregroundStyle(Theme.dim).frame(minHeight: px(34))
+            Text(say("The zoom is widening by itself. You are the dolly.")).font(.label(15)).foregroundStyle(Theme.dim).frame(minHeight: px(34))
         }
     }
 
     /// Chalk marks an assistant would measure before the take: where each actor stands now.
     private var marks: [(name: String, distance: Double)] {
         guard let camera = hand?.session.camera else { return [] }
-        return floor.setup.state.actors.compactMap { actor in floor.people[actor.id].map { (CastMember.named(actor.cast).name.components(separatedBy: " ")[0], Operator.focusDistance(camera, to: $0.eyes)) } }
+        return floor.setup.state.actors.compactMap { actor in floor.people[actor.id].map { (CastMember.named(actor.cast).firstName, Operator.focusDistance(camera, to: $0.eyes)) } }
     }
 
     @ViewBuilder private var preparing: some View {
@@ -136,7 +137,7 @@ struct FollowStation: View {
             self.hand = hand
             made.seek(0)
             player = made
-        } catch { problem = "The scene could not be set up. \(error)" }
+        } catch { problem = say("The scene could not be set up. \(error.localizedDescription)") }
     }
 
     private func start() {
@@ -217,10 +218,10 @@ struct Steadiness: View {
                 Capsule().fill(value > 0.8 ? Theme.good : value > 0.4 ? Theme.lamp : Theme.record).frame(width: px(110) * max(0.04, value))
             }
             .frame(width: px(110), height: px(9))
-            Text(score.map(String.init) ?? "––").font(.gear(24)).frame(minWidth: px(30), alignment: .trailing)
+            Text(score.map { numeral($0) } ?? "––").font(.gear(24)).frame(minWidth: px(30), alignment: .trailing)
         }
         .monitorPanel(9)
-        .accessibilityElement().accessibilityLabel("Holding").accessibilityValue("\(Int(value * 100)) percent now").accessibilityIdentifier("steadiness")
+        .accessibilityElement().accessibilityLabel(say("Holding")).accessibilityValue(say("\(Int(value * 100)) percent now")).accessibilityIdentifier("steadiness")
     }
 }
 
@@ -250,7 +251,7 @@ struct FocusRing: View {
                     for mark in marks {
                         let p = x(mark.distance)
                         context.fill(Path { $0.move(to: CGPoint(x: p, y: px(38))); $0.addLine(to: CGPoint(x: p - px(7), y: px(50))); $0.addLine(to: CGPoint(x: p + px(7), y: px(50))); $0.closeSubpath() }, with: .color(Theme.lamp))
-                        context.draw(Text(mark.name).font(.label(12)).foregroundStyle(Theme.lamp), at: CGPoint(x: p, y: px(59)))
+                        context.draw(Text(mark.name.said).font(.label(12)).foregroundStyle(Theme.lamp), at: CGPoint(x: p, y: px(59)))
                     }
                     if let ideal { context.stroke(Path { $0.move(to: CGPoint(x: x(ideal), y: 0)); $0.addLine(to: CGPoint(x: x(ideal), y: size.height)) }, with: .color(Theme.good), style: StrokeStyle(lineWidth: 3, dash: [5, 4])) }
                     context.stroke(Path { $0.move(to: CGPoint(x: middle, y: 0)); $0.addLine(to: CGPoint(x: middle, y: size.height)) }, with: .color(Theme.record), lineWidth: 2.5)
@@ -270,7 +271,7 @@ struct FocusRing: View {
             if !Device.canPoint { HoldStep(symbol: "plus") { value = distance(share(value) + 0.012) } }
         }
         .frame(height: px(70)).padding(.horizontal, px(6)).background(.black.opacity(0.62), in: .rect(cornerRadius: px(8))).overlay(RoundedRectangle(cornerRadius: px(8)).stroke(Theme.line)).clipShape(.rect(cornerRadius: px(8)))
-        .accessibilityElement(children: Device.canPoint ? .ignore : .contain).accessibilityLabel("Focus ring").accessibilityValue(DistanceFormat.metres(value))
+        .accessibilityElement(children: Device.canPoint ? .ignore : .contain).accessibilityLabel(say("Focus ring")).accessibilityValue(DistanceFormat.metres(value))
         .accessibilityAdjustableAction { value = distance(share(value) + ($0 == .increment ? 0.03 : -0.03)) }.accessibilityIdentifier("focusRing")
     }
 }
@@ -306,8 +307,9 @@ struct Swing: View {
             }
             if !Device.canPoint { HoldStep(symbol: "chevron.right") { set(value - 0.02) } }
         }
+        .keepsItsSides()
         .frame(height: px(60)).padding(.horizontal, px(26)).monitorPanel(4)
-        .accessibilityElement(children: Device.canPoint ? .ignore : .contain).accessibilityLabel("Pan handle").accessibilityAdjustableAction { set(value + ($0 == .increment ? -0.04 : 0.04)) }.accessibilityIdentifier("swing")
+        .accessibilityElement(children: Device.canPoint ? .ignore : .contain).accessibilityLabel(say("Pan handle")).accessibilityAdjustableAction { set(value + ($0 == .increment ? -0.04 : 0.04)) }.accessibilityIdentifier("swing")
     }
 }
 
@@ -329,7 +331,7 @@ struct BoomPad: View {
             GeometryReader { g in
                 let place = CGPoint(x: x * g.size.width, y: level(y) * g.size.height)
                 ZStack(alignment: .topLeading) {
-                    HStack { Text("Nell"); Spacer(); Text("Danny") }.font(.label(13)).foregroundStyle(Theme.dim).padding(.horizontal, px(10)).frame(maxHeight: .infinity, alignment: .bottom).padding(.bottom, px(4))
+                    HStack { Text(say("Nell")); Spacer(); Text(say("Danny")) }.font(.label(13)).foregroundStyle(Theme.dim).padding(.horizontal, px(10)).frame(maxHeight: .infinity, alignment: .bottom).padding(.bottom, px(4))
                     if let ideal { Circle().stroke(Theme.good, lineWidth: 3).frame(width: px(40), height: px(40)).offset(x: ideal.x * g.size.width - px(20), y: level(ideal.y) * g.size.height - px(20)) }
                     Image(systemName: "mic.fill").font(.symbol(17)).foregroundStyle(Theme.black).frame(width: px(38), height: px(38)).background(.white, in: .circle).offset(x: place.x - px(19), y: place.y - px(19))
                 }
@@ -346,10 +348,11 @@ struct BoomPad: View {
                 HoldStep(symbol: "chevron.down") { y = max(range.lowerBound, y - 0.02) }
             }
         }
+        .keepsItsSides()
         .frame(height: px(96)).padding(.horizontal, px(20)).monitorPanel(6)
-        .accessibilityElement(children: Device.canPoint ? .ignore : .contain).accessibilityLabel("Boom pole").accessibilityValue(String(format: "%.2f metres up, %.0f percent across", y, x * 100))
+        .accessibilityElement(children: Device.canPoint ? .ignore : .contain).accessibilityLabel(say("Boom pole")).accessibilityValue(say("\(y, digits: 2) metres up, \(x * 100, digits: 0) percent across"))
         .accessibilityAdjustableAction { x = min(max(x + ($0 == .increment ? 0.15 : -0.15), 0), 1) }
-        .accessibilityAction(named: "Raise") { y = min(range.upperBound, y + 0.05) }.accessibilityAction(named: "Lower") { y = max(range.lowerBound, y - 0.05) }
+        .accessibilityAction(named: say("Raise")) { y = min(range.upperBound, y + 0.05) }.accessibilityAction(named: say("Lower")) { y = max(range.lowerBound, y - 0.05) }
         .accessibilityIdentifier("boom")
     }
 }
@@ -384,10 +387,10 @@ struct Throttle: View {
                 #endif
             }
             if !Device.canPoint { HoldStep(symbol: "chevron.down") { value = max(0, value - 0.012) } }
-            Text(title).font(.label(13)).foregroundStyle(Theme.dim)
+            Text(title.said).font(.label(13)).foregroundStyle(Theme.dim)
         }
         .monitorPanel(8)
-        .accessibilityElement(children: Device.canPoint ? .ignore : .contain).accessibilityLabel(title).accessibilityValue("\(Int(value * 100)) percent of the track")
+        .accessibilityElement(children: Device.canPoint ? .ignore : .contain).accessibilityLabel(title.said).accessibilityValue(say("\(Int(value * 100)) percent of the track"))
         .accessibilityAdjustableAction { value = min(max(value + ($0 == .increment ? 0.04 : -0.04), 0), 1) }.accessibilityIdentifier("throttle")
     }
 }

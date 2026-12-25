@@ -3,6 +3,7 @@ import CoreSpotlight
 #endif
 import StudioCore
 import SwiftUI
+import Wording
 
 /// The ways into the game from outside it: Siri, Shortcuts, Spotlight and the menu bar. Each leaves a wish here, and the
 /// game goes there as soon as it has a window.
@@ -44,7 +45,7 @@ extension View {
             guard let id = activity.userInfo?[CSSearchableItemActivityIdentifier] as? String else { return }
             doors.wish = SearchIndex.wish(id)
         }
-        .task { await SearchIndex.fill() }
+        .task(id: game.language) { await SearchIndex.fill() }
         #endif
     }
 }
@@ -53,7 +54,7 @@ extension View {
 /// Every job and lesson can be found from the system's own search. The index stays on the device.
 enum SearchIndex {
     /// Goes up whenever the lessons change.
-    private static let edition = "2-\(Curriculum.all.count)"
+    private static var edition: String { "3-\(Curriculum.all.count)-\(Wording.language.rawValue)" }
 
     static func wish(_ id: String) -> Doors.Wish? {
         let parts = id.split(separator: "/", maxSplits: 1).map(String.init)
@@ -73,8 +74,8 @@ enum SearchIndex {
             (about.title, about.contentDescription, about.keywords) = (title, text, words)
             return CSSearchableItem(uniqueIdentifier: id, domainIdentifier: "career", attributeSet: about)
         }
-        let roles = Role.all.map { item("role/\($0.id)", $0.title, $0.pitch, ["film", $0.department.name]) }
-        let lessons = Curriculum.all.map { item("lesson/\($0.id)", $0.title, $0.principle, ["film", "lesson", Role.named($0.role).title]) }
+        let roles = Role.all.map { item("role/\($0.id)", $0.title.said, $0.pitch.said, ["film", $0.title, $0.department.name.said]) }
+        let lessons = Curriculum.all.map { item("lesson/\($0.id)", $0.title.said, $0.principle.said, ["film", "lesson", $0.title, Role.named($0.role).title.said]) }
         do {
             try await CSSearchableIndex.default().deleteSearchableItems(withDomainIdentifiers: ["career"])
             try await CSSearchableIndex.default().indexSearchableItems(roles + lessons)
@@ -92,14 +93,18 @@ struct GoMenu: Commands {
     var body: some Commands {
         // One stage, one window.
         CommandGroup(replacing: .newItem) {
-            Button("Next Lesson") { Doors.shared.wish = .next }.keyboardShortcut("n")
+            Button(say("Next Lesson")) { Doors.shared.wish = .next }.keyboardShortcut("n")
         }
-        CommandMenu("Go") {
-            Button("Back") { Doors.shared.wish = .back }.keyboardShortcut("[").disabled(game?.path.isEmpty ?? true)
+        CommandMenu(say("Go")) {
+            Button(say("Back")) { Doors.shared.wish = .back }.keyboardShortcut("[").disabled(game?.path.isEmpty ?? true)
             Divider()
-            Button("Title") { Doors.shared.wish = .title }.keyboardShortcut("0")
-            Button("The Crew") { Doors.shared.wish = .crew }.keyboardShortcut("1")
-            Button("Films") { Doors.shared.wish = .films }.keyboardShortcut("2")
+            Button(say("Title")) { Doors.shared.wish = .title }.keyboardShortcut("0")
+            Button(say("The Crew")) { Doors.shared.wish = .crew }.keyboardShortcut("1")
+            Button(say("Films")) { Doors.shared.wish = .films }.keyboardShortcut("2")
+            Divider()
+            Picker(say("Language"), selection: Binding(get: { game?.language ?? .english }, set: { game?.speak($0) })) {
+                ForEach(Language.allCases, id: \.self) { Text($0.name) }
+            }
         }
     }
 }

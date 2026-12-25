@@ -1,5 +1,6 @@
 import Foundation
 import StageModel
+import Wording
 
 /// A day on the floor: one scene, two actors, a clock, and everything a director decides between breakfast and wrap.
 public struct FloorLesson: Sendable {
@@ -275,7 +276,7 @@ public struct ShootingDay: Sendable {
     public private(set) var takes = 0
     public private(set) var current: Take?
     /// What the floor says about the last thing that happened.
-    public private(set) var word: String
+    public private(set) var word: Phrase
     public private(set) var helps = 0
     private var troubles: [Trouble]
     private var answers: [Trouble.Answer] = []
@@ -291,7 +292,7 @@ public struct ShootingDay: Sendable {
         script = lesson.script
         minutes = lesson.minutes
         reading = lesson.arrival
-        word = lesson.opening
+        word = Phrase(lesson.opening)
         troubles = lesson.troubles.sorted { $0.minute < $1.minute }
         dice = Dice(seed: seed)
         players = Dictionary(uniqueKeysWithValues: script.marks.keys.map { ($0, Player(part: $0, member: cast[$0] ?? "mara")) })
@@ -432,7 +433,7 @@ public struct ShootingDay: Sendable {
         minute += answer.minutes
         minutes -= answer.lost
         for (part, change) in answer.trust { players[part]?.believe(change) }
-        word = answer.result
+        word = Phrase(answer.result)
         phase = .floor
         settle()
     }
@@ -463,13 +464,13 @@ public struct ShootingDay: Sendable {
 
     /// What the crew calls an angle, with the name of whoever is in it.
     public func name(_ angle: AutoCrew.Angle) -> String {
-        guard let part = angle.favours, let player = players[part] else { return angle == .master ? "Wide" : "Two-shot in profile" }
-        return angle == .overA || angle == .overB ? "Over the shoulder, on \(first(player.member))" : "Close-up of \(first(player.member))"
+        guard let part = angle.favours, let player = players[part] else { return angle == .master ? say("Wide") : say("Two-shot in profile") }
+        return angle == .overA || angle == .overB ? say("Over the shoulder, on \(first(player.member))") : say("Close-up of \(first(player.member))")
     }
 
-    private func first(_ member: String) -> String { CastMember.named(member).name.components(separatedBy: " ")[0] }
+    private func first(_ member: String) -> String { CastMember.named(member).firstName }
 
-    private func remark(on take: Take) -> String {
+    private func remark(on take: Take) -> Phrase {
         let who = take.angle.favours.flatMap { players[$0] } ?? players.values.min { $0.quality < $1.quality }!
         let name = first(who.member)
         return switch take.quality {
@@ -518,18 +519,18 @@ public extension ShootingDay {
             return [ReviewNote(prints.isEmpty ? "Nothing was printed. It was a lovely rehearsal." : "You changed the scene after you shot it. Nothing in the can belongs to the scene you ended with.", isGood: false)]
         }
         var out: [ReviewNote] = lesson.aims.map { aim in
-            isMet(aim) ? ReviewNote(aim.text, isGood: true) : ReviewNote("\(aim.text): not yet. \(aim.why)", isGood: false)
+            isMet(aim) ? ReviewNote(Phrase(aim.text), isGood: true) : ReviewNote("\(aim.text): not yet. \(aim.why)", isGood: false)
         }
         let have = Set(kept.map(\.angle)), missing = lesson.needs.filter { !have.contains($0) }
-        out.append(missing.isEmpty ? ReviewNote("The editor has every angle the scene needs.", isGood: true) : ReviewNote("The editor is missing: \(missing.map { name($0).asLater }.joined(separator: ", ")).", isGood: false))
+        out.append(missing.isEmpty ? ReviewNote("The editor has every angle the scene needs.", isGood: true) : ReviewNote("The editor is missing: \(missing.map { name($0).asLater }.joined(separator: say(", "))).", isGood: false))
         for angle in lesson.avoids where have.contains(angle) { out.append(ReviewNote("\(name(angle)) is in the can, and now somebody will use it.", isGood: false)) }
         let lost = prints.values.count { !isMatching($0) }
-        if lost > 0 { out.append(ReviewNote("\(lost == 1 ? "One print was" : "\(lost) prints were") played another way, and cannot be cut with the rest.", isGood: false)) }
+        if lost > 0 { out.append(ReviewNote(lost == 1 ? "One print was played another way, and cannot be cut with the rest." : "\(lost) prints were played another way, and cannot be cut with the rest.", isGood: false)) }
         for take in kept { if let fault = take.fault { out.append(ReviewNote("\(fault.note), and you printed it: \(name(take.angle).asLater), take \(take.number).", isGood: false)) } }
         let average = kept.map(\.quality).reduce(0, +) / Double(kept.count)
         out.append(ReviewNote(average >= 0.85 ? "You caught them at their best." : "You caught them on the wrong take. Some start at their best, and some have to find it.", isGood: average >= 0.85))
-        if badCuts > 0 { out.append(ReviewNote("You stopped \(badCuts == 1 ? "a good take" : "\(badCuts) good takes").", isGood: false)) }
-        for answer in answers where !answer.isWise { out.append(ReviewNote(answer.result, isGood: false)) }
+        if badCuts > 0 { out.append(ReviewNote(badCuts == 1 ? "You stopped a good take." : "You stopped \(badCuts) good takes.", isGood: false)) }
+        for answer in answers where !answer.isWise { out.append(ReviewNote(Phrase(answer.result), isGood: false)) }
         return out + Review.help(helps)
     }
 }
@@ -540,7 +541,7 @@ public extension ShootingDay {
     func assemble(_ work: inout SceneWork, shoot: (AutoCrew.Angle) -> Shot) {
         work.shots = usable.map { take in
             var shot = shoot(take.angle)
-            shot.name = "\(name(take.angle)), take \(take.number)"
+            shot.name = say("\(name(take.angle)), take \(take.number)")
             shot.isPlayers = true
             return shot
         }

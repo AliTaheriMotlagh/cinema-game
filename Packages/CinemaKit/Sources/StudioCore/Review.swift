@@ -1,16 +1,19 @@
 import FilmScience
 import Foundation
 import StageModel
+import Wording
 
 /// One line of the notes a player reads after a take.
 public struct ReviewNote: Hashable, Sendable {
-    public var text: String
+    public var phrase: Phrase
     public var isGood: Bool
 
-    public init(_ text: String, isGood: Bool) {
-        self.text = text
+    public init(_ phrase: Phrase, isGood: Bool) {
+        self.phrase = phrase
         self.isGood = isGood
     }
+
+    public var text: String { phrase.said }
 }
 
 public extension Scoring {
@@ -48,7 +51,7 @@ public extension Scoring {
 public enum Review {
     public static func stage(_ goals: [Goal], _ results: [Goal.Result], helps: Int) -> [ReviewNote] {
         zip(goals, results).map { goal, result in
-            ReviewNote("\(goal.label): \(result.reading). \(result.isMet ? goal.metric.praise : goal.metric.warning)", isGood: result.isMet)
+            ReviewNote("\(goal.phrase): \(result.reading). \(result.isMet ? goal.metric.praise : goal.metric.warning)", isGood: result.isMet)
         } + help(helps)
     }
 
@@ -61,19 +64,19 @@ public enum Review {
             if abs(mean) < tolerance * 0.34 {
                 notes.append(ReviewNote("On the frame. Nobody will know you were there, which is the point.", isGood: true))
             } else {
-                notes.append(ReviewNote("On average \(hundredths) hundredths of a second \(mean < 0 ? "early. Wait for it" : "late. Start moving before the moment, not on it").", isGood: false))
+                notes.append(ReviewNote(mean < 0 ? "On average \(hundredths) hundredths of a second early. Wait for it." : "On average \(hundredths) hundredths of a second late. Start moving before the moment, not on it.", isGood: false))
             }
             let spread = (errors.map { ($0 - mean) * ($0 - mean) }.reduce(0, +) / Double(errors.count)).squareRoot()
             if errors.count > 2 { notes.append(ReviewNote(spread < tolerance * 0.3 ? "Steady rhythm from first to last." : "The timing wanders. Listen for the pulse of the scene.", isGood: spread < tolerance * 0.3)) }
         }
-        if stray > 0 { notes.append(ReviewNote("\(stray) extra \(stray == 1 ? "tap" : "taps"). Every one is a noise somebody has to remove.", isGood: false)) }
+        if stray > 0 { notes.append(ReviewNote(stray == 1 ? "1 extra tap. Every one is a noise somebody has to remove." : "\(stray) extra taps. Every one is a noise somebody has to remove.", isGood: false)) }
         return notes
     }
 
     public static func follow(_ control: FollowLesson.Control, samples: [Double], helps: Int) -> [ReviewNote] {
         guard !samples.isEmpty else { return [ReviewNote("The take stopped before anything was recorded.", isGood: false)] }
         let steady = Double(samples.count { $0 >= 0.8 }), held = Int((steady / Double(samples.count) * 100).rounded())
-        let (good, bad) = switch control {
+        let (good, bad): (Phrase, Phrase) = switch control {
         case .focus: ("The eyes stay sharp, so the audience stays with them.", "When the eyes go soft the audience stops listening. Learn the distances before the take.")
         case .pan: ("The frame leads and the actor follows it.", "The frame chases the actor. Start the pan with the first step, not after it.")
         case .boom: ("Close enough to hear the breath, and never in the picture.", "Too far away and the room is louder than the voice. Come down to the edge of the frame.")
@@ -89,7 +92,7 @@ public enum Review {
         let share = Double(worst) / Double(samples.count)
         if share > 0.08 {
             let place = Double(end) / Double(samples.count)
-            notes.append(ReviewNote("You lost it \(place < 0.34 ? "early on" : place < 0.67 ? "in the middle" : "near the end"), and it took a while to come back.", isGood: false))
+            notes.append(ReviewNote(place < 0.34 ? "You lost it early on, and it took a while to come back." : place < 0.67 ? "You lost it in the middle, and it took a while to come back." : "You lost it near the end, and it took a while to come back.", isGood: false))
         } else {
             notes.append(ReviewNote("Whenever it slipped, you caught it quickly.", isGood: true))
         }
@@ -97,7 +100,7 @@ public enum Review {
     }
 
     public static func board(_ lesson: BoardLesson, _ board: [String: [String]], checks: Int, helps: Int) -> [ReviewNote] {
-        var notes = lesson.demands.map { ReviewNote($0.text, isGood: lesson.isMet($0, by: board)) }
+        var notes = lesson.demands.map { ReviewNote(Phrase($0.text), isGood: lesson.isMet($0, by: board)) }
         if checks <= 1, helps == 0 { notes.append(ReviewNote("Right the first time. The trucks can load.", isGood: true)) }
         if checks > 1 { notes.append(ReviewNote("Checked \(checks) times. Read the notes before you ask the room.", isGood: false)) }
         return notes + help(helps)
@@ -105,8 +108,7 @@ public enum Review {
 
     public static func mix(_ readings: [MixLesson.Reading], helps: Int) -> [ReviewNote] {
         readings.map { r in
-            let place = r.isMet ? "in the window" : r.value < r.target.lowerBound ? "too low" : "too high"
-            return ReviewNote("\(r.label): \(r.text), \(place).", isGood: r.isMet)
+            ReviewNote("\(r.label): \(r.text), \(r.place).", isGood: r.isMet)
         } + help(helps)
     }
 
@@ -118,20 +120,23 @@ public enum Review {
     }
 
     static func help(_ count: Int) -> [ReviewNote] {
-        count > 0 ? [ReviewNote("You asked to be shown \(count == 1 ? "once" : "\(count) times"). That costs \(count * Scoring.helpCost) points.", isGood: false)] : []
+        count == 0 ? [] : [ReviewNote(count == 1 ? "You asked to be shown once. That costs \(Scoring.helpCost) points." : "You asked to be shown \(count) times. That costs \(count * Scoring.helpCost) points.", isGood: false)]
     }
 }
 
 public extension MixLesson.Reading {
     /// The value the way a meter would print it.
-    var text: String { "\(MixLesson.format(value, unit: unit))" }
+    var text: String { MixLesson.format(value, unit: unit) }
+    /// Where it stands against the window it should be in.
+    var place: String { isMet ? "in the window" : value < target.lowerBound ? "too low" : "too high" }
 }
 
 public extension MixLesson {
     static func format(_ value: Double, unit: String) -> String {
         let digits = abs(value) < 10 && value != value.rounded() ? 1 : 0
-        let number = unit.isEmpty ? String(format: "%.0f%%", value * 100) : String(format: "%.\(digits)f", value)
-        return unit.isEmpty ? number : unit == "%" || unit == "°" ? number + unit : "\(number) \(unit)"
+        if unit.isEmpty { return say("\(value * 100, digits: 0)%") }
+        if unit == "%" { return say("\(value, digits: digits)%") }
+        return unit == "°" ? numeral(value, digits: digits, unit: unit) : say("\(value, digits: digits) \(unit)")
     }
 }
 

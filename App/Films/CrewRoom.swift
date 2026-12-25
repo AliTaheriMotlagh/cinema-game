@@ -1,6 +1,7 @@
 import Observation
 import StageModel
 import StudioCore
+import Wording
 
 /// Does whatever jobs the player left open, in the order a production would, and says what it is doing.
 @Observable
@@ -23,16 +24,16 @@ final class CrewRoom {
             try? await Task.sleep(for: .milliseconds(20))
         }
         for i in list {
-            let names = film.scenes[i].state.actors.map { CastMember.named($0.cast).name.components(separatedBy: " ")[0] }.joined(separator: " and ")
-            await step("\(names) rehearse")
+            let names = film.scenes[i].state.actors.map { CastMember.named($0.cast).firstName }.joined(separator: say(" and "))
+            await step(film.scenes[i].state.actors.count == 1 ? say("\(names) rehearses") : say("\(names) rehearse"))
             if film.scenes[i].performance == nil { film.scenes[i].performance = try await game.company.rehearse(film.scenes[i]) }
             try Task.checkCancellation()
             guard need != .performance else { continue }
             let call = try game.company.call(film.scenes[i])
-            await step("The gaffer lights the set")
+            await step(say("The gaffer lights the set"))
             if film.scenes[i].needsLight { call.light(&film.scenes[i], meter: game.stage.meter) }
             guard need != .light else { continue }
-            await step("The camera team covers every angle")
+            await step(say("The camera team covers every angle"))
             let work = film.scenes[i]
             film.scenes[i] = await Task.detached(priority: .userInitiated) {
                 var work = work
@@ -41,7 +42,7 @@ final class CrewRoom {
                 return work
             }.value
             try Task.checkCancellation()
-            await step("The dailies come back from the lab")
+            await step(say("The dailies come back from the lab"))
             if film.scenes[i].shots.contains(where: { $0.faceStops == nil }) { call.measure(&film.scenes[i], meter: game.stage.meter) }
         }
         share = 1

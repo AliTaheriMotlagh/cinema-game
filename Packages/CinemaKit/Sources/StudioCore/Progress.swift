@@ -1,4 +1,5 @@
 import Foundation
+import Wording
 
 /// Everything the player has done, kept in one small file.
 public struct Progress: Codable, Hashable, Sendable {
@@ -11,6 +12,8 @@ public struct Progress: Codable, Hashable, Sendable {
     public var name = ""
     public var records: [String: Record] = [:]
     public var hasSeenWelcome = false
+    /// The language the player picked. Until then the device decides.
+    public var language: Language?
 
     public init() {}
 

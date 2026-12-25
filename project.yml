@@ -44,7 +44,7 @@ targets:
         buildPhase: resources
     dependencies:
       - package: CinemaKit
-        products: [FilmScience, StageModel, StageEngine, SoundLab, StudioCore]
+        products: [Wording, FilmScience, StageModel, StageEngine, SoundLab, StudioCore]
     settings:
       base:
         SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor

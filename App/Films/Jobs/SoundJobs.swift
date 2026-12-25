@@ -2,6 +2,7 @@ import SoundLab
 import StageModel
 import StudioCore
 import SwiftUI
+import Wording
 
 /// A desk under a playing scene. Moving a fader mixes the scene again while it runs.
 private struct Desk<Side: View>: View {
@@ -23,12 +24,12 @@ private struct Desk<Side: View>: View {
     var body: some View {
         SetScreen { _ in EmptyView() } top: {
             JobBar(title: title) { player?.stop(); leave($0) } middle: {
-                MonitorButton(symbol: player?.isPlaying == true ? "pause.fill" : "play.fill", label: player?.isPlaying == true ? "Pause" : "Play") {
+                MonitorButton(symbol: player?.isPlaying == true ? "pause.fill" : "play.fill", label: player?.isPlaying == true ? say("Pause") : say("Play")) {
                     guard let player else { return }
                     if player.isPlaying { player.pause() } else { player.play() }
                 }
                 .accessibilityIdentifier("play")
-                if player?.isPreparing == true { ProgressView().tint(.white).accessibilityLabel("Mixing") }
+                if player?.isPreparing == true { ProgressView().tint(.white).accessibilityLabel(say("Mixing")) }
             }
         } leading: { EmptyView() } trailing: {
             side(player?.report).frame(width: px(isTight ? 210 : 300))
@@ -89,7 +90,7 @@ struct SoundJob: View {
                     ReadingBar(reading: .init(label: "Loudness", value: report.loudness, target: -17.5 ... -14.5, unit: "LUFS"))
                     ReadingBar(reading: .init(label: "Loudest peak", value: report.peak, target: -12 ... -0.9, unit: "dB"))
                 } else { ProgressView().tint(.white) }
-                if !room.isShallow { Text("Every word must land. The music may only touch it.").font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true) }
+                if !room.isShallow { Text(say("Every word must land. The music may only touch it.")).font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true) }
             }
             .monitorPanel(room.isShallow ? 9 : 12)
         }

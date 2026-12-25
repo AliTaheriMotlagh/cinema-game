@@ -1,9 +1,10 @@
 import SwiftUI
+import Wording
 
 /// Whose work the game stands on. Some of the licences ask for their text to travel with the app.
 struct NoticesScreen: View {
     private static let lines: [String] = {
-        guard let url = Bundle.main.url(forResource: "THIRD_PARTY", withExtension: "md"), let text = try? String(contentsOf: url, encoding: .utf8) else { return ["The list of licences is missing."] }
+        guard let url = Bundle.main.url(forResource: "THIRD_PARTY", withExtension: "md"), let text = try? String(contentsOf: url, encoding: .utf8) else { return [say("The list of licences is missing.")] }
         // Paragraphs, so a television can scroll through them one at a time.
         return text.replacing("```", with: "").components(separatedBy: "\n\n").map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
     }()
@@ -19,7 +20,8 @@ struct NoticesScreen: View {
                             .accessibilityAddTraits(isTitle ? .isHeader : []).readable()
                     }
                 }
-                .frame(maxWidth: px(680), alignment: .leading).padding(.vertical, px(24)).padding(.horizontal, px(74)).frame(maxWidth: .infinity)
+                // Licences are quoted in the language they were written in.
+                .keepsItsSides().frame(maxWidth: px(680), alignment: .leading).padding(.vertical, px(24)).padding(.horizontal, px(74)).frame(maxWidth: .infinity)
             }
             BackButton().inCorner()
         }

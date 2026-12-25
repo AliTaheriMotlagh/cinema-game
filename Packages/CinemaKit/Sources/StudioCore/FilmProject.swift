@@ -1,8 +1,9 @@
 import FilmScience
 import Foundation
+import simd
 import SoundLab
 import StageModel
-import simd
+import Wording
 
 /// One camera setup, shot for the length of its scene. Every take of a scene shares one performance, so any two cut together.
 public struct Shot: Codable, Hashable, Identifiable, Sendable {
@@ -267,7 +268,7 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
     public func credits(player: String, earned: Set<String>) -> [(role: Role, name: String)] {
         let byPlayer = Set(done.flatMap(\.roles))
         return Role.all.map { role in
-            if role.id == "actor" { return (role, ["a", "b"].compactMap { cast[$0] }.map { CastMember.named($0).name }.joined(separator: ", ")) }
+            if role.id == "actor" { return (role, ["a", "b"].compactMap { cast[$0] }.map { CastMember.named($0).name.said }.joined(separator: say(", "))) }
             return (role, byPlayer.contains(role.id) || (earned.contains(role.id) && Self.crewRoles.contains(role.id)) ? player : "The Company")
         }
     }

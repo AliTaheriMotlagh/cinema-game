@@ -3,6 +3,7 @@ import SoundLab
 import StageModel
 import StudioCore
 import SwiftUI
+import Wording
 
 /// The scene plays, and something has to happen on the moment: a clap, a step, a cut, a gust of wind.
 struct CueStation: View {
@@ -33,9 +34,9 @@ struct CueStation: View {
         SetScreen { _ in EmptyView() } top: {
             HStack(spacing: px(10)) {
                 BackButton(symbol: "xmark").id(player == nil)
-                Text(cue.prompt).font(.label(17)).lineLimit(1).minimumScaleFactor(0.7).monitorPanel(9)
+                Text(cue.prompt.said).font(.label(17)).lineLimit(1).minimumScaleFactor(0.7).monitorPanel(9)
                 Spacer()
-                Text("\(hits) of \(moments.count)").font(.gear(24)).monitorPanel(8).accessibilityLabel("\(hits) of \(moments.count) landed")
+                Text(say("\(hits) of \(moments.count)")).font(.gear(24)).monitorPanel(8).accessibilityLabel(say("\(hits) of \(moments.count) landed"))
             }
         } leading: { EmptyView() } trailing: { EmptyView() } bottom: {
             HStack(alignment: .center, spacing: px(14)) {
@@ -62,7 +63,7 @@ struct CueStation: View {
 
     private var button: some View {
         Button {} label: {
-            Text(cue.button).font(.title(24)).foregroundStyle(Theme.black).frame(width: px(150), height: px(84))
+            Text(cue.button.said).font(.title(24)).foregroundStyle(Theme.black).frame(width: px(150), height: px(84))
                 .background(isPressed ? Theme.lamp : .white, in: .rect(cornerRadius: px(8)))
         }
         // The moment counts when the finger lands, not when it lifts.
@@ -71,7 +72,7 @@ struct CueStation: View {
         .keyboardShortcut(.space, modifiers: [])
         #endif
         .disabled(player?.isPlaying != true)
-        .accessibilityLabel(cue.button).accessibilityIdentifier("cue")
+        .accessibilityLabel(cue.button.said).accessibilityIdentifier("cue")
     }
 
     @ViewBuilder private var preparing: some View {
@@ -96,7 +97,7 @@ struct CueStation: View {
             guard !Task.isCancelled else { return }
             made.seek(0)
             player = made
-        } catch { problem = "The scene could not be set up. \(error)" }
+        } catch { problem = say("The scene could not be set up. \(error.localizedDescription)") }
     }
 
     /// Angles this lesson needs: the editor cuts between two, the others watch from one place.
@@ -168,7 +169,7 @@ struct CueStation: View {
         let nearest = moments.min { abs($0 - t) < abs($1 - t) }
         if let nearest, abs(nearest - t) <= cue.tolerance, !taps.dropLast().contains(where: { abs($0 - nearest) <= cue.tolerance }) {
             let off = t - nearest, isTight = abs(off) < cue.tolerance * 0.34
-            verdict = Verdict(text: isTight ? "On it" : off < 0 ? "A little early" : "A little late", isGood: isTight)
+            verdict = Verdict(text: isTight ? say("On it") : off < 0 ? say("A little early") : say("A little late"), isGood: isTight)
         } else {
             verdict = Verdict(text: "Nothing there", isGood: false)
         }
@@ -259,7 +260,7 @@ struct CueSheet: View {
                 context.fill(Path(roundedRect: box, cornerRadius: 3), with: .color(.white.opacity(item.actor == "a" ? 0.2 : 0.11)))
                 var clip = context
                 clip.clip(to: Path(box))
-                clip.draw(Text(item.line.text).font(.script(12)).foregroundStyle(.white.opacity(0.85)), at: CGPoint(x: max(left, 0) + px(5), y: box.midY), anchor: .leading)
+                clip.draw(Text(item.line.text.said).font(.script(12)).foregroundStyle(.white.opacity(0.85)), at: CGPoint(x: max(left, 0) + px(5), y: box.midY), anchor: .leading)
             }
             for beat in counts where x(beat) > 0 && x(beat) < size.width {
                 context.stroke(Path { $0.move(to: CGPoint(x: x(beat), y: middle - px(8))); $0.addLine(to: CGPoint(x: x(beat), y: middle + px(8))) }, with: .color(.white.opacity(0.35)), lineWidth: px(2))
@@ -278,7 +279,7 @@ struct CueSheet: View {
             context.stroke(Path { $0.move(to: CGPoint(x: now, y: 0)); $0.addLine(to: CGPoint(x: now, y: size.height)) }, with: .color(Theme.record), lineWidth: px(2.5))
         }
         .background(.black.opacity(0.62), in: .rect(cornerRadius: px(8))).overlay(RoundedRectangle(cornerRadius: px(8)).stroke(Theme.line)).clipShape(.rect(cornerRadius: px(8)))
-        .accessibilityElement().accessibilityLabel("Cue sheet").accessibilityValue("\(landed.count { $0.error != nil }) landed")
+        .accessibilityElement().accessibilityLabel(say("Cue sheet")).accessibilityValue(say("\(landed.count { $0.error != nil }) landed"))
     }
 }
 
@@ -289,7 +290,7 @@ struct VerdictFlash: View {
     @State private var isGone = false
 
     var body: some View {
-        Text(text).font(.title(28)).foregroundStyle(isGood ? Theme.good : .white).shadow(color: .black, radius: 6)
+        Text(text.said).font(.title(28)).foregroundStyle(isGood ? Theme.good : .white).shadow(color: .black, radius: 6)
             .opacity(isGone ? 0 : 1).offset(y: isGone ? -px(24) : 0)
             .frame(maxHeight: .infinity, alignment: .top).padding(.top, px(74)).allowsHitTesting(false)
             .onAppear { withAnimation(.easeOut(duration: 0.8).delay(0.25)) { isGone = true } }
@@ -305,7 +306,7 @@ struct Working: View {
     var body: some View {
         VStack(spacing: px(10)) {
             if let share { ProgressView(value: share).tint(Theme.lamp).frame(width: px(220)) } else { ProgressView().tint(.white) }
-            Text(text).font(.label(16)).foregroundStyle(.white).multilineTextAlignment(.center)
+            Text(text.said).font(.label(16)).foregroundStyle(.white).multilineTextAlignment(.center)
         }
         .monitorPanel(18)
         .accessibilityElement(children: .combine).accessibilityIdentifier("working")

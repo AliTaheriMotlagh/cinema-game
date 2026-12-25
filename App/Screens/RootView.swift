@@ -1,5 +1,6 @@
 import StudioCore
 import SwiftUI
+import Wording
 
 /// Shows one screen at a time. The stage is heavy, so nothing waits behind the screen in front.
 struct RootView: View {
@@ -20,9 +21,12 @@ struct RootView: View {
         .background(Theme.black.ignoresSafeArea())
         .animation(.easeInOut(duration: 0.28), value: game.path)
         .foregroundStyle(.white)
+        .id(game.language)
+        .environment(\.locale, game.language.locale)
+        .reads()
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-        .alert("Something went wrong", isPresented: Binding(get: { game.problem != nil }, set: { if !$0 { game.problem = nil } })) {
-            Button("OK") {}
+        .alert(say("Something went wrong"), isPresented: Binding(get: { game.problem != nil }, set: { if !$0 { game.problem = nil } })) {
+            Button(say("OK")) {}
         } message: { Text(game.problem ?? "") }
         .staysAwake(isOnSet)
         .onLeave(perform: game.path.isEmpty ? nil : { game.path.removeLast() })
@@ -78,7 +82,7 @@ struct RootView: View {
 /// Leaves a screen.
 struct BackButton: View {
     @Environment(Game.self) private var game
-    var symbol = "chevron.left"
+    var symbol = "chevron.backward"
     var body: some View {
         MonitorButton(symbol: symbol, label: "Back") { if !game.path.isEmpty { game.path.removeLast() } }.accessibilityIdentifier("back").comesLast()
     }
@@ -92,6 +96,14 @@ extension View {
 private struct Corner: ViewModifier {
     @Environment(\.wings) private var wings
     func body(content: Content) -> some View { content.padding(.top, px(12)).padding(.leading, wings > 0 ? -wings : px(16)) }
+}
+
+extension View {
+    /// For words, papers and lists: they begin where the language of the game begins.
+    func reads() -> some View { environment(\.layoutDirection, Wording.language.isRightToLeft ? .rightToLeft : .leftToRight) }
+    /// For anything that has a left and a right of its own, like a set, a lens ring or a piece of film. A camera does not
+    /// turn round because its operator reads the other way.
+    func keepsItsSides() -> some View { environment(\.layoutDirection, .leftToRight) }
 }
 
 /// A remote starts on the first thing it can reach, which would be the way out or a hint that costs points. So those

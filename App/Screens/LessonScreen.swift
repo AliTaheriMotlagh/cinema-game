@@ -1,5 +1,6 @@
 import StudioCore
 import SwiftUI
+import Wording
 
 /// What a station reports when the player calls "cut".
 struct Take {
@@ -73,19 +74,19 @@ struct LessonScreen: View {
             ScrollView {
                 Paper(colour: Theme.paper(role.department)) {
                     VStack(alignment: .leading, spacing: px(14)) {
-                        Text(role.title).font(.label(15)).opacity(0.65)
-                        Text(lesson.title).font(.title(30)).accessibilityAddTraits(.isHeader)
-                        Text(lesson.principle).font(.script(16)).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                        Text(role.title.said).font(.label(15)).opacity(0.65)
+                        Text(lesson.title.said).font(.title(30)).accessibilityAddTraits(.isHeader)
+                        Text(lesson.principle.said).font(.script(16)).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
                         VStack(alignment: .leading, spacing: px(9)) {
                             ForEach(Array(lesson.steps.enumerated()), id: \.offset) { i, step in
                                 HStack(alignment: .firstTextBaseline, spacing: px(12)) {
-                                    Text("\(i + 1)").font(.gear(20)).frame(width: px(18), alignment: .leading)
-                                    Text(step).font(.label(17)).fixedSize(horizontal: false, vertical: true)
+                                    Text(numeral(i + 1)).font(.gear(20)).frame(width: px(18), alignment: .leading)
+                                    Text(step.said).font(.label(17)).fixedSize(horizontal: false, vertical: true)
                                 }
                             }
                         }
                         Button { isBriefed = true; Haptics.click() } label: {
-                            Text("Walk on set").font(.label(18)).foregroundStyle(.white).padding(.horizontal, px(24)).frame(height: px(48)).background(Theme.ink, in: .rect(cornerRadius: 4))
+                            Text(say("Walk on set")).font(.label(18)).foregroundStyle(.white).padding(.horizontal, px(24)).frame(height: px(48)).background(Theme.ink, in: .rect(cornerRadius: 4))
                         }
                         .buttonStyle(Press()).padding(.top, 4).accessibilityIdentifier("start")
                     }
@@ -112,11 +113,11 @@ struct LessonScreen: View {
                 VStack(alignment: .leading, spacing: px(16)) {
                     HStack(alignment: .center, spacing: px(20)) {
                         VStack(alignment: .leading, spacing: px(4)) {
-                            Text(isPassed ? (stars == 3 ? "Print it." : "Good. Moving on.") : "Going again.").font(.title(32)).accessibilityAddTraits(.isHeader).accessibilityIdentifier("verdict")
+                            Text(isPassed ? (stars == 3 ? say("Print it.") : say("Good. Moving on.")) : say("Going again.")).font(.title(32)).accessibilityAddTraits(.isHeader).accessibilityIdentifier("verdict")
                             Stars(count: stars, size: 22)
                         }
                         Spacer()
-                        Text("\(take.score)").font(.gear(64)).foregroundStyle(isPassed ? .white : Theme.record).accessibilityLabel("Score \(take.score) of 100").accessibilityIdentifier("score")
+                        Text(numeral(take.score)).font(.gear(64)).foregroundStyle(isPassed ? .white : Theme.record).accessibilityLabel(say("Score \(take.score) of 100")).accessibilityIdentifier("score")
                     }
                     if let picture = take.picture { Image(decorative: picture, scale: 1).resizable().scaledToFit().frame(maxHeight: px(170)).frame(maxWidth: .infinity) }
                     VStack(alignment: .leading, spacing: px(8)) {
@@ -129,14 +130,14 @@ struct LessonScreen: View {
                     }
                     if hasEarnedCredit {
                         VStack(alignment: .leading, spacing: px(4)) {
-                            Text("New credit").font(.label(14)).foregroundStyle(Theme.dim)
-                            HStack(spacing: px(14)) { Text(role.credit).foregroundStyle(.white.opacity(0.65)); Text(game.playerName) }.font(.title(24))
+                            Text(say("New credit")).font(.label(14)).foregroundStyle(Theme.dim)
+                            HStack(spacing: px(14)) { Text(role.credit.said).foregroundStyle(.white.opacity(0.65)); Text(game.playerName) }.font(.title(24))
                         }
                         .padding(.vertical, 6)
                     }
                     HStack(spacing: px(12)) {
                         if isPassed, let next {
-                            ActionButton(title: "Next: \(next.title)", symbol: "play.fill") { game.path[game.path.count - 1] = .lesson(next.id) }.accessibilityIdentifier("nextLesson")
+                            ActionButton(title: say("Next: \(next.title)"), symbol: "play.fill") { game.path[game.path.count - 1] = .lesson(next.id) }.accessibilityIdentifier("nextLesson")
                             QuietButton(title: "Go again", symbol: "arrow.counterclockwise", action: again)
                         } else {
                             ActionButton(title: "Go again", symbol: "arrow.counterclockwise", action: again).accessibilityIdentifier("again")

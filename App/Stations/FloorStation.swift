@@ -5,6 +5,7 @@ import StageEngine
 import StageModel
 import StudioCore
 import SwiftUI
+import Wording
 
 /// A whole day on the floor with one scene: direct the actors, choose the angles, watch the takes, and answer everybody.
 struct FloorStation: View {
@@ -91,7 +92,7 @@ struct FloorStation: View {
             if act == .rolling || act == .judging || act == .slate {
                 HStack(spacing: px(7)) {
                     Circle().fill(act == .rolling ? Theme.record : .white.opacity(0.35)).frame(width: px(10), height: px(10))
-                    Text("Take \(day.takes)").font(.gear(20))
+                    Text(say("Take \(day.takes)")).font(.gear(20))
                     if let angle = day.angle { Text(day.name(angle)).font(.label(14)).foregroundStyle(Theme.dim).lineLimit(1) }
                 }
                 .monitorPanel(8)
@@ -102,7 +103,7 @@ struct FloorStation: View {
             if act == .rolling { SoundBars(level: { level }) }
             if isOnFloor {
                 MonitorButton(symbol: "list.number", label: "Steps", isOn: showsSteps) { showsSteps.toggle() }.accessibilityIdentifier("steps").comesLast()
-                MonitorButton(symbol: "lightbulb", label: "Show me one way to play it. Costs \(Scoring.helpCost) points") { shown = day.showMe() }.accessibilityIdentifier("showMe").comesLast()
+                MonitorButton(symbol: "lightbulb", label: say("Show me one way to play it. Costs \(Scoring.helpCost) points")) { shown = day.showMe() }.accessibilityIdentifier("showMe").comesLast()
             }
         }
     }
@@ -120,22 +121,22 @@ struct FloorStation: View {
         switch act {
         case .floor:
             HStack(spacing: px(10)) {
-                Text(day.word).font(.script(14)).foregroundStyle(.white.opacity(0.9)).lineLimit(2).minimumScaleFactor(0.8).frame(maxWidth: .infinity, alignment: .leading).accessibilityIdentifier("word")
+                Text(day.word.said).font(.script(14)).foregroundStyle(.white.opacity(0.9)).lineLimit(2).minimumScaleFactor(0.8).frame(maxWidth: .infinity, alignment: .leading).accessibilityIdentifier("word")
                 QuietButton(title: "Rehearse", symbol: "arrow.triangle.2.circlepath", action: rehearse).accessibilityIdentifier("rehearse")
                 if !day.prints.isEmpty { QuietButton(title: "Wrap", symbol: "moon.stars", action: wrap).accessibilityIdentifier("wrap") }
                 if day.angle == nil {
                     ActionButton(title: "Choose a shot", symbol: "video") { tab = .shots }.accessibilityIdentifier("chooseShot")
                 } else {
-                    ActionButton(title: "Roll", symbol: "record.circle", tint: Theme.lamp, action: roll).accessibilityIdentifier("roll")
+                    ActionButton(title: "Roll|the command", symbol: "record.circle", tint: Theme.lamp, action: roll).accessibilityIdentifier("roll")
                 }
             }
-            .padding(.horizontal, px(12)).padding(.vertical, px(5)).background(.black.opacity(0.6), in: .rect(cornerRadius: px(8)))
+            .reads().padding(.horizontal, px(12)).padding(.vertical, px(5)).background(.black.opacity(0.6), in: .rect(cornerRadius: px(8)))
             .disabled(day.phase != .floor)
         case .running, .rolling:
             HStack(spacing: px(12)) {
                 LinePrompt(script: day.script, reading: day.reading, names: names, performance: work?.performance, time: player?.time ?? 0)
                 Button { if act == .rolling { cut() } else { endRehearsal() } } label: {
-                    Text("Cut").font(.title(24)).foregroundStyle(act == .rolling ? .white : Theme.black).frame(width: px(130), height: px(64)).background(act == .rolling ? Theme.record : .white, in: .rect(cornerRadius: px(8)))
+                    Text(say("Cut|the command")).font(.title(24)).foregroundStyle(act == .rolling ? .white : Theme.black).frame(width: px(130), height: px(64)).background(act == .rolling ? Theme.record : .white, in: .rect(cornerRadius: px(8)))
                 }
                 .buttonStyle(Press()).accessibilityIdentifier("cut")
                 #if !os(tvOS)
@@ -144,14 +145,14 @@ struct FloorStation: View {
             }
         case .judging:
             HStack(spacing: px(12)) {
-                Text(day.word).font(.script(16)).frame(maxWidth: .infinity, alignment: .leading).accessibilityIdentifier("word")
+                Text(day.word.said).font(.script(16)).frame(maxWidth: .infinity, alignment: .leading).accessibilityIdentifier("word")
                 QuietButton(title: "Go again", symbol: "arrow.counterclockwise") { judge(false) }.accessibilityIdentifier("goAgain")
                 ActionButton(title: "Print it", symbol: "checkmark") { judge(true) }.accessibilityIdentifier("print")
             }
-            .padding(.horizontal, px(12)).padding(.vertical, px(6)).background(.black.opacity(0.7), in: .rect(cornerRadius: px(8)))
+            .reads().padding(.horizontal, px(12)).padding(.vertical, px(6)).background(.black.opacity(0.7), in: .rect(cornerRadius: px(8)))
         case .screening:
             HStack {
-                Text("The editor cut it overnight.").font(.script(14)).foregroundStyle(.white.opacity(0.85))
+                Text(say("The editor cut it overnight.")).font(.script(14)).foregroundStyle(.white.opacity(0.85))
                 Spacer()
                 QuietButton(title: "To the notes", symbol: "forward.end", action: report).accessibilityIdentifier("skip")
             }
@@ -164,14 +165,14 @@ struct FloorStation: View {
             TroubleCard(trouble: trouble) { day.answer($0); Haptics.click(); if day.isOver { screen() } }.id(trouble.id)
         } else if let beat, isOnFloor {
             NoteCard(
-                script: day.script, beat: beat, name: names[day.script.beats[beat].part] ?? "", current: day.reading[beat], verb: day.script.verb(beat, in: day.reading), price: "\(ShootingDay.noteCost) min",
+                script: day.script, beat: beat, name: names[day.script.beats[beat].part] ?? "", current: day.reading[beat], verb: day.script.verb(beat, in: day.reading), price: say("\(ShootingDay.noteCost) min"),
                 give: { note in day.note(beat, note); self.beat = nil; Haptics.thump(); if day.isOver { screen() } }, close: { self.beat = nil }
             ).id(beat)
         } else if let shown {
             ZStack {
                 Color.black.opacity(0.55).ignoresSafeArea().onTapGesture { self.shown = nil }
                 VStack(spacing: px(10)) {
-                    Text("One way to play it").font(.label(17))
+                    Text(say("One way to play it")).font(.label(17))
                     ScriptPage(script: day.script, reading: shown, names: names, beat: .constant(nil), isEditable: false).frame(maxWidth: px(420))
                     ActionButton(title: "Back to work") { self.shown = nil }.accessibilityIdentifier("closeHint")
                 }
@@ -196,7 +197,7 @@ struct FloorStation: View {
             showFloor()
             await photograph()
             if let show = game.guide { await demonstrate(show) }
-        } catch { problem = "The scene could not be set up. \(error.localizedDescription)" }
+        } catch { problem = say("The scene could not be set up. \(error.localizedDescription)") }
     }
 
     /// The set between takes: the actors wait on their marks, and the camera stands where the crew put it.
@@ -287,7 +288,7 @@ struct FloorStation: View {
         game.sound.ambience(set: nil)
         job = Task {
             do { try await body() } catch is CancellationError {} catch {
-                game.problem = "The scene stopped. \(error.localizedDescription)"
+                game.problem = say("The scene stopped. \(error.localizedDescription)")
                 showFloor()
             }
         }

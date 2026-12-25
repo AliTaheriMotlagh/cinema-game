@@ -3,6 +3,7 @@ import PackageDescription
 
 /// CinemaKit holds everything that is not user interface.
 ///
+///     Wording       the sentences of the game in English and Persian
 ///     FilmScience   optics, exposure, photometry, colour, composition: pure maths
 ///     StageModel    what is on the set: camera, lights, actors, performances: pure data
 ///     StageEngine   Metal renderer that photographs a StageModel scene
@@ -14,6 +15,7 @@ let package = Package(
     name: "CinemaKit",
     platforms: [.iOS(.v17), .macOS(.v14), .tvOS(.v17), .visionOS(.v1)],
     products: [
+        .library(name: "Wording", targets: ["Wording"]),
         .library(name: "FilmScience", targets: ["FilmScience"]),
         .library(name: "StageModel", targets: ["StageModel"]),
         .library(name: "StageEngine", targets: ["StageEngine"]),
@@ -22,8 +24,9 @@ let package = Package(
         .executable(name: "stageshot", targets: ["stageshot"]),
     ],
     targets: [
-        .target(name: "FilmScience"),
-        .target(name: "StageModel", dependencies: ["FilmScience"]),
+        .target(name: "Wording", resources: [.process("Resources")]),
+        .target(name: "FilmScience", dependencies: ["Wording"]),
+        .target(name: "StageModel", dependencies: ["FilmScience", "Wording"]),
         .target(name: "StageShared"),
         .target(
             name: "StageEngine",
@@ -31,14 +34,15 @@ let package = Package(
             resources: [.copy("Shaders")]
         ),
         .target(name: "SoundLab", dependencies: ["FilmScience"]),
-        .target(name: "StudioCore", dependencies: ["FilmScience", "StageModel", "SoundLab"]),
+        .target(name: "StudioCore", dependencies: ["FilmScience", "StageModel", "SoundLab", "Wording"]),
         .target(name: "StageBench", dependencies: ["SoundLab", "StageEngine", "StudioCore"]),
         .executableTarget(name: "stageshot", dependencies: ["StageBench", "StageEngine", "StudioCore"]),
+        .testTarget(name: "WordingTests", dependencies: ["Wording"]),
         .testTarget(name: "FilmScienceTests", dependencies: ["FilmScience"]),
         .testTarget(name: "StageModelTests", dependencies: ["StageModel"]),
         .testTarget(name: "StageEngineTests", dependencies: ["StageBench", "StageEngine", "StudioCore"]),
         .testTarget(name: "SoundLabTests", dependencies: ["SoundLab"]),
-        .testTarget(name: "StudioCoreTests", dependencies: ["SoundLab", "StageBench", "StageModel", "StudioCore"]),
+        .testTarget(name: "StudioCoreTests", dependencies: ["SoundLab", "StageBench", "StageModel", "StudioCore", "Wording"]),
     ],
     swiftLanguageModes: [.v6]
 )

@@ -2,6 +2,7 @@ import FilmScience
 import SoundLab
 import StudioCore
 import SwiftUI
+import Wording
 
 /// Faders whose results pull against each other: a mix, a score, a budget, a jump.
 struct MixStation: View {
@@ -33,10 +34,10 @@ struct MixStation: View {
         VStack(spacing: px(isTight ? 8 : 16)) {
             HStack(spacing: px(10)) {
                 BackButton(symbol: "xmark")
-                Text(mix.prompt).font(.title(isTight ? 19 : 24)).lineLimit(1).minimumScaleFactor(0.7).accessibilityAddTraits(.isHeader)
+                Text(mix.prompt.said).font(.title(isTight ? 19 : 24)).lineLimit(1).minimumScaleFactor(0.7).accessibilityAddTraits(.isHeader)
                 Spacer(minLength: px(6))
-                MonitorButton(symbol: "lightbulb", label: "Show me. Costs \(Scoring.helpCost) points", isOn: isShowing, action: show).accessibilityIdentifier("showMe").comesLast()
-                ActionButton(title: met == readings.count ? "Print it" : "\(met) of \(readings.count) in the window", symbol: "record.circle", tint: met == readings.count ? .white : .white.opacity(0.55)) {
+                MonitorButton(symbol: "lightbulb", label: say("Show me. Costs \(Scoring.helpCost) points"), isOn: isShowing, action: show).accessibilityIdentifier("showMe").comesLast()
+                ActionButton(title: met == readings.count ? say("Print it") : say("\(met) of \(readings.count) in the window"), symbol: "record.circle", tint: met == readings.count ? .white : .white.opacity(0.55)) {
                     finish(Take(score: Scoring.helped(Scoring.mix(readings), helps: helps), notes: Review.mix(readings, helps: helps), picture: nil))
                 }
                 .accessibilityIdentifier("print")
@@ -143,7 +144,7 @@ struct ReadingBar: View {
     var body: some View {
         VStack(alignment: .leading, spacing: px(room.isShallow ? 1 : 3)) {
             HStack {
-                Text(reading.label).font(.label(room.isShallow ? 12 : 14)).foregroundStyle(.white.opacity(0.85)).lineLimit(1).minimumScaleFactor(0.7)
+                Text(reading.label.said).font(.label(room.isShallow ? 12 : 14)).foregroundStyle(.white.opacity(0.85)).lineLimit(1).minimumScaleFactor(0.7)
                 Spacer(minLength: px(4))
                 Text(reading.text).font(.gear(room.isShallow ? 16 : 19)).foregroundStyle(reading.isMet ? Theme.good : Theme.lamp).contentTransition(.numericText())
             }
@@ -155,9 +156,10 @@ struct ReadingBar: View {
                 }
             }
             .frame(height: px(9))
+            .keepsItsSides()
             .animation(.snappy(duration: 0.18), value: reading.value)
         }
-        .accessibilityElement().accessibilityLabel(reading.label).accessibilityValue("\(reading.text), \(reading.isMet ? "in the window" : reading.value < reading.target.lowerBound ? "too low" : "too high")").accessibilityIdentifier("reading.\(reading.label)")
+        .accessibilityElement().accessibilityLabel(reading.label.said).accessibilityValue(say("\(reading.text), \(reading.place)")).accessibilityIdentifier("reading.\(reading.label)")
     }
 }
 
@@ -202,10 +204,10 @@ struct ChannelFader: View {
                 #endif
             }
             if !Device.canPoint { HoldStep(symbol: "minus") { set(share - 0.025) } }
-            Text(control.title).font(.label(13)).foregroundStyle(Theme.dim).lineLimit(2).multilineTextAlignment(.center).minimumScaleFactor(0.7).frame(height: px(32))
+            Text(control.title.said).font(.label(13)).foregroundStyle(Theme.dim).lineLimit(2).multilineTextAlignment(.center).minimumScaleFactor(0.7).frame(height: px(32))
         }
         .padding(px(6)).frame(maxWidth: px(150)).background(.black.opacity(0.28), in: .rect(cornerRadius: px(6)))
-        .accessibilityElement(children: Device.canPoint ? .ignore : .contain).accessibilityLabel(control.title).accessibilityValue(MixLesson.format(value, unit: control.unit))
+        .accessibilityElement(children: Device.canPoint ? .ignore : .contain).accessibilityLabel(control.title.said).accessibilityValue(MixLesson.format(value, unit: control.unit))
         .accessibilityAdjustableAction { set(share + ($0 == .increment ? 0.05 : -0.05)) }.accessibilityIdentifier("channel.\(control.id)")
     }
 }
@@ -231,6 +233,7 @@ struct MixPicture: View {
         }
         .padding(px(10)).background(.black.opacity(0.34), in: .rect(cornerRadius: px(8)))
         .animation(.snappy(duration: 0.2), value: values)
+        .keepsItsSides()
         .accessibilityHidden(true)
     }
 
@@ -253,7 +256,7 @@ struct MixPicture: View {
         let end = place(vx * time, 0)
         context.fill(Path(ellipseIn: CGRect(x: end.x - px(7), y: end.y - px(7), width: px(14), height: px(14))), with: .color(good ? Theme.good : Theme.record))
         context.draw(Image(systemName: "figure.run"), in: CGRect(x: start - metre * 0.75, y: place(0, roof).y - metre * 0.72, width: metre * 0.6, height: metre * 0.7))
-        for m in 1 ... 9 { context.draw(Text("\(m)").font(.gear(13)).foregroundStyle(.white.opacity(0.5)), at: CGPoint(x: place(Double(m), 0).x, y: ground + px(9))) }
+        for m in 1 ... 9 { context.draw(Text(numeral(m)).font(.gear(13)).foregroundStyle(.white.opacity(0.5)), at: CGPoint(x: place(Double(m), 0).x, y: ground + px(9))) }
     }
 
     private static let inks: [Color] = [Color(red: 0.96, green: 0.80, blue: 0.45), Color(red: 0.62, green: 0.79, blue: 0.93), Color(red: 0.70, green: 0.87, blue: 0.66), Color(red: 0.95, green: 0.68, blue: 0.58), Color(red: 0.82, green: 0.70, blue: 0.90), .white]
@@ -266,12 +269,12 @@ struct MixPicture: View {
         for (i, v) in values.enumerated() {
             let box = CGRect(x: x, y: top, width: v * scale, height: tall)
             context.fill(Path(box.insetBy(dx: 1, dy: 0)), with: .color(Self.inks[i % Self.inks.count]))
-            if box.width > px(40) { context.draw(Text(controls[i].title.components(separatedBy: ",")[0]).font(.label(11)).foregroundStyle(Theme.black), in: box.insetBy(dx: px(5), dy: px(5))) }
+            if box.width > px(40) { context.draw(Text(String(controls[i].title.said.prefix { $0 != "," && $0 != "،" })).font(.label(11)).foregroundStyle(Theme.black), in: box.insetBy(dx: px(5), dy: px(5))) }
             x += box.width
         }
         let edge = limit * scale
         context.stroke(Path { $0.move(to: CGPoint(x: edge, y: max(top - px(16), px(20)))); $0.addLine(to: CGPoint(x: edge, y: top + tall + px(16))) }, with: .color(total > limit ? Theme.record : .white), lineWidth: px(2.5))
-        context.draw(Text("\(Int(limit))k").font(.gear(18)).foregroundStyle(total > limit ? Theme.record : .white), at: CGPoint(x: edge, y: max(top - px(26), px(9))))
+        context.draw(Text(say("\(Int(limit))k")).font(.gear(18)).foregroundStyle(total > limit ? Theme.record : .white), at: CGPoint(x: edge, y: max(top - px(26), px(9))))
     }
 
     /// A line of dialogue between the noise and the ceiling.
@@ -286,20 +289,20 @@ struct MixPicture: View {
             let wave = abs(sin(t * 61) * sin(t * 23 + 1)), tall = (size.height - y(min(db, 0))) * wave
             context.fill(Path(roundedRect: CGRect(x: size.width * t, y: middle - tall / 2, width: size.width / 130, height: max(tall, 2)), cornerRadius: 1), with: .color(db > 0 ? Theme.record : isShout ? .white : Theme.lamp))
         }
-        context.draw(Text("whisper").font(.label(12)).foregroundStyle(Theme.dim), at: CGPoint(x: size.width * 0.3, y: size.height - px(8)))
-        context.draw(Text("shout").font(.label(12)).foregroundStyle(Theme.dim), at: CGPoint(x: size.width * 0.8, y: size.height - px(8)))
+        context.draw(Text(say("whisper")).font(.label(12)).foregroundStyle(Theme.dim), at: CGPoint(x: size.width * 0.3, y: size.height - px(8)))
+        context.draw(Text(say("shout")).font(.label(12)).foregroundStyle(Theme.dim), at: CGPoint(x: size.width * 0.8, y: size.height - px(8)))
     }
 
     /// The film as one line for each head: grey until they know, bright from then on. We sit in the first row.
     private func secret(_ context: GraphicsContext, _ size: CGSize) {
-        let names = ["We", "Vera", "Harlan admits it"], minutes = controls[0].range.upperBound, left = px(8), width = size.width - left * 2
+        let names = [say("We"), say("Vera"), say("Harlan admits it")], minutes = controls[0].range.upperBound, left = px(8), width = size.width - left * 2
         let row = (size.height - px(20)) / 3, tall = min(row * 0.46, px(34))
         func x(_ minute: Double) -> CGFloat { left + width * minute / minutes }
         // Between our knowing and hers lies the suspense.
         if values[1] > values[0] {
             let box = CGRect(x: x(values[0]), y: 0, width: x(values[1]) - x(values[0]), height: row * 2)
             context.fill(Path(box), with: .color((readings[1].isMet ? Theme.good : Theme.lamp).opacity(0.16)))
-            if box.width > px(96) { context.draw(Text("suspense").font(.label(13)).foregroundStyle(readings[1].isMet ? Theme.good : Theme.lamp), at: CGPoint(x: box.midX, y: row)) }
+            if box.width > px(96) { context.draw(Text(say("suspense")).font(.label(13)).foregroundStyle(readings[1].isMet ? Theme.good : Theme.lamp), at: CGPoint(x: box.midX, y: row)) }
         }
         for (i, name) in names.enumerated() {
             let y = row * (CGFloat(i) + 0.62) - tall / 2, bar = CGRect(x: left, y: y, width: width, height: tall)
@@ -309,7 +312,7 @@ struct MixPicture: View {
             context.draw(Text(name).font(.label(12)).foregroundStyle(.white.opacity(0.8)), at: CGPoint(x: left, y: y - px(8)), anchor: .leading)
         }
         for m in stride(from: 0, through: Int(minutes), by: 2) {
-            context.draw(Text("\(m) min").font(.gear(12)).foregroundStyle(.white.opacity(0.45)), at: CGPoint(x: min(max(x(Double(m)), px(18)), size.width - px(22)), y: size.height - px(7)))
+            context.draw(Text(say("\(m) min")).font(.gear(12)).foregroundStyle(.white.opacity(0.45)), at: CGPoint(x: min(max(x(Double(m)), px(18)), size.width - px(22)), y: size.height - px(7)))
         }
     }
 

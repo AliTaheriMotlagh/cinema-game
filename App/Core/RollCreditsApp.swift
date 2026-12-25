@@ -1,8 +1,15 @@
 import SwiftUI
+import Wording
 
 @main
 struct RollCreditsApp: App {
-    @State private var game = Game.start()
+    @State private var game: Game?
+
+    init() {
+        Wording.language = LaunchPlan.current.language ?? .ofTheDevice
+        Typeface.register()
+        _game = State(initialValue: Game.start())
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -11,8 +18,8 @@ struct RollCreditsApp: App {
                     RootView().opensDoors(game).environment(game).environment(game.stage)
                 } else {
                     VStack(spacing: px(12)) {
-                        Text("Roll Credits").font(.title(34, heavy: true))
-                        Text("This device cannot run Metal graphics, which the stage needs.").font(.label(17)).foregroundStyle(Theme.dim)
+                        Text(say("Roll Credits")).font(.title(34, heavy: true))
+                        Text(say("This device cannot run Metal graphics, which the stage needs.")).font(.label(17)).foregroundStyle(Theme.dim)
                     }
                     .foregroundStyle(.white).frame(maxWidth: .infinity, maxHeight: .infinity).background(Theme.black)
                 }

@@ -3,6 +3,7 @@ import SoundLab
 import StageModel
 import StudioCore
 import SwiftUI
+import Wording
 
 /// A live set. The player works until the goals are met, then rolls a take.
 struct StageStation: View {
@@ -36,7 +37,7 @@ struct StageStation: View {
                 BackButton(symbol: "xmark")
                 if isTight { GoalStrip(goals: stage.goals, results: results, refusals: refusals) } else { TakeInfo(isRolling: phase == .rolling); Spacer(minLength: 0) }
                 if isTight { Spacer(minLength: 0) }
-                MonitorButton(symbol: "lightbulb", label: "Show me. Costs \(Scoring.helpCost) points", isOn: phase == .showing) { show() }.accessibilityIdentifier("showMe").comesLast()
+                MonitorButton(symbol: "lightbulb", label: say("Show me. Costs \(Scoring.helpCost) points"), isOn: phase == .showing) { show() }.accessibilityIdentifier("showMe").comesLast()
                 MonitorButton(symbol: "list.number", label: "Steps", isOn: showsSteps) { showsSteps.toggle() }.accessibilityIdentifier("steps").comesLast()
             }
         } leading: {
@@ -100,24 +101,24 @@ struct StageStation: View {
                     Circle().stroke(.white.opacity(0.9), lineWidth: px(3))
                     Circle().trim(from: 0, to: CGFloat(met) / CGFloat(max(results.count, 1))).stroke(Theme.good, style: StrokeStyle(lineWidth: px(3), lineCap: .round)).rotationEffect(.degrees(-90))
                     Circle().fill(isReady ? Theme.record : .white.opacity(0.16)).padding(px(7))
-                    if !isReady { Text("\(met)/\(results.count)").font(.gear(18)).foregroundStyle(.white) }
+                    if !isReady { Text(numerals("\(met)/\(results.count)")).font(.gear(18)).foregroundStyle(.white) }
                 }
                 .frame(width: px(62), height: px(62))
-                Text(isReady ? "Roll" : "Goals").font(.label(12)).foregroundStyle(isReady ? .white : Theme.dim)
+                Text(isReady ? say("Roll|the command") : say("Goals")).font(.label(12)).foregroundStyle(isReady ? .white : Theme.dim)
             }
             .contentShape(.rect)
         }
         .buttonStyle(Press(shape: .circle))
-        .accessibilityLabel(isReady ? "Take" : "\(met) of \(results.count) goals met").accessibilityIdentifier("take")
+        .accessibilityLabel(isReady ? say("Take") : say("\(met) of \(results.count) goals met")).accessibilityIdentifier("take")
     }
 
     @ViewBuilder private var banner: some View {
         switch phase {
         case .working: EmptyView()
-        case .showing: Text("One good answer. Yours comes back in a moment.").font(.label(16)).monitorPanel().frame(maxHeight: .infinity, alignment: .top).padding(.top, px(60))
+        case .showing: Text(say("One good answer. Yours comes back in a moment.")).font(.label(16)).monitorPanel().frame(maxHeight: .infinity, alignment: .top).padding(.top, px(60))
         case .slate: Slate(scene: lesson.title, take: helps + 1).transition(.scale(scale: 0.9).combined(with: .opacity))
         case .rolling:
-            HStack(spacing: px(8)) { Circle().fill(Theme.record).frame(width: px(12), height: px(12)); Text("Rolling. Hold it.").font(.gear(24)) }.monitorPanel(9).frame(maxHeight: .infinity, alignment: .top).padding(.top, px(60))
+            HStack(spacing: px(8)) { Circle().fill(Theme.record).frame(width: px(12), height: px(12)); Text(say("Rolling. Hold it.")).font(.gear(24)) }.monitorPanel(9).frame(maxHeight: .infinity, alignment: .top).padding(.top, px(60))
         }
     }
 
@@ -194,7 +195,7 @@ struct GoalList: View {
                 HStack(alignment: .firstTextBaseline, spacing: px(9)) {
                     GoalMark(result: result)
                     VStack(alignment: .leading, spacing: px(1)) {
-                        Text(goal.label).font(.label(15)).foregroundStyle(result.isMet ? .white.opacity(0.7) : .white)
+                        Text(goal.phrase.said).font(.label(15)).foregroundStyle(result.isMet ? .white.opacity(0.7) : .white)
                         Text(result.reading).font(.gear(17)).foregroundStyle(result.isMet ? Theme.good : Theme.lamp)
                     }
                 }
@@ -220,13 +221,14 @@ struct GoalStrip: View {
                 let (goal, result) = item
                 HStack(spacing: px(5)) {
                     GoalMark(result: result)
-                    Text(goal.label).font(.label(isRoomy ? 13.5 : 12.5)).foregroundStyle(result.isMet ? .white.opacity(0.7) : .white)
+                    Text(goal.phrase.said).font(.label(isRoomy ? 13.5 : 12.5)).foregroundStyle(result.isMet ? .white.opacity(0.7) : .white)
                     Text(result.reading).font(.gear(isRoomy ? 17 : 15.5)).foregroundStyle(result.isMet ? Theme.good : Theme.lamp)
                 }
                 .lineLimit(1).padding(.horizontal, px(9)).frame(height: px(isRoomy ? 32 : 26)).background(Theme.key, in: .rect(cornerRadius: px(6)))
                 .modifier(GoalWords(goal: goal, result: result))
             }
         }
+        .reads()
         .modifier(Refusal(count: refusals))
     }
 }
@@ -248,7 +250,7 @@ private struct GoalWords: ViewModifier {
     var goal: Goal
     var result: Goal.Result
     func body(content: Content) -> some View {
-        content.accessibilityElement(children: .ignore).accessibilityLabel(goal.label).accessibilityValue("\(result.reading), \(result.isMet ? "met" : "not yet")").accessibilityIdentifier("goal.\(goal.label)")
+        content.accessibilityElement(children: .ignore).accessibilityLabel(goal.phrase.said).accessibilityValue(result.isMet ? say("\(result.reading), met") : say("\(result.reading), not yet")).accessibilityIdentifier("goal.\(goal.label)")
     }
 }
 
@@ -270,7 +272,7 @@ struct TakeInfo: View {
     var body: some View {
         let c = stage.setup.camera
         HStack(spacing: px(14)) {
-            HStack(spacing: px(5)) { Circle().fill(isRolling ? Theme.record : .white.opacity(0.35)).frame(width: px(9), height: px(9)); Text(isRolling ? "REC" : "STBY") }
+            HStack(spacing: px(5)) { Circle().fill(isRolling ? Theme.record : .white.opacity(0.35)).frame(width: px(9), height: px(9)); Text(isRolling ? say("REC") : say("STBY")) }
             Text(String(format: "%.0f mm", c.focalLength))
             Text(Exposure.name(ofStop: c.exposure.tStop))
             Text(String(format: "%.4g°", c.exposure.shutterAngle))
@@ -295,11 +297,11 @@ struct StepsCard: View {
                 VStack(alignment: .leading, spacing: px(10)) {
                     ForEach(Array(lesson.steps.enumerated()), id: \.offset) { i, step in
                         HStack(alignment: .firstTextBaseline, spacing: px(12)) {
-                            Text("\(i + 1)").font(.gear(20)).frame(width: px(18), alignment: .leading)
-                            Text(step).font(.label(17)).fixedSize(horizontal: false, vertical: true)
+                            Text(numeral(i + 1)).font(.gear(20)).frame(width: px(18), alignment: .leading)
+                            Text(step.said).font(.label(17)).fixedSize(horizontal: false, vertical: true)
                         }
                     }
-                    Button("Back to work", action: close).font(.label(16)).buttonStyle(Press()).foregroundStyle(Theme.ink).frame(minHeight: px(44)).accessibilityIdentifier("closeSteps")
+                    Button(say("Back to work"), action: close).font(.label(16)).buttonStyle(Press()).foregroundStyle(Theme.ink).frame(minHeight: px(44)).accessibilityIdentifier("closeSteps")
                 }
             }
             .frame(maxWidth: px(520)).padding(px(20))
@@ -319,9 +321,9 @@ struct Slate: View {
             Stripes().frame(height: px(20)).rotationEffect(.degrees(isShut ? 0 : -16), anchor: .bottomLeading)
             Stripes(isFlipped: true).frame(height: px(20))
             VStack(alignment: .leading, spacing: px(6)) {
-                Text("ROLL CREDITS").font(.title(19, heavy: true))
+                Text(say("ROLL CREDITS")).font(.title(19, heavy: true))
                 Rectangle().fill(.white.opacity(0.5)).frame(height: 1)
-                HStack(alignment: .firstTextBaseline) { Text(scene).font(.gear(24)).lineLimit(1).minimumScaleFactor(0.6); Spacer(); Text("TAKE \(take)").font(.gear(24)) }
+                HStack(alignment: .firstTextBaseline) { Text(scene.said).font(.gear(24)).lineLimit(1).minimumScaleFactor(0.6); Spacer(); Text(say("TAKE \(take)")).font(.gear(24)) }
             }
             .padding(px(12)).background(Color(white: 0.09))
         }
@@ -359,7 +361,7 @@ struct WaveformView: View {
             if let scope = stage.reading?.scope { context.fill(Self.trace(scope, in: size), with: .color(Theme.good.opacity(0.5))) }
         }
         .padding(px(6)).background(.black.opacity(0.66), in: .rect(cornerRadius: px(8))).overlay(RoundedRectangle(cornerRadius: px(8)).stroke(Theme.line))
-        .accessibilityElement().accessibilityLabel("Waveform").accessibilityHidden(true)
+        .accessibilityElement().accessibilityLabel(say("Waveform")).accessibilityHidden(true)
     }
 
     /// One dot for every second column and third row, at the height of its brightness.

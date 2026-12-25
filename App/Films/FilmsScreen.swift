@@ -2,6 +2,7 @@ import FilmScience
 import StageModel
 import StudioCore
 import SwiftUI
+import Wording
 
 /// Scripts waiting for a crew, and the films already in the works.
 struct FilmsScreen: View {
@@ -11,9 +12,9 @@ struct FilmsScreen: View {
         ZStack(alignment: .topLeading) {
             ScrollView {
                 VStack(alignment: .leading, spacing: px(22)) {
-                    Text("Make a film").font(.title(34)).padding(.leading, px(58)).accessibilityAddTraits(.isHeader)
+                    Text(say("Make a film")).font(.title(34)).padding(.leading, px(58)).accessibilityAddTraits(.isHeader)
                     if !game.films.isEmpty {
-                        Text("In the works").font(.label(16)).foregroundStyle(Theme.dim)
+                        Text(say("In the works")).font(.label(16)).foregroundStyle(Theme.dim)
                         ScrollView(.horizontal) {
                             LazyHStack(spacing: px(14)) {
                                 ForEach(game.films) { film in
@@ -23,7 +24,7 @@ struct FilmsScreen: View {
                         }
                         .scrollIndicators(.never).scrollClipDisabled()
                     }
-                    Text("Scripts").font(.label(16)).foregroundStyle(Theme.dim)
+                    Text(say("Scripts")).font(.label(16)).foregroundStyle(Theme.dim)
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: px(230)), spacing: px(14), alignment: .top)], spacing: px(14)) {
                         ForEach(Story.all) { story in
                             Button { begin(story) } label: { ScriptCover(story: story) }.buttonStyle(Press()).accessibilityIdentifier("story.\(story.id)")
@@ -48,13 +49,15 @@ struct FilmsScreen: View {
 private struct ScriptCover: View {
     var story: Story
 
+    private var names: String { story.parts.keys.sorted().map(story.character).joined(separator: say(" and ")) }
+
     var body: some View {
         VStack(alignment: .leading, spacing: px(9)) {
-            Text(story.genre).font(.label(13)).opacity(0.6)
-            Text(story.title).font(.script(23, bold: true))
-            Text(story.logline).font(.script(14)).fixedSize(horizontal: false, vertical: true)
+            Text(story.genre.said).font(.label(13)).opacity(0.6)
+            Text(story.title.said).font(.script(23, bold: true))
+            Text(story.logline.said).font(.script(14)).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: px(6))
-            Text("\(story.scenes.count) \(story.scenes.count == 1 ? "scene" : "scenes"). \(story.parts.keys.sorted().compactMap { story.parts[$0]?.components(separatedBy: ",")[0] }.joined(separator: " and ")).").font(.script(12)).opacity(0.7)
+            Text(story.scenes.count == 1 ? say("1 scene. \(names).") : say("\(story.scenes.count) scenes. \(names).")).font(.script(12)).opacity(0.7)
         }
         .multilineTextAlignment(.leading).foregroundStyle(Theme.ink).padding(px(18)).frame(maxWidth: .infinity, minHeight: px(190), alignment: .topLeading)
         .background(Theme.paper(.story), in: .rect(cornerRadius: px(3)))
@@ -73,8 +76,8 @@ private struct FilmCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: px(6)) {
             Poster(film: film).frame(width: px(132), height: px(198))
-            Text(film.title).font(.label(15)).lineLimit(1).frame(width: px(132), alignment: .leading)
-            if let report = film.premiere { Stars(count: min(3, (report.stars + 1) / 2)) } else { Text("\(film.done.count) of \(FilmProject.Job.allCases.count) jobs yours").font(.label(12)).foregroundStyle(Theme.dim) }
+            Text(film.title.said).font(.label(15)).lineLimit(1).frame(width: px(132), alignment: .leading)
+            if let report = film.premiere { Stars(count: min(3, (report.stars + 1) / 2)) } else { Text(say("\(film.done.count) of \(FilmProject.Job.allCases.count) jobs yours")).font(.label(12)).foregroundStyle(Theme.dim) }
         }
         .foregroundStyle(.white).contentShape(.rect).accessibilityElement(children: .combine)
     }
@@ -93,16 +96,16 @@ struct Poster: View {
                 if let picture { Image(decorative: picture, scale: 1).resizable().scaledToFill().frame(width: g.size.width, height: g.size.height).clipped() }
                 LinearGradient(colors: [.black.opacity(0.92), .black.opacity(0)], startPoint: .bottom, endPoint: .center)
                 VStack(spacing: g.size.height * 0.018) {
-                    Text(film.title.uppercased()).font(.custom("Futura-Medium", size: g.size.width * 0.115)).tracking(g.size.width * 0.012).multilineTextAlignment(.center).minimumScaleFactor(0.5).lineLimit(3)
-                    Text(film.cast.keys.sorted().compactMap { film.cast[$0].map { CastMember.named($0).name.uppercased() } }.joined(separator: "   ")).font(.custom("DINCondensed-Bold", size: g.size.width * 0.075)).foregroundStyle(.white.opacity(0.75)).lineLimit(1).minimumScaleFactor(0.5)
-                    if let line = film.premiere?.reviews.max(by: { $0.stars < $1.stars }) { Text(String(repeating: "★", count: line.stars) + "  " + line.paper).font(.custom("DINCondensed-Bold", size: g.size.width * 0.07)).foregroundStyle(Theme.lamp).lineLimit(1).minimumScaleFactor(0.5) }
+                    Text(film.title.said.uppercased()).font(.card(.title, g.size.width * 0.115)).tracking(Typeface.tracking(g.size.width * 0.012)).multilineTextAlignment(.center).minimumScaleFactor(0.5).lineLimit(3)
+                    Text(film.cast.keys.sorted().compactMap { film.cast[$0].map { CastMember.named($0).name.said.uppercased() } }.joined(separator: "   ")).font(.card(.gear, g.size.width * 0.075)).foregroundStyle(.white.opacity(0.75)).lineLimit(1).minimumScaleFactor(0.5)
+                    if let line = film.premiere?.reviews.max(by: { $0.stars < $1.stars }) { Text(String(repeating: "★", count: line.stars) + "  " + line.paper.said).font(.card(.gear, g.size.width * 0.07)).foregroundStyle(Theme.lamp).lineLimit(1).minimumScaleFactor(0.5) }
                 }
                 .foregroundStyle(.white).padding(g.size.width * 0.07)
             }
         }
         .clipShape(.rect(cornerRadius: px(3))).overlay(RoundedRectangle(cornerRadius: px(3)).stroke(Theme.line))
         .task(id: key) { await develop() }
-        .accessibilityElement().accessibilityLabel("Poster for \(film.title)")
+        .accessibilityElement().accessibilityLabel(say("Poster for \(film.title)"))
     }
 
     private var key: String { "\(film.id)\(film.grade.hashValue)" + (film.isShot ? "\(film.posterMoment)" : "test\(film.cast.hashValue)") }

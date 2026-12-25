@@ -1,9 +1,9 @@
 #!/bin/bash
 # Lets the game walk through its screens and photographs each one when it says it is ready.
 #
-#     Tools/tour.sh <booted simulator, or "mac"> <RollCredits.app> <folder for the pictures> [full|days]
+#     Tools/tour.sh <booted simulator, or "mac"> <RollCredits.app> <folder for the pictures> [short|full|days] [en|fa]
 set -uo pipefail
-device=$1 app=$2 out=$3 flag=-tour
+device=$1 app=$2 out=$3 flag=-tour language=${5:-en}
 case ${4:-short} in full) flag=-fullTour;; days) flag=-dayTour;; esac
 id=com.rollcredits.game
 mkdir -p "$out"
@@ -13,7 +13,7 @@ log="$PWD/$out/tour.log"
 if [ "$device" = mac ]; then
     notes=${TMPDIR:-/tmp}
     rm -f "$notes"/shot-*
-    "$app/Contents/MacOS/RollCredits" -freshStart $flag > "$log" 2> "$log.err" &
+    "$app/Contents/MacOS/RollCredits" -freshStart $flag -language "$language" > "$log" 2> "$log.err" &
     game=$!
     shoot() { screencapture -x -t jpg "$1"; }
     runs() { kill -0 $game 2> /dev/null; }
@@ -24,7 +24,7 @@ else
     xcrun simctl terminate "$device" "$id" > /dev/null 2>&1
     notes=$(xcrun simctl get_app_container "$device" "$id" data)/tmp
     mkdir -p "$notes"; rm -f "$notes"/shot-*
-    xcrun simctl launch --terminate-running-process --stdout="$log" --stderr="$log.err" "$device" "$id" -freshStart $flag > /dev/null || { echo "The game did not launch"; exit 1; }
+    xcrun simctl launch --terminate-running-process --stdout="$log" --stderr="$log.err" "$device" "$id" -freshStart $flag -language "$language" > /dev/null || { echo "The game did not launch"; exit 1; }
     shoot() { xcrun simctl io "$device" screenshot --type=jpeg "$1" > /dev/null 2>&1; }
     # Asked for as a whole: grep leaving early would look like a crash.
     runs() { local all; all=$(xcrun simctl spawn "$device" launchctl list 2> /dev/null); case $all in *"$id"* | "") true;; *) false;; esac; }

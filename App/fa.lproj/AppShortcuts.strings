@@ -1,0 +1,7 @@
+/* What somebody can say to Siri. */
+"Next lesson in ${applicationName}" = "درس بعدی در ${applicationName}";
+"Continue ${applicationName}" = "ادامه‌ی ${applicationName}";
+"Learn a job in ${applicationName}" = "یاد گرفتن یک شغل در ${applicationName}";
+"Learn ${job} in ${applicationName}" = "یاد گرفتن ${job} در ${applicationName}";
+"My films in ${applicationName}" = "فیلم‌های من در ${applicationName}";
+"Count my credits in ${applicationName}" = "شمردن عنوان‌های من در ${applicationName}";

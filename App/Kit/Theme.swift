@@ -1,5 +1,6 @@
 import StudioCore
 import SwiftUI
+import Wording
 
 /// The look of the game: end credits on black, a camera monitor on set, and coloured script paper in between.
 enum Theme {
@@ -25,37 +26,6 @@ enum Theme {
     }
 }
 
-/// Names of the faces the game is set in, with a system stand-in where a platform does not ship one.
-private enum Typeface {
-    static let title = pick("Futura-Medium"), titleBold = pick("Futura-Bold")
-    static let gear = pick("DINCondensed-Bold"), label = pick("DINAlternate-Bold")
-    static let script = pick("CourierNewPSMT", "Courier"), scriptBold = pick("CourierNewPS-BoldMT", "Courier-Bold")
-
-    private static func pick(_ names: String...) -> String? { names.first { PlatformFont(name: $0, size: 12) != nil } }
-}
-
-extension Font {
-    private static func face(_ name: String?, _ size: CGFloat, relativeTo style: TextStyle, or standIn: Font) -> Font {
-        name.map { .custom($0, size: px(size), relativeTo: style) } ?? standIn
-    }
-
-    /// Credits and headings.
-    static func title(_ size: CGFloat, heavy: Bool = false) -> Font {
-        face(heavy ? Typeface.titleBold : Typeface.title, size, relativeTo: .title, or: .system(size: px(size), weight: heavy ? .bold : .medium))
-    }
-
-    /// Anything a crew would read off equipment.
-    static func gear(_ size: CGFloat) -> Font { face(Typeface.gear, size, relativeTo: .body, or: .system(size: px(size * 0.92), weight: .bold).width(.condensed)) }
-    static func label(_ size: CGFloat) -> Font { face(Typeface.label, size, relativeTo: .body, or: .system(size: px(size * 0.95), weight: .semibold)) }
-    /// Script pages.
-    static func script(_ size: CGFloat, bold: Bool = false) -> Font {
-        face(bold ? Typeface.scriptBold : Typeface.script, size, relativeTo: .body, or: .system(size: px(size * 0.95), weight: bold ? .bold : .regular, design: .monospaced))
-    }
-
-    /// Symbols, sized like the text beside them.
-    static func symbol(_ size: CGFloat, _ weight: Weight = .regular) -> Font { .system(size: px(size), weight: weight) }
-}
-
 /// Three frames of film: lit ones are earned.
 struct Stars: View {
     var count: Int
@@ -68,7 +38,7 @@ struct Stars: View {
             }
         }
         .accessibilityElement()
-        .accessibilityLabel("\(count) of 3 stars")
+        .accessibilityLabel(say("\(count) of 3 stars"))
     }
 }
 
@@ -83,7 +53,7 @@ struct ActionButton: View {
         Button(action: action) {
             HStack(spacing: px(8)) {
                 if let symbol { Image(systemName: symbol) }
-                Text(title).lineLimit(1).minimumScaleFactor(0.7)
+                Text(title.said).lineLimit(1).minimumScaleFactor(0.7)
             }
             .font(.label(17)).foregroundStyle(Theme.black).padding(.horizontal, px(20)).frame(minHeight: px(46))
             .background(tint, in: .rect(cornerRadius: px(5)))
@@ -101,7 +71,7 @@ struct QuietButton: View {
         Button(action: action) {
             HStack(spacing: px(7)) {
                 if let symbol { Image(systemName: symbol) }
-                Text(title).lineLimit(1).minimumScaleFactor(0.7)
+                Text(title.said).lineLimit(1).minimumScaleFactor(0.7)
             }
             .font(.label(16)).foregroundStyle(.white).padding(.horizontal, px(15)).frame(minHeight: px(44))
             .background(.black.opacity(0.4), in: .rect(cornerRadius: px(5))).overlay(RoundedRectangle(cornerRadius: px(5)).stroke(Theme.line))
@@ -126,10 +96,10 @@ struct MonitorButton: View {
                 .contentShape(.circle)
         }
         .buttonStyle(Press(shape: .circle))
-        .accessibilityLabel(label)
+        .accessibilityLabel(label.said)
         .accessibilityAddTraits(isOn ? .isSelected : [])
         #if os(macOS) || os(visionOS)
-        .help(label)
+        .help(label.said)
         #endif
     }
 }
@@ -175,7 +145,7 @@ struct Press: ButtonStyle {
 struct MonitorPanel: ViewModifier {
     var padding: CGFloat = 12
     func body(content: Content) -> some View {
-        content.padding(px(padding)).background(.black.opacity(0.66), in: .rect(cornerRadius: px(10))).overlay(RoundedRectangle(cornerRadius: px(10)).stroke(Theme.line))
+        content.reads().padding(px(padding)).background(.black.opacity(0.66), in: .rect(cornerRadius: px(10))).overlay(RoundedRectangle(cornerRadius: px(10)).stroke(Theme.line))
     }
 }
 
@@ -189,7 +159,7 @@ struct Paper<Content: View>: View {
     @ViewBuilder var content: Content
 
     var body: some View {
-        content.foregroundStyle(Theme.ink).padding(.horizontal, px(26)).padding(.vertical, px(22))
+        content.reads().foregroundStyle(Theme.ink).padding(.horizontal, px(26)).padding(.vertical, px(22))
             .background { RoundedRectangle(cornerRadius: px(3)).fill(colour).shadow(color: .black.opacity(0.5), radius: 18, y: 8) }
     }
 }

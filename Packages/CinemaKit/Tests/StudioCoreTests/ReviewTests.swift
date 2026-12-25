@@ -31,7 +31,7 @@ import Testing
         let early = Review.cues(taps: moments.map { $0 - 0.2 }, moments: moments, tolerance: 0.3), late = Review.cues(taps: moments.map { $0 + 0.2 }, moments: moments, tolerance: 0.3)
         #expect(early.contains { $0.text.contains("early") && !$0.isGood } && late.contains { $0.text.contains("late") && !$0.isGood })
         #expect(Review.cues(taps: [1, 1.5, 2, 3], moments: moments, tolerance: 0.3).contains { $0.text.contains("1 extra tap.") })
-        #expect(Review.cues(taps: [], moments: moments, tolerance: 0.3) == [ReviewNote("0 of 3 landed.", isGood: false)])
+        #expect(Review.cues(taps: [], moments: moments, tolerance: 0.3) .map(\.text) == ["0 of 3 landed."])
     }
 
     @Test("A lost stretch is named by where it happened", arguments: [FollowLesson.Control.focus([]), .pan("a", x: 0.5), .boom, .dolly("a")])

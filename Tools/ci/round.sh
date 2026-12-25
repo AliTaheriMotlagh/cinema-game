@@ -63,7 +63,7 @@ tour() { # phase, products folder, how long, device names
     [ "$id" = mac ] || wake "$id"
     local over; touch "$state/before-$phase"
     for try in 1 2; do
-        Tools/tour.sh "$id" "build/Build/Products/$products/RollCredits.app" "$out/$phase" "$length" 2>&1 | tee -a "$out/summary.txt" | tee "$out/$phase.txt"
+        Tools/tour.sh "$id" "build/Build/Products/$products/RollCredits.app" "$out/$phase" "$length" "${spoken:-en}" 2>&1 | tee -a "$out/summary.txt" | tee "$out/$phase.txt"
         over=${PIPESTATUS[0]}
         find "$HOME/Library/Logs/DiagnosticReports" -name "RollCredits*" -newer "$state/before-$phase" -exec cp {} "$out/$phase/" \; 2> /dev/null
         # A game that crashed leaves a report. Without one, a simulator that was still waking up has closed it.
@@ -107,7 +107,7 @@ for phase in $left; do
     [ "$phase" = "$(echo $left | cut -d' ' -f1)" ] || publish "$out"
     began=$SECONDS
     # A request for a platform that another Mac builds is not for this one.
-    case $phase in tour-mac) made=Release;; tour-tv) made=Release-appletvsimulator;; tour-vision) made=Release-xrsimulator;; tour-* | play-small | play-pad) made=Release-iphonesimulator;; play-mac) made=Release;; play-tv) made=Release-appletvsimulator;; play-vision) made=Release-xrsimulator;; *) made=;; esac
+    case $phase in tour-mac | tour-fa-mac) made=Release;; tour-tv) made=Release-appletvsimulator;; tour-vision) made=Release-xrsimulator;; tour-* | play-small | play-pad) made=Release-iphonesimulator;; play-mac) made=Release;; play-tv) made=Release-appletvsimulator;; play-vision) made=Release-xrsimulator;; *) made=;; esac
     if [ -n "$made" ] && [ ! -d "build/Build/Products/$made/RollCredits.app" ]; then
         case "$made $PHASES " in Release-iphone*" ios "* | Release\ *" mac "* | Release-apple*" tv "* | Release-xr*" vision "*) failed "$phase";; *) say "SKIP $phase"; touch "$state/$phase";; esac
         continue
@@ -222,11 +222,14 @@ print(json.dumps({'version': plistlib.load(open('build/Build/Products/Release/Ro
     vision) build "visionOS Simulator" "$out/vision.log" build && passed vision && git rev-parse HEAD > "$state/made-Release-xrsimulator" || failed vision; problems "$out/vision.log" 60 | tee -a "$out/summary.txt";;
     tour-small) tour tour-small Release-iphonesimulator short "iPhone 1[6-9]e" "iPhone SE" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
     tour-pro) make "iPhone 16 Pro"; tour tour-pro Release-iphonesimulator short "iPhone 16 Pro$" "iPhone 17 Pro$" && passed "$phase" || failed "$phase";;
+    tour-fa) make "iPhone 16 Pro"; spoken=fa tour tour-fa Release-iphonesimulator full "iPhone 16 Pro$" "iPhone 17 Pro$" && passed "$phase" || failed "$phase";;
+    tour-fa-days) spoken=fa tour tour-fa-days Release-iphonesimulator days "iPhone 1[6-9]e" "iPhone SE" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
+    tour-fa-small) spoken=fa tour tour-fa-small Release-iphonesimulator short "iPhone 1[6-9]e" "iPhone SE" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
+    tour-fa-pad) spoken=fa tour tour-fa-pad Release-iphonesimulator short "iPad Pro 11" "iPad Pro" && passed "$phase" || failed "$phase";;
+    tour-fa-mac) spoken=fa tour tour-fa-mac Release short mac && passed "$phase" || failed "$phase";;
     voices)
-        # Which voices and faces a language would find on a fresh system.
-        /usr/bin/say -v '?' | grep -iE "fa_IR|ar_" | tee -a "$out/summary.txt"
-        for word in "Lalezar" "Vazir" "Geeza" "Damascus" "SFArabic"; do fc-list 2> /dev/null | grep -i "$word" | head -2; ls /System/Library/Fonts /System/Library/Fonts/Supplemental | grep -i "$word"; done >> "$out/summary.txt"
-        passed voices;;
+        # Which voices a language would find on a fresh system.
+        /usr/bin/say -v '?' | grep -iE "fa_IR" | tee -a "$out/summary.txt"; passed voices;;
     tour-large) tour tour-large Release-iphonesimulator full "iPhone 1[78] Pro Max" "Pro Max" && passed "$phase" || failed "$phase";;
     tour-days) tour tour-days Release-iphonesimulator days "iPhone 1[6-9]e" "iPhone SE" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
     tour-pad) tour tour-pad Release-iphonesimulator short "iPad Pro 11" "iPad Pro" && passed "$phase" || failed "$phase";;

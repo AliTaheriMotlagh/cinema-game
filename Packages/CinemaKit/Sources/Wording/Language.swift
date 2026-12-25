@@ -1,0 +1,78 @@
+import Foundation
+
+/// The languages the whole game speaks. Both are complete: a test reads the source and finds every sentence in both.
+public enum Language: String, CaseIterable, Codable, Hashable, Sendable {
+    case english = "en", persian = "fa"
+
+    /// What the language calls itself.
+    public var name: String {
+        switch self {
+        case .english: "English"
+        case .persian: "فارسی"
+        }
+    }
+
+    public var isRightToLeft: Bool { self == .persian }
+    public var locale: Locale { Locale(identifier: rawValue) }
+
+    /// The first language of the device that the game speaks.
+    public static var ofTheDevice: Language {
+        for wish in Locale.preferredLanguages {
+            if let language = allCases.first(where: { wish == $0.rawValue || wish.hasPrefix($0.rawValue + "-") || wish.hasPrefix($0.rawValue + "_") }) { return language }
+        }
+        return .english
+    }
+}
+
+/// The language spoken now, and the dictionary behind it.
+///
+/// The English sentence is the key. A word that means two things carries its meaning after a bar, `Roll|the command`,
+/// and nobody ever sees what stands behind the bar.
+public enum Wording {
+    /// Lets one test speak another language than the test beside it.
+    @TaskLocal public static var rehearsed: Language?
+
+    private static let lock = NSLock()
+    nonisolated(unsafe) private static var current = Language.english
+
+    public static var language: Language {
+        get { rehearsed ?? lock.withLock { current } }
+        set { lock.withLock { current = newValue } }
+    }
+
+    /// Persian by English, ready to be shown.
+    static let persian: [String: String] = dictionary(.persian).mapValues(Script.isolatingLatin)
+
+    /// The dictionary as it is written in the file.
+    public static func dictionary(_ language: Language) -> [String: String] {
+        guard language != .english, let url = Bundle.module.url(forResource: language.rawValue, withExtension: "json"), let data = try? Data(contentsOf: url) else { return [:] }
+        return (try? JSONDecoder().decode([String: String].self, from: data)) ?? [:]
+    }
+
+    static func translation(of key: String) -> String? {
+        switch language {
+        case .english: nil
+        case .persian: persian[key]
+        }
+    }
+
+    /// The English a key stands for, without the note about its meaning.
+    static func english(_ key: String) -> String { key.firstIndex(of: "|").map { String(key[..<$0]) } ?? key }
+}
+
+public extension String {
+    /// This sentence in the language of the game. Names, and anything else nobody translated, stay as they are.
+    var said: String { Wording.translation(of: self) ?? Wording.english(self) }
+}
+
+/// Says a sentence in the language of the game: `say("Take \(number) printed")`.
+public func say(_ phrase: Phrase) -> String { phrase.said }
+
+/// A number on its own, in the numerals of the game's language.
+public func numeral(_ value: Double, digits: Int, isSigned: Bool = false, unit: String = "") -> String {
+    Phrase.Part.number(Phrase.format(value, digits: digits, isSigned: isSigned, unit: unit)).said
+}
+
+public func numeral(_ value: Int) -> String { Phrase.Part.number(String(value)).said }
+/// Figures that are already written out, like the time of day.
+public func numerals(_ figures: String) -> String { Phrase.Part.number(figures).said }

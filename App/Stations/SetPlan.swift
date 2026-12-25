@@ -2,6 +2,7 @@ import simd
 import StageModel
 import StudioCore
 import SwiftUI
+import Wording
 
 /// The set from above, drawn like a lighting plan. Drag what the job lets you move.
 struct SetPlan: View {
@@ -72,17 +73,18 @@ struct SetPlan: View {
                 }.onEnded { _ in held = nil })
                 #endif
         }
+        .keepsItsSides()
         .aspectRatio(CGFloat(span.x / span.y), contentMode: .fit)
         .background(Color(red: 0.07, green: 0.13, blue: 0.22), in: .rect(cornerRadius: 5))
         .accessibilityElement()
-        .accessibilityLabel("Plan of the set")
-        .accessibilityHint("Drag a lamp, a board or an actor to move it")
+        .accessibilityLabel(say("Plan of the set"))
+        .accessibilityHint(say("Drag a lamp, a board or an actor to move it"))
         .accessibilityIdentifier("plan")
         .accessibilityActions {
-            Button("Move left") { nudge(SIMD2(-0.25, 0)) }
-            Button("Move right") { nudge(SIMD2(0.25, 0)) }
-            Button("Move away") { nudge(SIMD2(0, -0.25)) }
-            Button("Move closer") { nudge(SIMD2(0, 0.25)) }
+            Button(say("Move left")) { nudge(SIMD2(-0.25, 0)) }
+            Button(say("Move right")) { nudge(SIMD2(0.25, 0)) }
+            Button(say("Move away")) { nudge(SIMD2(0, -0.25)) }
+            Button(say("Move closer")) { nudge(SIMD2(0, 0.25)) }
         }
     }
 

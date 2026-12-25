@@ -1,4 +1,5 @@
 import Foundation
+import Wording
 
 /// The size of the image area behind the lens, in millimetres.
 public struct SensorFormat: Codable, Hashable, Sendable, Identifiable {
@@ -89,7 +90,7 @@ public enum Optics {
 public enum DistanceFormat {
     public static func metres(_ value: Double) -> String {
         guard value.isFinite else { return "∞" }
-        return value < 10 ? String(format: "%.2f m", value) : String(format: "%.1f m", value)
+        return say("\(value, digits: value < 10 ? 2 : 1) m")
     }
 
     public static func feet(_ value: Double) -> String {

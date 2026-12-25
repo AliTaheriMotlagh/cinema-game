@@ -3,6 +3,7 @@ import simd
 import StageModel
 import StudioCore
 import SwiftUI
+import Wording
 
 extension Tool {
     var name: String {
@@ -19,7 +20,7 @@ extension Tool {
         case .whiteBalance: "White"
         case .roll: "Roll"
         case .support: "Support"
-        case .aspect: "Frame"
+        case .aspect: "Frame|its shape"
         case .family: "Glass"
         case .diffusion: "Diffusion"
         case .lights: "Lamps"
@@ -34,7 +35,7 @@ extension Tool {
         case .dressing: "Dressing"
         case .blocking: "Blocking"
         case .grade: "Grade"
-        case .key: "Key"
+        case .key: "Key|the green screen"
         }
     }
 
@@ -62,23 +63,23 @@ struct ToolBinding {
         case .shutter: return DialSpec(title: "Shutter angle", values: [45, 60, 72, 90, 108, 120, 135, 144, 150, 160, 165, 170, 172.8, 175, 180, 190, 200, 216, 240, 270, 300, 330, 358], label: { $0 == 172.8 ? "172.8°" : String(format: "%.0f°", $0) })
         case .frameRate: return DialSpec(title: "Frames a second", values: [12, 18, 24, 25, 30, 48, 60, 96, 120], label: { String(format: "%.0f", $0) })
         case .sensitivity: return DialSpec(title: "Sensitivity", values: [100, 125, 160, 200, 250, 320, 400, 500, 640, 800, 1000, 1280, 1600, 2000, 2560, 3200], label: { String(format: "%.0f", $0) }, isMajor: { [100, 200, 400, 800, 1600, 3200].contains($0) })
-        case .filter: return DialSpec(title: "ND filter", values: Exposure.ndFilters, label: { $0 == 0 ? "Clear" : String(format: "%.0f stops", $0) })
+        case .filter: return DialSpec(title: "ND filter", values: Exposure.ndFilters, label: { $0 == 0 ? say("Clear") : say("\($0, digits: 0) stops") })
         case .whiteBalance: return DialSpec(title: "White balance", values: Array(stride(from: 2000.0, through: 10000, by: 100)), label: { String(format: "%.0f K", $0) }, isMajor: { [2000, 2700, 3200, 4300, 5600, 6500, 8000, 10000].contains($0) })
-        case .roll: return DialSpec(title: "Roll", values: Array(stride(from: -30.0, through: 30, by: 1)), label: { String(format: "%.0f°", $0) }, isMajor: { $0.truncatingRemainder(dividingBy: 10) == 0 })
+        case .roll: return DialSpec(title: "Roll", values: Array(stride(from: -30.0, through: 30, by: 1)), label: { numeral($0, digits: 0, unit: "°") }, isMajor: { $0.truncatingRemainder(dividingBy: 10) == 0 })
         case .height:
             let range = camera.support.heightRange, high = min(Double(range.upperBound), Double(stage.manifest?.high.y ?? 3) - 0.1)
-            return DialSpec(title: "Camera height", values: Array(stride(from: 0.2, through: max(high, 2), by: 0.05)).map { ($0 * 100).rounded() / 100 }, label: { String(format: "%.2f m", $0) }, isMajor: { abs(($0 * 2).rounded() - $0 * 2) < 0.01 })
+            return DialSpec(title: "Camera height", values: Array(stride(from: 0.2, through: max(high, 2), by: 0.05)).map { ($0 * 100).rounded() / 100 }, label: { say("\($0, digits: 2) m") }, isMajor: { abs(($0 * 2).rounded() - $0 * 2) < 0.01 })
         case .diffusion: return percent("Lens diffusion")
         case .haze: return percent("Haze")
         case .rain: return percent("Water on the ground")
         case .powder: return percent("Powder")
-        case .hour: return DialSpec(title: "Time of day", values: Array(stride(from: 5.0, through: 21, by: 0.1)).map { ($0 * 10).rounded() / 10 }, label: { String(format: "%02d:%02d", Int($0), Int(($0 * 60).rounded()) % 60) }, isMajor: { $0.truncatingRemainder(dividingBy: 1) == 0 })
+        case .hour: return DialSpec(title: "Time of day", values: Array(stride(from: 5.0, through: 21, by: 0.1)).map { ($0 * 10).rounded() / 10 }, label: { numerals(String(format: "%02d:%02d", Int($0), Int(($0 * 60).rounded()) % 60)) }, isMajor: { $0.truncatingRemainder(dividingBy: 1) == 0 })
         default: return nil
         }
     }
 
     private func percent(_ title: String) -> DialSpec {
-        DialSpec(title: title, values: (0 ... 40).map { Double($0) / 40 }, label: { String(format: "%.0f%%", $0 * 100) }, isMajor: { ($0 * 40).rounded().truncatingRemainder(dividingBy: 10) == 0 })
+        DialSpec(title: title, values: (0 ... 40).map { Double($0) / 40 }, label: { say("\($0 * 100, digits: 0)%") }, isMajor: { ($0 * 40).rounded().truncatingRemainder(dividingBy: 10) == 0 })
     }
 
     var value: Binding<Double> {
@@ -132,12 +133,12 @@ struct ToolBinding {
     var reading: String {
         let c = stage.setup.camera
         switch tool {
-        case .move: return "Stick"
-        case .support: return c.support.name
-        case .aspect: return c.aspect.name
-        case .family: return c.family.name
-        case .lights: return "\(stage.setup.state.lights.count { $0.isOn })"
-        case .grip: return "\(stage.setup.state.grip.count)"
+        case .move: return say("Stick")
+        case .support: return c.support.name.said
+        case .aspect: return c.aspect.name.said
+        case .family: return c.family.name.said
+        case .lights: return numeral(stage.setup.state.lights.count { $0.isOn })
+        case .grip: return numeral(stage.setup.state.grip.count)
         case .paint, .wardrobe, .dressing, .blocking, .practicals, .key, .grade: return ""
         default:
             guard let spec else { return "" }
@@ -153,17 +154,17 @@ struct ToolControl: View {
     var isFlat = false
     var showsReading = true
 
-    private static let moveHelp: String = {
+    private static var moveHelp: String {
         #if os(tvOS)
-        "Choose Operate, then swipe on the remote. Play/Pause changes between aiming, walking and lifting."
+        say("Choose Operate, then swipe on the remote. Play/Pause changes between aiming, walking and lifting.")
         #elseif os(macOS)
-        "Drag the picture to aim. W, A, S and D walk the camera, Q and E lower and lift it. Scroll to push in."
+        say("Drag the picture to aim. W, A, S and D walk the camera, Q and E lower and lift it. Scroll to push in.")
         #elseif os(visionOS)
-        "Pinch and drag the picture to aim. Use the stick to walk the camera."
+        say("Pinch and drag the picture to aim. Use the stick to walk the camera.")
         #else
-        "Drag the picture to aim, pinch to push in. Use the stick to walk the camera."
+        say("Drag the picture to aim, pinch to push in. Use the stick to walk the camera.")
         #endif
-    }()
+    }
 
     var body: some View {
         @Bindable var stage = stage
@@ -245,13 +246,13 @@ struct ToolRow: View {
                 let isOn = tool == selection, reading = ToolBinding(stage: stage, tool: tool).reading
                 Button { selection = tool; Haptics.click() } label: {
                     HStack(spacing: px(6)) {
-                        Text(tool.name).font(.label(13)).foregroundStyle(isOn ? Theme.black.opacity(0.6) : Theme.dim)
+                        Text(tool.name.said).font(.label(13)).foregroundStyle(isOn ? Theme.black.opacity(0.6) : Theme.dim)
                         if !reading.isEmpty { Text(reading).font(.gear(17)).foregroundStyle(isOn ? Theme.black : .white) }
                     }
                     .lineLimit(1).padding(.horizontal, px(11)).frame(height: px(36)).background(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(Theme.key), in: .rect(cornerRadius: px(5))).frame(minHeight: px(44)).contentShape(.rect)
                 }
                 .buttonStyle(Press())
-                .accessibilityLabel(tool.name).accessibilityValue(reading).accessibilityAddTraits(isOn ? .isSelected : []).accessibilityIdentifier("tool.\(tool.rawValue)")
+                .accessibilityLabel(tool.name.said).accessibilityValue(reading).accessibilityAddTraits(isOn ? .isSelected : []).accessibilityIdentifier("tool.\(tool.rawValue)")
             }
         }
     }

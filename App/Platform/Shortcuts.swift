@@ -1,5 +1,6 @@
 import AppIntents
 import StudioCore
+import Wording
 
 /// A job on a film, as Siri and the Shortcuts app know it.
 nonisolated struct JobEntity: AppEntity {
@@ -10,14 +11,14 @@ nonisolated struct JobEntity: AppEntity {
     let title: String
     let department: String
 
-    init(_ role: Role) { (id, title, department) = (role.id, role.title, role.department.name) }
+    init(_ role: Role) { (id, title, department) = (role.id, role.title.said, role.department.name.said) }
 
     var displayRepresentation: DisplayRepresentation { DisplayRepresentation(title: "\(title)", subtitle: "\(department)") }
 }
 
 nonisolated struct JobQuery: EntityStringQuery {
     func entities(for identifiers: [String]) async throws -> [JobEntity] { Role.all.filter { identifiers.contains($0.id) }.map(JobEntity.init) }
-    func entities(matching text: String) async throws -> [JobEntity] { Role.all.filter { $0.title.localizedCaseInsensitiveContains(text) }.map(JobEntity.init) }
+    func entities(matching text: String) async throws -> [JobEntity] { Role.all.filter { $0.title.localizedCaseInsensitiveContains(text) || $0.title.said.contains(text) }.map(JobEntity.init) }
     func suggestedEntities() async throws -> [JobEntity] { Role.all.map(JobEntity.init) }
 }
 
@@ -65,13 +66,16 @@ nonisolated struct MyCredits: AppIntent {
 
     func perform() async throws -> some IntentResult & ProvidesDialog & ReturnsValue<Int> {
         let progress = Vault.standard().loadProgress(), earned = Role.all.filter { progress.hasEarned($0.id) }
-        let credits = switch earned.count {
-        case 0: "No credit yet. The first one takes a few lessons."
-        case 1: "One credit: \(earned[0].credit)."
-        default: "\(earned.count) of \(Role.all.count) credits, the last one for \(earned[earned.count - 1].credit)."
+        // Siri asks without opening the game, so nobody has chosen a language yet.
+        let words = Wording.$rehearsed.withValue(progress.language ?? .ofTheDevice) {
+            let credits = switch earned.count {
+            case 0: say("No credit yet. The first one takes a few lessons.")
+            case 1: say("One credit: \(earned[0].credit).")
+            default: say("\(earned.count) of \(Role.all.count) credits, the last one for \(earned[earned.count - 1].credit).")
+            }
+            return credits + " " + (progress.next.map { say("Next lesson: \($0.title).") } ?? say("You have passed every lesson."))
         }
-        let next = progress.next.map { " Next lesson: \($0.title)." } ?? " You have passed every lesson."
-        return .result(value: earned.count, dialog: "\(credits)\(next)")
+        return .result(value: earned.count, dialog: "\(words)")
     }
 }
 

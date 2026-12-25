@@ -1,7 +1,8 @@
 import FilmScience
 import Foundation
-import StageModel
 import simd
+import StageModel
+import Wording
 
 /// Everything the game can measure about a setup at one moment.
 public struct StageReading: Sendable {
@@ -264,49 +265,55 @@ public enum Metric: Hashable, Sendable {
         )
     }
 
-    /// The value the way a crew would say it.
+    /// The value the way a crew would say it, in the language of the game.
     public func text(_ v: Double) -> String {
-        func f(_ digits: Int, _ unit: String = "") -> String { String(format: "%.\(digits)f", v) + unit }
+        // What stands engraved on the gear is read the same way in every language.
+        func gear(_ unit: String) -> String { String(format: "%.0f ", v) + unit }
+        func f(_ digits: Int, _ unit: String = "") -> String { numeral(v, digits: digits, unit: unit) }
+        func either(_ isFirst: Bool, _ one: String, _ other: String) -> String { (isFirst ? one : other).said }
         switch self {
-        case .headsInFrame: return ShotSize.classify(headsInFrame: v).name
+        case .headsInFrame: return ShotSize.classify(headsInFrame: v).name.said
         case .headroom, .leadRoom, .thirds, .eyeX, .eyeY, .haze, .wetness, .powder, .wardrobeSaturation, .paintBrightness, .flicker, .plateBlur, .spill,
-             .pictureSaturation, .gradeContrast, .look: return String(format: "%.0f%%", v * 100)
-        case .heightAboveEyes: return abs(v) < 0.05 ? "eye level" : String(format: "%.1f m %@", abs(v), v > 0 ? "above" : "below")
+             .pictureSaturation, .gradeContrast, .look: return say("\(v * 100, digits: 0)%")
+        case .heightAboveEyes: return abs(v) < 0.05 ? say("eye level") : v > 0 ? say("\(v, digits: 1) m above") : say("\(-v, digits: 1) m below")
         case .tilt, .roll, .keyAngle, .keyElevation, .keySize, .angleFrom, .offEyeline, .hueDistance, .shutter: return f(0, "°")
         case .distance, .gap: return DistanceFormat.metres(v)
-        case .focalLength: return f(0, " mm")
+        case .focalLength: return gear("mm")
         case .tStop: return Exposure.name(ofStop: v)
-        case .frameRate: return f(0, " fps")
-        case .sensitivity: return f(0, " EI")
-        case .neutralDensity: return v == 0 ? "clear" : f(0, " stops")
-        case .softness, .softnessAt: return v < 1 ? "sharp" : v < 2.5 ? "a little soft" : v < 8 ? "soft" : "very soft"
-        case .faceStops, .rim, .pictureStops, .pictureContrast, .plateExposure: return String(format: "%+.1f stops", v)
+        case .frameRate: return gear("fps")
+        case .sensitivity: return gear("EI")
+        case .neutralDensity: return v == 0 ? say("clear") : say("\(v, digits: 0) stops")
+        case .softness, .softnessAt: return v < 1 ? say("sharp") : v < 2.5 ? say("a little soft") : v < 8 ? say("soft") : say("very soft")
+        case .faceStops, .rim, .pictureStops, .pictureContrast, .plateExposure: return say("\(v, digits: 1, isSigned: true) stops")
         case .contrast: return f(1, ":1")
-        case .warmth: return abs(v) < 12 ? "neutral" : v > 0 ? "warm" : "cool"
-        case .pictureWarmth: return abs(v) < 0.02 ? "neutral" : v > 0 ? "warm" : "cool"
-        case .sameSide: return v > 0.5 ? "same side" : "crossed!"
+        case .warmth: return abs(v) < 12 ? say("neutral") : either(v > 0, "warm", "cool")
+        case .pictureWarmth: return abs(v) < 0.02 ? say("neutral") : either(v > 0, "warm", "cool")
+        case .sameSide: return either(v > 0.5, "same side", "crossed!")
         case .sizeRatio: return f(1, "×")
-        case .inFrame, .offScreen, .lensFamily, .support, .struck: return v > 0.5 ? "yes" : "no"
-        case .clipped, .greenLeft: return f(1, "%")
-        case .hour: return String(format: "%02d:%02d", Int(v), Int(v * 60) % 60)
+        case .inFrame, .offScreen, .lensFamily, .support, .struck: return either(v > 0.5, "yes", "no")
+        case .clipped, .greenLeft: return say("\(v, digits: 1)%")
+        case .hour: return numerals(String(format: "%02d:%02d", Int(v), Int(v * 60) % 60))
         case .aspect: return f(2, ":1")
         case .lampsOn: return f(0)
-        case .gearInShot: return v < 0.5 ? "out of shot" : "in shot!"
+        case .gearInShot: return either(v < 0.5, "out of shot", "in shot!")
         }
     }
 }
 
 /// One thing a setup must achieve, checked live.
 public struct Goal: Hashable, Sendable {
-    public var label: String
+    public var phrase: Phrase
     public var metric: Metric
     public var range: ClosedRange<Double>
 
-    public init(_ label: String, _ metric: Metric, _ range: ClosedRange<Double>) {
-        self.label = label
+    public init(_ phrase: Phrase, _ metric: Metric, _ range: ClosedRange<Double>) {
+        self.phrase = phrase
         self.metric = metric
         self.range = range
     }
+
+    /// What a goal is known by. What a player reads is the phrase, said.
+    public var label: String { phrase.english }
 
     public struct Result: Hashable, Sendable {
         public var isMet: Bool

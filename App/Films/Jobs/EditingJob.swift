@@ -1,6 +1,7 @@
 import StageModel
 import StudioCore
 import SwiftUI
+import Wording
 
 /// The cutting room: the scene plays, and touching an angle cuts to it.
 struct EditingJob: View {
@@ -17,7 +18,7 @@ struct EditingJob: View {
     var body: some View {
         SetScreen { _ in EmptyView() } top: {
             JobBar(title: "Editing") { player?.stop(); leave($0) } middle: {
-                if let most = bench.film.rule?.cuts { RuleNote(text: "\(max(bench.work.cuts.count - 1, 0)) of \(most) cuts").monitorPanel(7) }
+                if let most = bench.film.rule?.cuts { RuleNote(text: say("\(max(bench.work.cuts.count - 1, 0)) of \(most) cuts")).monitorPanel(7) }
             }
         } leading: { EmptyView() } trailing: { EmptyView() } bottom: {
             VStack(spacing: px(7)) {
@@ -51,7 +52,7 @@ struct EditingJob: View {
                         .contentShape(.rect)
                     }
                     .buttonStyle(Press())
-                    .accessibilityLabel("Cut to \(bench.work.title(of: shot))\(shot.isPlayers ? ", your take" : "")").accessibilityAddTraits(isOn ? .isSelected : []).accessibilityIdentifier("angle.\(shot.angle?.rawValue ?? shot.id)\(shot.isPlayers ? ".mine" : "")")
+                    .accessibilityLabel(shot.isPlayers ? say("Cut to \(bench.work.title(of: shot)), your take") : say("Cut to \(bench.work.title(of: shot))")).accessibilityAddTraits(isOn ? .isSelected : []).accessibilityIdentifier("angle.\(shot.angle?.rawValue ?? shot.id)\(shot.isPlayers ? ".mine" : "")")
                 }
             }
             .padding(px(3))
@@ -63,15 +64,15 @@ struct EditingJob: View {
         HStack(spacing: px(8)) {
             let isPlaying = player?.isPlaying == true
             MonitorButton(symbol: "backward.end.fill", label: "To the start") { player?.seek(bench.work.range.lowerBound) }
-            MonitorButton(symbol: isPlaying ? "pause.fill" : "play.fill", label: isPlaying ? "Pause" : "Play") { isPlaying ? player?.pause() : play() }.accessibilityIdentifier("play")
-            ActionButton(title: isTight ? "Cut live" : "Cut it live from here", symbol: "scissors", tint: Theme.lamp) { live() }.accessibilityIdentifier("cutLive")
+            MonitorButton(symbol: isPlaying ? "pause.fill" : "play.fill", label: isPlaying ? say("Pause") : say("Play")) { isPlaying ? player?.pause() : play() }.accessibilityIdentifier("play")
+            ActionButton(title: isTight ? say("Cut live") : say("Cut it live from here"), symbol: "scissors", tint: Theme.lamp) { live() }.accessibilityIdentifier("cutLive")
             Spacer(minLength: 0)
             if let picked, picked > 0, bench.work.cuts.indices.contains(picked) {
                 MonitorButton(symbol: "chevron.left", label: "Cut earlier") { nudge(-1.0 / 12) }.buttonRepeatBehavior(.enabled)
                 MonitorButton(symbol: "chevron.right", label: "Cut later") { nudge(1.0 / 12) }.buttonRepeatBehavior(.enabled)
                 MonitorButton(symbol: "trash", label: "Take this cut out") { change { $0.removeCut(picked) }; self.picked = nil }.accessibilityIdentifier("removeCut")
             }
-            QuietButton(title: isTight ? "Crew's" : "The company's cut", symbol: "arrow.uturn.backward") { change { $0.start = 0.4; $0.end = nil; $0.cuts = AutoCrew.edit($0) }; picked = nil }.accessibilityIdentifier("autoCut")
+            QuietButton(title: isTight ? say("Crew's") : say("The company's cut"), symbol: "arrow.uturn.backward") { change { $0.start = 0.4; $0.end = nil; $0.cuts = AutoCrew.edit($0) }; picked = nil }.accessibilityIdentifier("autoCut")
         }
     }
 
@@ -133,13 +134,13 @@ struct EditingJob: View {
 extension SceneWork {
     /// An angle by the name of who is in it.
     func title(of shot: Shot) -> String {
-        guard let angle = shot.angle else { return shot.name }
-        let who = angle.favours.flatMap { state.actor($0) }.map { CastMember.named($0.cast).name.components(separatedBy: " ")[0] } ?? ""
+        guard let angle = shot.angle else { return shot.name.said }
+        let who = angle.favours.flatMap { state.actor($0) }.map { CastMember.named($0.cast).firstName } ?? ""
         return switch angle {
-        case .master: "Wide"
-        case .insert: "Profile"
-        case .overA, .overB: "Over, \(who)"
-        case .closeA, .closeB: "Close, \(who)"
+        case .master: say("Wide")
+        case .insert: say("Profile")
+        case .overA, .overB: say("Over, \(who)")
+        case .closeA, .closeB: say("Close, \(who)")
         }
     }
 }
@@ -190,7 +191,7 @@ private struct Timeline: View {
         }
         .frame(height: px(isTight ? 52 : 66))
         .onChange(of: player.time) { if player.isPlaying, player.time > range.upperBound { player.pause() } }
-        .accessibilityElement().accessibilityLabel("Timeline").accessibilityValue("\(work.cuts.count) cuts, \(Int(range.upperBound - range.lowerBound)) seconds").accessibilityIdentifier("timeline")
+        .accessibilityElement().accessibilityLabel(say("Timeline")).accessibilityValue(say("\(work.cuts.count) cuts, \(Int(range.upperBound - range.lowerBound)) seconds")).accessibilityIdentifier("timeline")
         .accessibilityAdjustableAction { player.seek(player.time + ($0 == .increment ? 0.5 : -0.5)) }
         if !Device.canPoint { steps }
     }

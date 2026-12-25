@@ -2,6 +2,7 @@ import FilmScience
 import simd
 import StudioCore
 import SwiftUI
+import Wording
 
 extension Color {
     init(_ rgb: RGB) { self.init(red: min(max(rgb.x, 0), 1), green: min(max(rgb.y, 0), 1), blue: min(max(rgb.z, 0), 1)) }
@@ -20,7 +21,7 @@ struct ColourWheel: View {
         VStack(spacing: px(8)) {
             wheel(hsv)
             if !Device.canPoint {
-                Fader(title: "Hue", value: bind(hsv, \.hue), range: 0 ... 359, label: { String(format: "%.0f°", $0) })
+                Fader(title: "Hue", value: bind(hsv, \.hue), range: 0 ... 359, label: { numeral($0, digits: 0, unit: "°") })
                 Fader(title: "Strength", value: bind(hsv, \.saturation))
             }
             Fader(title: "Brightness", value: bind(hsv, \.value), range: darkest ... 1)
@@ -57,9 +58,10 @@ struct ColourWheel: View {
             })
             #endif
         }
+        .keepsItsSides()
         .aspectRatio(1, contentMode: .fit).frame(maxHeight: px(170))
-        .accessibilityElement().accessibilityLabel(title)
-        .accessibilityValue(String(format: "Hue %.0f degrees, strength %.0f percent", hsv.hue, hsv.saturation * 100))
+        .accessibilityElement().accessibilityLabel(title.said)
+        .accessibilityValue(say("Hue \(hsv.hue, digits: 0) degrees, strength \(hsv.saturation * 100, digits: 0) percent"))
         .accessibilityAdjustableAction { way in colour = ColorScience.rgb(hue: hsv.hue + (way == .increment ? 15 : -15), saturation: max(hsv.saturation, 0.3), value: hsv.value) }
         .accessibilityIdentifier("wheel.\(title)")
     }

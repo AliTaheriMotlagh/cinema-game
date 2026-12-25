@@ -2,6 +2,7 @@ import FilmScience
 import StageModel
 import StudioCore
 import SwiftUI
+import Wording
 
 /// Headshots on the table, a part in the hand, and an audition to settle it.
 struct CastingJob: View {
@@ -33,7 +34,7 @@ struct CastingJob: View {
                     ScrollView {
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: px(132)), spacing: px(10), alignment: .top)], spacing: px(10)) {
                             ForEach(CastMember.all) { member in
-                                Headshot(member: member, playing: bench.film.cast.filter { $0.value == member.id }.keys.sorted().compactMap { bench.film.script.parts[$0] }, isPicked: bench.film.cast[part] == member.id) { choose(member) }
+                                Headshot(member: member, playing: bench.film.cast.filter { $0.value == member.id }.keys.sorted().map(bench.film.script.character), isPicked: bench.film.cast[part] == member.id) { choose(member) }
                             }
                         }
                         .padding(px(4))
@@ -45,7 +46,7 @@ struct CastingJob: View {
         }
         .padding(.horizontal, px(14)).padding(.top, px(8))
         .background(Theme.slate.ignoresSafeArea())
-        .overlay { if isCalling { Working(text: "\(CastMember.named(bench.film.cast[part] ?? "").name) reads the scene") } }
+        .overlay { if isCalling { Working(text: say("\(CastMember.named(bench.film.cast[part] ?? "").name) reads the scene")) } }
         .disabled(isCalling)
         .onDisappear { job?.cancel() }
     }
@@ -54,22 +55,22 @@ struct CastingJob: View {
     private var sides: some View {
         let member = CastMember.named(bench.film.cast[part] ?? "")
         return VStack(alignment: .leading, spacing: px(10)) {
-            Choices(options: parts.map { ($0, bench.film.script.parts[$0]?.components(separatedBy: ",")[0] ?? $0) }, selection: $part)
+            Choices(options: parts.map { ($0, bench.film.script.character($0)) }, selection: $part)
             Paper(colour: Theme.paper(.story)) {
                 VStack(alignment: .leading, spacing: px(8)) {
-                    Text(bench.film.script.parts[part] ?? "").font(.script(16, bold: true))
+                    Text((bench.film.script.parts[part] ?? "").said).font(.script(16, bold: true))
                     Text(firstLine).font(.script(14)).fixedSize(horizontal: false, vertical: true)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            Text(member.name).font(.label(19)).foregroundStyle(.white)
-            Text(member.note).font(.label(14)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
+            Text(member.name.said).font(.label(19)).foregroundStyle(.white)
+            Text(member.note.said).font(.label(14)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
             ActionButton(title: "Audition", symbol: "play.fill", action: call).accessibilityIdentifier("audition")
         }
     }
 
     private var firstLine: String {
-        for scene in bench.film.script.scenes { for beat in scene.beats where beat.part == part { if case let .line(text) = beat.kind { return "“\(text)”" } } }
+        for scene in bench.film.script.scenes { for beat in scene.beats where beat.part == part { if case let .line(text) = beat.kind { return say("“\(text)”") } } }
         return ""
     }
 
@@ -105,7 +106,7 @@ struct CastingJob: View {
                 guard !Task.isCancelled else { return }
                 player = watch
                 watch.play(from: max(0, first.line.time - 0.5))
-            } catch { game.problem = "The audition stopped. \(error.localizedDescription)" }
+            } catch { game.problem = say("The audition stopped. \(error.localizedDescription)") }
         }
     }
 
@@ -118,7 +119,7 @@ struct CastingJob: View {
         SetScreen { _ in EmptyView() } top: {
             HStack {
                 MonitorButton(symbol: "xmark", label: "End the audition", action: stop).accessibilityIdentifier("endAudition")
-                Text(CastMember.named(bench.film.cast[part] ?? "").name).font(.label(17)).monitorPanel(9)
+                Text(CastMember.named(bench.film.cast[part] ?? "").name.said).font(.label(17)).monitorPanel(9)
                 Spacer()
             }
         } leading: { EmptyView() } trailing: { EmptyView() } bottom: { EmptyView() }
@@ -143,9 +144,9 @@ private struct Headshot: View {
                 }
                 .frame(minWidth: 0, maxWidth: .infinity).aspectRatio(1.1, contentMode: .fit).clipped()
                 VStack(alignment: .leading, spacing: px(1)) {
-                    Text(member.name).font(.label(15)).foregroundStyle(Theme.ink).lineLimit(1)
-                    Text("Plays \(member.playingAge.lowerBound) to \(member.playingAge.upperBound)").font(.script(11)).foregroundStyle(Theme.ink.opacity(0.7))
-                    Text(playing.first?.components(separatedBy: ",")[0] ?? " ").font(.label(13)).foregroundStyle(Theme.record)
+                    Text(member.name.said).font(.label(15)).foregroundStyle(Theme.ink).lineLimit(1)
+                    Text(say("Plays \(member.playingAge.lowerBound) to \(member.playingAge.upperBound)")).font(.script(11)).foregroundStyle(Theme.ink.opacity(0.7))
+                    Text(playing.first ?? " ").font(.label(13)).foregroundStyle(Theme.record)
                 }
                 .padding(.horizontal, px(8)).padding(.bottom, px(6))
             }
@@ -158,7 +159,7 @@ private struct Headshot: View {
             try? await Task.sleep(for: .milliseconds(40))
             picture = game.headshot(member)
         }
-        .accessibilityElement(children: .ignore).accessibilityLabel("\(member.name), plays \(member.playingAge.lowerBound) to \(member.playingAge.upperBound). \(member.note)").accessibilityValue(playing.joined(separator: ", "))
+        .accessibilityElement(children: .ignore).accessibilityLabel(say("\(member.name), plays \(member.playingAge.lowerBound) to \(member.playingAge.upperBound). \(member.note)")).accessibilityValue(playing.joined(separator: say(", ")))
         .accessibilityAddTraits(isPicked ? [.isButton, .isSelected] : .isButton).accessibilityIdentifier("cast.\(member.id)")
     }
 }

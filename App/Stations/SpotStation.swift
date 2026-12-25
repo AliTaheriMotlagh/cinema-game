@@ -1,6 +1,7 @@
 import StageModel
 import StudioCore
 import SwiftUI
+import Wording
 
 /// Look closely, then choose. Every answer, right or wrong, says why.
 struct SpotStation: View {
@@ -29,9 +30,9 @@ struct SpotStation: View {
         VStack(spacing: px(10)) {
             HStack(spacing: px(10)) {
                 BackButton(symbol: "xmark").id([round, pictures[round]?.count ?? 0])
-                Text(now.question).font(.title(size.isShallow ? 18 : 24)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader).accessibilityIdentifier("question")
+                Text(now.question.said).font(.title(size.isShallow ? 18 : 24)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader).accessibilityIdentifier("question")
                 Spacer(minLength: px(6))
-                Text("\(round + 1) of \(spot.rounds.count)").font(.gear(20)).foregroundStyle(Theme.dim)
+                Text(say("\(round + 1) of \(spot.rounds.count)")).font(.gear(20)).foregroundStyle(Theme.dim)
             }
             Group {
                 if now.pictures.isEmpty {
@@ -59,15 +60,15 @@ struct SpotStation: View {
             Working(text: "Developing the pictures").frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if hasEvidence, !isPair {
             Image(decorative: shown[0], scale: 1).resizable().scaledToFit().frame(maxWidth: .infinity, maxHeight: .infinity)
-                .accessibilityElement().accessibilityLabel("The picture").accessibilityAddTraits(.isImage)
+                .accessibilityElement().accessibilityLabel(say("The picture")).accessibilityAddTraits(.isImage)
         } else if isPair {
             VStack(spacing: px(8)) {
                 Image(decorative: shown[flipped ? 1 : 0], scale: 1).resizable().scaledToFit().overlay(alignment: .topLeading) {
-                    Text(flipped ? "Take 2" : "Take 1").font(.gear(20)).padding(.horizontal, px(9)).padding(.vertical, px(4)).background(.black.opacity(0.6)).padding(px(8))
+                    Text(flipped ? say("Take 2") : say("Take 1")).font(.gear(20)).padding(.horizontal, px(9)).padding(.vertical, px(4)).background(.black.opacity(0.6)).padding(px(8))
                 }
                 .contentShape(.rect).onTapGesture { flip() }
-                .accessibilityElement().accessibilityLabel(flipped ? "Second take" : "First take").accessibilityAddTraits(.isImage)
-                QuietButton(title: flipped ? "Back to take 1" : "Flip to take 2", symbol: "rectangle.on.rectangle", action: flip).accessibilityIdentifier("flip")
+                .accessibilityElement().accessibilityLabel(flipped ? say("Second take") : say("First take")).accessibilityAddTraits(.isImage)
+                QuietButton(title: flipped ? say("Back to take 1") : say("Flip to take 2"), symbol: "rectangle.on.rectangle", action: flip).accessibilityIdentifier("flip")
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
@@ -102,11 +103,11 @@ struct SpotStation: View {
                     let option = now.options[last]
                     HStack(alignment: .firstTextBaseline, spacing: px(9)) {
                         Image(systemName: option.isRight ? "checkmark" : "xmark").font(.symbol(14, .bold)).foregroundStyle(option.isRight ? Theme.good : Theme.record)
-                        Text(option.why).font(.script(15)).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("why")
+                        Text(option.why.said).font(.script(15)).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("why")
                     }
                     .padding(.vertical, px(6)).transition(.opacity)
                 }
-                if isAnswered { ActionButton(title: round + 1 < spot.rounds.count ? "Next question" : "Hand in the notes", symbol: "arrow.right", action: advance).accessibilityIdentifier("advance") }
+                if isAnswered { ActionButton(title: round + 1 < spot.rounds.count ? say("Next question") : say("Hand in the notes"), symbol: "arrow.forward", action: advance).accessibilityIdentifier("advance") }
             }
             .frame(maxWidth: .infinity, minHeight: hasEvidence ? nil : size.height - px(90), alignment: .leading)
         }
@@ -118,8 +119,8 @@ struct SpotStation: View {
         return Button { choose(i) } label: {
             HStack(spacing: px(12)) {
                 VStack(alignment: .leading, spacing: px(2)) {
-                    Text(option.title).font(.label(17)).fixedSize(horizontal: false, vertical: true)
-                    if !option.detail.isEmpty { Text(option.detail).font(.label(14)).foregroundStyle(Theme.dim) }
+                    Text(option.title.said).font(.label(17)).fixedSize(horizontal: false, vertical: true)
+                    if !option.detail.isEmpty { Text(option.detail.said).font(.label(14)).foregroundStyle(Theme.dim) }
                 }
                 .multilineTextAlignment(.leading)
                 Spacer(minLength: 0)
@@ -137,13 +138,13 @@ struct SpotStation: View {
         VStack(alignment: .leading, spacing: px(6)) {
             developed(pictures[round]?.first)
             HStack(spacing: px(6)) {
-                Text(now.caption).font(.script(14)).foregroundStyle(Theme.lamp).fixedSize(horizontal: false, vertical: true)
+                Text(now.caption.said).font(.script(14)).foregroundStyle(Theme.lamp).fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
-                Image(systemName: "arrow.right").font(.symbol(14, .bold)).foregroundStyle(Theme.lamp)
+                Image(systemName: "arrow.forward").font(.symbol(14, .bold)).foregroundStyle(Theme.lamp)
             }
         }
         .padding(px(8)).overlay(RoundedRectangle(cornerRadius: px(6)).stroke(Theme.lamp.opacity(0.6)))
-        .accessibilityElement().accessibilityLabel(now.caption).accessibilityAddTraits(.isImage)
+        .accessibilityElement().accessibilityLabel(now.caption.said).accessibilityAddTraits(.isImage)
     }
 
     @ViewBuilder private func developed(_ image: CGImage?) -> some View {
@@ -155,13 +156,13 @@ struct SpotStation: View {
         return Button { choose(i) } label: {
             VStack(alignment: .leading, spacing: px(6)) {
                 developed(shown.indices.contains(i) ? shown[i] : nil)
-                Text(option.title).font(.label(17)).fixedSize(horizontal: false, vertical: true).multilineTextAlignment(.leading)
-                if !option.detail.isEmpty { Text(option.detail).font(.script(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true).multilineTextAlignment(.leading) }
+                Text(option.title.said).font(.label(17)).fixedSize(horizontal: false, vertical: true).multilineTextAlignment(.leading)
+                if !option.detail.isEmpty { Text(option.detail.said).font(.script(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true).multilineTextAlignment(.leading) }
             }
             .padding(px(8)).background(.white.opacity(isOut && option.isRight ? 0.18 : 0.07), in: .rect(cornerRadius: px(6)))
             .overlay(RoundedRectangle(cornerRadius: px(6)).stroke(isOut ? (option.isRight ? Theme.good : Theme.record) : Theme.line)).contentShape(.rect)
         }
-        .buttonStyle(Press()).disabled(isOut || isAnswered || !shown.indices.contains(i)).accessibilityLabel(option.detail.isEmpty ? option.title : "\(option.title). \(option.detail)").accessibilityIdentifier("option.\(i)")
+        .buttonStyle(Press()).disabled(isOut || isAnswered || !shown.indices.contains(i)).accessibilityLabel(option.detail.isEmpty ? option.title.said : say("\(option.title). \(option.detail)")).accessibilityIdentifier("option.\(i)")
     }
 
     private func choose(_ i: Int) {

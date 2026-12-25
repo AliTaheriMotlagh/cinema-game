@@ -1,8 +1,9 @@
 import FilmScience
 import Foundation
+import simd
 import SoundLab
 import StageModel
-import simd
+import Wording
 
 /// What the press made of a film, from things that were measured and nothing else.
 public struct FilmReport: Codable, Hashable, Sendable {
@@ -16,13 +17,13 @@ public struct FilmReport: Codable, Hashable, Sendable {
 
     public struct Review: Codable, Hashable, Sendable {
         public var paper: String
-        public var quote: String
+        public var quote: Phrase
         public var stars: Int
     }
 
     public var crafts: [Craft]
     public var reviews: [Review]
-    public var awards: [String]
+    public var awards: [Phrase]
     public var audience: Int
     public var tickets: Int
     public var promise: Promise?
@@ -171,7 +172,7 @@ public enum Critics {
             .init(paper: "Reel Monthly", quote: worst.score >= 70 ? "We looked for the weak department and could not find it. \(worst.note)" : "\(worst.note) Fix that, and there is a real film here.", stars: max(1, worst.score >= 70 ? stars : stars - 1)),
             .init(paper: "Row F", quote: cutScore > 0.72 ? "I forgot to look at my watch." : cutScore > 0.5 ? "Good scenes. I could feel the scissors." : "I looked at my watch. It had stopped too.", stars: max(1, min(5, Int((cutScore * 5).rounded())))),
         ]
-        let prizes = ["Story": "Best Storytelling", "Direction": "Best Direction", "Camera": "Best Cinematography", "Light": "The Golden Gel for Lighting", "Editing": "Best Editing", "Sound": "Best Sound", "Colour": "Best Colour"]
+        let prizes: [String: Phrase] = ["Story": "Best Storytelling", "Direction": "Best Direction", "Camera": "Best Cinematography", "Light": "The Golden Gel for Lighting", "Editing": "Best Editing", "Sound": "Best Sound", "Colour": "Best Colour"]
         report.awards = crafts.filter { $0.score >= 88 }.compactMap { prizes[$0.name] }
         if let rule = film.rule {
             let promise = judge(rule, in: film)

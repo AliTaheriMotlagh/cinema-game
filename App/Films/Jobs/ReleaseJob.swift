@@ -1,5 +1,6 @@
 import StudioCore
 import SwiftUI
+import Wording
 
 /// One picture and one plan have to sell the film.
 struct ReleaseJob: View {
@@ -18,17 +19,17 @@ struct ReleaseJob: View {
                 Poster(film: bench.film).aspectRatio(2 / 3, contentMode: .fit).frame(maxHeight: .infinity)
                 ScrollView {
                     VStack(alignment: .leading, spacing: px(12)) {
-                        Text("The poster").font(.label(16)).foregroundStyle(Theme.dim).accessibilityAddTraits(.isHeader)
-                        Fader(title: "Frame", value: Binding(get: { bench.film.posterMoment }, set: { bench.film.posterTime = $0 }), range: FilmProject.titleLength ... FilmProject.titleLength + max(bench.film.picturesLength - FilmProject.gapLength, 1), label: { String(format: "%.1f s", $0 - FilmProject.titleLength) })
-                        Text("The campaign").font(.label(16)).foregroundStyle(Theme.dim).padding(.top, px(8)).accessibilityAddTraits(.isHeader)
+                        Text(say("The poster")).font(.label(16)).foregroundStyle(Theme.dim).accessibilityAddTraits(.isHeader)
+                        Fader(title: "Frame|of the film", value: Binding(get: { bench.film.posterMoment }, set: { bench.film.posterTime = $0 }), range: FilmProject.titleLength ... FilmProject.titleLength + max(bench.film.picturesLength - FilmProject.gapLength, 1), label: { say("\($0 - FilmProject.titleLength, digits: 1) s") })
+                        Text(say("The campaign")).font(.label(16)).foregroundStyle(Theme.dim).padding(.top, px(8)).accessibilityAddTraits(.isHeader)
                         ForEach(FilmProject.Campaign.allCases, id: \.self) { plan in
                             let isOn = bench.film.campaign == plan
                             Button { bench.film.campaign = plan; Haptics.click() } label: {
                                 HStack(spacing: px(12)) {
                                     Image(systemName: isOn ? "checkmark.circle.fill" : "circle").font(.symbol(18)).foregroundStyle(isOn ? Theme.lamp : Theme.dim)
                                     VStack(alignment: .leading, spacing: px(2)) {
-                                        Text(plan.name).font(.label(17)).foregroundStyle(.white)
-                                        Text(plan.note).font(.label(14)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
+                                        Text(plan.name.said).font(.label(17)).foregroundStyle(.white)
+                                        Text(plan.note.said).font(.label(14)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
                                     }
                                     Spacer(minLength: 0)
                                 }

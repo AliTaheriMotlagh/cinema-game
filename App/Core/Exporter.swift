@@ -12,6 +12,7 @@ import StageEngine
 import StageModel
 import StudioCore
 import VideoToolbox
+import Wording
 
 /// Renders a film to a movie file: 24 frames a second, each frame averaged over the time the shutter was open.
 @Observable
@@ -46,7 +47,7 @@ final class Exporter {
     func start(_ film: FilmProject, game: Game, soundtrack: Audio, height: Int, samples: Int) {
         guard task == nil else { return }
         state = .working(0)
-        let url = URL.temporaryDirectory.appending(path: "\(film.title.replacing("/", with: "-")).mov")
+        let url = URL.temporaryDirectory.appending(path: "\(film.title.said.replacing("/", with: "-")).mov")
         task = Task {
             do {
                 try await render(film, game: game, soundtrack: soundtrack, height: height, samples: samples, to: url)
@@ -277,9 +278,9 @@ struct TitleCards {
         context.fill(CGRect(x: 0, y: 0, width: width, height: height))
         let unit = CGFloat(height) / 1080, w = CGFloat(width), h = CGFloat(height)
         /// Places a line by its middle, measured from the top of the frame.
-        func text(_ s: String, _ face: String, _ size: CGFloat, x: CGFloat, y: CGFloat, align: CTTextAlignment, alpha: CGFloat = 1, tracking: CGFloat = 0) {
+        func text(_ s: String, _ face: Typeface, _ size: CGFloat, x: CGFloat, y: CGFloat, align: CTTextAlignment, alpha: CGFloat = 1, tracking: CGFloat = 0) {
             let attributes: [CFString: Any] = [
-                kCTFontAttributeName: CTFontCreateWithName(face as CFString, size * unit, nil), kCTKernAttributeName: tracking * unit,
+                kCTFontAttributeName: face.fixed(size * unit), kCTKernAttributeName: Typeface.tracking(tracking * unit),
                 kCTForegroundColorAttributeName: CGColor(red: 1, green: 1, blue: 1, alpha: max(0, alpha)),
             ]
             guard let string = CFAttributedStringCreate(nil, s as CFString, attributes as CFDictionary) else { return }
@@ -292,15 +293,17 @@ struct TitleCards {
         }
         switch moment {
         case let .title(t):
-            text(film.title, "Futura-Medium", 88, x: w / 2, y: h / 2, align: .center, alpha: min(1, t / 0.8) * min(1, max(0, (FilmProject.titleLength - 0.4 - t) / 0.6)), tracking: 2)
+            text(film.title.said, .title, 88, x: w / 2, y: h / 2, align: .center, alpha: min(1, t / 0.8) * min(1, max(0, (FilmProject.titleLength - 0.4 - t) / 0.6)), tracking: 2)
         case let .credits(t):
             let y = CreditsLayout.scroll(at: t, length: film.creditsLength, rows: credits.count)
-            text(film.title, "Futura-Medium", 60, x: w / 2, y: h * y, align: .center)
+            // The job comes first, on whichever side the language begins.
+            let side: CGFloat = Wording.language.isRightToLeft ? 1 : -1
+            text(film.title.said, .title, 60, x: w / 2, y: h * y, align: .center)
             for (i, credit) in credits.enumerated() {
                 let row = h * (y + CreditsLayout.head + Double(i) * CreditsLayout.row)
                 guard row > -80, row < h + 80 else { continue }
-                text(credit.role.credit, "Futura-Medium", 30, x: w / 2 - 24 * unit, y: row, align: .right, alpha: 0.68)
-                text(credit.name, "Futura-Medium", 30, x: w / 2 + 24 * unit, y: row, align: .left)
+                text(credit.role.credit.said, .title, 30, x: w / 2 + 24 * unit * side, y: row, align: side < 0 ? .right : .left, alpha: 0.68)
+                text(credit.name.said, .title, 30, x: w / 2 - 24 * unit * side, y: row, align: side < 0 ? .left : .right)
             }
         default: break
         }

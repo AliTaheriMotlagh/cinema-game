@@ -1,4 +1,5 @@
 import Foundation
+import Wording
 
 /// The four camera controls that decide how much light is recorded.
 public struct ExposureSettings: Codable, Hashable, Sendable {
@@ -98,10 +99,10 @@ public enum Exposure {
     /// "+1⅓ stops", "−⅔ stop", "on the nose".
     public static func describe(stops: Double) -> String {
         let thirds = Int((abs(stops) * 3).rounded())
-        guard thirds > 0 else { return "on the nose" }
+        guard thirds > 0 else { return say("on the nose") }
         let whole = thirds / 3
         let fraction = ["", "⅓", "⅔"][thirds % 3]
-        let amount = whole == 0 ? fraction : "\(whole)\(fraction)"
-        return "\(stops < 0 ? "−" : "+")\(amount) \(thirds > 3 ? "stops" : "stop")"
+        let amount = numerals((stops < 0 ? "−" : "+") + (whole == 0 ? fraction : "\(whole)\(fraction)"))
+        return thirds > 3 ? say("\(amount) stops") : say("\(amount) stop")
     }
 }
