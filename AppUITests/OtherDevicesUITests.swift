@@ -17,7 +17,7 @@ final class OtherDevicesUITests: XCTestCase {
     private func launch(_ arguments: String...) { launch(arguments) }
 
     private func launch(_ arguments: [String]) {
-        app.launchArguments = ["-ApplePersistenceIgnoreState", "YES", "-freshStart", "YES"] + arguments
+        app.launchArguments = ["-ApplePersistenceIgnoreState", "YES", "-hush", "YES", "-freshStart", "YES"] + arguments
         app.launch()
     }
 
