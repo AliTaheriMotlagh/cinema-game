@@ -62,13 +62,19 @@ public enum Wording {
         return translation(of: key.dropLast() + "{0}")?.replacingOccurrences(of: "{0}", with: Script.isolated(String(letter)))
     }
 
+    /// A time or a number that somebody wrote down as words: "05:30".
+    static func figures(_ key: String) -> String? {
+        guard language == .persian, key.contains(where: \.isNumber), !key.contains(where: { $0.isLetter || $0 == "{" }) else { return nil }
+        return Phrase.Part.number(key).said
+    }
+
     /// The English a key stands for, without the note about its meaning.
     static func english(_ key: String) -> String { key.firstIndex(of: "|").map { String(key[..<$0]) } ?? key }
 }
 
 public extension String {
     /// This sentence in the language of the game. Names, and anything else nobody translated, stay as they are.
-    var said: String { Wording.translation(of: self) ?? Wording.lettered(self) ?? Wording.english(self) }
+    var said: String { Wording.translation(of: self) ?? Wording.lettered(self) ?? Wording.figures(self) ?? Wording.english(self) }
 }
 
 /// Words that somebody says or writes, in the quotation marks of the language.
