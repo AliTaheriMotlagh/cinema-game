@@ -5,9 +5,8 @@
 set -uo pipefail
 device=$1 app=$2 out=$3 flag=-tour language=${5:-en}
 case ${4:-short} in full) flag=-fullTour;; days) flag=-dayTour;; own) flag=-ownTour;; esac
-id=com.rollcredits.game
 mkdir -p "$out"
-log="$PWD/$out/tour.log"
+out=$(cd "$out" && pwd) log=$out/tour.log
 : > "$log"
 
 if [ "$device" = mac ]; then
@@ -15,21 +14,36 @@ if [ "$device" = mac ]; then
     rm -f "$notes"/shot-*
     # Tests sign the game with its sandbox, and from in there it would never see the photographer's notes.
     copy=$(mktemp -d)/RollCredits.app
+    trap 'rm -rf "$(dirname "$copy")"' EXIT
     cp -cR "$app" "$copy" 2> /dev/null || cp -R "$app" "$copy"
     codesign --force --sign - "$copy" 2> /dev/null
     app=$copy
-    "$app/Contents/MacOS/RollCredits" -freshStart $flag -language "$language" > "$log" 2> "$log.err" &
+    "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" > "$log" 2> "$log.err" &
     game=$!
-    shoot() { screencapture -x -t jpg "$1"; }
+    # Only the window of the game. Whatever else is open on this Mac is nobody's business.
+    window=
+    shoot() {
+        [ -n "$window" ] || window=$(swift -e '
+            import CoreGraphics
+            let all = CGWindowListCopyWindowInfo([.optionAll, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
+            let sizes = all.compactMap { w -> (id: Int, area: Double)? in
+                guard w["kCGWindowOwnerPID"] as? Int == '"$game"', w["kCGWindowLayer"] as? Int == 0, let b = w["kCGWindowBounds"] as? [String: Double] else { return nil }
+                return (w["kCGWindowNumber"] as? Int ?? 0, (b["Width"] ?? 0) * (b["Height"] ?? 0))
+            }
+            if let largest = sizes.max(by: { $0.area < $1.area }), largest.area > 90000 { print(largest.id) }' 2> /dev/null)
+        [ -n "$window" ] && screencapture -x -o -l"$window" -t jpg "$1"
+    }
     runs() { kill -0 $game 2> /dev/null; }
     stop() { kill $game 2> /dev/null; }
 else
+    # With a team of your own the game has a name of its own.
+    id=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist") || exit 1
     xcrun simctl install "$device" "$app" || exit 1
     # Notes from the last tour would let the game run ahead of the photographer.
     xcrun simctl terminate "$device" "$id" > /dev/null 2>&1
     notes=$(xcrun simctl get_app_container "$device" "$id" data)/tmp
     mkdir -p "$notes"; rm -f "$notes"/shot-*
-    xcrun simctl launch --terminate-running-process --stdout="$log" --stderr="$log.err" "$device" "$id" -freshStart $flag -language "$language" > /dev/null || { echo "The game did not launch"; exit 1; }
+    xcrun simctl launch --terminate-running-process --stdout="$log" --stderr="$log.err" "$device" "$id" -freshStart $flag -hush YES -language "$language" > /dev/null || { echo "The game did not launch"; exit 1; }
     shoot() { xcrun simctl io "$device" screenshot --type=jpeg "$1" > /dev/null 2>&1; }
     # Asked for as a whole: grep leaving early would look like a crash.
     runs() { local all; all=$(xcrun simctl spawn "$device" launchctl list 2> /dev/null); case $all in *"$id"* | "") true;; *) false;; esac; }

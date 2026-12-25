@@ -13,7 +13,7 @@ final class RollCreditsUITests: XCTestCase {
     }
 
     private func launch(_ arguments: String...) {
-        app.launchArguments = ["-freshStart"] + arguments
+        app.launchArguments = ["-hush", "YES", "-freshStart"] + arguments
         app.launch()
     }
 
