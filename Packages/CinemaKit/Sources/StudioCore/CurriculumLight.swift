@@ -32,7 +32,7 @@ extension Curriculum {
         tools: [.lights], goals: [Goal("Ratio 2:1 to 5:1", .contrast("a"), 2...5), Goal("Back light separates", .rim("a"), -0.5...3.5), Goal("Lit side near grey", .faceStops("a"), -0.7...0.9)],
         start: setup("stage", [("a", "theo", 0, 0.8, 0)], haze: 0.1, camera: camera(2.8, wb: 3200, lens: 65), practicals: dark),
         prepare: all(frame(2.6, 0, lens: 65), lamp("key", "Key", "panel", 45, 30, 1.8, 0.1, kelvin: 3200), lamp("fill", "Fill", "book", -40, 8, 2.8, -6, kelvin: 3200), lamp("back", "Back", "fresnel650", 165, 42, 2.4, 0.6, beam: 26), set { $0.state.updateLight("back") { $0.isOn = false } }),
-        solve: all(lamp("fill", "Fill", "book", -40, 8, 2.8, -1.9, kelvin: 3200), set { $0.state.updateLight("back") { $0.isOn = true } })
+        solve: all(lamp("fill", "Fill", "book", -40, 8, 2.8, -1.9, kelvin: 3200), set { $0.state.updateLight("back") { $0.isOn = true }; $0.state.updateLight("key") { $0.isOn = true } })
     )
 
     private static let gfSquare: Lesson = stage(
