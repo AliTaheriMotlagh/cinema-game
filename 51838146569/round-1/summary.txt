@@ -37,3 +37,4 @@ Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' pass
 	 Executed 5 tests, with 0 failures (0 unexpected) in 123.658 (123.665) seconds
 	 Executed 5 tests, with 0 failures (0 unexpected) in 123.658 (123.666) seconds
 PASS play-mac (150 s)
+PASS ios (160 s)
