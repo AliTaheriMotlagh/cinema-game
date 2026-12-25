@@ -23,7 +23,7 @@ xcodegen generate --quiet || stop "The project could not be made."
 [ "$(git rev-parse --is-shallow-repository)" = false ] && build=$(git rev-list --count HEAD) || build=$(date -u +%Y%m%d%H%M)
 work=build/testflight archive=build/testflight/$kind.xcarchive
 rm -rf "$archive"; mkdir -p "$work"
-common=(-project RollCredits.xcodeproj -scheme RollCredits -configuration Release -destination "generic/platform=$platform" -archivePath "$archive" CURRENT_PROJECT_VERSION="$build" COMPILER_INDEX_STORE_ENABLE=NO -quiet)
+common=(-project RollCredits.xcodeproj -scheme RollCredits -configuration Release -destination "generic/platform=$platform" -archivePath "$archive" CURRENT_PROJECT_VERSION="$build" ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO -quiet)
 
 if [ "$team" = check ]; then
     xcodebuild archive "${common[@]}" CODE_SIGNING_ALLOWED=NO || stop "The archive could not be made."
