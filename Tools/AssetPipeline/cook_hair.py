@@ -1,9 +1,9 @@
 """Turn the hair and eyelashes of Rocketbox avatars into textures that keep every strand:
 
-    python3 cook_hair.py CACHE_DIR CONTENT_DIR [actor ...]
+    python3 cook_hair.py CACHE_DIR CONTENT_DIR [--shine] [actor ...]
 
 Needs numpy, Pillow and astcenc (https://github.com/ARM-software/astc-encoder). `fetch.py actors` fills the cache. Run it
-after cook_actor.py, because it writes the surface map of the heads again.
+after cook_actor.py, because it writes the surface map of the heads again. `--shine` leaves the cut-out itself alone, which is quicker.
 
 *_opacity_base     the cut-out hair. A picture that shrinks loses its thin strands first, so each smaller copy is
                    thickened until it covers as much as the full one: hair far away is as dense as hair close up.
@@ -75,14 +75,17 @@ def soften(values, sigma):
     return values
 
 
-def strands(colour, cover):
-    """The direction along which the picture changes least is the way the hair lies."""
-    light = np.log(linear(colour) @ [0.2126, 0.7152, 0.0722] + 0.004) * np.minimum(cover, 1)
-    fine = light - soften(light, 6)
+def strands(colour):
+    """The direction along which the picture changes least is the way the hair lies. The answer is half the size of the
+    picture, and its length says how sure it is: short where curls cross, long where the hair is combed."""
+    light = np.log(linear(colour) @ [0.2126, 0.7152, 0.0722] + 0.004)
     y, x = np.gradient(soften(light, 0.8))
-    xx, yy, xy = (soften(v, 14) for v in (x * x, y * y, x * y))
-    strength = np.sqrt((xx - yy) ** 2 + 4 * xy * xy) + 1e-7
-    return -(xx - yy) / strength, -2 * xy / strength, np.clip(0.5 + fine * 0.9, 0, 1)
+    xx, yy, xy = (soften(halve(v[:, :, None])[:, :, 0], 7) for v in (x * x, y * y, x * y))
+    all_ = (xx + yy + 1e-7) / 1.6
+    along, across = -(xx - yy) / all_, -2 * xy / all_
+    long = np.maximum(np.hypot(along, across), 1)
+    single = np.clip(0.5 + (light - soften(light, 6)) * 0.9, 0, 1)
+    return along / long, across / long, halve(single[:, :, None])[:, :, 0]
 
 
 def polygons(size, shapes, sigma):
@@ -144,34 +147,33 @@ def picture_of(path, mode):
     return np.asarray(Image.open(path).convert(mode), np.float64) / 255
 
 
-def cook(actor, folder, target):
+def cook(actor, folder, target, only_shine):
     prefix, done = ACTORS[actor], []
     head = picture_of(folder / f"{prefix}_head_color.tga", "RGB")
-    across, along, single = strands(head, np.ones(head.shape[:2]))
-    small = halve(head)
+    across, along, single = strands(head)
     hair = hair_on_head(actor, encoded(halve(linear(head))))
     gloss = halve(picture_of(folder / f"{prefix}_head_specular.tga", "RGB")).mean(2)
     skin = np.clip(0.80 - 0.95 * gloss, 0.40, 0.84)
-    across, along, single = (halve(v[:, :, None])[:, :, 0] for v in (across, along, single))
     surface = np.stack([across * 0.5 + 0.5, skin + (single - skin) * hair, hair, along * 0.5 + 0.5], 2)
-    done.append(write(target, f"{actor}_head_surface", small.shape[1::-1], 0x93B4, "-cl", shrinking(surface)))
+    done.append(write(target, f"{actor}_head_surface", surface.shape[1::-1], 0x93B4, "-cl", shrinking(surface)))
 
     cut_out = folder / f"{prefix}_opacity_color.tga"
     if cut_out.exists():
         picture = Image.open(cut_out).convert("RGBA")
-        done.append(write(target, f"{actor}_opacity_base", picture.size, 0x93D4, "-cs", levels(picture)))
-        pixels = np.asarray(picture, np.float64) / 255
-        across, along, single = strands(pixels[:, :, :3], np.ones(pixels.shape[:2]))
-        surface = halve(np.stack([across * 0.5 + 0.5, single, np.ones_like(single), along * 0.5 + 0.5], 2))
+        if not only_shine:
+            done.append(write(target, f"{actor}_opacity_base", picture.size, 0x93D4, "-cs", levels(picture)))
+        across, along, single = strands(np.asarray(picture, np.float64)[:, :, :3] / 255)
+        surface = np.stack([across * 0.5 + 0.5, single, np.ones_like(single), along * 0.5 + 0.5], 2)
         done.append(write(target, f"{actor}_opacity_surface", surface.shape[1::-1], 0x93B4, "-cl", shrinking(surface)))
     return "\n".join(done)
 
 
 def main():
-    cache, content, chosen = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), sys.argv[3:] or list(ACTORS)
+    cache, content = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+    only_shine, chosen = "--shine" in sys.argv, [a for a in sys.argv[3:] if a in ACTORS] or list(ACTORS)
     folders = {a: next((cache / "actors").glob(f"*/{ACTORS[a]}_head_color.tga")).parent for a in chosen}
     with ProcessPoolExecutor(3) as pool:
-        for text in pool.map(cook, chosen, [folders[a] for a in chosen], [content / "textures"] * len(chosen)):
+        for text in pool.map(cook, chosen, [folders[a] for a in chosen], [content / "textures"] * len(chosen), [only_shine] * len(chosen)):
             print(text)
 
 

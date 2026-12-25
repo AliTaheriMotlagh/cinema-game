@@ -75,7 +75,7 @@ struct Shot {
             grade: Grade(look: "neutral"))
         },
         "mirror": {
-            var camera = CameraState(position: SIMD3(1.32, 1.6, -0.75), family: .modern, focalLength: 40, exposure: ExposureSettings(tStop: 2.8, exposureIndex: 800, neutralDensity: 1.2), whiteBalance: 4600, aspect: .scope)
+            var camera = CameraState(position: SIMD3(1.32, 1.6, -0.75), family: .modern, focalLength: 40, exposure: ExposureSettings(tStop: 2.8, exposureIndex: 800, neutralDensity: 2.1), whiteBalance: 4600, aspect: .scope)
             camera.aim(at: SIMD3(1.68, 1.58, -2.95))
             camera.focusDistance = 3.3
             return Shot(state: StageState(set: "living", camera: camera, actors: [

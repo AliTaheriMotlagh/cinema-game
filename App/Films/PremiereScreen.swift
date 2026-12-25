@@ -29,6 +29,9 @@ struct PremiereScreen: View {
         .animation(.easeInOut(duration: 0.4), value: phase)
         .task { await prepare() }
         .onDisappear { player?.stop(); game.sound.silence() }
+        #if os(visionOS)
+        .preferredSurroundingsEffect(phase == .playing ? .systemDark : nil)
+        #endif
         .onChange(of: scenePhase) { if scenePhase != .active, phase == .playing { player?.pause(); showsControls = true } }
     }
 

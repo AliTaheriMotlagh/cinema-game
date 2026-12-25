@@ -160,6 +160,7 @@ struct Surface {
     float scatter;
     float hair;          // how much of this is hair, painted or cut out
     float single;        // one strand against the next, 0.5 in the middle
+    float combed;        // how much its strands lie the same way
     float3 strand;       // the way the hair lies
 };
 
@@ -208,7 +209,7 @@ inline float3 strandResponse(thread const Surface& s, float3 L, float spread) {
     float cosPhi = dot(aroundL, aroundV) * rsqrt(dot(aroundL, aroundL) * dot(aroundV, aroundV) + 1e-4);
     float middle = sqrt(saturate(0.5 + 0.5 * cosPhi));
     float shift = 0.035 + (s.single - 0.5) * 0.08;
-    float3 width = sqrt(square(float3(0.26, 0.17, 0.38)) + square(spread));
+    float3 width = sqrt(square(float3(0.26, 0.17, 0.38) + (1.0 - s.combed) * 0.35) + square(spread));
     float3 along = exp(-0.5 * square((sinL + sinV - float3(-2.0 * shift, shift, 4.0 * shift)) / width)) / (2.5066 * width);
     float3 body = clamp(s.albedo, 0.004, 0.95);
 
@@ -223,7 +224,9 @@ inline float3 strandResponse(thread const Surface& s, float3 L, float spread) {
     float3 through = along.y * exp(-3.65 * cosPhi - 3.98) * square(1.0 - entry) * pow(body, 0.5 * sqrt(saturate(1.0 - square(offset * bend))) / cosD);
     // Hair painted on a head has the head behind it, so nothing comes through.
     float facing = s.model == MATERIAL_SKIN ? smoothstep(-0.2, 0.35, dot(s.smoothNormal, L)) : 1.0;
-    return (outside + inside * 1.5 + (s.model == MATERIAL_SKIN ? float3(0.0) : through * 0.6)) * facing;
+    // Neighbours catch the light at different heights, which is what makes a head of hair read as strands.
+    float broken = mix(0.25, 1.35, s.single) * mix(0.55, 1.0, s.combed);
+    return ((outside + inside * 1.5) * broken + (s.model == MATERIAL_SKIN ? float3(0.0) : through * 0.6)) * facing;
 }
 
 struct LightResult {

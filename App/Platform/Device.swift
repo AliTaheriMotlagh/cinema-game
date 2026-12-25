@@ -141,9 +141,30 @@ extension View {
         #endif
     }
 
+    /// Keeps the screen on through takes and films, which can run for minutes without a touch.
+    func staysAwake(_ isBusy: Bool) -> some View { modifier(Awake(isBusy: isBusy)) }
+
     /// A timed take cannot go on while the player is elsewhere. It stops, and starts over when they are back.
     func takesABreak(whilePlaying isPlaying: @escaping () -> Bool, pause: @escaping () -> Void, again: @escaping () -> Void) -> some View {
         modifier(TakeBreak(isPlaying: isPlaying, pause: pause, again: again))
+    }
+}
+
+private struct Awake: ViewModifier {
+    var isBusy: Bool
+    #if os(macOS)
+    @State private var hold: (any NSObjectProtocol)?
+    #endif
+
+    func body(content: Content) -> some View {
+        content.onChange(of: isBusy, initial: true) {
+            #if os(macOS)
+            if let hold { ProcessInfo.processInfo.endActivity(hold) }
+            hold = isBusy ? ProcessInfo.processInfo.beginActivity(options: .idleDisplaySleepDisabled, reason: "A film is running") : nil
+            #else
+            UIApplication.shared.isIdleTimerDisabled = isBusy
+            #endif
+        }
     }
 }
 

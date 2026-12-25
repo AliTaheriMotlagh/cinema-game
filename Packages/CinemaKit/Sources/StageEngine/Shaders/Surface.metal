@@ -125,7 +125,7 @@ fragment SurfaceOutput surfaceFragment(
     float occlusion = packed.r;
     float roughness = saturate(packed.g * material.roughness);
     // People keep the lie of their hair where props keep their shadows and metal. See Tools/AssetPipeline/cook_hair.py.
-    float hair = 0.0;
+    float hair = 0.0, combed = 1.0;
     float3 strand = smoothNormal;
     if ((material.model == MATERIAL_SKIN || material.model == MATERIAL_HAIR) && (material.maps & MAP_SURFACE)) {
         occlusion = 1.0;
@@ -134,6 +134,7 @@ fragment SurfaceOutput surfaceFragment(
             float2 lie = packed.ra * 2.0 - 1.0;
             float angle = 0.5 * atan2(lie.y, lie.x + 1e-4);
             float3 across = normalize(in.tangent.xyz - smoothNormal * dot(in.tangent.xyz, smoothNormal) + 1e-6);
+            combed = saturate(length(lie));
             strand = normalize(across * cos(angle) + cross(smoothNormal, across) * in.tangent.w * sin(angle) + normal * 0.02);
             roughness = mix(roughness, 0.62, hair);
         }
@@ -165,6 +166,7 @@ fragment SurfaceOutput surfaceFragment(
     s.scatter = frame.skinScatter;
     s.hair = hair;
     s.single = packed.g;
+    s.combed = combed;
     s.strand = strand;
     if (material.model == MATERIAL_SKIN) { dielectric = mix(0.028, 0.018, hair); }
     if (material.model == MATERIAL_EYE) { roughness = 0.06; dielectric = 0.04; s.normal = normalize(mix(normal, smoothNormal, 0.8)); }
@@ -210,6 +212,7 @@ fragment SurfaceOutput surfaceFragment(
     if (!capturePass && material.model == MATERIAL_MIRROR && (frame.flags & FRAME_HAS_MIRROR)) {
         silvered = metallic * smoothstep(0.3, 0.1, roughness);
         float2 at = in.current.xy / in.current.w * float2(0.5, -0.5) + 0.5;
+        gloss *= 1.0 - silvered;  // the lamps are in the reflection already
         ambientSpecular = mix(ambientSpecular, mirrorMap.sample(linearClamp, at + (normal.xy - smoothNormal.xy) * 0.02, level(0)).rgb, silvered);
     }
 
