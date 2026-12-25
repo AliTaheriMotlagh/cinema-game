@@ -6,3 +6,4 @@ swiftlint: 0 warnings, 0 errors. swiftformat would change 1 files.
 FAIL lint (1 s)
 PASS mac (79 s)
 PASS pictures (34 s)
+PASS ios (77 s)
