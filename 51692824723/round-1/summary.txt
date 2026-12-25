@@ -26,3 +26,13 @@ frames: 32 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-days (989 s)
 play-small on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryStationFitsBothWays]' passed (146.842 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFilmBuilderToPremiere]' passed (72.426 seconds).
+    t =    33.56s         Failed: Failed to scroll to visible (by AX action) Button, {{inf, inf}, {0.0, 0.0}}, identifier: 'back', label: 'Back', error: Error kAXErrorCannotComplete performing AXAction kAXScrollToVisibleAction on element AX element pid: 45348, elementOrHash.elementID: 4446963008.87
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstLaunchToFinishedLesson]' passed (132.739 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testShootingDay]' passed (167.459 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testSolvedBoard]' passed (43.411 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 562.877 (562.892) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 562.877 (562.894) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 562.877 (562.897) seconds
+PASS play-small (754 s)
