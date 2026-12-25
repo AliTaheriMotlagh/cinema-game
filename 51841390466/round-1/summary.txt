@@ -15,3 +15,12 @@ macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'fl
 swiftlint: 0 warnings, 0 errors. swiftformat would change 1 files.
 FAIL lint (8 s)
 play-mac on mac
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' passed (31.395 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' passed (34.451 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testMenuBar]' passed (9.586 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testOwnFilm]' passed (21.910 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' passed (15.022 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 112.364 (112.369) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 112.364 (112.371) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 112.364 (112.373) seconds
+PASS play-mac (134 s)
