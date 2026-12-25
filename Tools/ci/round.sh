@@ -1,8 +1,16 @@
 #!/bin/bash
-# Works through the phases on one Mac. Each round takes the newest code from main and does every phase that has not
+# Works through the phases on one Mac. Each round takes the newest code from its branch and does every phase that has not
 # passed yet. After a failure it waits for a new commit. Logs and pictures go to the branch workshop-results.
 state=out/state
 run=${GITHUB_RUN_ID:-local}
+branch=${BRANCH:-${GITHUB_REF_NAME:-main}}
+
+# Macs are hard to come by. "[follow next]" in the newest commit sends this one to another branch, with all it has built.
+follow=$(git log -1 --format=%B | sed -n 's/.*\[follow \([^]]*\)\].*/\1/p')
+if [ -n "$follow" ] && [ "$follow" != "$branch" ] && git fetch -q origin "$follow"; then
+    git reset -q --hard FETCH_HEAD
+    exec env BRANCH="$follow" "$0"
+fi
 
 limit() { # seconds, command: no simulator may keep the Mac waiting
     "${@:2}" & local work=$!
@@ -253,7 +261,7 @@ publish "$out"
 # "[enough]" sends the Mac home.
 before=$(git rev-parse HEAD)
 for _ in $([ "$ROUND" -lt 30 ] && seq 1 60); do
-    git fetch -q origin main && [ "$(git rev-parse FETCH_HEAD)" != "$before" ] && break
+    git fetch -q origin "$branch" && [ "$(git rev-parse FETCH_HEAD)" != "$before" ] && break
     sleep 10
 done
 news=$(git log --format=%B "$before..FETCH_HEAD" 2> /dev/null)
