@@ -151,6 +151,7 @@ final class Exporter {
                 }
                 try game.renderer.master(moments, to: target)
                 try Self.copy(target, into: pixels, cache: cache, device: game.renderer)
+                if film.showsSubtitles { titles.subtitle(film.subtitle(at: time), into: pixels) }
             case let moment:
                 lastShot = ""
                 titles.draw(moment, into: pixels)
@@ -259,37 +260,61 @@ private final class SoundFeed {
     }
 }
 
-/// Draws the title card and the rolling credits into video frames, the same design as on screen.
+/// Draws the title card, the subtitles and the rolling credits into video frames, the same design as on screen.
 struct TitleCards {
     var film: FilmProject
     var credits: [(role: Role, name: String)]
     var width: Int
     var height: Int
 
-    func draw(_ moment: FilmProject.Moment, into pixels: CVPixelBuffer) {
+    private var unit: CGFloat { CGFloat(height) / 1080 }
+
+    /// Opens a video frame for drawing on.
+    private func paint(on pixels: CVPixelBuffer, _ work: (CGContext) -> Void) {
         CVPixelBufferLockBaseAddress(pixels, [])
         defer { CVPixelBufferUnlockBaseAddress(pixels, []) }
         let info = CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
-        guard let context = CGContext(
+        if let context = CGContext(
             data: CVPixelBufferGetBaseAddress(pixels), width: width, height: height, bitsPerComponent: 8, bytesPerRow: CVPixelBufferGetBytesPerRow(pixels), space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: info
-        )
-        else { return }
+        ) { work(context) }
+    }
+
+    /// Places a line by its middle, measured from the top of the frame.
+    private func write(_ s: String, _ face: Typeface, _ size: CGFloat, x: CGFloat, y: CGFloat, align: CTTextAlignment, alpha: CGFloat = 1, tracking: CGFloat = 0, on context: CGContext) {
+        let attributes: [CFString: Any] = [
+            kCTFontAttributeName: face.fixed(size * unit), kCTKernAttributeName: Typeface.tracking(tracking * unit),
+            kCTForegroundColorAttributeName: CGColor(red: 1, green: 1, blue: 1, alpha: max(0, alpha)),
+        ]
+        guard let string = CFAttributedStringCreate(nil, s as CFString, attributes as CFDictionary) else { return }
+        let line = CTLineCreateWithAttributedString(string)
+        var ascent: CGFloat = 0, descent: CGFloat = 0
+        let wide = CTLineGetTypographicBounds(line, &ascent, &descent, nil)
+        let left = align == .center ? x - wide / 2 : align == .right ? x - wide : x
+        context.textPosition = CGPoint(x: left, y: CGFloat(height) - y - (ascent - descent) / 2)
+        CTLineDraw(line, context)
+    }
+
+    /// The words under a picture that is already there.
+    func subtitle(_ rows: [String], into pixels: CVPixelBuffer) {
+        guard !rows.isEmpty else { return }
+        paint(on: pixels) { context in
+            context.setShadow(offset: .zero, blur: 8 * unit, color: CGColor(red: 0, green: 0, blue: 0, alpha: 1))
+            for (i, row) in rows.enumerated() {
+                let y = CGFloat(height) / 2 + (340 - CGFloat(rows.count - 1 - i) * 58) * unit
+                // Twice, so that the shadow holds against a white wall.
+                for _ in 0 ..< 2 { write(row, .label, 44, x: CGFloat(width) / 2, y: y, align: .center, on: context) }
+            }
+        }
+    }
+
+    func draw(_ moment: FilmProject.Moment, into pixels: CVPixelBuffer) { paint(on: pixels) { draw(moment, on: $0) } }
+
+    private func draw(_ moment: FilmProject.Moment, on context: CGContext) {
         context.setFillColor(CGColor(red: 0, green: 0, blue: 0, alpha: 1))
         context.fill(CGRect(x: 0, y: 0, width: width, height: height))
-        let unit = CGFloat(height) / 1080, w = CGFloat(width), h = CGFloat(height)
-        /// Places a line by its middle, measured from the top of the frame.
+        let unit = unit, w = CGFloat(width), h = CGFloat(height)
         func text(_ s: String, _ face: Typeface, _ size: CGFloat, x: CGFloat, y: CGFloat, align: CTTextAlignment, alpha: CGFloat = 1, tracking: CGFloat = 0) {
-            let attributes: [CFString: Any] = [
-                kCTFontAttributeName: face.fixed(size * unit), kCTKernAttributeName: Typeface.tracking(tracking * unit),
-                kCTForegroundColorAttributeName: CGColor(red: 1, green: 1, blue: 1, alpha: max(0, alpha)),
-            ]
-            guard let string = CFAttributedStringCreate(nil, s as CFString, attributes as CFDictionary) else { return }
-            let line = CTLineCreateWithAttributedString(string)
-            var ascent: CGFloat = 0, descent: CGFloat = 0
-            let wide = CTLineGetTypographicBounds(line, &ascent, &descent, nil)
-            let left = align == .center ? x - wide / 2 : align == .right ? x - wide : x
-            context.textPosition = CGPoint(x: left, y: h - y - (ascent - descent) / 2)
-            CTLineDraw(line, context)
+            write(s, face, size, x: x, y: y, align: align, alpha: alpha, tracking: tracking, on: context)
         }
         switch moment {
         case let .title(t):

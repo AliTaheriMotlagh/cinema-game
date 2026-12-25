@@ -50,7 +50,7 @@ struct PremiereScreen: View {
     private func screening(_ player: FilmPlayer) -> some View {
         ZStack {
             StageView().ignoresSafeArea().accessibilityHidden(true)
-            Marquee(film: film, moment: player.moment, credits: film.credits(player: game.playerName, earned: game.progress.earned))
+            Marquee(film: film, moment: player.moment, credits: film.credits(player: game.playerName, earned: game.progress.earned), subtitle: film.showsSubtitles ? film.subtitle(at: player.time) : [])
             #if !os(tvOS)
             Color.clear.contentShape(.rect).onTapGesture { withAnimation(.easeOut(duration: 0.2)) { showsControls.toggle() } }
                 .accessibilityElement().accessibilityLabel(say("The film")).accessibilityHint(say("Shows the controls")).accessibilityAddTraits(.isButton).accessibilityIdentifier("screen")
@@ -75,6 +75,7 @@ struct PremiereScreen: View {
                 ProgressView(value: min(player.time, player.duration), total: max(player.duration, 1)).tint(.white)
                 #endif
                 Text("\(clock(player.time)) / \(clock(player.duration))").font(.gear(17)).monospacedDigit()
+                MonitorButton(symbol: "captions.bubble", label: "Subtitles", isOn: film.showsSubtitles) { film.hasSubtitles = !film.showsSubtitles; game.store(film) }.accessibilityIdentifier("subtitles")
             }
             .keepsItsSides()
             .monitorPanel(8)
@@ -131,6 +132,7 @@ struct Marquee: View {
     var film: FilmProject
     var moment: FilmProject.Moment
     var credits: [(role: Role, name: String)]
+    var subtitle: [String] = []
 
     var body: some View {
         GeometryReader { g in
@@ -159,7 +161,10 @@ struct Marquee: View {
                     }
                     .frame(height: h).clipped()
                 case .black, .end: Color.black
-                case .scene: EmptyView()
+                case .scene:
+                    VStack(spacing: 6 * unit) { ForEach(subtitle, id: \.self) { Text($0) } }
+                        .font(.card(.label, 44 * unit)).shadow(color: .black, radius: 3 * unit).shadow(color: .black.opacity(0.8), radius: 9 * unit)
+                        .frame(height: 260 * unit, alignment: .bottom).position(x: g.size.width / 2, y: g.size.height / 2 + 235 * unit)
                 }
             }
             .foregroundStyle(.white).frame(width: g.size.width, height: g.size.height)
@@ -167,6 +172,11 @@ struct Marquee: View {
         .keepsItsSides()
         .ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true)
     }
+}
+
+extension FilmProject {
+    /// Unless somebody has decided, whoever plays in another language reads along.
+    var showsSubtitles: Bool { hasSubtitles ?? (Wording.language != .english) }
 }
 
 /// The rule the film gave itself, and whether it held.

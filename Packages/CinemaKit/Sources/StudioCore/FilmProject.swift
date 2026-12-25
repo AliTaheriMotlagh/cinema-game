@@ -171,6 +171,8 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
     public var posterTime: Double?
     /// What the player said when the telephone rang, by job. Films from before the telephone have none.
     public var answers: [String: Int]?
+    /// Whether the words stand under the picture. Nil shows them to whoever reads another language than the actors speak.
+    public var hasSubtitles: Bool?
 
     public enum Campaign: String, Codable, CaseIterable, Sendable {
         case festival, internet, cinemas
@@ -262,6 +264,19 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
             t -= Self.gapLength
         }
         return t < creditsLength ? .credits(t) : .end
+    }
+
+    /// The words spoken at a film time, in lines short enough to read.
+    public func subtitle(at time: Double) -> [String] {
+        guard case let .scene(index, t, _, _) = moment(at: time), let lines = scenes[index].performance?.lines, let i = lines.lastIndex(where: { $0.line.time <= t }) else { return [] }
+        let line = lines[i].line, end = min(line.time + max(line.duration, 1) + 0.5, i + 1 < lines.count ? lines[i + 1].line.time : .infinity)
+        guard t < end else { return [] }
+        let text = line.text.said, words = text.split(separator: " ")
+        // Two lines of about the same length read better than a full one with a word left over.
+        let limit = text.count > 46 ? max(30, text.count / 2 + 6) : 46
+        return words.reduce(into: [String]()) { rows, word in
+            if let last = rows.last, last.count + word.count < limit { rows[rows.count - 1] = last + " " + word } else { rows.append(String(word)) }
+        }
     }
 
     public var isShot: Bool { !scenes.isEmpty && scenes.allSatisfy { scene in !scene.cuts.isEmpty && scene.performance != nil && scene.cuts.allSatisfy { scene.shot($0.shot) != nil } } }
