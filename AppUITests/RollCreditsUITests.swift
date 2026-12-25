@@ -30,7 +30,8 @@ final class RollCreditsUITests: XCTestCase {
     private func wayOut() -> XCUIElement {
         let all = app.descendants(matching: .any).matching(identifier: "back")
         for _ in 0 ..< 20 {
-            if let near = all.allElementsBoundByIndex.first(where: \.isHittable) { return near }
+            // What is hidden has no size, and asking whether a finger reaches it would be a mistake in itself.
+            if let near = all.allElementsBoundByIndex.first(where: { $0.frame.width > 0 && $0.isHittable }) { return near }
             sleep(1)
         }
         return all.firstMatch
