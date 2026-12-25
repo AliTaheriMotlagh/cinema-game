@@ -29,6 +29,8 @@ publish() { # folder: what somebody has to look at
     fi
     mkdir -p "results/$run"; cp -R "$1" "results/$run/"
     find results -name "*.log" -size +900k -exec sh -c 'tail -c 300000 "$1" > "$1.t" && mv "$1.t" "$1"' _ {} \;
+    # A failed run by touch leaves a film of the screen, and GitHub takes nothing over 100 MB, not even together with the rest.
+    find results -name "*.mp4" -size +40M -delete
     git -C results add -A && git -C results commit -qm "$run $(basename "$1") [skip ci]"
     # Another Mac may publish at the same moment.
     for _ in 1 2 3 4; do limit 90 git -C results push -q origin workshop-results && return 0; limit 90 git -C results pull -q --rebase origin workshop-results; done
