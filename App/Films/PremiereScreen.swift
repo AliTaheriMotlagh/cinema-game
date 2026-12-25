@@ -110,6 +110,8 @@ struct PremiereScreen: View {
         showsControls = false
         phase = .playing
         game.stage.insets = EdgeInsets()
+        // In a cinema there is nothing round the picture.
+        game.stage.monitor.outsideDim = 0
         player.play(from: 0)
     }
 
