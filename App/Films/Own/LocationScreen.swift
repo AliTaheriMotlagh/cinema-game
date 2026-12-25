@@ -421,10 +421,6 @@ private struct SunPanel: View {
         (start.year, start.month, start.day) = (2027, 1, 1)
         let world = Calendar(identifier: .gregorian)
         guard let first = world.date(from: start), let date = world.date(byAdding: .day, value: day - 1, to: first) else { return numeral(day) }
-        let format = DateFormatter()
-        format.locale = Wording.language.locale
-        format.calendar = Calendar(identifier: Wording.language == .persian ? .persian : .gregorian)
-        format.setLocalizedDateFormatFromTemplate("d MMM")
-        return format.string(from: date)
+        return calendarDay(date)
     }
 }

@@ -350,15 +350,18 @@ struct DaySheet: View {
     }
 }
 
+/// A day in the calendar that the language counts in.
+func calendarDay(_ date: Date, isWhole: Bool = false) -> String {
+    var style = Date.FormatStyle(locale: Wording.language.locale, calendar: Calendar(identifier: Wording.language == .persian ? .persian : .gregorian)).day()
+    style = isWhole ? style.weekday(.wide).month(.wide) : style.month(.abbreviated)
+    return date.formatted(style)
+}
+
 extension Kit {
     /// The date of a day of shooting, if the first one is known.
     func date(of number: Int) -> String? {
         guard let firstDay, let date = Calendar.current.date(byAdding: .day, value: number - 1, to: firstDay) else { return nil }
-        let format = DateFormatter()
-        format.locale = Wording.language.locale
-        format.calendar = Calendar(identifier: Wording.language == .persian ? .persian : .gregorian)
-        format.setLocalizedDateFormatFromTemplate("EEEE d MMMM")
-        return format.string(from: date)
+        return calendarDay(date, isWhole: true)
     }
 }
 

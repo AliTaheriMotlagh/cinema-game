@@ -221,7 +221,7 @@ private struct PageCard: View {
             Text(numeral(number)).font(.gear(34)).opacity(0.55).frame(width: px(30))
             VStack(alignment: .leading, spacing: px(3)) {
                 Text(page.slugline).font(.script(15, bold: true)).lineLimit(2)
-                Text(firstLine.map { say("“\($0)”") } ?? say("Nobody has said anything yet.")).font(.script(13)).opacity(firstLine == nil ? 0.5 : 0.85).lineLimit(2)
+                Text(firstLine.map(quoted) ?? say("Nobody has said anything yet.")).font(.script(13)).opacity(firstLine == nil ? 0.5 : 0.85).lineLimit(2)
                 Text(say("\(names.joined(separator: say(" and "))), about \(Int(page.length.rounded())) seconds")).font(.label(12)).opacity(0.65)
             }
             Spacer(minLength: 0)
