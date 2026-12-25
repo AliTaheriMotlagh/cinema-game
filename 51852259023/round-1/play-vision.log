@@ -839,3 +839,140 @@ Test Case '-[RollCreditsUITests.OtherDevicesUITests testOwnFilm]' started.
     t =    50.09s Tap "example" Any
     t =    50.09s     Wait for com.rollcredits.game to idle
     t =    50.10s     Find the "example" Any
+    t =    57.90s     Check for interrupting elements affecting "example" Button
+    t =    57.93s         Wait for com.apple.SurfBoard to idle
+    t =    58.30s     Synthesize event
+    t =    61.82s     Wait for com.rollcredits.game to idle
+    t =    65.38s Waiting 40.0s for "scene.2" Any to exist
+    t =    66.43s     Checking `Expect predicate `existsNoRetry == 1` for object "scene.2" Any`
+    t =    66.43s         Checking existence of `"scene.2" Any`
+    t =    76.44s Waiting 40.0s for "location.The flat on the third floor" Any to exist
+    t =    77.51s     Checking `Expect predicate `existsNoRetry == 1` for object "location.The flat on the third floor" Any`
+    t =    77.51s         Checking existence of `"location.The flat on the third floor" Any`
+    t =    83.23s Tap "location.The flat on the third floor" Any
+    t =    83.23s     Wait for com.rollcredits.game to idle
+    t =    83.24s     Find the "location.The flat on the third floor" Any
+    t =    86.84s     Check for interrupting elements affecting "location.The flat on the third floor" Button
+    t =    86.86s         Wait for com.apple.SurfBoard to idle
+    t =    87.12s     Synthesize event
+    t =    90.62s     Wait for com.rollcredits.game to idle
+    t =    90.68s Waiting 40.0s for "walkIn" Any to exist
+    t =    91.70s     Checking `Expect predicate `existsNoRetry == 1` for object "walkIn" Any`
+    t =    91.70s         Checking existence of `"walkIn" Any`
+    t =    92.20s Tap "walkIn" Any
+    t =    92.20s     Wait for com.rollcredits.game to idle
+    t =    92.22s     Find the "walkIn" Any
+    t =    92.59s     Check for interrupting elements affecting "walkIn" Button
+    t =    92.62s         Wait for com.apple.SurfBoard to idle
+    t =    92.85s     Synthesize event
+    t =    93.97s     Wait for com.rollcredits.game to idle
+    t =    94.64s Waiting 60.0s for "walkFacts" Any to exist
+    t =    95.65s     Checking `Expect predicate `existsNoRetry == 1` for object "walkFacts" Any`
+    t =    95.67s         Checking existence of `"walkFacts" Any`
+    t =   102.62s Find the Target Application 'com.rollcredits.game'
+    t =   103.71s Screenshots of elements are not supported.
+    t =   103.73s Added attachment named 'Inside the flat'
+    t =   103.74s Open com.rollcredits.game
+    t =   103.74s     Launch com.rollcredits.game
+    t =   103.74s         Terminate com.rollcredits.game:29399
+2026-12-25 22:09:48.220 xcodebuild[13509:43380] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 22:09:48.223 xcodebuild[13509:43380] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   108.84s         Setting up automation session
+    t =   113.89s         Wait for com.rollcredits.game to idle
+    t =   123.78s Waiting 500.0s for "overview" Any to exist
+    t =   124.82s     Checking `Expect predicate `existsNoRetry == 1` for object "overview" Any`
+    t =   124.82s         Checking existence of `"overview" Any`
+    t =   130.07s         Capturing element debug description
+    t =   130.82s     Checking `Expect predicate `existsNoRetry == 1` for object "overview" Any`
+    t =   130.83s         Checking existence of `"overview" Any`
+    t =   132.81s         Capturing element debug description
+    t =   133.80s     Checking `Expect predicate `existsNoRetry == 1` for object "overview" Any`
+    t =   133.80s         Checking existence of `"overview" Any`
+    t =   135.01s         Capturing element debug description
+    t =   135.80s     Checking `Expect predicate `existsNoRetry == 1` for object "overview" Any`
+    t =   135.80s         Checking existence of `"overview" Any`
+    t =   138.35s         Capturing element debug description
+    t =   138.85s     Checking `Expect predicate `existsNoRetry == 1` for object "overview" Any`
+    t =   138.85s         Checking existence of `"overview" Any`
+    t =   141.78s         Capturing element debug description
+    t =   142.85s     Checking `Expect predicate `existsNoRetry == 1` for object "overview" Any`
+    t =   142.86s         Checking existence of `"overview" Any`
+    t =   144.50s         Capturing element debug description
+    t =   144.81s     Checking `Expect predicate `existsNoRetry == 1` for object "overview" Any`
+    t =   144.81s         Checking existence of `"overview" Any`
+    t =   149.71s         Capturing element debug description
+    t =   149.80s     Checking `Expect predicate `existsNoRetry == 1` for object "overview" Any`
+    t =   149.81s         Checking existence of `"overview" Any`
+    t =   152.27s         Capturing element debug description
+    t =   152.79s     Checking `Expect predicate `existsNoRetry == 1` for object "overview" Any`
+    t =   152.79s         Checking existence of `"overview" Any`
+    t =   157.84s Find the Target Application 'com.rollcredits.game'
+    t =   159.27s Screenshots of elements are not supported.
+    t =   159.33s Added attachment named 'What to expect'
+    t =   159.33s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testOwnFilm]' passed (161.765 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testPinchAndDrag]' started.
+    t =     0.00s Start Test at 2026-12-25 22:10:43.599
+    t =     0.21s Set Up
+    t =     0.22s Open com.rollcredits.game
+    t =     0.22s     Launch com.rollcredits.game
+    t =     0.22s         Terminate com.rollcredits.game:30471
+2026-12-25 22:10:45.398 xcodebuild[13509:43380] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 22:10:45.398 xcodebuild[13509:43380] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    11.02s         Setting up automation session
+    t =    15.08s         Wait for com.rollcredits.game to idle
+    t =    24.17s Waiting 40.0s for "start" Any to exist
+    t =    25.19s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    25.20s         Checking existence of `"start" Any`
+    t =    33.63s Tap "start" Any
+    t =    33.63s     Wait for com.rollcredits.game to idle
+    t =    33.67s     Find the "start" Any
+    t =    42.02s     Check for interrupting elements affecting "start" Button
+    t =    42.09s         Wait for com.apple.SurfBoard to idle
+    t =    42.62s     Synthesize event
+    t =    44.80s     Wait for com.rollcredits.game to idle
+    t =    44.82s Waiting 40.0s for "fader.Level" Any to exist
+    t =    45.82s     Checking `Expect predicate `existsNoRetry == 1` for object "fader.Level" Any`
+    t =    45.82s         Checking existence of `"fader.Level" Any`
+    t =    47.07s Find the "fader.Level" Any
+    t =    48.00s Press "fader.Level" Slider[0.90, 0.50] for 0.2 seconds, then drag to "fader.Level" Slider[0.90, 0.50] -> (-140.0, 0.0) with velocity of 250.00 pixels per second, and then hold for 0.3 seconds 
+    t =    48.00s     Wait for com.rollcredits.game to idle
+    t =    48.01s     Find the "fader.Level" Slider
+    t =    51.64s     Check for interrupting elements affecting "fader.Level" Slider
+    t =    51.66s         Wait for com.apple.SurfBoard to idle
+    t =    52.22s     Synthesize event
+    t =    52.23s         Find the "fader.Level" Slider
+    t =    52.96s         Find the "fader.Level" Slider
+    t =    53.53s         Find the "fader.Level" Slider
+    t =    54.18s         Find the "fader.Level" Slider
+    t =    54.96s         Find the "fader.Level" Slider
+    t =    58.31s     Wait for com.rollcredits.game to idle
+    t =    60.33s Find the "fader.Level" Slider
+    t =    61.58s Find the "fader.Level" Slider
+DRAG fader.Level: 1.5% to 1.5%
+    t =    62.17s Find the "fader.Level" Slider
+    t =    62.74s Press "fader.Level" Slider[0.50, 0.50] for 0.2 seconds, then drag to "fader.Level" Slider[0.50, 0.50] -> (-140.0, 0.0) with velocity of 250.00 pixels per second, and then hold for 0.3 seconds 
+    t =    62.74s     Wait for com.rollcredits.game to idle
+    t =    62.77s     Find the "fader.Level" Slider
+    t =    63.28s     Check for interrupting elements affecting "fader.Level" Slider
+    t =    63.32s         Wait for com.apple.SurfBoard to idle
+    t =    64.09s     Synthesize event
+    t =    64.09s         Find the "fader.Level" Slider
+    t =    64.74s         Find the "fader.Level" Slider
+    t =    65.17s         Find the "fader.Level" Slider
+    t =    65.63s         Find the "fader.Level" Slider
+    t =    66.13s         Find the "fader.Level" Slider
+    t =    69.38s     Wait for com.rollcredits.game to idle
+    t =    71.46s Find the "fader.Level" Slider
+    t =    72.18s Find the "fader.Level" Slider
+DRAG fader.Level: 1.5% to 1.5%
+    t =    72.88s Open com.rollcredits.game
+    t =    72.88s     Launch com.rollcredits.game
+    t =    72.88s         Terminate com.rollcredits.game:30893
+2026-12-25 22:11:58.549 xcodebuild[13509:43380] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 22:11:58.549 xcodebuild[13509:43380] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    79.86s         Setting up automation session
+    t =    82.65s         Wait for com.rollcredits.game to idle
+    t =    92.03s Waiting 40.0s for "start" Any to exist
+    t =    93.05s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    93.05s         Checking existence of `"start" Any`
