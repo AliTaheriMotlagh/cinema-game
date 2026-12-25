@@ -16,3 +16,52 @@ FAIL package (281 s)
 swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
 PASS lint (3 s)
 PASS mac (454 s)
+FAIL stills (57 s)
+ok   dp.exposure solved +Lit cheek near middle grey: 0.19
+ok   dp.nd solved +Face exposed: -0.18 | +Iris T4 or wider: 4.00 | +Filter in place: 7.00
+ok   dp.shutter solved +Flicker gone: 0.00 | +Natural motion blur: 172.80
+ok   dp.sensitivity solved +Face one to two stops under: -0.93 | +Sensitivity 1600 or less: 1280.00
+ok   dp.balance solved +Skin neutral: 0.01
+ok   dp.perspective solved +Close-up: 2.08 | +Over 2.4 m away: 5.04 | +Eyes sharp: 0.00
+ok   dp.shallow solved +Mara sharp: 0.00 | +Sam soft: 3.94 | +Both in frame: 1.00 | +Exposure holds: 0.01
+ok   dp.deep solved +Front sharp: 0.49 | +Back sharp: 0.59 | +Both in frame: 1.00
+ok   dp.anamorphic solved +Anamorphic lens: 1.00 | +Scope frame: 2.39 | +Harlan in frame: 1.00 | +Vera in frame: 1.00 | +Not too wide: 4.23
+ok   dp.contrast solved +8:1 or more: 33.90 | +Lit side holds: -0.21
+ok   op.closeup solved +Close-up: 1.89 | +Eyes on the upper third: 0.36 | +Eyes sharp: 0.00
+ok   op.leadroom solved +Looking room: 1.00 | +Near a vertical third: 1.00 | +Medium or closer: 3.54
+ok   op.low solved +Camera below the eyes: -0.75 | +Tilting up: 10.96 | +Medium shot: 4.40
+ok   op.high solved +Camera above the eyes: 1.35 | +Tilting down: -14.13 | +Loose frame: 8.07
+ok   op.dutch solved +Dutch angle: 12.61 | +Face in frame: 1.00 | +Close enough: 3.25
+ok   op.over solved +Close behind Vera: 0.82 | +Harlan in medium close-up: 2.39 | +Eyes sharp: 0.00 | +Vera soft: 38.91 | +Eyes in the upper half: 0.36
+ok   op.line solved +Same side of the line: 1.00 | +Vera’s close-up: 2.22 | +Eyes sharp: 0.00 | +Face to camera: 27.54
+ok   op.thirty solved +30° or more: 41.47 | +Clearly tighter: 2.20 | +Eyes sharp: 0.00
+ok   op.space solved +Extreme wide: 22.04 | +Off centre: 1.00 | +In frame: 1.00
+ok   op.symmetry solved +On the centre line: 0.50 | +Square to the face: 0.54 | +Level tilt: -0.85 | +Room to see the set: 6.28
+ok   fp.measure solved +Eyes critically sharp: 0.00
+ok   dit.clip solved +Under 6% clipped: 4.66 | +Face still readable: -0.23
+ok   gf.pattern solved +Key 36° to 60° round: 48.00 | +Key 24° or higher: 36.00 | +Exposure holds: -0.14
+ok   gf.soft solved +Source looks 25° wide: 46.40 | +Exposure holds: -0.22
+ok   gf.three solved +Ratio 2:1 to 5:1: 3.43 | +Back light separates: 1.08 | +Lit side near grey: -0.13
+ok   gf.square solved +Mara exposed: 0.10 | +Sam exposed: -0.14
+ok   gf.motivated solved +Skin looks warm: 122.62 | +Face exposed: 0.74 | +Key from the lamp side: 58.00 | +Shape, not flat: 29.77
+FAIL gf.window solved +Face lifted: 0.08 | +Window not burnt: 4.67 | +Soft source: 36.87 | -Lamp out of shot: 1.00
+ok   gf.night solved +Edge brighter than face: 7.40 | +Face under: -2.57 | +Wet ground: 0.90 | +Haze in the air: 0.45
+ok   gr.negative solved +5:1 or more: 14.81 | +Lit side holds: 0.09 | +Flag out of shot: 0.00
+ok   gr.bounce solved +Face lifted: -1.74 | +Sun still on her hair: 2.06 | +Board out of shot: 0.00
+ok   gr.silk solved +Sun no longer strikes her: 1.74 | +Face exposed: -0.07 | +Silk out of shot: 0.00
+ok   pd.palette solved +Walls step back: 0.55 | +Colours oppose: 169.20
+ok   sd.evidence solved +Bottles gone: 1.00 | +Boxes gone: 1.00 | +Projector stays: 0.00 | +Books stay: 0.00
+ok   co.separate solved +Away from the wall colour: 129.61 | +Believable dye: 0.45
+ok   mu.shine solved +Shine under control: 0.70
+ok   fx.rain solved +Back lit: 7.04 | +Smoke reads: 0.55 | +Ground soaked: 0.95
+ok   vx.key solved +No green left: 0.00 | +Spill removed: 0.85
+ok   vx.match solved +Plate exposure matches: -0.90 | +Plate out of focus: 0.50 | +No green left: 0.00 | +Spill removed: 0.85
+ok   cl.balance solved +Picture neutral: 0.04 | +Colour kept: 0.08
+ok   cl.look solved +Harbour look: 0.85 | +A little more contrast: 1.12
+ok   di.block solved +About a metre apart: 1.02 | +Nell in frame: 1.00 | +Danny in frame: 1.00 | +Tight enough to read: 4.09
+ok   ac.mark solved +In the light: 0.22 | +In focus: 0.06 | +In frame: 1.00
+ok   lo.golden solved +Golden hour: 17.20 | +Face exposed: 0.49
+ok   di.eyes solved +Close to her line of sight: 9.20 | +At Vera’s eye height: 0.00 | +Vera out of the picture: 1.00 | +Harlan, medium shot: 2.38 | +Harlan sharp: 0.00
+ok   di.unseen solved +The other man unseen: 1.00 | +Empty space where he looks: 1.00 | +Medium close-up: 2.60 | +Eyes sharp: 0.00
+ok   di.lamp solved +We can read his face: 0.41 | +In frame: 1.00 | +In focus: 0.22 | +Sensitivity 1600 or less: 800.00
+ok   cl.eyes solved +Postcard, half or more: 0.65 | +Soft contrast: 0.84 | +Warm, as he remembers it: 0.18 | +Skin still alive: 0.18
