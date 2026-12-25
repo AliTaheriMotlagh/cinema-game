@@ -1,0 +1,109 @@
+[0/1] Planning build
+Building for production...
+[0/2] Write swift-version-7974D3F7F03D5E95.txt
+Build of product 'stageshot' complete! (0.39s)
+open dp.exposure start -Lit cheek near middle grey: -3.76
+ok   dp.exposure solved +Lit cheek near middle grey: 0.19
+open dp.nd start -Face exposed: 7.82 | +Iris T4 or wider: 4.00 | -Filter in place: 0.00
+ok   dp.nd solved +Face exposed: -0.18 | +Iris T4 or wider: 4.00 | +Filter in place: 7.00
+open dp.shutter start -Flicker gone: 0.10 | +Natural motion blur: 200.00
+ok   dp.shutter solved +Flicker gone: 0.00 | +Natural motion blur: 172.80
+open dp.sensitivity start -Face one to two stops under: -4.88 | +Sensitivity 1600 or less: 800.00
+ok   dp.sensitivity solved +Face one to two stops under: -0.93 | +Sensitivity 1600 or less: 1280.00
+open dp.balance start -Skin neutral: 137.03
+ok   dp.balance solved +Skin neutral: 0.01
+open dp.perspective start +Close-up: 2.16 | -Over 2.4 m away: 0.91 | +Eyes sharp: 0.00
+ok   dp.perspective solved +Close-up: 2.08 | +Over 2.4 m away: 5.04 | +Eyes sharp: 0.00
+open dp.shallow start +Mara sharp: 0.00 | -Sam soft: 0.67 | +Both in frame: 1.00 | -Exposure holds: 1.70
+ok   dp.shallow solved +Mara sharp: 0.00 | +Sam soft: 3.94 | +Both in frame: 1.00 | +Exposure holds: 0.01
+open dp.deep start +Front sharp: 0.00 | -Back sharp: 1.18 | -Both in frame: 0.00
+ok   dp.deep solved +Front sharp: 0.49 | +Back sharp: 0.59 | +Both in frame: 1.00
+open dp.anamorphic start -Anamorphic lens: 0.00 | -Scope frame: 1.78 | +Harlan in frame: 1.00 | -Vera in frame: 0.00 | +Not too wide: 4.16
+ok   dp.anamorphic solved +Anamorphic lens: 1.00 | +Scope frame: 2.39 | +Harlan in frame: 1.00 | +Vera in frame: 1.00 | +Not too wide: 4.23
+open dp.contrast start -8:1 or more: 1.40 | +Lit side holds: -0.06
+ok   dp.contrast solved +8:1 or more: 33.90 | +Lit side holds: -0.21
+open op.closeup start -Close-up: 7.29 | +Eyes on the upper third: 0.36 | +Eyes sharp: 0.00
+ok   op.closeup solved +Close-up: 1.89 | +Eyes on the upper third: 0.36 | +Eyes sharp: 0.00
+open op.leadroom start -Looking room: 0.00 | +Near a vertical third: 0.60 | +Medium or closer: 3.52
+ok   op.leadroom solved +Looking room: 1.00 | +Near a vertical third: 1.00 | +Medium or closer: 3.54
+open op.low start -Camera below the eyes: 0.00 | -Tilting up: -1.67 | +Medium shot: 3.78
+ok   op.low solved +Camera below the eyes: -0.75 | +Tilting up: 10.96 | +Medium shot: 4.40
+open op.high start -Camera above the eyes: 0.00 | -Tilting down: -1.67 | -Loose frame: 4.20
+ok   op.high solved +Camera above the eyes: 1.35 | +Tilting down: -14.13 | +Loose frame: 8.07
+open op.dutch start -Dutch angle: 0.00 | +Face in frame: 1.00 | +Close enough: 3.13
+ok   op.dutch solved +Dutch angle: 12.61 | +Face in frame: 1.00 | +Close enough: 3.25
+open op.over start -Close behind Vera: 4.71 | -Harlan in medium close-up: 9.34 | +Eyes sharp: 0.00 | -Vera soft: 0.75 | +Eyes in the upper half: 0.36
+ok   op.over solved +Close behind Vera: 0.82 | +Harlan in medium close-up: 2.39 | +Eyes sharp: 0.00 | +Vera soft: 38.91 | +Eyes in the upper half: 0.36
+open op.line start -Same side of the line: 0.00 | -Vera’s close-up: 5.23 | +Eyes sharp: 0.00 | -Face to camera: 60.46
+ok   op.line solved +Same side of the line: 1.00 | +Vera’s close-up: 2.22 | +Eyes sharp: 0.00 | +Face to camera: 27.54
+open op.thirty start -30° or more: 0.53 | -Clearly tighter: 4.60 | +Eyes sharp: 0.00
+ok   op.thirty solved +30° or more: 41.47 | +Clearly tighter: 2.20 | +Eyes sharp: 0.00
+open op.space start -Extreme wide: 6.29 | -Off centre: 0.36 | +In frame: 1.00
+ok   op.space solved +Extreme wide: 22.04 | +Off centre: 1.00 | +In frame: 1.00
+open op.symmetry start +On the centre line: 0.50 | -Square to the face: 29.46 | +Level tilt: -1.67 | -Room to see the set: 3.14
+ok   op.symmetry solved +On the centre line: 0.50 | +Square to the face: 0.54 | +Level tilt: -0.85 | +Room to see the set: 6.28
+open fp.measure start -Eyes critically sharp: 21.55
+ok   fp.measure solved +Eyes critically sharp: 0.00
+open dit.clip start -Under 6% clipped: 28.35 | -Face still readable: 3.72
+ok   dit.clip solved +Under 6% clipped: 4.66 | +Face still readable: -0.23
+open gf.pattern start -Key 36° to 60° round: 4.00 | -Key 24° or higher: 4.00 | +Exposure holds: 0.27
+ok   gf.pattern solved +Key 36° to 60° round: 48.00 | +Key 24° or higher: 36.00 | +Exposure holds: -0.14
+open gf.soft start -Source looks 25° wide: 4.47 | +Exposure holds: -0.09
+ok   gf.soft solved +Source looks 25° wide: 46.40 | +Exposure holds: -0.22
+open gf.three start -Ratio 2:1 to 5:1: 31.87 | -Back light separates: -6.69 | +Lit side near grey: -0.15
+ok   gf.three solved +Ratio 2:1 to 5:1: 3.43 | +Back light separates: 1.08 | +Lit side near grey: -0.13
+open gf.square start -Mara exposed: 1.69 | +Sam exposed: 0.33
+ok   gf.square solved +Mara exposed: 0.10 | +Sam exposed: -0.14
+open gf.motivated start -Skin looks warm: -70.11 | +Face exposed: 0.03 | -Key from the lamp side: 5.00 | -Shape, not flat: 1.28
+ok   gf.motivated solved +Skin looks warm: 122.62 | +Face exposed: 0.74 | +Key from the lamp side: 58.00 | +Shape, not flat: 29.77
+open gf.window start -Face lifted: -1.72 | +Window not burnt: 4.87 | +Soft source: 28.07
+ok   gf.window solved +Face lifted: -0.05 | +Window not burnt: 3.61 | +Soft source: 43.60
+open gf.night start -Edge brighter than face: -0.57 | -Face under: 0.92 | -Wet ground: 0.00 | -Haze in the air: 0.00
+ok   gf.night solved +Edge brighter than face: 7.40 | +Face under: -2.57 | +Wet ground: 0.90 | +Haze in the air: 0.45
+open gr.negative start -5:1 or more: 2.66 | +Lit side holds: 0.10
+ok   gr.negative solved +5:1 or more: 16.23 | +Lit side holds: 0.09
+open gr.bounce start -Face lifted: -2.67 | +Sun still on her hair: 2.90
+ok   gr.bounce solved +Face lifted: -1.57 | +Sun still on her hair: 1.88
+open gr.silk start -Sun no longer strikes her: 3.14 | +Face exposed: -0.23
+ok   gr.silk solved +Sun no longer strikes her: 1.74 | +Face exposed: -0.07
+open pd.palette start -Walls step back: 1.00 | -Colours oppose: 0.86
+ok   pd.palette solved +Walls step back: 0.55 | +Colours oppose: 169.20
+open sd.evidence start -Bottles gone: 0.00 | -Boxes gone: 0.00 | +Projector stays: 0.00 | +Books stay: 0.00
+ok   sd.evidence solved +Bottles gone: 1.00 | +Boxes gone: 1.00 | +Projector stays: 0.00 | +Books stay: 0.00
+open co.separate start -Away from the wall colour: 1.05 | +Believable dye: 0.30
+ok   co.separate solved +Away from the wall colour: 129.61 | +Believable dye: 0.45
+open mu.shine start -Shine under control: 0.00
+ok   mu.shine solved +Shine under control: 0.70
+open fx.rain start -Back lit: 0.52 | -Smoke reads: 0.05 | -Ground soaked: 0.00
+ok   fx.rain solved +Back lit: 7.04 | +Smoke reads: 0.55 | +Ground soaked: 0.95
+open vx.key start -No green left: 74.70 | -Spill removed: 0.00
+ok   vx.key solved +No green left: 0.00 | +Spill removed: 0.85
+open vx.match start -Plate exposure matches: 1.50 | -Plate out of focus: 0.00 | +No green left: 0.00 | -Spill removed: 0.00
+ok   vx.match solved +Plate exposure matches: -0.90 | +Plate out of focus: 0.50 | +No green left: 0.00 | +Spill removed: 0.85
+open cl.balance start -Picture neutral: -0.13 | +Colour kept: 0.14
+ok   cl.balance solved +Picture neutral: 0.04 | +Colour kept: 0.08
+open cl.look start -Harbour look: 0.00 | -A little more contrast: 1.00
+ok   cl.look solved +Harbour look: 0.85 | +A little more contrast: 1.12
+open di.block start -About a metre apart: 3.57 | +Nell in frame: 1.00 | -Danny in frame: 0.00 | -Tight enough to read: 8.42
+ok   di.block solved +About a metre apart: 1.02 | +Nell in frame: 1.00 | +Danny in frame: 1.00 | +Tight enough to read: 4.09
+open ac.mark start -In the light: -11.62 | +In focus: 1.38 | -In frame: 0.00
+ok   ac.mark solved +In the light: 0.22 | +In focus: 0.06 | +In frame: 1.00
+open lo.golden start -Golden hour: 12.50 | +Face exposed: -0.39
+ok   lo.golden solved +Golden hour: 17.20 | +Face exposed: 0.49
+open di.eyes start -Close to her line of sight: 61.82 | -At Vera’s eye height: 0.54 | -Vera out of the picture: 0.00 | -Harlan, medium shot: 6.35 | +Harlan sharp: 0.00
+ok   di.eyes solved +Close to her line of sight: 9.20 | +At Vera’s eye height: 0.00 | +Vera out of the picture: 1.00 | +Harlan, medium shot: 2.38 | +Harlan sharp: 0.00
+open di.unseen start -The other man unseen: 0.00 | +Empty space where he looks: 1.00 | -Medium close-up: 9.25 | +Eyes sharp: 0.00
+ok   di.unseen solved +The other man unseen: 1.00 | +Empty space where he looks: 1.00 | +Medium close-up: 2.60 | +Eyes sharp: 0.00
+open di.lamp start -We can read his face: -5.99 | -In frame: 0.00 | +In focus: 1.46 | +Sensitivity 1600 or less: 800.00
+ok   di.lamp solved +We can read his face: 0.41 | +In frame: 1.00 | +In focus: 0.22 | +Sensitivity 1600 or less: 800.00
+open cl.eyes start -Postcard, half or more: 0.00 | -Soft contrast: 1.00 | +Warm, as he remembers it: 0.09 | +Skin still alive: 0.11
+ok   cl.eyes solved +Postcard, half or more: 0.65 | +Soft contrast: 0.84 | +Warm, as he remembers it: 0.18 | +Skin still alive: 0.18
+op.moment 5.98 s
+op.moment 11.61 s
+op.moment 17.01 s
+ed.hold 9.69 s
+ed.hold 14.91 s
+ed.hold 20.52 s
+ed.hold 9.69 s
+ed.hold 14.91 s
+ed.hold 20.52 s
