@@ -662,3 +662,219 @@ The ring did not turn with a pinch and a drag
     t =   332.59s Find the "score" Any
     t =   335.73s Find the "score" StaticText
     t =   338.95s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' passed (343.801 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' started.
+    t =     0.03s Start Test at 2026-12-25 01:32:35.128
+    t =     0.22s Set Up
+    t =     0.22s Open com.rollcredits.game
+    t =     0.23s     Launch com.rollcredits.game
+    t =     0.23s         Terminate com.rollcredits.game:35430
+2026-12-25 01:32:37.740 xcodebuild[28813:306645] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 01:32:37.740 xcodebuild[28813:306645] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     5.98s         Setting up automation session
+    t =     9.23s         Wait for com.rollcredits.game to idle
+    t =    20.74s Waiting 40.0s for "premiere" Any to exist
+    t =    21.78s     Checking `Expect predicate `existsNoRetry == 1` for object "premiere" Any`
+    t =    21.78s         Checking existence of `"premiere" Any`
+    t =    24.40s Tap "premiere" Any
+    t =    24.40s     Wait for com.rollcredits.game to idle
+    t =    24.50s     Find the "premiere" Any
+    t =    27.17s     Check for interrupting elements affecting "premiere" Button
+    t =    27.20s         Wait for com.apple.SurfBoard to idle
+    t =    27.29s     Synthesize event
+    t =    28.11s     Wait for com.rollcredits.game to idle
+    t =    28.59s Waiting 400.0s for "screen" Any to exist
+    t =    29.71s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    29.72s         Checking existence of `"screen" Any`
+2026-12-25 01:33:04.903186+0000 RollCreditsUITests-Runner[34740:322634] [AXLoading] Failed to load item AXCodeItem<0x107b90af0> [Rank:6000] SpringBoardUIServices [AXBundle name:/Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices] [Platforms and Targets:{     iOS = SpringBoardUIServices; } Framework] [Excluded: (null)]. error: Error Domain=AXLoading Code=0 "URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle" UserInfo={NSLocalizedDescription=URL does not exist: file:///Library/Developer/CoreSimulator/Volumes/xrOS_23O470/Library/Developer/CoreSimulator/Profiles/Runtimes/xrOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle}
+    t =    32.61s         Capturing element debug description
+    t =    33.61s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    33.62s         Checking existence of `"screen" Any`
+    t =    35.81s         Capturing element debug description
+    t =    36.64s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    36.64s         Checking existence of `"screen" Any`
+    t =    37.31s         Capturing element debug description
+    t =    37.62s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    37.62s         Checking existence of `"screen" Any`
+    t =    38.46s         Capturing element debug description
+    t =    38.65s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    38.65s         Checking existence of `"screen" Any`
+    t =    39.25s         Capturing element debug description
+    t =    39.65s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    39.65s         Checking existence of `"screen" Any`
+    t =    39.79s         Capturing element debug description
+    t =    40.61s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    40.62s         Checking existence of `"screen" Any`
+    t =    40.93s         Capturing element debug description
+    t =    41.65s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    41.65s         Checking existence of `"screen" Any`
+    t =    41.90s         Capturing element debug description
+    t =    42.61s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    42.61s         Checking existence of `"screen" Any`
+    t =    43.01s         Capturing element debug description
+    t =    43.63s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    43.63s         Checking existence of `"screen" Any`
+    t =    43.80s         Capturing element debug description
+    t =    44.65s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    44.65s         Checking existence of `"screen" Any`
+    t =    44.80s         Capturing element debug description
+    t =    45.62s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    45.63s         Checking existence of `"screen" Any`
+    t =    45.89s         Capturing element debug description
+    t =    46.61s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    46.61s         Checking existence of `"screen" Any`
+    t =    46.72s         Capturing element debug description
+    t =    47.65s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    47.65s         Checking existence of `"screen" Any`
+    t =    48.25s         Capturing element debug description
+    t =    48.68s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    48.68s         Checking existence of `"screen" Any`
+    t =    56.25s         Capturing element debug description
+    t =    56.65s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    56.65s         Checking existence of `"screen" Any`
+    t =    58.62s         Capturing element debug description
+    t =    59.68s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    59.69s         Checking existence of `"screen" Any`
+    t =    60.88s         Capturing element debug description
+    t =    61.65s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    61.65s         Checking existence of `"screen" Any`
+    t =    62.02s         Capturing element debug description
+    t =    62.64s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    62.64s         Checking existence of `"screen" Any`
+    t =    63.76s Waiting 40.0s for "screen" Any to exist
+    t =    64.77s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    64.78s         Checking existence of `"screen" Any`
+    t =    65.65s Tap "screen" Any
+    t =    65.65s     Wait for com.rollcredits.game to idle
+    t =    65.69s     Find the "screen" Any
+    t =    65.86s     Check for interrupting elements affecting "screen" Button
+    t =    65.92s         Wait for com.apple.SurfBoard to idle
+    t =    66.00s     Synthesize event
+    t =    70.15s     Wait for com.rollcredits.game to idle
+    t =    77.37s Find the Target Application 'com.rollcredits.game'
+    t =    77.63s Screenshots of elements are not supported.
+    t =    78.01s Added attachment named 'The film'
+    t =    78.03s Waiting 40.0s for "toReviews" Any to exist
+    t =    79.08s     Checking `Expect predicate `existsNoRetry == 1` for object "toReviews" Any`
+    t =    79.08s         Checking existence of `"toReviews" Any`
+    t =    79.16s Tap "toReviews" Any
+    t =    79.16s     Wait for com.rollcredits.game to idle
+    t =    79.17s     Find the "toReviews" Any
+    t =    79.29s     Check for interrupting elements affecting "toReviews" Button
+    t =    79.37s         Wait for com.apple.SurfBoard to idle
+    t =    79.69s     Synthesize event
+    t =    81.29s     Wait for com.rollcredits.game to idle
+    t =    81.99s Waiting 120.0s for "reviews" Any to exist
+    t =    83.03s     Checking `Expect predicate `existsNoRetry == 1` for object "reviews" Any`
+    t =    83.03s         Checking existence of `"reviews" Any`
+    t =    83.53s Find the Target Application 'com.rollcredits.game'
+    t =    83.66s Screenshots of elements are not supported.
+    t =    83.67s Added attachment named 'Reviews'
+    t =    83.67s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' passed (84.646 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' started.
+    t =     0.00s Start Test at 2026-12-25 01:33:59.756
+    t =     0.20s Set Up
+    t =     0.30s Open com.rollcredits.game
+    t =     0.30s     Launch com.rollcredits.game
+    t =     0.30s         Terminate com.rollcredits.game:41074
+2026-12-25 01:34:12.300 xcodebuild[28813:306645] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 01:34:12.304 xcodebuild[28813:306645] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    14.11s         Setting up automation session
+    t =    18.02s         Wait for com.rollcredits.game to idle
+    t =    24.95s Waiting 40.0s for "start" Any to exist
+    t =    26.01s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    26.01s         Checking existence of `"start" Any`
+    t =    29.63s Tap "start" Any
+    t =    29.63s     Wait for com.rollcredits.game to idle
+    t =    29.73s     Find the "start" Any
+    t =    31.91s     Check for interrupting elements affecting "start" Button
+    t =    31.93s         Wait for com.apple.SurfBoard to idle
+    t =    31.98s     Synthesize event
+    t =    32.53s     Wait for com.rollcredits.game to idle
+    t =    32.55s Waiting 40.0s for "option.1" Any to exist
+    t =    33.59s     Checking `Expect predicate `existsNoRetry == 1` for object "option.1" Any`
+    t =    33.59s         Checking existence of `"option.1" Any`
+    t =    33.88s Tap "option.1" Any
+    t =    33.88s     Wait for com.rollcredits.game to idle
+    t =    33.89s     Find the "option.1" Any
+    t =    34.30s     Check for interrupting elements affecting "option.1" Button
+    t =    34.32s         Wait for com.apple.SurfBoard to idle
+    t =    34.36s     Synthesize event
+    t =    34.82s     Wait for com.rollcredits.game to idle
+    t =    34.88s Waiting 40.0s for "advance" Any to exist
+    t =    35.93s     Checking `Expect predicate `existsNoRetry == 1` for object "advance" Any`
+    t =    35.93s         Checking existence of `"advance" Any`
+    t =    36.32s Tap "advance" Any
+    t =    36.32s     Wait for com.rollcredits.game to idle
+    t =    36.32s     Find the "advance" Any
+    t =    36.63s     Check for interrupting elements affecting "advance" Button
+    t =    36.65s         Wait for com.apple.SurfBoard to idle
+    t =    36.70s     Synthesize event
+    t =    37.20s     Wait for com.rollcredits.game to idle
+    t =    37.24s Waiting 40.0s for "option.1" Any to exist
+    t =    38.28s     Checking `Expect predicate `existsNoRetry == 1` for object "option.1" Any`
+    t =    38.28s         Checking existence of `"option.1" Any`
+    t =    38.70s Tap "option.1" Any
+    t =    38.70s     Wait for com.rollcredits.game to idle
+    t =    38.71s     Find the "option.1" Any
+    t =    38.89s     Check for interrupting elements affecting "option.1" Button
+    t =    38.90s         Wait for com.apple.SurfBoard to idle
+    t =    38.94s     Synthesize event
+    t =    39.40s     Wait for com.rollcredits.game to idle
+    t =    39.44s Waiting 40.0s for "advance" Any to exist
+    t =    40.51s     Checking `Expect predicate `existsNoRetry == 1` for object "advance" Any`
+    t =    40.51s         Checking existence of `"advance" Any`
+    t =    40.70s Tap "advance" Any
+    t =    40.70s     Wait for com.rollcredits.game to idle
+    t =    40.72s     Find the "advance" Any
+    t =    40.93s     Check for interrupting elements affecting "advance" Button
+    t =    40.94s         Wait for com.apple.SurfBoard to idle
+    t =    40.98s     Synthesize event
+    t =    41.49s     Wait for com.rollcredits.game to idle
+    t =    41.55s Waiting 40.0s for "option.0" Any to exist
+    t =    42.58s     Checking `Expect predicate `existsNoRetry == 1` for object "option.0" Any`
+    t =    42.58s         Checking existence of `"option.0" Any`
+    t =    42.73s Tap "option.0" Any
+    t =    42.73s     Wait for com.rollcredits.game to idle
+    t =    42.74s     Find the "option.0" Any
+    t =    43.01s     Check for interrupting elements affecting "option.0" Button
+    t =    43.03s         Wait for com.apple.SurfBoard to idle
+    t =    43.06s     Synthesize event
+    t =    43.53s     Wait for com.rollcredits.game to idle
+    t =    43.54s Waiting 40.0s for "advance" Any to exist
+    t =    44.55s     Checking `Expect predicate `existsNoRetry == 1` for object "advance" Any`
+    t =    44.55s         Checking existence of `"advance" Any`
+    t =    45.32s Tap "advance" Any
+    t =    45.32s     Wait for com.rollcredits.game to idle
+    t =    45.33s     Find the "advance" Any
+    t =    45.96s     Check for interrupting elements affecting "advance" Button
+    t =    45.98s         Wait for com.apple.SurfBoard to idle
+    t =    46.03s     Synthesize event
+    t =    46.51s     Wait for com.rollcredits.game to idle
+    t =    46.52s Waiting 20.0s for "score" Any to exist
+    t =    47.53s     Checking `Expect predicate `existsNoRetry == 1` for object "score" Any`
+    t =    47.54s         Checking existence of `"score" Any`
+    t =    48.04s Find the "score" Any
+    t =    48.46s Find the "score" StaticText
+    t =    50.40s Find the Target Application 'com.rollcredits.game'
+    t =    51.01s Screenshots of elements are not supported.
+    t =    51.06s Added attachment named 'Questions answered'
+    t =    51.06s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' passed (52.157 seconds).
+Test Suite 'OtherDevicesUITests' passed at 2026-12-25 01:34:51.915.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 480.604 (480.641) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-25 01:34:51.918.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 480.604 (480.644) seconds
+Test Suite 'All tests' passed at 2026-12-25 01:34:51.920.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 480.604 (480.680) seconds
+2026-12-25 01:35:00.924 xcodebuild[28813:306645] [MT] IDETestOperationsObserverDebug: 568.310 elapsed -- Testing started completed.
+2026-12-25 01:35:00.924 xcodebuild[28813:306645] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 01:35:00.924 xcodebuild[28813:306645] [MT] IDETestOperationsObserverDebug: 568.310 sec, +568.310 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/12-play-vision.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
