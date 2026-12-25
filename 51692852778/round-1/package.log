@@ -1,0 +1,33 @@
+Building for production...
+[0/21] /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/arm64-apple-macosx/release/CinemaKitPackageTests.derived/runner.swift
+[1/21] Write sources
+[13/21] Copying Shaders
+[14/21] Write sources
+[15/21] Write swift-version-7974D3F7F03D5E95.txt
+[16/22] Compiling StageShared shared.c
+[18/22] Compiling FilmScience ColorScience.swift
+[19/25] Compiling FilmScienceTests FilmScienceTests.swift
+[20/25] Compiling SoundLab Audio.swift
+[21/26] Compiling SoundLabTests SoundLabTests.swift
+[22/26] Compiling StageModel CameraState.swift
+[23/29] Compiling StageModelTests StageModelTests.swift
+[24/29] Compiling StageEngine GearMeshes.swift
+[25/29] Compiling StudioCore Crew.swift
+[26/30] Compiling StageBench StageBench.swift
+[27/33] Compiling stageshot Shots.swift
+[27/33] Write Objects.LinkFileList
+[28/33] Linking stageshot
+[30/33] Compiling StageEngineTests StageEngineTests.swift
+[31/33] Compiling StudioCoreTests CurriculumTests.swift
+macro expansion #expect:1:299: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+`- /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Tests/StudioCoreTests/ShootingDayTests.swift:114:140: note: expanded code originates here
+112 |                 return day.score
+113 |             }
+114 |             #expect(blind.reduce(0, +) < good.reduce(0, +) - 60 * 4, "\(id): \(blind.reduce(0, +) / 60) against \(good.reduce(0, +) / 60)")
+    |             `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkBinaryOperation(blind.reduce(0, +),{ $0 < $1() },good.reduce(0, +) - 60 * 4,expression: .__fromBinaryOperation(.__fromSyntaxNode("blind.reduce(0, +)"),"<",.__fromSyntaxNode("good.reduce(0, +) - 60 * 4")),comments: ["\(id): \(blind.reduce(0, +) / 60) against \(good.reduce(0, +) / 60)"],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    |  |                                                                                                                                                                                                                                                                                                           `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    +-------------------------------------------------------------------
+115 |         }
+116 |     }
