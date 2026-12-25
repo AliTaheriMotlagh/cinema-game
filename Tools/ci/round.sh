@@ -116,7 +116,7 @@ for phase in $left; do
     [ "$phase" = "$(echo $left | cut -d' ' -f1)" ] || publish "$out"
     began=$SECONDS
     # A request for a platform that another Mac builds is not for this one.
-    case $phase in tour-mac | tour-fa-mac | tour-own-mac) made=Release;; tour-tv | tour-own-tv) made=Release-appletvsimulator;; tour-vision | tour-own-vision) made=Release-xrsimulator;; tour-* | play-small | play-pad) made=Release-iphonesimulator;; play-mac) made=Release;; play-tv) made=Release-appletvsimulator;; play-vision) made=Release-xrsimulator;; *) made=;; esac
+    case $phase in tour-mac | tour-fa-mac | tour-own-mac) made=Release;; tour-tv | tour-fa-tv | tour-own-tv) made=Release-appletvsimulator;; tour-vision | tour-fa-vision | tour-own-vision) made=Release-xrsimulator;; tour-* | play-small | play-pad) made=Release-iphonesimulator;; play-mac) made=Release;; play-tv) made=Release-appletvsimulator;; play-vision) made=Release-xrsimulator;; *) made=;; esac
     if [ -n "$made" ] && [ ! -d "build/Build/Products/$made/RollCredits.app" ]; then
         case "$made $PHASES " in Release-iphone*" ios "* | Release\ *" mac "* | Release-apple*" tv "* | Release-xr*" vision "*) failed "$phase";; *) say "SKIP $phase"; touch "$state/$phase";; esac
         continue
@@ -251,7 +251,9 @@ print(json.dumps({'version': plistlib.load(open('build/Build/Products/Release/Ro
     tour-own-vision) spoken=fa tour tour-own-vision Release-xrsimulator own "Vision Pro" && passed "$phase" || failed "$phase";;
     tour-mac) tour tour-mac Release short mac && passed "$phase" || failed "$phase";;
     tour-tv) tour tour-tv Release-appletvsimulator short "Apple TV 4K" && passed "$phase" || failed "$phase";;
+    tour-fa-tv) spoken=fa tour tour-fa-tv Release-appletvsimulator short "Apple TV 4K" && passed "$phase" || failed "$phase";;
     tour-vision) tour tour-vision Release-xrsimulator short "Vision Pro" && passed "$phase" || failed "$phase";;
+    tour-fa-vision) spoken=fa tour tour-fa-vision Release-xrsimulator short "Vision Pro" && passed "$phase" || failed "$phase";;
     play-small) play play-small "iPhone 1[6-9]e" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
     # One test alone: "try-testBothLanguages".
     try-*) play "$phase" "iPhone 1[6-9]e" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
