@@ -1,0 +1,20 @@
+Building for production...
+[0/24] /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/arm64-apple-macosx/release/CinemaKitPackageTests.derived/runner.swift
+[1/24] Write sources
+[14/24] Copying fa.json
+[16/24] Copying Shaders
+[16/24] Write sources
+[18/24] Write swift-version-7974D3F7F03D5E95.txt
+[19/25] Compiling StageShared shared.c
+[21/25] Compiling Wording Language.swift
+[22/27] Compiling FilmScience ColorScience.swift
+[23/29] Compiling WordingTests CompletenessTests.swift
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Tests/WordingTests/CompletenessTests.swift:3:18: error: module 'Wording' was not compiled for testing [#ModuleNotTestable]
+ 1 | import Foundation
+ 2 | import Testing
+ 3 | @testable import Wording
+   |                  `- error: module 'Wording' was not compiled for testing [#ModuleNotTestable]
+ 4 | 
+ 5 | /// Both versions of the game are complete, and stay complete.
+
+[#ModuleNotTestable]: <https://docs.swift.org/compiler/documentation/diagnostics/module-not-testable>

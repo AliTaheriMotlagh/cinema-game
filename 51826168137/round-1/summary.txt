@@ -1,3 +1,6 @@
 c87cb7a The band waits for nobody [again ios] [skip ci]
 PASS ios (113 s)
 PASS mac (90 s)
+FAIL package (15 s)
+Packages/CinemaKit/Tests/WordingTests/CompletenessTests.swift:3:18: error: module 'Wording' was not compiled for testing [#ModuleNotTestable]
+   |                  `- error: module 'Wording' was not compiled for testing [#ModuleNotTestable]
