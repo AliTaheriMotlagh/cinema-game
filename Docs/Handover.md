@@ -44,6 +44,8 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 
 - A real iPhone, iPad, Apple TV or Vision Pro: installing, the real frame rate, heat, the gyroscope, haptics, the voices of
   the device, and lamps that go past white.
+- Dragging on Apple Vision Pro. In its simulator a test cannot even move Apple's own slider, so rings were turned with the
+  buttons beside them, and the camera, the floor plan and the colour wheel still have to be pulled by a real hand.
 - An Intel Mac cannot run the game: the renderer needs Apple silicon.
 - VoiceOver was given labels and values everywhere, but nobody has played a lesson with it.
 - The licence of the AgX curve was read in other projects that quote it, because its own page did not open.

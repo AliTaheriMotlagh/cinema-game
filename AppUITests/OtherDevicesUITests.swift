@@ -124,7 +124,7 @@ final class OtherDevicesUITests: XCTestCase {
             Thread.sleep(forTimeInterval: 1)
         }
         #if os(visionOS)
-        // The simulator loses drags now and then. The buttons beside the ring are how eyes turn it anyway.
+        // A test cannot drag anything in this simulator, see below. The buttons beside the ring are how eyes turn it anyway.
         print("The ring \(words(take).hasPrefix("Take") ? "turned" : "did not turn") with a pinch and a drag")
         for _ in 0 ..< 12 where !words(take).hasPrefix("Take") {
             press("dial.ND filter.up")
@@ -141,7 +141,8 @@ final class OtherDevicesUITests: XCTestCase {
     }
 
     #if os(visionOS)
-    /// Whatever the simulator can drag at all has to reach the game's own rings and the picture too.
+    /// Whatever the simulator can drag at all has to reach the game's own rings too. In visionOS 26.5 a test cannot even move
+    /// Apple's own slider, so for now this only says so.
     func testPinchAndDrag() {
         func pull(_ target: XCUIElement, _ x: CGFloat, _ y: CGFloat) -> Bool {
             let before = target.value as? String ?? "", from = target.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y))
