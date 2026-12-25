@@ -7,3 +7,34 @@ PASS lint (1 s)
 PASS mac (54 s)
 PASS pictures (23 s)
 PASS ios (52 s)
+archive for ios
+ok   a version and a build number: 1.0 (202612250056)
+ok   a name of its own: com.rollcredits.game
+ok   an answer about encryption: false
+ok   the privacy manifest
+ok   the icons
+ok   the shaders
+ok   the sets and actors
+211M unpacked
+archive for macos
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageEngine/StageContent.swift:221:110: error: no exact matches in call to initializer 
+The archive could not be made.
+archive for tvos
+ok   a version and a build number: 1.0 (202612250058)
+ok   a name of its own: com.rollcredits.game
+ok   an answer about encryption: false
+ok   the privacy manifest
+ok   the icons
+ok   the shaders
+ok   the sets and actors
+211M unpacked
+archive for visionos
+ok   a version and a build number: 1.0 (202612250059)
+ok   a name of its own: com.rollcredits.game
+ok   an answer about encryption: false
+ok   the privacy manifest
+ok   the icons
+ok   the shaders
+ok   the sets and actors
+214M unpacked
+FAIL archive (285 s)
