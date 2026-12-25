@@ -49,3 +49,4 @@ voices B4CFAF50-5D4E-4BC5-8C01-6253F8FADE0C: 0 lines, 0 new,  seconds, 0 with wo
 frames: 31 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-fa-own (799 s)
+play-mac on mac
