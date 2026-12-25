@@ -8,7 +8,7 @@ An older folder called `cinema-game` on a Mac that has no `.git` in it is not th
 next to it:
 
 ```sh
-git clone https://github.com/AliTaheriMotlagh/cinema-game.git ~/RollCredits
+git clone --single-branch https://github.com/AliTaheriMotlagh/cinema-game.git ~/RollCredits
 cd ~/RollCredits && ./install.sh        # opens Xcode; ./install.sh mac puts the game in Applications
 ```
 
@@ -63,6 +63,8 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 - `main` is always playable. A push without `[skip ci]` runs `Check`; if it passes, a release and the download page follow.
 - Never weaken a test to get green. The tests play every lesson and every film, so a red one is usually a real fault.
 - Scoring stays in `StudioCore`, in pure functions, with tests. Views show; they never decide.
+- An answer to a lesson never shows the crew's own lamps and boards (`gearInShot`). The tests look for them.
+- Anything that can wake slowly, like the voices, stays off the main actor. A picture that stops is worse than a late line.
 - After touching the picture, run `stageshot` and look. After touching a screen, run `Tools/tour.sh` and look.
 - Add a line to `Site/news.json` when a player would notice the change.
 
@@ -77,7 +79,7 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 | Style | `swiftlint --strict && swiftformat --lint .` | seconds |
 
 On GitHub, the `Workshop` workflow runs any list of these phases on one Mac and puts logs and pictures on the branch
-`workshop-results`: `ios mac tv vision devices archive package lint shots stills pictures play-small play-pad play-mac play-tv
+`workshop-results`, which it makes when it is not there: `ios mac tv vision devices archive package lint shots stills pictures play-small play-pad play-mac play-tv
 play-vision tour-small tour-large tour-pad tour-mac tour-tv tour-vision tour-days install pack`.
 
 ## TestFlight

@@ -3,7 +3,7 @@
 On your Mac, once:
 
 ```sh
-git clone https://github.com/AliTaheriMotlagh/cinema-game.git ~/RollCredits
+git clone --single-branch https://github.com/AliTaheriMotlagh/cinema-game.git ~/RollCredits
 cd ~/RollCredits && claude
 ```
 
