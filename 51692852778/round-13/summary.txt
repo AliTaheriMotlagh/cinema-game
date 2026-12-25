@@ -66,3 +66,6 @@ ok   di.unseen solved +The other man unseen: 1.00 | +Empty space where he looks:
 ok   di.lamp solved +We can read his face: 0.41 | +In frame: 1.00 | +In focus: 0.22 | +Sensitivity 1600 or less: 800.00
 ok   cl.eyes solved +Postcard, half or more: 0.65 | +Soft contrast: 0.84 | +Warm, as he remembers it: 0.18 | +Skin still alive: 0.18
 PASS vision (346 s)
+play-vision on Apple Vision Pro, xrOS-26-5
+An error was encountered processing the command (domain=com.apple.CoreSimulator.SimError, code=405):
+Unable to boot device in current state: Booted
