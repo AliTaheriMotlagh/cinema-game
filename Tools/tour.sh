@@ -13,6 +13,11 @@ log="$PWD/$out/tour.log"
 if [ "$device" = mac ]; then
     notes=${TMPDIR:-/tmp}
     rm -f "$notes"/shot-*
+    # Tests sign the game with its sandbox, and from in there it would never see the photographer's notes.
+    copy=$(mktemp -d)/RollCredits.app
+    cp -cR "$app" "$copy" 2> /dev/null || cp -R "$app" "$copy"
+    codesign --force --sign - "$copy" 2> /dev/null
+    app=$copy
     "$app/Contents/MacOS/RollCredits" -freshStart $flag -language "$language" > "$log" 2> "$log.err" &
     game=$!
     shoot() { screencapture -x -t jpg "$1"; }
