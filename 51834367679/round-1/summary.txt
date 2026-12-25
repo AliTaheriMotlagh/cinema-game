@@ -1,3 +1,13 @@
 4a72cd9 Said what was measured [skip ci]
 PASS ios (150 s)
 PASS mac (162 s)
+tour-own-mac on mac
+30 pictures
+mix 65 s, -16.0 LUFS, peak -1.0 dB, voices over music 8.9 dB
+voices 8E7426F7-0D92-4CD2-A9AA-CCC4E8FE0AD7: 4 lines, 0 new, 1.2 2.9 1.4 2.7 seconds, 4 with word times
+voices 8E7426F7-0D92-4CD2-A9AA-CCC4E8FE0AD7: 4 lines, 4 new, 1.2 2.9 1.4 2.7 seconds, 4 with word times
+voices F91BA01A-42BB-493A-B090-E81AF18BA537: 5 lines, 0 new, 2.3 1.4 0.7 2.4 2.1 seconds, 5 with word times
+voices F91BA01A-42BB-493A-B090-E81AF18BA537: 5 lines, 5 new, 2.3 1.4 0.7 2.4 2.1 seconds, 5 with word times
+frames: 54 a second on average, 0 at worst
+graphics memory: 269 MB at most
+PASS tour-own-mac (223 s)
