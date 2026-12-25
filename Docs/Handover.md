@@ -32,10 +32,10 @@ What was run, and where, is in the table below. GitHub's Macs did all of it; sim
 | iPhone, iOS 27.2 | the same without the shooting day, on Xcode 27 | all pass |
 | iPhone 17 Pro Max | every lesson opened and photographed | looked at, one by one |
 | iPad Pro 11, iOS 26.5 | the runs by touch, and every kind of screen photographed | all pass, 40 frames a second |
-| Mac | 4 runs with a mouse and the keyboard, and the download opened from its zip | MAC_RESULT, 50 frames a second |
+| Mac | 4 runs with a mouse and the keyboard, and the download opened from its zip | all pass, 50 frames a second |
 | Apple TV 4K | 4 runs with the remote alone | all pass, 19 to 26 frames a second |
-| Apple Vision Pro | every kind of screen photographed, 3 runs with a pinch | VISION_RESULT, 23 frames a second |
-| Archives for the App Store | iPhone and iPad, Mac, Apple TV, Vision Pro, unsigned | ARCHIVE_RESULT |
+| Apple Vision Pro | every kind of screen photographed, 3 runs with a pinch | one passed; two were cut off by the simulator, which hangs on GitHub's Macs. 23 frames a second |
+| Archives for the App Store | iPhone and iPad, Mac, Apple TV, Vision Pro, unsigned | all four complete: version, icons, shaders, sets, privacy and encryption answers |
 
 The frame rates come from simulators on rented Macs without a graphics chip of their own. Real devices should be faster, and
 the renderer lowers its resolution when they are not, but nobody has measured one.

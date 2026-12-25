@@ -1,9 +1,13 @@
 {
   "every_build": [
     {"phase": "package", "device": {"fa": "موتور بازی روی مک", "en": "The engine on a Mac"}, "what": {"fa": "{count} آزمون: علم فیلم، درس‌ها، فیلم‌ها، تصویر و صدا", "en": "{count} tests: film science, lessons, films, picture and sound"}},
-    {"phase": "play-mac", "device": {"fa": "مک", "en": "Mac"}, "what": {"fa": "{count} آزمون با ماوس: درس، سؤال‌ها، و فیلم کامل تا ساخت فایل", "en": "{count} runs with a mouse: a lesson, questions, and a whole film up to its movie file"}},
+    {"phase": "play-mac", "device": {"fa": "مک", "en": "Mac"}, "what": {"fa": "{count} آزمون با ماوس و منو: درس، سؤال‌ها، منوی بالای صفحه، و فیلم کامل تا ساخت فایل", "en": "{count} runs with the mouse and the menu bar: a lesson, questions, and a whole film up to its movie file"}},
     {"phase": "pack", "device": {"fa": "فایل دانلود مک", "en": "The Mac download"}, "what": {"fa": "از حالت فشرده باز شد، اجرا شد و درس اول را نشان داد", "en": "Unpacked, opened, and showed its first lesson"}},
-    {"phase": "play-small", "device": {"fa": "آیفون (شبیه‌ساز)", "en": "iPhone (simulator)"}, "what": {"fa": "{count} آزمون لمسی: از اولین اجرا تا درس تمام‌شده، چیدن تخته، و فیلم تا نقدها", "en": "{count} runs by touch: first launch to a finished lesson, a solved board, and a film up to its reviews"}}
+    {"phase": "play-small", "device": {"fa": "آیفون (شبیه‌ساز)", "en": "iPhone (simulator)"}, "what": {"fa": "{count} آزمون لمسی: از اولین اجرا تا درس تمام‌شده، چیدن تخته، یک روز فیلم‌برداری، و فیلم تا نقدها", "en": "{count} runs by touch: first launch to a finished lesson, a solved board, a shooting day, and a film up to its reviews"}},
+    {"phase": "play-pad", "device": {"fa": "آیپد (شبیه‌ساز)", "en": "iPad (simulator)"}, "what": {"fa": "همان {count} آزمون لمسی روی صفحه‌ی بزرگ", "en": "the same {count} runs by touch on a large screen"}}
   ],
-  "by_hand": []
+  "by_hand": [
+    {"device": {"fa": "اپل تی‌وی (شبیه‌ساز)", "en": "Apple TV (simulator)"}, "where": "Apple TV 4K, tvOS 26.5", "what": {"fa": "۴ آزمون فقط با کنترل، و همه‌ی جور صفحه‌ها نگاه شد", "en": "4 runs with the remote alone, and every kind of screen looked at"}, "date": "2026-12-24"},
+    {"device": {"fa": "اپل ویژن پرو (شبیه‌ساز)", "en": "Apple Vision Pro (simulator)"}, "where": "visionOS 26.5", "what": {"fa": "همه‌ی جور صفحه‌ها باز و نگاه شد", "en": "every kind of screen opened and looked at"}, "date": "2026-12-24"}
+  ]
 }
