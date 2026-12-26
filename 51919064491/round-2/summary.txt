@@ -1,0 +1,8 @@
+482c419 News and notes for the new version; the camera menu keeps its buttons in sight [skip ci]
+PASS package (127 s)
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 212 tests in 45 suites passed after 35.745 seconds.

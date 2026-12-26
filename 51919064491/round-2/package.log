@@ -1,0 +1,837 @@
+[0/1] Planning build
+Building for production...
+[0/4] Write sources
+[1/4] Write swift-version-7974D3F7F03D5E95.txt
+[2/5] Copying fa.json
+[4/6] Compiling StudioCore Breakdown.swift
+[5/7] Compiling StageBench StageBench.swift
+[6/11] Compiling StageEngineTests EquipmentTests.swift
+[7/11] Compiling stageshot Shots.swift
+[7/11] Write Objects.LinkFileList
+[8/11] Linking stageshot
+[10/11] Compiling StudioCoreTests CameraMenuTests.swift
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+`- /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Tests/StudioCoreTests/OwnFilmTests.swift:62:125: note: expanded code originates here
+ 60 |                 }
+ 61 |                 // The evening sun comes in through the window.
+ 62 |                 #expect(try flat.sunlit(through: #require(flat.openings.first { !$0.isDoor })).contains { $0.contains(17) })
+    |                 `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkValue(try flat.sunlit(through: #require(flat.openings.first { !$0.isDoor })).contains { $0.contains(17) },expression: .__fromSyntaxNode("try flat.sunlit(through: #require(flat.openings.first { !$0.isDoor })).contains { $0.contains(17) }"),comments: [.__line("// The evening sun comes in through the window.")],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    +-------------------------------------------------------------------
+ 63 |                 #expect(story.isPersian == (language == .persian))
+ 64 |             }
+[10/12] Write Objects.LinkFileList
+[11/12] Linking CinemaKitPackageTests
+Build complete! (81.23s)
+[0/1] Planning build
+Test Suite 'All tests' started at 2026-12-26 08:34:55.180.
+Test Suite 'All tests' passed at 2026-12-26 08:34:55.187.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.008) seconds
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Foley and rooms" started.
+◇ Suite "Loudness" started.
+◇ Suite "Voices" started.
+◇ Suite "Recorded sounds" started.
+◇ Suite CompletenessTests started.
+◇ Suite "Mixing" started.
+◇ Suite "Score" started.
+◇ Suite WordingTests started.
+◇ Suite "Voices" started.
+◇ Suite "Renderer" started.
+◇ Suite "The equipment room" started.
+◇ Suite "Content" started.
+◇ Suite "Optics" started.
+◇ Suite "Colour" started.
+◇ Suite "Keeping something right" started.
+◇ Suite "Composition and coverage" started.
+◇ Suite ShiftTests started.
+◇ Suite "Exposure" started.
+◇ Suite PlanTests started.
+◇ Suite "Light and sun" started.
+◇ Suite "Film project" started.
+◇ Suite "Reviews" started.
+◇ Suite "Lessons that tell" started.
+◇ Suite TonguesTests started.
+◇ Suite "Scoring" started.
+◇ Suite OwnFilmTests started.
+◇ Suite "The crew makes a film" started.
+◇ Suite "Watching an answer being built" started.
+◇ Suite "Whose film is it" started.
+◇ Suite LocationTests started.
+◇ Suite "Curriculum" started.
+◇ Suite "Point of view" started.
+◇ Suite "Speech" started.
+◇ Suite "The dubbing room" started.
+◇ Suite "Camera" started.
+◇ Suite "Lamps" started.
+◇ Suite "The shooting day" started.
+◇ Suite "Performance" started.
+◇ Suite "The director's road" started.
+◇ Suite "Camera menus" started.
+◇ Suite "Changing your mind in production" started.
+◇ Suite "Lessons on the set" started.
+◇ Suite "Saving" started.
+◇ Suite FilmCallTests started.
+◇ Suite "Moments in a scene" started.
+◇ Test "Every place has a room tone, quieter than speech" started.
+◇ Test "Normalising hits the target and never clips" started.
+◇ Test "A 1 kHz tone at −23 dBFS in both channels reads −23 LUFS (EBU Tech 3341, case 1)" started.
+◇ Test "Reverberation dies away" started.
+◇ Test "Loops fill their length without a gap" started.
+◇ Test "Silence does not lower the reading" started.
+◇ Test "Every sound is audible, finite and does not clip" started.
+◇ Test "No two steps are the same, and the same step always is" started.
+◇ Test "A line fits into the time it has, and its words move with it" started.
+◇ Test "Whoever shouts is louder than whoever whispers, and both can be understood" started.
+◇ Test "A telephone takes the bottom and the top away, and neither it nor a radio changes how loud somebody is" started.
+◇ Test "Every recording the game asks for is in the folder" started.
+◇ Test "A line is recorded once, with its words in order, and nobody else has to wait for it" started.
+◇ Test "Half an orchestra is refused" started.
+◇ Test "A recorded step sounds on every ground, and a wet one splashes" started.
+◇ Test "A recorded note is played at the pitch that was asked for, and held as long as it was asked for" started.
+◇ Test "The recordings open, and the orchestra plays them at the right loudness" started.
+◇ Test "Without recordings every sound is still there" started.
+◇ Test "The game's own tune stays inside what the players can reach, and comes home" started.
+◇ Test "The dictionary holds nothing the game no longer says" started.
+◇ Test "Every blank is filled in both languages" started.
+◇ Test "No English is left standing in the Persian" started.
+◇ Test "The Persian is written with Persian letters" started.
+◇ Test "Only the music under the words counts against them" started.
+◇ Test "Music ducks under a voice and comes back" started.
+◇ Test "Every sentence in the source has a Persian one" started.
+◇ Test "Faders are in decibels" started.
+◇ Test "Settings change the music the way they say" started.
+◇ Test "The device chooses the first language" started.
+◇ Test "Persian has its own numerals" started.
+◇ Test "English fills its blanks and hides its notes" started.
+◇ Test "The same settings give the same piece; it fits its length and does not clip" started.
+◇ Test "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test "Latin words stay in one piece on a Persian line" started.
+◇ Test "A word that was forgotten is reported once, and still shown" started.
+◇ Test "Men speak lower than women, and no two actors have the same voice" started.
+◇ Test "A sentence can be put away and said later in another language" started.
+◇ Test "Every word of a line is heard, one after another, and nothing is louder than the tape takes" started.
+◇ Test "Nothing to say is no recording, and a page without a full stop is still read to its end" started.
+◇ Test "At studio quality a voice stays itself, and an s gets the air above it" started.
+◇ Test "A feeling is heard: fear is high, grief is slow and low, a whisper has no voice" started.
+◇ Test "Both voices speak as they were taught, to the last digit that can be heard" started.
+◇ Test "Text is read as people read it" started.
+◇ Test "A word that somebody leans on is higher, longer and louder than the same word without" started.
+◇ Test "A quick right answer is worth more than a slow one, and a wrong one is worth nothing" started.
+◇ Test "Clean work scores full marks, and guessing does not pass" started.
+◇ Test "Every round has one right answer among four" started.
+◇ Test "Everything on the shelves has words, and every word has something on the shelves" started.
+◇ Test "Every part and every handle has a name, in every model" started.
+◇ Test "Every model can be put together, and what comes too early says why" started.
+◇ Test "Textures hold what MetalKit reads from the same files" started.
+◇ Test "Every texture reads to its last byte, and a damaged one is an error" started.
+◇ Test "Every actor, texture and mark that data refers to exists" started.
+◇ Test "Points at the focus distance are sharp; blur grows either side" started.
+◇ Test "Depth of field widens when the iris closes and narrows on a longer lens" started.
+◇ Test "A 50 mm lens on Super 35 sees about 28 degrees across" started.
+◇ Test "A dolly zoom keeps the subject the same height" started.
+◇ Test "Tungsten is redder than daylight" started.
+◇ Test "A neutral grade changes nothing" started.
+◇ Test "Hue, saturation and value survive a round trip" started.
+◇ Test "Log and display curves undo themselves" started.
+◇ Test "The set obeys the inverse square law" started.
+◇ Test "White balance turns its own lamp neutral" started.
+◇ Test "Every second of a take counts, even when the pictures stutter or stop" started.
+◇ Test "Crossing the line changes sides, and small moves are jump cuts" started.
+◇ Test "Looking room belongs in front of the eyes" started.
+◇ Test "A smooth push scores above a shaky one" started.
+◇ Test "A light meter and the picture agree on middle grey" started.
+◇ Test "A mishap changes a set that was right, and nothing else" started.
+◇ Test "A day that runs out of something is lost" started.
+◇ Test "Everybody who says something has a voice" started.
+◇ Test "Shot sizes cover every distance without gaps" started.
+◇ Test "172.8 degrees removes 50 Hz flicker at 24 frames a second; 144 also works" started.
+◇ Test "Good judgement and good work earn three stars, and bad judgement does not pass" started.
+◇ Test "Good work that took all day is still good work, and it took all day" started.
+◇ Test "Each control moves exposure by the stops a camera team expects" started.
+◇ Test "What somebody did comes back at night" started.
+◇ Test "Every job has its day" started.
+◇ Test "A film that was made in the game comes back as days, setups and lamps" started.
+◇ Test "What is missing on the shelf is missing in the plan" started.
+◇ Test "Every scene knows who wears what, and what has to be in the room" started.
+◇ Test "Hardly any choice is free" started.
+◇ Test "Twice as far is a quarter as bright" started.
+◇ Test "Cutting keeps the edit in order, without repeats" started.
+◇ Test "The sun rises in the east, stands south at noon, and warms as it sets" started.
+◇ Test "A film is acted in one language, and in another only from the beginning" started.
+◇ Test "Exposure correction lands on target within the limits of the camera" started.
+◇ Test "A lost stretch is named by where it happened" started.
+◇ Test "Every measured quality has something to say, both ways" started.
+◇ Test "Meters print the way meters do" started.
+◇ Test "A take is worth what it held on average, and the notes talk about its worst moment" started.
+◇ Test "Early and late are told apart" started.
+◇ Test "Board notes name each demand and every extra check" started.
+◇ Test "Guessing is worth less each time" started.
+◇ Test "Help costs points but never fails finished work" started.
+◇ Test "The right answer is not always in the same place" started.
+◇ Test "Every answer that is a picture has its own" started.
+◇ Test "Nobody has to act to be read: small on a stage is large in a close-up" started.
+◇ Test "Lamps have a name in both languages, and keep the letter of the actor they stand for" started.
+◇ Test "Whatever a goal reads, it reads it in the language of the game" started.
+◇ Test "Suspense is the time between our knowing and theirs" started.
+◇ Test "An own film survives a night on the shelf" started.
+◇ Test "Stars follow the score" started.
+◇ Test "Each tap counts once and stray taps cost" started.
+◇ Test "A lens that is not in the bag is replaced by the nearest one that is" started.
+◇ Test "Being close is worth more than being far" started.
+◇ Test "The example can be filmed as it is, in both languages" started.
+◇ Test "A measured room is filmed by the light of its windows" started.
+◇ Test "The sun comes in where it can" started.
+◇ Test "Dropping a location sends its scenes to the stage" started.
+◇ Test "On the set everybody goes by the name they have in the story" started.
+◇ Test "Rewriting a line keeps the light, and moving a scene starts it again" started.
+◇ Test "Moving a mark on the floor plan moves the actor, and the lamps stay" started.
+◇ Test "A blank script can be staged at once" started.
+◇ Test "People come and go without leaving loose ends" started.
+◇ Test "Few hands take longer" started.
+◇ Test "Every story can be finished without the player, and the critics watch it" started.
+◇ Test "It starts at one setup and ends exactly at the other" started.
+◇ Test "Angles take the short way, glass moves in stops" started.
+◇ Test "A note for one line sends the scene back to rehearsal, and handing the job back takes it away" started.
+◇ Test "Trimming keeps the opening and never repeats a shot" started.
+◇ Test "Nobody’s scene is shared fairly" started.
+◇ Test "Films saved before there were rules still open" started.
+◇ Test "What the actors are given to do is noticed" started.
+◇ Test "A rule reaches the camera team, the editor and the press" started.
+◇ Test "Staying on the wrong face, coming close too early and cutting into a silence all cost" started.
+◇ Test "The company cuts a scene from the side of the one it belongs to" started.
+◇ Test "An editor who has cut the film keeps the cut when the rule or the side changes" started.
+◇ Test "Every prop stands on the floor, on its table or on the wall, at its own size" started.
+◇ Test "Walls look into the room" started.
+◇ Test "A window is a hole of the size that was measured" started.
+◇ Test "A lamp stands on the table it was put on" started.
+◇ Test "Nothing can be put where it does not fit" started.
+◇ Test "Every lesson says why and how" started.
+◇ Test "Every set that is built can be drawn" started.
+◇ Test "Boards start unsolved and their answers satisfy every rule" started.
+◇ Test "Sliders start wrong and the known answer meets every reading" started.
+◇ Test "Every role can be learned, and every lesson belongs to one" started.
+◇ Test "Questions have exactly one right answer, and say why" started.
+◇ Test "Standing beside somebody’s eyes is seeing with them" started.
+◇ Test "Our own gear counts as soon as a corner of it is in the picture" started.
+◇ Test "Mouth shapes stay inside the line and in order" started.
+◇ Test "Whoever is in the picture cannot be off screen, and nobody at all is" started.
+◇ Test "Longer lines take longer" started.
+◇ Test "Every round can be asked, in both languages, and is drawn alike for the same seed" started.
+◇ Test "Another line is not this line" started.
+◇ Test "A good ear needs no third time" started.
+◇ Test "Whoever leans on the right word is heard, and whoever leans on another one is not" started.
+◇ Test "Whoever keeps the time fits the lips, and whoever hurries does not" started.
+◇ Test "Takes survive being saved" started.
+◇ Test "A feeling is told from a plain take, and from another feeling" started.
+◇ Test "A line from the microphone gets lips" started.
+◇ Test "Aiming puts the target in the middle of the frame" started.
+◇ Test "A take plays back what was recorded" started.
+◇ Test "Panning past south takes the short way round" started.
+◇ Test "Every fixture gives light, and dimming takes it away" started.
+◇ Test "A scene that was directed line by line survives being saved" started.
+◇ Test "A reading changes the words, the silences and the voice, and nothing else" started.
+◇ Test "Diffusion costs light and makes the source bigger" started.
+◇ Test "Lines follow each other, and recorded lines keep their length" started.
+◇ Test "More than two notes at once is worse than two" started.
+◇ Test "Walking gets there and stops" started.
+◇ Test "The sky goes, and the wide shot goes with it" started.
+◇ Test "Some are best the first time, and some have to find it" started.
+◇ Test "Filming what they brought is not enough" started.
+◇ Test "A note after a print leaves that print behind" started.
+◇ Test "The actors arrive with something that is not the scene" started.
+◇ Test "Turning in costs less than turning round" started.
+◇ Test "Stopping for a fault is praised, and stopping for nothing is not" started.
+◇ Test "A day without a print is a day without a film" started.
+◇ Test "Printing everything without looking costs you" started.
+◇ Test "A good day ends well, whatever goes wrong" started.
+◇ Test "The next lesson follows the job you are learning" started.
+◇ Test "What was learned for one job counts for the other" started.
+◇ Test "Every stop on it exists, comes once, and all of the director's own lessons are there" started.
+◇ Test "Every task can be done with the lines this camera has, and is not done already" started.
+◇ Test "A day has five tasks, and clean work counts" started.
+◇ Test "The stop is one decision for the whole scene" started.
+◇ Test "Everything has its price on the card" started.
+◇ Test "A new take of an angle replaces the player's old one and keeps its cuts" started.
+◇ Test "Fifty hertz stand still at 172.8 degrees" started.
+◇ Test "New blocking throws away everything that was shot" started.
+◇ Test "The camera gives way where it has to, and says so" started.
+◇ Test "Trimming keeps the picture that was on screen, and the edit stays inside" started.
+◇ Test "A damaged file is set aside, not lost" started.
+◇ Test "The poster frame stays inside the picture" started.
+◇ Test "Progress keeps the best score and counts attempts" started.
+◇ Test "A role is earned only when all its lessons are passed" started.
+◇ Test "Jobs can be taken and handed back" started.
+◇ Test "Every stage lesson starts unsolved and its reference solution wins" started.
+◇ Test "Wise answers fill the house, and careless ones empty it" started.
+◇ Test "An old film without a telephone still opens" started.
+◇ Test "Every call is a decision: three answers, one of them wise, and the wise one seldom free" started.
+◇ Test "The telephone rings once for every job the player finishes, and for no other" started.
+◇ Test "The next day is in a job the player knows, until every day has been good" started.
+◇ Test case passing 1 argument set → "office" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument set → "living" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument set → "alley" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument set → "desert" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument set → "stage" to "Every place has a room tone, quieter than speech" started.
+◇ Test "Words land on whoever did not say them" started.
+◇ Test "A silence is a gap that somebody could fill" started.
+◇ Test case passing 1 argument name → "clap" to "Every sound is audible, finite and does not clip" started.
+◇ Test case passing 1 argument name → "cut" to "Every sound is audible, finite and does not clip" started.
+◇ Test case passing 1 argument name → "gust" to "Every sound is audible, finite and does not clip" started.
+◇ Test case passing 1 argument name → "breath" to "Every sound is audible, finite and does not clip" started.
+◇ Test case passing 1 argument surface → .wood to "No two steps are the same, and the same step always is" started.
+◇ Test case passing 1 argument name → "track" to "Every sound is audible, finite and does not clip" started.
+◇ Test case passing 1 argument text → "Leave the light on. I will be back before it rains." to "A line fits into the time it has, and its words move with it" started.
+◇ Test case passing 1 argument name → "step" to "Every sound is audible, finite and does not clip" started.
+◇ Test case passing 1 argument surface → .concrete to "No two steps are the same, and the same step always is" started.
+◇ Test case passing 1 argument name → "thump" to "Every sound is audible, finite and does not clip" started.
+◇ Test case passing 1 argument surface → .wet to "No two steps are the same, and the same step always is" started.
+◇ Test case passing 1 argument text → "چراغ را روشن بگذار. قبل از باران برمی‌گردم." to "A line fits into the time it has, and its words move with it" started.
+◇ Test case passing 1 argument surface → .sand to "No two steps are the same, and the same step always is" started.
+◇ Test case passing 1 argument line → .room to "A telephone takes the bottom and the top away, and neither it nor a radio changes how loud somebody is" started.
+◇ Test case passing 1 argument line → .telephone to "A telephone takes the bottom and the top away, and neither it nor a radio changes how loud somebody is" started.
+◇ Test case passing 1 argument line → .radio to "A telephone takes the bottom and the top away, and neither it nor a radio changes how loud somebody is" started.
+◇ Test case passing 1 argument line → .loudhailer to "A telephone takes the bottom and the top away, and neither it nor a radio changes how loud somebody is" started.
+◇ Test case passing 1 argument surface → .wood to "A recorded step sounds on every ground, and a wet one splashes" started.
+◇ Test case passing 1 argument surface → .concrete to "A recorded step sounds on every ground, and a wet one splashes" started.
+◇ Test case passing 1 argument surface → .wet to "A recorded step sounds on every ground, and a wet one splashes" started.
+◇ Test case passing 1 argument surface → .sand to "A recorded step sounds on every ground, and a wet one splashes" started.
+◇ Test case passing 1 argument asked → 57.0 to "A recorded note is played at the pitch that was asked for, and held as long as it was asked for" started.
+◇ Test case passing 1 argument asked → 69.0 to "A recorded note is played at the pitch that was asked for, and held as long as it was asked for" started.
+◇ Test case passing 1 argument asked → 74.0 to "A recorded note is played at the pitch that was asked for, and held as long as it was asked for" started.
+◇ Test case passing 2 arguments text → "با ۲۴ فریم در ثانیه", wanted → "b ˈi s t <sp> ˈo <sp> tʃ ˈɑ r <sp> f e r ˈe j m" to "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test case passing 2 arguments text → "گفر و گفرهای دیگر", wanted → "ɡ a f ˈe r" to "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test case passing 2 arguments text → "دیافراگم ۲٫۸", wanted → "d ˈo <sp> m o m a j j ˈe z <sp> h ˈa ʃ t" to "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test case passing 2 arguments text → "این فریم‌ها", wanted → "f e r e j m h ˈɑ" to "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test case passing 2 arguments text → "صدای تو", wanted → "s e d ˈɑ j ˌe <sp> t ˈo" to "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test case passing 2 arguments text → "ساعت ۵:۳۰", wanted → "p ˈa n dʒ <sp> ˈo <sp> s ˈi <sp> d a q i q ˈe" to "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test case passing 2 arguments text → "نام او Mara است", wanted → "m ɑ r ˈe" to "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test case passing 1 argument language → "en" to "Men speak lower than women, and no two actors have the same voice" started.
+◇ Test case passing 1 argument language → "fa" to "Men speak lower than women, and no two actors have the same voice" started.
+◇ Test case passing 1 argument language → "en" to "Every word of a line is heard, one after another, and nothing is louder than the tape takes" started.
+◇ Test case passing 1 argument language → "fa" to "Every word of a line is heard, one after another, and nothing is louder than the tape takes" started.
+◇ Test case passing 1 argument language → "en" to "A feeling is heard: fear is high, grief is slow and low, a whisper has no voice" started.
+◇ Test case passing 1 argument language → "fa" to "A feeling is heard: fear is high, grief is slow and low, a whisper has no voice" started.
+◇ Test case passing 1 argument language → "fa" to "Both voices speak as they were taught, to the last digit that can be heard" started.
+◇ Test case passing 1 argument language → "en" to "Both voices speak as they were taught, to the last digit that can be heard" started.
+◇ Test case passing 3 arguments text → "I read it yesterday. Read it to me.", first → "ɹ ˈɛ d", second → "ɹ ˈiː d" to "Text is read as people read it" started.
+◇ Test case passing 3 arguments text → "24 frames", first → "t w ˈɛ n t i <sp> f ˈoːɹ <sp> f ɹ ˈeɪ m z", second → "<eos>" to "Text is read as people read it" started.
+◇ Test case passing 1 argument game → .truck to "Every round has one right answer among four" started.
+◇ Test case passing 3 arguments text → "INT. KITCHEN", first → "ɪ n t ˈiə ɹ ɪ ɚ", second → "k ˈɪ tʃ ə n" to "Text is read as people read it" started.
+◇ Test case passing 1 argument game → .missing to "Every round has one right answer among four" started.
+◇ Test case passing 1 argument game → .name to "Every round has one right answer among four" started.
+◇ Test case passing 3 arguments text → "f/2.8", first → "ˈɛ f <sp> t ˈuː <sp> p ˈɔɪ n t <sp> ˈeɪ t", second → "<bos>" to "Text is read as people read it" started.
+◇ Test case passing 3 arguments text → "10 000 K", first → "t ˈɛ n <sp> θ ˈaʊ z ə n d <sp> k ˈɛ l v ɪ n", second → "<eos>" to "Text is read as people read it" started.
+◇ Test case passing 3 arguments text → "a ratio of 5:1", first → "f ˈaɪ v <sp> t ə <sp> w", second → "<eos>" to "Text is read as people read it" started.
+◇ Test case passing 3 arguments text → "−23 LUFS", first → "m ˈaɪ n ə s", second → "ˈɛ s" to "Text is read as people read it" started.
+◇ Test case passing 1 argument x → 0.001 to "Log and display curves undo themselves" started.
+◇ Test case passing 1 argument x → 0.02 to "Log and display curves undo themselves" started.
+◇ Test case passing 1 argument x → 0.18 to "Log and display curves undo themselves" started.
+◇ Test case passing 1 argument x → 1.0 to "Log and display curves undo themselves" started.
+◇ Test case passing 1 argument x → 8.0 to "Log and display curves undo themselves" started.
+◇ Test case passing 1 argument kelvin → 2700.0 to "White balance turns its own lamp neutral" started.
+◇ Test case passing 1 argument kelvin → 3200.0 to "White balance turns its own lamp neutral" started.
+◇ Test case passing 1 argument kelvin → 4300.0 to "White balance turns its own lamp neutral" started.
+◇ Test case passing 1 argument kelvin → 5600.0 to "White balance turns its own lamp neutral" started.
+◇ Test case passing 1 argument kelvin → 6500.0 to "White balance turns its own lamp neutral" started.
+◇ Test case passing 1 argument language → .english to "Everybody who says something has a voice" started.
+◇ Test case passing 1 argument language → .persian to "Everybody who says something has a voice" started.
+◇ Test case passing 1 argument off → -6.0 to "Exposure correction lands on target within the limits of the camera" started.
+◇ Test case passing 1 argument off → -3.0 to "Exposure correction lands on target within the limits of the camera" started.
+◇ Test case passing 1 argument off → -1.0 to "Exposure correction lands on target within the limits of the camera" started.
+◇ Test case passing 1 argument off → 0.05 to "Exposure correction lands on target within the limits of the camera" started.
+◇ Test case passing 1 argument off → 1.0 to "Exposure correction lands on target within the limits of the camera" started.
+◇ Test case passing 1 argument off → 2.5 to "Exposure correction lands on target within the limits of the camera" started.
+◇ Test case passing 1 argument control → .focus([]) to "A lost stretch is named by where it happened" started.
+◇ Test case passing 1 argument off → 5.0 to "Exposure correction lands on target within the limits of the camera" started.
+◇ Test case passing 1 argument off → 8.0 to "Exposure correction lands on target within the limits of the camera" started.
+◇ Test case passing 3 arguments value → -23.4, unit → "LUFS", expected → "-23 LUFS" to "Meters print the way meters do" started.
+◇ Test case passing 3 arguments value → 4.25, unit → "dB", expected → "4.2 dB" to "Meters print the way meters do" started.
+◇ Test case passing 3 arguments value → 0.5, unit → "", expected → "50%" to "Meters print the way meters do" started.
+◇ Test case passing 3 arguments value → 38.0, unit → "%", expected → "38%" to "Meters print the way meters do" started.
+◇ Test case passing 3 arguments value → 6.0, unit → "°", expected → "6°" to "Meters print the way meters do" started.
+◇ Test case passing 2 arguments tries → [1, 1], expected → 100 to "Guessing is worth less each time" started.
+◇ Test case passing 1 argument control → .pan("a", x: 0.5) to "A lost stretch is named by where it happened" started.
+◇ Test case passing 2 arguments tries → [2, 2], expected → 50 to "Guessing is worth less each time" started.
+◇ Test case passing 1 argument control → .boom to "A lost stretch is named by where it happened" started.
+◇ Test case passing 3 arguments score → 100, helps → 0, expected → 100 to "Help costs points but never fails finished work" started.
+◇ Test case passing 2 arguments tries → [1, 3], expected → 60 to "Guessing is worth less each time" started.
+◇ Test case passing 2 arguments tries → [4], expected → 0 to "Guessing is worth less each time" started.
+◇ Test case passing 3 arguments score → 100, helps → 2, expected → 84 to "Help costs points but never fails finished work" started.
+◇ Test case passing 2 arguments tries → [], expected → 0 to "Guessing is worth less each time" started.
+◇ Test case passing 3 arguments score → 64, helps → 3, expected → 60 to "Help costs points but never fails finished work" started.
+◇ Test case passing 3 arguments score → 59, helps → 1, expected → 51 to "Help costs points but never fails finished work" started.
+◇ Test case passing 3 arguments score → 4, helps → 1, expected → 0 to "Help costs points but never fails finished work" started.
+◇ Test case passing 3 arguments score → 90, helps → -2, expected → 90 to "Help costs points but never fails finished work" started.
+◇ Test case passing 1 argument control → .dolly("a") to "A lost stretch is named by where it happened" started.
+◇ Test case passing 1 argument id → "reel" to "Every story can be finished without the player, and the critics watch it" started.
+◇ Test case passing 1 argument scene → "reel1" to "What the actors are given to do is noticed" started.
+◇ Test case passing 1 argument scene → "reel2" to "What the actors are given to do is noticed" started.
+◇ Test case passing 1 argument scene → "inventory1" to "What the actors are given to do is noticed" started.
+◇ Test case passing 1 argument scene → "salt1" to "What the actors are given to do is noticed" started.
+◇ Test case passing 1 argument scene → "salt2" to "What the actors are given to do is noticed" started.
+◇ Test case passing 1 argument scene → "notes1" to "What the actors are given to do is noticed" started.
+◇ Test case passing 1 argument scene → "chair1" to "What the actors are given to do is noticed" started.
+◇ Test case passing 1 argument eyes → "a" to "The company cuts a scene from the side of the one it belongs to" started.
+◇ Test case passing 1 argument scene → "chair2" to "What the actors are given to do is noticed" started.
+◇ Test case passing 1 argument eyes → "b" to "The company cuts a scene from the side of the one it belongs to" started.
+◇ Test case passing 1 argument id → "dp.exposure" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "dp.nd" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "dp.shutter" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "dp.sensitivity" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "dp.balance" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "dp.perspective" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "dp.shallow" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "dp.deep" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "dp.anamorphic" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "dp.contrast" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "op.closeup" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "op.leadroom" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "op.low" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "op.high" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "op.dutch" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument place → Location(key: "0D428C38-E3F0-4BBB-AE19-C14D32A727C0", name: "A flat", isOutside: false, width: 4.2, height: 2.7, depth: 3.6, ground: StageModel.Location.Ground.parquet, surface: StageModel.Location.Surface.paint, paint: SIMD3<Double>(1.0, 1.0, 1.0), walls: Set([StageModel.Location.Wall.right, StageModel.Location.Wall.back, StageModel.Location.Wall.front, StageModel.Location.Wall.left]), opensUp: false, openings: [StageModel.Location.Opening(id: "DCF04C6D-DC35-4820-A0E1-71FFFD1D4120", isDoor: false, wall: StageModel.Location.Wall.left, offset: 0.0, width: 1.6, height: 1.4, sill: 0.9, cover: StageModel.Location.Cover.bare), StageModel.Location.Opening(id: "7592C483-0D55-4B8E-B28F-6C6775BE97A6", isDoor: true, wall: StageModel.Location.Wall.right, offset: 0.9, width: 0.9, height: 2.05, sill: 0.0, cover: StageModel.Location.Cover.bare)], pieces: [StageModel.Location.Piece(id: "C91D1FE5-1657-488D-A9E1-87633733ED96", prop: "sofa", x: 0.0, z: -1.3, turn: 0.0), StageModel.Location.Piece(id: "98FEC152-BC1D-413B-A039-FE96721F9B30", prop: "coffeeTable", x: 0.0, z: -0.2, turn: 0.0)], marks: [StageModel.Mark(id: "centre", label: "Centre of the room", position: SIMD3<Float>(0.5, 0.0, 0.8), facing: 3.1415925, posture: StageModel.Mark.Posture.stand), StageModel.Mark(id: "sofa", label: "In front of the sofa", position: SIMD3<Float>(-0.6, 0.0, -0.75), facing: 0.0, posture: StageModel.Mark.Posture.stand), StageModel.Mark(id: "window", label: "At the window", position: SIMD3<Float>(-1.55, 0.0, 0.1), facing: 1.2, posture: StageModel.Mark.Posture.stand), StageModel.Mark(id: "door", label: "At the door", position: SIMD3<Float>(1.55, 0.0, -0.9), facing: -1.2, posture: StageModel.Mark.Posture.stand)], view: StageModel.Location.View.street, facing: 0.0, latitude: 35.7, day: 100, amperes: 16.0) to "Every set that is built can be drawn" started.
+◇ Test case passing 1 argument id → "op.over" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "op.line" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "op.thirty" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "op.space" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "op.symmetry" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "op.pan" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "op.zolly" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "fp.measure" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "fp.rack" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "fp.walk" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "ac.slate" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "ac.clap" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "dit.backup" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "dit.clip" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "gf.pattern" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument place → Location(key: "420DE114-C435-43ED-B809-416DA10E2F6F", name: "A yard", isOutside: true, width: 10.0, height: 5.0, depth: 10.0, ground: StageModel.Location.Ground.asphalt, surface: StageModel.Location.Surface.brick, paint: SIMD3<Double>(1.0, 1.0, 1.0), walls: Set([StageModel.Location.Wall.back]), opensUp: true, openings: [StageModel.Location.Opening(id: "7229390F-442D-4AB6-9AE1-F48A0E4E0F0A", isDoor: false, wall: StageModel.Location.Wall.back, offset: -2.0, width: 1.6, height: 1.4, sill: 0.9, cover: StageModel.Location.Cover.bare), StageModel.Location.Opening(id: "F8C87AF0-B61A-4719-8FD9-7DF117A173BA", isDoor: true, wall: StageModel.Location.Wall.back, offset: 1.5, width: 0.9, height: 2.05, sill: 0.0, cover: StageModel.Location.Cover.bare)], pieces: [StageModel.Location.Piece(id: "D1DAD79D-E3CD-4D8F-94AA-9574165CDD3A", prop: "crate", x: -3.6, z: -4.4, turn: 0.0)], marks: [StageModel.Mark(id: "centre", label: "In the middle", position: SIMD3<Float>(0.6, 0.0, 0.0), facing: 3.1415925, posture: StageModel.Mark.Posture.stand), StageModel.Mark(id: "wall", label: "At the wall", position: SIMD3<Float>(-0.6, 0.0, -4.2), facing: 0.0, posture: StageModel.Mark.Posture.stand), StageModel.Mark(id: "door", label: "At the door", position: SIMD3<Float>(1.5, 0.0, -4.1), facing: 0.0, posture: StageModel.Mark.Posture.stand), StageModel.Mark(id: "far", label: "Far away", position: SIMD3<Float>(-3.5, 0.0, 3.5), facing: 2.2, posture: StageModel.Mark.Posture.stand)], view: StageModel.Location.View.nothing, facing: 0.0, latitude: 35.7, day: 100, amperes: 0.0) to "Every set that is built can be drawn" started.
+◇ Test case passing 1 argument id → "gf.soft" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "gf.three" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "gf.square" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "gf.motivated" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "gf.window" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "gf.night" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "gr.negative" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "gr.bounce" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "gr.silk" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "gr.dolly" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "pd.palette" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "sd.evidence" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "co.separate" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "mu.shine" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "co.days" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "st.fall" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "fx.rain" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "fx.cue" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "vx.key" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "vx.match" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "ed.cut" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "ed.shape" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "cl.balance" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "cl.look" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "mk.trailer" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "mk.release" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "di.block" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "di.verb" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument game → .ear to "Every round can be asked, in both languages, and is drawn alike for the same seed" started.
+◇ Test case passing 1 argument id → "di.coverage" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument game → .word to "Every round can be asked, in both languages, and is drawn alike for the same seed" started.
+◇ Test case passing 1 argument id → "sc.continuity" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument game → .lean to "Every round can be asked, in both languages, and is drawn alike for the same seed" started.
+◇ Test case passing 1 argument id → "ca.read" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument game → .play to "Every round can be asked, in both languages, and is drawn alike for the same seed" started.
+◇ Test case passing 1 argument id → "ac.listen" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument game → .dub to "Every round can be asked, in both languages, and is drawn alike for the same seed" started.
+◇ Test case passing 1 argument id → "ac.mark" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "wr.beats" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "wr.subtext" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "pr.budget" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "ad.day" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "ad.call" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "lo.golden" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "lo.scout" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "so.boom" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument place → Location(key: "88CEB029-1486-413D-9C4E-D671132AD0E6", name: "Everything", isOutside: false, width: 20.0, height: 6.0, depth: 20.0, ground: StageModel.Location.Ground.parquet, surface: StageModel.Location.Surface.paint, paint: SIMD3<Double>(1.0, 1.0, 1.0), walls: Set([StageModel.Location.Wall.left, StageModel.Location.Wall.right, StageModel.Location.Wall.back, StageModel.Location.Wall.front]), opensUp: true, openings: [StageModel.Location.Opening(id: "D8A63D38-51CE-4FDC-92E9-66B0AEA7B5D9", isDoor: false, wall: StageModel.Location.Wall.back, offset: -4.0, width: 1.6, height: 1.4, sill: 0.9, cover: StageModel.Location.Cover.curtains), StageModel.Location.Opening(id: "99F5599C-8DD6-45A0-92DA-2CB36AAB33AC", isDoor: false, wall: StageModel.Location.Wall.back, offset: 4.0, width: 3.0, height: 1.4, sill: 0.9, cover: StageModel.Location.Cover.blinds), StageModel.Location.Opening(id: "18F3A526-139D-42BD-8B85-A99D4E64444B", isDoor: true, wall: StageModel.Location.Wall.front, offset: 0.0, width: 0.9, height: 2.05, sill: 0.0, cover: StageModel.Location.Cover.bare)], pieces: [StageModel.Location.Piece(id: "sofa", prop: "sofa", x: -8.7, z: -8.7, turn: 0.0), StageModel.Location.Piece(id: "leatherSofa", prop: "leatherSofa", x: -5.7999997, z: -8.7, turn: 1.0), StageModel.Location.Piece(id: "armchair", prop: "armchair", x: -2.8999996, z: -8.7, turn: 2.0), StageModel.Location.Piece(id: "loungeChair", prop: "loungeChair", x: 9.536743e-07, z: -8.7, turn: 3.0), StageModel.Location.Piece(id: "officeChair", prop: "officeChair", x: 2.9000006, z: -8.7, turn: 4.0), StageModel.Location.Piece(id: "chair", prop: "chair", x: 5.8, z: -8.7, turn: 5.0), StageModel.Location.Piece(id: "coffeeTable", prop: "coffeeTable", x: 8.700002, z: -8.7, turn: 6.0), StageModel.Location.Piece(id: "table", prop: "table", x: -8.7, z: -5.7999997, turn: 7.0), StageModel.Location.Piece(id: "desk", prop: "desk", x: -5.7999997, z: -5.7999997, turn: 8.0), StageModel.Location.Piece(id: "sideTable", prop: "sideTable", x: -2.8999996, z: -5.7999997, turn: 9.0), StageModel.Location.Piece(id: "tallTable", prop: "tallTable", x: 9.536743e-07, z: -5.7999997, turn: 10.0), StageModel.Location.Piece(id: "cabinet", prop: "cabinet", x: 2.9000006, z: -5.7999997, turn: 11.0), StageModel.Location.Piece(id: "bookshelf", prop: "bookshelf", x: 5.8, z: -5.7999997, turn: 12.0), StageModel.Location.Piece(id: "drawers", prop: "drawers", x: 8.700002, z: -5.7999997, turn: 13.0), StageModel.Location.Piece(id: "box", prop: "box", x: -8.7, z: -2.8999996, turn: 14.0), StageModel.Location.Piece(id: "suitcases", prop: "suitcases", x: -5.7999997, z: -2.8999996, turn: 15.0), StageModel.Location.Piece(id: "lamp", prop: "lamp", x: -2.8999996, z: -2.8999996, turn: 16.0), StageModel.Location.Piece(id: "pendant", prop: "pendant", x: 9.536743e-07, z: -2.8999996, turn: 17.0), StageModel.Location.Piece(id: "wallLamp", prop: "wallLamp", x: 2.9000006, z: -2.8999996, turn: 18.0), StageModel.Location.Piece(id: "fire", prop: "fire", x: 5.8, z: -2.8999996, turn: 19.0), StageModel.Location.Piece(id: "clock", prop: "clock", x: 8.700002, z: -2.8999996, turn: 20.0), StageModel.Location.Piece(id: "television", prop: "television", x: -8.7, z: 9.536743e-07, turn: 21.0), StageModel.Location.Piece(id: "teaSet", prop: "teaSet", x: -5.7999997, z: 9.536743e-07, turn: 22.0), StageModel.Location.Piece(id: "vase", prop: "vase", x: -2.8999996, z: 9.536743e-07, turn: 23.0), StageModel.Location.Piece(id: "bottles", prop: "bottles", x: 9.536743e-07, z: 9.536743e-07, turn: 24.0), StageModel.Location.Piece(id: "radio", prop: "radio", x: 2.9000006, z: 9.536743e-07, turn: 25.0), StageModel.Location.Piece(id: "projector", prop: "projector", x: 5.8, z: 9.536743e-07, turn: 26.0), StageModel.Location.Piece(id: "bust", prop: "bust", x: 8.700002, z: 9.536743e-07, turn: 27.0), StageModel.Location.Piece(id: "plant", prop: "plant", x: -8.7, z: 2.9000006, turn: 28.0), StageModel.Location.Piece(id: "smallPlant", prop: "smallPlant", x: -5.7999997, z: 2.9000006, turn: 29.0), StageModel.Location.Piece(id: "rug", prop: "rug", x: -2.8999996, z: 2.9000006, turn: 30.0), StageModel.Location.Piece(id: "mirror", prop: "mirror", x: 9.536743e-07, z: 2.9000006, turn: 31.0), StageModel.Location.Piece(id: "picture", prop: "picture", x: 2.9000006, z: 2.9000006, turn: 32.0), StageModel.Location.Piece(id: "portrait", prop: "portrait", x: 5.8, z: 2.9000006, turn: 33.0), StageModel.Location.Piece(id: "car", prop: "car", x: 8.700002, z: 2.9000006, turn: 34.0), StageModel.Location.Piece(id: "bins", prop: "bins", x: -8.7, z: 5.8, turn: 35.0), StageModel.Location.Piece(id: "rubbish", prop: "rubbish", x: -5.7999997, z: 5.8, turn: 36.0), StageModel.Location.Piece(id: "crate", prop: "crate", x: -2.8999996, z: 5.8, turn: 37.0), StageModel.Location.Piece(id: "barrel", prop: "barrel", x: 9.536743e-07, z: 5.8, turn: 38.0), StageModel.Location.Piece(id: "ladder", prop: "ladder", x: 2.9000006, z: 5.8, turn: 39.0), StageModel.Location.Piece(id: "rock", prop: "rock", x: 5.8, z: 5.8, turn: 40.0), StageModel.Location.Piece(id: "smallRock", prop: "smallRock", x: 8.700002, z: 5.8, turn: 41.0), StageModel.Location.Piece(id: "tree", prop: "tree", x: -8.7, z: 8.700002, turn: 42.0), StageModel.Location.Piece(id: "bush", prop: "bush", x: -5.7999997, z: 8.700002, turn: 43.0), StageModel.Location.Piece(id: "trunk", prop: "trunk", x: -2.8999996, z: 8.700002, turn: 44.0)], marks: [StageModel.Mark(id: "centre", label: "Centre of the room", position: SIMD3<Float>(0.5, 0.0, 0.8), facing: 3.1415925, posture: StageModel.Mark.Posture.stand), StageModel.Mark(id: "sofa", label: "In front of the sofa", position: SIMD3<Float>(-0.6, 0.0, -0.75), facing: 0.0, posture: StageModel.Mark.Posture.stand), StageModel.Mark(id: "window", label: "At the window", position: SIMD3<Float>(-1.55, 0.0, 0.1), facing: 1.2, posture: StageModel.Mark.Posture.stand), StageModel.Mark(id: "door", label: "At the door", position: SIMD3<Float>(1.55, 0.0, -0.9), facing: -1.2, posture: StageModel.Mark.Posture.stand)], view: StageModel.Location.View.street, facing: 0.0, latitude: 35.7, day: 100, amperes: 16.0) to "Every set that is built can be drawn" started.
+◇ Test case passing 1 argument id → "so.level" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "sd.mix" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "fo.steps" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "cm.score" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "id.sort" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "id.second" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "id.keep" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "id.pitch" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "wr.choice" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument language → .english to "Whoever keeps the time fits the lips, and whoever hurries does not" started.
+◇ Test case passing 1 argument id → "wr.secret" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "wr.last" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument language → .english to "Whoever leans on the right word is heard, and whoever leans on another one is not" started.
+◇ Test case passing 1 argument language → .persian to "Whoever keeps the time fits the lips, and whoever hurries does not" started.
+◇ Test case passing 1 argument id → "wr.shape" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument language → .persian to "Whoever leans on the right word is heard, and whoever leans on another one is not" started.
+◇ Test case passing 1 argument id → "wr.rule" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "di.eyes" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "di.unseen" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "di.genre" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "di.rhyme" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "di.plan" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "di.brief" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument language → .english to "A feeling is told from a plain take, and from another feeling" started.
+◇ Test case passing 1 argument id → "di.lamp" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument language → .persian to "A feeling is told from a plain take, and from another feeling" started.
+◇ Test case passing 1 argument id → "op.why" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "op.moment" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "ca.against" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "ac.small" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "ed.join" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "ed.leave" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "ed.hold" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "ed.notes" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "sd.unseen" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "cm.against" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "cl.eyes" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "ar.caption" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "ar.photos" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "ar.use" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "pocket" to "Every fixture gives light, and dimming takes it away" started.
+◇ Test case passing 1 argument id → "pr.lose" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "fresnel650" to "Every fixture gives light, and dimming takes it away" started.
+◇ Test case passing 1 argument id → "lo.better" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "fresnel2k" to "Every fixture gives light, and dimming takes it away" started.
+◇ Test case passing 1 argument id → "mk.let" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "daylight1200" to "Every fixture gives light, and dimming takes it away" started.
+◇ Test case passing 1 argument id → "daylight4k" to "Every fixture gives light, and dimming takes it away" started.
+◇ Test case passing 1 argument id → "di.day.turn" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "panel" to "Every fixture gives light, and dimming takes it away" started.
+◇ Test case passing 1 argument id → "di.day.subtext" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "softbox" to "Every fixture gives light, and dimming takes it away" started.
+◇ Test case passing 1 argument id → "di.day.tone" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "book" to "Every fixture gives light, and dimming takes it away" started.
+◇ Test case passing 1 argument id → "tube" to "Every fixture gives light, and dimming takes it away" started.
+◇ Test case passing 1 argument id → "di.day.withheld" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "lantern" to "Every fixture gives light, and dimming takes it away" started.
+◇ Test case passing 1 argument id → "di.day.sun" to "Every lesson says why and how" started.
+◇ Test case passing 1 argument id → "di.day.turn" to "Filming what they brought is not enough" started.
+◇ Test case passing 1 argument id → "di.day.subtext" to "Filming what they brought is not enough" started.
+◇ Test case passing 1 argument id → "di.day.tone" to "Filming what they brought is not enough" started.
+◇ Test case passing 1 argument id → "di.day.withheld" to "Filming what they brought is not enough" started.
+◇ Test case passing 1 argument id → "di.day.sun" to "Filming what they brought is not enough" started.
+◇ Test case passing 1 argument id → "di.day.turn" to "The actors arrive with something that is not the scene" started.
+◇ Test case passing 1 argument id → "di.day.subtext" to "The actors arrive with something that is not the scene" started.
+◇ Test case passing 1 argument id → "di.day.tone" to "The actors arrive with something that is not the scene" started.
+◇ Test case passing 1 argument id → "di.day.withheld" to "The actors arrive with something that is not the scene" started.
+◇ Test case passing 1 argument id → "di.day.sun" to "The actors arrive with something that is not the scene" started.
+◇ Test case passing 1 argument id → "di.day.turn" to "A day without a print is a day without a film" started.
+◇ Test case passing 1 argument id → "di.day.subtext" to "A day without a print is a day without a film" started.
+◇ Test case passing 1 argument id → "di.day.tone" to "A day without a print is a day without a film" started.
+◇ Test case passing 1 argument id → "di.day.withheld" to "A day without a print is a day without a film" started.
+◇ Test case passing 1 argument id → "di.day.sun" to "A day without a print is a day without a film" started.
+◇ Test case passing 1 argument id → "di.day.turn" to "A good day ends well, whatever goes wrong" started.
+◇ Test case passing 1 argument id → "di.day.subtext" to "A good day ends well, whatever goes wrong" started.
+◇ Test case passing 1 argument id → "di.day.tone" to "A good day ends well, whatever goes wrong" started.
+◇ Test case passing 1 argument id → "di.day.withheld" to "A good day ends well, whatever goes wrong" started.
+◇ Test case passing 1 argument id → "di.day.sun" to "A good day ends well, whatever goes wrong" started.
+◇ Test case passing 1 argument menu → CameraMenu(id: "s35", layout: StudioCore.CameraMenu.Layout.tiles, pages: [StudioCore.CameraMenu.Page(id: "main", name: "Home", settings: [StudioCore.CameraMenu.Setting.rate, StudioCore.CameraMenu.Setting.shutter, StudioCore.CameraMenu.Setting.index, StudioCore.CameraMenu.Setting.balance, StudioCore.CameraMenu.Setting.size, StudioCore.CameraMenu.Setting.codec, StudioCore.CameraMenu.Setting.look, StudioCore.CameraMenu.Setting.view, StudioCore.CameraMenu.Setting.clock]), StudioCore.CameraMenu.Page(id: "more", name: "Menu", settings: [StudioCore.CameraMenu.Setting.project, StudioCore.CameraMenu.Setting.burn, StudioCore.CameraMenu.Setting.zebra, StudioCore.CameraMenu.Setting.squeeze, StudioCore.CameraMenu.Setting.lines, StudioCore.CameraMenu.Setting.input, StudioCore.CameraMenu.Setting.phantom, StudioCore.CameraMenu.Setting.format])], sizes: [(name: "4.6K 3:2", width: 4608, height: 3164, most: 75.0), (name: "4K 16:9", width: 4096, height: 2304, most: 120.0), (name: "2K 16:9", width: 2048, height: 1152, most: 200.0)], rates: [24.0, 25.0, 30.0, 48.0, 50.0, 60.0, 75.0, 96.0, 100.0, 120.0, 200.0], bases: [800.0, 3200.0], indices: [200.0, 400.0, 800.0, 1600.0, 3200.0, 6400.0], card: 1000.0) to "Every task can be done with the lines this camera has, and is not done already" started.
+◇ Test case passing 1 argument menu → CameraMenu(id: "lf", layout: StudioCore.CameraMenu.Layout.tabs, pages: [StudioCore.CameraMenu.Page(id: "sensor", name: "Sensor", settings: [StudioCore.CameraMenu.Setting.size, StudioCore.CameraMenu.Setting.rate, StudioCore.CameraMenu.Setting.shutter, StudioCore.CameraMenu.Setting.index, StudioCore.CameraMenu.Setting.balance]), StudioCore.CameraMenu.Page(id: "record", name: "Recording", settings: [StudioCore.CameraMenu.Setting.project, StudioCore.CameraMenu.Setting.codec, StudioCore.CameraMenu.Setting.burn, StudioCore.CameraMenu.Setting.clock, StudioCore.CameraMenu.Setting.format]), StudioCore.CameraMenu.Page(id: "monitor", name: "Monitor", settings: [StudioCore.CameraMenu.Setting.look, StudioCore.CameraMenu.Setting.view, StudioCore.CameraMenu.Setting.zebra, StudioCore.CameraMenu.Setting.squeeze, StudioCore.CameraMenu.Setting.lines])], sizes: [(name: "6K 3:2", width: 6144, height: 4096, most: 48.0), (name: "6K 17:9", width: 6144, height: 3240, most: 60.0), (name: "4K 17:9", width: 4096, height: 2160, most: 110.0)], rates: [24.0, 25.0, 30.0, 48.0, 50.0, 60.0, 72.0, 96.0, 100.0, 110.0], bases: [500.0, 2500.0], indices: [250.0, 500.0, 1000.0, 1600.0, 2500.0, 5000.0], card: 1000.0) to "Every task can be done with the lines this camera has, and is not done already" started.
+◇ Test case passing 1 argument menu → CameraMenu(id: "hybrid", layout: StudioCore.CameraMenu.Layout.tree, pages: [StudioCore.CameraMenu.Page(id: "shoot", name: "Shooting", settings: [StudioCore.CameraMenu.Setting.size, StudioCore.CameraMenu.Setting.codec, StudioCore.CameraMenu.Setting.project, StudioCore.CameraMenu.Setting.rate, StudioCore.CameraMenu.Setting.shutter]), StudioCore.CameraMenu.Page(id: "exposure", name: "Exposure and colour", settings: [StudioCore.CameraMenu.Setting.index, StudioCore.CameraMenu.Setting.balance, StudioCore.CameraMenu.Setting.look, StudioCore.CameraMenu.Setting.burn, StudioCore.CameraMenu.Setting.zebra]), StudioCore.CameraMenu.Page(id: "sound", name: "Sound", settings: [StudioCore.CameraMenu.Setting.input, StudioCore.CameraMenu.Setting.phantom]), StudioCore.CameraMenu.Page(id: "display", name: "Display", settings: [StudioCore.CameraMenu.Setting.view, StudioCore.CameraMenu.Setting.squeeze, StudioCore.CameraMenu.Setting.lines]), StudioCore.CameraMenu.Page(id: "setup", name: "Setup|of a menu", settings: [StudioCore.CameraMenu.Setting.clock, StudioCore.CameraMenu.Setting.format])], sizes: [(name: "4K 16:9", width: 3840, height: 2160, most: 60.0), (name: "2K 16:9", width: 1920, height: 1080, most: 120.0)], rates: [24.0, 25.0, 30.0, 48.0, 50.0, 60.0, 100.0, 120.0], bases: [800.0, 12800.0], indices: [400.0, 800.0, 1600.0, 3200.0, 6400.0, 12800.0, 25600.0], card: 160.0) to "Every task can be done with the lines this camera has, and is not done already" started.
+◇ Test case passing 1 argument menu → CameraMenu(id: "fast", layout: StudioCore.CameraMenu.Layout.roll, pages: [StudioCore.CameraMenu.Page(id: "all", name: "Everything", settings: [StudioCore.CameraMenu.Setting.rate, StudioCore.CameraMenu.Setting.size, StudioCore.CameraMenu.Setting.shutter, StudioCore.CameraMenu.Setting.index, StudioCore.CameraMenu.Setting.balance, StudioCore.CameraMenu.Setting.codec, StudioCore.CameraMenu.Setting.project, StudioCore.CameraMenu.Setting.view, StudioCore.CameraMenu.Setting.zebra, StudioCore.CameraMenu.Setting.look, StudioCore.CameraMenu.Setting.burn, StudioCore.CameraMenu.Setting.lines, StudioCore.CameraMenu.Setting.clock, StudioCore.CameraMenu.Setting.format])], sizes: [(name: "4K 17:9", width: 4096, height: 2160, most: 1000.0), (name: "2K 17:9", width: 2048, height: 1080, most: 2000.0)], rates: [24.0, 25.0, 50.0, 100.0, 200.0, 500.0, 1000.0, 1500.0, 2000.0], bases: [1000.0], indices: [500.0, 1000.0, 2000.0], card: 2000.0) to "Every task can be done with the lines this camera has, and is not done already" started.
+◇ Test case passing 1 argument menu → CameraMenu(id: "s35", layout: StudioCore.CameraMenu.Layout.tiles, pages: [StudioCore.CameraMenu.Page(id: "main", name: "Home", settings: [StudioCore.CameraMenu.Setting.rate, StudioCore.CameraMenu.Setting.shutter, StudioCore.CameraMenu.Setting.index, StudioCore.CameraMenu.Setting.balance, StudioCore.CameraMenu.Setting.size, StudioCore.CameraMenu.Setting.codec, StudioCore.CameraMenu.Setting.look, StudioCore.CameraMenu.Setting.view, StudioCore.CameraMenu.Setting.clock]), StudioCore.CameraMenu.Page(id: "more", name: "Menu", settings: [StudioCore.CameraMenu.Setting.project, StudioCore.CameraMenu.Setting.burn, StudioCore.CameraMenu.Setting.zebra, StudioCore.CameraMenu.Setting.squeeze, StudioCore.CameraMenu.Setting.lines, StudioCore.CameraMenu.Setting.input, StudioCore.CameraMenu.Setting.phantom, StudioCore.CameraMenu.Setting.format])], sizes: [(name: "4.6K 3:2", width: 4608, height: 3164, most: 75.0), (name: "4K 16:9", width: 4096, height: 2304, most: 120.0), (name: "2K 16:9", width: 2048, height: 1152, most: 200.0)], rates: [24.0, 25.0, 30.0, 48.0, 50.0, 60.0, 75.0, 96.0, 100.0, 120.0, 200.0], bases: [800.0, 3200.0], indices: [200.0, 400.0, 800.0, 1600.0, 3200.0, 6400.0], card: 1000.0) to "The camera gives way where it has to, and says so" started.
+◇ Test case passing 1 argument menu → CameraMenu(id: "lf", layout: StudioCore.CameraMenu.Layout.tabs, pages: [StudioCore.CameraMenu.Page(id: "sensor", name: "Sensor", settings: [StudioCore.CameraMenu.Setting.size, StudioCore.CameraMenu.Setting.rate, StudioCore.CameraMenu.Setting.shutter, StudioCore.CameraMenu.Setting.index, StudioCore.CameraMenu.Setting.balance]), StudioCore.CameraMenu.Page(id: "record", name: "Recording", settings: [StudioCore.CameraMenu.Setting.project, StudioCore.CameraMenu.Setting.codec, StudioCore.CameraMenu.Setting.burn, StudioCore.CameraMenu.Setting.clock, StudioCore.CameraMenu.Setting.format]), StudioCore.CameraMenu.Page(id: "monitor", name: "Monitor", settings: [StudioCore.CameraMenu.Setting.look, StudioCore.CameraMenu.Setting.view, StudioCore.CameraMenu.Setting.zebra, StudioCore.CameraMenu.Setting.squeeze, StudioCore.CameraMenu.Setting.lines])], sizes: [(name: "6K 3:2", width: 6144, height: 4096, most: 48.0), (name: "6K 17:9", width: 6144, height: 3240, most: 60.0), (name: "4K 17:9", width: 4096, height: 2160, most: 110.0)], rates: [24.0, 25.0, 30.0, 48.0, 50.0, 60.0, 72.0, 96.0, 100.0, 110.0], bases: [500.0, 2500.0], indices: [250.0, 500.0, 1000.0, 1600.0, 2500.0, 5000.0], card: 1000.0) to "The camera gives way where it has to, and says so" started.
+◇ Test case passing 1 argument menu → CameraMenu(id: "hybrid", layout: StudioCore.CameraMenu.Layout.tree, pages: [StudioCore.CameraMenu.Page(id: "shoot", name: "Shooting", settings: [StudioCore.CameraMenu.Setting.size, StudioCore.CameraMenu.Setting.codec, StudioCore.CameraMenu.Setting.project, StudioCore.CameraMenu.Setting.rate, StudioCore.CameraMenu.Setting.shutter]), StudioCore.CameraMenu.Page(id: "exposure", name: "Exposure and colour", settings: [StudioCore.CameraMenu.Setting.index, StudioCore.CameraMenu.Setting.balance, StudioCore.CameraMenu.Setting.look, StudioCore.CameraMenu.Setting.burn, StudioCore.CameraMenu.Setting.zebra]), StudioCore.CameraMenu.Page(id: "sound", name: "Sound", settings: [StudioCore.CameraMenu.Setting.input, StudioCore.CameraMenu.Setting.phantom]), StudioCore.CameraMenu.Page(id: "display", name: "Display", settings: [StudioCore.CameraMenu.Setting.view, StudioCore.CameraMenu.Setting.squeeze, StudioCore.CameraMenu.Setting.lines]), StudioCore.CameraMenu.Page(id: "setup", name: "Setup|of a menu", settings: [StudioCore.CameraMenu.Setting.clock, StudioCore.CameraMenu.Setting.format])], sizes: [(name: "4K 16:9", width: 3840, height: 2160, most: 60.0), (name: "2K 16:9", width: 1920, height: 1080, most: 120.0)], rates: [24.0, 25.0, 30.0, 48.0, 50.0, 60.0, 100.0, 120.0], bases: [800.0, 12800.0], indices: [400.0, 800.0, 1600.0, 3200.0, 6400.0, 12800.0, 25600.0], card: 160.0) to "The camera gives way where it has to, and says so" started.
+◇ Test case passing 1 argument menu → CameraMenu(id: "fast", layout: StudioCore.CameraMenu.Layout.roll, pages: [StudioCore.CameraMenu.Page(id: "all", name: "Everything", settings: [StudioCore.CameraMenu.Setting.rate, StudioCore.CameraMenu.Setting.size, StudioCore.CameraMenu.Setting.shutter, StudioCore.CameraMenu.Setting.index, StudioCore.CameraMenu.Setting.balance, StudioCore.CameraMenu.Setting.codec, StudioCore.CameraMenu.Setting.project, StudioCore.CameraMenu.Setting.view, StudioCore.CameraMenu.Setting.zebra, StudioCore.CameraMenu.Setting.look, StudioCore.CameraMenu.Setting.burn, StudioCore.CameraMenu.Setting.lines, StudioCore.CameraMenu.Setting.clock, StudioCore.CameraMenu.Setting.format])], sizes: [(name: "4K 17:9", width: 4096, height: 2160, most: 1000.0), (name: "2K 17:9", width: 2048, height: 1080, most: 2000.0)], rates: [24.0, 25.0, 50.0, 100.0, 200.0, 500.0, 1000.0, 1500.0, 2000.0], bases: [1000.0], indices: [500.0, 1000.0, 2000.0], card: 2000.0) to "The camera gives way where it has to, and says so" started.
+✔ Test "Normalising hits the target and never clips" passed after 12.553 seconds.
+✔ Test "A 1 kHz tone at −23 dBFS in both channels reads −23 LUFS (EBU Tech 3341, case 1)" passed after 12.553 seconds.
+✔ Test "Every place has a room tone, quieter than speech" with 5 test cases passed after 12.553 seconds.
+✔ Test "Reverberation dies away" passed after 12.553 seconds.
+✔ Test "Every sound is audible, finite and does not clip" with 7 test cases passed after 12.553 seconds.
+✔ Test "Loops fill their length without a gap" passed after 12.554 seconds.
+✔ Test "No two steps are the same, and the same step always is" with 4 test cases passed after 12.554 seconds.
+✔ Test "Every recording the game asks for is in the folder" passed after 12.554 seconds.
+✔ Test "Half an orchestra is refused" passed after 12.554 seconds.
+✔ Test "A recorded step sounds on every ground, and a wet one splashes" with 4 test cases passed after 12.554 seconds.
+✔ Test "A recorded note is played at the pitch that was asked for, and held as long as it was asked for" with 3 test cases passed after 12.554 seconds.
+✔ Test "Silence does not lower the reading" passed after 12.554 seconds.
+✔ Test "The game's own tune stays inside what the players can reach, and comes home" passed after 12.554 seconds.
+✔ Test "Without recordings every sound is still there" passed after 12.623 seconds.
+✔ Test "Every blank is filled in both languages" passed after 12.625 seconds.
+✔ Test "No English is left standing in the Persian" passed after 12.625 seconds.
+✔ Test "The recordings open, and the orchestra plays them at the right loudness" passed after 12.625 seconds.
+✔ Test "Only the music under the words counts against them" passed after 12.625 seconds.
+✔ Test "Music ducks under a voice and comes back" passed after 12.625 seconds.
+✔ Test "The Persian is written with Persian letters" passed after 12.625 seconds.
+✔ Test "Faders are in decibels" passed after 12.625 seconds.
+✔ Test "Settings change the music the way they say" passed after 12.625 seconds.
+✔ Test "The device chooses the first language" passed after 12.625 seconds.
+✔ Test "Persian has its own numerals" passed after 12.625 seconds.
+✔ Test "English fills its blanks and hides its notes" passed after 12.625 seconds.
+✔ Test "The same settings give the same piece; it fits its length and does not clip" passed after 12.625 seconds.
+✔ Test "Persian numbers, signs and foreign names are said in Persian" with 7 test cases passed after 12.625 seconds.
+✔ Test "Latin words stay in one piece on a Persian line" passed after 12.625 seconds.
+✔ Test "A word that was forgotten is reported once, and still shown" passed after 12.625 seconds.
+✔ Test "Men speak lower than women, and no two actors have the same voice" with 2 test cases passed after 12.626 seconds.
+✔ Test "The dictionary holds nothing the game no longer says" passed after 12.626 seconds.
+✔ Test "A sentence can be put away and said later in another language" passed after 12.626 seconds.
+✔ Test "Every sentence in the source has a Persian one" passed after 12.626 seconds.
+✔ Test "Every word of a line is heard, one after another, and nothing is louder than the tape takes" with 2 test cases passed after 12.626 seconds.
+✔ Test "At studio quality a voice stays itself, and an s gets the air above it" passed after 12.626 seconds.
+✔ Test "A feeling is heard: fear is high, grief is slow and low, a whisper has no voice" with 2 test cases passed after 12.626 seconds.
+✔ Test "Both voices speak as they were taught, to the last digit that can be heard" with 2 test cases passed after 12.626 seconds.
+✔ Test "A word that somebody leans on is higher, longer and louder than the same word without" passed after 12.626 seconds.
+✔ Test "A quick right answer is worth more than a slow one, and a wrong one is worth nothing" passed after 12.626 seconds.
+✔ Test "Text is read as people read it" with 7 test cases passed after 12.626 seconds.
+✔ Test "Clean work scores full marks, and guessing does not pass" passed after 12.626 seconds.
+✔ Test "Nothing to say is no recording, and a page without a full stop is still read to its end" passed after 12.627 seconds.
+✔ Test "Every round has one right answer among four" with 3 test cases passed after 12.626 seconds.
+✔ Test "Everything on the shelves has words, and every word has something on the shelves" passed after 12.626 seconds.
+✔ Test "Every part and every handle has a name, in every model" passed after 12.627 seconds.
+✔ Test "Every model can be put together, and what comes too early says why" passed after 12.627 seconds.
+✔ Test "Points at the focus distance are sharp; blur grows either side" passed after 12.627 seconds.
+✔ Test "Depth of field widens when the iris closes and narrows on a longer lens" passed after 12.627 seconds.
+✔ Test "A 50 mm lens on Super 35 sees about 28 degrees across" passed after 12.627 seconds.
+✔ Test "A dolly zoom keeps the subject the same height" passed after 12.627 seconds.
+✔ Test "Tungsten is redder than daylight" passed after 12.627 seconds.
+✔ Test "A neutral grade changes nothing" passed after 12.627 seconds.
+✔ Test "Hue, saturation and value survive a round trip" passed after 12.627 seconds.
+✔ Test "Log and display curves undo themselves" with 5 test cases passed after 12.627 seconds.
+✔ Test "Every actor, texture and mark that data refers to exists" passed after 12.627 seconds.
+✔ Test "Every second of a take counts, even when the pictures stutter or stop" passed after 12.627 seconds.
+✔ Test "White balance turns its own lamp neutral" with 5 test cases passed after 12.627 seconds.
+✔ Test "Crossing the line changes sides, and small moves are jump cuts" passed after 12.627 seconds.
+✔ Test "Looking room belongs in front of the eyes" passed after 12.627 seconds.
+✔ Test "A smooth push scores above a shaky one" passed after 12.627 seconds.
+✔ Test "A light meter and the picture agree on middle grey" passed after 12.628 seconds.
+✔ Test "A mishap changes a set that was right, and nothing else" passed after 12.628 seconds.
+✔ Test "A day that runs out of something is lost" passed after 12.628 seconds.
+✔ Test "Everybody who says something has a voice" with 2 test cases passed after 12.628 seconds.
+✔ Test "Shot sizes cover every distance without gaps" passed after 12.628 seconds.
+✔ Test "172.8 degrees removes 50 Hz flicker at 24 frames a second; 144 also works" passed after 12.628 seconds.
+✔ Test "Good judgement and good work earn three stars, and bad judgement does not pass" passed after 12.628 seconds.
+✔ Test "Good work that took all day is still good work, and it took all day" passed after 12.628 seconds.
+✔ Test "Each control moves exposure by the stops a camera team expects" passed after 12.628 seconds.
+✔ Test "What somebody did comes back at night" passed after 12.630 seconds.
+✔ Test "Every job has its day" passed after 12.630 seconds.
+✔ Test "Every texture reads to its last byte, and a damaged one is an error" passed after 12.630 seconds.
+✔ Test "The set obeys the inverse square law" passed after 12.630 seconds.
+✔ Test "A film that was made in the game comes back as days, setups and lamps" passed after 12.630 seconds.
+✔ Test "Hardly any choice is free" passed after 12.630 seconds.
+✔ Test "Twice as far is a quarter as bright" passed after 12.630 seconds.
+✔ Test "Cutting keeps the edit in order, without repeats" passed after 12.630 seconds.
+✔ Test "The sun rises in the east, stands south at noon, and warms as it sets" passed after 12.630 seconds.
+✔ Test "A film is acted in one language, and in another only from the beginning" passed after 12.630 seconds.
+✔ Test "Exposure correction lands on target within the limits of the camera" with 8 test cases passed after 12.630 seconds.
+✔ Test "Every measured quality has something to say, both ways" passed after 12.630 seconds.
+✔ Test "A lost stretch is named by where it happened" with 4 test cases passed after 12.631 seconds.
+✔ Test "A take is worth what it held on average, and the notes talk about its worst moment" passed after 12.631 seconds.
+✔ Test "Meters print the way meters do" with 5 test cases passed after 12.631 seconds.
+✔ Test "Early and late are told apart" passed after 12.631 seconds.
+✔ Test "Board notes name each demand and every extra check" passed after 12.631 seconds.
+✔ Test "Guessing is worth less each time" with 5 test cases passed after 12.631 seconds.
+✔ Test "Help costs points but never fails finished work" with 6 test cases passed after 12.631 seconds.
+✔ Test "The right answer is not always in the same place" passed after 12.631 seconds.
+✔ Test "Every answer that is a picture has its own" passed after 12.631 seconds.
+✔ Test "Nobody has to act to be read: small on a stage is large in a close-up" passed after 12.631 seconds.
+✔ Test "Lamps have a name in both languages, and keep the letter of the actor they stand for" passed after 12.631 seconds.
+✔ Test "Whatever a goal reads, it reads it in the language of the game" passed after 12.631 seconds.
+✔ Test "Suspense is the time between our knowing and theirs" passed after 12.631 seconds.
+✔ Test "An own film survives a night on the shelf" passed after 12.631 seconds.
+✔ Test "Stars follow the score" passed after 12.631 seconds.
+✔ Test "Each tap counts once and stray taps cost" passed after 12.631 seconds.
+✔ Test "A lens that is not in the bag is replaced by the nearest one that is" passed after 12.631 seconds.
+✔ Test "Being close is worth more than being far" passed after 12.631 seconds.
+✔ Test "The example can be filmed as it is, in both languages" passed after 12.631 seconds.
+✔ Test "A measured room is filmed by the light of its windows" passed after 12.631 seconds.
+✔ Test "The sun comes in where it can" passed after 12.631 seconds.
+✔ Test "Dropping a location sends its scenes to the stage" passed after 12.632 seconds.
+✔ Test "On the set everybody goes by the name they have in the story" passed after 12.632 seconds.
+✔ Test "Rewriting a line keeps the light, and moving a scene starts it again" passed after 12.632 seconds.
+✔ Test "Moving a mark on the floor plan moves the actor, and the lamps stay" passed after 12.632 seconds.
+✔ Test "People come and go without leaving loose ends" passed after 12.632 seconds.
+✔ Test "A blank script can be staged at once" passed after 12.632 seconds.
+✔ Test "Few hands take longer" passed after 12.632 seconds.
+✔ Test "Every scene knows who wears what, and what has to be in the room" passed after 12.632 seconds.
+✔ Test "It starts at one setup and ends exactly at the other" passed after 12.632 seconds.
+✔ Test "Angles take the short way, glass moves in stops" passed after 12.632 seconds.
+✔ Test "A note for one line sends the scene back to rehearsal, and handing the job back takes it away" passed after 12.632 seconds.
+✔ Test "Trimming keeps the opening and never repeats a shot" passed after 12.632 seconds.
+✔ Test "Nobody’s scene is shared fairly" passed after 12.632 seconds.
+✔ Test "Films saved before there were rules still open" passed after 12.632 seconds.
+✔ Test "A rule reaches the camera team, the editor and the press" passed after 12.632 seconds.
+✔ Test "Staying on the wrong face, coming close too early and cutting into a silence all cost" passed after 12.632 seconds.
+✔ Test "What the actors are given to do is noticed" with 8 test cases passed after 12.632 seconds.
+✔ Test "The company cuts a scene from the side of the one it belongs to" with 2 test cases passed after 12.632 seconds.
+✔ Test "An editor who has cut the film keeps the cut when the rule or the side changes" passed after 12.632 seconds.
+✔ Test "What is missing on the shelf is missing in the plan" passed after 12.633 seconds.
+✔ Test "Walls look into the room" passed after 12.632 seconds.
+✔ Test "A window is a hole of the size that was measured" passed after 12.632 seconds.
+✔ Test "A lamp stands on the table it was put on" passed after 12.632 seconds.
+✔ Test "Nothing can be put where it does not fit" passed after 12.633 seconds.
+✔ Test "Every lesson says why and how" with 113 test cases passed after 12.633 seconds.
+✔ Test "Boards start unsolved and their answers satisfy every rule" passed after 12.633 seconds.
+✔ Test "Sliders start wrong and the known answer meets every reading" passed after 12.633 seconds.
+✔ Test "Every role can be learned, and every lesson belongs to one" passed after 12.633 seconds.
+✔ Test "Every set that is built can be drawn" with 3 test cases passed after 12.633 seconds.
+✔ Test "Questions have exactly one right answer, and say why" passed after 12.633 seconds.
+✔ Test "Standing beside somebody’s eyes is seeing with them" passed after 12.633 seconds.
+✔ Test "Our own gear counts as soon as a corner of it is in the picture" passed after 12.633 seconds.
+✔ Test "Mouth shapes stay inside the line and in order" passed after 12.633 seconds.
+✔ Test "Whoever is in the picture cannot be off screen, and nobody at all is" passed after 12.633 seconds.
+✔ Test "Longer lines take longer" passed after 12.633 seconds.
+✔ Test "Every round can be asked, in both languages, and is drawn alike for the same seed" with 5 test cases passed after 12.633 seconds.
+✔ Test "A good ear needs no third time" passed after 12.633 seconds.
+✔ Test "Takes survive being saved" passed after 12.633 seconds.
+✔ Test "Aiming puts the target in the middle of the frame" passed after 12.634 seconds.
+✔ Test "A take plays back what was recorded" passed after 12.634 seconds.
+✔ Test "Panning past south takes the short way round" passed after 12.634 seconds.
+✔ Test "Every fixture gives light, and dimming takes it away" with 10 test cases passed after 12.634 seconds.
+✔ Test "A scene that was directed line by line survives being saved" passed after 12.634 seconds.
+✔ Test "A reading changes the words, the silences and the voice, and nothing else" passed after 12.634 seconds.
+✔ Test "Diffusion costs light and makes the source bigger" passed after 12.634 seconds.
+✔ Test "More than two notes at once is worse than two" passed after 12.634 seconds.
+✔ Test "Lines follow each other, and recorded lines keep their length" passed after 12.634 seconds.
+✔ Test "Walking gets there and stops" passed after 12.634 seconds.
+✔ Test "The sky goes, and the wide shot goes with it" passed after 12.634 seconds.
+✔ Test "Some are best the first time, and some have to find it" passed after 12.634 seconds.
+✔ Test "Filming what they brought is not enough" with 5 test cases passed after 12.634 seconds.
+✔ Test "A note after a print leaves that print behind" passed after 12.634 seconds.
+✔ Test "The actors arrive with something that is not the scene" with 5 test cases passed after 12.634 seconds.
+✔ Test "Turning in costs less than turning round" passed after 12.634 seconds.
+✔ Test "Stopping for a fault is praised, and stopping for nothing is not" passed after 12.634 seconds.
+✔ Test "A day without a print is a day without a film" with 5 test cases passed after 12.634 seconds.
+✔ Test "Printing everything without looking costs you" passed after 12.634 seconds.
+✔ Test "A good day ends well, whatever goes wrong" with 5 test cases passed after 12.634 seconds.
+✔ Test "The next lesson follows the job you are learning" passed after 12.635 seconds.
+✔ Test "What was learned for one job counts for the other" passed after 12.635 seconds.
+✔ Test "Every stop on it exists, comes once, and all of the director's own lessons are there" passed after 12.635 seconds.
+✔ Test "Every task can be done with the lines this camera has, and is not done already" with 4 test cases passed after 12.635 seconds.
+✔ Test "The stop is one decision for the whole scene" passed after 12.635 seconds.
+✔ Test "A day has five tasks, and clean work counts" passed after 12.635 seconds.
+✔ Test "Everything has its price on the card" passed after 12.635 seconds.
+✔ Test "A new take of an angle replaces the player's old one and keeps its cuts" passed after 12.635 seconds.
+✔ Test "Fifty hertz stand still at 172.8 degrees" passed after 12.635 seconds.
+✔ Test "New blocking throws away everything that was shot" passed after 12.635 seconds.
+✔ Test "Trimming keeps the picture that was on screen, and the edit stays inside" passed after 12.635 seconds.
+✔ Test "The camera gives way where it has to, and says so" with 4 test cases passed after 12.635 seconds.
+✔ Test "A damaged file is set aside, not lost" passed after 12.635 seconds.
+✔ Test "The poster frame stays inside the picture" passed after 12.635 seconds.
+✔ Test "Progress keeps the best score and counts attempts" passed after 12.635 seconds.
+✔ Test "A role is earned only when all its lessons are passed" passed after 12.635 seconds.
+✔ Test "Jobs can be taken and handed back" passed after 12.635 seconds.
+✔ Test "Wise answers fill the house, and careless ones empty it" passed after 12.635 seconds.
+✔ Test "An old film without a telephone still opens" passed after 12.635 seconds.
+✔ Test "Every call is a decision: three answers, one of them wise, and the wise one seldom free" passed after 12.635 seconds.
+✔ Test "The telephone rings once for every job the player finishes, and for no other" passed after 12.635 seconds.
+✔ Test "The next day is in a job the player knows, until every day has been good" passed after 12.635 seconds.
+✔ Test "Words land on whoever did not say them" passed after 12.602 seconds.
+✔ Test "A silence is a gap that somebody could fill" passed after 12.597 seconds.
+✔ Test "A telephone takes the bottom and the top away, and neither it nor a radio changes how loud somebody is" with 4 test cases passed after 12.662 seconds.
+◇ Test case passing 1 argument id → "inventory" to "Every story can be finished without the player, and the critics watch it" started.
+✔ Suite "Loudness" passed after 12.853 seconds.
+✔ Suite "Foley and rooms" passed after 12.853 seconds.
+✔ Suite "Recorded sounds" passed after 12.855 seconds.
+✔ Test "Whoever shouts is louder than whoever whispers, and both can be understood" passed after 12.854 seconds.
+✔ Suite CompletenessTests passed after 12.856 seconds.
+✔ Suite "Mixing" passed after 12.856 seconds.
+✔ Suite "Score" passed after 12.856 seconds.
+✔ Suite WordingTests passed after 12.856 seconds.
+✔ Suite "Voices" passed after 12.856 seconds.
+✔ Suite "The equipment room" passed after 12.856 seconds.
+✔ Suite "Optics" passed after 12.856 seconds.
+✔ Suite "Colour" passed after 12.856 seconds.
+✔ Suite "Keeping something right" passed after 12.857 seconds.
+✔ Suite "Composition and coverage" passed after 12.857 seconds.
+✔ Suite "Exposure" passed after 12.857 seconds.
+✔ Suite ShiftTests passed after 12.857 seconds.
+✔ Suite PlanTests passed after 12.857 seconds.
+✔ Suite "Light and sun" passed after 12.857 seconds.
+✔ Suite "Film project" passed after 12.857 seconds.
+✔ Suite "Reviews" passed after 12.857 seconds.
+✔ Suite "Lessons that tell" passed after 12.857 seconds.
+✔ Suite TonguesTests passed after 12.857 seconds.
+✔ Suite OwnFilmTests passed after 12.858 seconds.
+✔ Suite "Scoring" passed after 12.870 seconds.
+✔ Suite "Watching an answer being built" passed after 12.870 seconds.
+✔ Suite "Whose film is it" passed after 12.870 seconds.
+✔ Suite "Curriculum" passed after 12.870 seconds.
+✔ Suite "Point of view" passed after 12.870 seconds.
+✔ Suite "Speech" passed after 12.870 seconds.
+✔ Test "Every prop stands on the floor, on its table or on the wall, at its own size" passed after 12.867 seconds.
+✔ Suite "Camera" passed after 12.870 seconds.
+✔ Suite "Lamps" passed after 12.870 seconds.
+✔ Suite "The shooting day" passed after 12.870 seconds.
+✔ Suite "Performance" passed after 12.870 seconds.
+✔ Suite "The director's road" passed after 12.871 seconds.
+✔ Suite "Camera menus" passed after 12.871 seconds.
+✔ Suite "Changing your mind in production" passed after 12.871 seconds.
+✔ Suite "Saving" passed after 12.871 seconds.
+✔ Suite FilmCallTests passed after 12.871 seconds.
+✔ Suite "Moments in a scene" passed after 12.871 seconds.
+◇ Test "The meter agrees with the lamp's own data sheet" started.
+✔ Suite LocationTests passed after 12.874 seconds.
+◇ Test case passing 1 argument fixture → "daylight1200" to "The meter agrees with the lamp's own data sheet" started.
+◇ Test case passing 1 argument fixture → "fresnel650" to "The meter agrees with the lamp's own data sheet" started.
+✔ Test "A line is recorded once, with its words in order, and nobody else has to wait for it" passed after 14.545 seconds.
+✔ Test "A line from the microphone gets lips" passed after 14.543 seconds.
+✔ Test "A line fits into the time it has, and its words move with it" with 2 test cases passed after 14.546 seconds.
+◇ Test case passing 1 argument fixture → "panel" to "The meter agrees with the lamp's own data sheet" started.
+✔ Suite "Voices" passed after 14.894 seconds.
+✔ Test "Another line is not this line" passed after 14.891 seconds.
+◇ Test case passing 1 argument fixture → "softbox" to "The meter agrees with the lamp's own data sheet" started.
+✔ Test "The meter agrees with the lamp's own data sheet" with 4 test cases passed after 2.312 seconds.
+◇ Test "Two lamps add up, and a lamp that is off gives nothing" started.
+◇ Test case passing 1 argument id → "salt" to "Every story can be finished without the player, and the critics watch it" started.
+✔ Test "Two lamps add up, and a lamp that is off gives nothing" passed after 0.461 seconds.
+◇ Test "One stop of iris is one stop of picture" started.
+✔ Test "One stop of iris is one stop of picture" passed after 0.742 seconds.
+◇ Test "Every set renders a picture with something in it" started.
+◇ Test case passing 1 argument id → "office" to "Every set renders a picture with something in it" started.
+◇ Test case passing 1 argument id → "living" to "Every set renders a picture with something in it" started.
+◇ Test case passing 1 argument id → "alley" to "Every set renders a picture with something in it" started.
+◇ Test case passing 1 argument id → "desert" to "Every set renders a picture with something in it" started.
+◇ Test case passing 1 argument id → "stage" to "Every set renders a picture with something in it" started.
+✔ Test "Every set renders a picture with something in it" with 5 test cases passed after 2.099 seconds.
+◇ Test "A bright screen shows lamps brighter than white, and everything else as before" started.
+✔ Test "A bright screen shows lamps brighter than white, and everything else as before" passed after 0.572 seconds.
+◇ Test "The mirror shows somebody who stands behind the camera" started.
+◇ Test case passing 1 argument id → "notes" to "Every story can be finished without the player, and the critics watch it" started.
+✔ Test "The mirror shows somebody who stands behind the camera" passed after 0.948 seconds.
+◇ Test "A picture that cannot be made is an error, and the next ones still come" started.
+✔ Test "A picture that cannot be made is an error, and the next ones still come" passed after 0.360 seconds.
+◇ Test "The same frame renders the same way twice" started.
+✔ Test "The same frame renders the same way twice" passed after 0.691 seconds.
+✔ Suite "Renderer" passed after 21.066 seconds.
+◇ Test case passing 1 argument id → "chair" to "Every story can be finished without the player, and the critics watch it" started.
+✔ Test "Whoever keeps the time fits the lips, and whoever hurries does not" with 2 test cases passed after 21.479 seconds.
+✔ Test "Every story can be finished without the player, and the critics watch it" with 5 test cases passed after 22.500 seconds.
+◇ Test "A shot over the shoulder has a shoulder in it" started.
+◇ Test case passing 1 argument id → "reel" to "A shot over the shoulder has a shoulder in it" started.
+◇ Test case passing 1 argument id → "inventory" to "A shot over the shoulder has a shoulder in it" started.
+◇ Test case passing 1 argument id → "salt" to "A shot over the shoulder has a shoulder in it" started.
+◇ Test case passing 1 argument id → "notes" to "A shot over the shoulder has a shoulder in it" started.
+◇ Test case passing 1 argument id → "chair" to "A shot over the shoulder has a shoulder in it" started.
+✔ Test "A shot over the shoulder has a shoulder in it" with 5 test cases passed after 0.081 seconds.
+◇ Test "Recasting throws away what was shot, and credits name whoever did the job" started.
+✔ Test "Recasting throws away what was shot, and credits name whoever did the job" passed after 0.882 seconds.
+◇ Test "The right face for the part scores higher" started.
+✔ Test "The right face for the part scores higher" passed after 0.001 seconds.
+✔ Suite "The crew makes a film" passed after 23.468 seconds.
+✔ Test "Textures hold what MetalKit reads from the same files" passed after 23.496 seconds.
+✔ Suite "Content" passed after 23.498 seconds.
+✔ Test "Every stage lesson starts unsolved and its reference solution wins" passed after 26.445 seconds.
+◇ Test "Every mishap of a day on the job spoils the set, and the same work puts it right" started.
+✔ Test "Every mishap of a day on the job spoils the set, and the same work puts it right" passed after 2.438 seconds.
+◇ Test "Timed lessons can be played, and mashing the button does not win" started.
+✔ Test "Timed lessons can be played, and mashing the button does not win" passed after 0.041 seconds.
+◇ Test "Whoever has to be followed can be seen from the first moment to the last" started.
+✔ Test "Whoever leans on the right word is heard, and whoever leans on another one is not" with 2 test cases passed after 30.113 seconds.
+✔ Test "A feeling is told from a plain take, and from another feeling" with 2 test cases passed after 31.393 seconds.
+✔ Suite "The dubbing room" passed after 31.397 seconds.
+✔ Test "Whoever has to be followed can be seen from the first moment to the last" passed after 6.739 seconds.
+◇ Test "Continuous lessons reward a steady hand and punish an idle one" started.
+✔ Test "Continuous lessons reward a steady hand and punish an idle one" passed after 0.074 seconds.
+✔ Suite "Lessons on the set" passed after 35.744 seconds.
+✔ Test run with 212 tests in 45 suites passed after 35.745 seconds.
