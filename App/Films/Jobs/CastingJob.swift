@@ -26,10 +26,12 @@ struct CastingJob: View {
 
     private var table: some View {
         VStack(alignment: .leading, spacing: px(12)) {
-            JobBar(title: "Casting", picksScene: false, leave: leave).remoteRegion()
+            JobBar(title: "Casting", picksScene: false, leave: leave) { if room.isShallow { tongues.frame(maxWidth: px(230)) } }.remoteRegion()
             let layout = isTight ? AnyLayout(VStackLayout(alignment: .leading, spacing: px(12))) : AnyLayout(HStackLayout(alignment: .top, spacing: px(18)))
             layout {
-                sides.frame(maxWidth: isTight ? .infinity : px(270)).remoteRegion(fills: false)
+                // On a phone that lies on its side a long note does not push the line along the top out of the picture.
+                Group { if room.isShallow { ScrollView { sides }.scrollBounceBehavior(.basedOnSize) } else { sides } }
+                    .frame(maxWidth: isTight ? .infinity : px(270)).remoteRegion(fills: false)
                 ScrollViewReader { table in
                     ScrollView {
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: px(132)), spacing: px(10), alignment: .top)], spacing: px(10)) {
@@ -66,12 +68,20 @@ struct CastingJob: View {
             Text(member.name.said).font(.label(19)).foregroundStyle(.white)
             Text(member.note.said).font(.label(14)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
             ActionButton(title: "Audition", symbol: "play.fill", action: call).accessibilityIdentifier("audition")
-            if let tongue = bench.film.tongue {
+            if !room.isShallow, bench.film.tongue != nil {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(say("What do they speak?")).font(.label(14)).foregroundStyle(Theme.dim)
-                    Choices(options: Language.allCases.map { ($0, $0 == .persian ? "Persian" : "English") }, selection: Binding(get: { tongue }, set: { bench.film.speak($0) }))
+                    tongues
                 }
             }
+        }
+    }
+
+    /// English or Persian, for a film whose cast can do both.
+    @ViewBuilder private var tongues: some View {
+        if let tongue = bench.film.tongue {
+            Choices(options: Language.allCases.map { ($0, $0 == .persian ? "Persian" : "English") }, selection: Binding(get: { tongue }, set: { bench.film.speak($0) }))
+                .accessibilityLabel(say("What do they speak?"))
         }
     }
 
