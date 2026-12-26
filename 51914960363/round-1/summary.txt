@@ -1,0 +1,2 @@
+205f073 One long line of the Persian speller, in short ones that Xcode 26.6 can read too [skip ci]
+try-testBothLanguages on iPhone 17e, iOS-26-5
