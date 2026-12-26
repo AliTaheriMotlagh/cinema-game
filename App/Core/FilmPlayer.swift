@@ -1,7 +1,6 @@
 import FilmScience
 import Foundation
 import Observation
-import QuartzCore
 import SoundLab
 import StageModel
 import StudioCore
@@ -25,7 +24,7 @@ final class FilmPlayer {
     @ObservationIgnored private(set) var film: FilmProject
     @ObservationIgnored private let only: Int?
     @ObservationIgnored private(set) var soundtrack: Audio?
-    @ObservationIgnored private var wallStart = 0.0
+    @ObservationIgnored private let head: Playhead
     @ObservationIgnored private var openScene = -1
     @ObservationIgnored private var lastShot = ""
     @ObservationIgnored private var follow: Task<Void, Never>?
@@ -35,6 +34,7 @@ final class FilmPlayer {
         self.game = game
         self.film = film
         self.only = only
+        head = Playhead(sound: game.sound)
         // A clean picture. Whoever plays the film may switch measuring tools on again.
         game.stage.monitor = Monitor()
     }
@@ -59,10 +59,12 @@ final class FilmPlayer {
     func play(from: Double? = nil) {
         if let from { time = from }
         if time >= duration - 0.05 { time = 0 }
+        let isShowing = isPlaying
         openScene = -1
         isPlaying = true
-        wallStart = CACurrentMediaTime() - time
-        if let soundtrack { game.sound.start(soundtrack, from: time) }
+        // The set first, then the sound: a scene that takes a moment to come must not lose its first lines.
+        show()
+        head.start(soundtrack, from: time, isShowing: isShowing)
         // The stage draws; this keeps the time and swaps sets.
         follow?.cancel()
         follow = Task { [weak self] in
@@ -71,13 +73,12 @@ final class FilmPlayer {
                 try? await Task.sleep(for: .milliseconds(12))
             }
         }
-        advance()
     }
 
     func pause() {
         isPlaying = false
         follow?.cancel()
-        game.sound.stopProgramme()
+        head.stop()
     }
 
     func seek(_ t: Double) {
@@ -96,30 +97,19 @@ final class FilmPlayer {
     }
 
     func stop() {
-        follow?.cancel()
-        isPlaying = false
-        game.sound.stopProgramme()
+        pause()
         game.stage.pilot = nil
         game.stage.clock = nil
     }
 
-    private func now() -> Double {
-        let wall = CACurrentMediaTime() - wallStart
-        guard let heard = game.sound.programmeTime else { return wall }
-        // The sound card reports in blocks, so follow it gently and jump only when far out.
-        let off = heard - wall
-        wallStart -= abs(off) > 0.12 ? off : off * 0.08
-        return CACurrentMediaTime() - wallStart
-    }
-
     private func advance() {
-        time = max(0, now())
+        time = head.tick()
         let isOver = time >= duration
         if isOver { time = duration }
         show()
         if isOver {
             isPlaying = false
-            game.sound.stopProgramme()
+            head.stop()
             onEnd?()
         }
     }
@@ -139,10 +129,11 @@ final class FilmPlayer {
 
     private var liveStageTime: Double {
         guard isPlaying else { return stageTime }
-        if only != nil { return min(max(0, now()), duration) }
+        let now = head.picture()
+        if only != nil { return min(now, duration) }
         guard case let .scene(index, _, _, _) = moment else { return stageTime }
         let range = film.scenes[index].range
-        return min(max(now() - film.start(ofScene: index) + range.lowerBound, range.lowerBound), range.upperBound)
+        return min(max(now - film.start(ofScene: index) + range.lowerBound, range.lowerBound), range.upperBound)
     }
 
     private func openIfNeeded(_ index: Int) {

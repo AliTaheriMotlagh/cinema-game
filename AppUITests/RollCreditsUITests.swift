@@ -26,6 +26,33 @@ final class RollCreditsUITests: XCTestCase {
         target.tap()
     }
 
+    /// Scrolls until the whole of something lies on the glass and stands still, then touches it. A finger that comes down
+    /// while the list still runs lands on the neighbour, so this one stops before it lifts, and nothing runs on.
+    private func reach(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
+        let target = element(id), glass = app.frame
+        for _ in 0 ..< 30 {
+            var share: CGFloat = 0.5
+            if target.exists {
+                let place = target.frame
+                if glass.contains(place), target.isHittable { break }
+                share = max(-0.5, min(0.5, (place.midY - glass.midY) / glass.height))
+            }
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5 + share / 2))
+            let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5 - share / 2))
+            start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .default, thenHoldForDuration: 0.3)
+        }
+        XCTAssertTrue(target.waitForExistence(timeout: 20), "\(id) never appeared", file: file, line: line)
+        var last = CGRect.null
+        for _ in 0 ..< 40 {
+            let now = target.frame
+            if now == last { break }
+            last = now
+            Thread.sleep(forTimeInterval: 0.25)
+        }
+        XCTAssertTrue(glass.contains(target.frame), "\(id) is not on the screen: \(target.frame) on \(glass)", file: file, line: line)
+        target.tap()
+    }
+
     /// The way out that a hand can reach. The set under a brief has one of its own, which counts only once the brief is gone.
     private func wayOut() -> XCUIElement {
         let all = app.descendants(matching: .any).matching(identifier: "back")
@@ -66,9 +93,7 @@ final class RollCreditsUITests: XCTestCase {
         tap("back")
 
         // Through the credits to the director of photography, and into a lesson.
-        let role = element("role.dp")
-        for _ in 0 ..< 12 where !(role.exists && role.isHittable) { app.swipeUp(velocity: .slow) }
-        role.tap()
+        reach("role.dp")
         tap("lesson.dp.nd")
         tap("start")
         tap("tool.filter")
@@ -173,10 +198,8 @@ final class RollCreditsUITests: XCTestCase {
         tap("backToPlan")
         tap("back")
         XCTAssertTrue(element("scene.1").waitForExistence(timeout: 20))
-        for _ in 0 ..< 6 where !(element("makeIt").exists && element("makeIt").isHittable) { app.swipeUp(velocity: .slow) }
-        tap("makeIt")
-        for _ in 0 ..< 6 where !(element("plan").exists && element("plan").isHittable) { app.swipeUp(velocity: .slow) }
-        tap("plan")
+        reach("makeIt")
+        reach("plan")
         XCTAssertTrue(element("overview").waitForExistence(timeout: 400), "The plan was never finished")
         keep("What to expect")
         tap("choice.Storyboard")
@@ -342,9 +365,7 @@ final class RollCreditsUITests: XCTestCase {
         XCTAssertTrue(element("reviews").waitForExistence(timeout: 120), "No reviews")
         keep("Reviews")
 
-        let export = element("export")
-        for _ in 0 ..< 6 where !(export.exists && export.isHittable) { app.swipeUp() }
-        export.tap()
+        reach("export")
         XCTAssertTrue(element("exported").waitForExistence(timeout: 420), "The movie file was not finished")
         keep("Exported")
     }
