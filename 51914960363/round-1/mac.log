@@ -1,0 +1,90 @@
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageEngine/Equipment/CameraShelf.swift:214:65: error: pattern cannot match values of type '(offset: Int, element: String)'
+        for (i, name) in (isBig ? ["tray", "tray2"] : ["tray"]).enumerated() {
+                                                                ^
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageEngine/Equipment/Sculpt.swift:157:60: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+                    let a = 2 * p1, b = (p2 - p0) * t, c = (2 * p0 - 5 * p1 + 4 * p2 - p3) * (t * t), d = (3 * p1 - p0 - 3 * p2 + p3) * (t * t * t)
+                                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Failed frontend command:
+/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/DerivedSources/resource_bundle_accessor.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageEngine/Equipment/CameraShelf.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageEngine/Equipment/EquipmentModel.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageEngine/Equipment/GripShelf.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageEngine/Equipment/LightShelf.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageEngine/Equipment/Readout.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageEngine/Equipment/Sculpt.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageEngine/Equipment/Showroom.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageEngine/Equipment/SoundShelf.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageEngine/GearMeshes.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageEngine/ShaderLibrary.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageEngine/StageContent.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageEngine/StageFrame.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageEngine/StageLighting.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageEngine/StageRenderer+Lab.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageEngine/StageRenderer.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageEngine/TextureFile.swift -supplementary-output-file-map /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/supplementaryOutputs-5 -target arm64-apple-macos14.0 -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/StageEngine-dependencies-1.json -debug-module-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/StageEngine.swiftmodule -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -I /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -no-color-diagnostics -Xcc -fno-color-diagnostics -g -debug-info-format\=dwarf -dwarf-version\=4 -module-cache-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -swift-version 6 -O -D SWIFT_PACKAGE -D SWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -D Xcode -serialize-debugging-options -const-gather-protocols-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/StageEngine_const_extract_protocols.json -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/cinema-game/cinema-game/RollCredits.xcodeproj -file-compilation-dir /Users/runner/work/cinema-game/cinema-game/RollCredits.xcodeproj -Xcc -fmodule-map-file\=/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/GeneratedModuleMaps/StageShared.modulemap -Xcc -ivfsstatcache -Xcc /Users/runner/work/cinema-game/cinema-game/build/SDKStatCaches.noindex/macosx26.5-25F70-688ef53f1462e2c8f657fdc38a81448fee0e6409aa6676c5e6c013d148225433.sdkstatcache -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/swift-overrides.hmap -Xcc -I/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageShared/include -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/include -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/DerivedSources -Xcc -DSWIFT_PACKAGE -no-auto-bridging-header-chaining -module-name StageEngine -package-name cinemakit -frontend-parseable-output -disable-clang-spi -clang-target arm64-apple-macos26.5 -target-sdk-version 26.5 -target-sdk-name macosx26.5 -in-process-plugin-server-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -enable-default-cmo -num-threads 3 -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/resource_bundle_accessor.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/CameraShelf.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/EquipmentModel.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/GripShelf.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/LightShelf.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/Readout.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/Sculpt.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/Showroom.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/SoundShelf.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/GearMeshes.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/ShaderLibrary.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/StageContent.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/StageFrame.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/StageLighting.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/StageRenderer+Lab.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/StageRenderer.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/TextureFile.o -index-unit-output-path /CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/resource_bundle_accessor.o -index-unit-output-path /CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/CameraShelf.o -index-unit-output-path /CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/EquipmentModel.o -index-unit-output-path /CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/GripShelf.o -index-unit-output-path /CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/LightShelf.o -index-unit-output-path /CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/Readout.o -index-unit-output-path /CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/Sculpt.o -index-unit-output-path /CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/Showroom.o -index-unit-output-path /CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/SoundShelf.o -index-unit-output-path /CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/GearMeshes.o -index-unit-output-path /CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/ShaderLibrary.o -index-unit-output-path /CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/StageContent.o -index-unit-output-path /CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/StageFrame.o -index-unit-output-path /CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/StageLighting.o -index-unit-output-path /CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/StageRenderer+Lab.o -index-unit-output-path /CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/StageRenderer.o -index-unit-output-path /CinemaKit.build/Release/StageEngine.build/Objects-normal/arm64/TextureFile.o
+error: The file “StageEngine.swiftmodule” couldn’t be opened because there is no such file. (in target 'StageEngine' from project 'CinemaKit')
+error: The file “StageEngine.swiftdoc” couldn’t be opened because there is no such file. (in target 'StageEngine' from project 'CinemaKit')
+error: The file “StageEngine.abi.json” couldn’t be opened because there is no such file. (in target 'StageEngine' from project 'CinemaKit')
+error: The file “StageEngine.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'StageEngine' from project 'CinemaKit')
+/Users/runner/work/cinema-game/cinema-game/App/House/AssemblyScreen.swift:1:8: error: unable to resolve module dependency: 'StageEngine'
+import StageEngine
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/House/AssemblyScreen.swift:1:8: note: a dependency of main module 'RollCredits'
+import StageEngine
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/Company.swift:4:8: note: also imported here
+import StageEngine
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/Exporter.swift:11:8: note: also imported here
+import StageEngine
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Stations/FloorStation.swift:4:8: note: also imported here
+import StageEngine
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/Game.swift:5:8: note: also imported here
+import StageEngine
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/House/GearPhoto.swift:2:8: note: also imported here
+import StageEngine
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/House/ItemScreen.swift:1:8: note: also imported here
+import StageEngine
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/Recordings.swift:3:8: note: also imported here
+import StageEngine
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/House/RentalScreen.swift:1:8: note: also imported here
+import StageEngine
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/Stage.swift:9:8: note: also imported here
+import StageEngine
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/House/Turntable.swift:3:8: note: also imported here
+import StageEngine
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/House/AssemblyScreen.swift:1:8: error: Unable to resolve module dependency: 'StageEngine'
+import StageEngine
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/House/AssemblyScreen.swift:1:8: note: A dependency of main module 'RollCredits'
+import StageEngine
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/Company.swift:4:8: note: Also imported here
+import StageEngine
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/Exporter.swift:11:8: note: Also imported here
+import StageEngine
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Stations/FloorStation.swift:4:8: note: Also imported here
+import StageEngine
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/Game.swift:5:8: note: Also imported here
+import StageEngine
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/House/GearPhoto.swift:2:8: note: Also imported here
+import StageEngine
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/House/ItemScreen.swift:1:8: note: Also imported here
+import StageEngine
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/Recordings.swift:3:8: note: Also imported here
+import StageEngine
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/House/RentalScreen.swift:1:8: note: Also imported here
+import StageEngine
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/Stage.swift:9:8: note: Also imported here
+import StageEngine
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/House/Turntable.swift:3:8: note: Also imported here
+import StageEngine
+       ^ (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftmodule” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftdoc” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.abi.json” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+** BUILD FAILED **
+
