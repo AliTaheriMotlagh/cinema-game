@@ -1,0 +1,595 @@
+Failed frontend command:
+/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Audio.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Foley.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Loudness.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Mixer.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Orchestra.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Score.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/SoundKit.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Speech/Acting.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Speech/Cast.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Speech/Ear.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Speech/EnglishReader.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Speech/Heard.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Speech/Line.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Speech/PersianReader.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Speech/PersianSpelling.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Speech/Reading.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Speech/Sound.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Speech/Speaker.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Speech/SpeechNetwork.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Speech/Throat.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Speech/Weights.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Speech/WordList.swift /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/VoiceBooth.swift -supplementary-output-file-map /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/supplementaryOutputs-4 -target arm64-apple-macos14.0 -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/SoundLab-dependencies-1.json -debug-module-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/SoundLab.swiftmodule -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -I /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -no-color-diagnostics -Xcc -fno-color-diagnostics -g -debug-info-format\=dwarf -dwarf-version\=4 -module-cache-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -swift-version 6 -O -D SWIFT_PACKAGE -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -const-gather-protocols-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/SoundLab_const_extract_protocols.json -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/cinema-game/cinema-game/RollCredits.xcodeproj -file-compilation-dir /Users/runner/work/cinema-game/cinema-game/RollCredits.xcodeproj -Xcc -ivfsstatcache -Xcc /Users/runner/work/cinema-game/cinema-game/build/SDKStatCaches.noindex/macosx26.5-25F70-688ef53f1462e2c8f657fdc38a81448fee0e6409aa6676c5e6c013d148225433.sdkstatcache -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/swift-overrides.hmap -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release/include -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/DerivedSources -Xcc -DSWIFT_PACKAGE -no-auto-bridging-header-chaining -module-name SoundLab -package-name cinemakit -frontend-parseable-output -disable-clang-spi -clang-target arm64-apple-macos26.5 -target-sdk-version 26.5 -target-sdk-name macosx26.5 -in-process-plugin-server-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -enable-default-cmo -num-threads 3 -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Audio.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Foley.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Loudness.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Mixer.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Orchestra.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Score.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/SoundKit.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Acting.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Cast.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Ear.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/EnglishReader.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Heard.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Line.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/PersianReader.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/PersianSpelling.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Reading.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Sound.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Speaker.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/SpeechNetwork.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Throat.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Weights.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/WordList.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/VoiceBooth.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Audio.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Foley.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Loudness.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Mixer.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Orchestra.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Score.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/SoundKit.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Acting.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Cast.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Ear.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/EnglishReader.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Heard.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Line.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/PersianReader.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/PersianSpelling.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Reading.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Sound.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Speaker.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/SpeechNetwork.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Throat.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/Weights.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/WordList.o -index-unit-output-path /CinemaKit.build/Release/SoundLab.build/Objects-normal/arm64/VoiceBooth.o
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Speech/Ear.swift:179:41: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    private static let waves: [Float] = (1 ... kinds).flatMap { k in (0 ..< bands).map { Float(cos(.pi * Double(k) * (Double($0) + 0.5) / Double(bands)) * (2 / Double(bands)).squareRoot()) } }
+                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error: The file “SoundLab.swiftmodule” couldn’t be opened because there is no such file. (in target 'SoundLab' from project 'CinemaKit')
+error: The file “SoundLab.swiftdoc” couldn’t be opened because there is no such file. (in target 'SoundLab' from project 'CinemaKit')
+error: The file “SoundLab.abi.json” couldn’t be opened because there is no such file. (in target 'SoundLab' from project 'CinemaKit')
+error: The file “SoundLab.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'SoundLab' from project 'CinemaKit')
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StudioCore/CrewCall.swift:3:8: error: unable to resolve module dependency: 'SoundLab'
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StudioCore/CrewCall.swift:3:8: note: a dependency of main module 'StudioCore'
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StudioCore/Critics.swift:4:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StudioCore/FilmProject.swift:4:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StudioCore/OwnFilm.swift:3:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StudioCore/Production.swift:3:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StudioCore/VoiceRoom.swift:2:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StudioCore/CrewCall.swift:3:8: error: Unable to resolve module dependency: 'SoundLab'
+import SoundLab
+       ^ (in target 'StudioCore' from project 'CinemaKit')
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StudioCore/CrewCall.swift:3:8: note: A dependency of main module 'StudioCore'
+import SoundLab
+       ^ (in target 'StudioCore' from project 'CinemaKit')
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StudioCore/Critics.swift:4:8: note: Also imported here
+import SoundLab
+       ^ (in target 'StudioCore' from project 'CinemaKit')
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StudioCore/FilmProject.swift:4:8: note: Also imported here
+import SoundLab
+       ^ (in target 'StudioCore' from project 'CinemaKit')
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StudioCore/OwnFilm.swift:3:8: note: Also imported here
+import SoundLab
+       ^ (in target 'StudioCore' from project 'CinemaKit')
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StudioCore/Production.swift:3:8: note: Also imported here
+import SoundLab
+       ^ (in target 'StudioCore' from project 'CinemaKit')
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StudioCore/VoiceRoom.swift:2:8: note: Also imported here
+import SoundLab
+       ^ (in target 'StudioCore' from project 'CinemaKit')
+error: The file “StudioCore.swiftmodule” couldn’t be opened because there is no such file. (in target 'StudioCore' from project 'CinemaKit')
+error: The file “StudioCore.swiftdoc” couldn’t be opened because there is no such file. (in target 'StudioCore' from project 'CinemaKit')
+error: The file “StudioCore.abi.json” couldn’t be opened because there is no such file. (in target 'StudioCore' from project 'CinemaKit')
+error: The file “StudioCore.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'StudioCore' from project 'CinemaKit')
+/Users/runner/work/cinema-game/cinema-game/App/House/AssemblyScreen.swift:2:8: error: unable to resolve module dependency: 'StudioCore'
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/House/AssemblyScreen.swift:2:8: note: a dependency of main module 'RollCredits'
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Stations/BoardStation.swift:1:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/CallScreen.swift:2:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/Jobs/CameraJob.swift:6:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Screens/CareerScreen.swift:1:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/Jobs/CastingJob.swift:3:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Kit/ColourWheel.swift:3:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/Company.swift:6:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Kit/Controls.swift:1:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/CrewRoom.swift:3:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Stations/CueStation.swift:4:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Screens/DecisionDesk.swift:2:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Platform/Doors.swift:4:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/Jobs/EditingJob.swift:2:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/Exporter.swift:13:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/FilmPlayer.swift:7:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/FilmScreen.swift:3:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/FilmsScreen.swift:3:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Stations/FloorPanels.swift:1:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Stations/FloorStation.swift:6:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Stations/FollowStation.swift:5:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/Game.swift:7:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/House/GearPhoto.swift:4:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/House/HouseScreen.swift:2:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/House/ItemScreen.swift:3:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/JobScreen.swift:2:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/Own/KitSheets.swift:3:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/LaunchPlan.swift:2:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Screens/LessonScreen.swift:1:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/Own/LightPlan.swift:3:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/Own/LocationPlan.swift:3:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/Own/LocationScreen.swift:4:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Stations/MixStation.swift:3:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/Own/PageScreen.swift:3:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/House/PartLabels.swift:1:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/Own/PlanScreen.swift:4:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/PremiereScreen.swift:3:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/Own/ProductionBook.swift:4:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/Jobs/ReleaseJob.swift:1:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/House/RentalScreen.swift:2:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Screens/RootView.swift:1:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Stations/ScriptPage.swift:2:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/Own/ScriptScreen.swift:2:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/Jobs/SetJobs.swift:3:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Stations/SetPanels.swift:4:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Stations/SetPlan.swift:3:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Screens/ShiftScreen.swift:3:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Platform/Shortcuts.swift:2:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/Jobs/SoundJobs.swift:3:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/Soundtrack.swift:3:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Stations/SpotStation.swift:2:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/Stage.swift:11:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Stations/StageStation.swift:4:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/House/TableScreen.swift:2:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Kit/Theme.swift:1:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Screens/TitleScreen.swift:5:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Stations/ToolControls.swift:4:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/Tour.swift:3:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/House/Turntable.swift:5:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Voice/VoiceScreen.swift:4:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/VoiceTape.swift:4:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/Voices.swift:4:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Voice/VoicesScreen.swift:4:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/Own/WalkScreen.swift:4:8: note: also imported here
+import StudioCore
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/CallScreen.swift:1:8: error: unable to resolve module dependency: 'SoundLab'
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/CallScreen.swift:1:8: note: a dependency of main module 'RollCredits'
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/Jobs/CameraJob.swift:4:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/Company.swift:3:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Stations/CueStation.swift:2:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Screens/DecisionDesk.swift:1:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/Exporter.swift:10:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/FilmPlayer.swift:5:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Stations/FloorStation.swift:3:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Stations/FollowStation.swift:3:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/Game.swift:4:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Stations/MixStation.swift:2:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/Own/PageScreen.swift:1:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/PremiereScreen.swift:1:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/Recordings.swift:2:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Screens/ShiftScreen.swift:1:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Films/Jobs/SoundJobs.swift:1:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/SoundStage.swift:2:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/Soundtrack.swift:2:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Stations/StageStation.swift:2:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Voice/VoiceBand.swift:1:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Voice/VoiceScreen.swift:2:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/VoiceTape.swift:3:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/Core/Voices.swift:3:8: note: also imported here
+import SoundLab
+       ^
+/Users/runner/work/cinema-game/cinema-game/App/House/AssemblyScreen.swift:2:8: error: Unable to resolve module dependency: 'StudioCore'
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/House/AssemblyScreen.swift:2:8: note: A dependency of main module 'RollCredits'
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Stations/BoardStation.swift:1:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/CallScreen.swift:2:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/Jobs/CameraJob.swift:6:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Screens/CareerScreen.swift:1:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/Jobs/CastingJob.swift:3:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Kit/ColourWheel.swift:3:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/Company.swift:6:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Kit/Controls.swift:1:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/CrewRoom.swift:3:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Stations/CueStation.swift:4:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Screens/DecisionDesk.swift:2:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Platform/Doors.swift:4:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/Jobs/EditingJob.swift:2:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/Exporter.swift:13:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/FilmPlayer.swift:7:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/FilmScreen.swift:3:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/FilmsScreen.swift:3:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Stations/FloorPanels.swift:1:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Stations/FloorStation.swift:6:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Stations/FollowStation.swift:5:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/Game.swift:7:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/House/GearPhoto.swift:4:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/House/HouseScreen.swift:2:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/House/ItemScreen.swift:3:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/JobScreen.swift:2:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/Own/KitSheets.swift:3:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/LaunchPlan.swift:2:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Screens/LessonScreen.swift:1:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/Own/LightPlan.swift:3:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/Own/LocationPlan.swift:3:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/Own/LocationScreen.swift:4:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Stations/MixStation.swift:3:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/Own/PageScreen.swift:3:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/House/PartLabels.swift:1:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/Own/PlanScreen.swift:4:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/PremiereScreen.swift:3:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/Own/ProductionBook.swift:4:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/Jobs/ReleaseJob.swift:1:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/House/RentalScreen.swift:2:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Screens/RootView.swift:1:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Stations/ScriptPage.swift:2:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/Own/ScriptScreen.swift:2:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/Jobs/SetJobs.swift:3:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Stations/SetPanels.swift:4:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Stations/SetPlan.swift:3:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Screens/ShiftScreen.swift:3:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Platform/Shortcuts.swift:2:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/Jobs/SoundJobs.swift:3:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/Soundtrack.swift:3:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Stations/SpotStation.swift:2:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/Stage.swift:11:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Stations/StageStation.swift:4:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/House/TableScreen.swift:2:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Kit/Theme.swift:1:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Screens/TitleScreen.swift:5:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Stations/ToolControls.swift:4:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/Tour.swift:3:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/House/Turntable.swift:5:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Voice/VoiceScreen.swift:4:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/VoiceTape.swift:4:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/Voices.swift:4:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Voice/VoicesScreen.swift:4:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/Own/WalkScreen.swift:4:8: note: Also imported here
+import StudioCore
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/CallScreen.swift:1:8: error: Unable to resolve module dependency: 'SoundLab'
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/CallScreen.swift:1:8: note: A dependency of main module 'RollCredits'
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/Jobs/CameraJob.swift:4:8: note: Also imported here
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/Company.swift:3:8: note: Also imported here
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Stations/CueStation.swift:2:8: note: Also imported here
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Screens/DecisionDesk.swift:1:8: note: Also imported here
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/Exporter.swift:10:8: note: Also imported here
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/FilmPlayer.swift:5:8: note: Also imported here
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Stations/FloorStation.swift:3:8: note: Also imported here
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Stations/FollowStation.swift:3:8: note: Also imported here
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/Game.swift:4:8: note: Also imported here
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Stations/MixStation.swift:2:8: note: Also imported here
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/Own/PageScreen.swift:1:8: note: Also imported here
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/PremiereScreen.swift:1:8: note: Also imported here
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/Recordings.swift:2:8: note: Also imported here
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Screens/ShiftScreen.swift:1:8: note: Also imported here
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Films/Jobs/SoundJobs.swift:1:8: note: Also imported here
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/SoundStage.swift:2:8: note: Also imported here
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/Soundtrack.swift:2:8: note: Also imported here
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Stations/StageStation.swift:2:8: note: Also imported here
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Voice/VoiceBand.swift:1:8: note: Also imported here
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Voice/VoiceScreen.swift:2:8: note: Also imported here
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/VoiceTape.swift:3:8: note: Also imported here
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+/Users/runner/work/cinema-game/cinema-game/App/Core/Voices.swift:3:8: note: Also imported here
+import SoundLab
+       ^ (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftdoc” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.abi.json” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftmodule” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+** BUILD FAILED **
+

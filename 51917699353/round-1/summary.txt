@@ -1,0 +1,21 @@
+46c51db The dubbing room: five games for the ears and for the player's own voice [skip ci]
+FAIL mac (120 s)
+App/Films/CallScreen.swift:1:8: error: unable to resolve module dependency: 'SoundLab'
+App/Films/CallScreen.swift:1:8: error: Unable to resolve module dependency: 'SoundLab'
+App/House/AssemblyScreen.swift:2:8: error: unable to resolve module dependency: 'StudioCore'
+App/House/AssemblyScreen.swift:2:8: error: Unable to resolve module dependency: 'StudioCore'
+Packages/CinemaKit/Sources/SoundLab/Speech/Ear.swift:179:41: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+Packages/CinemaKit/Sources/StudioCore/CrewCall.swift:3:8: error: unable to resolve module dependency: 'SoundLab'
+Packages/CinemaKit/Sources/StudioCore/CrewCall.swift:3:8: error: Unable to resolve module dependency: 'SoundLab'
+error: The file “RollCredits.abi.json” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftdoc” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftmodule” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “SoundLab.abi.json” couldn’t be opened because there is no such file. (in target 'SoundLab' from project 'CinemaKit')
+error: The file “SoundLab.swiftdoc” couldn’t be opened because there is no such file. (in target 'SoundLab' from project 'CinemaKit')
+error: The file “SoundLab.swiftmodule” couldn’t be opened because there is no such file. (in target 'SoundLab' from project 'CinemaKit')
+error: The file “SoundLab.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'SoundLab' from project 'CinemaKit')
+error: The file “StudioCore.abi.json” couldn’t be opened because there is no such file. (in target 'StudioCore' from project 'CinemaKit')
+error: The file “StudioCore.swiftdoc” couldn’t be opened because there is no such file. (in target 'StudioCore' from project 'CinemaKit')
+error: The file “StudioCore.swiftmodule” couldn’t be opened because there is no such file. (in target 'StudioCore' from project 'CinemaKit')
+error: The file “StudioCore.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'StudioCore' from project 'CinemaKit')
