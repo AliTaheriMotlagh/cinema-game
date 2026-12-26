@@ -23,3 +23,6 @@ FAIL package (36 s)
 Packages/CinemaKit/Sources/SoundLab/Speech/Ear.swift:179:41: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
     |                                         `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
 try-testBothLanguages on iPhone 17e, iOS-26-5
+error: unexpected service error: The Xcode build system has crashed. Build again to continue.
+	unexpected service error: The Xcode build system has crashed. Build again to continue.
+FAIL try-testBothLanguages (264 s)
