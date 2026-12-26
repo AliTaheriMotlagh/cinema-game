@@ -18,32 +18,51 @@ struct CallSheet: View {
         ZStack(alignment: .topLeading) {
             // Until the studio stands there is nothing to see, and after that it waits behind the paper.
             Theme.black.opacity(host.isReady ? 0.42 : 1).ignoresSafeArea().animation(.easeOut(duration: 1.2), value: host.isReady)
-            ScrollView {
-                let layout = isWide ? AnyLayout(HStackLayout(alignment: .top, spacing: px(22))) : AnyLayout(VStackLayout(spacing: px(18)))
-                layout {
-                    Paper(colour: Theme.paper(.direction)) { page }.frame(maxWidth: px(540)).readByRemote()
-                    jobs.frame(maxWidth: px(isWide ? 420 : 540)).remoteRegion(fills: false)
-                }
-                .padding(.top, px(room.isTall ? 64 : 26)).padding(.bottom, px(96)).padding(.horizontal, px(18)).frame(maxWidth: .infinity, minHeight: room.height)
-            }
-            .scrollIndicators(.never)
-            start.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+            if isWide { sideBySide } else { oneBelowTheOther }
             BackButton(symbol: "xmark").inCorner()
         }
     }
 
-    /// Always in sight, however long the paper is.
-    private var start: some View {
-        Group {
-            if let problem = host.problem {
-                Text(problem).font(.label(15)).foregroundStyle(Theme.record).multilineTextAlignment(.center)
-            } else if host.isReady {
-                ActionButton(title: "Walk in", symbol: "door.left.hand.open", action: walkIn).accessibilityIdentifier("walkIn")
-            } else { Working(text: "The studio is being lit") }
+    /// The paper on one side, the jobs and the door on the other. What is too long scrolls by itself, so nothing lies on anything.
+    private var sideBySide: some View {
+        HStack(alignment: .center, spacing: px(22)) {
+            Scrolled { Paper(colour: Theme.paper(.direction)) { page } }.frame(maxWidth: px(540)).readByRemote()
+            VStack(alignment: .leading, spacing: px(10)) {
+                question
+                Scrolled { jobs }
+                start.frame(maxWidth: .infinity)
+            }
+            .frame(maxWidth: px(420)).remoteRegion(fills: false)
         }
-        .padding(.top, px(30)).padding(.bottom, px(16)).frame(maxWidth: .infinity)
-        .background { LinearGradient(colors: [.clear, .black.opacity(0.85)], startPoint: .top, endPoint: .bottom).ignoresSafeArea().allowsHitTesting(false) }
-        .remoteRegion()
+        .padding(.vertical, px(room.isShallow ? 14 : 30)).padding(.trailing, px(18)).padding(.leading, px(room.isShallow ? 46 : 18)).frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private var oneBelowTheOther: some View {
+        ZStack(alignment: .bottom) {
+            ScrollView {
+                VStack(spacing: px(18)) {
+                    Paper(colour: Theme.paper(.direction)) { page }.readByRemote()
+                    VStack(alignment: .leading, spacing: px(8)) {
+                        question
+                        jobs
+                    }
+                    .remoteRegion(fills: false)
+                }
+                .frame(maxWidth: px(540)).padding(.top, px(64)).padding(.bottom, px(96)).padding(.horizontal, px(18)).frame(maxWidth: .infinity, minHeight: room.height)
+            }
+            .scrollIndicators(.never)
+            // Always in sight, however long the paper is.
+            start.padding(.top, px(30)).padding(.bottom, px(16)).frame(maxWidth: .infinity)
+                .background { LinearGradient(colors: [.clear, .black.opacity(0.85)], startPoint: .top, endPoint: .bottom).ignoresSafeArea().allowsHitTesting(false) }.remoteRegion()
+        }
+    }
+
+    @ViewBuilder private var start: some View {
+        if let problem = host.problem {
+            Text(problem).font(.label(15)).foregroundStyle(Theme.record).multilineTextAlignment(.center)
+        } else if host.isReady {
+            ActionButton(title: "Walk in", symbol: "door.left.hand.open", action: walkIn).accessibilityIdentifier("walkIn")
+        } else { Working(text: "The studio is being lit") }
     }
 
     private var page: some View {
@@ -86,9 +105,10 @@ struct CallSheet: View {
 
     // MARK: What to do there
 
+    private var question: some View { Text(say("What do you do today?")).font(.title(22)).shadow(color: .black, radius: 4).accessibilityAddTraits(.isHeader) }
+
     private var jobs: some View {
         VStack(alignment: .leading, spacing: px(8)) {
-            Text(say("What do you do today?")).font(.title(22)).shadow(color: .black, radius: 4).accessibilityAddTraits(.isHeader)
             JobRow(symbol: "figure.walk", title: "Look round", note: "Talk to whoever you like. Everybody has work for you.", colour: .white, stars: nil, isOn: host.job == nil) { host.job = nil }.accessibilityIdentifier("job.look")
             ForEach(FloorTask.ready) { task in
                 let isOut = task.needsBothHands && !Self.hasBothHands

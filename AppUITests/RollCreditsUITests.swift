@@ -31,14 +31,16 @@ final class RollCreditsUITests: XCTestCase {
     private func reach(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
         let target = element(id), glass = app.frame
         for _ in 0 ..< 30 {
-            var share: CGFloat = 0.5
+            // Of two lists side by side the one with the thing in it is the one to push.
+            var share: CGFloat = 0.5, column: CGFloat = 0.5
             if target.exists {
                 let place = target.frame
                 if glass.contains(place), target.isHittable { break }
                 share = max(-0.5, min(0.5, (place.midY - glass.midY) / glass.height))
+                if place.midX > glass.minX, place.midX < glass.maxX { column = (place.midX - glass.minX) / glass.width }
             }
-            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5 + share / 2))
-            let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5 - share / 2))
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: column, dy: 0.5 + share / 2))
+            let end = app.coordinate(withNormalizedOffset: CGVector(dx: column, dy: 0.5 - share / 2))
             start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .default, thenHoldForDuration: 0.3)
         }
         XCTAssertTrue(target.waitForExistence(timeout: 20), "\(id) never appeared", file: file, line: line)
@@ -340,15 +342,22 @@ final class RollCreditsUITests: XCTestCase {
         start.press(forDuration: 0.05, thenDragTo: start.withOffset(way), withVelocity: .default, thenHoldForDuration: seconds)
     }
 
-    /// Whoever has something to say or to do on the set right now, by the names of the things on the glass.
-    private func onOffer() throws -> [String: String] {
-        var out: [String: String] = [:]
+    /// Everything that lies on the glass right now, by its name: what it says, where it is, and whether it can be pressed. It is
+    /// one look, because on a set things come and go while somebody is still reading.
+    private func onOffer() throws -> [String: (label: String, place: CGRect, isButton: Bool)] {
+        var out: [String: (label: String, place: CGRect, isButton: Bool)] = [:]
         func look(_ one: any XCUIElementSnapshot) {
-            if !one.identifier.isEmpty, one.isEnabled { out[one.identifier] = one.label }
+            if !one.identifier.isEmpty, one.isEnabled, out[one.identifier] == nil { out[one.identifier] = (one.label, one.frame, one.elementType == .button) }
             for child in one.children { look(child) }
         }
         try look(app.snapshot())
         return out
+    }
+
+    /// Touches the glass where something was seen.
+    private func touch(_ place: CGRect) {
+        guard app.frame.contains(CGPoint(x: place.midX, y: place.midY)) else { return }
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: place.midX - app.frame.minX, dy: place.midY - app.frame.minY)).tap()
     }
 
     /// A newcomer walks into the studio from the title, learns to walk, to look round and to talk, takes a break, has a job
@@ -424,9 +433,9 @@ final class RollCreditsUITests: XCTestCase {
         while Date.now < end, !element("crewPass").exists {
             let now = try onOffer()
             if now["rolling"] != nil, !hasRolled { hasRolled = true; keep("Rolling") }
-            if let line = now["line"], said.insert(line).inserted, said.count == 2 { keep("A line") }
+            if let line = now["line"]?.label, said.insert(line).inserted, said.count == 2 { keep("A line") }
             if now["sheet"] != nil, seen.insert("sheet").inserted { keep("What the director thinks") }
-            if let way = ways.first(where: { now[$0] != nil }) { if element(way).isHittable { element(way).tap() } } else if now["floorTitle"] != nil, element("floorTitle").elementType == .button { element("floorTitle").tap() }
+            if let next = ways.lazy.compactMap({ now[$0] }).first ?? now["floorTitle"].flatMap({ $0.isButton ? $0 : nil }) { touch(next.place) }
             Thread.sleep(forTimeInterval: 0.4)
         }
         XCTAssertTrue(element("crewPass").exists, "The day never ended")

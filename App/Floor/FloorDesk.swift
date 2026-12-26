@@ -15,7 +15,8 @@ struct FloorDesk: View {
                     .reads().transition(.opacity).accessibilityIdentifier("shown")
             }
             if let step = host.lesson { FloorCoach(host: host, step: step, isOnGlass: false).transition(.opacity).id(step) }
-            if let caption = host.caption { Subtitle(caption: caption, isMine: caption.person == FloorWorld.player).transition(.opacity) }
+            // The next words get a box of their own, because a box that grows into another one leaves them outside for a moment.
+            if let caption = host.caption { Subtitle(caption: caption, isMine: caption.person == FloorWorld.player).id(caption).transition(.asymmetric(insertion: .opacity, removal: .identity)) }
             if let line = host.line {
                 LineStrip(host: host, line: line).transition(.move(edge: .bottom).combined(with: .opacity))
             } else if host.hasLens {

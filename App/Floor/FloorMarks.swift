@@ -79,14 +79,26 @@ struct FloorGlass: View {
         return DragGesture(minimumDistance: 0).onChanged { g in
             begin()
             touched?.far = max(touched?.far ?? 0, hypot(g.translation.width, g.translation.height))
-            let dx = g.translation.width - last.width, dy = g.translation.height - last.height
-            last = g.translation
-            // With a lens before the eye a hand moves the picture itself, and a long lens turns slowly.
-            let calm: CGFloat = host.isInFinder ? 0.45 : 1
-            host.hands.drag(SIMD2(Float(-dx / max(size.width, 1) * calm) * 2.7, Float(-dy / max(size.height, 1) * calm) * 1.3))
+            turn(to: g.translation, speed: hypot(g.velocity.width, g.velocity.height) / px(1), size)
         }.onEnded { g in
+            // The last bit of a quick drag comes only when the finger has left the glass.
+            turn(to: g.translation, speed: hypot(g.velocity.width, g.velocity.height) / px(1), size)
             last = .zero
             end(CGPoint(x: g.location.x + left, y: g.location.y), size)
+        }
+    }
+
+    /// Turns the head by the way of a hand, on a large glass no slower than on a small one. A quick hand turns it further,
+    /// because whoever calls may stand behind one's back.
+    private func turn(to way: CGSize, speed: CGFloat, _ size: CGSize) {
+        let dx = way.width - last.width, dy = way.height - last.height
+        last = way
+        if host.isInFinder {
+            // With a lens before the eye the hand moves the picture itself, and a long lens turns slowly.
+            host.hands.drag(SIMD2(Float(-dx / max(size.width, 1)) * 1.2, Float(-dy / max(size.height, 1)) * 0.58))
+        } else {
+            let haste = Float(min(1, max(0, (speed - 250) / 1000))), reach: Float = (Device.hasKeyboardFirst ? 0.0026 : 0.0044) * (1 + 0.8 * haste)
+            host.hands.drag(SIMD2(Float(-dx / px(1)), Float(-dy / px(1)) * 0.72) * reach)
         }
     }
     #endif

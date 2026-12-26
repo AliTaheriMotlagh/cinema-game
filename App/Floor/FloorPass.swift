@@ -16,20 +16,26 @@ struct FloorPause: View {
     var body: some View {
         ZStack {
             Theme.black.opacity(0.74).ignoresSafeArea()
-            ScrollView {
-                VStack(spacing: px(16)) {
-                    let layout = isWide ? AnyLayout(HStackLayout(alignment: .top, spacing: px(22))) : AnyLayout(VStackLayout(spacing: px(16)))
-                    layout {
-                        if let task = host.task { Paper(colour: Theme.paper(Role.named(task.role).department)) { page(task) }.frame(maxWidth: px(540)).readByRemote() } else { jobs.frame(maxWidth: px(isWide ? 440 : 540)) }
-                        controls.frame(maxWidth: px(isWide ? 380 : 540))
+            VStack(spacing: px(12)) {
+                if isWide {
+                    HStack(alignment: .center, spacing: px(22)) {
+                        Scrolled { card }.frame(maxWidth: px(host.task == nil ? 440 : 540))
+                        Scrolled { controls }.frame(maxWidth: px(380))
                     }
+                    .frame(maxHeight: room.isShallow ? .infinity : nil)
+                } else {
+                    Scrolled { VStack(spacing: px(16)) { card; controls }.frame(maxWidth: px(540)) }
                 }
-                .padding(.top, px(26)).padding(.bottom, px(room.isNarrow ? 160 : 100)).padding(.horizontal, px(18)).frame(maxWidth: .infinity, minHeight: room.height)
+                ways
             }
-            .scrollIndicators(.never)
-            ways.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+            .padding(.vertical, px(room.isShallow ? 14 : 26)).padding(.horizontal, px(18)).frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .reads()
+    }
+
+    /// The job in hand, and for whoever has none who could use them.
+    @ViewBuilder private var card: some View {
+        if let task = host.task { Paper(colour: Theme.paper(Role.named(task.role).department)) { page(task) }.readByRemote() } else { jobs }
     }
 
     /// Always in sight, however long the pages are.
@@ -42,9 +48,7 @@ struct FloorPause: View {
             }
             QuietButton(title: "Leave the set", symbol: "door.left.hand.open", action: goHome).accessibilityIdentifier("goHome")
         }
-        .frame(maxWidth: px(640)).padding(.top, px(30)).padding(.bottom, px(16)).padding(.horizontal, px(18)).frame(maxWidth: .infinity)
-        .background { LinearGradient(colors: [.clear, .black.opacity(0.9)], startPoint: .top, endPoint: .center).ignoresSafeArea().allowsHitTesting(false) }
-        .remoteRegion()
+        .frame(maxWidth: px(640)).remoteRegion()
     }
 
     private func page(_ task: FloorTask) -> some View {
