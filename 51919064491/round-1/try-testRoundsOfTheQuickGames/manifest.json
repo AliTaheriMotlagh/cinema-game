@@ -1,0 +1,62 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "8A32E761-88D7-4E21-921D-49DAEBD5B251.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "A camera menu_0_A6FA7555-DC36-46A3-8EE1-2461DD52A36B.png",
+        "timestamp" : 1798273982.293
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "72DD93F2-51B7-4C3B-95F3-2D8AAA8DBF8E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "On the table_0_054F0565-9277-49E6-A70A-83274612A9F4.png",
+        "timestamp" : 1798273955.778
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "DFCDDFD4-9CF2-4635-9FF5-09EEA60552DC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The rental house, over_0_452B2387-ADF1-45AE-B362-0F240452A283.png",
+        "timestamp" : 1798273948.381
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "B2AEF32A-F1F7-4A0D-B1EB-3A8FEEF3F598.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The rental house_0_C39E9C49-35CE-4DB8-8716-F1E921F9B048.png",
+        "timestamp" : 1798273910.135
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "8239AD96-07CD-4905-AADB-D079405A0982.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The dubbing room, over_0_F0C7A4EC-E38C-43B3-9817-92BE4B7E1A13.png",
+        "timestamp" : 1798273887.783
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "D92E94EA-ADE3-446E-A7CF-C9589D1E16F5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The dubbing room_0_C11570C2-EE59-493B-8C8E-3CC6F73E80F8.png",
+        "timestamp" : 1798273849.085
+      }
+    ],
+    "testIdentifier" : "RollCreditsUITests/testRoundsOfTheQuickGames()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/RollCreditsUITests/testRoundsOfTheQuickGames"
+  }
+]
