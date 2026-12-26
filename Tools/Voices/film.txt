@@ -1,0 +1,76 @@
+# Words of a film set that a dictionary of everyday English lacks or says wrongly: a word, and how it is said, in the
+# notation of CMUdict or in phones with stress marks. words.py puts them into the word list of the game.
+
+# people and things
+gaffer        G AE1 F ER0
+gaffers       G AE1 F ER0 Z
+foley         F OW1 L IY0
+clapperboard  K L AE1 P ER0 B AO2 R D
+clapperboards K L AE1 P ER0 B AO2 R D Z
+steadicam     S T EH1 D IY0 K AE2 M
+fresnel       F R AH0 N EH1 L
+fresnels      F R AH0 N EH1 L Z
+gimbal        G IH1 M B AH0 L
+gimbals       G IH1 M B AH0 L Z
+softbox       S AO1 F T B AA2 K S
+softboxes     S AO1 F T B AA2 K S IH0 Z
+snoot         S N UW1 T
+scrims        S K R IH1 M Z
+lavalier      L AA2 V AH0 L IH1 R
+dolly         D AA1 L IY0
+dailies       D EY1 L IY0 Z
+reshoot       R IY1 SH UW2 T
+reshoots      R IY1 SH UW2 T S
+compositor    K AH0 M P AA1 Z IH0 T ER0
+colorist      K AH1 L ER0 IH0 S T
+colourist     K AH1 L ER0 IH0 S T
+hypercardioid HH AY2 P ER0 K AA1 R D IY0 OY2 D
+cardioid      K AA1 R D IY0 OY2 D
+tarpaulin     T AA1 R P AH0 L IH0 N
+gusset        G AH1 S AH0 T
+checksum      CH EH1 K S AH2 M
+checksums     CH EH1 K S AH2 M Z
+
+# the picture
+bokeh         B OW1 K EH0
+anamorphic    AE2 N AH0 M AO1 R F IH0 K
+hyperfocal    HH AY2 P ER0 F OW1 K AH0 L
+midtones      M IH1 D T OW2 N Z
+widescreen    W AY1 D S K R IY2 N
+letterbox     L EH1 T ER0 B AA2 K S
+bedsheet      B EH1 D SH IY2 T
+codec         K OW1 D EH2 K
+codecs        K OW1 D EH2 K S
+gamut         G AE1 M AH0 T
+auteur        OW0 T ER1
+noir          N W AA1 R
+genre         ZH AA1 N R AH0
+genres        ZH AA1 N R AH0 Z
+montage       M AA0 N T AA1 ZH
+montages      M AA0 N T AA1 ZH IH0 Z
+mise          M IY1 Z
+scene         S IY1 N
+subtext       S AH1 B T EH2 K S T
+voiceover     V OY1 S OW2 V ER0
+
+# loanwords, with and without their accents
+cafe          K AH0 F EY1
+cafes         K AH0 F EY1 Z
+cliche        K L IY0 SH EY1
+cliches       K L IY0 SH EY1 Z
+decor         D EY0 K AO1 R
+melee         M EY1 L EY0
+
+# everyday words that are only British
+aeroplane     EH1 R AH0 P L EY2 N
+motorway      M OW1 T ER0 W EY2
+pyjamas       P AH0 JH AA1 M AH0 Z
+yoghurt       Y OW1 G ER0 T
+milliamperes  M IH2 L IY0 AE1 M P IH2 R Z
+
+# names of the game
+projectionist P R AH0 JH EH1 K SH AH0 N IH0 S T
+
+# a script's shorthand, said in full
+int           IH2 N T IH1 R IY0 ER0
+ext           EH2 K S T IH1 R IY0 ER0
