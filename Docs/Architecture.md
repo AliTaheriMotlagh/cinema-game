@@ -7,6 +7,8 @@ App            SwiftUI screens, one target for every platform
   Screens      title, crew list, lesson frame
   Stations     the seven kinds of lesson
   Films        the film builder: ten jobs and the premiere
+  House        the rental house: equipment to walk round, put together and switch on
+  Voice        the dubbing room: games for the ears and for the player's own voice
   Core         the game's memory, the live stage, sound, playback, export
   Kit          controls and the look
   Platform     the few places where platforms differ
@@ -77,6 +79,16 @@ place, a time or a dial the way it is.
 makes it by hand when there is no file. `Score` writes notes; `Orchestra` plays them from recorded instruments, and the
 desk brings every piece to the same loudness, so a mix never depends on who played.
 
+**A voice is made, and heard, here.** `Speaker` turns a sentence into speech sounds (`EnglishReader`, `PersianReader`), gives
+them time, melody and strength (`Acting`, `Delivery`), and sings them with two small networks that run on the processor
+(`Throat`). The same speech sounds move the lips. The way back is `Ear`: `Speaker.follow` lays a recording along the line that
+was asked for, says when each word began and which one was leaned on, and tells whether it was that line at all. `Manner`
+measures how it was said, against the player's own plain take and never against a stranger.
+
+**Equipment is catalogue, model and rules.** `Equipment*.swift` say what a thing is for and what goes on what; the models are
+built by code in `StageEngine/Equipment`; `RentalHouse` and `CameraMenu` hold the games and their marks. A menu is a list of
+settings with values, and the settings know what they do to each other: a larger picture takes speed away.
+
 **One stage.** There is one `Stage`, one renderer and one sound stage in the app (see `Game`). A screen opens a setup on
 the stage when it appears. Nothing heavy waits behind the screen in front.
 
@@ -104,7 +116,8 @@ stands up.
 
 ## Checks
 
-`Tools/tour.sh` lets the game walk through its own screens (`Tour`) and photographs each one, on any simulator. The
+`Tools/tour.sh` lets the game walk through its own screens (`Tour`) and photographs each one, on any simulator: all kinds of
+screens, or only the `days`, the `own` film, the `house`, the `voices` or the `menus`. The
 `Check` workflow runs the package tests and the UI tests on every push. The `Workshop` workflow keeps one Mac busy with
 everything else: every platform, every tour, and another round whenever new code arrives. Its results land on the branch
 `workshop-results`.
@@ -137,7 +150,8 @@ something changes that a player would notice. `Site/tested.json` says what was s
 `Content/` holds compiled assets: meshes and set manifests, ASTC textures and one file of animation clips.
 `Tools/AssetPipeline` makes them from the sources named in `manifest.json` with Blender: `cook_actor.py`, then `cook_hair.py`
 for people, `cook_set.py` for sets, `paint_backings.py` and `hang_backings.py` for the views beyond them.
-`Tools/Icon/make_icon.py` draws the icons.
+`Tools/Icon/make_icon.py` draws the icons. `Content/gear` holds a photograph of every model (`Tools/gear.sh`), and
+`Content/voices` the networks and word lists of the voices (`Tools/Voices`); where they come from is in `THIRD_PARTY.md`.
 
 ## Adding a lesson
 

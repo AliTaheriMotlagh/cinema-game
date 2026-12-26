@@ -34,7 +34,9 @@
     "revision": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
     "actors": [
       "Adults/Female_Adult_11", "Professions/Business_Female_01", "Adults/Female_Adult_15", "Adults/Male_Adult_07",
-      "Adults/Male_Adult_03", "Professions/Business_Male_05", "Professions/Business_Male_04", "Adults/Male_Adult_02"
+      "Adults/Male_Adult_03", "Professions/Business_Male_05", "Professions/Business_Male_04", "Adults/Male_Adult_02",
+      "Adults/Male_Adult_05", "Adults/Female_Adult_04", "Professions/Delivery_Male_01", "Adults/Male_Adult_04",
+      "Adults/Female_Adult_09", "Adults/Female_Adult_13", "Adults/Male_Adult_11", "Adults/Female_Adult_12"
     ],
     "clips": [
       "m_idle_neutral_04", "m_idle_neutral_08", "m_idle_nervous_01", "m_idle_angry_01", "m_idle_breathe_03",
@@ -53,7 +55,33 @@
       "f_sit_chair_idle_relaxed_01", "f_sit_chair_idle_waiting_01", "f_sit_chair_gestic_thoughtful",
       "f_sit_chair_gestic_shrug_01",
       "xy/m_walk_neutral_01", "xy/m_walk_slow_01", "xy/m_walk_fast_01", "xy/m_run_neutral_01",
-      "xy/f_walk_neutral_01", "xy/f_walk_slow_01", "xy/f_walk_fast_01", "xy/f_run_neutral_01"
+      "xy/f_walk_neutral_01", "xy/f_walk_slow_01", "xy/f_walk_fast_01", "xy/f_run_neutral_01",
+      "m_idle_look_around_01", "f_idle_look_around_01", "m_idle_stretch_arms_01", "f_idle_stretch_arms_01",
+      "m_idle_yawn_01", "f_idle_yawn_01", "m_idle_scratch_head_01", "f_idle_scratch_head_01", "m_idle_touch_face_01",
+      "f_idle_touch_face_01", "m_idle_shake_leg_01", "f_idle_shake_leg_01", "m_idle_roll_head_01",
+      "f_idle_roll_head_01", "m_idle_waiting_01", "f_idle_waiting_01", "m_gestic_listen_accept_01",
+      "f_gestic_listen_accept_01", "m_gestic_listen_deny_01", "f_gestic_listen_deny_01", "m_gestic_laugh_loud",
+      "f_gestic_laugh_loud", "m_gestic_presentation_left_01", "f_gestic_presentation_left_01",
+      "m_gestic_presentation_right_01", "f_gestic_presentation_right_01", "m_gestic_talk_left_01",
+      "f_gestic_talk_left_01", "m_gestic_talk_right_01", "f_gestic_talk_right_01", "m_wave_01", "f_wave_01",
+      "m_claphands_01", "f_claphands_01", "m_cheer_01", "f_cheer_01", "m_documents_idle", "f_documents_idle",
+      "m_documents_check", "f_documents_check", "m_documents_note", "f_documents_note", "m_documentfile_idle",
+      "f_documentfile_idle", "m_drink_idle", "f_drink_idle", "m_drink_drinking", "f_drink_drinking",
+      "m_headphones_idle", "f_headphones_idle", "m_hold_bag_idle", "f_hold_bag_idle_01", "m_trolley_idle",
+      "f_trolley_idle", "m_work_mid", "f_work_mid", "m_work_table", "f_work_table", "m_knock_door", "f_knock_door",
+      "m_listen_door", "f_listen_door", "m_try_door_inwards", "f_try_door_inwards", "m_take_picture",
+      "f_take_picture", "m_crouch_idle", "f_crouch_idle", "m_crouch_gestic", "f_crouch_gestic",
+      "m_cell_phone_textmessage", "f_cell_phone_textmessage", "m_dancing_cool", "f_dancing_cool", "m_dancing_silly",
+      "f_dancing_silly", "xy/m_walk_start", "xy/m_walk_stop", "xy/m_run_start", "xy/m_run_stop",
+      "xy/m_walk_stroll_01", "xy/m_walk_cool_01", "xy/m_walk_drunk", "xy/m_walk_funny_01", "xy/m_run_slow_01",
+      "xy/f_walk_start", "xy/f_walk_stop", "xy/f_run_start", "xy/f_run_stop", "xy/f_walk_stroll_01",
+      "xy/f_walk_cool_01", "xy/f_walk_drunk", "xy/f_walk_funny_01", "xy/f_run_slow_01", "xy/f_walk_injured",
+      "xy/f_walk_self-assured", "xy/m_walk_bruised", "xy/m_walk_neutral_03", "xyz/m_turn_left_60",
+      "xyz/m_turn_left_90", "xyz/m_turn_left_120", "xyz/m_turn_left_180", "xyz/m_turn_right_60",
+      "xyz/m_turn_right_90", "xyz/m_turn_right_120", "xyz/m_turn_right_180", "xyz/m_sit_down_chair_01",
+      "xyz/m_sit_stand_up_chair_01", "xyz/f_turn_left_60", "xyz/f_turn_left_90", "xyz/f_turn_left_120",
+      "xyz/f_turn_left_180", "xyz/f_turn_right_60", "xyz/f_turn_right_90", "xyz/f_turn_right_120",
+      "xyz/f_turn_right_180", "xyz/f_sit_down_chair_01", "xyz/f_sit_stand_up_chair_01"
     ]
   }
 }

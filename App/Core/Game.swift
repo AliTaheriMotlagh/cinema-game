@@ -24,6 +24,19 @@ enum Route: Hashable {
     case plan(UUID)
     /// A place that somebody measured for a film.
     case location(UUID, String)
+    /// The rental house, one thing in it, that thing in pieces, and a quick game with all of them.
+    case house
+    case item(String)
+    case assembly(String, String)
+    case rental(RentalGame)
+    /// A camera of the house, switched on.
+    case menu(String)
+    /// Every set to walk about on, and one of them by the scene that is shot there today.
+    case sets
+    case floor(String)
+    /// The dubbing room, and one of its games.
+    case voices
+    case voice(VoiceGame)
     case notices
 }
 
@@ -40,6 +53,7 @@ final class Game {
     @ObservationIgnored let content: StageContent
     @ObservationIgnored let renderer: StageRenderer
     @ObservationIgnored let sound = SoundStage()
+    let voices: Voices
     @ObservationIgnored let company: Company
     let stage: Stage
     var problem: String?
@@ -75,7 +89,8 @@ final class Game {
         content = StageContent(device: device, folder: StageContent.locate())
         renderer = try StageRenderer(content: content)
         renderer.adaptsResolution = true
-        company = Company(content: content)
+        voices = Voices(folder: content.folder.appending(path: "voices"), sound: sound)
+        company = Company(content: content, booth: voices.booth)
         stage = Stage(content: content, renderer: renderer, company: company)
         for place in films.flatMap({ $0.own?.locations ?? [] }) { content.add(place) }
     }
@@ -101,6 +116,12 @@ final class Game {
         save()
     }
 
+    /// Something that is neither a lesson nor a day: a thing put together, a round in the rental house.
+    func record(_ id: String, score: Int) {
+        progress.record(id, score: score)
+        save()
+    }
+
     func speak(_ language: Language) {
         guard language != self.language else { return }
         // First the words, then the screens that show them.
@@ -114,6 +135,12 @@ final class Game {
     var isMuted: Bool {
         get { progress.isMuted ?? false }
         set { progress.isMuted = newValue; save() }
+    }
+
+    /// Changes something the player has chosen for themselves.
+    func change(_ change: (inout StudioCore.Progress) -> Void) {
+        change(&progress)
+        save()
     }
 
     var playerName: String { progress.name.isEmpty ? say("You") : progress.name }

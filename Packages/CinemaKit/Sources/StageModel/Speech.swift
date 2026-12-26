@@ -5,6 +5,10 @@ public enum Viseme: Int, Codable, CaseIterable, Sendable {
     case silence, pp, ff, th, dd, kk, ch, ss, nn, rr, aa, ee, ih, oh, ou
 }
 
+extension Viseme {
+    static let names = Dictionary(uniqueKeysWithValues: allCases.map { ("\($0)", $0) })
+}
+
 /// One mouth shape held from `time` for `length` seconds.
 public struct VisemeKey: Codable, Hashable, Sendable {
     public var time: Double
@@ -41,6 +45,15 @@ public enum LipSync {
     public static func keys(for text: String, wordTimes: [(range: Range<String.Index>, start: Double, end: Double)]) -> [VisemeKey] {
         wordTimes.flatMap { item in
             keys(for: words(in: String(text[item.range])), start: item.start, duration: max(0.06, item.end - item.start))
+        }
+    }
+
+    /// Mouth shapes when every sound is known, by the names of the shapes.
+    public static func keys(for sounds: [(shape: String, start: Double, end: Double)]) -> [VisemeKey] {
+        sounds.reduce(into: []) { keys, sound in
+            let shape = Viseme.names[sound.shape] ?? .silence
+            // Two sounds with one form are one movement.
+            if let last = keys.last, last.shape == shape, abs(last.time + last.length - sound.start) < 1e-3 { keys[keys.count - 1].length = sound.end - last.time } else { keys.append(VisemeKey(time: sound.start, length: sound.end - sound.start, shape: shape)) }
         }
     }
 

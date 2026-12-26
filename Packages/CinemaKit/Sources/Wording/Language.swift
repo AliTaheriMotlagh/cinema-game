@@ -89,6 +89,9 @@ public enum Wording {
 public extension String {
     /// This sentence in the language of the game. Names, and anything else nobody translated, stay as they are.
     var said: String { Wording.translation(of: self) ?? Wording.lettered(self) ?? Wording.figures(self) ?? Wording.missing(self) }
+
+    /// The same in one language, whatever the game speaks, and without the marks that only a screen needs.
+    func said(in language: Language) -> String { Script.plain(Wording.$rehearsed.withValue(language) { said }) }
 }
 
 /// Words that somebody says or writes, in the quotation marks of the language.

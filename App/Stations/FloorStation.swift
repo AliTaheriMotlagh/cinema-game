@@ -41,7 +41,7 @@ struct FloorStation: View {
         self.isLive = isLive
         self.finish = finish
         // Every day is unlucky in its own way, except for tests.
-        let seed: UInt64 = LaunchPlan.current.goesSomewhere || LaunchPlan.current.tours ? 7 : .random(in: 0 ... .max)
+        let seed: UInt64 = LaunchPlan.current.goesSomewhere || LaunchPlan.current.tour != nil ? 7 : .random(in: 0 ... .max)
         _day = State(initialValue: ShootingDay(lesson: plan, cast: ScriptScene.defaultCast[plan.scene] ?? [:], seed: seed))
     }
 

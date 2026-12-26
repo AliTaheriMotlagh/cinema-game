@@ -49,7 +49,7 @@ struct PageScreen: View {
         .reads()
         .overlay {
             if let beat, let index, draft.scenes[index].beats.indices.contains(beat) {
-                BeatCard(page: $draft.scenes[index], beat: beat, names: names(index), marks: marks(index), isNew: isNew, move: { move(index, beat, by: $0) }, erase: { erase(index, beat) }, close: { self.beat = nil }).id(beat)
+                BeatCard(page: $draft.scenes[index], beat: beat, names: names(index), faces: draft.faces ?? [:], marks: marks(index), isNew: isNew, move: { move(index, beat, by: $0) }, erase: { erase(index, beat) }, close: { self.beat = nil }).id(beat)
             }
         }
         .animation(.easeOut(duration: 0.2), value: beat)
@@ -312,6 +312,8 @@ private struct BeatCard: View {
     @Binding var page: ScriptScene
     var beat: Int
     var names: [String: String]
+    /// Who plays each character, by letter.
+    var faces: [String: String]
     var marks: [Mark]
     var isNew: Bool
     var move: (Int) -> Void
@@ -365,15 +367,17 @@ private struct BeatCard: View {
             .overlay(alignment: .bottom) { Rectangle().fill(Theme.ink.opacity(0.35)).frame(height: 1) }.accessibilityIdentifier("lineText")
         Text(say("What are they doing to the other person with it?")).font(.label(14)).opacity(0.65)
         VerbGrid(chosen: item.wrappedValue.emotion) { item.wrappedValue.emotion = $0 }
-        if VoiceTape.isPossible { VoiceRow(text: text, key: VoiceTape.key(text, by: page.character(item.wrappedValue.part), in: page.id)) }
+        VoiceRow(text: text, key: VoiceTape.key(text, by: page.character(item.wrappedValue.part), in: page.id), face: faces[page.character(item.wrappedValue.part)] ?? "", emotion: item.wrappedValue.emotion)
     }
 }
 
-/// The line in somebody's real voice.
+/// The line as the actor would say it, and in somebody's real voice.
 private struct VoiceRow: View {
     @Environment(Game.self) private var game
     var text: String
     var key: String
+    var face: String
+    var emotion: Emotion
 
     private var tape: VoiceTape { game.company.tape }
     private var isRolling: Bool { tape.state == .rolling(key) }
@@ -381,14 +385,25 @@ private struct VoiceRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: px(6)) {
             HStack(spacing: px(10)) {
-                Button { if isRolling { tape.cut(sound: game.sound) } else { roll() } } label: {
+                Button(action: perform) {
+                    let isSpeaking = game.voices.saying == key
                     HStack(spacing: px(8)) {
-                        Image(systemName: isRolling ? "stop.fill" : "mic.fill").foregroundStyle(isRolling ? .white : Theme.record).scaleEffect(isRolling ? 1 + tape.level * 0.5 : 1)
-                        Text(isRolling ? say("Stop") : tape.has(key) ? say("Say it again") : say("Say it yourself"))
+                        Image(systemName: isSpeaking ? "stop.fill" : "person.wave.2.fill")
+                        Text(isSpeaking ? say("Stop") : say("Hear \(CastMember.named(face).name)")).lineLimit(1)
                     }
-                    .font(.label(15)).padding(.horizontal, px(14)).frame(minHeight: px(44)).foregroundStyle(isRolling ? .white : Theme.ink).background(isRolling ? Theme.record : Theme.ink.opacity(0.1), in: .rect(cornerRadius: px(4))).contentShape(.rect)
+                    .font(.label(15)).padding(.horizontal, px(14)).frame(minHeight: px(44)).background(Theme.ink.opacity(0.1), in: .rect(cornerRadius: px(4))).contentShape(.rect)
                 }
-                .buttonStyle(Press()).disabled(text.allSatisfy(\.isWhitespace)).accessibilityIdentifier("record")
+                .buttonStyle(Press()).disabled(text.allSatisfy(\.isWhitespace) || isRolling).accessibilityIdentifier("perform")
+                if VoiceTape.isPossible {
+                    Button { if isRolling { tape.cut(sound: game.sound) } else { roll() } } label: {
+                        HStack(spacing: px(8)) {
+                            Image(systemName: isRolling ? "stop.fill" : "mic.fill").foregroundStyle(isRolling ? .white : Theme.record).scaleEffect(isRolling ? 1 + tape.level * 0.5 : 1)
+                            Text(isRolling ? say("Stop") : tape.has(key) ? say("Say it again") : say("Say it yourself")).lineLimit(1)
+                        }
+                        .font(.label(15)).padding(.horizontal, px(14)).frame(minHeight: px(44)).foregroundStyle(isRolling ? .white : Theme.ink).background(isRolling ? Theme.record : Theme.ink.opacity(0.1), in: .rect(cornerRadius: px(4))).contentShape(.rect)
+                    }
+                    .buttonStyle(Press()).disabled(text.allSatisfy(\.isWhitespace)).accessibilityIdentifier("record")
+                }
                 if tape.has(key), !isRolling {
                     MonitorButton(symbol: "play.fill", label: "Listen", action: listen).accessibilityIdentifier("listen")
                     MonitorButton(symbol: "trash", label: "Erase the recording") { tape.erase(key) }.accessibilityIdentifier("eraseVoice")
@@ -397,18 +412,24 @@ private struct VoiceRow: View {
             Text(note).font(.script(12)).opacity(0.7).fixedSize(horizontal: false, vertical: true)
         }
         // Whoever writes on, or leaves the page, has stopped speaking.
-        .onChange(of: key) { tape.cut(sound: game.sound) }
-        .onDisappear { tape.cut(sound: game.sound) }
+        .onChange(of: key) { tape.cut(sound: game.sound); game.voices.hush() }
+        .onDisappear { tape.cut(sound: game.sound); game.voices.hush() }
     }
 
     private var note: String {
         if tape.state == .refused { return say("The microphone is off for this game. You can turn it on in the settings of the device.") }
         if tape.has(key) { return say("They speak with this voice now. If you change the words, say them again.") }
-        let request = VoiceRequest(id: 0, text: text, isFemale: false, part: 0)
-        return VoiceBooth.speaks(request.language) ? say("Until you do, a voice of the device reads it.") : say("No voice on this device speaks this language. Until you say it yourself, it is a silent film with subtitles.")
+        return VoiceTape.isPossible ? say("\(CastMember.named(face).name) speaks it, the way you ask for it above. Or say it yourself, and they speak with your voice.") : say("\(CastMember.named(face).name) speaks it, the way you ask for it above.")
+    }
+
+    /// The writer hears at once whether anybody can say this.
+    private func perform() {
+        if game.voices.saying == key { game.voices.hush() } else { game.voices.say([.init(text, face, emotion.rawValue)], as: key, isWished: true) }
+        Haptics.click()
     }
 
     private func roll() {
+        game.voices.hush()
         let key = key
         Task { await tape.roll(key, sound: game.sound) }
         Haptics.thump()

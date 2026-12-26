@@ -200,10 +200,13 @@ fragment SurfaceOutput surfaceFragment(
     query.blockerTaps = capturePass ? 4 : max(6, int(frame.shadowTaps * 0.6));
     query.filterTaps = capturePass ? 4 : int(frame.shadowTaps);
     query.rotation = interleavedNoise(in.position.xy, frame.frameIndex) * 2.0 * kPi;
+    float inRoom = roomShare(frame, in.world);
+    query.sun = inRoom;
 
     float3 diffuse = 0.0, gloss = 0.0;
-    for (int i = 0; i < frame.lightCount; ++i) {
-        LightResult r = evaluateLight(lights[i], s, specular, shadows, table2, query);
+    // Only the lights that can reach this thing at all.
+    for (uint left = material.lights; left != 0; left &= left - 1) {
+        LightResult r = evaluateLight(lights[ctz(left)], s, specular, shadows, table2, query);
         diffuse += r.diffuse;
         gloss += r.specular;
     }
@@ -226,6 +229,8 @@ fragment SurfaceOutput surfaceFragment(
         float mip = sqrt(roughness) * float(STAGE_REFLECTION_MIPS - 1);
         float3 room = reflections.sample(linearClamp, direction, level(mip)).rgb * frame.reflectionCentre.w;
         ambientSpecular = mix(room, ambientSpecular, smoothstep(0.55, 0.95, roughness));
+        // The room was photographed for its own reflections. Out in the hall there is nothing to mirror.
+        ambientSpecular = mix(frame.hallLight.rgb, ambientSpecular, inRoom);
     }
     // The glass of a mirror shows the room as it is now, people and all. Its frame stays an ordinary surface.
     float silvered = 0.0;

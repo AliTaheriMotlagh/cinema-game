@@ -59,6 +59,8 @@ public struct SceneWork: Codable, Hashable, Identifiable, Sendable {
     public var reading: Reading?
     /// The page itself, when the player wrote it.
     public var page: ScriptScene?
+    /// The language the actors speak. Nil is English, as in every film from before they had a choice.
+    public var tongue: Language?
 
     public init(scene: String, state: StageState) {
         self.scene = scene
@@ -66,6 +68,8 @@ public struct SceneWork: Codable, Hashable, Identifiable, Sendable {
     }
 
     public var script: ScriptScene { page ?? .named(scene) }
+    /// A line of the script as the actors say it. What a player wrote is said the way it was written.
+    public func spoken(_ line: String) -> String { page == nil ? line.said(in: tongue ?? .english) : line }
     public var range: ClosedRange<Double> {
         let last = performance?.duration ?? 1, from = min(start, last - 0.5)
         return from ... max(from + 0.5, min(end ?? last, last))
@@ -179,6 +183,8 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
     public var ticks: Set<String>?
     /// Whether the words stand under the picture. Nil shows them to whoever reads another language than the actors speak.
     public var hasSubtitles: Bool?
+    /// Characters that the player has played in person, on the set to walk about on.
+    public var acted: Set<String>?
 
     public enum Campaign: String, Codable, CaseIterable, Sendable {
         case festival, internet, cinemas
@@ -208,7 +214,24 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
         campaign = .festival
         scenes = []
         scenes = story.scenes.compactMap { page in manifests(page.set).map { scene(page, manifest: $0) } }
+        if !story.isOwn { for i in scenes.indices { scenes[i].tongue = Wording.language } }
     }
+
+    /// The language of the film, or nil when the player wrote the lines: then they decide.
+    public var tongue: Language? { own == nil ? scenes.first?.tongue ?? .english : nil }
+
+    /// Has the film acted in another language. The mouths move differently, so nothing shot before can be used.
+    public mutating func speak(_ language: Language) {
+        guard let tongue, language != tongue else { return }
+        for i in scenes.indices {
+            scenes[i].tongue = language
+            scenes[i].restage()
+        }
+        premiere = nil
+    }
+
+    /// Whether the words stand under the picture: when nobody decided, for whoever plays in another language than the actors.
+    public var showsSubtitles: Bool { hasSubtitles ?? (tongue.map { $0 != Wording.language } ?? (Wording.language != .english || own?.isPersian == true)) }
 
     public var script: Story { own ?? .named(story) }
 
@@ -223,6 +246,17 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
             scenes[i].shots = []
             scenes[i].cuts = []
         }
+        premiere = nil
+    }
+
+    /// Puts a scene into the film that was shot on the set to walk about on. The other scenes stay as they are, even when
+    /// somebody else plays in them: it is not the first film in which a face changes.
+    public mutating func insert(_ work: SceneWork, at index: Int, from footage: FloorPrint) {
+        guard scenes.indices.contains(index) else { return }
+        scenes[index] = work
+        for actor in work.state.actors { cast[work.script.character(actor.id)] = actor.cast }
+        if let part = footage.take.part { acted = (acted ?? []).union([work.script.character(part)]) }
+        done.formUnion(footage.jobs)
         premiere = nil
     }
 
@@ -294,7 +328,7 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
     public func credits(player: String, earned: Set<String>) -> [(role: Role, name: String)] {
         let byPlayer = Set(done.flatMap(\.roles)).union(isOwn ? ["story", "writer"] : [])
         return Role.all.map { role in
-            if role.id == "actor" { return (role, cast.keys.sorted().compactMap { cast[$0] }.map { CastMember.named($0).name.said }.joined(separator: say(", "))) }
+            if role.id == "actor" { return (role, cast.sorted { $0.key < $1.key }.map { acted?.contains($0.key) == true ? player : CastMember.named($0.value).name.said }.joined(separator: say(", "))) }
             return (role, byPlayer.contains(role.id) || (earned.contains(role.id) && Self.crewRoles.contains(role.id)) ? player : "The Company")
         }
     }
@@ -370,6 +404,8 @@ public extension AutoCrew {
         let side: Float? = if let a = first["a"], let b = first["b"] { self.side(a, b, manifest) } else { nil }
         var c = camera(angle, base: state.camera, people: first, manifest: manifest, side: side, lens: lens)
         let isStill = performance.tracks.values.allSatisfy(\.moves.isEmpty)
+        // Whoever was filmed on a set to walk about on goes where they like. The legs stay where they are, and the head follows.
+        let isOnLegs = isStill && performance.tracks.values.contains { $0.path != nil }
         var take = CameraTake(base: c)
         let step = 1 / CameraTake.sampleRate, count = Int((performance.duration * CameraTake.sampleRate).rounded(.up))
         for i in 0 ... count {
@@ -378,7 +414,7 @@ public extension AutoCrew {
             if i.isMultiple(of: 3) {
                 let now = people(t)
                 let wanted = camera(angle, base: state.camera, people: now, manifest: manifest, side: side, lens: lens)
-                let hand: Float = isStill ? 0.035 : 0.14
+                let hand: Float = isStill && !isOnLegs ? 0.035 : 0.14
                 var turn = (wanted.yaw - c.yaw).remainder(dividingBy: 2 * .pi)
                 if !turn.isFinite { turn = 0 }
                 if isStill {
@@ -402,13 +438,29 @@ public extension AutoCrew {
     }
 
     /// A plain, honest edit: establish, then favour whoever carries the moment. The one whose scene it is also has the
-    /// moments in which somebody else is talking.
-    static func edit(_ work: SceneWork) -> [Cut] {
+    /// moments in which somebody else is talking. With `people` it also looks whether a picture has the face in it that it is for,
+    /// and shows all of the room while somebody walks through it.
+    static func edit(_ work: SceneWork, people: ((Double) -> People)? = nil) -> [Cut] {
         guard let play = work.performance, !work.shots.isEmpty else { return [] }
-        func pick(_ part: String?, tight: Bool, not previous: String?) -> Shot? {
+        func shows(_ shot: Shot, _ part: String?, _ time: Double) -> Bool {
+            guard let people else { return true }
+            return [0.4, 1.2].allSatisfy { later in
+                let t = min(time + later, play.duration), now = people(t), camera = shot.take.camera(at: t), inside = 0.02 ... 0.98
+                return (part.map { [$0] } ?? now.keys.sorted()).allSatisfy { name in
+                    guard let face = now[name], let seen = face.framed(by: camera) else { return false }
+                    return seen.isInFront && inside.contains(seen.eyes.x) && inside.contains(seen.eyes.y) && (part == nil || simd_dot(face.facing, simd_normalize(camera.position - face.eyes)) > 0)
+                }
+            }
+        }
+        func isWalking(_ time: Double) -> Bool {
+            guard let people else { return false }
+            let now = people(max(0, time)), later = people(min(play.duration, time + 0.6))
+            return now.contains { name, person in later[name].map { simd_distance($0.chest, person.chest) > 0.3 } ?? false }
+        }
+        func pick(_ part: String?, tight: Bool, not previous: String?, at time: Double = 0) -> Shot? {
             let mine = work.shots.filter { $0.isPlayers }
-            func fits(_ s: Shot) -> Bool { s.id != previous && s.angle?.favours == part && (part == nil || ((s.angle == .closeA || s.angle == .closeB) == tight)) }
-            return mine.first(where: fits) ?? work.shots.first(where: fits) ?? work.shots.first { $0.id != previous && $0.angle?.favours == part }
+            func fits(_ s: Shot) -> Bool { s.id != previous && s.angle?.favours == part && (part == nil || ((s.angle == .closeA || s.angle == .closeB) == tight)) && shows(s, part, time) }
+            return mine.first(where: fits) ?? work.shots.first(where: fits) ?? work.shots.first { $0.id != previous && $0.angle?.favours == part && shows($0, part, time) }
         }
         var cuts: [Cut] = []
         let opening = pick(nil, tight: false, not: nil) ?? work.shots[0]
@@ -418,15 +470,20 @@ public extension AutoCrew {
             let isLate = Double(i) >= Double(lines.count) * 0.55, isHeavy = item.line.duration > 3.2
             // Come in just before the line: the audience sees the thought first.
             let time = item.line.time - 0.3
+            // Whoever walks needs a room to walk through.
+            if isWalking(time), let last = cuts.last, time - last.time > 1.3, let wide = pick(nil, tight: false, not: last.shot, at: time) {
+                cuts.append(Cut(time: time, shot: wide.id))
+                continue
+            }
             // The last thing they are told lands on the face it is meant for.
-            if isLate, let eyes = work.eyes, item.actor != eyes, i == lines.lastIndex(where: { $0.actor != eyes }), let last = cuts.last, time - last.time > 1.3, i > 0, let shot = pick(eyes, tight: true, not: nil) {
+            if isLate, let eyes = work.eyes, item.actor != eyes, i == lines.lastIndex(where: { $0.actor != eyes }), let last = cuts.last, time - last.time > 1.3, i > 0, let shot = pick(eyes, tight: true, not: nil, at: time) {
                 if shot.id != last.shot { cuts.append(Cut(time: time, shot: shot.id)) }
                 continue
             }
-            if let last = cuts.last, time - last.time > 1.3 || i == 0 && time - last.time > 0.9, let shot = pick(item.actor, tight: isLate, not: last.shot) {
+            if let last = cuts.last, time - last.time > 1.3 || i == 0 && time - last.time > 0.9, let shot = pick(item.actor, tight: isLate, not: last.shot, at: time) {
                 cuts.append(Cut(time: time, shot: shot.id))
             }
-            if isHeavy, work.eyes != item.actor, let other = play.tracks.keys.first(where: { $0 != item.actor }), let last = cuts.last, let shot = pick(other, tight: isLate, not: last.shot) {
+            if isHeavy, work.eyes != item.actor, let other = play.tracks.keys.first(where: { $0 != item.actor }), let last = cuts.last, let shot = pick(other, tight: isLate, not: last.shot, at: item.line.time + item.line.duration * 0.62) {
                 let reaction = item.line.time + item.line.duration * 0.62
                 if reaction - last.time > 1.3 { cuts.append(Cut(time: reaction, shot: shot.id)) }
             }

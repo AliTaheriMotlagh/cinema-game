@@ -87,7 +87,7 @@ struct Dice {
 }
 
 /// Two-pole filter (Robert Bristow-Johnson's cookbook forms).
-struct Biquad {
+package struct Biquad {
     private var b0: Float, b1: Float, b2: Float, a1: Float, a2: Float
     private var x1: Float = 0, x2: Float = 0, y1: Float = 0, y2: Float = 0
 
@@ -99,22 +99,22 @@ struct Biquad {
         a2 = Float(a.2 / a.0)
     }
 
-    static func lowPass(_ frequency: Double, q: Double = 0.707) -> Biquad {
+    package static func lowPass(_ frequency: Double, q: Double = 0.707) -> Biquad {
         let w = 2 * .pi * min(frequency, 22000) / Audio.rate, alpha = sin(w) / (2 * q), c = cos(w)
         return Biquad(b: ((1 - c) / 2, 1 - c, (1 - c) / 2), a: (1 + alpha, -2 * c, 1 - alpha))
     }
 
-    static func highPass(_ frequency: Double, q: Double = 0.707) -> Biquad {
+    package static func highPass(_ frequency: Double, q: Double = 0.707) -> Biquad {
         let w = 2 * .pi * frequency / Audio.rate, alpha = sin(w) / (2 * q), c = cos(w)
         return Biquad(b: ((1 + c) / 2, -(1 + c), (1 + c) / 2), a: (1 + alpha, -2 * c, 1 - alpha))
     }
 
-    static func bandPass(_ frequency: Double, q: Double) -> Biquad {
+    package static func bandPass(_ frequency: Double, q: Double) -> Biquad {
         let w = 2 * .pi * min(frequency, 22000) / Audio.rate, alpha = sin(w) / (2 * q), c = cos(w)
         return Biquad(b: (alpha, 0, -alpha), a: (1 + alpha, -2 * c, 1 - alpha))
     }
 
-    mutating func process(_ x: Float) -> Float {
+    package mutating func process(_ x: Float) -> Float {
         let y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2
         x2 = x1
         x1 = x
@@ -123,7 +123,7 @@ struct Biquad {
         return y
     }
 
-    mutating func process(_ samples: inout [Float]) { for i in samples.indices { samples[i] = process(samples[i]) } }
+    package mutating func process(_ samples: inout [Float]) { for i in samples.indices { samples[i] = process(samples[i]) } }
 }
 
 /// A room round a sound: eight delay lines feeding each other through a Hadamard mix.

@@ -48,6 +48,10 @@ public final class ClipLibrary: Sendable {
         public var loops: Bool
         public var strikes: [Double]
         public var offset: Int
+        /// When the left foot comes down, so that two gaits can walk in step.
+        public var left: Double?
+        /// The way over the floor that belongs to the clip: metres to the left, metres ahead, and the turn.
+        public var way: [[Float]]?
     }
 
     struct Index: Codable {
@@ -81,6 +85,21 @@ public final class ClipLibrary: Sendable {
         return Double(clip.frames - 1) / rate
     }
 
+    /// How far a clip that goes somewhere has gone, and how far it has turned.
+    public func way(_ name: String, at time: Double) -> SIMD3<Float> {
+        guard let way = clips[name]?.way, way.count > 1 else { return .zero }
+        let x = min(max(time * rate, 0), Double(way.count - 1)), i = min(Int(x), way.count - 2), t = Float(x - Double(i))
+        let a = SIMD3(way[i][0], way[i][1], way[i][2]), b = SIMD3(way[i + 1][0], way[i + 1][1], way[i + 1][2])
+        return a + (b - a) * t
+    }
+
+    /// Seconds in which both feet come down once, and when in the clip the left one does.
+    public func gait(_ name: String) -> (cycle: Double, left: Double, speed: Double) {
+        guard let clip = clips[name], clip.speed > 0 else { return (1.1, 0, 1.1) }
+        let pairs = max(1, clip.strikes.count / 2)
+        return (Double(clip.frames - 1) / rate / Double(pairs), clip.left ?? clip.strikes.first ?? 0, Double(clip.speed))
+    }
+
     /// Hip position and local bone rotations at a time. Clips repeat, fading over the join when they are not loops.
     public func sample(_ name: String, at time: Double) -> (root: SIMD3<Float>, rotations: [simd_quatf]) {
         guard let clip = clips[name], clip.frames > 1 else {
@@ -90,6 +109,8 @@ public final class ClipLibrary: Sendable {
         if clip.loops {
             return raw(clip, at: time.truncatingRemainder(dividingBy: length) + (time < 0 ? length : 0))
         }
+        // Whoever has sat down stays down.
+        if clip.way != nil { return raw(clip, at: time) }
         let fade = min(0.8, length / 3), cycle = length - fade
         var t = time.truncatingRemainder(dividingBy: cycle)
         if t < 0 { t += cycle }
@@ -136,6 +157,10 @@ public final class ActorRig: Sendable {
     let legScale: Float
     public let pelvis: Int, spine: Int, chest: Int, neck: Int, head: Int, leftEye: Int, rightEye: Int, leftHand: Int, rightHand: Int
     public let leftFoot: Int, rightFoot: Int
+    /// Shoulder, elbow and hand of both arms, and everything above the hips.
+    let leftArm: [Int], rightArm: [Int], upper: [Bool]
+    /// Every joint of the fingers, from the palm outwards, and how far it bends round something as thick as a pole.
+    let leftFingers: [(bone: Int, bend: Float)], rightFingers: [(bone: Int, bend: Float)]
 
     public init(manifest: ActorManifest, clipBones: [String]) {
         self.manifest = manifest
@@ -163,6 +188,23 @@ public final class ActorRig: Sendable {
         rightHand = bone("R Hand")
         leftFoot = bone("L Foot")
         rightFoot = bone("R Foot")
+        leftArm = ["L UpperArm", "L Forearm", "L Hand"].map(bone)
+        rightArm = ["R UpperArm", "R Forearm", "R Hand"].map(bone)
+        func fingers(_ side: String) -> [(bone: Int, bend: Float)] {
+            var out: [(bone: Int, bend: Float)] = []
+            for (i, one) in manifest.bones.enumerated() where one.parent >= 0 && one.name.hasPrefix("\(side) Finger") {
+                let name = String(one.name.dropFirst("\(side) Finger".count)), isThumb = name.hasPrefix("0")
+                let bend: Float = name.count == 1 ? (isThumb ? 0.2 : 1.0) : name.hasSuffix("1") ? (isThumb ? 0.55 : 1.3) : (isThumb ? 0.7 : 0.8)
+                out.append((i, bend))
+            }
+            return out
+        }
+        leftFingers = fingers("L")
+        rightFingers = fingers("R")
+        let first = bone("Spine1")
+        var above = [Bool](repeating: false, count: manifest.bones.count)
+        for (i, bone) in manifest.bones.enumerated() { above[i] = i == first || (bone.parent >= 0 && above[bone.parent]) }
+        upper = above
         legScale = positions[pelvis].y / 0.895
     }
 
@@ -175,6 +217,22 @@ public final class ActorRig: Sendable {
             self.clip = clip
             self.time = time
             self.weight = weight
+        }
+    }
+
+    /// Where a hand has to be, in the space of the set, and how firmly.
+    public struct Reach: Sendable {
+        public var hand: ActorTrack.Grasp.Hand
+        public var target: SIMD3<Float>
+        public var weight: Float
+        /// Which way the thing runs that the hand closes round. Nil for a hand that only lies on it.
+        public var along: SIMD3<Float>?
+
+        public init(hand: ActorTrack.Grasp.Hand, target: SIMD3<Float>, weight: Float, along: SIMD3<Float>? = nil) {
+            self.hand = hand
+            self.target = target
+            self.weight = weight
+            self.along = along
         }
     }
 
@@ -192,7 +250,7 @@ public final class ActorRig: Sendable {
     }
 
     public func pose(
-        blends: [Blend], library: ClipLibrary, position: SIMD3<Float>, facing: Float, look: Look?, morphs: [Float]
+        blends: [Blend], over gestures: [Blend] = [], library: ClipLibrary, position: SIMD3<Float>, facing: Float, look: Look?, reaches: [Reach] = [], morphs: [Float]
     ) -> BodyPose {
         var root = SIMD3<Float>.zero
         var local: [simd_quatf]?
@@ -208,6 +266,13 @@ public final class ActorRig: Sendable {
                 local = s.rotations
                 root = s.root
             }
+        }
+        // What the arms do while the legs walk on.
+        for gesture in gestures where gesture.weight > 0.001 {
+            guard var current = local else { continue }
+            let s = library.sample(gesture.clip, at: gesture.time)
+            for (i, slot) in clipBone.enumerated() where upper[i] && slot >= 0 { current[slot] = simd_slerp(current[slot], s.rotations[slot], gesture.weight) }
+            local = current
         }
         let turn = simd_quatf(angle: facing, axis: SIMD3(0, 1, 0))
         let count = manifest.bones.count
@@ -236,7 +301,73 @@ public final class ActorRig: Sendable {
                 rotations[eye] = Self.turn(from: forward, to: wanted, limit: 0.5, weight: look.eyeWeight) * rotations[eye]
             }
         }
+        for reach in reaches where reach.weight > 0.001 { hold(reach, positions: &positions, rotations: &rotations, turn: turn) }
         return BodyPose(positions: positions, rotations: rotations, morphs: morphs)
+    }
+
+    /// A hand goes to a thing. When the thing runs through it, the palm comes to lie on it and the fingers close.
+    private func hold(_ reach: Reach, positions: inout [SIMD3<Float>], rotations: inout [simd_quatf], turn: simd_quatf) {
+        let hand = reach.hand == .left ? leftHand : rightHand, from = positions[hand]
+        stretch(reach.hand, to: from + (reach.target - from) * reach.weight, positions: &positions, rotations: &rotations, turn: turn)
+        guard let along = reach.along, simd_length(along) > 1e-4 else { return }
+        let first = palm(reach.hand, on: simd_normalize(along), positions, rotations)
+        // From the wrist to the middle of the palm, and half as thick as the thing is.
+        let wrist = reach.target - first.columns.0 * 0.082 - first.columns.1 * 0.024
+        stretch(reach.hand, to: from + (wrist - from) * reach.weight, positions: &positions, rotations: &rotations, turn: turn)
+        let lie = simd_quatf(palm(reach.hand, on: simd_normalize(along), positions, rotations)), fingers = reach.hand == .left ? leftFingers : rightFingers
+        let bends = fingers.map { rotations[manifest.bones[$0.bone].parent].inverse * rotations[$0.bone] }
+        rotations[hand] = simd_slerp(rotations[hand], lie, reach.weight)
+        for (finger, bend) in zip(fingers, bends) {
+            let parent = manifest.bones[finger.bone].parent
+            let closed = localRest[finger.bone] * simd_quatf(angle: finger.bend, axis: SIMD3(0, 0, 1))
+            rotations[finger.bone] = rotations[parent] * simd_slerp(bend, closed, reach.weight)
+            positions[finger.bone] = positions[parent] + rotations[parent].act(localOffsets[finger.bone])
+        }
+    }
+
+    /// How a hand lies on something that runs along a line: the fingers go on from the arm as straight as that allows, and the
+    /// palm stays on the side where it is. Fingers, palm and the edge of the hand are the axes of every hand here.
+    private func palm(_ hand: ActorTrack.Grasp.Hand, on line: SIMD3<Float>, _ positions: [SIMD3<Float>], _ rotations: [simd_quatf]) -> simd_float3x3 {
+        let arm = hand == .left ? leftArm : rightArm, now = rotations[arm[2]]
+        let edge = simd_dot(now.act(SIMD3(0, 0, 1)), line) < 0 ? -line : line
+        var ahead = positions[arm[2]] - positions[arm[1]]
+        ahead -= edge * simd_dot(ahead, edge)
+        if simd_length(ahead) < 0.04 {
+            ahead = now.act(SIMD3(1, 0, 0))
+            ahead -= edge * simd_dot(ahead, edge)
+        }
+        ahead = simd_length(ahead) > 1e-4 ? simd_normalize(ahead) : simd_normalize(simd_cross(SIMD3(0, 1, 0.01), edge))
+        return simd_float3x3(ahead, simd_cross(edge, ahead), edge)
+    }
+
+    /// Bends an arm so that its hand gets where it has to be. The elbow stays low and a little out, as elbows do.
+    private func stretch(_ hand: ActorTrack.Grasp.Hand, to wanted: SIMD3<Float>, positions: inout [SIMD3<Float>], rotations: inout [simd_quatf], turn: simd_quatf) {
+        let arm = hand == .left ? leftArm : rightArm, side: Float = hand == .left ? 1 : -1
+        let shoulder = positions[arm[0]], elbow = positions[arm[1]], hand = positions[arm[2]]
+        let upperLength = simd_distance(shoulder, elbow), lowerLength = simd_distance(elbow, hand)
+        var way = wanted - shoulder
+        let far = min(max(simd_length(way), abs(upperLength - lowerLength) + 0.02), (upperLength + lowerLength) * 0.995)
+        guard simd_length(way) > 1e-4 else { return }
+        way = simd_normalize(way)
+        // Two sides and the third: how far along the way the elbow lies, and how far beside it.
+        let along = (upperLength * upperLength - lowerLength * lowerLength + far * far) / (2 * far)
+        let beside = max(0, upperLength * upperLength - along * along).squareRoot()
+        let low = turn.act(SIMD3(side * 0.55, -1, -0.25))
+        var out = low - way * simd_dot(low, way)
+        out = simd_length(out) > 1e-4 ? simd_normalize(out) : SIMD3(0, -1, 0)
+        let newElbow = shoulder + way * along + out * beside, newHand = shoulder + way * far
+        swing(arm[0], from: elbow - shoulder, to: newElbow - shoulder, positions: &positions, rotations: &rotations)
+        swing(arm[1], from: positions[arm[2]] - positions[arm[1]], to: newHand - positions[arm[1]], positions: &positions, rotations: &rotations)
+    }
+
+    /// Turns a bone and everything that hangs from it.
+    private func swing(_ bone: Int, from a: SIMD3<Float>, to b: SIMD3<Float>, positions: inout [SIMD3<Float>], rotations: inout [simd_quatf]) {
+        guard simd_length(a) > 1e-5, simd_length(b) > 1e-5 else { return }
+        let q = Self.turn(from: simd_normalize(a), to: simd_normalize(b), limit: .pi, weight: 1), pivot = positions[bone]
+        for i in bone ..< manifest.bones.count where i == bone || isDescendant(i, of: bone) {
+            positions[i] = pivot + q.act(positions[i] - pivot)
+            rotations[i] = q * rotations[i]
+        }
     }
 
     private func aim(

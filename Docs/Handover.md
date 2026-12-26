@@ -21,9 +21,14 @@ one thing at a time: package tests, or one simulator, or one build.
 
 Seven kinds of lesson, 113 lessons for 31 jobs, the director's road with five shooting days, a working day for each of the
 31 jobs, five stories, ten jobs in the film builder with a call to answer after each, premiere, reviews, credits, export and
-sharing. All of it in English and in Persian, with one switch on the first screen. The actors speak English in both: no
-Persian voice comes with the systems that were looked at. Lines that a player writes in Persian are spoken by the player,
-or shown as subtitles.
+sharing. All of it in English and in Persian, with one switch on the first screen. The actors and the crew speak both
+languages, with voices that the game brings along and makes on the device (`SoundLab/Speech`, `Content/voices`).
+
+**The rental house** (`App/House`) has 102 models of real equipment: walk round them, take them apart and put them together,
+load the van, find what is missing, name them. **The menus of four cameras** can be switched on there, with eleven tasks from
+the set (`CameraMenu.swift`). **The dubbing room** (`App/Voice`) has five games for the ears and for the player's own voice:
+the game follows a spoken line word by word, hears which word carries it and how it was said (`Ear`, `Heard`,
+`VoiceRoom.swift`). It listens on the device and keeps nothing.
 
 **A film of your own** goes from the first sentence to a plan for the real set: script and recorded lines, real places built
 to their measures and walked through at any hour, clothes, props, storyboard with lens and distance, light plan with watts,
@@ -33,15 +38,15 @@ What was run, and where, is in the table below. GitHub's Macs did all of it; sim
 
 | Where | What was run | What came of it |
 |---|---|---|
-| The engine on a Mac | 180 package tests: film science, every lesson won, every working day mended, every film made and judged, own films, both languages, picture, sound | 179 passed in the last whole run. The answer to one lesson did not put a dimmed lamp back; that is mended, and the next `Check` has to show it |
-| iPhone 17e, iOS 26.5 | 8 runs by touch: first launch to a finished lesson, both languages, a board, a shooting day, a day on the job, a film up to its movie file, an own film up to its book, every station both ways | 7 passed. In the run through both languages the test took hold of a button under the brief. The test is mended, and the next `Check` has to show it |
+| The engine on a Mac | 180 package tests: film science, every lesson won, every working day mended, every film made and judged, own films, both languages, picture, sound | all pass |
+| iPhone 17e, iOS 26.5 | 8 runs by touch: first launch to a finished lesson, both languages, a board, a shooting day, a day on the job, a film up to its movie file, an own film up to its book, every station both ways | 7 passed. The one through both languages did not get out of a Persian brief. The way out had been there; the button of the set under it stood in its way (`BackButton`). Repaired on 26 December |
 | iPhone 16 Pro, iOS 27.2 | every kind of screen photographed, and the own film in both languages | looked at, one by one |
 | iPhone 17e | the Persian game and the Persian own film photographed | looked at, one by one |
-| Mac | 8 runs with a mouse and the menu bar, the own film among them. The Persian game and the English own film photographed | all pass, 50 frames a second |
-| iPad Pro 11 | the Persian own film photographed, standing up. The 5 older runs by touch passed this morning, before Persian and the own film came | pictures looked at. **The new runs by touch have not been made** |
-| Apple TV 4K, tvOS 27.2 | builds, and every kind of screen photographed in English. The older runs with the remote passed the day before | looked at, 18 frames a second. **No Persian, no own film, no new runs yet** |
-| Apple Vision Pro, visionOS 26.5 | builds. The older runs with a pinch passed this morning | **No Persian, no own film, no new runs yet** |
-| Archives for the App Store | iPhone and iPad, Mac, Apple TV, Vision Pro, unsigned, before Persian and the own film came | all four were complete: version, icons, shaders, sets, privacy and encryption answers |
+| Mac | 5 runs with a mouse and the menu bar, the own film among them. The Persian game and the English own film photographed | all pass, 50 frames a second |
+| iPad Pro 11 | the same 8 runs by touch as on the iPhone, and the Persian own film photographed, standing up | 7 passed, and the one through both languages failed as on the iPhone |
+| Apple TV 4K, tvOS 27.2 | 5 runs with the remote alone, the own film among them, and every kind of screen photographed in English | all pass, looked at, 18 frames a second. **Nobody has looked at Persian or at the own film there** |
+| Apple Vision Pro, visionOS 27.2 | builds, and every kind of screen photographed in English | what could be seen is right. The rented Mac was so slow that eight jobs of the film and the premiere show only the rehearsal, and all 5 runs with a pinch ended because the simulator no longer answered. **They have to be run again. No Persian and no own film looked at yet** |
+| Archives for the App Store | iPhone and iPad, Mac, Apple TV, Vision Pro, unsigned | all four complete: version, icons, shaders, sets, privacy and encryption answers |
 
 The frame rates come from simulators on rented Macs without a graphics chip of their own. Real devices should be faster, and
 the renderer lowers its resolution when they are not, but nobody has measured one.
@@ -50,7 +55,9 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 
 - A real iPhone, iPad, Apple TV or Vision Pro: installing, the real frame rate, heat, the gyroscope, haptics, the voices of
   the device, and lamps that go past white.
-- A real microphone. The own film records lines (`VoiceTape`), and no simulator has anything to say into it.
+- A real microphone. The own film and the dubbing room record lines (`VoiceTape`), and no simulator has anything to say into
+  it. Only the voices of the game itself were measured, and four that it does not know.
+- What the new voices sound like to somebody who speaks Persian or English from childhood.
 - The production book on real paper. It was opened as a file and looked at, not printed.
 - Dragging on Apple Vision Pro. In its simulator a test cannot even move Apple's own slider, so rings were turned with the
   buttons beside them, and the camera, the floor plan and the colour wheel still have to be pulled by a real hand.
@@ -60,7 +67,8 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 
 ## What is left, in order
 
-0. Finish the table above: `play-pad play-tv play-vision archive` and the tours `tour-fa-pad tour-fa-tv tour-fa-vision
+0. Finish the table above:
+   `play-vision` and the tours `tour-fa-pad tour-fa-tv tour-fa-vision
    tour-own-tv tour-own-vision` in the `Workshop` workflow, or the same on a Mac of your own. Look at every picture,
    Persian on Apple TV and Vision Pro first.
 1. Run it on your own devices, one lesson, one shooting day and one film to the end. Note the frame rate with `-log`.

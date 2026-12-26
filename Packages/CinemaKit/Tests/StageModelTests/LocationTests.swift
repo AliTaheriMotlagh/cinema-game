@@ -24,7 +24,7 @@ struct LocationTests {
 
     @Test(arguments: [Location.room(named: "A flat"), .outside(named: "A yard"), warehouse()])
     func `Every set that is built can be drawn`(place: Location) throws {
-        let set = try SetBuilder.build(place, store: Self.store), m = set.manifest, stride = MemoryLayout<SetBuilder.Vertex>.stride
+        let set = try SetBuilder.build(place, store: Self.store), m = set.manifest, stride = MemoryLayout<Carpentry.Vertex>.stride
         #expect(stride == 28)
         #expect(m.id == place.id && m.marks == place.marks)
         for mesh in m.meshes {

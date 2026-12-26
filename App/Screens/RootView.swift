@@ -14,7 +14,6 @@ struct RootView: View {
                 screen.id(game.path).transition(.opacity)
             }
             .frame(width: geometry.size.width, height: geometry.size.height)
-            .overlay(alignment: .bottom) { ProbeLabel() }
             .environment(\.room, geometry.size)
             .environment(\.wings, max(0, min(geometry.safeAreaInsets.leading, geometry.safeAreaInsets.trailing) - px(22)))
         }
@@ -36,7 +35,7 @@ struct RootView: View {
 
     private var isOnSet: Bool {
         switch game.path.last {
-        case .lesson, .shift, .job, .premiere: true
+        case .lesson, .shift, .job, .premiere, .voice, .menu, .floor: true
         default: false
         }
     }
@@ -57,6 +56,15 @@ struct RootView: View {
         case let .page(id, scene): if let film = game.film(id), film.isOwn { PageScreen(film: film, scene: scene) }
         case let .location(id, key): if let film = game.film(id), let place = film.own?.locations?.first(where: { $0.key == key }) { LocationScreen(film: id, place: place) }
         case let .plan(id): if let film = game.film(id) { PlanScreen(film: film) }
+        case .house: HouseScreen()
+        case let .item(id): if let item = Equipment.named(id) { ItemScreen(item: item) }
+        case let .assembly(id, model): if let item = Equipment.named(id) { AssemblyScreen(item: item, model: model) }
+        case let .rental(quiz): RentalScreen(quiz: quiz)
+        case let .menu(id): MenuScreen(menu: .named(id))
+        case .sets: SetsScreen()
+        case let .floor(scene): FloorScreen(scene: .named(scene), game: game)
+        case .voices: VoicesScreen()
+        case let .voice(quiz): VoiceScreen(quiz: quiz)
         case .notices: NoticesScreen()
         }
     }
@@ -64,8 +72,8 @@ struct RootView: View {
     /// Lets tests and screenshots start on any screen. See LaunchPlan.
     private func openRequestedScreen() {
         let plan = LaunchPlan.current
-        if plan.tours {
-            Task { await Tour.run(game, plan) }
+        if let tour = plan.tour {
+            Task { await Tour.run(game, tour) }
             return
         }
         guard plan.goesSomewhere else { return }
@@ -84,6 +92,24 @@ struct RootView: View {
             let id = game.newFilm(.blank(title: "")).id
             game.rewrite(id, as: .example())
             game.path = [.films, .film(id), .plan(id)]
+        } else if let id = plan.item {
+            game.path = [.house, .item(id)]
+        } else if let id = plan.assembly {
+            game.path = [.house, .item(id), .assembly(id, Equipment.named(id)?.models.first?.id ?? "")]
+        } else if let quiz = plan.rental {
+            game.path = [.house, .rental(quiz)]
+        } else if let id = plan.menu {
+            game.path = [.house, .item("camera"), .menu(id)]
+        } else if let scene = plan.floor {
+            game.path = [.sets, .floor(scene)]
+        } else if plan.opensSets {
+            game.path = [.sets]
+        } else if let quiz = plan.voice {
+            game.path = [.voices, .voice(quiz)]
+        } else if plan.opensVoices {
+            game.path = [.voices]
+        } else if plan.opensHouse {
+            game.path = [.house]
         } else if plan.opensCareer {
             game.path = [.career]
         } else if plan.opensFilms {
@@ -92,96 +118,19 @@ struct RootView: View {
     }
 }
 
-/// Which of several ways to build the way out is tried. Only on the branch "probe".
-@Observable @MainActor
-final class Probe {
-    static let variant = Int(UserDefaults.standard.string(forKey: "variant") ?? "0") ?? 0
-    static let shared = Probe()
-    static var presses = 0 { didSet { shared.presses = presses } }
-    var presses = 0
-    var downs = 0
-    var touch = "no touch"
-}
-
-struct ProbeLabel: View {
-    @Environment(Game.self) private var game
-    var body: some View {
-        Text(verbatim: "depth \(game.path.count) presses \(Probe.shared.presses) downs \(Probe.shared.downs) \(Probe.shared.touch)").font(.system(size: 7)).accessibilityIdentifier("probe")
-            .allowsHitTesting(false)
-            #if os(iOS)
-            .background { if UserDefaults.standard.string(forKey: "spy") != nil { SpyView().allowsHitTesting(false) } }
-            #endif
-    }
-}
-
-#if os(iOS)
-import UIKit
-
-/// Watches every finger on the window without taking part, and says which view it met and who else was listening.
-private struct SpyView: UIViewRepresentable {
-    final class Holder: UIView {
-        override func didMoveToWindow() {
-            super.didMoveToWindow()
-            guard let window, !(window.gestureRecognizers ?? []).contains(where: { $0 is Spy }) else { return }
-            let spy = Spy()
-            spy.delegate = spy
-            spy.cancelsTouchesInView = false
-            spy.delaysTouchesEnded = false
-            window.addGestureRecognizer(spy)
-        }
-    }
-
-    func makeUIView(context _: Context) -> Holder { Holder() }
-    func updateUIView(_: Holder, context _: Context) {}
-}
-
-private final class Spy: UIGestureRecognizer, UIGestureRecognizerDelegate {
-    private var note = "", others: [UIGestureRecognizer] = []
-    func gestureRecognizer(_: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith _: UIGestureRecognizer) -> Bool { true }
-
-    private func short(_ thing: Any) -> String { String(String(describing: type(of: thing)).prefix(34)) }
-
-    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
-        guard let touch = touches.first, let window = view as? UIWindow else { return }
-        let at = touch.location(in: window)
-        var chain: [String] = [], next = touch.view
-        while let one = next, chain.count < 4 { chain.append(short(one)); next = one.superview }
-        others = touch.gestureRecognizers ?? []
-        note = "at \(Int(at.x)),\(Int(at.y)) of \(Int(window.bounds.width)) on \(chain.joined(separator: "<")) hears \(Set(others.map(short)).sorted().joined(separator: "+"))"
-        Probe.shared.touch = note
-    }
-
-    override func touchesEnded(_: Set<UITouch>, with _: UIEvent) { finish("up") }
-    override func touchesCancelled(_: Set<UITouch>, with _: UIEvent) { finish("cancelled") }
-
-    private func finish(_ how: String) {
-        let states = others.filter { !($0 is Spy) }.map { "\(short($0).prefix(18)):\($0.state.rawValue)" }.joined(separator: " ")
-        Probe.shared.touch = "\(how) \(note) states \(states)"
-        state = .failed
-    }
-}
-#endif
-
 /// Leaves a screen.
 struct BackButton: View {
     @Environment(Game.self) private var game
     @Environment(\.isCovered) private var isCovered
     var symbol = "chevron.backward"
 
-    private func act() {
-        Probe.presses += 1
-        if !game.path.isEmpty { game.path.removeLast() }
-    }
-
     var body: some View {
-        if Probe.variant == 1, isCovered {
+        // Under a brief or a review there is a second way out on top of this one. A player who does not see the screen would
+        // find both of them, so this one leaves nothing behind but its place.
+        if isCovered {
             Color.clear.frame(width: px(44), height: px(44)).accessibilityHidden(true)
-        } else if Probe.variant == 2 {
-            Button(action: act) { Image(systemName: symbol).frame(width: px(44), height: px(44)).background(.gray, in: .circle) }.buttonStyle(.plain).accessibilityIdentifier("back")
-        } else if Probe.variant == 3 {
-            Image(systemName: symbol).frame(width: px(44), height: px(44)).background(.gray, in: .circle).onTapGesture(perform: act).accessibilityIdentifier("back")
         } else {
-            MonitorButton(symbol: symbol, label: "Back", action: act).accessibilityIdentifier("back").comesLast()
+            MonitorButton(symbol: symbol, label: "Back") { if !game.path.isEmpty { game.path.removeLast() } }.accessibilityIdentifier("back").comesLast()
         }
     }
 }
@@ -193,7 +142,7 @@ extension View {
 
 private struct Corner: ViewModifier {
     @Environment(\.wings) private var wings
-    func body(content: Content) -> some View { content.padding(.top, px(12)).padding(.leading, wings > 0 && Probe.variant != 4 ? -wings : px(16)) }
+    func body(content: Content) -> some View { content.padding(.top, px(12)).padding(.leading, wings > 0 ? -wings : px(16)) }
 }
 
 extension View {

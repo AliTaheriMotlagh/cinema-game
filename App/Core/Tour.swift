@@ -9,15 +9,39 @@ import Wording
 enum Tour {
     private static let samples = ["op.closeup", "dp.nd", "gf.three", "pd.palette", "vx.key", "cl.balance", "di.block", "op.pan", "fp.rack", "so.boom", "op.zolly", "gr.dolly", "ac.clap", "fo.steps", "ad.day", "pr.budget", "sd.mix", "cm.score", "st.fall", "wr.subtext", "sc.continuity", "ca.read", "di.eyes", "di.rhyme", "ed.join", "ar.caption", "wr.secret", "ac.small", "id.pitch", "op.moment", "ed.hold"]
 
-    static func run(_ game: Game, _ plan: LaunchPlan) async {
-        let isFull = plan.toursFully
+    /// Named like the switch on the command line that asks for it.
+    enum Kind: String, CaseIterable { case short = "tour", full = "fullTour", days = "dayTour", own = "ownTour", house = "houseTour", voices = "voiceTour", menus = "menuTour", floor = "floorTour" }
+
+    static func run(_ game: Game, _ kind: Kind) async {
         try? await Task.sleep(for: .seconds(3))
-        if plan.toursDays || plan.toursOwn {
-            game.setName("Ada Reel")
-            if plan.toursOwn { await own(game) } else { await days(game) }
-            LaunchPlan.log("tour over")
-            return
+        if kind != .short, kind != .full { game.setName("Ada Reel") }
+        switch kind {
+        case .short, .full: await everything(game, isFull: kind == .full)
+        case .days: await days(game)
+        case .own: await own(game)
+        case .house: await house(game)
+        case .voices: await voices(game)
+        case .menus: await menus(game)
+        case .floor: await floor(game)
         }
+        LaunchPlan.log("tour over")
+    }
+
+    /// One job on the walkable set, from the board to the card at the end, done by a machine. The command line says which one.
+    private static func floor(_ game: Game) async {
+        game.setName("Ada Reel")
+        game.path = [.sets]
+        await stop("floor-board", seconds: 1.5)
+        var isOver = false
+        game.guide = { await stop("floor-\($0)", seconds: 0.4); isOver = $0 == "after" }
+        game.path = [.sets, .floor(LaunchPlan.current.floor ?? "reel1")]
+        await until(500) { isOver }
+        game.guide = nil
+        game.path = []
+        try? await Task.sleep(for: .seconds(1))
+    }
+
+    private static func everything(_ game: Game, isFull: Bool) async {
         await stop("00-welcome", seconds: 1)
         game.setName("Ada Reel")
         for id in ["dp.nd", "dp.exposure", "op.closeup", "ac.slate", "ac.clap"] { if let lesson = Lesson.named(id) { game.finish(lesson, score: 94) } }
@@ -66,8 +90,56 @@ enum Tour {
         await stop("24-reviews", seconds: 2)
         await visit(game, "22-poster", [.films, .film(id)], seconds: 3)
         await visit(game, "23-notices", [.notices])
+        await house(game, isShort: true)
         await export(game, id)
-        LaunchPlan.log("tour over")
+    }
+
+    /// Along the shelves: things whole, apart and alight, one of them put together, and the three quick games.
+    private static func house(_ game: Game, isShort: Bool = false) async {
+        if !isShort { await visit(game, "30-title", []) }
+        await visit(game, "31-house", [.house], seconds: 3)
+        for id in isShort ? ["camera", "fresnel"] : Equipment.all.map(\.id) {
+            var isOver = false
+            game.guide = { await stop("item-\(id)-\($0)", seconds: 0.3); isOver = $0 == "over" }
+            game.path = [.house, .item(id)]
+            await until(90) { isOver }
+        }
+        let steps: [(name: String, last: String, path: [Route])] = [("build-camera", "built", [.house, .item("camera"), .assembly("camera", "s35")])] + RentalGame.allCases.map { ("rental-\($0.rawValue)", "verdict", [.house, .rental($0)]) }
+        for step in steps {
+            var isOver = false
+            game.guide = { await stop("\(step.name)-\($0)", seconds: 0.3); isOver = $0 == step.last }
+            game.path = step.path
+            await until(120) { isOver }
+        }
+        game.guide = nil
+        await visit(game, "32-role", [.career, .role("gaffer")])
+        await visit(game, "33-house", [.house], seconds: 3)
+    }
+
+    /// Every camera, switched on.
+    private static func menus(_ game: Game) async {
+        for menu in CameraMenu.all {
+            var isOver = false
+            game.guide = { await stop("menu-\(menu.id)-\($0)", seconds: 0.3); isOver = $0 == "verdict" }
+            game.path = [.house, .item("camera"), .menu(menu.id)]
+            await until(120) { isOver }
+        }
+        game.guide = nil
+        await visit(game, "50-house", [.house], seconds: 3)
+    }
+
+    /// The dubbing room. In a tour a voice of the game speaks for the player.
+    private static func voices(_ game: Game) async {
+        await visit(game, "40-title", [])
+        await visit(game, "41-voices", [.voices], seconds: 3)
+        for quiz in VoiceGame.allCases {
+            var isOver = false
+            game.guide = { await stop("voice-\(quiz.rawValue)-\($0)", seconds: 0.3); isOver = $0 == "verdict" }
+            game.path = [.voices, .voice(quiz)]
+            await until(180) { isOver }
+        }
+        game.guide = nil
+        await visit(game, "42-voices", [.voices], seconds: 2)
     }
 
     /// The director's road, and every day on it from the first note to the screening.

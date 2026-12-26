@@ -25,16 +25,20 @@ inline float3 printTransform(float3 color) {
     return outset * y;
 }
 
-inline float gaussian(float2 p, float seed) {
-    float a = hash12(p + seed * 13.7), b = hash12(p.yx + seed * 7.3 + 91.7);
-    return sqrt(-2.0 * log(max(a, 1e-5))) * cos(2.0 * kPi * b);
+// Four independent numbers with the spread of a bell curve for every cell of a grid, new ones for every seed. They come
+// from a sheet of noise that is laid on somewhere else each time.
+constant float noiseSize = 512.0;
+
+inline float2 noiseShift(float seed) { return floor(fract(float2(0.754877666, 0.569840291) * seed) * noiseSize); }
+
+inline float4 gaussian(float2 cell, float seed, texture2d<float> noise) {
+    return noise.sample(nearestRepeat, (cell + noiseShift(seed) + 0.5) / noiseSize, level(0));
 }
 
-inline float grainNoise(float2 p, float seed) {
+inline float4 grainNoise(float2 p, float seed, texture2d<float> noise) {
     float2 cell = floor(p), f = fract(p);
     f = f * f * (3.0 - 2.0 * f);
-    float a = gaussian(cell, seed), b = gaussian(cell + float2(1, 0), seed), c = gaussian(cell + float2(0, 1), seed), d = gaussian(cell + 1.0, seed);
-    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+    return noise.sample(linearRepeat, (cell + f + noiseShift(seed) + 0.5) / noiseSize, level(0));
 }
 
 // Exposure map used on set. Stops are measured from middle grey.
@@ -67,7 +71,7 @@ inline KeyResult pullKey(float3 color, constant LabUniforms& lab) {
 fragment float4 labFragment(
     FullScreen in [[stage_in]], constant LabUniforms& lab [[buffer(0)]],
     texture2d<float> scene [[texture(0)]], texture2d<float> glowTight [[texture(1)]], texture2d<float> glowWide [[texture(2)]],
-    texture2d<float> flare [[texture(3)]], texture2d<float> plate [[texture(4)]]
+    texture2d<float> flare [[texture(3)]], texture2d<float> plate [[texture(4)]], texture2d<float> noise [[texture(5)]]
 ) {
     float2 imageUV = lab.crop.xy + in.uv * lab.crop.zw;
     float2 frameUV = (imageUV - lab.frameRect.xy) / lab.frameRect.zw;
@@ -106,9 +110,8 @@ fragment float4 labFragment(
     float2 photosite = floor(frameUV * float2(1920.0, 1920.0 / aspect));
     if (lab.noise > 0.0 || lab.shotNoise > 0.0) {
         float3 sigma = sqrt(lab.noise * lab.noise + lab.shotNoise * color);
-        float common = gaussian(photosite, lab.frameIndex);
-        float3 separate = float3(gaussian(photosite, lab.frameIndex + 1.0), gaussian(photosite, lab.frameIndex + 2.0), gaussian(photosite, lab.frameIndex + 3.0));
-        color = max(color + sigma * (common * 0.75 + separate * 0.65), 0.0);
+        float4 n = gaussian(photosite, lab.frameIndex, noise);
+        color = max(color + sigma * (n.w * 0.75 + n.rgb * 0.65), 0.0);
     }
     float3 soft = lab.clip * (1.0 - exp(-color / lab.clip));
     color = mix(min(color, lab.clip), soft, lab.lookHighlight.w);
@@ -169,8 +172,9 @@ fragment float4 labFragment(
         float2 p = frameUV * float2(1920.0, 1920.0 / aspect) / lab.grainSize;
         float y = luminance(graded);
         float envelope = 0.25 + 3.0 * y * (1.0 - y);
-        float g = grainNoise(p, lab.frameIndex) * 0.7 + grainNoise(p * 1.9 + 31.0, lab.frameIndex + 4.0) * 0.45;
-        float3 tinted = float3(g) + 0.35 * float3(grainNoise(p + 7.0, lab.frameIndex + 1.0), 0.0, grainNoise(p + 19.0, lab.frameIndex + 2.0));
+        float4 coarse = grainNoise(p, lab.frameIndex + 0.5, noise);
+        float g = coarse.x * 0.7 + grainNoise(p * 1.9, lab.frameIndex + 4.5, noise).x * 0.45;
+        float3 tinted = float3(g) + 0.35 * float3(coarse.y, 0.0, coarse.z);
         graded += tinted * envelope * lab.grain * 0.045;
     }
 
@@ -187,7 +191,8 @@ fragment float4 labFragment(
         if (luminance(saturate(graded)) > lab.zebraLevel) { graded = mix(graded, float3(stripe), 0.65); }
     }
     graded = saturate(graded) * glow * lab.fade;
-    if (outside) { graded = mix(float3(luminance(graded)), graded, 0.4) * lab.outsideDim; }
+    // At full brightness the picture simply goes on past its frame.
+    if (outside && lab.outsideDim < 1.0) { graded = mix(float3(luminance(graded)), graded, 0.4) * lab.outsideDim; }
     // One bit of noise hides banding in smooth gradients.
     graded += (hash12(in.position.xy + fmod(lab.frameIndex, 61.0) * 3.1) - 0.5) / 255.0;
     return float4(clamp(graded, 0.0, max(1.0, lab.headroom)), 1.0);

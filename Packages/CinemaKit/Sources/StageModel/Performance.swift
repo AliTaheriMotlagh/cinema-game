@@ -73,7 +73,7 @@ public enum Emotion: String, Codable, CaseIterable, Sendable {
         }
     }
 
-    func clip(_ activity: ActorTrack.Activity, female: Bool, variant: Int) -> String {
+    public func clip(_ activity: ActorTrack.Activity, female: Bool, variant: Int) -> String {
         let prefix = female ? "f_" : "m_"
         let name: String = switch activity {
         case .talk:
@@ -123,6 +123,86 @@ public struct ActorTrack: Codable, Hashable, Sendable {
         public var time: Double
         public var clip: String
         public var offset: Double
+        /// Seconds until the body has left what it did before. Nil is unhurried.
+        public var fade: Double?
+
+        public init(time: Double, clip: String, offset: Double, fade: Double? = nil) {
+            self.time = time
+            self.clip = clip
+            self.offset = offset
+            self.fade = fade
+        }
+    }
+
+    /// One moment of somebody who goes where they like, as a player leads them.
+    public struct Step: Codable, Hashable, Sendable {
+        public var time: Double
+        public var position: SIMD3<Float>
+        public var facing: Float
+        /// How often both feet have come down, and how far they are on the way to the next time.
+        public var phase: Float
+        /// Metres a second over the floor.
+        public var speed: Float
+
+        public init(time: Double, position: SIMD3<Float>, facing: Float, phase: Float = 0, speed: Float = 0) {
+            self.time = time
+            self.position = position
+            self.facing = facing
+            self.phase = phase
+            self.speed = speed
+        }
+    }
+
+    /// Something the arms, the shoulders and the head do while the legs go on with whatever they were doing.
+    public struct Gesture: Codable, Hashable, Sendable {
+        public var time: Double
+        public var duration: Double
+        public var clip: String
+        public var offset: Double
+
+        public init(time: Double, duration: Double, clip: String, offset: Double = 0) {
+            self.time = time
+            self.duration = duration
+            self.clip = clip
+            self.offset = offset
+        }
+
+        /// How much of it shows at a time.
+        func weight(at now: Double) -> Float {
+            let edge = min(0.35, duration / 3)
+            let x = Float(min(1, max(0, min(now - time, time + duration - now) / edge)))
+            return x * x * (3 - 2 * x)
+        }
+    }
+
+    /// A hand that goes to a thing and stays on it.
+    public struct Grasp: Codable, Hashable, Sendable {
+        public enum Hand: String, Codable, Sendable { case left, right }
+
+        public var time: Double
+        public var hand: Hand
+        /// Where the hand is, seen from the feet of whoever has it: left, up and ahead. Nil lets go.
+        public var place: SIMD3<Float>?
+        /// Which way the thing runs that the hand closes round, seen from there as well. Nil for a hand that only lies on it.
+        public var along: SIMD3<Float>?
+
+        public init(time: Double, hand: Hand, place: SIMD3<Float>?, along: SIMD3<Float>? = nil) {
+            self.time = time
+            self.hand = hand
+            self.place = place
+            self.along = along
+        }
+    }
+
+    /// Up or down: from this time on somebody stands or sits.
+    public struct Stance: Codable, Hashable, Sendable {
+        public var time: Double
+        public var posture: Mark.Posture
+
+        public init(time: Double, posture: Mark.Posture) {
+            self.time = time
+            self.posture = posture
+        }
     }
 
     public struct Move: Codable, Hashable, Sendable {
@@ -132,6 +212,15 @@ public struct ActorTrack: Codable, Hashable, Sendable {
         public var to: SIMD3<Float>
         public var finalFacing: Float
         public var gait: Gait
+
+        public init(start: Double, end: Double, from: SIMD3<Float>, to: SIMD3<Float>, finalFacing: Float, gait: Gait) {
+            self.start = start
+            self.end = end
+            self.from = from
+            self.to = to
+            self.finalFacing = finalFacing
+            self.gait = gait
+        }
     }
 
     public struct Gaze: Codable, Hashable, Sendable {
@@ -143,6 +232,11 @@ public struct ActorTrack: Codable, Hashable, Sendable {
 
         public var time: Double
         public var target: Target
+
+        public init(time: Double, target: Target) {
+            self.time = time
+            self.target = target
+        }
     }
 
     public struct Line: Codable, Hashable, Sendable {
@@ -152,12 +246,26 @@ public struct ActorTrack: Codable, Hashable, Sendable {
         public var visemes: [VisemeKey]
         /// Index of the script line, so sound and picture can be matched.
         public var index: Int
+
+        public init(time: Double, duration: Double, text: String, visemes: [VisemeKey], index: Int) {
+            self.time = time
+            self.duration = duration
+            self.text = text
+            self.visemes = visemes
+            self.index = index
+        }
     }
 
     public struct Mood: Codable, Hashable, Sendable {
         public var time: Double
         public var emotion: Emotion
         public var strength: Float
+
+        public init(time: Double, emotion: Emotion, strength: Float = 1) {
+            self.time = time
+            self.emotion = emotion
+            self.strength = strength
+        }
     }
 
     public var start: SIMD3<Float>
@@ -169,6 +277,14 @@ public struct ActorTrack: Codable, Hashable, Sendable {
     public var gazes: [Gaze] = []
     public var lines: [Line] = []
     public var moods: [Mood] = []
+    /// The way of somebody who is led by a player. It takes the place of `moves`.
+    public var path: [Step]?
+    public var gestures: [Gesture]?
+    public var grasps: [Grasp]?
+    /// When somebody who is led by a player sat down and stood up. Without it `posture` holds for the whole scene.
+    public var stances: [Stance]?
+    /// How this character walks when nobody is in a hurry, such as "cool" or "drunk".
+    public var manner: String?
 
     public init(start: SIMD3<Float>, facing: Float, posture: Mark.Posture, isFemale: Bool) {
         self.start = start
@@ -179,6 +295,10 @@ public struct ActorTrack: Codable, Hashable, Sendable {
 
     /// Where the actor stands and faces, how far they have walked in the current move, and how much they are walking.
     public func place(at time: Double) -> (position: SIMD3<Float>, facing: Float, walked: Double, stride: Float, gait: Gait) {
+        if let step = step(at: time) {
+            let gait: Gait = step.speed > 2 ? .run : step.speed > 1.3 ? .fast : step.speed > 0.95 ? .normal : .slow
+            return (step.position, step.facing, Double(step.phase), min(1, step.speed / 0.5), gait)
+        }
         var position = start, facing = facing
         for move in moves {
             guard time >= move.start else { break }
@@ -208,6 +328,25 @@ public struct ActorTrack: Codable, Hashable, Sendable {
         }
         return (position, facing, 0, 0, .normal)
     }
+
+    /// Where a led actor is, between two of the moments that were written down.
+    public func step(at time: Double) -> Step? {
+        guard let path, let first = path.first, let last = path.last else { return nil }
+        if time <= first.time { return first }
+        if time >= last.time { return last }
+        var low = 0, high = path.count - 1
+        while high - low > 1 {
+            let middle = (low + high) / 2
+            if path[middle].time <= time { low = middle } else { high = middle }
+        }
+        let a = path[low], b = path[high], t = Float((time - a.time) / max(b.time - a.time, 1e-6))
+        return Step(
+            time: time, position: a.position + (b.position - a.position) * t, facing: Self.mixAngle(a.facing, b.facing, t), phase: a.phase + (b.phase - a.phase) * t, speed: a.speed + (b.speed - a.speed) * t
+        )
+    }
+
+    /// Whether they sit or stand at a time.
+    public func stance(at time: Double) -> Mark.Posture { stances?.last { $0.time <= time }?.posture ?? posture }
 
     static func mixAngle(_ a: Float, _ b: Float, _ t: Float) -> Float {
         var d = (b - a).truncatingRemainder(dividingBy: 2 * .pi)
@@ -246,6 +385,60 @@ public struct ActorTrack: Codable, Hashable, Sendable {
             expression[14] = max(expression[14], Float(since < 0.07 ? since / 0.07 : max(0, 1 - (since - 0.09) / 0.15)))
         }
         return visemes + expression
+    }
+}
+
+public extension ActorTrack {
+    /// A piece of what somebody did, on a clock of its own that starts with the piece. Whatever had begun before goes on in it.
+    func piece(from start: Double, to end: Double) -> ActorTrack {
+        var out = self
+        /// Everything that begins inside of the piece, and the last thing before it.
+        func kept<T>(_ all: [T], _ time: KeyPath<T, Double>) -> [T] {
+            let first = all.lastIndex { $0[keyPath: time] <= start } ?? 0
+            return all.dropFirst(first).filter { $0[keyPath: time] < end }
+        }
+        out.clips = kept(clips, \.time).map { cue in
+            // A motion that is half over is half over in the piece as well.
+            let past = max(0, start - cue.time)
+            return ClipCue(time: max(0, cue.time - start), clip: cue.clip, offset: cue.offset + past, fade: cue.fade)
+        }
+        out.moods = kept(moods, \.time).map { Mood(time: max(0, $0.time - start), emotion: $0.emotion, strength: $0.strength) }
+        out.gazes = kept(gazes, \.time).map { Gaze(time: max(0, $0.time - start), target: $0.target) }
+        out.lines = lines.filter { $0.time + $0.duration > start && $0.time < end }.map { Line(time: $0.time - start, duration: $0.duration, text: $0.text, visemes: $0.visemes, index: $0.index) }
+        out.moves = moves.filter { $0.end > start && $0.start < end }.map { Move(start: $0.start - start, end: $0.end - start, from: $0.from, to: $0.to, finalFacing: $0.finalFacing, gait: $0.gait) }
+        out.gestures = gestures?.filter { $0.time + $0.duration > start && $0.time < end }.map { Gesture(time: $0.time - start, duration: $0.duration, clip: $0.clip, offset: $0.offset) }
+        if let grasps {
+            let before = [Grasp.Hand.left, .right].compactMap { hand in grasps.last { $0.hand == hand && $0.time <= start } }.map { Grasp(time: -1, hand: $0.hand, place: $0.place, along: $0.along) }
+            out.grasps = before + grasps.filter { $0.time > start && $0.time < end }.map { Grasp(time: $0.time - start, hand: $0.hand, place: $0.place, along: $0.along) }
+        }
+        if stances != nil {
+            out.posture = stance(at: start)
+            out.stances = [Stance(time: 0, posture: stance(at: start))] + (stances ?? []).filter { $0.time > start && $0.time < end }.map { Stance(time: $0.time - start, posture: $0.posture) }
+        }
+        if let path, let first = step(at: start), let last = step(at: end) {
+            func moved(_ step: Step) -> Step { Step(time: step.time - start, position: step.position, facing: step.facing, phase: step.phase, speed: step.speed) }
+            out.path = [first].map { Step(time: 0, position: $0.position, facing: $0.facing, phase: $0.phase, speed: $0.speed) } + path.filter { $0.time > start && $0.time < end }.map(moved)
+            if end > start { out.path?.append(Step(time: end - start, position: last.position, facing: last.facing, phase: last.phase, speed: last.speed)) }
+        }
+        let place = place(at: start)
+        (out.start, out.facing) = (place.position, place.facing)
+        return out
+    }
+
+    /// Lets go of what is over and done with. Somebody who works on a set all day would otherwise remember every step.
+    mutating func forget(before time: Double) {
+        func drop<T>(_ all: inout [T], _ when: KeyPath<T, Double>) {
+            // The last two stay: one may still be fading into the other.
+            if let i = all.lastIndex(where: { $0[keyPath: when] <= time }), i > 1 { all.removeFirst(i - 1) }
+        }
+        drop(&clips, \.time)
+        drop(&moods, \.time)
+        drop(&gazes, \.time)
+        lines.removeAll { $0.time + $0.duration < time - 1 }
+        gestures?.removeAll { $0.time + $0.duration < time }
+        if var path { drop(&path, \.time); self.path = path }
+        if var stances { drop(&stances, \.time); self.stances = stances }
+        if let all = grasps, all.count > 8 { grasps = [Grasp.Hand.left, .right].flatMap { hand in all.filter { $0.hand == hand }.suffix(3) }.sorted { $0.time < $1.time } }
     }
 }
 

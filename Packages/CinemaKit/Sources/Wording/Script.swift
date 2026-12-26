@@ -36,6 +36,9 @@ package enum Script {
         return String(out)
     }
 
+    /// Without the invisible marks, for whoever reads it aloud.
+    package static func plain(_ text: String) -> String { String(String.UnicodeScalarView(text.unicodeScalars.filter { !(0x2066 ... 0x2069).contains($0.value) })) }
+
     package static func persianDigits(_ digits: String) -> String {
         String(String.UnicodeScalarView(digits.unicodeScalars.map { c in
             switch c.value {

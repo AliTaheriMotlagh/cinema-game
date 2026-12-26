@@ -1,6 +1,5 @@
 import FilmScience
 import Observation
-import QuartzCore
 import SoundLab
 import StageModel
 import StudioCore
@@ -194,9 +193,9 @@ struct CameraJob: View {
 
     /// Plays the scene from a moment, in time with its sound.
     private func run(from time: Double) {
-        let started = CACurrentMediaTime() - time, duration = duration
-        if let sound { game.sound.start(sound, from: time) }
-        stage.clock = { [sound = game.sound] in min(max(sound.programmeTime ?? (CACurrentMediaTime() - started), 0), duration) }
+        let head = Playhead(sound: game.sound), duration = duration
+        head.start(sound, from: time)
+        stage.clock = { min(head.picture(), duration) }
     }
 
     private func cut() {

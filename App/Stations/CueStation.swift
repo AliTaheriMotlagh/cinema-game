@@ -150,9 +150,11 @@ struct CueStation: View {
         // The count: a click on each beat.
         job = Task {
             for beat in counts {
-                let wait = beat - (player.time)
-                if wait > 0 { try? await Task.sleep(for: .seconds(wait)) }
-                if Task.isCancelled { return }
+                // By the film's own clock: it waits for the picture, and so does the count.
+                while player.time < beat {
+                    try? await Task.sleep(for: .seconds(min(max(beat - player.time, 0.004), 0.1)))
+                    if Task.isCancelled { return }
+                }
                 game.sound.play(Foley.cut(), gain: 0.8)
             }
         }

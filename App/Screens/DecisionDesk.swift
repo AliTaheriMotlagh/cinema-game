@@ -150,18 +150,29 @@ extension DayBook.Gauge {
 
 /// Who wants something, and what.
 struct CallWords<Clock: View>: View {
+    @Environment(Game.self) private var game
+    @Environment(\.accessibilityVoiceOverEnabled) private var isReadAloud
     var dilemma: Dilemma
     var isWide: Bool
     @ViewBuilder var clock: Clock
 
     var body: some View {
+        let isSpeaking = game.voices.saying == dilemma.who
         VStack(alignment: .leading, spacing: px(10)) {
             HStack(spacing: px(10)) {
-                Image(systemName: dilemma.channel.symbol).font(.symbol(17, .semibold)).foregroundStyle(Theme.lamp)
+                Image(systemName: dilemma.channel.symbol).font(.symbol(17, .semibold)).foregroundStyle(Theme.lamp).symbolEffect(.pulse, isActive: isSpeaking)
                 Text(dilemma.who.said).font(.label(16)).foregroundStyle(Theme.lamp)
+                if !dilemma.speech.isEmpty, !isReadAloud, Device.canPoint {
+                    Button { if isSpeaking { game.voices.hush() } else { game.voices.say(dilemma) }; Haptics.click() } label: {
+                        Image(systemName: isSpeaking ? "speaker.wave.2.fill" : "arrow.counterclockwise").font(.symbol(13, .semibold)).foregroundStyle(Theme.lamp).frame(width: px(44), height: px(44)).contentShape(.circle)
+                    }
+                    .buttonStyle(Press(shape: .circle)).accessibilityLabel(say("Hear it again")).accessibilityIdentifier("hearAgain")
+                }
                 Spacer(minLength: px(8))
                 clock
             }
+            .onAppear { if !isReadAloud { game.voices.say(dilemma) } }
+            .onDisappear { if game.voices.saying == dilemma.who { game.voices.hush() } }
             Text(dilemma.text.said).font(.title(isWide ? 21 : 20)).lineSpacing(px(3)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader).accessibilityIdentifier("call")
         }
     }

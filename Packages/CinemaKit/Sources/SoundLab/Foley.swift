@@ -75,6 +75,55 @@ public enum Foley {
         ]).map { $0 * 0.6 }), tail: 0.8)
     }
 
+    /// The bell of a studio. One long ring: nobody moves. Two short ones: everybody may breathe again.
+    public static func bell(isLong: Bool) -> Audio {
+        let rings: [ClosedRange<Double>] = isLong ? [0 ... 1.7] : [0 ... 0.36, 0.62 ... 0.98]
+        let count = Int(((rings.last?.upperBound ?? 0) + 1) * Audio.rate)
+        var dice = Dice(9), blows = [Float](repeating: 0, count: count), out = blows
+        for ring in rings {
+            var t = ring.lowerBound
+            while t < ring.upperBound {
+                blows[Int(t * Audio.rate)] = dice.pick(0.75 ... 1.05)
+                t += 0.046 + Double(dice.pick(-0.003 ... 0.003))
+            }
+        }
+        // A steel bowl under a small hammer: a few tones that have nothing to do with each other.
+        let tones: [(frequency: Double, decay: Double, gain: Double)] = [(890, 0.42, 0.35), (1810, 0.4, 0.8), (2960, 0.28, 0.6), (4370, 0.16, 0.4), (5930, 0.1, 0.25)]
+        for tone in tones {
+            let w: Double = 2 * .pi * tone.frequency / Audio.rate, r: Double = exp(-1 / (tone.decay * Audio.rate))
+            let a = Float(2 * r * cos(w)), b = Float(r * r), g = Float(tone.gain * sin(w))
+            var y1: Float = 0, y2: Float = 0
+            for i in 0 ..< count {
+                let y = blows[i] * g + a * y1 - b * y2
+                (y2, y1) = (y1, y)
+                out[i] += y
+            }
+        }
+        return Room.hall.apply(Audio(mono: out.map { $0 * 0.16 }), tail: 0.8)
+    }
+
+    /// Tape comes off its roll in many small steps.
+    public static func tape(seed: UInt64 = 1) -> Audio {
+        var dice = Dice(seed &+ 31), parts: [(sound: [Float], at: Double)] = [], t = 0.0
+        while t < 0.55 {
+            parts.append((burst(0.03, attack: 0.0006, decay: 0.006, seed: UInt64(dice.next() * 9999), filter: .bandPass(1900 + t * 2600, q: 0.7), gain: dice.pick(0.35 ... 0.8)), t))
+            t += Double(dice.pick(0.008 ... 0.024))
+        }
+        return Audio(mono: sum(parts).map { $0 * 0.6 })
+    }
+
+    /// A puff on a powdered cheek.
+    public static func powder(seed: UInt64 = 1) -> Audio {
+        Audio(mono: sum((0 ..< 3).map { i in (burst(0.12, attack: 0.012, decay: 0.022, seed: seed &+ UInt64(i), filter: .bandPass(1500, q: 0.4), gain: 0.35), Double(i) * 0.15) }))
+    }
+
+    /// Something heavy goes up, or down again on a studio floor.
+    public static func load(isUp: Bool, seed: UInt64 = 1) -> Audio {
+        let cloth = burst(0.22, attack: 0.03, decay: 0.06, seed: seed, filter: .bandPass(700, q: 0.5), gain: 0.3)
+        guard !isUp else { return Audio(mono: sum([(cloth, 0), (ring(0.06, [(1450, 0.01, 0.12), (2300, 0.007, 0.08)]), 0.05)])) }
+        return Audio(mono: sum([(ring(0.3, [(68, 0.06, 0.6), (131, 0.035, 0.3)]), 0), (burst(0.05, attack: 0.0006, decay: 0.01, seed: seed, filter: .bandPass(1300, q: 0.6), gain: 0.6), 0), (cloth, 0.02)]))
+    }
+
     /// An editor's cut: a soft mechanical tick.
     public static func cut() -> Audio {
         Audio(mono: sum([(ring(0.07, [(1900, 0.006, 0.3), (3100, 0.004, 0.2)]), 0), (burst(0.03, attack: 0.0004, decay: 0.004, seed: 5, filter: .highPass(2500), gain: 0.35), 0.028)]))

@@ -56,6 +56,13 @@ final class Stage {
     @ObservationIgnored var showsFlicker = false
     /// The microphone, when it is anywhere near the picture.
     @ObservationIgnored var microphone: StageFrame.Microphone?
+    /// Equipment on show, on the turntable of the rental house.
+    @ObservationIgnored var exhibits: [Exhibit] = []
+    /// A set with somebody walking about on it. It goes on by the given seconds and hands over a whole frame for a view of
+    /// the given size; nothing else that stands here is drawn meanwhile.
+    @ObservationIgnored var world: ((Double, CGSize) -> StageFrame?)?
+    /// What the light meters read in that world, a frame or two late.
+    @ObservationIgnored var onMeters: (([String: MeterResult]) -> Void)?
 
     @ObservationIgnored private let content: StageContent
     @ObservationIgnored private let renderer: StageRenderer
@@ -103,6 +110,9 @@ final class Stage {
         allowsCamera = true
         showsFlicker = false
         microphone = nil
+        exhibits = []
+        world = nil
+        onMeters = nil
         monitor = Monitor()
         stick = .zero
         rise = 0
@@ -278,7 +288,15 @@ final class Stage {
     func draw(in view: MTKView) {
         let now = CACurrentMediaTime(), dt = min(now - lastTick, 0.1)
         lastTick = now
-        guard isReady, view.drawableSize.width > 8 else { return }
+        guard view.drawableSize.width > 8 else { return }
+        if let world {
+            guard let frame = world(dt, view.bounds.size) else { return }
+            spent.world += CACurrentMediaTime() - now
+            guard present(frame, in: view, at: now) else { return }
+            onMeters?(renderer.meters)
+            return
+        }
+        guard isReady else { return }
         continueMove()
         steer(Float(dt))
         idleTime += dt
@@ -305,7 +323,7 @@ final class Stage {
         frame.isCut = cutNow
         frame.viewer = viewer
         frame.microphone = microphone
-        frame.headroom = view.headroom
+        frame.exhibits = exhibits
         if showsFlicker {
             let e = setup.camera.exposure, depth = Exposure.flicker(shutterAngle: e.shutterAngle, frameRate: e.frameRate, mains: 50, lampDepth: 0.9)
             frame.flicker = 1 + depth * 2.2 * sin(idleTime * 2 * .pi * 3.4)
@@ -316,14 +334,8 @@ final class Stage {
                 origin: SIMD2(Float(picture.minX / size.width), Float(picture.minY / size.height)), size: SIMD2(Float(picture.width / size.width), Float(picture.height / size.height))
             )
         }
-        guard let drawable = view.currentDrawable else { return }
-        countFrame(at: now)
-        do {
-            try renderer.draw(frame, to: drawable.texture) { $0.present(drawable) }
-            isCut = false
-        } catch {
-            problem = String(describing: error)
-        }
+        guard present(frame, in: view, at: now) else { return }
+        isCut = false
         if now - lastRead > 0.1 {
             lastRead = now
             people = livePeople
@@ -335,6 +347,24 @@ final class Stage {
         }
     }
 
+    /// Draws a frame and puts it on the screen.
+    private func present(_ frame: StageFrame, in view: MTKView, at now: Double) -> Bool {
+        guard let drawable = view.currentDrawable else { return false }
+        var frame = frame
+        frame.headroom = view.headroom
+        countFrame(at: now)
+        do {
+            let start = CACurrentMediaTime()
+            try renderer.draw(frame, to: drawable.texture) { $0.present(drawable) }
+            spent.drawing += CACurrentMediaTime() - start - renderer.waited
+            spent.gpu += renderer.gpuTime
+            return true
+        } catch {
+            problem = String(describing: error)
+            return false
+        }
+    }
+
     /// Says how fast the pictures come and what they take, for tests.
     private func countFrame(at now: Double) {
         guard LaunchPlan.current.logs else { return }
@@ -342,9 +372,15 @@ final class Stage {
         guard let first = frameTimes.first, now - first >= 2 else { return }
         let gaps = zip(frameTimes.dropFirst(), frameTimes).map { $0 - $1 }.sorted()
         let slow = gaps.isEmpty ? 0 : gaps[gaps.count * 19 / 20]
-        LaunchPlan.log(String(format: "frames %.0f a second, slowest twentieth %.0f ms, %d MB of pictures", Double(gaps.count) / (now - first), slow * 1000, renderer.device.currentAllocatedSize >> 20))
-        frameTimes = []
+        let share = 1000 / Double(max(gaps.count, 1))
+        let speed = String(format: "frames %.0f a second, slowest twentieth %.0f ms, %d MB of pictures", Double(gaps.count) / (now - first), slow * 1000, renderer.device.currentAllocatedSize >> 20)
+        let cost = String(format: "one takes %.1f ms for the set, %.1f to prepare, %.1f to draw at %.0f %%", spent.world * share, spent.drawing * share, spent.gpu * share, renderer.resolutionScale * 100)
+        LaunchPlan.log("\(speed); \(cost)")
+        (frameTimes, spent) = ([], (0, 0, 0))
     }
+
+    /// Seconds since the last word about it: for what happens on the set, for getting a picture ready, and for the graphics.
+    @ObservationIgnored private var spent = (world: 0.0, drawing: 0.0, gpu: 0.0)
 
     /// Where the recorded picture sits in a view of this size.
     func pictureFrame(in size: CGSize) -> CGRect {

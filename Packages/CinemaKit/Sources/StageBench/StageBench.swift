@@ -2,6 +2,7 @@ import CoreGraphics
 import FilmScience
 import Foundation
 import Metal
+import simd
 import SoundLab
 import StageEngine
 import StageModel
@@ -144,6 +145,41 @@ public final class StageBench {
         }
     }
 
+    /// A scene that the crew has rehearsed and lit, for somebody who wants to play it on the floor.
+    public func rehearsal(_ id: String) throws -> SceneWork { try lit(id, dress: { _, _ in }).work }
+
+    /// A day on the set of a scene, with everybody in their place.
+    public func day(_ scene: String, cast: String, seed: UInt64 = 1) throws -> SetDay {
+        let film = try rehearsal(scene), set = film.state.set, name = try FloorPlan.set(set, manifest: content.manifest(set)), manifest = try content.manifest(name)
+        let story = Story.all.first { $0.scenes.contains { $0.id == scene } } ?? Story.all[0]
+        let ground = try Ground(content.built(name), struck: FloorPlan.struck(manifest), standing: FloorPlan(manifest).footprints)
+        return try SetDay(film: film, story: story, cast: cast, manifest: manifest, ground: ground, troupe: troupe(SetDay.bodies(for: film.script, cast: cast)), seed: seed)
+    }
+
+    /// What somebody on the floor sees, or the film camera when there is no eye. `monitor` is where its picture lies on the glass.
+    public func photograph(_ day: SetDay, from eye: CameraState?, monitor: FrameWindow? = nil, width: Int = 640, warmUp: Int = 1) throws -> CGImage {
+        let aspect = (eye ?? day.world.camera).aspect.rawValue
+        return try renderer.still(frame(of: day, from: eye, monitor: monitor), width: width, height: Int((Double(width) / aspect / 2).rounded()) * 2, warmUp: warmUp)
+    }
+
+    /// Everything that is on the set right now, as the renderer wants it.
+    public func frame(of day: SetDay, from eye: CameraState?, monitor: FrameWindow? = nil) -> StageFrame {
+        let world = day.world
+        var frame = StageFrame(state: world.state(like: day.film.state), poses: world.poses, time: world.time)
+        frame.crew = world.floor.people.map(\.state)
+        frame.dressing = world.things + world.marks
+        frame.exhibits = world.carried
+        if let boom = world.boom { frame.microphone = .init(position: boom.tip, target: boom.target, end: boom.end) }
+        frame.meters = world.meterRequests
+        frame.viewer = eye
+        if let eye, let me = world.people[FloorWorld.player]?.eyes { frame.clearance = simd_distance(eye.position, me) + 0.1 }
+        frame.hidesGear = eye == nil
+        frame.isCut = true
+        frame.darkest = world.manifest.hall == nil ? 4 : 0.12
+        if eye != nil, let film = world.monitor(like: day.film.state) { frame.feed = .init(camera: film.camera, struck: film.struck, place: world.isFeedWanted ? monitor : nil) }
+        return frame
+    }
+
     private func lit(_ id: String, dress: (inout StageState, People) -> Void) throws -> (call: CrewCall, work: SceneWork, play: Performance, opening: People) {
         let (call, script, play) = try scene(id)
         var work = script
@@ -203,9 +239,15 @@ public final class StageBench {
 
     /// One frame of a film as the audience sees it, or nil when there is no picture.
     public func frame(_ film: FilmProject, at time: Double, width: Int = 480) throws -> CGImage? {
-        guard case let .scene(index, t, shotID, _) = film.moment(at: time), let shot = film.scenes[index].shot(shotID), let play = film.scenes[index].performance else { return nil }
-        let work = film.scenes[index], call = try self.call(work)
-        var setup = Setup(state: work.state, grade: film.grade)
+        guard case let .scene(index, t, _, _) = film.moment(at: time) else { return nil }
+        return try frame(film.scenes[index], at: t, grade: film.grade, width: width)
+    }
+
+    /// One picture of a scene that has been cut, at a time of its performance.
+    public func frame(_ work: SceneWork, at t: Double, grade: Grade = Grade(), width: Int = 480) throws -> CGImage? {
+        guard let shot = work.cut(at: t).flatMap({ work.shot($0.shot) }), let play = work.performance else { return nil }
+        let call = try self.call(work)
+        var setup = Setup(state: work.state, grade: grade)
         setup.camera = shot.take.camera(at: t)
         let poses = call.poses(work.state, play, at: t)
         return try photograph(setup, people: call.people(work.state, poses), poses: poses, time: t, width: width, hidesGear: true)

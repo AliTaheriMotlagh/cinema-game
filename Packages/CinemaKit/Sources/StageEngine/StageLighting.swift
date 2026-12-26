@@ -205,6 +205,36 @@ struct LightingBuilder {
     }
 }
 
+/// The part of a room that a light can reach at all. What lies outside of it is drawn without asking the light.
+struct LightReach {
+    private let place, ahead: SIMD3<Float>
+    private let range, edge, side: Float
+    private let isEverywhere, isRound: Bool
+
+    init(_ light: LightUniforms) {
+        place = SIMD3(light.position.x, light.position.y, light.position.z)
+        ahead = SIMD3(light.direction.x, light.direction.y, light.direction.z)
+        range = light.position.w
+        (isEverywhere, isRound) = (light.direction.w == Float(LIGHT_KIND_SUN), light.direction.w == Float(LIGHT_KIND_OMNI))
+        // The shader fades a beam out completely at this angle.
+        edge = min(1, max(-1, light.beam.y))
+        side = max(0, 1 - edge * edge).squareRoot()
+    }
+
+    func meets(_ low: SIMD3<Float>, _ high: SIMD3<Float>) -> Bool {
+        if isEverywhere { return true }
+        let nearest = simd_clamp(place, low, high)
+        guard simd_distance_squared(nearest, place) <= range * range else { return false }
+        if isRound { return true }
+        let middle = (low + high) * 0.5, half = (high - low) * 0.5, gap = middle - place, along = simd_dot(gap, ahead)
+        // Behind the glowing face there is no light.
+        guard along + simd_dot(simd_abs(ahead), half) > 0 else { return false }
+        // A ball round the thing against the cone of the beam.
+        let across = max(0, simd_length_squared(gap) - along * along).squareRoot()
+        return edge * across - side * along <= simd_length(half)
+    }
+}
+
 extension SIMD3 where Scalar == Float {
     init(_ v: SIMD3<Double>) { self.init(Float(v.x), Float(v.y), Float(v.z)) }
 }

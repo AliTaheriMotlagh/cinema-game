@@ -10,6 +10,7 @@ constant float kPi = 3.14159265358979;
 
 constexpr sampler linearClamp(filter::linear, mip_filter::linear, address::clamp_to_edge);
 constexpr sampler nearestClamp(filter::nearest, address::clamp_to_edge);
+constexpr sampler nearestRepeat(filter::nearest, address::repeat);
 constexpr sampler linearRepeat(filter::linear, mip_filter::linear, address::repeat, max_anisotropy(4));
 
 struct FullScreen {
@@ -53,6 +54,9 @@ inline float hash13(float3 p) {
     p += dot(p, p.zyx + 31.32);
     return fract((p.x + p.y) * p.z);
 }
+
+// From one point of the disk below to the next: a turn by the golden angle.
+constant float2x2 goldenTurn = float2x2(float2(-0.73736888, 0.67549029), float2(-0.67549029, -0.73736888));
 
 inline float2 vogelDisk(int index, int count, float rotation) {
     float r = sqrt((float(index) + 0.5) / float(count));

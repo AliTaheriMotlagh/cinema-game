@@ -26,6 +26,33 @@ final class RollCreditsUITests: XCTestCase {
         target.tap()
     }
 
+    /// Scrolls until the whole of something lies on the glass and stands still, then touches it. A finger that comes down
+    /// while the list still runs lands on the neighbour, so this one stops before it lifts, and nothing runs on.
+    private func reach(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
+        let target = element(id), glass = app.frame
+        for _ in 0 ..< 30 {
+            var share: CGFloat = 0.5
+            if target.exists {
+                let place = target.frame
+                if glass.contains(place), target.isHittable { break }
+                share = max(-0.5, min(0.5, (place.midY - glass.midY) / glass.height))
+            }
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5 + share / 2))
+            let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5 - share / 2))
+            start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .default, thenHoldForDuration: 0.3)
+        }
+        XCTAssertTrue(target.waitForExistence(timeout: 20), "\(id) never appeared", file: file, line: line)
+        var last = CGRect.null
+        for _ in 0 ..< 40 {
+            let now = target.frame
+            if now == last { break }
+            last = now
+            Thread.sleep(forTimeInterval: 0.25)
+        }
+        XCTAssertTrue(glass.contains(target.frame), "\(id) is not on the screen: \(target.frame) on \(glass)", file: file, line: line)
+        target.tap()
+    }
+
     /// The way out that a hand can reach. The set under a brief has one of its own, which counts only once the brief is gone.
     private func wayOut() -> XCUIElement {
         let all = app.descendants(matching: .any).matching(identifier: "back")
@@ -66,9 +93,7 @@ final class RollCreditsUITests: XCTestCase {
         tap("back")
 
         // Through the credits to the director of photography, and into a lesson.
-        let role = element("role.dp")
-        for _ in 0 ..< 12 where !(role.exists && role.isHittable) { app.swipeUp(velocity: .slow) }
-        role.tap()
+        reach("role.dp")
         tap("lesson.dp.nd")
         tap("start")
         tap("tool.filter")
@@ -173,10 +198,8 @@ final class RollCreditsUITests: XCTestCase {
         tap("backToPlan")
         tap("back")
         XCTAssertTrue(element("scene.1").waitForExistence(timeout: 20))
-        for _ in 0 ..< 6 where !(element("makeIt").exists && element("makeIt").isHittable) { app.swipeUp(velocity: .slow) }
-        tap("makeIt")
-        for _ in 0 ..< 6 where !(element("plan").exists && element("plan").isHittable) { app.swipeUp(velocity: .slow) }
-        tap("plan")
+        reach("makeIt")
+        reach("plan")
         XCTAssertTrue(element("overview").waitForExistence(timeout: 400), "The plan was never finished")
         keep("What to expect")
         tap("choice.Storyboard")
@@ -248,6 +271,43 @@ final class RollCreditsUITests: XCTestCase {
         XCTAssertTrue(element("shift.writer").waitForExistence(timeout: 10), "The day does not lead back to the job")
     }
 
+    /// A round for the ears in the dubbing room, and one in the rental house. Any answer will do: what counts is that nobody gets stuck.
+    func testRoundsOfTheQuickGames() {
+        func round(_ questions: Int, _ what: String) {
+            for i in 0 ..< questions {
+                let option = element("option.0"), next = element("goOn")
+                XCTAssertTrue(option.waitForExistence(timeout: 30), "\(what): question \(i + 1) never came")
+                // A line has to be heard before anybody may answer it.
+                for _ in 0 ..< 20 where !next.exists { option.tap(); if next.waitForExistence(timeout: 1) { break } }
+                if i == 0 { keep(what) }
+                tap("goOn")
+            }
+            XCTAssertTrue(element("verdict").waitForExistence(timeout: 20), "\(what): no verdict")
+            keep("\(what), over")
+        }
+        launch("-openVoice", "word")
+        round(5, "The dubbing room")
+        tap("leave")
+        XCTAssertTrue(element("voice.ear").waitForExistence(timeout: 20))
+        launch("-openRental", "name")
+        round(6, "The rental house")
+        tap("leave")
+        tap("today")
+        XCTAssertTrue(wayOut().waitForExistence(timeout: 30))
+        keep("On the table")
+        wayOut().tap()
+        XCTAssertTrue(element("today").waitForExistence(timeout: 20))
+        // Into the menu of a camera: a line opens, a value is chosen, and the picture is called ready.
+        launch("-openMenu", "s35")
+        tap("line.view")
+        tap("value.1")
+        tap("menuBack")
+        tap("help")
+        keep("A camera menu")
+        tap("ready")
+        XCTAssertTrue(element("ready").exists || element("goOn").exists)
+    }
+
     /// The whole game turns round for Persian, and back.
     func testBothLanguages() {
         launch("-language", "en")
@@ -270,37 +330,6 @@ final class RollCreditsUITests: XCTestCase {
         tap("language.en")
         XCTAssertTrue(app.staticTexts["Roll Credits"].waitForExistence(timeout: 10), "There is no way back to English")
         XCTAssertEqual(element("language.en").frame.width, english.width, accuracy: 2)
-    }
-
-    /// Finds out how often the way out of a Persian brief leads nowhere: the steps of the test that failed, again and again.
-    func testProbe() {
-        continueAfterFailure = true
-        func note(_ text: String) { XCTContext.runActivity(named: "NOTE \(text)") { _ in } }
-        app.launchArguments = ["-hush", "YES", "-freshStart", "-language", "en"]
-        app.launch()
-        sleep(40)
-        note("awake: \(element("name").waitForExistence(timeout: 60))")
-        for round in 1 ... 6 {
-            for variant in [0, 1, 2] {
-                app.launchArguments = ["-hush", "YES", "-freshStart", "-language", "en", "-variant", "\(variant)"]
-                app.launch()
-                guard element("name").waitForExistence(timeout: 40) else { note("\(round) variant \(variant): no title"); continue }
-                element("language.fa").tap()
-                _ = app.staticTexts["تیتراژ"].waitForExistence(timeout: 10)
-                let name = element("name")
-                name.tap()
-                name.typeText("Ada\n")
-                guard element("start").waitForExistence(timeout: 20) else { note("\(round) variant \(variant): no lesson"); continue }
-                _ = wayOut().frame
-                keep("\(round) variant \(variant)")
-                for turn in 1 ... 3 where element("start").exists {
-                    wayOut().tap()
-                    let isGone = element("start").waitForNonExistence(timeout: 5)
-                    note("\(round) variant \(variant) tap \(turn): \(isGone ? "OUT" : "STILL THERE")")
-                    if isGone { break }
-                }
-            }
-        }
     }
 
     /// Recasts a film, leaves the rest to the company, and sits through the premiere.
@@ -336,9 +365,7 @@ final class RollCreditsUITests: XCTestCase {
         XCTAssertTrue(element("reviews").waitForExistence(timeout: 120), "No reviews")
         keep("Reviews")
 
-        let export = element("export")
-        for _ in 0 ..< 6 where !(export.exists && export.isHittable) { app.swipeUp() }
-        export.tap()
+        reach("export")
         XCTAssertTrue(element("exported").waitForExistence(timeout: 420), "The movie file was not finished")
         keep("Exported")
     }

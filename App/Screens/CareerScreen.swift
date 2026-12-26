@@ -58,14 +58,14 @@ private struct CreditLine: View {
                     if hasEarned {
                         Text(game.playerName).foregroundStyle(.white)
                     } else {
-                        // One frame of film for each lesson.
-                        HStack(spacing: px(4)) {
+                        // One frame of film for each lesson. A long road runs over several lines.
+                        Flow(spacing: px(4)) {
                             ForEach(lessons) { lesson in
                                 RoundedRectangle(cornerRadius: 1.5).fill(game.progress.isPassed(lesson.id) ? AnyShapeStyle(Theme.lamp) : AnyShapeStyle(.clear))
                                     .overlay(RoundedRectangle(cornerRadius: 1.5).stroke(.white.opacity(game.progress.isPassed(lesson.id) ? 0 : 0.35))).frame(width: px(15), height: px(11))
                             }
                         }
-                        .alignmentGuide(.firstTextBaseline) { $0[.bottom] - 1 }
+                        .alignmentGuide(.firstTextBaseline) { _ in px(10) }
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -98,6 +98,7 @@ struct RoleScreen: View {
                                 Text(role.pitch.said).font(.script(17)).fixedSize(horizontal: false, vertical: true)
                             }
                             if let shift = Shift.named(role.id) { DayCard(shift: shift) }
+                            tools
                             if let chapters {
                                 ForEach(Array(chapters.enumerated()), id: \.element.id) { i, chapter in
                                     VStack(alignment: .leading, spacing: px(3)) {
@@ -131,6 +132,31 @@ struct RoleScreen: View {
             BackButton().inCorner()
         }
         .background(Theme.black)
+    }
+
+    /// What somebody in this job has in their hands. Everything stands in the rental house, to be taken apart.
+    @ViewBuilder private var tools: some View {
+        let things = Equipment.used(by: role.id)
+        if !things.isEmpty {
+            VStack(alignment: .leading, spacing: px(8)) {
+                Text(say("What you work with")).font(.label(15)).opacity(0.7).accessibilityAddTraits(.isHeader)
+                ScrollView(.horizontal) {
+                    HStack(alignment: .top, spacing: px(9)) {
+                        ForEach(things) { thing in
+                            Button { game.path.append(.item(thing.id)); Haptics.click() } label: {
+                                VStack(alignment: .leading, spacing: px(4)) {
+                                    GearPhoto(item: thing.id, model: thing.models[0].id).clipShape(.rect(cornerRadius: px(4)))
+                                    Text(thing.name.said).font(.label(12.5)).lineLimit(2).multilineTextAlignment(.leading)
+                                }
+                                .frame(width: px(112)).contentShape(.rect)
+                            }
+                            .buttonStyle(Press()).accessibilityElement(children: .ignore).accessibilityLabel(thing.name.said).accessibilityAddTraits(.isButton).accessibilityIdentifier("tool.\(thing.id)")
+                        }
+                    }
+                }
+                .scrollIndicators(.never).scrollClipDisabled(!Device.canPoint)
+            }
+        }
     }
 
     private func list(_ lessons: [Lesson]) -> some View {

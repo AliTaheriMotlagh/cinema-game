@@ -61,21 +61,48 @@ public struct StageFrame: Sendable {
     public var isCut = false
     /// Looks at the set from here instead of through the film camera, which then shows up as an object.
     public var viewer: CameraState?
+    /// Nobody wants a lamp stand before their eyes: none is drawn nearer to the viewer than this, in metres.
+    public var clearance: Float = 0
+    /// How far the eye of somebody who walks about opens in the dark. In a studio it stops early, and the dark stays dark.
+    public var darkest: Float = 4
     /// Brightness multiplier from lamps that pulse with the mains.
     public var flicker = 1.0
     /// How many times brighter than white the screen can go right now. 1 on an ordinary screen, and in every file.
     public var headroom: Float = 1
     /// The microphone on its pole. It is drawn even when the other gear is painted out: seeing it is the point.
     public var microphone: Microphone?
+    /// Equipment on show. Like the microphone, it is always drawn.
+    public var exhibits: [Exhibit] = []
+    /// Equipment that only stands about. It is drawn like the set itself, which costs next to nothing.
+    public var dressing: [Exhibit] = []
+    /// The people who work here. They have poses like the cast, but no part in the scene.
+    public var crew: [ActorState] = []
+    /// What the film camera sees while somebody else looks at the set. It stands on every display there.
+    public var feed: Feed?
+
+    /// The picture of the film camera, small, about fifteen times a second.
+    public struct Feed: Hashable, Sendable {
+        public var camera: CameraState
+        /// Pieces of the set that are out of this picture. A wall on wheels may stand in one picture and not in the other.
+        public var struck: Set<String>
+        public var grade = Grade.neutral
+        /// Where it lies on the glass besides, in shares of the view from the top left.
+        public var place: FrameWindow?
+
+        public init(camera: CameraState, struck: Set<String>, place: FrameWindow? = nil) { (self.camera, self.struck, self.place) = (camera, struck, place) }
+    }
 
     public struct Microphone: Hashable, Sendable {
         public var position: SIMD3<Float>
         /// What it points at.
         public var target: SIMD3<Float>
+        /// The other end of the pole, when somebody holds it.
+        public var end: SIMD3<Float>?
 
-        public init(position: SIMD3<Float>, target: SIMD3<Float>) {
+        public init(position: SIMD3<Float>, target: SIMD3<Float>, end: SIMD3<Float>? = nil) {
             self.position = position
             self.target = target
+            self.end = end
         }
     }
 
@@ -86,6 +113,10 @@ public struct StageFrame: Sendable {
     }
 
     var camera: CameraState { viewer ?? state.camera }
+    /// Somebody walks about among people who work, so the equipment is to look like what it is.
+    var isAtWork: Bool { viewer != nil && !crew.isEmpty }
+    /// Everybody with a body, in front of the camera and behind it.
+    var bodies: [ActorState] { state.actors + crew }
 }
 
 /// Memory for values that change every frame. Three frames can be in flight, each with its own block.

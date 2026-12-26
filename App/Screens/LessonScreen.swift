@@ -82,8 +82,14 @@ struct LessonScreen: View {
             ScrollView {
                 Paper(colour: Theme.paper(role.department)) {
                     VStack(alignment: .leading, spacing: px(14)) {
-                        Text(role.title.said).font(.label(15)).opacity(0.65)
-                        Text(lesson.title.said).font(.title(30)).accessibilityAddTraits(.isHeader)
+                        HStack(alignment: .top) {
+                            VStack(alignment: .leading, spacing: px(14)) {
+                                Text(role.title.said).font(.label(15)).opacity(0.65)
+                                Text(lesson.title.said).font(.title(30)).accessibilityAddTraits(.isHeader)
+                            }
+                            Spacer(minLength: px(8))
+                            ReadAloud(name: lesson.id, lines: [lesson.title, lesson.principle] + lesson.steps, isOnPaper: true)
+                        }
                         Text(lesson.principle.said).font(.script(16)).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
                         VStack(alignment: .leading, spacing: px(9)) {
                             ForEach(Array(lesson.steps.enumerated()), id: \.offset) { i, step in
@@ -101,9 +107,8 @@ struct LessonScreen: View {
                 }
                 .frame(maxWidth: px(620)).padding(.vertical, px(24)).padding(.horizontal, px(74)).frame(maxWidth: .infinity, minHeight: room.height)
             }
-            if Probe.variant != 5 { BackButton(symbol: "xmark").inCorner() }
+            BackButton(symbol: "xmark").inCorner()
         }
-        .overlay(alignment: .topLeading) { if Probe.variant == 5 { BackButton(symbol: "xmark").inCorner() } }
     }
 
     /// What to learn next: the job the player came from decides, and after its last lesson the whole crew list does.

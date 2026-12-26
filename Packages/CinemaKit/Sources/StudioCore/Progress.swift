@@ -16,6 +16,8 @@ public struct Progress: Codable, Hashable, Sendable {
     public var language: Language?
     /// The player likes the first screen quiet.
     public var isMuted: Bool?
+    /// Whose body the player has on the set.
+    public var body: String?
 
     public init() {}
 

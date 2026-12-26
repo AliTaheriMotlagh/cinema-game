@@ -11,6 +11,7 @@ struct TitleScreen: View {
     @Environment(Game.self) private var game
     @Environment(Stage.self) private var stage
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.room) private var room
     @State private var name = ""
     @FocusState private var isTyping: Bool
 
@@ -40,16 +41,12 @@ struct TitleScreen: View {
 
     private var menu: some View {
         VStack(alignment: .leading, spacing: px(8)) {
-            if let next = game.progress.next {
-                Way(symbol: "play.fill", kind: say("Learn"), title: next.title.said, detail: Role.named(next.role).title.said, isFirst: true) { game.path = [.career, .lesson(next.id)] }.accessibilityIdentifier("continue")
-            }
-            let day = game.progress.nextShift
-            Way(symbol: "sun.horizon.fill", kind: say("A day on the job"), title: day.title.said, detail: Role.named(day.role).title.said) { game.path = [.career, .role(day.role), .shift(day.role)] }.accessibilityIdentifier("shift")
-            // Straight back to the film on the desk, if there is one.
-            let film = game.films.first { $0.premiere == nil }
-            Way(symbol: "film", kind: say("Make a film"), title: film?.title.said ?? say("Pick a script or write one"), detail: film.map { say("\($0.done.count) of \(FilmProject.Job.allCases.count) jobs yours") } ?? say("Five to choose from")) { game.path = film.map { [.films, .film($0.id)] } ?? [.films] }.accessibilityIdentifier("films")
-            HStack(spacing: px(10)) {
+            // A phone on its side has width and no height.
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(maximum: px(430)), spacing: px(8)), count: room.isShallow && room.width > px(620) ? 2 : 1), alignment: .leading, spacing: px(8)) { ways }
+            Flow(spacing: px(10)) {
                 QuietButton(title: "The whole crew", symbol: "list.bullet") { game.path = [.career] }.accessibilityIdentifier("career")
+                QuietButton(title: "The rental house", symbol: "camera.fill") { game.path = [.house] }.accessibilityIdentifier("house")
+                QuietButton(title: "The dubbing room", symbol: "waveform") { game.path = [.voices] }.accessibilityIdentifier("voices")
                 MonitorButton(symbol: game.isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill", label: game.isMuted ? "Music on" : "Music off") { game.isMuted.toggle(); game.sound.theme(isOn: !game.isMuted) }.accessibilityIdentifier("music")
                 MonitorButton(symbol: "info.circle", label: "Whose work this stands on") { game.path = [.notices] }.accessibilityIdentifier("notices")
             }
@@ -57,11 +54,24 @@ struct TitleScreen: View {
         }
     }
 
+    @ViewBuilder private var ways: some View {
+        let work = game.progress.nextOnSet, story = Story.all.first { $0.scenes.contains(work.scene) }
+        Way(symbol: "figure.walk", kind: say("On set|the walkable set"), title: game.progress.knowsTheSet ? work.task.title.said : say("Walk in and look round"), detail: story?.title.said ?? "", isFirst: true) { game.path = [.sets, .floor(work.scene.id)] }.accessibilityIdentifier("onSet")
+        if let next = game.progress.next {
+            Way(symbol: "play.fill", kind: say("Learn"), title: next.title.said, detail: Role.named(next.role).title.said) { game.path = [.career, .lesson(next.id)] }.accessibilityIdentifier("continue")
+        }
+        let day = game.progress.nextShift
+        Way(symbol: "sun.horizon.fill", kind: say("A day on the job"), title: day.title.said, detail: Role.named(day.role).title.said) { game.path = [.career, .role(day.role), .shift(day.role)] }.accessibilityIdentifier("shift")
+        // Straight back to the film on the desk, if there is one.
+        let film = game.films.first { $0.premiere == nil }
+        Way(symbol: "film", kind: say("Make a film"), title: film?.title.said ?? say("Pick a script or write one"), detail: film.map { say("\($0.done.count) of \(FilmProject.Job.allCases.count) jobs yours") } ?? say("Five to choose from")) { game.path = film.map { [.films, .film($0.id)] } ?? [.films] }.accessibilityIdentifier("films")
+    }
+
     private var welcome: some View {
         VStack(alignment: .leading, spacing: px(10)) {
             Text(say("Whose name goes in the credits?")).font(.label(16))
             HStack(spacing: px(12)) {
-                TextField(say("Your name"), text: $name).font(.title(20)).namesOnly().focused($isTyping).inkWhenLit(isTyping).submitLabel(.done)
+                TextField(say("Your name"), text: $name).font(.title(20)).namesOnly().fieldInABox().focused($isTyping).inkWhenLit(isTyping).submitLabel(.done)
                     .padding(.horizontal, px(Device.canPoint ? 14 : 0)).frame(width: px(260), height: px(46)).background(.black.opacity(0.5), in: .rect(cornerRadius: px(5)))
                     // A television draws its own field.
                     .overlay(RoundedRectangle(cornerRadius: px(5)).stroke(.white.opacity(Device.canPoint ? 0.4 : 0))).onSubmit(begin).accessibilityIdentifier("name")
@@ -106,7 +116,7 @@ struct TitleScreen: View {
     }
 }
 
-/// One of the three ways into the studio: what kind of thing it is, what comes next there, and whose job it is.
+/// One of the ways into the studio: what kind of thing it is, what comes next there, and whose job it is.
 private struct Way: View {
     var symbol: String
     var kind: String

@@ -126,7 +126,8 @@ def fetch_clips(cache):
     tree = rocketbox_tree(cache)
     jobs = []
     for clip in MANIFEST["rocketbox"]["clips"]:
-        folder, name = ("xy", clip[3:]) if clip.startswith("xy/") else ("static", clip)
+        # "xy/" keeps the way along the floor in the clip, "xyz/" the height as well: turning, sitting down, standing up.
+        folder, name = clip.split("/") if "/" in clip else ("static", clip)
         path = f"Assets/Animations/all_animations_max_motextr_{folder}/{name}.max.fbx"
         jobs.append((rocketbox_url(path), cache / "clips" / f"{name}.fbx", git_blob_sha, tree[path]))
     run(jobs, "clips")

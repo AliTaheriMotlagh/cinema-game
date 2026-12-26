@@ -58,6 +58,9 @@ typedef struct {
     vector_float4 sunDirection;             // xyz towards the sun, w: exposed sky scale
     vector_float4 beyond;                   // rgb: a white wall outdoors in open shade, exposed, w: how dark it is out there, 0 to 1
     vector_float4 mirrorPlane;              // only what is in front of it is drawn; zero draws everything
+    vector_float4 roomLow;                  // a set inside a studio hall, w: 1 when there is a hall
+    vector_float4 roomHigh;
+    vector_float4 hallLight;                // rgb: what comes back from the walls of the hall, exposed
     vector_float2 resolution;
     float exposure;
     float frameIndex;
@@ -94,6 +97,7 @@ typedef struct {
     int maps;
     float specular;
     float wetResponse;
+    unsigned int lights;        // one bit for every light that can reach the thing it is drawn on
 } MaterialUniforms;
 
 typedef struct {

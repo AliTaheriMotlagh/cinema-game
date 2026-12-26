@@ -13,6 +13,8 @@ public final class StageContent {
     private var actors: [String: ActorAsset] = [:]
     /// Places that somebody measured, by the name a scene calls them, and how often each was built again.
     private var locations: [String: Location] = [:], manifests: [String: SetManifest] = [:], built: BuiltSet?, stamps: [String: Int] = [:]
+    /// The studio that somebody walked into last.
+    private var hall: BuiltSet?
 
     public init(device: MTLDevice, folder: URL) {
         self.device = device
@@ -63,10 +65,22 @@ public final class StageContent {
         return done
     }
 
+    /// A set and the studio round it, put up when somebody walks in.
+    private func hall(_ id: String) throws -> BuiltSet {
+        if let hall, hall.manifest.id == id { return hall }
+        let done = try HallBuilder.build(round: built(String(id.dropLast(HallBuilder.suffix.count)))) { set in try self.built(set) }
+        hall = done
+        return done
+    }
+
     public func set(_ id: String) throws -> SetAsset {
         if let asset = sets[id] { return asset }
-        let asset = if id == Limbo.id {
+        let asset = if id.hasSuffix(HallBuilder.suffix) {
+            try SetAsset(manifest: hall(id).manifest, data: hall(id).data, content: self)
+        } else if id == Limbo.id {
             try Limbo.build(content: self)
+        } else if id == Showroom.set {
+            try Showroom.build(content: self)
         } else if let location = locations[id] {
             try SetAsset(manifest: build(location).manifest, data: build(location).data, content: self)
         } else {
@@ -82,8 +96,17 @@ public final class StageContent {
     }
 
     public func manifest(_ id: String) throws -> SetManifest {
+        if id == Showroom.set { return try set(id).manifest }
+        if id.hasSuffix(HallBuilder.suffix) { return try hall(id).manifest }
         if let location = locations[id] { return try manifests[id] ?? build(location).manifest }
         return try JSONDecoder().decode(SetManifest.self, from: Data(contentsOf: folder.appending(path: "sets/\(id).json")))
+    }
+
+    /// The bare geometry of a set, for whoever wants to walk on it.
+    public func built(_ id: String) throws -> BuiltSet {
+        if id.hasSuffix(HallBuilder.suffix) { return try hall(id) }
+        if let location = locations[id] { return try build(location) }
+        return try BuiltSet(manifest: manifest(id), data: Data(contentsOf: folder.appending(path: "sets/\(id).bin"), options: .mappedIfSafe))
     }
 
     func actor(_ id: String) throws -> ActorAsset {

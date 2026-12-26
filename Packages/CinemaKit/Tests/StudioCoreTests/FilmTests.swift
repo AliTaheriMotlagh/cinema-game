@@ -5,6 +5,7 @@ import StageBench
 import StageModel
 import StudioCore
 import Testing
+import Wording
 
 @Suite("Scoring") struct ScoringTests {
     @Test("Each tap counts once and stray taps cost")
@@ -52,6 +53,28 @@ import Testing
         #expect(w.cuts.map(\.shot) == ["three"])
         w.cut(to: "missing", at: 3)
         #expect(w.cuts.count == 1)
+    }
+
+    /// Films from before the voices spoke Persian stay English. New ones speak the language they were begun in.
+    @Test("A film is acted in one language, and in another only from the beginning")
+    func tongues() throws {
+        let bench = try StageBench()
+        func film() -> FilmProject { FilmProject(story: Story.all[0]) { try? bench.content.manifest($0) } }
+        var persian = Wording.$rehearsed.withValue(.persian) { film() }, english = film()
+        #expect(persian.tongue == .persian && english.tongue == .english)
+        let line = try #require(persian.scenes.lazy.flatMap(\.script.beats).compactMap { if case let .line(text) = $0.kind { text } else { nil } }.first)
+        #expect(persian.scenes[0].spoken(line).unicodeScalars.contains { (0x600 ... 0x6FF).contains($0.value) } && english.scenes[0].spoken(line) == line)
+        // Whoever plays in the language of the actors needs no words under the picture.
+        #expect(persian.showsSubtitles && !english.showsSubtitles)
+        #expect(!Wording.$rehearsed.withValue(.persian) { persian.showsSubtitles })
+        persian.scenes[0].performance = Performance(duration: 5, tracks: [:])
+        persian.speak(.persian)
+        #expect(persian.scenes[0].performance != nil)
+        persian.speak(.english)
+        #expect(persian.scenes[0].performance == nil && persian.tongue == .english)
+        // A film on the shelf from before.
+        english.scenes[0].tongue = nil
+        #expect(english.tongue == .english && english.scenes[0].spoken(line) == line)
     }
 
     @Test("Exposure correction lands on target within the limits of the camera", arguments: [-6.0, -3, -1, 0.05, 1, 2.5, 5, 8])

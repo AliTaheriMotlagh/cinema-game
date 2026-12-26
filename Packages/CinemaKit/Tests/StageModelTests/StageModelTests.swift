@@ -70,6 +70,9 @@ import Testing
 @Suite("Speech") struct SpeechTests {
     @Test("Mouth shapes stay inside the line and in order")
     func visemes() {
+        // When every sound is known, two with the same form are one movement, and a name nobody knows is a closed mouth.
+        let exact = LipSync.keys(for: [("pp", 0, 0.1), ("aa", 0.1, 0.3), ("aa", 0.3, 0.4), ("what", 0.4, 0.5)])
+        #expect(exact.map(\.shape) == [.pp, .aa, .silence] && abs(exact[1].length - 0.3) < 1e-9)
         let keys = LipSync.keys(for: "Reel five was never in the fire.", duration: 2)
         #expect(keys.count > 10)
         #expect(zip(keys, keys.dropFirst()).allSatisfy { $0.time <= $1.time })

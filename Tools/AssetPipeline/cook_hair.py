@@ -26,6 +26,11 @@ from PIL import Image, ImageDraw
 ACTORS = {
     "theo": "m013", "mara": "f011", "ines": "f014", "ruth": "f018", "walter": "m004", "sam": "m003", "julian": "m016",
 }
+# The people behind the camera, at half the size: nobody films them in close-up.
+CREW = {
+    "frank": "m009", "nora": "f004", "viktor": "m112", "leo": "m006", "anna": "f009", "helen": "f019", "bruno": "m001", "mina": "f012",
+}
+BUNS = ("ines", "mara", "ruth", "nora", "anna", "helen", "mina")
 CUTOFF = 0.42  # what StageContent gives hair
 
 
@@ -111,7 +116,7 @@ def hair_on_head(actor, colour):
     turn = np.linspace(np.pi, 2 * np.pi, 24)
     face = [(0.5 + 0.2 * np.cos(a), 0.36 + 0.21 * np.sin(a)) for a in turn]
     where = [[(0, 0), (1, 0), (1, 0.52), (0.86, 0.52), (0.79, 0.44), (0.70, 0.36), *reversed(face), (0.30, 0.36), (0.21, 0.44), (0.14, 0.52), (0, 0.52)]]
-    if actor in ("ines", "mara", "ruth"):  # tresses and buns, below the neck
+    if actor in BUNS:  # tresses and buns, below the neck
         where.append([(0.18, 0.60), (0.32, 0.64), (0.5, 0.86), (0.62, 0.68), (1, 0.56), (1, 1), (0.37, 1), (0.36, 0.86), (0.2, 0.8)])
     keep = polygons(size, where, 6)
     ears = [[(x + 0.04 * np.cos(a), 0.355 + 0.065 * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 24)] for x in (0.235, 0.765)]
@@ -148,18 +153,22 @@ def picture_of(path, mode):
 
 
 def cook(actor, folder, target, only_shine):
-    prefix, done = ACTORS[actor], []
+    prefix, done = (ACTORS | CREW)[actor], []
     head = picture_of(folder / f"{prefix}_head_color.tga", "RGB")
     across, along, single = strands(head)
     hair = hair_on_head(actor, encoded(halve(linear(head))))
     gloss = halve(picture_of(folder / f"{prefix}_head_specular.tga", "RGB")).mean(2)
     skin = np.clip(0.80 - 0.95 * gloss, 0.40, 0.84)
     surface = np.stack([across * 0.5 + 0.5, skin + (single - skin) * hair, hair, along * 0.5 + 0.5], 2)
+    if actor in CREW:
+        surface = halve(surface)
     done.append(write(target, f"{actor}_head_surface", surface.shape[1::-1], 0x93B4, "-cl", shrinking(surface)))
 
     cut_out = folder / f"{prefix}_opacity_color.tga"
     if cut_out.exists():
         picture = Image.open(cut_out).convert("RGBA")
+        if actor in CREW:
+            picture = picture.resize((picture.width // 2, picture.height // 2), Image.Resampling.BOX)
         if not only_shine:
             done.append(write(target, f"{actor}_opacity_base", picture.size, 0x93D4, "-cs", levels(picture)))
         across, along, single = strands(np.asarray(picture, np.float64)[:, :, :3] / 255)
@@ -170,8 +179,9 @@ def cook(actor, folder, target, only_shine):
 
 def main():
     cache, content = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-    only_shine, chosen = "--shine" in sys.argv, [a for a in sys.argv[3:] if a in ACTORS] or list(ACTORS)
-    folders = {a: next((cache / "actors").glob(f"*/{ACTORS[a]}_head_color.tga")).parent for a in chosen}
+    people = ACTORS | CREW
+    only_shine, chosen = "--shine" in sys.argv, [a for a in sys.argv[3:] if a in people] or list(people)
+    folders = {a: next((cache / "actors").glob(f"*/{people[a]}_head_color.tga")).parent for a in chosen}
     with ProcessPoolExecutor(3) as pool:
         for text in pool.map(cook, chosen, [folders[a] for a in chosen], [content / "textures"] * len(chosen), [only_shine] * len(chosen)):
             print(text)

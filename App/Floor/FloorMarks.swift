@@ -1,0 +1,222 @@
+import simd
+import StageModel
+import StudioCore
+import SwiftUI
+import Wording
+
+/// The set through glass: a thumb on the left walks, a thumb on the right looks round, and a tap goes there or talks to them.
+struct FloorGlass: View {
+    var host: FloorHost
+    @State private var stick: (from: CGPoint, to: CGPoint)?
+    @State private var touched: (at: Date, far: CGFloat)?
+    @State private var last = CGSize.zero
+
+    var body: some View {
+        #if os(tvOS)
+        Color.clear
+        #else
+        GeometryReader { g in
+            HStack(spacing: 0) {
+                if !Device.hasKeyboardFirst {
+                    Color.clear.contentShape(.rect).gesture(walk(g.size)).frame(width: g.size.width * 0.42)
+                }
+                Color.clear.contentShape(.rect).gesture(look(g.size))
+                    #if os(macOS)
+                    .onScroll { host.hands.spin(Double(max(-14, min(14, $0.height + $0.width))) * 0.004) }
+                    #endif
+            }
+            .accessibilityElement().accessibilityLabel(say("The set")).accessibilityIdentifier("set")
+            .accessibilityActions { ForEach(CrewMember.all) { member in Button(say("Go to \(member.name)")) { host.go(to: member.id) } } }
+            if let stick { thumb(stick.from, stick.to) }
+        }
+        #endif
+    }
+
+    #if !os(tvOS)
+    private static let reach: CGFloat = 52
+
+    private func thumb(_ from: CGPoint, _ to: CGPoint) -> some View {
+        let gap = CGVector(dx: to.x - from.x, dy: to.y - from.y), long = max(hypot(gap.dx, gap.dy), 0.01), share = min(1, px(Self.reach) / long)
+        return ZStack {
+            Circle().fill(.black.opacity(0.25)).overlay(Circle().stroke(.white.opacity(0.35), lineWidth: 1.5)).frame(width: px(Self.reach * 2)).position(from)
+            Circle().fill(.white.opacity(0.8)).frame(width: px(40)).position(x: from.x + gap.dx * share, y: from.y + gap.dy * share)
+        }
+        .allowsHitTesting(false)
+    }
+
+    private func begin() { if touched == nil { touched = (.now, 0) } }
+
+    /// A short touch that went nowhere was meant for something in the picture.
+    private func end(_ place: CGPoint, _ size: CGSize) {
+        if let touched, touched.far < px(9), Date.now.timeIntervalSince(touched.at) < 0.35 { host.tap(CGPoint(x: place.x / size.width, y: place.y / size.height)) }
+        touched = nil
+    }
+
+    private func walk(_ size: CGSize) -> some Gesture {
+        DragGesture(minimumDistance: 0).onChanged { g in
+            begin()
+            let far = hypot(g.translation.width, g.translation.height)
+            touched?.far = max(touched?.far ?? 0, far)
+            guard far > px(5) || stick != nil else { return }
+            stick = (g.startLocation, g.location)
+            let v = SIMD2(Float(g.translation.width / px(Self.reach)), Float(-g.translation.height / px(Self.reach))), length = simd_length(v)
+            host.hands.stick = length > 1 ? v / length : v * length
+        }.onEnded { g in
+            stick = nil
+            host.hands.stick = .zero
+            end(g.location, size)
+        }
+    }
+
+    private func look(_ size: CGSize) -> some Gesture {
+        let left = Device.hasKeyboardFirst ? 0 : size.width * 0.42
+        return DragGesture(minimumDistance: 0).onChanged { g in
+            begin()
+            touched?.far = max(touched?.far ?? 0, hypot(g.translation.width, g.translation.height))
+            let dx = g.translation.width - last.width, dy = g.translation.height - last.height
+            last = g.translation
+            // With a lens before the eye a hand moves the picture itself, and a long lens turns slowly.
+            let calm: CGFloat = host.isInFinder ? 0.45 : 1
+            host.hands.drag(SIMD2(Float(-dx / max(size.width, 1) * calm) * 2.7, Float(-dy / max(size.height, 1) * calm) * 1.3))
+        }.onEnded { g in
+            last = .zero
+            end(CGPoint(x: g.location.x + left, y: g.location.y), size)
+        }
+    }
+    #endif
+}
+
+/// Names, places and what a press would do, written over the picture where they belong.
+struct FloorMarks: View {
+    var host: FloorHost
+
+    var body: some View {
+        TimelineView(.animation) { time in
+            // The moment is part of what is drawn. Without it a canvas that depends on nothing else stays as it is.
+            Canvas { [date = time.date] context, size in
+                guard let day = host.day, host.hasLanded, host.request == nil || host.request == .gestures, date > .distantPast else { return }
+                let world = day.world
+                guard !world.isInFinder else { corners(size, world, &context); return }
+                let place: (SIMD3<Float>) -> (CGPoint, Double)? = { at in host.project(at).map { (CGPoint(x: $0.point.x * size.width, y: $0.point.y * size.height), $0.depth) } }
+                if host.line == nil, !world.isRolling, host.request == nil || host.request == .gestures { names(world, day, place, size, &context) }
+                if let goal = world.goal { mark(goal, world, place, size, &context) }
+                // What the player does with their own hands has its key on the button at the edge.
+                if let prompt = host.prompt, host.choices.isEmpty, world.distance(to: prompt.place) > 0.6, let (at, _) = place(prompt.place + SIMD3(0, 0.12, 0)) { hint(at, &context) }
+            }
+        }
+        .allowsHitTesting(false).accessibilityHidden(true)
+    }
+
+    /// What is engraved on the glass of a finder: the corners of the picture, its middle, and thirds for whoever frames.
+    private func corners(_ size: CGSize, _ world: FloorWorld, _ context: inout GraphicsContext) {
+        let window = host.window
+        let frame = CGRect(x: CGFloat(window.origin.x) * size.width, y: CGFloat(window.origin.y) * size.height, width: CGFloat(window.size.x) * size.width, height: CGFloat(window.size.y) * size.height)
+        let inner = frame.insetBy(dx: frame.width * 0.035, dy: frame.height * 0.05), long = min(inner.width, inner.height) * 0.09
+        var lines = Path()
+        for isRight in [false, true] {
+            for isLow in [false, true] {
+                let x: CGFloat = isRight ? inner.maxX : inner.minX, y: CGFloat = isLow ? inner.maxY : inner.minY, way: CGFloat = isRight ? -1 : 1, down: CGFloat = isLow ? -1 : 1
+                lines.move(to: CGPoint(x: x + long * way, y: y))
+                lines.addLine(to: CGPoint(x: x, y: y))
+                lines.addLine(to: CGPoint(x: x, y: y + long * down))
+            }
+        }
+        let cross = long * 0.36
+        lines.move(to: CGPoint(x: frame.midX - cross, y: frame.midY))
+        lines.addLine(to: CGPoint(x: frame.midX + cross, y: frame.midY))
+        lines.move(to: CGPoint(x: frame.midX, y: frame.midY - cross))
+        lines.addLine(to: CGPoint(x: frame.midX, y: frame.midY + cross))
+        var layer = context
+        layer.addFilter(.shadow(color: .black.opacity(0.6), radius: px(1.5)))
+        layer.stroke(lines, with: .color(.white.opacity(0.8)), lineWidth: px(1.4))
+        guard host.task?.id == "set.frame" || host.hasLens else { return }
+        var thirds = Path()
+        let shares: [CGFloat] = [0.3333, 0.6667]
+        for share in shares {
+            thirds.move(to: CGPoint(x: frame.minX + frame.width * share, y: frame.minY))
+            thirds.addLine(to: CGPoint(x: frame.minX + frame.width * share, y: frame.maxY))
+            thirds.move(to: CGPoint(x: frame.minX, y: frame.minY + frame.height * share))
+            thirds.addLine(to: CGPoint(x: frame.maxX, y: frame.minY + frame.height * share))
+        }
+        context.stroke(thirds, with: .color(.white.opacity(world.isRolling ? 0.1 : 0.2)), lineWidth: 1)
+    }
+
+    /// The nearest ones first. A name that would lie on another one, or on what the screen says, stays away.
+    private func names(_ world: FloorWorld, _ day: SetDay, _ place: (SIMD3<Float>) -> (CGPoint, Double)?, _ size: CGSize, _ context: inout GraphicsContext) {
+        var taken: [CGRect] = [CGRect(x: 0, y: 0, width: size.width, height: px(host.title.isEmpty && host.hint.isEmpty ? 26 : 96))]
+        if host.isFeedWanted, host.pane.width > 1 { taken.append(host.pane.offsetBy(dx: -host.glass.minX, dy: -host.glass.minY).insetBy(dx: -px(8), dy: -px(8))) }
+        // Nor on the player's own back.
+        if let me = world.people[FloorWorld.player], let (top, _) = place(me.headTop), let (low, _) = place(me.hips) {
+            let high = low.y - top.y, half = high * 0.3
+            taken.append(CGRect(x: (top.x + low.x) / 2 - half, y: top.y, width: half * 2, height: max(high, 1)))
+        }
+        var all: [(id: String, at: CGPoint, depth: Double)] = []
+        for person in world.floor.people where person.id != FloorWorld.player && person.id != day.talk {
+            guard let head = world.people[person.id]?.headTop, let (at, depth) = place(head + SIMD3(0, 0.14, 0)), depth < 7 else { continue }
+            all.append((person.id, at, depth))
+        }
+        for one in all.sorted(by: { $0.depth < $1.depth }) {
+            let name = context.resolve(Text(host.name(of: one.id)).font(.label(15)).foregroundStyle(.white)), high = name.measure(in: size)
+            let job = CrewMember.named(one.id).map { context.resolve(Text($0.job.said).font(.label(11)).foregroundStyle(.white.opacity(0.7))) }, low = job?.measure(in: size) ?? .zero
+            let width = max(high.width, low.width), box = CGRect(x: one.at.x - width / 2, y: one.at.y - high.height, width: width, height: high.height + low.height)
+            guard !taken.contains(where: { $0.intersects(box) }) else { continue }
+            taken.append(box)
+            var layer = context
+            layer.opacity = min(1, max(0, (7 - one.depth) / 2.5))
+            layer.addFilter(.shadow(color: .black, radius: px(3)))
+            layer.draw(name, at: one.at, anchor: .bottom)
+            if let job { layer.draw(job, at: CGPoint(x: one.at.x, y: one.at.y + px(1)), anchor: .top) }
+        }
+    }
+
+    private func mark(_ goal: FloorGoal, _ world: FloorWorld, _ place: (SIMD3<Float>) -> (CGPoint, Double)?, _ size: CGSize, _ context: inout GraphicsContext) {
+        let far = world.distance(to: goal.place), inset = px(54)
+        var at = CGPoint(x: size.width / 2, y: size.height - inset), isSeen = false
+        if let (point, _) = place(goal.place + SIMD3(0, 0.35, 0)) {
+            at = point
+            isSeen = point.x > inset && point.x < size.width - inset && point.y > inset && point.y < size.height - inset
+        } else {
+            // Behind the eye: at the edge where one has to turn to.
+            let gap = SIMD2(goal.place.x, goal.place.z) - SIMD2(host.camera.position.x, host.camera.position.z), right = SIMD2(cos(host.eye.yaw), -sin(host.eye.yaw))
+            at.x = simd_dot(gap, right) > 0 ? size.width - inset : inset
+            at.y = size.height * 0.6
+        }
+        at = CGPoint(x: min(max(at.x, inset), size.width - inset), y: min(max(at.y, inset), size.height - inset))
+        guard far > goal.radius || !isSeen else { return }
+        let r = px(8)
+        var arrow = Path()
+        arrow.move(to: CGPoint(x: at.x - r, y: at.y - r * 1.2))
+        arrow.addLine(to: CGPoint(x: at.x + r, y: at.y - r * 1.2))
+        arrow.addLine(to: CGPoint(x: at.x, y: at.y))
+        arrow.closeSubpath()
+        var layer = context
+        layer.addFilter(.shadow(color: .black.opacity(0.8), radius: px(3)))
+        layer.fill(arrow, with: .color(Theme.lamp))
+        // The words stay on the glass, even where the arrow is at its edge.
+        let words = context.resolve(Text(say("\(goal.label), \(Double(far), digits: 1) m")).font(.label(14)).foregroundStyle(Theme.lamp)), half = words.measure(in: size).width / 2 + px(12)
+        layer.draw(words, at: CGPoint(x: min(max(at.x, half), max(half, size.width - half)), y: at.y - r * 1.6), anchor: .bottom)
+    }
+
+    /// The key for it, where there are keys.
+    private func hint(_ at: CGPoint, _ context: inout GraphicsContext) {
+        guard Device.hasKeyboardFirst || host.hands.isOnPad else { return }
+        let key = host.hands.isOnPad ? "A" : "E"
+        let word = context.resolve(Text(verbatim: key).font(.gear(17)).foregroundStyle(Theme.black)), side = px(26), box = CGRect(x: at.x - side / 2, y: at.y - side / 2, width: side, height: side)
+        context.fill(Path(roundedRect: box, cornerRadius: host.hands.isOnPad ? side / 2 : px(5)), with: .color(.white))
+        context.draw(word, at: at)
+    }
+}
+
+/// The camera runs: a red lamp, and the word for it.
+struct RecordLamp: View {
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 0.5)) { time in
+            HStack(spacing: px(7)) {
+                Circle().fill(Theme.record).frame(width: px(11)).opacity(Int(time.date.timeIntervalSinceReferenceDate * 2).isMultiple(of: 2) ? 1 : 0.25)
+                Text(say("REC")).font(.gear(18))
+            }
+            .padding(.horizontal, px(12)).padding(.vertical, px(7)).background(.black.opacity(0.5), in: .capsule)
+        }
+        .allowsHitTesting(false).accessibilityElement().accessibilityLabel(say("The camera is running")).accessibilityIdentifier("rolling")
+    }
+}

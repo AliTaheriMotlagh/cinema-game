@@ -69,7 +69,7 @@ struct FollowStation: View {
     }
 
     var body: some View {
-        SetScreen(isRolling: hand?.isRecording ?? false) { size in
+        SetScreen(isRolling: hand?.isRecording ?? false, hasTallMarks: isBoom) { size in
             if let hand { FollowMarks(follow: follow, hand: hand, size: size, showsIdeal: isHinting) }
         } top: {
             HStack(spacing: px(10)) {
@@ -93,6 +93,7 @@ struct FollowStation: View {
     }
 
     private var isVertical: Bool { if case .dolly = follow.control { true } else { false } }
+    private var isBoom: Bool { if case .boom = follow.control { true } else { false } }
     private var isHinting: Bool { (player?.time ?? 0) < hintUntil }
 
     @ViewBuilder private func control(_ hand: Hand) -> some View {
