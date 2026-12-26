@@ -125,7 +125,7 @@ public struct CameraMenu: Hashable, Identifiable, Sendable {
         case .rate: rates.map { Value(number: $0) }
         case .shutter: Self.angles.map { Value(number: $0, digits: $0 == $0.rounded() ? 0 : 1, unit: "°") }
         case .index: indices.map { Value(number: $0) }
-        case .balance: Self.kelvins.map { Value(number: $0, unit: "K") }
+        case .balance: Self.kelvins.map { Value(number: $0, isKelvin: true) }
         case .look: ["None|look", "Warm|look", "Cold|look", "Black and white"].map { Value(word: $0) }
         case .burn, .zebra: ["Off", "On"].map { Value(word: $0) }
         case .view: ["Picture", "False colour", "Sharp edges"].map { Value(word: $0) }
@@ -143,12 +143,13 @@ public struct CameraMenu: Hashable, Identifiable, Sendable {
         let number: Double?
         let digits: Int
         let unit: String
+        var isKelvin = false
 
         init(word: String) { (self.word, number, digits, unit) = (word, nil, 0, "") }
         init(figure: String) { (word, number, digits, unit) = (nil, nil, 0, figure) }
-        init(number: Double, digits: Int = 0, unit: String = "") { (word, self.number, self.digits, self.unit) = (nil, number, digits, unit) }
+        init(number: Double, digits: Int = 0, unit: String = "", isKelvin: Bool = false) { (word, self.number, self.digits, self.unit, self.isKelvin) = (nil, number, digits, unit, isKelvin) }
 
-        public var said: String { word?.said ?? number.map { numeral($0, digits: digits, unit: unit) } ?? numerals(unit) }
+        public var said: String { if isKelvin, let number { return say("\(Int(number)) K") }; return word?.said ?? number.map { numeral($0, digits: digits, unit: unit) } ?? numerals(unit) }
     }
 
     enum Codec: CaseIterable {
