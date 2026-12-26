@@ -17,3 +17,4 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testBothLanguages]' passed (5
 	 Executed 1 test, with 0 failures (0 unexpected) in 57.947 (57.952) seconds
 	 Executed 1 test, with 0 failures (0 unexpected) in 57.947 (57.955) seconds
 PASS try-testBothLanguages (865 s)
+try-testRoundsOfTheQuickGames on iPhone 17e, iOS-26-5
