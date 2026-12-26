@@ -163,7 +163,7 @@ struct ReadingBar: View {
             .keepsItsSides()
             .animation(.snappy(duration: 0.18), value: reading.value)
         }
-        .accessibilityElement().accessibilityLabel(reading.label.said).accessibilityValue(say("\(reading.text), \(reading.place)")).accessibilityIdentifier("reading.\(reading.label)")
+        .accessibilityElement().accessibilityLabel(reading.label.said).accessibilityValue(reading.text + say(", ") + reading.place.said).accessibilityIdentifier("reading.\(reading.label)")
     }
 }
 

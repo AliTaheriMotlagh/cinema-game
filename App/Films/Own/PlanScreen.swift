@@ -392,14 +392,11 @@ struct DaySheet: View {
                         Text(say("Day \(day.number)")).font(.title(20))
                         if let date = film.own?.kit?.date(of: day.number) { Text(date).font(.label(15)).foregroundStyle(Theme.dim) }
                         Spacer(minLength: 0)
-                        Text(say("\(clock(day.call)) to \(clock(day.wrap))")).font(.gear(20)).foregroundStyle(Theme.lamp)
+                        Text(plan.hours(of: day)).font(.gear(20)).foregroundStyle(Theme.lamp)
                     }
-                    Text(place(day)).font(.label(15))
-                    ForEach(Array(day.slots.enumerated()), id: \.offset) { _, slot in
-                        let scene = plan.scenes[slot.scene]
-                        Text(slot.isRest ? say("Scene \(slot.scene + 1), the rest of it: \(slot.minutes) minutes") : say("Scene \(slot.scene + 1), \(scene.setups.count) setups: \(slot.minutes) minutes")).font(.script(14)).foregroundStyle(.white.opacity(0.85))
-                    }
-                    Text(people(day)).font(.script(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
+                    Text(plan.place(of: day)).font(.label(15))
+                    ForEach(Array(day.slots.enumerated()), id: \.offset) { _, slot in Text(plan.work(in: slot)).font(.script(14)).foregroundStyle(.white.opacity(0.85)) }
+                    Text(plan.people(on: day, of: film)).font(.script(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(px(14)).frame(maxWidth: .infinity, alignment: .leading).background(Theme.slate, in: .rect(cornerRadius: px(6))).accessibilityElement(children: .combine).readByRemote()
             }
@@ -407,9 +404,16 @@ struct DaySheet: View {
         }
         .accessibilityIdentifier("daySheet")
     }
+}
 
-    private func clock(_ hour: Double) -> String { let m = Int((hour * 60 / 15).rounded()) * 15; return numerals(String(format: "%02d:%02d", m / 60 % 24, m % 60)) }
-    private func place(_ day: ProductionPlan.Day) -> String {
+/// A day in words, the same ones on the screen and in the book.
+extension ProductionPlan {
+    func hours(of day: Day) -> String {
+        func clock(_ hour: Double) -> String { let m = Int((hour * 60 / 15).rounded()) * 15; return numerals(String(format: "%02d:%02d", m / 60 % 24, m % 60)) }
+        return say("\(clock(day.call)) to \(clock(day.wrap))")
+    }
+
+    func place(of day: Day) -> String {
         switch day.light {
         case .day: say("\(day.place), by day")
         case .dusk: say("\(day.place), in the last light")
@@ -417,8 +421,12 @@ struct DaySheet: View {
         }
     }
 
-    private func people(_ day: ProductionPlan.Day) -> String {
-        let here = plan.calls.filter { $0.value.contains(day.number) }.keys.sorted().map { film.script.character($0) }
+    func work(in slot: Slot) -> String {
+        slot.isRest ? say("Scene \(slot.scene + 1), the rest of it: \(slot.minutes) minutes") : say("Scene \(slot.scene + 1), \(scenes[slot.scene].setups.count) setups: \(slot.minutes) minutes")
+    }
+
+    func people(on day: Day, of film: FilmProject) -> String {
+        let here = calls.filter { $0.value.contains(day.number) }.keys.sorted().map { film.script.character($0) }
         return here.isEmpty ? say("No actors") : say("With \(here.joined(separator: say(", ")))")
     }
 }

@@ -56,6 +56,10 @@ struct RootView: View {
         case let .page(id, scene): if let film = game.film(id), film.isOwn { PageScreen(film: film, scene: scene) }
         case let .location(id, key): if let film = game.film(id), let place = film.own?.locations?.first(where: { $0.key == key }) { LocationScreen(film: id, place: place) }
         case let .plan(id): if let film = game.film(id) { PlanScreen(film: film) }
+        case .house: HouseScreen()
+        case let .item(id): if let item = Equipment.named(id) { ItemScreen(item: item) }
+        case let .assembly(id, model): if let item = Equipment.named(id) { AssemblyScreen(item: item, model: model) }
+        case let .rental(quiz): RentalScreen(quiz: quiz)
         case .notices: NoticesScreen()
         }
     }
@@ -63,8 +67,8 @@ struct RootView: View {
     /// Lets tests and screenshots start on any screen. See LaunchPlan.
     private func openRequestedScreen() {
         let plan = LaunchPlan.current
-        if plan.tours {
-            Task { await Tour.run(game, plan) }
+        if let tour = plan.tour {
+            Task { await Tour.run(game, tour) }
             return
         }
         guard plan.goesSomewhere else { return }
@@ -83,6 +87,14 @@ struct RootView: View {
             let id = game.newFilm(.blank(title: "")).id
             game.rewrite(id, as: .example())
             game.path = [.films, .film(id), .plan(id)]
+        } else if let id = plan.item {
+            game.path = [.house, .item(id)]
+        } else if let id = plan.assembly {
+            game.path = [.house, .item(id), .assembly(id, Equipment.named(id)?.models.first?.id ?? "")]
+        } else if let quiz = plan.rental {
+            game.path = [.house, .rental(quiz)]
+        } else if plan.opensHouse {
+            game.path = [.house]
         } else if plan.opensCareer {
             game.path = [.career]
         } else if plan.opensFilms {
@@ -94,9 +106,17 @@ struct RootView: View {
 /// Leaves a screen.
 struct BackButton: View {
     @Environment(Game.self) private var game
+    @Environment(\.isCovered) private var isCovered
     var symbol = "chevron.backward"
+
     var body: some View {
-        MonitorButton(symbol: symbol, label: "Back") { if !game.path.isEmpty { game.path.removeLast() } }.accessibilityIdentifier("back").comesLast()
+        // Under a brief or a review there is a second way out on top of this one. A player who does not see the screen would
+        // find both of them, so this one leaves nothing behind but its place.
+        if isCovered {
+            Color.clear.frame(width: px(44), height: px(44)).accessibilityHidden(true)
+        } else {
+            MonitorButton(symbol: symbol, label: "Back") { if !game.path.isEmpty { game.path.removeLast() } }.accessibilityIdentifier("back").comesLast()
+        }
     }
 }
 

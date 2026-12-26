@@ -333,7 +333,7 @@ private struct PropsPanel: View {
     private func size(_ prop: Prop) -> String { say("\(Double(prop.size.x), digits: 2) by \(Double(prop.size.z), digits: 2) metres, \(Double(prop.size.y), digits: 2) high") }
 
     private func turn(_ i: Int, _ way: Float) {
-        // In eighths. Nobody furnishes a room to the degree.
+        // In steps of fifteen degrees. Nobody furnishes a room to the degree.
         place.pieces[i].turn = ((place.pieces[i].turn / (.pi / 12)).rounded() + way) * (.pi / 12)
         place.settle(&place.pieces[i])
         Haptics.click()

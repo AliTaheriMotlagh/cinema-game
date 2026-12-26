@@ -56,6 +56,8 @@ final class Stage {
     @ObservationIgnored var showsFlicker = false
     /// The microphone, when it is anywhere near the picture.
     @ObservationIgnored var microphone: StageFrame.Microphone?
+    /// Equipment on show, on the turntable of the rental house.
+    @ObservationIgnored var exhibits: [Exhibit] = []
 
     @ObservationIgnored private let content: StageContent
     @ObservationIgnored private let renderer: StageRenderer
@@ -103,6 +105,7 @@ final class Stage {
         allowsCamera = true
         showsFlicker = false
         microphone = nil
+        exhibits = []
         monitor = Monitor()
         stick = .zero
         rise = 0
@@ -305,6 +308,7 @@ final class Stage {
         frame.isCut = cutNow
         frame.viewer = viewer
         frame.microphone = microphone
+        frame.exhibits = exhibits
         frame.headroom = view.headroom
         if showsFlicker {
             let e = setup.camera.exposure, depth = Exposure.flicker(shutterAngle: e.shutterAngle, frameRate: e.frameRate, mains: 50, lampDepth: 0.9)

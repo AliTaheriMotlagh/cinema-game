@@ -174,11 +174,6 @@ struct Marquee: View {
     }
 }
 
-extension FilmProject {
-    /// Unless somebody has decided, whoever plays in another language reads along.
-    var showsSubtitles: Bool { hasSubtitles ?? (Wording.language != .english || own?.isPersian == true) }
-}
-
 /// The rule the film gave itself, and whether it held.
 private struct PromiseLine: View {
     var promise: FilmReport.Promise

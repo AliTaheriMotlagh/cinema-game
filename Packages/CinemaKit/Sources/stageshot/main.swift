@@ -17,11 +17,17 @@ func option(_ name: String) -> String? {
 }
 
 func write(_ image: CGImage, to path: String) throws {
-    let url = URL(fileURLWithPath: path) as CFURL
-    guard let file = CGImageDestinationCreateWithURL(url, UTType.png.identifier as CFString, 1, nil) else { throw CocoaError(.fileWriteUnknown) }
-    CGImageDestinationAddImage(file, image, nil)
+    let url = URL(fileURLWithPath: path) as CFURL, type: UTType = path.hasSuffix(".jpg") ? .jpeg : .png
+    guard let file = CGImageDestinationCreateWithURL(url, type.identifier as CFString, 1, nil) else { throw CocoaError(.fileWriteUnknown) }
+    CGImageDestinationAddImage(file, image, [kCGImageDestinationLossyCompressionQuality: 0.82] as CFDictionary)
     guard CGImageDestinationFinalize(file) else { throw CocoaError(.fileWriteUnknown) }
 }
+
+if CommandLine.arguments.dropFirst().first == "read" { Voices.read(); exit(0) }
+if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "say" { try Voices.say(CommandLine.arguments[3], to: CommandLine.arguments[2]); exit(0) }
+
+if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "act" { try await Voices.act(to: CommandLine.arguments[2]); exit(0) }
+if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "voices" { try Voices.many(CommandLine.arguments[2], to: CommandLine.arguments[3]); exit(0) }
 
 // stageshot lessons FOLDER [ID...]: photographs lessons before and after their solution and prints every goal.
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "lessons" {
@@ -101,6 +107,64 @@ if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "film" {
         let report = try bench.judge(film)
         print(story.title, report.score, report.stars, report.crafts.map { "\($0.name) \($0.score)" }.joined(separator: ", "))
         for r in report.reviews { print("  ", r.stars, r.paper, r.quote) }
+    }
+    exit(0)
+}
+
+// stageshot gear FOLDER [ITEM or ITEM/MODEL...] [--spread 1] [--turn 30] [--pitch 12] [--pick PART]: equipment on the turntable, whole
+// and taken apart.
+if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "gear", CommandLine.arguments[2] == "list" {
+    for (item, models) in EquipmentModel.shelves {
+        for model in models {
+            guard let made = EquipmentModel.find(item, model) else { print("no", item, model); continue }
+            print("\(item)/\(model)", String(format: "%.2f m", made.high.y - made.low.y), made.parts.map(\.id).joined(separator: " "), "|", made.actions.map(\.id).joined(separator: " "))
+        }
+    }
+    exit(0)
+}
+// stageshot catalogue FOLDER: one photograph of every model for the shelves of the rental house, <item>-<model>.jpg.
+if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "catalogue", let device = MTLCreateSystemDefaultDevice() {
+    let folder = CommandLine.arguments[2], width = Int(option("width") ?? "") ?? 560
+    let renderer = try StageRenderer(content: StageContent(device: device, folder: StageContent.locate()), quality: .master)
+    try FileManager.default.createDirectory(atPath: folder, withIntermediateDirectories: true)
+    for (item, models) in EquipmentModel.shelves {
+        for model in models {
+            guard let room = Showroom(item, model) else { print("no", item, model); continue }
+            var frame = StageFrame(state: room.state(aspect: .academy), poses: [:], time: 1)
+            frame.exhibits = [room.exhibit]
+            frame.hidesGear = true
+            frame.isCut = true
+            // Twice as large and then halved: fine edges stay fine.
+            let height = Int((Double(width) / FrameAspect.academy.rawValue / 2).rounded()) * 2, large = try renderer.still(frame, width: width * 2, height: height * 2, samples: 1)
+            guard let small = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { continue }
+            small.interpolationQuality = .high
+            small.draw(large, in: CGRect(x: 0, y: 0, width: width, height: height))
+            if let image = small.makeImage() { try write(image, to: "\(folder)/\(item)-\(model).jpg") }
+        }
+    }
+    exit(0)
+}
+if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "gear", let device = MTLCreateSystemDefaultDevice() {
+    let folder = CommandLine.arguments[2], wanted = Set(CommandLine.arguments.dropFirst(3).prefix { !$0.hasPrefix("--") })
+    let renderer = try StageRenderer(content: StageContent(device: device, folder: StageContent.locate()), quality: .master)
+    let spreads: [Float] = option("spread").flatMap(Float.init).map { [$0] } ?? [0, 1], width = Int(option("width") ?? "") ?? 960
+    for (item, models) in EquipmentModel.shelves {
+        for model in models where wanted.isEmpty ? model == models[0] : wanted.contains(item) || wanted.contains("\(item)/\(model)") {
+            for spread in spreads {
+                guard var room = Showroom(item, model) else { print("no", item, model); continue }
+                room.set(turn: (Float(option("turn") ?? "") ?? 0) * .pi / 180, spread: spread)
+                for (id, _) in room.actions { if let amount = option(id).flatMap(Float.init) { room.exhibit.moves[id] = amount } }
+                if option("on") != nil { room.light(1) }
+                room.pitch = (Float(option("pitch") ?? "") ?? 12) * .pi / 180
+                room.exhibit.picked = option("pick")
+                var frame = StageFrame(state: room.state(), poses: [:], time: 1)
+                frame.exhibits = [room.exhibit]
+                frame.hidesGear = true
+                frame.isCut = true
+                let image = try renderer.still(frame, width: width, height: width * 9 / 16, samples: Int(option("samples") ?? "") ?? 1)
+                try write(image, to: "\(folder)/\(item)-\(model)-\(spread > 0.5 ? "apart" : "whole").png")
+            }
+        }
     }
     exit(0)
 }

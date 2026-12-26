@@ -137,6 +137,8 @@ struct SetScreen<Overlay: View, Top: View, Leading: View, Trailing: View, Bottom
     var hasPanel = false
     /// What stands under the picture needs the whole width, panel or not.
     var isDeskWide = false
+    /// What is drawn over the picture reaches past its edge, where the controls would cover it.
+    var hasTallMarks = false
     @ViewBuilder var overlay: (CGSize) -> Overlay
     @ViewBuilder var top: Top
     @ViewBuilder var leading: Leading
@@ -156,7 +158,7 @@ struct SetScreen<Overlay: View, Top: View, Leading: View, Trailing: View, Bottom
                 StageView().accessibilityHidden(true)
                 LookPad(isEnabled: canLook, size: whole.size)
                 FrameLines(size: whole.size, showsThirds: showsThirds, isRolling: isRolling)
-                overlay(whole.size)
+                if !hasTallMarks { overlay(whole.size) }
             }
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { whole = $0; place() }
             .ignoresSafeArea()
@@ -166,6 +168,7 @@ struct SetScreen<Overlay: View, Top: View, Leading: View, Trailing: View, Bottom
             // Exactly the room there is. Whatever is too big for it runs out at the bottom, never over the way out at the top.
             .frame(width: room.width, height: room.height, alignment: .top)
             .opacity(isCovered ? 0 : 1).accessibilityHidden(isCovered)
+            if hasTallMarks { overlay(whole.size).ignoresSafeArea().allowsHitTesting(false) }
         }
         .keepsItsSides()
         .onAppear { stage.screen = id; place() }
@@ -243,10 +246,10 @@ struct SetScreen<Overlay: View, Top: View, Leading: View, Trailing: View, Bottom
 
 extension SetScreen where Stick == EmptyView, Shutter == EmptyView {
     init(
-        canLook: Bool = false, showsThirds: Bool = false, isRolling: Bool = false, hasPanel: Bool = false, isDeskWide: Bool = false, @ViewBuilder overlay: @escaping (CGSize) -> Overlay,
+        canLook: Bool = false, showsThirds: Bool = false, isRolling: Bool = false, hasPanel: Bool = false, isDeskWide: Bool = false, hasTallMarks: Bool = false, @ViewBuilder overlay: @escaping (CGSize) -> Overlay,
         @ViewBuilder top: () -> Top, @ViewBuilder leading: () -> Leading, @ViewBuilder trailing: () -> Trailing, @ViewBuilder bottom: () -> Bottom
     ) {
-        self.init(canLook: canLook, showsThirds: showsThirds, isRolling: isRolling, hasPanel: hasPanel, isDeskWide: isDeskWide, overlay: overlay, top: top, leading: leading, trailing: trailing, bottom: bottom, stick: { EmptyView() }, shutter: { EmptyView() })
+        self.init(canLook: canLook, showsThirds: showsThirds, isRolling: isRolling, hasPanel: hasPanel, isDeskWide: isDeskWide, hasTallMarks: hasTallMarks, overlay: overlay, top: top, leading: leading, trailing: trailing, bottom: bottom, stick: { EmptyView() }, shutter: { EmptyView() })
     }
 }
 

@@ -653,6 +653,8 @@ public final class StageRenderer {
             let foot = SIMD3(position.x, 0, position.z)
             add(gear.stand(height: position.y - 0.05), simd_float4x4(translation: foot), id: "\(id)-stand", radius: max(position.y, 0.6), owner: owner)
         }
+        if !frame.exhibits.isEmpty { gear.dress(content) }
+        for exhibit in frame.exhibits { gather(exhibit, of: frame, moved: &transforms, into: &list) }
         if let microphone = frame.microphone {
             // Hangs from the far end of the room, so the pole leaves the picture at the top.
             let away = simd_normalize(SIMD3(microphone.position.x - frame.camera.position.x, 0, microphone.position.z - frame.camera.position.z) + SIMD3(0, 0, 1e-4))
@@ -678,6 +680,45 @@ public final class StageRenderer {
             let camera = frame.state.camera
             add(gear.camera(), simd_float4x4(position: camera.position, rotation: camera.orientation), id: "camera", radius: 0.9)
             if camera.support != .drone { stand(under: camera.position - SIMD3(0, 0.1, 0) - camera.forward * 0.24, id: "camera", owner: "camera") }
+        }
+    }
+
+    /// Equipment on show, part by part, so that it can be taken apart and a single part can be pointed out.
+    private func gather(_ exhibit: Exhibit, of frame: StageFrame, moved transforms: inout [String: simd_float4x4], into list: inout [Drawable]) {
+        let brightness = Float(1 / max(frame.camera.exposure.luminanceScale, 1e-9))
+        let (parts, actions) = gear.equipment(exhibit.item, exhibit.model)
+        for (part, solids) in parts where !exhibit.missing.contains(part.id) {
+            var transform = exhibit.transform * simd_float4x4(translation: part.out * exhibit.distance(of: part.id))
+            for action in actions { if let motion = action.motion(of: part.id, exhibit.moves[action.id] ?? action.rest) { transform *= motion } }
+            let id = "\(exhibit.id)-\(exhibit.item)-\(part.id)", isPicked = exhibit.picked == part.id
+            transforms[id] = transform
+            let (low, high) = Self.bounds(part.low, part.high, transform)
+            for solid in solids {
+                guard var material = gear.materials[solid.finish] else { continue }
+                var tint = SIMD4<Float>(repeating: 1)
+                if solid.finish == .glow {
+                    tint = exhibit.glow.map { SIMD4($0.x, $0.y, $0.z, $0.w * brightness) } ?? SIMD4(1, 1, 1, 0.02 * brightness)
+                } else if solid.finish == .screen || solid.finish == .readout {
+                    tint.w = brightness * (!exhibit.isOn ? 0.004 : solid.finish == .screen ? 0.55 : 1.1)
+                } else if solid.finish == .silk {
+                    // Thin cloth: the light behind it comes through.
+                    tint = exhibit.glow.map { SIMD4($0.x, $0.y, $0.z, $0.w * brightness * 0.2) } ?? SIMD4(1, 1, 1, brightness * 0.3)
+                } else if solid.finish == .lens || solid.finish == .silver, let glow = exhibit.glow {
+                    // The glass in front of a burning lamp is all light, and its mirror nearly so.
+                    material.uniforms.emissive = SIMD4(glow.x, glow.y, glow.z, 0)
+                    tint.w = brightness * glow.w * (solid.finish == .lens ? 0.5 : 0.09)
+                } else if isPicked {
+                    material.uniforms.emissive = SIMD4(0.5, 0.26, 0.05, 0)
+                    tint.w = brightness * 0.5
+                } else if exhibit.picked != nil {
+                    tint = SIMD4(0.35, 0.35, 0.35, 1)
+                }
+                let slice = arena.upload(InstanceUniforms(model: transform, previousModel: frame.isCut ? transform : gearTransforms[id] ?? transform, tint: tint))
+                list.append(Drawable(
+                    vertices: solid.vertices, previous: solid.vertices, indices: solid.indices, indexCount: solid.indexCount, material: material,
+                    instances: slice.buffer, instanceOffset: slice.offset, low: low, high: high, castsShadow: solid.finish != .glow && !(solid.finish == .silk && exhibit.glow != nil)
+                ))
+            }
         }
     }
 

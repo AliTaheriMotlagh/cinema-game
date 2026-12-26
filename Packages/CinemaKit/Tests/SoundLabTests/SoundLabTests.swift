@@ -124,7 +124,7 @@ private func tone(_ frequency: Double, gain: Float, seconds: Double = 3) -> Audi
 @Suite("Voices") struct VoiceTests {
     @Test("A line is recorded once, with its words in order, and nobody else has to wait for it", .timeLimit(.minutes(2)))
     @MainActor func line() async throws {
-        let booth = VoiceBooth(patience: 100), request = VoiceRequest(id: 0, text: "Leave the light on.", isFemale: true, part: 0)
+        let booth = VoiceBooth(folder: SpeechTests.folder), request = VoiceRequest("Leave the light on.", as: .named("ines"))
         // The picture is drawn by the main actor. While the voices wake up, it has to keep running.
         let picture = Task { @MainActor in
             var last = ContinuousClock.now, longest = Duration.zero
@@ -135,11 +135,47 @@ private func tone(_ frequency: Double, gain: Float, seconds: Double = 3) -> Audi
             }
             return longest
         }
-        let recording = try #require(await booth.record(request), "This Mac has no voice")
+        let recording = try #require(await booth.record(request))
         picture.cancel()
         #expect(await picture.value < .seconds(2))
         #expect(recording.audio.duration > 0.6 && recording.audio.duration < 4)
         #expect(zip(recording.words, recording.words.dropFirst()).allSatisfy { $0.start <= $1.start })
         #expect(await booth.record(request)?.audio.duration == recording.audio.duration)
+        #expect(!recording.mouth.isEmpty && zip(recording.mouth, recording.mouth.dropFirst()).allSatisfy { $0.end <= $1.start + 1e-6 })
+    }
+
+    /// A film that was cut long ago keeps its cuts, whoever speaks in it now.
+    @Test("A line fits into the time it has, and its words move with it", arguments: ["Leave the light on. I will be back before it rains.", "چراغ را روشن بگذار. قبل از باران برمی\u{200C}گردم."])
+    func fits(text: String) async throws {
+        let booth = VoiceBooth(folder: SpeechTests.folder), free = try #require(await booth.record(VoiceRequest(text, as: .named("walter"))))
+        for share in [0.8, 1.3] {
+            let time = free.audio.duration * share, take = try #require(await booth.record(VoiceRequest(text, as: .named("walter"), lasts: time)))
+            #expect(abs(take.audio.duration - time) < 0.08, "\(take.audio.duration) for \(time)")
+            #expect(take.words.count == free.words.count && (take.words.last?.end ?? 9) <= take.audio.duration + 1e-6)
+        }
+    }
+
+    @Test("Whoever shouts is louder than whoever whispers, and both can be understood")
+    func force() async throws {
+        let booth = VoiceBooth(folder: SpeechTests.folder), text = "Get out of the light."
+        let shout = try #require(await booth.record(VoiceRequest(text, as: .named("frank"), .feeling("calling")))), whisper = try #require(await booth.record(VoiceRequest(text, as: .named("frank"), .feeling("whisper"))))
+        let gap = Loudness.integrated(shout.audio) - Loudness.integrated(whisper.audio)
+        #expect((3 ... 9).contains(gap), "\(gap) dB")
+    }
+
+    @Test("A telephone takes the bottom and the top away, and neither it nor a radio changes how loud somebody is", arguments: Line.allCases)
+    func lines(line: Line) async throws {
+        let booth = VoiceBooth(folder: SpeechTests.folder), voice = try #require(await booth.record(VoiceRequest("Quiet, please. Roll sound.", as: .named("nora")))).audio
+        let heard = line.carries(voice)
+        #expect(heard.left.allSatisfy(\.isFinite) && heard.peak < 1.2 && heard.duration >= voice.duration - 1e-6)
+        #expect(abs(Loudness.integrated(heard) - Loudness.integrated(voice)) < 6)
+        guard line == .telephone || line == .radio else { return }
+        func share(_ audio: Audio, _ filter: Biquad) -> Float {
+            var part = audio.left, filter = filter
+            filter.process(&part)
+            return part.reduce(0) { $0 + $1 * $1 } / max(audio.left.reduce(0) { $0 + $1 * $1 }, 1e-9)
+        }
+        #expect(share(heard, .lowPass(150)) < share(voice, .lowPass(150)) * 0.5)
+        #expect(share(heard, .highPass(7000)) < 0.02)
     }
 }

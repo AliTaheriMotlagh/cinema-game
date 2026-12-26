@@ -66,6 +66,12 @@ struct CastingJob: View {
             Text(member.name.said).font(.label(19)).foregroundStyle(.white)
             Text(member.note.said).font(.label(14)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
             ActionButton(title: "Audition", symbol: "play.fill", action: call).accessibilityIdentifier("audition")
+            if let tongue = bench.film.tongue {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(say("What do they speak?")).font(.label(14)).foregroundStyle(Theme.dim)
+                    Choices(options: Language.allCases.map { ($0, $0 == .persian ? "Persian" : "English") }, selection: Binding(get: { tongue }, set: { bench.film.speak($0) }))
+                }
+            }
         }
     }
 

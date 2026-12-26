@@ -29,9 +29,7 @@ struct WalkScreen: View {
             SideButtons {
                 MonitorButton(symbol: hasPeople ? "person.2.fill" : "person.2", label: "Somebody to look at", isOn: hasPeople) { hasPeople.toggle(); open(keepingCamera: true) }.accessibilityIdentifier("standIns")
                 MonitorButton(symbol: "arrow.triangle.2.circlepath.camera", label: "Look from the next corner") { sees += 1; stand() }.accessibilityIdentifier("nextCorner")
-                #if os(iOS)
-                if Stage.hasMotion { MonitorButton(symbol: "gyroscope", label: "Look around with the device", isOn: stage.usesMotion) { stage.usesMotion.toggle() } }
-                #endif
+                if Device.canHold { MonitorButton(symbol: "gyroscope", label: "Look around with the device", isOn: stage.usesMotion) { stage.usesMotion.toggle() } }
             }
         } bottom: { ToolDesk(tools: [.hour, .lens, .height], selection: $tool).frame(maxWidth: .infinity) } stick: { WalkControl() } shutter: { EmptyView() }
             .onAppear { open(keepingCamera: false) }

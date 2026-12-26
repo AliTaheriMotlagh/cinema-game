@@ -187,7 +187,8 @@ fragment float4 labFragment(
         if (luminance(saturate(graded)) > lab.zebraLevel) { graded = mix(graded, float3(stripe), 0.65); }
     }
     graded = saturate(graded) * glow * lab.fade;
-    if (outside) { graded = mix(float3(luminance(graded)), graded, 0.4) * lab.outsideDim; }
+    // At full brightness the picture simply goes on past its frame.
+    if (outside && lab.outsideDim < 1.0) { graded = mix(float3(luminance(graded)), graded, 0.4) * lab.outsideDim; }
     // One bit of noise hides banding in smooth gradients.
     graded += (hash12(in.position.xy + fmod(lab.frameIndex, 61.0) * 3.1) - 0.5) / 255.0;
     return float4(clamp(graded, 0.0, max(1.0, lab.headroom)), 1.0);

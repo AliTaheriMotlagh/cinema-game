@@ -181,7 +181,7 @@ struct ProductionBook {
                         if let picture = stills[setup.id] { Image(decorative: picture, scale: 1).resizable().scaledToFit() }
                         HStack(alignment: .firstTextBaseline) { Text(setup.number).font(.card(.gear, 18)); Text(setup.title).font(.card(.label, 12)); Spacer(minLength: 0); Text(say("\(setup.minutes) min")).font(.card(.gear, 12)) }
                         Text(setup.camera).font(.card(.script, 9.5)).foregroundStyle(Color(white: 0.2)).fixedSize(horizontal: false, vertical: true)
-                        // Three lines to write on.
+                        // Two lines to write on.
                         ForEach(0 ..< 2, id: \.self) { _ in Rectangle().fill(Color(white: 0.85)).frame(height: 0.6).padding(.top, 11) }
                     }
                 }
@@ -224,10 +224,10 @@ struct ProductionBook {
             // The same sheet as on the screen, in ink.
             ForEach(part) { day in
                 VStack(alignment: .leading, spacing: 3) {
-                    HStack(alignment: .firstTextBaseline) { Text(say("Day \(day.number)")).font(.card(.title, 16)); if let date = film.own?.kit?.date(of: day.number) { Text(date).font(.card(.label, 11)) }; Spacer(); Text(say("\(clock(day.call)) to \(clock(day.wrap))")).font(.card(.gear, 16)) }
-                    Text(day.place).font(.card(.label, 12))
-                    ForEach(Array(day.slots.enumerated()), id: \.offset) { _, slot in Text(say("Scene \(slot.scene + 1), \(plan.scenes[slot.scene].setups.count) setups: \(slot.minutes) minutes")).font(.card(.script, 11)) }
-                    Text(plan.calls.filter { $0.value.contains(day.number) }.keys.sorted().map { film.script.character($0) }.joined(separator: say(", "))).font(.card(.script, 11)).foregroundStyle(Color(white: 0.4))
+                    HStack(alignment: .firstTextBaseline) { Text(say("Day \(day.number)")).font(.card(.title, 16)); if let date = film.own?.kit?.date(of: day.number) { Text(date).font(.card(.label, 11)) }; Spacer(); Text(plan.hours(of: day)).font(.card(.gear, 16)) }
+                    Text(plan.place(of: day)).font(.card(.label, 12))
+                    ForEach(Array(day.slots.enumerated()), id: \.offset) { _, slot in Text(plan.work(in: slot)).font(.card(.script, 11)) }
+                    Text(plan.people(on: day, of: film)).font(.card(.script, 11)).foregroundStyle(Color(white: 0.4))
                     Rectangle().fill(Color(white: 0.8)).frame(height: 0.6).padding(.vertical, 8)
                 }
             }

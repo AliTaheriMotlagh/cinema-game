@@ -67,6 +67,8 @@ public struct StageFrame: Sendable {
     public var headroom: Float = 1
     /// The microphone on its pole. It is drawn even when the other gear is painted out: seeing it is the point.
     public var microphone: Microphone?
+    /// Equipment on show. Like the microphone, it is always drawn.
+    public var exhibits: [Exhibit] = []
 
     public struct Microphone: Hashable, Sendable {
         public var position: SIMD3<Float>

@@ -14,6 +14,9 @@ struct MeshBuilder {
         return UInt32(q.x) | UInt32(q.y) << 10 | UInt32(q.z) << 20 | (sign < 0 ? 0 : 3 << 30)
     }
 
+    mutating func append(_ vertex: StageVertex) { vertices.append(vertex) }
+    mutating func append(_ faces: [UInt32]) { indices += faces }
+
     mutating func quad(_ a: SIMD3<Float>, _ b: SIMD3<Float>, _ c: SIMD3<Float>, _ d: SIMD3<Float>) {
         let normal = simd_normalize(simd_cross(b - a, d - a)), tangent = simd_normalize(b - a)
         let base = UInt32(vertices.count)
@@ -91,9 +94,32 @@ struct MeshBuilder {
     }
 }
 
+extension MeshBuilder {
+    /// How far along a line the surface is, in lengths of `along`. Nil when the line goes past.
+    func distance(from: SIMD3<Float>, along: SIMD3<Float>) -> Float? {
+        var best: Float?
+        func corner(_ i: Int) -> SIMD3<Float> { let c = vertices[Int(indices[i])]; return SIMD3(c.px, c.py, c.pz) }
+        for i in stride(from: 0, to: indices.count - 2, by: 3) {
+            let a = corner(i), u = corner(i + 1) - a, v = corner(i + 2) - a, p = simd_cross(along, v), d = simd_dot(u, p)
+            guard abs(d) > 1e-12 else { continue }
+            let s = from - a, x = simd_dot(s, p) / d
+            guard x >= 0, x <= 1 else { continue }
+            let q = simd_cross(s, u), y = simd_dot(along, q) / d
+            guard y >= 0, x + y <= 1 else { continue }
+            let t = simd_dot(v, q) / d
+            if t > 1e-6, t < best ?? .infinity { best = t }
+        }
+        return best
+    }
+}
+
 /// One drawable piece of equipment.
 struct GearPart {
-    enum Finish { case paint, metal, cloth, glow, lens, white, black }
+    enum Finish: CaseIterable {
+        case paint, metal, cloth, glow, lens, white, black
+        // What the equipment room needs besides.
+        case steel, brass, rubber, wood, silver, red, blue, yellow, orange, green, grey, foam, fur, screen, silk, readout
+    }
 
     var vertices: MTLBuffer
     var indices: MTLBuffer
@@ -105,7 +131,9 @@ struct GearPart {
 final class GearRoom {
     private let device: MTLDevice
     private var cache: [String: [GearPart]] = [:]
-    let materials: [GearPart.Finish: SurfaceMaterial] = [
+    private var shown: [String: Shown] = [:]
+    typealias Shown = (parts: [(part: EquipmentModel.Part, solids: [GearPart])], actions: [EquipmentModel.Action])
+    private(set) var materials: [GearPart.Finish: SurfaceMaterial] = [
         .paint: .plain(color: SIMD3(0.045, 0.047, 0.05), roughness: 0.52),
         .metal: .plain(color: SIMD3(0.72, 0.72, 0.74), roughness: 0.32, metallic: 1),
         .cloth: .plain(color: SIMD3(0.02, 0.02, 0.022), roughness: 0.95, model: MATERIAL_FABRIC),
@@ -113,19 +141,57 @@ final class GearRoom {
         .lens: .plain(color: SIMD3(0.02, 0.025, 0.035), roughness: 0.06),
         .white: .plain(color: SIMD3(0.86, 0.86, 0.84), roughness: 0.85),
         .black: .plain(color: SIMD3(0.012, 0.012, 0.013), roughness: 0.92),
+        .steel: .plain(color: SIMD3(0.56, 0.57, 0.6), roughness: 0.2, metallic: 1),
+        .brass: .plain(color: SIMD3(0.83, 0.6, 0.27), roughness: 0.28, metallic: 1),
+        .rubber: .plain(color: SIMD3(0.022, 0.022, 0.024), roughness: 0.78),
+        .wood: .plain(color: SIMD3(0.5, 0.31, 0.15), roughness: 0.6),
+        .silver: .plain(color: SIMD3(0.8, 0.8, 0.82), roughness: 0.42, metallic: 0.9),
+        .red: .plain(color: SIMD3(0.6, 0.035, 0.03), roughness: 0.4),
+        .blue: .plain(color: SIMD3(0.05, 0.16, 0.5), roughness: 0.42),
+        .yellow: .plain(color: SIMD3(0.82, 0.55, 0.05), roughness: 0.45),
+        .orange: .plain(color: SIMD3(0.86, 0.26, 0.03), roughness: 0.6),
+        .green: .plain(color: SIMD3(0.05, 0.42, 0.12), roughness: 0.6),
+        .grey: .plain(color: SIMD3(0.18, 0.185, 0.195), roughness: 0.5),
+        .foam: .plain(color: SIMD3(0.05, 0.05, 0.055), roughness: 1, model: MATERIAL_FABRIC),
+        .fur: .plain(color: SIMD3(0.16, 0.155, 0.15), roughness: 1, model: MATERIAL_FABRIC),
+        .screen: .plain(color: SIMD3(1, 1, 1), roughness: 0.12, model: MATERIAL_EMISSIVE, emissive: SIMD3(1, 1, 1)),
+        .silk: .plain(color: SIMD3(0.8, 0.8, 0.79), roughness: 1, model: MATERIAL_FABRIC, emissive: SIMD3(1, 0.98, 0.94)),
+        .readout: .plain(color: SIMD3(1, 1, 1), roughness: 0.12, model: MATERIAL_EMISSIVE, emissive: SIMD3(1, 1, 1)),
     ]
 
     init(device: MTLDevice) { self.device = device }
 
     private func parts(_ key: String, _ build: () -> [(GearPart.Finish, MeshBuilder)]) -> [GearPart] {
         if let parts = cache[key] { return parts }
-        let parts = build().compactMap { finish, mesh -> GearPart? in
-            guard let v = device.makeBuffer(bytes: mesh.vertices, length: mesh.vertices.count * MemoryLayout<StageVertex>.stride),
-                  let i = device.makeBuffer(bytes: mesh.indices, length: mesh.indices.count * 4) else { return nil }
-            return GearPart(vertices: v, indices: i, indexCount: mesh.indices.count, finish: finish)
-        }
+        let parts = build().compactMap { buffers($0.0, $0.1) }
         cache[key] = parts
         return parts
+    }
+
+    /// Every part of a piece of equipment. Only the last few things that were looked at are kept.
+    func equipment(_ item: String, _ model: String) -> Shown {
+        let key = "\(item)/\(model)"
+        if let known = shown[key] { return known }
+        guard let equipment = EquipmentModel.find(item, model) else { return ([], []) }
+        if shown.count >= 4 { shown.removeAll() }
+        let made: Shown = (equipment.parts.map { part in (part: part, solids: part.solids.compactMap { self.buffers($0.finish, $0.mesh) }) }, equipment.actions)
+        shown[key] = made
+        return made
+    }
+
+    /// Gives the surfaces that carry a picture their picture.
+    func dress(_ content: StageContent) {
+        guard materials[.screen]?.base == nil, let picture = try? content.texture("plate_alley"), let figures = Readout.texture(on: device) else { return }
+        for (finish, texture) in [(GearPart.Finish.screen, picture), (.readout, figures)] {
+            materials[finish]?.base = texture
+            materials[finish]?.uniforms.maps = MAP_BASE
+        }
+    }
+
+    private func buffers(_ finish: GearPart.Finish, _ mesh: MeshBuilder) -> GearPart? {
+        guard let v = device.makeBuffer(bytes: mesh.vertices, length: mesh.vertices.count * MemoryLayout<StageVertex>.stride),
+              let i = device.makeBuffer(bytes: mesh.indices, length: mesh.indices.count * 4) else { return nil }
+        return GearPart(vertices: v, indices: i, indexCount: mesh.indices.count, finish: finish)
     }
 
     /// Lamp head pointing down −Z from the origin.

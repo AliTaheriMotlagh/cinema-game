@@ -1,161 +1,114 @@
-@preconcurrency import AVFoundation
 import Dispatch
 import Foundation
 
 /// One line to record.
 public struct VoiceRequest: Hashable, Sendable {
-    public var id: Int
     public var text: String
-    public var isFemale: Bool
-    /// Picks between the installed voices, so each part keeps its own.
-    public var part: Int
-    /// 1 is normal speed.
-    public var pace: Double
-    /// 1 is normal pitch.
-    public var pitch: Double
+    public var timbre: Timbre
+    public var delivery: Delivery
+    /// Seconds the line has to last, when a film was cut to it already or lips have to fit. Nil takes the time it takes.
+    public var lasts: Double?
 
-    /// The language the line is written in, by its letters.
-    public var language: String { text.unicodeScalars.contains { (0x600 ... 0x6FF).contains($0.value) } ? "fa" : "en" }
-
-    public init(id: Int, text: String, isFemale: Bool, part: Int, pace: Double = 1, pitch: Double = 1) {
-        self.id = id
-        self.text = text
-        self.isFemale = isFemale
-        self.part = part
-        self.pace = pace
-        self.pitch = pitch
+    public init(_ text: String, as timbre: Timbre, _ delivery: Delivery = Delivery(), lasts: Double? = nil) {
+        (self.text, self.timbre, self.delivery, self.lasts) = (text, timbre, delivery, lasts)
     }
 }
 
-/// Records dialogue with the voices on the device. Nothing leaves the phone.
+/// Records dialogue with the voices of the game. Nothing leaves the device, and every device has the same voices.
 ///
-/// Waking the voices can hold up whoever asks for seconds, so the booth has a queue of its own and the picture runs on.
+/// A voice takes a tenth of a second to think about its line, so the booth has a queue of its own and the picture runs on.
 public actor VoiceBooth {
     public struct Recording: Sendable {
         public var audio: Audio
-        public var words: [(range: Range<String.Index>, start: Double, end: Double)]
+        public var words: [(range: Range<String.Index>, start: Double, end: Double)] = []
+        /// The form of the mouth from sound to sound, by the names that StageModel gives them.
+        public var mouth: [(shape: String, start: Double, end: Double)] = []
     }
 
     private let queue = DispatchSerialQueue(label: "voices", qos: .userInitiated)
     public nonisolated var unownedExecutor: UnownedSerialExecutor { queue.asUnownedSerialExecutor() }
 
+    private let speaker: Speaker
     private var ready: [VoiceRequest: Recording] = [:]
-    private var cast: [String: [AVSpeechSynthesisVoice]] = [:]
-    /// The first line of all may wait for the device to load its voices.
-    private var patience: Double
+    private var order: [VoiceRequest] = []
 
-    public init(patience: Double = 20) { self.patience = patience }
+    /// - Parameter folder: Content/voices.
+    public init(folder: URL) { speaker = Speaker(folder: folder) }
 
-    /// Whether any voice on this device speaks a language. English always does.
-    public static func speaks(_ language: String) -> Bool { language == "en" || AVSpeechSynthesisVoice.speechVoices().contains { $0.language.hasPrefix(language) } }
-
-    /// Best voices for a language on this device, one list for each gender: premium first, then by name.
-    static func voices(_ language: String, isFemale: Bool) -> [AVSpeechSynthesisVoice] {
-        let odd: Set = ["Albert", "Bad News", "Bahh", "Bells", "Boing", "Bubbles", "Cellos", "Good News", "Jester", "Junior", "Organ", "Superstar", "Trinoids", "Whisper", "Wobble", "Zarvox", "Fred", "Ralph", "Kathy"]
-        let all = AVSpeechSynthesisVoice.speechVoices().filter { $0.language.hasPrefix(language) && !odd.contains($0.name) && !$0.identifier.contains("eloquence") }
-        let match = all.filter { $0.gender == (isFemale ? .female : .male) }
-        return (match.isEmpty ? all : match).sorted { ($0.quality.rawValue, $1.name) > ($1.quality.rawValue, $0.name) }
+    /// Records a line, or returns nil when there is nothing in it to say.
+    public func record(_ request: VoiceRequest) -> Recording? {
+        if let done = ready[request] { return done }
+        var way = request.delivery
+        guard var said = speaker.say(request.text, as: request.timbre, way) else { return nil }
+        if let time = request.lasts {
+            // Pauses give way less than words do, so the second try is closer than the first.
+            for _ in 0 ..< 3 {
+                let now = Self.spoken(said)
+                guard abs(now.upperBound - now.lowerBound - time) > 0.03, time > 0.1 else { break }
+                way.pace = min(max(way.pace * (now.upperBound - now.lowerBound) / time, 0.5), 2.2)
+                guard let again = speaker.say(request.text, as: request.timbre, way) else { break }
+                said = again
+            }
+        }
+        let take = Self.finished(said, force: request.delivery.force)
+        ready[request] = take
+        order.append(request)
+        // An evening of changed minds is a lot of tape.
+        if order.count > 120 { ready[order.removeFirst()] = nil }
+        return take
     }
 
-    /// Records a line, or returns nil when the device cannot speak it.
-    public func record(_ request: VoiceRequest) async -> Recording? {
-        if let done = ready[request] { return done }
-        let key = "\(request.language)\(request.isFemale)", voices = cast[key] ?? Self.voices(request.language, isFemale: request.isFemale)
-        cast[key] = voices
-        // An English voice would only spell Persian.
-        guard !voices.isEmpty || request.language == "en" else { return nil }
-        let utterance = AVSpeechUtterance(string: request.text)
-        utterance.voice = voices.isEmpty ? AVSpeechSynthesisVoice(language: "en-US") : voices[request.part % voices.count]
-        utterance.rate = min(max(AVSpeechUtteranceDefaultSpeechRate * Float(0.94 * request.pace), 0.3), 0.62)
-        utterance.pitchMultiplier = Float(min(max(request.pitch, 0.6), 1.5))
-        let taker = Taker()
-        let result = await taker.take(utterance, patience: patience)
-        patience = 8
-        guard let result else { return nil }
-        let recording = Self.trimmed(result.samples, rate: result.rate, words: result.words, text: request.text)
-        ready[request] = recording
-        return recording
+    private static let run = (before: 0.02, after: 0.12)
+
+    /// From just before the first sound to just after the last one.
+    private static func spoken(_ said: Utterance) -> ClosedRange<Double> {
+        let phones = said.sounds.filter(\.sound.isPhone), from = max(0, (phones.first?.start ?? 0) - run.before)
+        return from ... max(from + 0.05, min(said.duration, (phones.last?.end ?? said.duration) + run.after))
+    }
+
+    /// Cuts the silence at both ends and evens the level, but not quite: whoever shouts stays louder than whoever whispers.
+    private static func finished(_ said: Utterance, force: Double) -> Recording {
+        let range = spoken(said), from = Int(range.lowerBound * said.rate), to = min(said.samples.count, Int(range.upperBound * said.rate))
+        var samples = Array(said.samples[from ..< max(from, to)])
+        let fade = min(Int(said.rate * 0.012), samples.count / 2)
+        for i in 0 ..< fade {
+            let g = Float(i) / Float(fade)
+            samples[i] *= g
+            samples[samples.count - 1 - i] *= g
+        }
+        let audio = levelled(resampled(samples, from: said.rate), offset: min(max(force * 0.4, -5), 3)), end = range.upperBound - range.lowerBound
+        func shift(_ time: Double) -> Double { min(max(0, time - range.lowerBound), end) }
+        return Recording(
+            audio: audio, words: said.words.map { ($0.range, shift($0.start), shift($0.end)) },
+            mouth: said.sounds.compactMap { item in
+                let start = shift(item.start), stop = shift(item.end)
+                return stop > start ? (item.sound.mouth, start, stop) : nil
+            }
+        )
     }
 
     /// A line that somebody spoke into the microphone, cleaned up like the others.
-    public static func cleaned(_ samples: [Float], rate: Double) -> Recording? { trimmed(samples, rate: rate, words: [], text: "") }
-
-    /// Cuts the silence, evens the level and brings the take to 48 kHz.
-    private static func trimmed(_ samples: [Float], rate: Double, words: [(NSRange, Double)], text: String) -> Recording? {
+    public static func cleaned(_ samples: [Float], rate: Double) -> Recording? {
         guard let first = samples.firstIndex(where: { abs($0) > 0.01 }), let last = samples.lastIndex(where: { abs($0) > 0.01 }), last > first else { return nil }
-        let from = max(0, first - Int(rate * 0.02)), to = min(samples.count - 1, last + Int(rate * 0.12))
-        let step = rate / Audio.rate, count = Int(Double(to - from) / step)
-        var out = [Float](repeating: 0, count: count)
-        for i in 0 ..< count {
-            let x = Double(from) + Double(i) * step, k = Int(x), f = Float(x - Double(k))
-            out[i] = samples[k] + (samples[min(k + 1, samples.count - 1)] - samples[k]) * f
-        }
+        let from = max(0, first - Int(rate * run.before)), to = min(samples.count - 1, last + Int(rate * run.after))
+        var out = resampled(Array(samples[from ... to]), from: rate)
         var rumble = Biquad.highPass(75)
         rumble.process(&out)
-        let audio = Audio(mono: out), loud = Loudness.integrated(audio)
-        let level = loud > -60 ? Decibel.gain(min(max(-23 - loud, -24), 24)) : 1
-        let offset = Double(from) / rate, end = Double(count) / Audio.rate
-        var timed: [(range: Range<String.Index>, start: Double, end: Double)] = []
-        for (i, word) in words.enumerated() {
-            guard let range = Range(word.0, in: text) else { continue }
-            let start = min(max(0, word.1 - offset), end), stop = i + 1 < words.count ? min(max(start, words[i + 1].1 - offset), end) : end
-            timed.append((range, start, stop))
-        }
-        return Recording(audio: audio.scaled(level), words: timed)
+        return Recording(audio: levelled(out))
     }
-}
 
-/// Collects one utterance from the synthesizer's callbacks.
-private final class Taker: NSObject, AVSpeechSynthesizerDelegate, @unchecked Sendable {
-    private let synthesizer = AVSpeechSynthesizer()
-    private let lock = NSLock()
-    private var samples: [Float] = []
-    private var rate = 22050.0
-    private var words: [(NSRange, Double)] = []
-    private var continuation: CheckedContinuation<(samples: [Float], rate: Double, words: [(NSRange, Double)])?, Never>?
+    private static func levelled(_ samples: [Float], offset: Double = 0) -> Audio {
+        let audio = Audio(mono: samples), loud = Loudness.integrated(audio)
+        return audio.scaled(loud > -60 ? Decibel.gain(min(max(-23 - loud, -24), 24) + offset) : 1)
+    }
 
-    func take(_ utterance: AVSpeechUtterance, patience: Double, isolation: isolated (any Actor)? = #isolation) async -> (samples: [Float], rate: Double, words: [(NSRange, Double)])? {
-        synthesizer.delegate = self
-        return await withCheckedContinuation { done in
-            continuation = done
-            synthesizer.write(utterance) { @Sendable [self] buffer in
-                guard let pcm = buffer as? AVAudioPCMBuffer, pcm.frameLength > 0 else {
-                    finish()
-                    return
-                }
-                collect(pcm)
-            }
-            // A voice that never answers must not stop the film.
-            Task.detached { [self] in
-                try? await Task.sleep(for: .seconds(patience))
-                finish()
-            }
+    /// Brings a take to 48 kHz.
+    private static func resampled(_ samples: [Float], from rate: Double) -> [Float] {
+        guard rate != Audio.rate, !samples.isEmpty else { return samples }
+        let step = rate / Audio.rate, count = Int(Double(samples.count - 1) / step)
+        return (0 ..< count).map { i in
+            let x = Double(i) * step, k = Int(x), f = Float(x - Double(k))
+            return samples[k] + (samples[min(k + 1, samples.count - 1)] - samples[k]) * f
         }
     }
-
-    private func collect(_ pcm: AVAudioPCMBuffer) {
-        let n = Int(pcm.frameLength)
-        lock.withLock {
-            rate = pcm.format.sampleRate
-            if let f = pcm.floatChannelData { samples += UnsafeBufferPointer(start: f[0], count: n) }
-            else if let s = pcm.int16ChannelData { samples += UnsafeBufferPointer(start: s[0], count: n).map { Float($0) / 32768 } }
-            else if let s = pcm.int32ChannelData { samples += UnsafeBufferPointer(start: s[0], count: n).map { Float($0) / 2_147_483_648 } }
-        }
-    }
-
-    private func finish() {
-        lock.lock()
-        let waiting = continuation
-        continuation = nil
-        let result = samples.isEmpty ? nil : (samples: samples, rate: rate, words: words)
-        lock.unlock()
-        waiting?.resume(returning: result)
-    }
-
-    func speechSynthesizer(_: AVSpeechSynthesizer, willSpeakRangeOfSpeechString range: NSRange, utterance _: AVSpeechUtterance) {
-        // While writing, each word is announced as its samples arrive.
-        lock.withLock { words.append((range, Double(samples.count) / rate)) }
-    }
-
-    func speechSynthesizer(_: AVSpeechSynthesizer, didFinish _: AVSpeechUtterance) { finish() }
 }

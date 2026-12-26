@@ -59,6 +59,8 @@ public struct SceneWork: Codable, Hashable, Identifiable, Sendable {
     public var reading: Reading?
     /// The page itself, when the player wrote it.
     public var page: ScriptScene?
+    /// The language the actors speak. Nil is English, as in every film from before they had a choice.
+    public var tongue: Language?
 
     public init(scene: String, state: StageState) {
         self.scene = scene
@@ -66,6 +68,8 @@ public struct SceneWork: Codable, Hashable, Identifiable, Sendable {
     }
 
     public var script: ScriptScene { page ?? .named(scene) }
+    /// A line of the script as the actors say it. What a player wrote is said the way it was written.
+    public func spoken(_ line: String) -> String { page == nil ? line.said(in: tongue ?? .english) : line }
     public var range: ClosedRange<Double> {
         let last = performance?.duration ?? 1, from = min(start, last - 0.5)
         return from ... max(from + 0.5, min(end ?? last, last))
@@ -208,7 +212,24 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
         campaign = .festival
         scenes = []
         scenes = story.scenes.compactMap { page in manifests(page.set).map { scene(page, manifest: $0) } }
+        if !story.isOwn { for i in scenes.indices { scenes[i].tongue = Wording.language } }
     }
+
+    /// The language of the film, or nil when the player wrote the lines: then they decide.
+    public var tongue: Language? { own == nil ? scenes.first?.tongue ?? .english : nil }
+
+    /// Has the film acted in another language. The mouths move differently, so nothing shot before can be used.
+    public mutating func speak(_ language: Language) {
+        guard let tongue, language != tongue else { return }
+        for i in scenes.indices {
+            scenes[i].tongue = language
+            scenes[i].restage()
+        }
+        premiere = nil
+    }
+
+    /// Whether the words stand under the picture: when nobody decided, for whoever plays in another language than the actors.
+    public var showsSubtitles: Bool { hasSubtitles ?? (tongue.map { $0 != Wording.language } ?? (Wording.language != .english || own?.isPersian == true)) }
 
     public var script: Story { own ?? .named(story) }
 

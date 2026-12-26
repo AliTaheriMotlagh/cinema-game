@@ -50,6 +50,7 @@ struct TitleScreen: View {
             Way(symbol: "film", kind: say("Make a film"), title: film?.title.said ?? say("Pick a script or write one"), detail: film.map { say("\($0.done.count) of \(FilmProject.Job.allCases.count) jobs yours") } ?? say("Five to choose from")) { game.path = film.map { [.films, .film($0.id)] } ?? [.films] }.accessibilityIdentifier("films")
             HStack(spacing: px(10)) {
                 QuietButton(title: "The whole crew", symbol: "list.bullet") { game.path = [.career] }.accessibilityIdentifier("career")
+                QuietButton(title: "The rental house", symbol: "camera.fill") { game.path = [.house] }.accessibilityIdentifier("house")
                 MonitorButton(symbol: game.isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill", label: game.isMuted ? "Music on" : "Music off") { game.isMuted.toggle(); game.sound.theme(isOn: !game.isMuted) }.accessibilityIdentifier("music")
                 MonitorButton(symbol: "info.circle", label: "Whose work this stands on") { game.path = [.notices] }.accessibilityIdentifier("notices")
             }
@@ -61,7 +62,7 @@ struct TitleScreen: View {
         VStack(alignment: .leading, spacing: px(10)) {
             Text(say("Whose name goes in the credits?")).font(.label(16))
             HStack(spacing: px(12)) {
-                TextField(say("Your name"), text: $name).font(.title(20)).namesOnly().focused($isTyping).inkWhenLit(isTyping).submitLabel(.done)
+                TextField(say("Your name"), text: $name).font(.title(20)).namesOnly().fieldInABox().focused($isTyping).inkWhenLit(isTyping).submitLabel(.done)
                     .padding(.horizontal, px(Device.canPoint ? 14 : 0)).frame(width: px(260), height: px(46)).background(.black.opacity(0.5), in: .rect(cornerRadius: px(5)))
                     // A television draws its own field.
                     .overlay(RoundedRectangle(cornerRadius: px(5)).stroke(.white.opacity(Device.canPoint ? 0.4 : 0))).onSubmit(begin).accessibilityIdentifier("name")

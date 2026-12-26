@@ -67,6 +67,8 @@ public final class StageContent {
         if let asset = sets[id] { return asset }
         let asset = if id == Limbo.id {
             try Limbo.build(content: self)
+        } else if id == Showroom.set {
+            try Showroom.build(content: self)
         } else if let location = locations[id] {
             try SetAsset(manifest: build(location).manifest, data: build(location).data, content: self)
         } else {
@@ -82,6 +84,7 @@ public final class StageContent {
     }
 
     public func manifest(_ id: String) throws -> SetManifest {
+        if id == Showroom.set { return try set(id).manifest }
         if let location = locations[id] { return try manifests[id] ?? build(location).manifest }
         return try JSONDecoder().decode(SetManifest.self, from: Data(contentsOf: folder.appending(path: "sets/\(id).json")))
     }

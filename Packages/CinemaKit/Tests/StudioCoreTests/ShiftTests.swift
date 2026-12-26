@@ -1,4 +1,5 @@
 import Foundation
+import SoundLab
 import StageModel
 import StudioCore
 import Testing
@@ -33,6 +34,23 @@ struct ShiftTests {
             #expect(play(shift, work: 40, worst).score < Scoring.pass, "\(shift.role): \(play(shift, work: 40, worst).score)")
             // Letting the telephone ring is never the way through a day.
             #expect(play(shift) { _ in nil }.score < Scoring.pass, "\(shift.role)")
+        }
+    }
+
+    /// Whoever is quoted is heard: every call with words in it has a voice, in both languages.
+    @Test(arguments: Language.allCases) func `Everybody who says something has a voice`(language: Language) {
+        Wording.$rehearsed.withValue(language) {
+            let calls = Shift.all.flatMap(\.calls) + FilmProject.Job.allCases.map(\.call), names = Set(calls.map(\.who))
+            for call in calls {
+                let isQuoted = call.text.said.contains(language == .persian ? "«" : "“")
+                #expect(isQuoted == !call.speech.isEmpty || Caller.silent.contains(call.who), "\(call.who)")
+                for line in call.speech {
+                    #expect(!line.text.isEmpty && !line.text.contains { "“”«»\u{2066}\u{2069}".contains($0) }, "\(call.who): \(line.text)")
+                    #expect(Timbre.all[line.caller.voice] != nil, "\(line.caller.voice)")
+                    #expect(Delivery.feelings[line.caller.feeling] != nil, "\(line.caller.feeling)")
+                }
+            }
+            #expect(Set(Caller.all.keys).union(Caller.silent).subtracting(names).isEmpty)
         }
     }
 

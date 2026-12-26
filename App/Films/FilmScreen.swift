@@ -40,7 +40,7 @@ struct FilmScreen: View {
         let wide = px(isTight ? 150 : 190)
         return VStack(alignment: .leading, spacing: px(12)) {
             Poster(film: film).frame(width: wide, height: wide * 1.5)
-            TextField(say("Title|of a film"), text: $title).font(.title(22)).focused($isNaming).submitLabel(.done).autocorrectionDisabled()
+            TextField(say("Title|of a film"), text: $title).font(.title(22)).fieldInABox().focused($isNaming).submitLabel(.done).autocorrectionDisabled()
                 .frame(width: px(230)).frame(minHeight: px(44)).inkWhenLit(isNaming).comesLast().accessibilityIdentifier("filmTitle")
                 .onSubmit { rename(film) }.onChange(of: isNaming) { if !isNaming { rename(film) } }
             Text(film.script.logline.said).font(.script(14)).foregroundStyle(Theme.dim).frame(width: px(230), alignment: .leading).fixedSize(horizontal: false, vertical: true)

@@ -39,11 +39,15 @@ enum SourceReader {
     private static let technical = [
         #"accessibilityIdentifier\($"#, #"[sS]ystemImage(Name)?: $"#, #"systemName: $"#, #"[sS]ymbol: $"#, #"forResource: $"#, #"withExtension: $"#, #"LaunchPlan\.log\($"#, #"reason: $"#, #"pick\(.*$"#,
         #"String\(format: .*$"#, #"fatalError\($"#, #"appending\(path: $"#, #"hasPrefix\($"#, #"who\.contains\($"#, #"IntentDescription\($"#, #"LocalizedStringResource = $"#, #"DisplayRepresentation = $"#, #"Parameter\(title: $"#,
+        // What a piece of equipment is called on its own label is the same in every language.
+        #"known: $"#,
         #"phrases: .*$"#, #"shortTitle: $"#, #"Summary\($"#, #"setName\($"#, #"environment\[$"#, #"struck: \[$"#, #"forInfoDictionaryKey: $"#, #"CTFontCreateWithName\(\(name \?\? $"#,
     ].compactMap { try? NSRegularExpression(pattern: $0) }
 
     private static func isForPlayers(_ literal: Lexer.Literal) -> Bool {
-        guard !literal.before.hasSuffix("say("), !names.contains(literal.key) else { return !names.contains(literal.key) }
+        // Whatever is said out loud is for players, even when a folder has the same name.
+        guard !literal.before.hasSuffix("say(") else { return true }
+        guard !names.contains(literal.key) else { return false }
         let all = NSRange(literal.before.startIndex..., in: literal.before)
         return !technical.contains { $0.firstMatch(in: literal.before, range: all) != nil }
     }
@@ -52,7 +56,8 @@ enum SourceReader {
 
     private static func isLetter(_ c: Unicode.Scalar) -> Bool { ("A" ... "Z").contains(c) || ("a" ... "z").contains(c) }
     private static func bare(_ key: String) -> String { key.replacing(/\{\d+\}/, with: "").trimmingCharacters(in: .whitespacesAndNewlines) }
-    private static func hasLetter(_ key: String) -> Bool { key.unicodeScalars.contains(where: isLetter) }
+    /// The percent sign has a shape of its own in Persian, so it counts as a letter.
+    private static func hasLetter(_ key: String) -> Bool { key.contains("%") || key.unicodeScalars.contains(where: isLetter) }
     private static func hasWord(_ key: String) -> Bool { bare(key).firstMatch(of: /[A-Za-z]{2}/) != nil }
     /// A sentence or a name has a space in it, if only behind a number, or begins with a capital. Everything else is an identifier.
     private static func isHuman(_ key: String) -> Bool { hasWord(key) && (key.contains(" ") || bare(key).firstMatch(of: /^[A-Z“(]/) != nil) }

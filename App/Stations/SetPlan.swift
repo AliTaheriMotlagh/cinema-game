@@ -150,7 +150,7 @@ struct SetPlan: View {
             let nose = CGPoint(x: p.x + CGFloat(sin(actor.facing)) * px(14), y: p.y + CGFloat(cos(actor.facing)) * px(14))
             context.fill(Path { $0.move(to: nose); $0.addLine(to: CGPoint(x: p.x + CGFloat(cos(actor.facing)) * px(8), y: p.y - CGFloat(sin(actor.facing)) * px(8))); $0.addLine(to: CGPoint(x: p.x - CGFloat(cos(actor.facing)) * px(8), y: p.y + CGFloat(sin(actor.facing)) * px(8))); $0.closeSubpath() }, with: .color(.white))
             context.fill(Path(ellipseIn: CGRect(x: p.x - px(9), y: p.y - px(9), width: px(18), height: px(18))), with: .color(.white))
-            context.draw(Text(CastMember.named(actor.cast).name.prefix(1)).font(.gear(14)).foregroundStyle(Theme.black), at: p)
+            context.draw(Text(CastMember.named(actor.cast).name.said.prefix(1)).font(.gear(14)).foregroundStyle(Theme.black), at: p)
             if isPicked, movesActors { context.stroke(Path(ellipseIn: CGRect(x: p.x - px(13), y: p.y - px(13), width: px(26), height: px(26))), with: .color(Theme.lamp), lineWidth: px(2)) }
         }
     }

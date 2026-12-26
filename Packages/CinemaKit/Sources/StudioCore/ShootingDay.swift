@@ -368,7 +368,7 @@ public struct ShootingDay: Sendable {
         let quality = looked.compactMap { players[$0]?.quality }.reduce(0, +) / Double(max(looked.count, 1))
         var take = Take(number: takes, angle: angle, reading: reading, quality: quality)
         // Nothing goes wrong on the first take of the day, nor twice running.
-        let isUnlucky = dice.next() < 0.45, kind = dice.next(), place = dice.next()
+        let isUnlucky = dice.share() < 0.45, kind = dice.share(), place = dice.share()
         if takes > 1, lastFault != takes - 1, isUnlucky {
             let kinds = Fault.allCases.filter { ($0 != .focus || angle.favours != nil) && ($0 != .lamp || lesson.sun == nil) }
             take.fault = kinds[min(kinds.count - 1, Int(kind * Double(kinds.count)))]
@@ -546,21 +546,6 @@ public extension ShootingDay {
             return shot
         }
         work.cuts = AutoCrew.edit(work)
-    }
-}
-
-/// Chance that comes out the same for the same seed.
-struct Dice: Sendable {
-    private var state: UInt64
-    init(seed: UInt64) { state = seed &+ 0x9E37_79B9_7F4A_7C15 }
-
-    /// 0 up to 1.
-    mutating func next() -> Double {
-        state = state &+ 0x9E37_79B9_7F4A_7C15
-        var z = state
-        z = (z ^ (z >> 30)) &* 0xBF58_476D_1CE4_E5B9
-        z = (z ^ (z >> 27)) &* 0x94D0_49BB_1331_11EB
-        return Double((z ^ (z >> 31)) >> 11) / Double(UInt64(1) << 53)
     }
 }
 

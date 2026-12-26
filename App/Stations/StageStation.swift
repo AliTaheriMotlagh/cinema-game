@@ -266,7 +266,7 @@ private struct GoalWords: ViewModifier {
 }
 
 /// A shake of the head from the camera assistant.
-private struct Refusal: ViewModifier {
+struct Refusal: ViewModifier {
     var count: Int
     func body(content: Content) -> some View {
         content.keyframeAnimator(initialValue: 0.0, trigger: count) { view, x in view.offset(x: x) } keyframes: { _ in

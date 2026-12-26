@@ -10,6 +10,8 @@ final class SoundStage {
     private let bed = AVAudioPlayerNode()
     private let programme = AVAudioPlayerNode()
     private let band = AVAudioPlayerNode()
+    /// Whoever speaks to the player. Nobody talks over themselves.
+    private let mouth = AVAudioPlayerNode()
     private var stems: [AVAudioPlayerNode] = []
     private let format = AVAudioFormat(standardFormatWithSampleRate: Audio.rate, channels: 2)!
     private var beds: [String: AVAudioPCMBuffer] = [:]
@@ -57,7 +59,7 @@ final class SoundStage {
         if !isPrepared {
             spots = (0 ..< 8).map { _ in AVAudioPlayerNode() }
             stems = (0 ..< 4).map { _ in AVAudioPlayerNode() }
-            for node in spots + stems + [bed, programme, band] {
+            for node in spots + stems + [bed, programme, band, mouth] {
                 engine.attach(node)
                 engine.connect(node, to: engine.mainMixerNode, format: format)
             }
@@ -92,6 +94,22 @@ final class SoundStage {
     }
 
     func play(_ effect: SoundKit.Effect, gain: Float = 1) { play(kit.effect(effect), gain: gain) }
+
+    /// Somebody speaks to the player, and the game's own tune steps back. Whoever asked to hear it hears it, whatever
+    /// the switch on the side of the phone says.
+    func speak(_ audio: Audio, isWished: Bool) {
+        guard prepare(isShow: isWished || isShowing == true), let b = buffer(audio) else { return }
+        mouth.stop()
+        mouth.scheduleBuffer(b)
+        mouth.play()
+        if band.isPlaying { band.volume = Self.bandLevel * 0.3 }
+    }
+
+    func hush() {
+        guard isPrepared else { return }
+        mouth.stop()
+        if band.isPlaying { band.volume = Self.bandLevel }
+    }
 
     /// The game's own tune, once, behind the first screen. Turned off, it takes its time to leave.
     func theme(isOn: Bool) {
@@ -214,6 +232,6 @@ final class SoundStage {
         bandTask?.cancel()
         playing = nil
         guard isPrepared else { return }
-        ([bed, programme, band] + stems + spots).forEach { $0.stop() }
+        ([bed, programme, band, mouth] + stems + spots).forEach { $0.stop() }
     }
 }

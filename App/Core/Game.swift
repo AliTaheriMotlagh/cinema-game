@@ -24,6 +24,11 @@ enum Route: Hashable {
     case plan(UUID)
     /// A place that somebody measured for a film.
     case location(UUID, String)
+    /// The rental house, one thing in it, that thing in pieces, and a quick game with all of them.
+    case house
+    case item(String)
+    case assembly(String, String)
+    case rental(RentalGame)
     case notices
 }
 
@@ -40,6 +45,7 @@ final class Game {
     @ObservationIgnored let content: StageContent
     @ObservationIgnored let renderer: StageRenderer
     @ObservationIgnored let sound = SoundStage()
+    let voices: Voices
     @ObservationIgnored let company: Company
     let stage: Stage
     var problem: String?
@@ -75,7 +81,8 @@ final class Game {
         content = StageContent(device: device, folder: StageContent.locate())
         renderer = try StageRenderer(content: content)
         renderer.adaptsResolution = true
-        company = Company(content: content)
+        voices = Voices(folder: content.folder.appending(path: "voices"), sound: sound)
+        company = Company(content: content, booth: voices.booth)
         stage = Stage(content: content, renderer: renderer, company: company)
         for place in films.flatMap({ $0.own?.locations ?? [] }) { content.add(place) }
     }
@@ -98,6 +105,12 @@ final class Game {
 
     func record(_ shift: Shift, score: Int) {
         progress.record(shift.id, score: score)
+        save()
+    }
+
+    /// Something that is neither a lesson nor a day: a thing put together, a round in the rental house.
+    func record(_ id: String, score: Int) {
+        progress.record(id, score: score)
         save()
     }
 

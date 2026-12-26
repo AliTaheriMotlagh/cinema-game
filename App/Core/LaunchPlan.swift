@@ -9,6 +9,9 @@ import Wording
 ///     -openRole ID         one job
 ///     -openLesson ID       a lesson, and -walkOn to skip its brief
 ///     -openShift ROLE      a day in one job
+///     -openHouse           the rental house
+///     -openItem ID         one thing in it, or -openBuild ID to put it together
+///     -openRental GAME     a round of truck, missing or name
 ///     -openFilms           the list of films
 ///     -openFilm STORY      a new film, with -openJob JOB or -openPremiere to go on from there
 ///     -ownPlan             the plan of the film that the game brings along as an example
@@ -17,14 +20,17 @@ import Wording
 ///     -tour                walks through every kind of screen, and -fullTour through every lesson too
 ///     -dayTour             plays the shooting days by itself
 ///     -ownTour             makes a film from an empty page to the plan for the real set
+///     -houseTour           walks along the shelves of the rental house
 ///     -hush YES            plays every sound without a speaker, for tests at night
 ///     -log                 prints the frame rate, the recorded voices the loudness of mixes, and words that Persian lacks
 ///
 /// macOS reads the command line in pairs and takes what is left over for a file to open, and then no window comes. So on
 /// a Mac a switch in front of another one gets a value: -freshStart YES -openLesson op.closeup.
 struct LaunchPlan {
-    var startsFresh = false, opensCareer = false, opensFilms = false, opensPremiere = false, skipsBrief = false, exportsDraft = false, logs = false, tours = false, toursFully = false, toursDays = false, toursOwn = false, opensOwnPlan = false, isHushed = false
-    var role: String?, lesson: String?, shift: String?, film: String?
+    var startsFresh = false, opensCareer = false, opensHouse = false, opensFilms = false, opensPremiere = false, skipsBrief = false, exportsDraft = false, logs = false, opensOwnPlan = false, isHushed = false
+    var role: String?, lesson: String?, shift: String?, film: String?, item: String?, assembly: String?
+    var rental: RentalGame?
+    var tour: Tour.Kind?
     var job: FilmProject.Job?
     var language: Language?
 
@@ -38,13 +44,14 @@ struct LaunchPlan {
         opensPremiere = arguments.contains("-openPremiere")
         skipsBrief = arguments.contains("-walkOn")
         exportsDraft = arguments.contains("-draftExport")
-        toursFully = arguments.contains("-fullTour")
-        toursDays = arguments.contains("-dayTour")
-        toursOwn = arguments.contains("-ownTour")
         opensOwnPlan = arguments.contains("-ownPlan")
         isHushed = arguments.contains("-hush")
-        tours = toursFully || toursDays || toursOwn || arguments.contains("-tour")
-        logs = tours || arguments.contains("-log")
+        tour = Tour.Kind.allCases.first { arguments.contains("-" + $0.rawValue) }
+        logs = tour != nil || arguments.contains("-log")
+        opensHouse = arguments.contains("-openHouse")
+        item = value("-openItem")
+        assembly = value("-openBuild")
+        rental = value("-openRental").flatMap(RentalGame.init)
         role = value("-openRole")
         lesson = value("-openLesson")
         shift = value("-openShift")
@@ -59,5 +66,5 @@ struct LaunchPlan {
     /// Prints every English word that a player of the Persian game gets to see.
     static func watchWords() { if current.logs { Wording.whenMissing { FileHandle.standardOutput.write(Data("unsaid \($0)\n".utf8)) } } }
 
-    var goesSomewhere: Bool { opensOwnPlan || opensCareer || opensFilms || role != nil || lesson != nil || shift != nil || film != nil }
+    var goesSomewhere: Bool { opensOwnPlan || opensCareer || opensFilms || opensHouse || item != nil || assembly != nil || rental != nil || role != nil || lesson != nil || shift != nil || film != nil }
 }

@@ -1,10 +1,10 @@
 #!/bin/bash
 # Lets the game walk through its screens and photographs each one when it says it is ready.
 #
-#     Tools/tour.sh <booted simulator, or "mac"> <RollCredits.app> <folder for the pictures> [short|full|days|own] [en|fa]
+#     Tools/tour.sh <booted simulator, or "mac"> <RollCredits.app> <folder for the pictures> [short|full|days|own|house] [en|fa]
 set -uo pipefail
 device=$1 app=$2 out=$3 flag=-tour language=${5:-en}
-case ${4:-short} in full) flag=-fullTour;; days) flag=-dayTour;; own) flag=-ownTour;; esac
+case ${4:-short} in full) flag=-fullTour;; days) flag=-dayTour;; own) flag=-ownTour;; house) flag=-houseTour;; esac
 mkdir -p "$out"
 out=$(cd "$out" && pwd) log=$out/tour.log
 : > "$log"

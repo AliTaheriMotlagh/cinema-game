@@ -1,4 +1,5 @@
 import SwiftUI
+import Wording
 
 #if canImport(UIKit)
 import UIKit
@@ -109,6 +110,16 @@ extension View {
         autocorrectionDisabled()
         #else
         textInputAutocapitalization(.words).autocorrectionDisabled()
+        #endif
+    }
+
+    /// A field on a Mac draws a box of its own and begins on the left in every language. In a box of ours it does neither.
+    func fieldInABox() -> some View {
+        #if os(macOS)
+        // Told to lead, it follows the language of the system. So it is told which side.
+        textFieldStyle(.plain).multilineTextAlignment(Wording.language.isRightToLeft ? .trailing : .leading).keepsItsSides()
+        #else
+        self
         #endif
     }
 
