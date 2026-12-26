@@ -1,0 +1,2 @@
+9bf5796 The camera menus: four cameras switched on, eleven tasks from the set, and the picture answers [skip ci]
+PASS mac (313 s)
