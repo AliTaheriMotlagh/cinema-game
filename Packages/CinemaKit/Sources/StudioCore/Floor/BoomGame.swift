@@ -163,7 +163,7 @@ public struct BoomGame: FloorGame {
         let gain = BoomScience.level(of: face.mouth, facing: face.facing, tip: boom.tip, target: boom.target)
         let level = min(0, max(-40, gain - 12)), isTired = pole.strength < 0.3
         world.gauges = [
-            FloorGauge("level", "Level", (level + 40) / 40, good: 0.52 ... 0.8, text: say("\(level, digits: 0) dBFS")),
+            FloorGauge("level", "Level|of a sound", (level + 40) / 40, good: 0.52 ... 0.8, text: say("\(level, digits: 0) dBFS")),
             FloorGauge("arms", isTired ? "Your arms are tired" : "Arms", Double(pole.strength), good: 0.3 ... 1),
         ]
     }

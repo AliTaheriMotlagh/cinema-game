@@ -1,19 +1,24 @@
 import Foundation
 
 /// Reads Persian aloud: turns numbers and signs into words, finds the vowels that nobody writes, and puts the stress where
-/// a Persian word has it, on its last vowel, with a lighter one on the small e that ties two words together.
+/// a Persian word has it (see PersianStress), with a lighter one on the small e that ties two words together.
 package final class PersianReader: Sendable {
     private let spelling: PersianSpelling
-    /// Words that the network says wrongly, with what it should have said.
+    /// Words that the network says wrongly, with what it should have said. "روش+رو" is the first word before the second.
     private let taught: [String: String]
+    private let stress: PersianStress
     /// How a word in Latin letters is said, in the sounds of English.
     private let foreign: @Sendable (String) -> [Sound]
 
-    package init(_ file: URL, words: URL? = nil, foreign: @escaping @Sendable (String) -> [Sound] = { _ in [] }) throws {
+    /// - Parameters:
+    ///   - words: What to say instead of what the network says.
+    ///   - nouns: Words that are strong at their end, and to which endings can lean.
+    package init(_ file: URL, words: URL? = nil, nouns: URL? = nil, foreign: @escaping @Sendable (String) -> [Sound] = { _ in [] }) throws {
+        func lines(_ url: URL?) -> [Substring] { url.flatMap { try? String(contentsOf: $0, encoding: .utf8) }?.split(separator: "\n") ?? [] }
         spelling = try PersianSpelling(file)
         self.foreign = foreign
-        let lines = words.flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
-        taught = lines.split(separator: "\n").reduce(into: [:]) { out, line in let pair = line.split(separator: " "); if pair.count == 2 { out[String(pair[0])] = String(pair[1]) } }
+        stress = PersianStress(whole: Set(lines(nouns).map(String.init)))
+        taught = lines(words).reduce(into: [:]) { out, line in let pair = line.split(separator: " "); if pair.count == 2 { out[String(pair[0])] = String(pair[1]) } }
     }
 
     private enum Token { case word(String, Int), mark(String) }
@@ -58,27 +63,54 @@ package final class PersianReader: Sendable {
             for (i, word) in said.enumerated() {
                 // One word for each that is written. Should the network see it otherwise, they share the line evenly.
                 let written = part[part.startIndex + min(part.count - 1, said.count == part.count ? i : i * part.count / said.count)], place = written.place
-                let word = said.count == part.count ? corrected(String(word), written.text) : String(word)
-                reading.add(Self.sounds(word, isStrong: strong.contains(place)).map { Sound($0.symbol, stress: $0.stress, word: place) })
+                let whole = Self.whole(String(word), said.count == part.count ? written.text : part.map(\.text).joined())
+                let isKnown = said.count == part.count, next = part.index(part.startIndex, offsetBy: i + 1, limitedBy: part.endIndex).flatMap { part.indices.contains($0) ? part[$0].text : nil }
+                let word = isKnown ? corrected(whole, written.text, before: next) : whole
+                reading.add(sounds(word, isKnown ? written.text : "", isStrong: strong.contains(place)).map { Sound($0.symbol, stress: $0.stress, word: place) })
             }
             from = to
         }
     }
 
     private static let endings = [
-        "ها": "hA", "های": "hA-ye", "هایی": "hAyi", "هایش": "hAyaS", "هایم": "hAyam", "هایت": "hAyat", "هایمان": "hAyemAn", "هایتان": "hAyetAn", "هایشان": "hAyeSAn", "ای": "?i", "اش": "aS", "ام": "am", "اند": "and",
+        "ها": "hA", "های": "hA-ye", "هایی": "hAyi", "هایش": "hAyaS", "هایم": "hAyam", "هایت": "hAyat", "هایمان": "hAyemAn", "هایتان": "hAyetAn", "هایشان": "hAyeSAn", "ای": "?i", "اش": "aS", "ام": "am", "اند": "and", "ایم": "?im", "هام": "hAm", "هات": "hAt", "هاش": "hAS", "هامون": "hAmun", "هاتون": "hAtun", "هاشون": "hASun",
     ]
 
+    /// The small e at the end of a word is an a before anything that leans on it: "xunaS" is her house, "hamaSun" all of them.
+    private static let opened = [("ه\u{200C}ست", "est", "ast"), ("ه\u{200C}ش", "eS", "aS"), ("ه\u{200C}ت", "et", "at"), ("ه\u{200C}م", "em", "am"), ("ه\u{200C}ان", "e?an", "an"), ("ه\u{200C}ان", "ean", "an"), ("ه\u{200C}مون", "emun", "amun"), ("ه\u{200C}تون", "etun", "atun"), ("ه\u{200C}شون", "eSun", "aSun")]
+
     /// A taught word, with the endings of its own and the e that the network heard behind it.
-    private func corrected(_ said: String, _ written: String) -> String {
-        if let whole = taught[written] {
+    private func corrected(_ said: String, _ written: String, before next: String?) -> String {
+        if let whole = next.flatMap({ taught[written + "+" + $0] }) ?? taught[written] {
             guard said.hasSuffix("-e") || said.hasSuffix("-ye") else { return whole }
             return whole + ("aAeoiu".contains(whole.last!) ? "-ye" : "-e")
         }
         // Half a space clings to the letter before it, so it is looked for among the scalars.
         let scalars = written.unicodeScalars
-        guard let half = scalars.lastIndex(of: "\u{200C}"), let head = taught[String(scalars[..<half])], let ending = Self.endings[String(scalars[scalars.index(after: half)...])] else { return said }
-        return head + ending
+        if let half = scalars.lastIndex(of: "\u{200C}"), let head = taught[String(scalars[..<half])], let ending = Self.endings[String(scalars[scalars.index(after: half)...])] { return head + ending }
+        guard let (_, closed, open) = Self.opened.first(where: { written.hasSuffix($0.0) && said.hasSuffix($0.1) }) else { return said }
+        return said.dropLast(closed.count) + open
+    }
+
+    /// Sounds that take two letters in English, how the network writes them, and the Persian letters that stand for them.
+    private static let pairs: [(two: String, one: Character, letters: Set<Unicode.Scalar>)] = [
+        ("sh", "S", ["ش"]), ("zh", "Z", ["ژ"]), ("ch", "C", ["چ"]), ("kh", "x", ["خ"]), ("gh", "q", ["غ", "ق"]),
+    ]
+
+    /// Now and then the network slips into the English spelling: "beshe" for "beSe". Whether an s and an h are one sound or two
+    /// is on the page: they are one as long as there is a letter for it that nobody has said yet.
+    static func whole(_ said: String, _ written: String) -> String {
+        var said = said
+        for pair in pairs {
+            var missing = written.unicodeScalars.count { pair.letters.contains($0) } - said.count { $0 == pair.one }
+            while missing > 0, let place = said.range(of: pair.two) {
+                said.replaceSubrange(place, with: String(pair.one))
+                missing -= 1
+            }
+        }
+        // Nor does a y follow the last vowel where none is written.
+        if (said.hasSuffix("ey") && written.hasSuffix("ه")) || (said.hasSuffix("iy") && written.hasSuffix("ی")) { said.removeLast() }
+        return said
     }
 
     // MARK: Sounds
@@ -89,14 +121,15 @@ package final class PersianReader: Sendable {
     ]
 
     /// "sedA-ye": the word, and the e behind it that belongs to what follows.
-    static func sounds(_ word: String, isStrong: Bool = false) -> [Sound] {
+    private func sounds(_ word: String, _ written: String, isStrong: Bool) -> [Sound] {
         let tie = ["-ye", "-e"].first { word.hasSuffix($0) && word.count > $0.count } ?? ""
-        var stem = Array(word.dropLast(tie.count).replacingOccurrences(of: "zh", with: "Z").filter { $0 != "-" })
+        var stem = Array(word.dropLast(tie.count).filter { $0 != "-" })
         // The catch in the throat before a vowel is heard only inside a word.
         if stem.count > 1, stem[0] == "?", "aAeoiu".contains(stem[1]) { stem.removeFirst() }
-        var out = stem.compactMap { letters[$0].map { Sound($0) } }
-        if let last = out.lastIndex(where: \.isVowel) { out[last].stress = 1 }
-        return out + tie.dropFirst().compactMap { letters[$0].map { Sound($0) } }.map { Sound($0.symbol, stress: $0.isVowel && !isStrong ? 2 : 0) }
+        var out = stem.compactMap { Self.letters[$0].map { Sound($0) } }
+        let vowels = out.indices.filter { out[$0].isVowel }
+        if !vowels.isEmpty { out[vowels[max(0, vowels.count - 1 - stress.following(String(stem), written))]].stress = 1 }
+        return out + tie.dropFirst().compactMap { Self.letters[$0].map { Sound($0) } }.map { Sound($0.symbol, stress: $0.isVowel && !isStrong ? 2 : 0) }
     }
 
     private static let near: [String: [String]] = [

@@ -188,7 +188,7 @@ private struct ShapePanel: View {
 
     /// Colours that walls are really painted in.
     private static let paints: [(name: String, colour: RGB)] = [
-        ("White", RGB(1.25, 1.25, 1.27)), ("Cream", RGB(1.2, 1.08, 0.84)), ("Grey", RGB(0.62, 0.64, 0.68)), ("Sage", RGB(0.6, 0.78, 0.56)), ("Blue", RGB(0.42, 0.62, 0.92)), ("Terracotta", RGB(1, 0.5, 0.33)),
+        ("White|the colour of a wall", RGB(1.25, 1.25, 1.27)), ("Cream", RGB(1.2, 1.08, 0.84)), ("Grey", RGB(0.62, 0.64, 0.68)), ("Sage", RGB(0.6, 0.78, 0.56)), ("Blue", RGB(0.42, 0.62, 0.92)), ("Terracotta", RGB(1, 0.5, 0.33)),
         ("Dark green", RGB(0.14, 0.27, 0.19)), ("Charcoal", RGB(0.14, 0.15, 0.17)),
     ]
 

@@ -77,7 +77,7 @@ under the Apache License 2.0.
 
 **English spelling: dizione**, https://github.com/n4ze3m/dizione, under the Apache License 2.0, with words from the CMU
 Pronouncing Dictionary and with the Wikipedia Homograph Data, which is under the Apache License 2.0 as well. The words
-of the film trade in `Tools/Voices/film.txt` and `Content/voices/fa.words` are our own.
+of the film trade in `Tools/Voices/film.txt`, `Content/voices/fa.words` and `Content/voices/fa.nouns` are our own.
 
 ```
 Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.

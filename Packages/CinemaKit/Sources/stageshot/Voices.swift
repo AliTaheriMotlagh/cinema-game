@@ -32,6 +32,16 @@ enum Voices {
         try wave(said.samples, rate: said.rate).write(to: URL(filePath: path))
         let voiced = said.pitch.filter { $0 > 0 }.sorted(), loud = (said.samples.reduce(0) { $0 + $1 * $1 } / Float(said.samples.count)).squareRoot()
         print(String(format: "%.2f s in %.0f ms, pitch %.0f Hz (%.0f to %.0f), level %.1f dB, peak %.2f", said.duration, Double(time.components.attoseconds) / 1e15 + Double(time.components.seconds) * 1000, voiced[voiced.count / 2], voiced[voiced.count / 10], voiced[voiced.count * 9 / 10], 20 * log10(loud), said.samples.map(abs).max() ?? 0))
+        if option("melody") != nil {
+            // Every sound with its length in hundredths of a second and its height in half tones over the middle of the line.
+            let middle = Double(voiced[voiced.count / 2])
+            print(said.sounds.map { sound, start, end in
+                guard sound.isPhone else { return sound.symbol == "<sp>" ? "|" : sound.symbol }
+                let part = said.pitch[min(said.pitch.count, Int(start * said.pace)) ..< min(said.pitch.count, Int(end * said.pace))].filter { $0 > 0 }.map(Double.init)
+                let height = part.isEmpty || !sound.isVowel ? "" : String(format: "%+.1f", 12 * log2(part.reduce(0, +) / Double(part.count) / middle))
+                return "\(sound.stress == 1 ? "ˈ" : sound.stress == 2 ? "ˌ" : "")\(sound.symbol)\(sound.isVowel ? "(\(Int(((end - start) * 100).rounded())) \(height))" : "")"
+            }.joined(separator: " "))
+        }
         if option("words") != nil { for word in said.words { print(String(format: "%.2f–%.2f %@", word.start, word.end, String(text[word.range]))) } }
     }
 

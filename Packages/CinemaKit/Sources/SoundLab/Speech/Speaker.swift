@@ -107,7 +107,7 @@ public final class Speaker: Sendable {
         persian = Lazy { try? Voice(folder.appending(path: "fa.voice")) }
         let readsEnglish = Lazy { try? EnglishReader(words: folder.appending(path: "en.words"), letters: folder.appending(path: "en.letters")) }
         englishReader = readsEnglish
-        persianReader = Lazy { try? PersianReader(folder.appending(path: "fa.reader"), words: folder.appending(path: "fa.words")) { readsEnglish.value?.sounds(of: $0) ?? [] } }
+        persianReader = Lazy { try? PersianReader(folder.appending(path: "fa.reader"), words: folder.appending(path: "fa.words"), nouns: folder.appending(path: "fa.nouns")) { readsEnglish.value?.sounds(of: $0) ?? [] } }
     }
 
     /// The language a line is written in, by its letters.

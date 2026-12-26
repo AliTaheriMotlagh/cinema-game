@@ -129,6 +129,34 @@ import Testing
         #expect(said.contains(first) && said.contains(second), "\(said)")
     }
 
+    @Test("A sound that English writes with two letters is one sound, and two sounds stay two", arguments: [
+        ("اگه بشه می\u{200C}گم", "b ˈe ʃ e"), ("اسهال", "e s h ˈɑ l"), ("دروغه، بذار بگم", "d o r ˈu q e"), ("ژاکت قشنگیه", "ʒ ɑ k ˈe t ˌe <sp> q a ʃ ˈa n ɡ i j e"),
+    ])
+    func pairs(text: String, wanted: String) throws {
+        let said = try #require(Self.speaker.reading(of: text)).spelled
+        #expect(said.contains(wanted), "\(said)")
+    }
+
+    @Test("A Persian word is strong where people make it strong", arguments: [
+        // Nouns at their end, and what leans on them is weak.
+        ("صورتش", "s u r ˈa t a ʃ"), ("دسته", "d a s t ˈe"), ("بدنش", "b a d ˈa n a ʃ"), ("خوبیه", "x ˈu b i j e"), ("قبلیه", "q a b l ˈi j e"), ("چراغ\u{200C}هایش", "tʃ e r ɑ q h ˈɑ j a ʃ"), ("پالتوت", "p ɑ l t ˈo t"), ("همه\u{200C}شون", "h a m ˈa ʃ u n"),
+        // Verbs early, but not what is made of them.
+        ("نمی\u{200C}خوام", "n ˈe m i x ɑ m"), ("بذار", "b ˈe z ɑ r"), ("نکن", "n ˈa k o n"), ("نشون", "n e ʃ ˈu n"), ("گرفتمش", "ɡ e r ˈe f t a m"), ("بودنش", "b u d ˈa n a ʃ"), ("نوشته", "n e v e ʃ t ˈe"),
+        ("برمی\u{200C}گردم", "b ˈa r m i"), ("برنمی\u{200C}گردم", "b a r n ˈe m i"), ("بردار", "b ˈa r d ɑ r"), ("برداشت سوم", "b a r d ˈɑ ʃ t"),
+        // And the small words that begin strongly.
+        ("ولی خیلی", "v ˈa l i <sp> x ˈe j l i"), ("حتما", "h ˈa t m a n"),
+    ])
+    func stress(text: String, wanted: String) throws {
+        let said = try #require(Self.speaker.reading(of: text)).spelled
+        #expect(said.contains(wanted), "\(said)")
+    }
+
+    @Test("A word changes its sound before another: his way and the face are written the same", arguments: [("پس کی روش رو پوشونده؟", "<sp> r ˈu ʃ <sp>"), ("این روش بهتر است", "r a v ˈe ʃ")])
+    func neighbours(text: String, wanted: String) throws {
+        let said = try #require(Self.speaker.reading(of: text)).spelled
+        #expect(said.contains(wanted), "\(said)")
+    }
+
     @Test("Persian numbers, signs and foreign names are said in Persian", arguments: [
         ("با ۲۴ فریم در ثانیه", "b ˈi s t <sp> ˈo <sp> tʃ ˈɑ r <sp> f e r ˈe j m"), ("گفر و گفرهای دیگر", "ɡ a f ˈe r"), ("دیافراگم ۲٫۸", "d ˈo <sp> m o m a j j ˈe z <sp> h ˈa ʃ t"), ("این فریم\u{200C}ها", "f e r e j m h ˈɑ"), ("صدای تو", "s e d ˈɑ j ˌe <sp> t ˈo"), ("ساعت ۵:۳۰", "p ˈa n dʒ <sp> ˈo <sp> s ˈi <sp> d a q i q ˈe"), ("نام او Mara است", "m ɑ r ˈe"),
     ])

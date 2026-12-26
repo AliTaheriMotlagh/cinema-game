@@ -100,12 +100,23 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 - Every sentence a player reads goes through `say("…")` or `.said`, in English. Its Persian belongs in
   `Packages/CinemaKit/Sources/Wording/Resources/fa.json`, and a test fails when one is missing. Rows of words get `.reads()`,
   and whatever has a real left and right, like a floor plan, gets `.keepsItsSides()`.
-- Persian film terms stay the same everywhere. scene صحنه, shot نما, take برداشت, cut کات, wide نمای باز, close-up نمای نزدیک,
-  medium نمای متوسط, cowboy نمای آمریکایی, over the shoulder روی شانه, insert نمای جزئیات, setup چیدمان, frame قاب (never کادر), the line
-  خط فرضی, thirds یک‌سوم, blocking میزانسن, breakdown into shots دکوپاژ, iris دیافراگم, stop استاپ, key/fill/back/rim نور اصلی، پرکننده، پشت، لبه,
-  flag پرچم, silk سیلک, false colour رنگ کاذب, grade اصلاح رنگ, gaffer سرپرست نور (گفر), key grip سرپرست گریپ, focus puller فوکوس‌پولر, script
-  supervisor منشی صحنه, first AD دستیار اول کارگردان, call sheet برگه‌ی آفیش, slate کلاکت, foley فولی, room tone صدای محیط, trailer آنونس, rough
-  cut راف‌کات, dailies راش‌ها, subtext زیرمتن, projectionist آپاراتچی. A heading reads «خارجی. … . شب» or «داخلی. … . روز».
+- Persian is written, not translated. Say what is meant, finish the sentence, and make clear who speaks, what happens and what
+  the player has to do: «چون، برای همین، تا». The player is «تو». Whoever speaks aloud says it the way people talk («می‌خوام، بذار، رو، اگه»),
+  and whatever stands in «…» in a call is spoken by the caller. A situation ends with a question: «چه کار می‌کنی؟». English sayings
+  are never put into Persian word by word. A trade word that comes for the first time is explained in brackets.
+- Persian film terms stay the same everywhere. scene of a script سکانس, set صحنه, shot نما, take برداشت, on the slate «سکانس ۵، پلان ۲، برداشت ۱»,
+  to print a take نگه داشتن, cut کات, script فیلمنامه, wide نمای باز, medium نمای متوسط, close-up نمای نزدیک, cowboy نمای آمریکایی, two shot نمای دونفره,
+  over the shoulder نمای روی شانه, insert اینسرت (جزئیات), setup چیدمان, frame قاب (never کادر), a still فریم, the line خط فرضی, thirds یک‌سوم,
+  eye line خط نگاه, blocking میزانسن, breakdown into shots دکوپاژ, continuity راکورد, iris دیافراگم, stop استاپ, key/fill/back/rim نور اصلی، پرکننده، پشت، لبه,
+  flag فلگ (پارچه‌ی سیاه), silk سیلک (پارچه‌ی سفید نازک), diffusion دیفیوژن, gel ژلاتین, haze مه, sandbag کیسه‌ی شن, C-stand سی‌استند, ballast بالاست, false
+  colour رنگ کاذب, white balance وایت‌بالانس, a look حالت رنگ, grade اصلاح رنگ, prime لنز فیکس, finder چشمی (ویزور), monitor مانیتور, gain تقویت صدا (گین),
+  room tone صدای خالیِ اتاق, foley صدای قدم و وسایل (فولی), a note to an actor راهنمایی, a note in a review نکته, gaffer سرپرست نور (گفر), key grip
+  سرپرست گریپ, focus puller فوکوس‌پولر, clapper loader مسئول کلاکت, boom operator متصدی بوم, script supervisor منشی صحنه, first AD دستیار اول کارگردان,
+  call sheet برگه‌ی آفیش, slate کلاکت, trailer آنونس, rough cut راف‌کات, dailies راش‌ها, subtext زیرمتن, pitch پیچ (معرفی کوتاه), projectionist آپاراتچی. The calls:
+  «صدا!»، «صدا رفت.»، «دوربین!»، «دوربین رفت.»، «حرکت!»، «کات!». A heading reads «خارجی. … . شب» or «داخلی. … . روز».
+- The Persian voice says a word as `Speech/PersianStress.swift` stresses it. A word it says wrongly goes into `Content/voices/fa.words`,
+  a noun that looks as if an ending leaned on it into `fa.nouns`. `stageshot read` shows how a text is read, and
+  `stageshot say x.wav "…" --voice parisa --melody yes` how high and how long every vowel is.
 - A good decision is seldom free. One answer in `Shifts*.swift` and `FilmCalls.swift` is the wise one, nearly always at a
   price, and tests see to it.
 - Anything that can wake slowly, like the voices, stays off the main actor. A picture that stops is worse than a late line.

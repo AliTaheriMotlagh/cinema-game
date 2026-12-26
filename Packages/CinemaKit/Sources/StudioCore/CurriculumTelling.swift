@@ -278,7 +278,7 @@ extension Curriculum {
         ], preview: .mix, model: { v in
             let voice = -23 + v[0], room = -38 + v[1], steps = -32 + v[2], music = -24 + v[3]
             return [
-                .init(label: "Steps", value: steps, target: -27...(-22), unit: "LUFS"), .init(label: "Whispers under the steps", value: steps - voice, target: 1...7, unit: "dB"), .init(label: "Steps over the room", value: steps - room, target: 5...12, unit: "dB"), .init(label: "Music under the room", value: room - music, target: 6...30, unit: "dB"),
+                .init(label: "Steps|feet", value: steps, target: -27...(-22), unit: "LUFS"), .init(label: "Whispers under the steps", value: steps - voice, target: 1...7, unit: "dB"), .init(label: "Steps over the room", value: steps - room, target: 5...12, unit: "dB"), .init(label: "Music under the room", value: room - music, target: 6...30, unit: "dB"),
             ]
         }, solution: [-6, 5, 7.5, -20]))
     )
