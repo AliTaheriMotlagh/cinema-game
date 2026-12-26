@@ -11,6 +11,7 @@ struct TitleScreen: View {
     @Environment(Game.self) private var game
     @Environment(Stage.self) private var stage
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.room) private var room
     @State private var name = ""
     @FocusState private var isTyping: Bool
 
@@ -40,14 +41,8 @@ struct TitleScreen: View {
 
     private var menu: some View {
         VStack(alignment: .leading, spacing: px(8)) {
-            if let next = game.progress.next {
-                Way(symbol: "play.fill", kind: say("Learn"), title: next.title.said, detail: Role.named(next.role).title.said, isFirst: true) { game.path = [.career, .lesson(next.id)] }.accessibilityIdentifier("continue")
-            }
-            let day = game.progress.nextShift
-            Way(symbol: "sun.horizon.fill", kind: say("A day on the job"), title: day.title.said, detail: Role.named(day.role).title.said) { game.path = [.career, .role(day.role), .shift(day.role)] }.accessibilityIdentifier("shift")
-            // Straight back to the film on the desk, if there is one.
-            let film = game.films.first { $0.premiere == nil }
-            Way(symbol: "film", kind: say("Make a film"), title: film?.title.said ?? say("Pick a script or write one"), detail: film.map { say("\($0.done.count) of \(FilmProject.Job.allCases.count) jobs yours") } ?? say("Five to choose from")) { game.path = film.map { [.films, .film($0.id)] } ?? [.films] }.accessibilityIdentifier("films")
+            // A phone on its side has width and no height.
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(maximum: px(430)), spacing: px(8)), count: room.isShallow && room.width > px(620) ? 2 : 1), alignment: .leading, spacing: px(8)) { ways }
             Flow(spacing: px(10)) {
                 QuietButton(title: "The whole crew", symbol: "list.bullet") { game.path = [.career] }.accessibilityIdentifier("career")
                 QuietButton(title: "The rental house", symbol: "camera.fill") { game.path = [.house] }.accessibilityIdentifier("house")
@@ -57,6 +52,19 @@ struct TitleScreen: View {
             }
             .padding(.top, px(2))
         }
+    }
+
+    @ViewBuilder private var ways: some View {
+        let work = game.progress.nextOnSet, story = Story.all.first { $0.scenes.contains(work.scene) }
+        Way(symbol: "figure.walk", kind: say("On set|the walkable set"), title: game.progress.knowsTheSet ? work.task.title.said : say("Walk in and look round"), detail: story?.title.said ?? "", isFirst: true) { game.path = [.sets, .floor(work.scene.id)] }.accessibilityIdentifier("onSet")
+        if let next = game.progress.next {
+            Way(symbol: "play.fill", kind: say("Learn"), title: next.title.said, detail: Role.named(next.role).title.said) { game.path = [.career, .lesson(next.id)] }.accessibilityIdentifier("continue")
+        }
+        let day = game.progress.nextShift
+        Way(symbol: "sun.horizon.fill", kind: say("A day on the job"), title: day.title.said, detail: Role.named(day.role).title.said) { game.path = [.career, .role(day.role), .shift(day.role)] }.accessibilityIdentifier("shift")
+        // Straight back to the film on the desk, if there is one.
+        let film = game.films.first { $0.premiere == nil }
+        Way(symbol: "film", kind: say("Make a film"), title: film?.title.said ?? say("Pick a script or write one"), detail: film.map { say("\($0.done.count) of \(FilmProject.Job.allCases.count) jobs yours") } ?? say("Five to choose from")) { game.path = film.map { [.films, .film($0.id)] } ?? [.films] }.accessibilityIdentifier("films")
     }
 
     private var welcome: some View {
@@ -103,12 +111,14 @@ struct TitleScreen: View {
             c.aim(at: Self.heart)
             return (c, false)
         }
+        // Whoever comes in by another door, like a shortcut, has the title only behind them.
+        guard game.path.isEmpty else { return }
         game.sound.ambience(set: "office", isNight: true, gain: 0.5)
         if !game.isMuted, game.guide == nil { game.sound.theme(isOn: true) }
     }
 }
 
-/// One of the three ways into the studio: what kind of thing it is, what comes next there, and whose job it is.
+/// One of the ways into the studio: what kind of thing it is, what comes next there, and whose job it is.
 private struct Way: View {
     var symbol: String
     var kind: String

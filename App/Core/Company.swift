@@ -27,6 +27,17 @@ final class Company {
         return made
     }
 
+    /// A crowd takes a moment to read in, so it is done aside.
+    func gathered(_ cast: [String]) async throws -> Troupe {
+        let key = Set(cast)
+        if let ready = troupes[key] { return ready }
+        let folder = content.folder
+        let made = try await Task.detached(priority: .userInitiated) { try Troupe(content: folder, cast: Array(key)) }.value
+        if troupes.count > 2 { troupes.removeAll() }
+        troupes[key] = made
+        return made
+    }
+
     func call(_ work: SceneWork) throws -> CrewCall { try CrewCall(troupe: troupe(work.state.actors.map(\.cast)), manifest: content.manifest(work.state.set)) }
 
     /// Lines spoken by the player and their friends. They come before any voice of the company.

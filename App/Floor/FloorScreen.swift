@@ -1,0 +1,254 @@
+import StageModel
+import StudioCore
+import SwiftUI
+import Wording
+
+/// The set to walk about on: the player has a body of their own, talks to the crew, does their work, and plays a scene.
+struct FloorScreen: View {
+    @Environment(Game.self) private var game
+    @Environment(\.room) private var room
+    @State private var host: FloorHost
+    @State private var isIn = false
+
+    init(scene: ScriptScene, game: Game) { _host = State(initialValue: FloorHost(scene, game: game)) }
+
+    var body: some View {
+        ZStack {
+            StageView().onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { host.glass = $0 }.ignoresSafeArea().accessibilityHidden(true)
+            if isIn {
+                FloorMarks(host: host).ignoresSafeArea().opacity(host.request == .screening ? 0 : 1)
+                if host.request == .screening { FloorDailies(host: host) } else { floor }
+            } else {
+                CallSheet(host: host, walkIn: walkIn).reads().transition(.opacity)
+            }
+            Color.black.opacity(host.isBlinking ? 1 : 0).ignoresSafeArea().allowsHitTesting(false)
+        }
+        .keepsItsSides()
+        .cinema()
+        .task {
+            await host.open()
+            if let guide = game.guide { await demonstrate(guide) } else if game.skipsBriefs, host.isReady { walkIn(with: LaunchPlan.current.bot.flatMap(FloorTask.named)) }
+        }
+        .onDisappear { host.close() }
+        .onLeave { if isIn { host.leave() } else { goHome() } }
+    }
+
+    private func walkIn() {
+        host.walkIn()
+        withAnimation(.easeInOut(duration: 0.6)) { isIn = true }
+    }
+
+    /// For tests: a machine does the job from its first word.
+    private func walkIn(with task: FloorTask?) {
+        if let task { (host.job, host.bot) = (task, FloorBot(task: task.id)) }
+        walkIn()
+    }
+
+    private func goHome() { if !game.path.isEmpty { game.path.removeLast() } }
+
+    @ViewBuilder private var floor: some View {
+        FloorGlass(host: host).ignoresSafeArea()
+        FloorPeople(host: host).ignoresSafeArea().accessibilityHidden(isCovered)
+        // A card over the set has its own buttons, and nothing behind it asks for a hand. The edges leave the screen for as
+        // long, because a button that is only hidden stays in the way of VoiceOver afterwards.
+        ZStack { if !isCovered { ZStack { edges }.transition(.opacity) } }.animation(.easeOut(duration: 0.25), value: isCovered)
+        if let step = host.lesson { FloorCoach(host: host, step: step, isOnGlass: true).transition(.opacity).id(step) }
+        if host.request == .gestures { GesturePalette(host: host).transition(.scale(scale: 0.9).combined(with: .opacity)) }
+        if host.request == .mirror { FloorMirror(host: host).transition(.opacity) }
+        if host.request == .pause { FloorPause(host: host, goHome: goHome).transition(.opacity) }
+        if host.request == .wrap, let wrap = host.wrap { FloorWrap(host: host, wrap: wrap).transition(.opacity) }
+    }
+
+    private var isCovered: Bool { host.request.map { [.mirror, .pause, .wrap].contains($0) } ?? false }
+
+    /// Everything along the edges of the picture.
+    @ViewBuilder private var edges: some View {
+        if host.isRolling { Rectangle().stroke(Theme.record.opacity(0.85), lineWidth: px(3)).ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true) }
+        VStack(spacing: px(8)) {
+            top
+            if room.isTall {
+                HStack(alignment: .top, spacing: px(8)) { sheet; Spacer(minLength: 0); instruments }.padding(.horizontal, px(14))
+            }
+            Spacer(minLength: 0)
+            if room.isTall {
+                HStack(alignment: .bottom) { heights; Spacer(minLength: 0); action }.padding(.horizontal, px(14))
+                FloorDesk(host: host).padding(.horizontal, px(10))
+            } else {
+                HStack(alignment: .bottom, spacing: px(12)) {
+                    Color.clear.frame(width: px(side), height: 1)
+                    Spacer(minLength: 0)
+                    FloorDesk(host: host)
+                    Spacer(minLength: 0)
+                    ZStack(alignment: .bottomTrailing) { Color.clear.frame(height: 1); action }.frame(width: px(side), alignment: .bottomTrailing)
+                }
+                .padding(.horizontal, px(14))
+            }
+        }
+        .padding(.vertical, px(12))
+        if !room.isTall {
+            sheet.padding(px(14)).padding(.top, px(48)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            instruments.padding(.horizontal, px(14)).padding(.top, px(64)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+            heights.padding(.horizontal, px(14)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        }
+    }
+
+    private var side: CGFloat { room.isSnug ? 110 : 190 }
+
+    // MARK: Along the edges
+
+    private var top: some View {
+        HStack(alignment: .top, spacing: px(8)) {
+            MonitorButton(symbol: "pause.fill", label: "Pause") { host.leave() }.accessibilityIdentifier("back").comesLast()
+            Spacer(minLength: 0)
+            VStack(spacing: px(6)) {
+                if host.isRolling { RecordLamp().transition(.opacity) }
+                if !host.title.isEmpty { TaskTitle(host: host).transition(.move(edge: .top).combined(with: .opacity)) }
+                if !host.hint.isEmpty {
+                    Text(host.hint).font(.label(13.5)).multilineTextAlignment(.center).foregroundStyle(.white.opacity(0.92)).fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, px(12)).padding(.vertical, px(5)).background(.black.opacity(0.45), in: .rect(cornerRadius: px(8))).transition(.opacity).accessibilityIdentifier("floorHint")
+                }
+            }
+            .frame(maxWidth: px(460)).reads()
+            Spacer(minLength: 0)
+            if host.canLook { MonitorButton(symbol: "viewfinder", label: "What the film camera sees", isOn: host.isInFinder) { host.take(.finder) }.transition(.opacity).accessibilityIdentifier("finder") }
+            MonitorButton(symbol: "figure.wave", label: "Do something with your hands", isOn: host.request == .gestures) { host.take(.gestures) }.accessibilityIdentifier("gestures")
+        }
+        .padding(.horizontal, px(14)).animation(.snappy(duration: 0.3), value: host.title).animation(.easeOut(duration: 0.25), value: host.hint)
+    }
+
+    private var instruments: some View { FloorInstruments(host: host) }
+
+    @ViewBuilder private var heights: some View { if host.hasLens { FinderHeights(host: host).transition(.opacity) } }
+
+    /// What a press would do here. With a finder before the eye there is a second one, for whoever has enough pictures.
+    @ViewBuilder private var action: some View {
+        if host.hasLanded {
+            HStack(alignment: .bottom, spacing: px(14)) {
+                if host.hasLens, let i = host.choices.firstIndex(where: { $0.id == "done" }) {
+                    RoundAction(symbol: "checkmark", text: host.choices[i].title.said, isMain: false) { host.choose(i) }.accessibilityIdentifier("answer.done")
+                }
+                if let prompt = host.prompt, host.choices.isEmpty || host.hasLens {
+                    RoundAction(symbol: Self.symbol(for: prompt), text: "\(prompt.verb.said) \(prompt.name.said)", isMain: true, key: host.hands.isOnPad ? "A" : host.hands.hasNames ? "E" : nil) { host.act(.use); Haptics.click() }.transition(.scale.combined(with: .opacity)).accessibilityIdentifier("use")
+                }
+            }
+            .fixedSize(horizontal: true, vertical: false)
+        }
+    }
+
+    static func symbol(for prompt: FloorPrompt) -> String {
+        switch prompt.id.split(separator: ".").first.map(String.init) ?? "" {
+        case "talk", "direct": "bubble.left.fill"
+        case "say", "call": "megaphone.fill"
+        case "sit", "take": "chair.fill"
+        case "stand": "figure.stand"
+        case "finder": "viewfinder"
+        case "breaker": "lightbulb.max.fill"
+        case "bell": "bell.fill"
+        case "mirror": "person.crop.square.fill"
+        case "door": "door.left.hand.open"
+        case "here": "mappin.and.ellipse"
+        case "cut": "scissors"
+        case "camera": "video.fill"
+        case "show": "questionmark.bubble.fill"
+        case "up": "arrow.up.square.fill"
+        case "clap": "hands.clap.fill"
+        case "pole": "mic.fill"
+        default: "hand.raised.fill"
+        }
+    }
+
+    @ViewBuilder private var sheet: some View {
+        if let sheet = host.sheet { TakePaper(verdict: sheet, name: host.name(of: sheet.by)).transition(.move(edge: .leading).combined(with: .opacity)) }
+    }
+
+    // MARK: For tours
+
+    private func until(_ isTrue: () -> Bool) async { for _ in 0 ..< 240 where !isTrue() && !Task.isCancelled { try? await Task.sleep(for: .milliseconds(250)) } }
+
+    /// One job from the call sheet to the card at the end, with a picture of everything that is new on the way.
+    private func demonstrate(_ guide: (String) async -> Void) async {
+        await guide("call")
+        let task = FloorTask.named(LaunchPlan.current.bot ?? "set.act") ?? FloorTask.all[0], name = task.id.replacingOccurrences(of: "set.", with: "")
+        host.job = task
+        try? await Task.sleep(for: .milliseconds(400))
+        await guide("\(name)-chosen")
+        host.bot = FloorBot(task: task.id, part: "a", takes: 1, watches: task.id == "set.act")
+        walkIn()
+        var seen: Set<String> = [], count = 0
+        func once(_ key: String, if isTrue: Bool, _ label: String? = nil) async {
+            guard isTrue, seen.insert(key).inserted else { return }
+            count += 1
+            await guide("\(name)-\(String(format: "%02d", count))-\(label ?? key)")
+        }
+        for _ in 0 ..< 2400 {
+            try? await Task.sleep(for: .milliseconds(200))
+            guard !Task.isCancelled else { return }
+            await once("hall", if: true)
+            await once("landed", if: host.hasLanded)
+            await once("title.\(host.title)", if: host.hasLanded && !host.title.isEmpty && host.request == nil, "title")
+            await once("talk", if: host.isTalking && !host.choices.isEmpty)
+            await once("line", if: host.line != nil && host.silence != nil)
+            await once("rolling", if: host.isRolling && host.title.isEmpty && host.caption != nil)
+            await once("choices", if: !host.choices.isEmpty && host.task != nil && !host.hasLens && host.line == nil)
+            await once("sheet", if: host.sheet != nil && host.request == nil)
+            // The monitor takes its own picture, and then everybody goes back.
+            if host.request == .screening, seen.insert("dailies").inserted {
+                await until { host.hasScreened || host.request != .screening }
+                host.closeRequest()
+            }
+            guard host.request == .wrap else { continue }
+            try? await Task.sleep(for: .seconds(2))
+            await guide("\(name)-wrap")
+            host.stay()
+            try? await Task.sleep(for: .seconds(1))
+            await guide("after")
+            return
+        }
+        await guide("after")
+    }
+}
+
+/// What there is to do now. While the place for it is somewhere else, the words are a button that leads there.
+private struct TaskTitle: View {
+    var host: FloorHost
+
+    var body: some View {
+        Group {
+            if host.canFollow { Button { host.follow(); Haptics.click() } label: { words }.buttonStyle(Press()).accessibilityHint(say("Walk there")) } else { words }
+        }
+        .accessibilityIdentifier("floorTitle")
+    }
+
+    private var words: some View {
+        HStack(spacing: px(8)) {
+            Text(host.title).font(.label(16)).lineLimit(2).multilineTextAlignment(.center)
+            if host.canFollow { Image(systemName: "figure.walk").font(.symbol(14, .semibold)).foregroundStyle(Theme.lamp).accessibilityHidden(true) }
+        }
+        .padding(.horizontal, px(16)).padding(.vertical, px(9)).background(.black.opacity(0.55), in: .capsule).overlay(Capsule().stroke(host.canFollow ? Theme.lamp.opacity(0.75) : Theme.line)).contentShape(.capsule)
+    }
+}
+
+/// A round button under the right thumb, with what it does written below it.
+private struct RoundAction: View {
+    var symbol: String
+    var text: String
+    var isMain: Bool
+    /// The key that does the same, where there are keys.
+    var key: String?
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(spacing: px(5)) {
+                Image(systemName: symbol).font(.symbol(isMain ? 24 : 19, .semibold)).foregroundStyle(isMain ? Theme.black : .white).frame(width: px(isMain ? 66 : 54), height: px(isMain ? 66 : 54))
+                    .background(isMain ? AnyShapeStyle(.white) : AnyShapeStyle(Theme.key), in: .circle).overlay(Circle().stroke(.white.opacity(isMain ? 0 : 0.35), lineWidth: 1))
+                    .overlay(alignment: .topTrailing) {
+                        if let key { Text(verbatim: key).font(.gear(13)).foregroundStyle(.white).frame(width: px(21), height: px(21)).background(Theme.black, in: .rect(cornerRadius: px(5))).overlay(RoundedRectangle(cornerRadius: px(5)).stroke(.white.opacity(0.7), lineWidth: 1)).offset(x: px(3), y: -px(3)).accessibilityHidden(true) }
+                    }
+                Text(text).font(.label(14)).multilineTextAlignment(.center).lineLimit(3).shadow(color: .black, radius: 3).frame(width: px(112)).fixedSize(horizontal: false, vertical: true).reads()
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(Press(shape: .circle))
+    }
+}

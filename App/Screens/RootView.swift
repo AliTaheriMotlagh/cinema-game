@@ -35,7 +35,7 @@ struct RootView: View {
 
     private var isOnSet: Bool {
         switch game.path.last {
-        case .lesson, .shift, .job, .premiere, .voice, .menu: true
+        case .lesson, .shift, .job, .premiere, .voice, .menu, .floor: true
         default: false
         }
     }
@@ -61,6 +61,8 @@ struct RootView: View {
         case let .assembly(id, model): if let item = Equipment.named(id) { AssemblyScreen(item: item, model: model) }
         case let .rental(quiz): RentalScreen(quiz: quiz)
         case let .menu(id): MenuScreen(menu: .named(id))
+        case .sets: SetsScreen()
+        case let .floor(scene): FloorScreen(scene: .named(scene), game: game)
         case .voices: VoicesScreen()
         case let .voice(quiz): VoiceScreen(quiz: quiz)
         case .notices: NoticesScreen()
@@ -98,6 +100,10 @@ struct RootView: View {
             game.path = [.house, .rental(quiz)]
         } else if let id = plan.menu {
             game.path = [.house, .item("camera"), .menu(id)]
+        } else if let scene = plan.floor {
+            game.path = [.sets, .floor(scene)]
+        } else if plan.opensSets {
+            game.path = [.sets]
         } else if let quiz = plan.voice {
             game.path = [.voices, .voice(quiz)]
         } else if plan.opensVoices {

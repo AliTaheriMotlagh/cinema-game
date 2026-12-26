@@ -31,6 +31,9 @@ enum Route: Hashable {
     case rental(RentalGame)
     /// A camera of the house, switched on.
     case menu(String)
+    /// Every set to walk about on, and one of them by the scene that is shot there today.
+    case sets
+    case floor(String)
     /// The dubbing room, and one of its games.
     case voices
     case voice(VoiceGame)
@@ -132,6 +135,12 @@ final class Game {
     var isMuted: Bool {
         get { progress.isMuted ?? false }
         set { progress.isMuted = newValue; save() }
+    }
+
+    /// Changes something the player has chosen for themselves.
+    func change(_ change: (inout StudioCore.Progress) -> Void) {
+        change(&progress)
+        save()
     }
 
     var playerName: String { progress.name.isEmpty ? say("You") : progress.name }

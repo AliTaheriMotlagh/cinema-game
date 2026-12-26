@@ -1,5 +1,6 @@
 import AVFoundation
 import SoundLab
+import simd
 
 /// Plays the sounds SoundLab makes or reads.
 final class SoundStage {
@@ -14,6 +15,12 @@ final class SoundStage {
     private let mouth = AVAudioPlayerNode()
     private var stems: [AVAudioPlayerNode] = []
     private let format = AVAudioFormat(standardFormatWithSampleRate: Audio.rate, channels: 2)!
+    /// The set round somebody who walks about on it: every sound comes from where it is made.
+    private let space = AVAudioEnvironmentNode()
+    private let dry = AVAudioFormat(standardFormatWithSampleRate: Audio.rate, channels: 1)!
+    private var noises: [AVAudioPlayerNode] = []
+    private var nextNoise = 0
+    private var mouths: [(node: AVAudioPlayerNode, person: String)] = []
     private var beds: [String: AVAudioPCMBuffer] = [:]
     private var programmeStart = 0.0
     private var playing: Audio?
@@ -22,6 +29,10 @@ final class SoundStage {
     private var bedTask: Task<Void, Never>?
     private var bandTask: Task<Void, Never>?
     private var isShowing: Bool?
+    /// Everything meets here, and what is too loud together is turned down before it can crackle.
+    private let desk = AVAudioMixerNode()
+    private let limiter = AVAudioUnitEffect(audioComponentDescription: AudioComponentDescription(componentType: kAudioUnitType_Effect, componentSubType: kAudioUnitSubType_PeakLimiter, componentManufacturer: kAudioUnitManufacturer_Apple, componentFlags: 0, componentFlagsMask: 0))
+    private var bedLevel: Float = 0.8
 
     /// A film or a mix is heard whatever the switch on the side of the phone says, as in any player.
     /// The music and the room behind a menu are only manners: they keep quiet when the phone is, and leave other people's music alone.
@@ -59,12 +70,18 @@ final class SoundStage {
         if !isPrepared {
             spots = (0 ..< 8).map { _ in AVAudioPlayerNode() }
             stems = (0 ..< 4).map { _ in AVAudioPlayerNode() }
+            engine.attach(desk)
+            engine.attach(limiter)
+            engine.connect(desk, to: limiter, format: format)
+            engine.connect(limiter, to: engine.mainMixerNode, format: format)
             for node in spots + stems + [bed, programme, band, mouth] {
                 engine.attach(node)
-                engine.connect(node, to: engine.mainMixerNode, format: format)
+                engine.connect(node, to: desk, format: format)
             }
+            buildSpace()
             isPrepared = true
             if LaunchPlan.current.isHushed { engine.mainMixerNode.outputVolume = 0 }
+            if LaunchPlan.current.isTaped { Self.tape(limiter) }
             // Headphones pulled out or a call taken: the engine stops, and whatever was playing carries on from there.
             _ = NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { [weak self] _ in
                 MainActor.assumeIsolated { self?.resume() }
@@ -165,6 +182,7 @@ final class SoundStage {
 
     private func loop(_ buffer: AVAudioPCMBuffer, on node: AVAudioPlayerNode, gain: Float) {
         node.stop()
+        bedLevel = gain
         node.volume = gain
         node.scheduleBuffer(buffer, at: nil, options: .loops)
         node.play()
@@ -232,6 +250,112 @@ final class SoundStage {
         bandTask?.cancel()
         playing = nil
         guard isPrepared else { return }
-        ([bed, programme, band, mouth] + stems + spots).forEach { $0.stop() }
+        ([bed, programme, band, mouth] + stems + spots + noises + mouths.map(\.node)).forEach { $0.stop() }
+    }
+
+    // MARK: The set round somebody who walks about on it
+
+    private func buildSpace() {
+        engine.attach(space)
+        engine.connect(space, to: desk, format: format)
+        // Near is as loud as recorded, and the far end of a studio is still heard.
+        space.distanceAttenuationParameters.distanceAttenuationModel = .inverse
+        space.distanceAttenuationParameters.referenceDistance = 2
+        space.distanceAttenuationParameters.rolloffFactor = 0.85
+        space.reverbParameters.enable = true
+        space.reverbParameters.loadFactoryReverbPreset(.mediumHall)
+        space.reverbParameters.level = -14
+        noises = (0 ..< 8).map { _ in AVAudioPlayerNode() }
+        mouths = (0 ..< 5).map { _ in (AVAudioPlayerNode(), "") }
+        for node in noises + mouths.map(\.node) {
+            engine.attach(node)
+            engine.connect(node, to: space, format: dry)
+            node.renderingAlgorithm = .auto
+            node.reverbBlend = 0.16
+        }
+    }
+
+    /// What stands round the player: a studio, the walls of an alley, or nothing at all.
+    enum Surroundings { case studio, walls, open }
+
+    func stand(in place: Surroundings) {
+        guard prepare() else { return }
+        switch place {
+        case .studio: space.reverbParameters.loadFactoryReverbPreset(.mediumHall); space.reverbParameters.level = -14
+        case .walls: space.reverbParameters.loadFactoryReverbPreset(.mediumChamber); space.reverbParameters.level = -17
+        case .open: space.reverbParameters.loadFactoryReverbPreset(.smallRoom); space.reverbParameters.level = -34
+        }
+    }
+
+    /// The room steps back while somebody speaks, and when the red lamp burns, somebody turns the air conditioning off.
+    func breathe(_ dt: Float, isQuiet: Bool) {
+        guard isPrepared, bed.isPlaying else { return }
+        let isSpoken = mouths.contains { $0.node.isPlaying }, goal = bedLevel * (isQuiet ? 0.35 : 1) * (isSpoken ? 0.6 : 1)
+        // Down quickly, and up again slowly, so that nobody hears it happen.
+        bed.volume += (goal - bed.volume) * min(1, dt * (goal < bed.volume ? 5 : 1.2))
+    }
+
+    /// Writes down what is heard. The sound card's own thread calls this, so it belongs to nobody.
+    private nonisolated static func tape(_ node: AVAudioNode) {
+        let format = node.outputFormat(forBus: 0), url = FileManager.default.temporaryDirectory.appending(path: "heard.wav")
+        guard let file = try? AVAudioFile(forWriting: url, settings: format.settings, commonFormat: format.commonFormat, interleaved: format.isInterleaved) else { return }
+        nonisolated(unsafe) let sink = file
+        node.installTap(onBus: 0, bufferSize: 4096, format: format) { @Sendable buffer, _ in try? sink.write(from: buffer) }
+        print("tape", url.path)
+    }
+
+    /// Where the ears are, and which way they look: radians as for a camera.
+    func listen(at place: SIMD3<Float>, yaw: Float) {
+        guard isPrepared else { return }
+        space.listenerPosition = AVAudio3DPoint(x: place.x, y: place.y, z: place.z)
+        space.listenerVectorOrientation = AVAudioMake3DVectorOrientation(AVAudioMake3DVector(-sin(yaw), 0, -cos(yaw)), AVAudioMake3DVector(0, 1, 0))
+    }
+
+    private func single(_ audio: Audio) -> AVAudioPCMBuffer? {
+        guard !audio.left.isEmpty, let b = AVAudioPCMBuffer(pcmFormat: dry, frameCapacity: AVAudioFrameCount(audio.count)), let channel = b.floatChannelData else { return nil }
+        b.frameLength = AVAudioFrameCount(audio.count)
+        for i in 0 ..< audio.count { channel[0][i] = (audio.left[i] + audio.right[i]) * 0.5 }
+        return b
+    }
+
+    /// A sound from a place on the set.
+    func play(_ audio: Audio, at place: SIMD3<Float>, gain: Float = 1) {
+        guard prepare(), let b = single(audio) else { return }
+        let node = noises[nextNoise]
+        nextNoise = (nextNoise + 1) % noises.count
+        node.stop()
+        node.volume = gain
+        node.position = AVAudio3DPoint(x: place.x, y: place.y, z: place.z)
+        // From far away the bright part of a sound does not arrive.
+        let ears = space.listenerPosition, away = simd_distance(place, SIMD3(ears.x, ears.y, ears.z))
+        node.obstruction = -min(14, max(0, (away - 4) * 1.4))
+        node.scheduleBuffer(b)
+        node.play()
+    }
+
+    /// Somebody on the set says something. Nobody talks over themselves.
+    func speak(_ audio: Audio, by person: String, at place: SIMD3<Float>) {
+        // The words are what a set is about: they stand well above the steps and the stands.
+        guard prepare(), let b = single(audio.scaled(1.6)) else { return }
+        let i = mouths.firstIndex { $0.person == person } ?? mouths.firstIndex { !$0.node.isPlaying } ?? 0
+        let (node, _) = mouths.remove(at: i)
+        // Whoever spoke last stands at the end, so the first one is the one to interrupt.
+        mouths.append((node, person))
+        node.stop()
+        node.position = AVAudio3DPoint(x: place.x, y: place.y, z: place.z)
+        node.scheduleBuffer(b)
+        node.play()
+    }
+
+    /// The voice goes along with whoever speaks while they walk.
+    func move(_ person: String, to place: SIMD3<Float>) {
+        guard isPrepared, let node = mouths.first(where: { $0.person == person })?.node, node.isPlaying else { return }
+        node.position = AVAudio3DPoint(x: place.x, y: place.y, z: place.z)
+    }
+
+    /// Somebody stops in the middle of a word.
+    func hush(_ person: String) {
+        guard isPrepared else { return }
+        mouths.first { $0.person == person }?.node.stop()
     }
 }

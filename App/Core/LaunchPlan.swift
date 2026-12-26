@@ -11,6 +11,11 @@ import Wording
 ///     -openShift ROLE      a day in one job
 ///     -openHouse           the rental house
 ///     -openMenu CAMERA     the menu of s35, lf, hybrid or fast
+///     -openFloor SCENE     the set of a scene to walk about on, and -walkOn to skip the call sheet
+///     -bot TASK            a machine plays that task on the set, such as set.act
+///     -haste 3             the day on the set goes by three times as fast
+///     -tape YES            everything that is heard is also written to a file, for measuring it
+///     -openSets            the board with every set to walk about on
 ///     -openVoices          the dubbing room
 ///     -openVoice GAME      ear, word, lean, play or dub
 ///     -openItem ID         one thing in it, or -openBuild ID to put it together
@@ -24,17 +29,22 @@ import Wording
 ///     -dayTour             plays the shooting days by itself
 ///     -ownTour             makes a film from an empty page to the plan for the real set
 ///     -houseTour           walks along the shelves of the rental house
+///     -floorTour           plays a scene on the walkable set
 ///     -hush YES            plays every sound without a speaker, for tests at night
 ///     -log                 prints the frame rate, the recorded voices the loudness of mixes, and words that Persian lacks
 ///
 /// macOS reads the command line in pairs and takes what is left over for a file to open, and then no window comes. So on
 /// a Mac a switch in front of another one gets a value: -freshStart YES -openLesson op.closeup.
 struct LaunchPlan {
-    var startsFresh = false, opensCareer = false, opensHouse = false, opensFilms = false, opensPremiere = false, skipsBrief = false, exportsDraft = false, logs = false, opensOwnPlan = false, isHushed = false
+    var startsFresh = false, opensCareer = false, opensHouse = false, opensFilms = false, opensPremiere = false, skipsBrief = false, exportsDraft = false, logs = false, opensOwnPlan = false, isHushed = false, isTaped = false
     var role: String?, lesson: String?, shift: String?, film: String?, item: String?, assembly: String?
     var rental: RentalGame?
     var voice: VoiceGame?
     var menu: String?
+    var floor: String?
+    var bot: String?
+    var haste: Float = 1
+    var opensSets = false
     var opensVoices = false
     var tour: Tour.Kind?
     var job: FilmProject.Job?
@@ -52,6 +62,7 @@ struct LaunchPlan {
         exportsDraft = arguments.contains("-draftExport")
         opensOwnPlan = arguments.contains("-ownPlan")
         isHushed = arguments.contains("-hush")
+        isTaped = arguments.contains("-tape")
         tour = Tour.Kind.allCases.first { arguments.contains("-" + $0.rawValue) }
         logs = tour != nil || arguments.contains("-log")
         opensHouse = arguments.contains("-openHouse")
@@ -60,6 +71,10 @@ struct LaunchPlan {
         rental = value("-openRental").flatMap(RentalGame.init)
         voice = value("-openVoice").flatMap(VoiceGame.init)
         menu = value("-openMenu")
+        floor = value("-openFloor")
+        bot = value("-bot")
+        haste = value("-haste").flatMap(Float.init).map { min(8, max(0.25, $0)) } ?? 1
+        opensSets = arguments.contains("-openSets")
         opensVoices = arguments.contains("-openVoices")
         role = value("-openRole")
         lesson = value("-openLesson")
@@ -75,5 +90,5 @@ struct LaunchPlan {
     /// Prints every English word that a player of the Persian game gets to see.
     static func watchWords() { if current.logs { Wording.whenMissing { FileHandle.standardOutput.write(Data("unsaid \($0)\n".utf8)) } } }
 
-    var goesSomewhere: Bool { opensOwnPlan || opensCareer || opensFilms || opensHouse || item != nil || assembly != nil || rental != nil || voice != nil || menu != nil || opensVoices || role != nil || lesson != nil || shift != nil || film != nil }
+    var goesSomewhere: Bool { opensOwnPlan || opensCareer || opensFilms || opensHouse || item != nil || assembly != nil || rental != nil || voice != nil || menu != nil || floor != nil || opensSets || opensVoices || role != nil || lesson != nil || shift != nil || film != nil }
 }

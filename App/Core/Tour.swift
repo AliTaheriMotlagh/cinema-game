@@ -10,7 +10,7 @@ enum Tour {
     private static let samples = ["op.closeup", "dp.nd", "gf.three", "pd.palette", "vx.key", "cl.balance", "di.block", "op.pan", "fp.rack", "so.boom", "op.zolly", "gr.dolly", "ac.clap", "fo.steps", "ad.day", "pr.budget", "sd.mix", "cm.score", "st.fall", "wr.subtext", "sc.continuity", "ca.read", "di.eyes", "di.rhyme", "ed.join", "ar.caption", "wr.secret", "ac.small", "id.pitch", "op.moment", "ed.hold"]
 
     /// Named like the switch on the command line that asks for it.
-    enum Kind: String, CaseIterable { case short = "tour", full = "fullTour", days = "dayTour", own = "ownTour", house = "houseTour", voices = "voiceTour", menus = "menuTour" }
+    enum Kind: String, CaseIterable { case short = "tour", full = "fullTour", days = "dayTour", own = "ownTour", house = "houseTour", voices = "voiceTour", menus = "menuTour", floor = "floorTour" }
 
     static func run(_ game: Game, _ kind: Kind) async {
         try? await Task.sleep(for: .seconds(3))
@@ -22,8 +22,23 @@ enum Tour {
         case .house: await house(game)
         case .voices: await voices(game)
         case .menus: await menus(game)
+        case .floor: await floor(game)
         }
         LaunchPlan.log("tour over")
+    }
+
+    /// One job on the walkable set, from the board to the card at the end, done by a machine. The command line says which one.
+    private static func floor(_ game: Game) async {
+        game.setName("Ada Reel")
+        game.path = [.sets]
+        await stop("floor-board", seconds: 1.5)
+        var isOver = false
+        game.guide = { await stop("floor-\($0)", seconds: 0.4); isOver = $0 == "after" }
+        game.path = [.sets, .floor(LaunchPlan.current.floor ?? "reel1")]
+        await until(500) { isOver }
+        game.guide = nil
+        game.path = []
+        try? await Task.sleep(for: .seconds(1))
     }
 
     private static func everything(_ game: Game, isFull: Bool) async {
