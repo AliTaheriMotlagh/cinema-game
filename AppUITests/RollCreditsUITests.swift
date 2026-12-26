@@ -332,6 +332,117 @@ final class RollCreditsUITests: XCTestCase {
         XCTAssertEqual(element("language.en").frame.width, english.width, accuracy: 2)
     }
 
+    // MARK: On the set
+
+    /// Pushes a finger from one place of the glass to another one and holds it there, as a thumb on a stick does.
+    private func push(from x: CGFloat, _ y: CGFloat, by way: CGVector, for seconds: TimeInterval) {
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y))
+        start.press(forDuration: 0.05, thenDragTo: start.withOffset(way), withVelocity: .default, thenHoldForDuration: seconds)
+    }
+
+    /// Whoever has something to say or to do on the set right now, by the names of the things on the glass.
+    private func onOffer() throws -> [String: String] {
+        var out: [String: String] = [:]
+        func look(_ one: any XCUIElementSnapshot) {
+            if !one.identifier.isEmpty, one.isEnabled { out[one.identifier] = one.label }
+            for child in one.children { look(child) }
+        }
+        try look(app.snapshot())
+        return out
+    }
+
+    /// A newcomer walks into the studio from the title, learns to walk, to look round and to talk, takes a break, has a job
+    /// shown to them and goes home.
+    func testFirstDayOnTheSet() {
+        launch("-haste", "2")
+        let name = element("name")
+        XCTAssertTrue(name.waitForExistence(timeout: 30))
+        name.tap()
+        name.typeText("Mara Lind\n")
+        XCTAssertTrue(element("start").waitForExistence(timeout: 20), "The first lesson did not open")
+        wayOut().tap()
+        XCTAssertTrue(element("start").waitForNonExistence(timeout: 10), "The way out leads nowhere")
+        wayOut().tap()
+        XCTAssertTrue(element("onSet").waitForExistence(timeout: 20), "The title does not lead to the set")
+        keep("Four ways into the studio")
+        tap("onSet")
+        XCTAssertTrue(element("walkIn").waitForExistence(timeout: 180), "The studio was never lit")
+        keep("The call sheet")
+        tap("walkIn")
+
+        // Each hand learns what it does by doing it.
+        XCTAssertTrue(element("coach.walk").waitForExistence(timeout: 60), "Nobody shows a newcomer how to walk")
+        keep("How to walk")
+        push(from: 0.2, 0.62, by: CGVector(dx: 0, dy: -60), for: 1.5)
+        XCTAssertTrue(element("coach.look").waitForExistence(timeout: 20), "The left thumb does not walk")
+        keep("How to look round")
+        push(from: 0.8, 0.5, by: CGVector(dx: -130, dy: 0), for: 0.1)
+        XCTAssertTrue(element("coach.talk").waitForExistence(timeout: 20), "The right thumb does not turn the head")
+        let somebody = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'person.'"))
+        for _ in 0 ..< 12 where !element("answer.bye").exists {
+            if element("use").exists, element("use").label.hasPrefix("Talk") { element("use").tap() } else if let one = somebody.allElementsBoundByIndex.first(where: { $0.exists && $0.isHittable }) { one.tap() } else { push(from: 0.8, 0.5, by: CGVector(dx: -110, dy: 0), for: 0.1) }
+            _ = element("answer.bye").waitForExistence(timeout: 5)
+        }
+        XCTAssertTrue(element("answer.bye").exists, "Nobody wants to talk")
+        keep("Somebody to talk to")
+        tap("answer.bye")
+        XCTAssertFalse(element("coach.talk").exists, "The lesson never ends")
+        tap("gestures")
+        keep("Things to do with the hands")
+        tap("gesture.wave_01")
+
+        // A break without a job shows who has one, and it begins right there.
+        tap("back")
+        XCTAssertTrue(element("pauseCard").waitForExistence(timeout: 10), "There is no break")
+        keep("A break")
+        reach("job.set.slate")
+        XCTAssertTrue(element("floorTitle").waitForExistence(timeout: 30), "The job did not begin")
+        tap("back")
+        XCTAssertTrue(element("showHow").waitForExistence(timeout: 10))
+        keep("A break from the job")
+        tap("showHow")
+        XCTAssertTrue(element("shown").waitForExistence(timeout: 20), "Nobody shows how it is done")
+        XCTAssertTrue(element("myTurn").waitForExistence(timeout: 420), "Whoever shows it never comes to an end")
+        keep("Shown how it is done")
+        tap("stay")
+        tap("back")
+        tap("goHome")
+        XCTAssertTrue(element("set.reel1").waitForExistence(timeout: 20), "The way home does not lead to the board")
+        keep("The board")
+    }
+
+    /// Plays a scene with one finger, from the call sheet to the card at the door, and puts it into a film.
+    func testSceneOnTheSet() throws {
+        launch("-openFloor", "reel1")
+        XCTAssertTrue(element("walkIn").waitForExistence(timeout: 180), "The studio was never lit")
+        reach("job.set.act")
+        tap("walkIn")
+        // In the order in which a person would: what somebody asks, then the line, and otherwise the way to the mark.
+        let ways = ["answer.part.a", "answer.roll", "answer.keep", "answer.again.same", "verb.1"]
+        var said: Set<String> = [], hasRolled = false, seen: Set<String> = []
+        let end = Date(timeIntervalSinceNow: 600)
+        while Date.now < end, !element("crewPass").exists {
+            let now = try onOffer()
+            if now["rolling"] != nil, !hasRolled { hasRolled = true; keep("Rolling") }
+            if let line = now["line"], said.insert(line).inserted, said.count == 2 { keep("A line") }
+            if now["sheet"] != nil, seen.insert("sheet").inserted { keep("What the director thinks") }
+            if let way = ways.first(where: { now[$0] != nil }) { if element(way).isHittable { element(way).tap() } } else if now["floorTitle"] != nil, element("floorTitle").elementType == .button { element("floorTitle").tap() }
+            Thread.sleep(forTimeInterval: 0.4)
+        }
+        XCTAssertTrue(element("crewPass").exists, "The day never ended")
+        XCTAssertTrue(hasRolled && said.count >= 2, "Only \(said.count) lines were said")
+        keep("The card at the door")
+        tap("watch")
+        XCTAssertTrue(element("backToSet").waitForExistence(timeout: 180), "The take never came onto the monitor")
+        Thread.sleep(forTimeInterval: 4)
+        keep("On the monitor")
+        tap("backToSet")
+        tap("putIntoFilm")
+        tap("openFilm", timeout: 300)
+        XCTAssertTrue(element("job.casting").waitForExistence(timeout: 30), "The scene is in no film")
+        keep("In the film")
+    }
+
     /// Recasts a film, leaves the rest to the company, and sits through the premiere.
     func testFilmBuilderToPremiere() {
         launch("-openFilm", "inventory", "-draftExport")

@@ -105,7 +105,7 @@ fragment SurfaceOutput surfaceFragment(
     if (alphaTested) {
         // Dithered edges look like fine strands once frames are blended together.
         float noise = interleavedNoise(in.position.xy, frame.frameIndex);
-        if (base.a < mix(material.alphaCutoff, noise, 0.55)) { discard_fragment(); }
+        if ((material.alphaCutoff > 0.0 && base.a < mix(material.alphaCutoff, noise, 0.55)) || noise < material.missing) { discard_fragment(); }
     }
 
     float3 smoothNormal = normalize(in.normal);

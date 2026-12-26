@@ -98,6 +98,7 @@ typedef struct {
     float specular;
     float wetResponse;
     unsigned int lights;        // one bit for every light that can reach the thing it is drawn on
+    float missing;              // how much of it is left out, so that one can see past whoever stands before the eye
 } MaterialUniforms;
 
 typedef struct {

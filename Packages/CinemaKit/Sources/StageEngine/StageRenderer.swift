@@ -27,6 +27,11 @@ struct Drawable {
     var isPaintedOut = false
     /// How bright a display is, in cd/m². On a set it shows what the film camera sees.
     var screen: Float?
+    /// How much of it whoever walks about does not get to see, because it hangs right before their eyes. It still casts its shadow.
+    var missing: Float = 0
+
+    /// Everything that is further from an eye than this is there as a whole, and a hand's breadth away there is nothing left of it.
+    static func missing(at distance: Float, whole: Float) -> Float { 1 - simd_smoothstep(whole * 0.45, whole, distance) }
 }
 
 /// Draws the set through a film camera: real lamps, bounce light, lens and shutter, then the lab.
@@ -718,6 +723,8 @@ public final class StageRenderer {
                 arena.upload(InstanceUniforms(model: matrix_identity_float4x4, previousModel: matrix_identity_float4x4, tint: SIMD4(tint, 1)))
             }
             let plain = instance(.one), dyed = instance(dye)
+            // Nobody wants the back of a head before their eyes.
+            let near = frame.viewer.map { eye in pose.positions.reduce(Float.infinity) { min($0, simd_distance_squared($1, eye.position)) }.squareRoot() } ?? .infinity
             for (i, part) in body.asset.manifest.submeshes.enumerated() {
                 var material = body.asset.materials[i]
                 if part.model == "skin" {
@@ -729,7 +736,7 @@ public final class StageRenderer {
                 solid.append(Drawable(
                     vertices: body.buffers[body.current], previous: body.buffers[body.previous], indices: body.asset.indices,
                     indexOffset: part.indexStart * 4, indexCount: part.indexCount, material: material, instances: slice.buffer,
-                    instanceOffset: slice.offset, low: low, high: high
+                    instanceOffset: slice.offset, low: low, high: high, missing: Drawable.missing(at: near, whole: 0.75)
                 ))
             }
         }
@@ -740,7 +747,14 @@ public final class StageRenderer {
 
     private func gatherGear(_ frame: StageFrame, plan: LightingPlan, into list: inout [Drawable]) {
         var transforms: [String: simd_float4x4] = [:]
-        defer { gearTransforms = transforms }
+        let first = list.count
+        defer {
+            gearTransforms = transforms
+            // What somebody carries past the eye goes the same way as they do. Boards as large as a wall stay.
+            if frame.isAtWork, let eye = frame.viewer?.position {
+                for i in first ..< list.count where simd_distance(list[i].low, list[i].high) < 1.7 { list[i].missing = Drawable.missing(at: simd_distance(eye, simd_clamp(eye, list[i].low, list[i].high)), whole: 0.4) }
+            }
+        }
         brightestFace = frame.viewer == nil ? .infinity : 2.6 / max(adaptation, 1e-6)
         func add(_ parts: [GearPart], _ transform: simd_float4x4, id: String, radius: Float, owner: String? = nil, glow: SIMD4<Float> = .zero) {
             transforms[id] = transform
@@ -1249,13 +1263,15 @@ public final class StageRenderer {
     }
 
     private func draw(
-        _ items: [Drawable], of p: Prepared, frustum: Frustum, variant: ShaderLibrary.SurfaceVariant, colors: [MTLPixelFormat], screens: Screens?, with encoder: MTLRenderCommandEncoder
+        _ items: [Drawable], of p: Prepared, frustum: Frustum, variant: ShaderLibrary.SurfaceVariant, colors: [MTLPixelFormat], screens: Screens?, fades: Bool = false, with encoder: MTLRenderCommandEncoder
     ) throws {
         var bound: ShaderLibrary.SurfaceVariant?
         let reaches = p.plan.lights.map(LightReach.init)
         for item in items where frustum.sees(item.low, item.high) {
+            let missing = fades ? item.missing : 0
+            guard missing < 0.99 else { continue }
             var v = variant
-            v.alphaTested = item.material.isAlphaTested
+            v.alphaTested = item.material.isAlphaTested || missing > 0
             if v != bound {
                 try encoder.setRenderPipelineState(library.surface(v, colors: colors))
                 bound = v
@@ -1269,6 +1285,7 @@ public final class StageRenderer {
                 material.emissive = SIMD4(repeating: screens.light / max(light, 1e-6))
                 base = screens.picture
             }
+            material.missing = missing
             material.lights = 0
             for (i, reach) in reaches.enumerated() where reach.meets(item.low, item.high) { material.lights |= 1 << UInt32(i) }
             encoder.setFragmentBytes(&material, length: MemoryLayout<MaterialUniforms>.stride, index: 5)
@@ -1297,7 +1314,7 @@ public final class StageRenderer {
         bindSurfaces(p, frame: p.uniformSlice, mirror: mirror, to: encoder)
         let frustum = Frustum(p.viewProjection, isBounded: false)
         let formats: [MTLPixelFormat] = [.rgba16Float, .rg11b10Float, .rgb10a2Unorm, .rg16Float]
-        try draw(p.movers, of: p, frustum: frustum, variant: .init(), colors: formats, screens: p.screens, with: encoder)
+        try draw(p.movers, of: p, frustum: frustum, variant: .init(), colors: formats, screens: p.screens, fades: p.frame.viewer != nil, with: encoder)
         try draw(p.solid, of: p, frustum: frustum, variant: .init(), colors: formats, screens: p.screens, with: encoder)
         encoder.endEncoding()
     }

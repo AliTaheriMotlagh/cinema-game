@@ -80,4 +80,23 @@ import Testing
         let middle = there.indices.filter { (8 ..< 16).contains($0 % 24) }
         #expect(middle.map { abs(there[$0] - gone[$0]) }.reduce(0, +) / Double(middle.count) > 0.04)
     }
+
+    @Test("Whoever stands right before the eye does not hide the room")
+    func inTheWay() throws {
+        let day = try bench.day("reel1", cast: "theo"), frank = try #require(day.world.people["frank"])
+        /// How much of the picture changes when Frank goes away, seen from in front of his face.
+        func share(from distance: Float) throws -> Double {
+            var eye = CameraState(focalLength: 24, aspect: .television)
+            eye.position = frank.eyes + frank.facing * distance
+            eye.aim(at: frank.eyes)
+            var frame = bench.frame(of: day, from: eye)
+            let there = try Self.squares(bench.renderer.still(frame, width: 480, height: 270, warmUp: 20))
+            frame.crew.removeAll { $0.id == "frank" }
+            let gone = try Self.squares(bench.renderer.still(frame, width: 480, height: 270, warmUp: 20))
+            return Double(zip(there, gone).filter { abs($0 - $1) > 0.06 }.count) / Double(there.count)
+        }
+        let near = try share(from: 0.22), far = try share(from: 1.3)
+        #expect(far > 0.08, "From 1.3 m he takes \(far) of the picture")
+        #expect(near < far * 0.6, "From a hand's breadth away he takes \(near) of the picture")
+    }
 }

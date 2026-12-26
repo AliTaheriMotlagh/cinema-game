@@ -81,7 +81,7 @@ public struct Checklist: Hashable, Identifiable, Sendable {
             item("why", "Why you, and why now", "Somebody will ask before they give you money, a flat or a weekend."),
             item("rights", "It is yours to tell", "A song, a novel or a neighbour's life belongs to somebody. Ask in writing, and ask before you shoot."),
         ]),
-        Checklist(id: "script", name: "The script", symbol: "text.page", items: [
+        Checklist(id: "script", name: "The script", symbol: "doc.text", items: [
             item("draft", "Every line is written", "What is missing on paper is improvised at the most expensive moment."),
             item("purpose", "Every scene has a job", "If nothing has changed when it is over, it can go. That is a day you get back."),
             item("aloud", "Read aloud by other people", "Hear it from two people who do not know it. Where they stumble, the line is wrong."),

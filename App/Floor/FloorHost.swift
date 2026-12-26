@@ -70,6 +70,10 @@ final class FloorHost {
     private(set) var isBlinking = false
     /// Somebody who knows how it is done has the hands of the player until they want them back.
     private(set) var isShown = false
+    /// There is somewhere to go, and the feet can find the way alone.
+    private(set) var canFollow = false
+    /// What a newcomer has not done yet with their own hands.
+    private(set) var lesson: FirstSteps.Step?
     var request: Request?
     /// What the player does today. Nil is for a look round.
     var job: FloorTask?
@@ -102,6 +106,8 @@ final class FloorHost {
     @ObservationIgnored private var arrived = 0.0
     /// Where a finger on the ring wants the wheel.
     @ObservationIgnored private var wanted: Double?
+    /// Whoever has worked here before needs nobody to tell them how to walk.
+    @ObservationIgnored private var first: FirstSteps?
     /// The scene, lit and rehearsed, before the player came.
     @ObservationIgnored private(set) var film: FilmProject?
     @ObservationIgnored private(set) var index = 0
@@ -116,6 +122,7 @@ final class FloorHost {
         // Whoever comes for the first time looks round. After that the next job is laid out.
         let next = game.progress.nextOnSet
         job = game.progress.knowsTheSet && next.scene.id == scene.id ? next.task : nil
+        first = game.progress.knowsTheSet ? nil : FirstSteps()
     }
 
     // MARK: In and out
@@ -248,6 +255,7 @@ final class FloorHost {
         let isAway = request == .wrap
         if isShown, wish.turn != .zero || !wish.presses.isEmpty || hands.walk != .zero { takeOver() } else if !isAway {
             eye.turn(wish.turn)
+            first?.turn(radians: simd_length(wish.turn))
             for press in wish.presses { take(press) }
         }
         var wheel = isAway ? 0 : wish.wheel
@@ -277,6 +285,8 @@ final class FloorHost {
         let neck = SIMD3(me.place.x, body.chin.y - 0.08, me.place.y), interest = day?.partner.flatMap { world.people[$0]?.eyes }
         eye.follow(neck, velocity: me.walker.velocity, interest: interest, isLed: world.bound != nil, dt: dt, ground: world.floor.ground, ceiling: world.manifest.hall == nil ? 6 : 5)
         for thing in happened { hear(thing) }
+        if bot == nil, hands.walk != .zero { first?.walk(metres: simd_length(me.walker.velocity) * dt) }
+        if day?.talk != nil { first?.talk() }
     }
 
     private func photograph(_ size: CGSize) -> StageFrame? {
@@ -371,6 +381,10 @@ final class FloorHost {
         set(\.isFeedWanted, world.isFeedWanted && !world.isInFinder && hasLanded)
         set(\.isTalking, day?.talk != nil)
         set(\.task, day?.game?.task)
+        set(\.canFollow, !world.isInFinder && world.goal.map { world.distance(to: $0.place) > $0.radius } == true)
+        // Nobody learns to walk in the middle of a talk or a take. At work it is enough to know how to get there.
+        let isFree = hasLanded && request == nil && bot == nil && world.choices.isEmpty && world.line == nil && !world.isRolling && !world.isInFinder
+        set(\.lesson, isFree ? first?.step.flatMap { $0 == .talk && day?.game != nil ? nil : $0 } : nil)
         set(\.chosen, day?.game?.play.flatMap { play in play.chosen.flatMap { play.ways.firstIndex(of: $0) } })
         hands.hasChoices = !world.choices.isEmpty
         hands.hasWheel = world.wheel != nil
@@ -388,20 +402,14 @@ final class FloorHost {
         case .gestures: request = request == .gestures ? nil : .gestures
         case .finder: act(.finder)
         case .leave: leave()
+        case .follow: follow()
         case let .away(isAway): act(.lookAway(isAway))
         }
     }
 
-    /// One step back: closes what is open, ends a talk, or asks what to do with the job. Returns false when there is nothing
-    /// left but to go home.
-    @discardableResult
-    func leave() -> Bool {
-        if request == .wrap { stay(); return true }
-        if request != nil { closeRequest(); return true }
-        if isTalking || isInFinder && canLook { act(.leave); return true }
-        guard task != nil else { return false }
-        request = .pause
-        return true
+    /// One step back: closes what is open, ends a talk, or takes a break.
+    func leave() {
+        if request == .wrap { stay() } else if request != nil { closeRequest() } else if isTalking || isInFinder && canLook { act(.leave) } else { request = .pause }
     }
 
     func act(_ act: FloorAct) {
@@ -439,27 +447,69 @@ final class FloorHost {
         act(.walk(there.place + (far > 0.01 ? gap / far : SIMD2(0, 1)) * 1.15))
     }
 
+    /// Walks to the arrow.
+    func follow() {
+        guard canFollow, let goal = day?.world.goal else { return }
+        first?.walk(metres: 1)
+        act(.walk(SIMD2(goal.place.x, goal.place.z)))
+    }
+
+    /// Where the arrow over the goal is drawn: above it, or at the edge of the glass where one has to turn to. Nil when the
+    /// player is there.
+    func arrow(in size: CGSize) -> CGPoint? {
+        guard let world = day?.world, let goal = world.goal else { return nil }
+        let inset = px(54), low = size.height - inset
+        var at = CGPoint(x: size.width / 2, y: low), isSeen = false
+        if let hit = project(goal.place + SIMD3(0, 0.35, 0)) {
+            at = CGPoint(x: hit.point.x * size.width, y: hit.point.y * size.height)
+            isSeen = at.x > inset && at.x < size.width - inset && at.y > inset && at.y < low
+        } else {
+            let gap = SIMD2(goal.place.x, goal.place.z) - SIMD2(camera.position.x, camera.position.z), right = SIMD2(cos(eye.yaw), -sin(eye.yaw))
+            at = CGPoint(x: simd_dot(gap, right) > 0 ? size.width - inset : inset, y: size.height * 0.6)
+        }
+        guard world.distance(to: goal.place) > goal.radius || !isSeen else { return nil }
+        return CGPoint(x: min(max(at.x, inset), size.width - inset), y: min(max(at.y, inset), low))
+    }
+
     func wave(_ motion: String) {
         request = nil
         act(.gesture(motion))
     }
 
-    /// A tap on the picture: a person is spoken to, the floor is walked to.
-    func tap(_ point: CGPoint) {
+    /// Somebody in the picture, and where they stand on the glass.
+    struct Sight: Identifiable {
+        var id: String
+        var frame: CGRect
+        var depth: Double
+    }
+
+    /// Everybody whom one can see and speak to, the nearest one first.
+    func sights(in size: CGSize) -> [Sight] {
+        guard let world = day?.world, !world.isInFinder, hasLanded else { return [] }
+        var out: [Sight] = []
+        for person in world.floor.people where person.id != FloorWorld.player {
+            guard let body = world.people[person.id], let head = project(body.headTop), let feet = project(SIMD3(body.chest.x, person.walker.position.y, body.chest.z)), head.depth > 0.5, head.depth < 14 else { continue }
+            let top = head.point.y * size.height, high = feet.point.y * size.height - top, middle = (head.point.x + feet.point.x) / 2 * size.width
+            guard high > 1, middle > 0, middle < size.width else { continue }
+            out.append(Sight(id: person.id, frame: CGRect(x: middle - high * 0.24, y: top - high * 0.08, width: high * 0.48, height: high * 1.13), depth: head.depth))
+        }
+        return out.sorted { $0.depth < $1.depth }
+    }
+
+    /// Speaks to somebody who is near enough, and goes over to everybody else.
+    func approach(_ person: String) { if day?.prompt?.id == "talk.\(person)" { act(.use) } else { go(to: person) } }
+
+    /// A tap on the picture: a person is spoken to, the floor is walked to, and the arrow is followed.
+    func tap(_ place: CGPoint, in size: CGSize) {
         guard !isShown else { takeOver(); return }
         guard let world = day?.world, !world.isInFinder, request == nil else { return }
-        var nearest: (id: String, off: Double)?
-        for person in world.floor.people where person.id != FloorWorld.player {
-            guard let body = world.people[person.id], let head = project(body.headTop), let feet = project(SIMD3(body.chest.x, person.walker.position.y, body.chest.z)), head.depth < 14 else { continue }
-            let high = feet.point.y - head.point.y, middle = (head.point.x + feet.point.x) / 2
-            guard point.y > head.point.y - high * 0.08, point.y < feet.point.y + high * 0.05, abs(point.x - middle) < high * 0.24 * Double(window.size.y / window.size.x) * 1.85 else { continue }
-            if head.depth < nearest?.off ?? .infinity { nearest = (person.id, head.depth) }
+        if let arrow = arrow(in: size), hypot(arrow.x - place.x, arrow.y - px(12) - place.y) < px(34) { follow(); return }
+        if let one = sights(in: size).first(where: { $0.frame.contains(place) }) { approach(one.id); return }
+        let point = CGPoint(x: place.x / size.width, y: place.y / size.height)
+        if let place = floor(at: point) {
+            first?.walk(metres: 1)
+            act(.walk(place))
         }
-        if let id = nearest?.id {
-            if day?.prompt?.id == "talk.\(id)" { act(.use) } else { go(to: id) }
-            return
-        }
-        if let place = floor(at: point) { act(.walk(place)) }
     }
 
     /// The place on the floor that lies under a point of the glass.

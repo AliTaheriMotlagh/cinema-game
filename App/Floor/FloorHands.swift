@@ -10,6 +10,8 @@ final class FloorHands {
         case use, release
         case choose(Int)
         case gestures, finder, leave
+        /// The feet find the way to the arrow alone.
+        case follow
         /// Eyes off the other one for as long as it is held.
         case away(Bool)
     }
@@ -44,8 +46,23 @@ final class FloorHands {
     /// Turns the wheel by a share of its way, as the wheel of a mouse does.
     func spin(_ by: Double) { spun += by }
 
-    /// Which hand was used last, so that the screen names the right button.
-    private(set) var isOnPad = false
+    /// With what the player plays. Whatever was used last counts, so that the screen names the right button.
+    enum Kind { case keys, glass, pad, remote, eyes }
+    #if os(macOS)
+    private(set) var kind = Kind.keys
+    #elseif os(tvOS)
+    private(set) var kind = Kind.remote
+    #elseif os(visionOS)
+    private(set) var kind = Kind.eyes
+    #else
+    private(set) var kind = Kind.glass
+    #endif
+    var isOnPad: Bool { kind == .pad }
+    /// There is a key or a button with a name for everything.
+    var hasNames: Bool { kind == .keys || kind == .pad }
+
+    /// A finger on the glass.
+    func touch() { if kind != .eyes, !Device.hasKeyboardFirst { kind = .glass } }
 
     /// Everything the hands want in this picture.
     func read(_ dt: Float) -> Wish {
@@ -65,12 +82,13 @@ final class FloorHands {
             let step = SIMD2(held(.keyD) - held(.keyA), held(.keyW) - held(.keyS)), look = SIMD2(held(.leftArrow) - held(.rightArrow), held(.upArrow) - held(.downArrow))
             walk += step
             turn += look * SIMD2(2.3, 1.3) * dt
-            if step != .zero || look != .zero { isOnPad = false }
+            if step != .zero || look != .zero { kind = .keys }
             isFast = isFast || isHeld(.leftShift) || isHeld(.rightShift)
             press("e", isHeld(.keyE) || isHeld(.returnOrEnter) || isHeld(.spacebar), .use, up: .release)
             for (i, codes) in [[GCKeyCode.one, .keypad1], [.two, .keypad2], [.three, .keypad3], [.four, .keypad4]].enumerated() { press("\(i)", codes.contains(where: isHeld), .choose(i)) }
             press("g", isHeld(.keyG), .gestures)
             press("v", isHeld(.keyV), .finder)
+            press("f", isHeld(.keyF), .follow)
             press("q", isHeld(.keyQ), .away(true), up: .away(false))
             let up = isHeld(.keyX) || isHeld(.equalSign), down = isHeld(.keyZ) || isHeld(.hyphen)
             if up != down { wheel += (up ? 1 : -1) * Self.crank * Double(dt) }
@@ -80,7 +98,7 @@ final class FloorHands {
             walk += left
             // Slow in the middle, so that a face can be held in the picture, and quick at the edge.
             turn += SIMD2(-right.x * abs(right.x), right.y * abs(right.y)) * SIMD2(3.4, 2.1) * dt
-            if left != .zero || right != .zero || pad.buttonA.isPressed { isOnPad = true }
+            if left != .zero || right != .zero || pad.buttonA.isPressed { kind = .pad }
             if pad.leftThumbstickButton?.isPressed == true { isJogging = true }
             if left == .zero { isJogging = false }
             isFast = isFast || isJogging || pad.rightTrigger.value > 0.4
@@ -95,6 +113,7 @@ final class FloorHands {
             if hasWheel {
                 if pad.leftShoulder.isPressed != pad.rightShoulder.isPressed { wheel += (pad.rightShoulder.isPressed ? 1 : -1) * Self.crank * Double(dt) }
             } else { press("L", pad.leftShoulder.isPressed, .away(true), up: .away(false)) }
+            press("R", pad.rightThumbstickButton?.isPressed == true, .follow)
             press("menu", pad.buttonMenu.isPressed, .leave)
         } else if !hasChoices, let pad = GCController.current?.microGamepad {
             // A thumb on the remote of a television: up and down walks, left and right turns.

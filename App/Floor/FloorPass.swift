@@ -3,33 +3,48 @@ import StudioCore
 import SwiftUI
 import Wording
 
-/// A short break in the middle of a job: what it is about, how it is done, and the ways out of it.
+/// A short break: what the job is about and how it is done, or who has work today, then what the hands do, and the ways out.
 struct FloorPause: View {
+    @Environment(Game.self) private var game
     @Environment(\.room) private var room
     var host: FloorHost
     var goHome: () -> Void
+
+    /// Room for two pages side by side.
+    private var isWide: Bool { !room.isTall && room.width > px(680) }
 
     var body: some View {
         ZStack {
             Theme.black.opacity(0.74).ignoresSafeArea()
             ScrollView {
                 VStack(spacing: px(16)) {
-                    if let task = host.task { Paper(colour: Theme.paper(Role.named(task.role).department)) { page(task) }.frame(maxWidth: px(560)).readByRemote() }
-                    Flow(spacing: px(10)) {
-                        ActionButton(title: "Go on", symbol: "play.fill") { host.closeRequest() }.accessibilityIdentifier("goOn")
-                        if host.task != nil {
-                            QuietButton(title: "Show me how", symbol: "eye") { host.showHow() }.accessibilityIdentifier("showHow")
-                            QuietButton(title: "Give the job back", symbol: "arrow.uturn.backward") { host.giveBack() }.accessibilityIdentifier("giveBack")
-                        }
-                        QuietButton(title: "Leave the set", symbol: "door.left.hand.open", action: goHome).accessibilityIdentifier("goHome")
+                    let layout = isWide ? AnyLayout(HStackLayout(alignment: .top, spacing: px(22))) : AnyLayout(VStackLayout(spacing: px(16)))
+                    layout {
+                        if let task = host.task { Paper(colour: Theme.paper(Role.named(task.role).department)) { page(task) }.frame(maxWidth: px(540)).readByRemote() } else { jobs.frame(maxWidth: px(isWide ? 440 : 540)) }
+                        controls.frame(maxWidth: px(isWide ? 380 : 540))
                     }
-                    .frame(maxWidth: px(560)).remoteRegion()
                 }
-                .padding(px(22)).frame(maxWidth: .infinity, minHeight: room.height)
+                .padding(.top, px(26)).padding(.bottom, px(room.isNarrow ? 160 : 100)).padding(.horizontal, px(18)).frame(maxWidth: .infinity, minHeight: room.height)
             }
             .scrollIndicators(.never)
+            ways.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
         }
         .reads()
+    }
+
+    /// Always in sight, however long the pages are.
+    private var ways: some View {
+        Flow(spacing: px(10)) {
+            ActionButton(title: "Go on", symbol: "play.fill") { host.closeRequest() }.accessibilityIdentifier("goOn")
+            if host.task != nil {
+                QuietButton(title: "Show me how", symbol: "eye") { host.showHow() }.accessibilityIdentifier("showHow")
+                QuietButton(title: "Give the job back", symbol: "arrow.uturn.backward") { host.giveBack() }.accessibilityIdentifier("giveBack")
+            }
+            QuietButton(title: "Leave the set", symbol: "door.left.hand.open", action: goHome).accessibilityIdentifier("goHome")
+        }
+        .frame(maxWidth: px(640)).padding(.top, px(30)).padding(.bottom, px(16)).padding(.horizontal, px(18)).frame(maxWidth: .infinity)
+        .background { LinearGradient(colors: [.clear, .black.opacity(0.9)], startPoint: .top, endPoint: .center).ignoresSafeArea().allowsHitTesting(false) }
+        .remoteRegion()
     }
 
     private func page(_ task: FloorTask) -> some View {
@@ -53,6 +68,27 @@ struct FloorPause: View {
             }
         }
         .accessibilityElement(children: .contain).accessibilityIdentifier("pauseCard")
+    }
+
+    /// Whoever only walks about sees who has work for them, and can start at once.
+    private var jobs: some View {
+        VStack(alignment: .leading, spacing: px(8)) {
+            Text(say("Who needs a hand?")).font(.title(24)).accessibilityAddTraits(.isHeader)
+            ForEach(FloorTask.ready) { task in
+                let isOut = task.needsBothHands && !CallSheet.hasBothHands
+                JobRow(symbol: task.symbol, title: task.title, note: isOut ? "This one needs a game controller." : task.note, colour: Theme.paper(Role.named(task.role).department), stars: game.progress.stars("\(task.id).\(host.scene.id)"), isOn: false) { host.again(task) }
+                    .disabled(isOut).accessibilityIdentifier("job.\(task.id)")
+            }
+        }
+        .remoteRegion(fills: false).accessibilityElement(children: .contain).accessibilityIdentifier("pauseCard")
+    }
+
+    private var controls: some View {
+        VStack(alignment: .leading, spacing: px(9)) {
+            Text(say("What your hands do")).font(.title(20)).accessibilityAddTraits(.isHeader)
+            ForEach(FloorControl.all(for: host.hands.kind)) { ControlCaps(control: $0) }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading).monitorPanel(14).readByRemote()
     }
 }
 

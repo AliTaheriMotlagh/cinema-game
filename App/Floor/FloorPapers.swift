@@ -99,10 +99,11 @@ struct CallSheet: View {
     }
 
     /// A thumb for the feet and one for the eyes. The remote of a television has one for both.
-    private static var hasBothHands: Bool { Device.canPoint || GCController.controllers().contains { $0.extendedGamepad != nil } }
+    static var hasBothHands: Bool { Device.canPoint || GCController.controllers().contains { $0.extendedGamepad != nil } }
 }
 
-private struct JobRow: View {
+/// One job that somebody has to give.
+struct JobRow: View {
     var symbol: String
     var title: String
     var note: String

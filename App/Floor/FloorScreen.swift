@@ -30,7 +30,7 @@ struct FloorScreen: View {
             if let guide = game.guide { await demonstrate(guide) } else if game.skipsBriefs, host.isReady { walkIn(with: LaunchPlan.current.bot.flatMap(FloorTask.named)) }
         }
         .onDisappear { host.close() }
-        .onLeave(perform: leave)
+        .onLeave { if isIn { host.leave() } else { goHome() } }
     }
 
     private func walkIn() {
@@ -44,15 +44,14 @@ struct FloorScreen: View {
         walkIn()
     }
 
-    /// Escape closes what is open first, and leaves the set only when nothing is.
-    private func leave() { if !host.leave() { goHome() } }
-
     private func goHome() { if !game.path.isEmpty { game.path.removeLast() } }
 
     @ViewBuilder private var floor: some View {
         FloorGlass(host: host).ignoresSafeArea()
+        FloorPeople(host: host).ignoresSafeArea().accessibilityHidden(isCovered)
         // A card over the set has its own buttons, and nothing behind it asks for a hand.
         edges.opacity(isCovered ? 0 : 1).allowsHitTesting(!isCovered).accessibilityHidden(isCovered).disabled(isCovered).animation(.easeOut(duration: 0.25), value: isCovered)
+        if let step = host.lesson { FloorCoach(host: host, step: step, isOnGlass: true).transition(.opacity).id(step) }
         if host.request == .gestures { GesturePalette(host: host).transition(.scale(scale: 0.9).combined(with: .opacity)) }
         if host.request == .mirror { FloorMirror(host: host).transition(.opacity) }
         if host.request == .pause { FloorPause(host: host, goHome: goHome).transition(.opacity) }
@@ -98,14 +97,11 @@ struct FloorScreen: View {
 
     private var top: some View {
         HStack(alignment: .top, spacing: px(8)) {
-            MonitorButton(symbol: host.task == nil ? "xmark" : "pause.fill", label: host.task == nil ? "Back" : "Pause", action: leave).accessibilityIdentifier("back").comesLast()
+            MonitorButton(symbol: "pause.fill", label: "Pause") { host.leave() }.accessibilityIdentifier("back").comesLast()
             Spacer(minLength: 0)
             VStack(spacing: px(6)) {
                 if host.isRolling { RecordLamp().transition(.opacity) }
-                if !host.title.isEmpty {
-                    Text(host.title).font(.label(16)).lineLimit(2).multilineTextAlignment(.center).padding(.horizontal, px(16)).padding(.vertical, px(9)).background(.black.opacity(0.55), in: .capsule).overlay(Capsule().stroke(Theme.line))
-                        .transition(.move(edge: .top).combined(with: .opacity)).accessibilityIdentifier("floorTitle")
-                }
+                if !host.title.isEmpty { TaskTitle(host: host).transition(.move(edge: .top).combined(with: .opacity)) }
                 if !host.hint.isEmpty {
                     Text(host.hint).font(.label(13.5)).multilineTextAlignment(.center).foregroundStyle(.white.opacity(0.92)).fixedSize(horizontal: false, vertical: true)
                         .padding(.horizontal, px(12)).padding(.vertical, px(5)).background(.black.opacity(0.45), in: .rect(cornerRadius: px(8))).transition(.opacity).accessibilityIdentifier("floorHint")
@@ -131,7 +127,7 @@ struct FloorScreen: View {
                     RoundAction(symbol: "checkmark", text: host.choices[i].title.said, isMain: false) { host.choose(i) }.accessibilityIdentifier("answer.done")
                 }
                 if let prompt = host.prompt, host.choices.isEmpty || host.hasLens {
-                    RoundAction(symbol: Self.symbol(for: prompt), text: "\(prompt.verb.said) \(prompt.name.said)", isMain: true, key: host.hands.isOnPad ? "A" : Device.hasKeyboardFirst ? "E" : nil) { host.act(.use); Haptics.click() }.transition(.scale.combined(with: .opacity)).accessibilityIdentifier("use")
+                    RoundAction(symbol: Self.symbol(for: prompt), text: "\(prompt.verb.said) \(prompt.name.said)", isMain: true, key: host.hands.isOnPad ? "A" : host.hands.hasNames ? "E" : nil) { host.act(.use); Haptics.click() }.transition(.scale.combined(with: .opacity)).accessibilityIdentifier("use")
                 }
             }
             .fixedSize(horizontal: true, vertical: false)
@@ -208,6 +204,26 @@ struct FloorScreen: View {
             return
         }
         await guide("after")
+    }
+}
+
+/// What there is to do now. While the place for it is somewhere else, the words are a button that leads there.
+private struct TaskTitle: View {
+    var host: FloorHost
+
+    var body: some View {
+        Group {
+            if host.canFollow { Button { host.follow(); Haptics.click() } label: { words }.buttonStyle(Press()).accessibilityHint(say("Walk there")) } else { words }
+        }
+        .accessibilityIdentifier("floorTitle")
+    }
+
+    private var words: some View {
+        HStack(spacing: px(8)) {
+            Text(host.title).font(.label(16)).lineLimit(2).multilineTextAlignment(.center)
+            if host.canFollow { Image(systemName: "figure.walk").font(.symbol(14, .semibold)).foregroundStyle(Theme.lamp).accessibilityHidden(true) }
+        }
+        .padding(.horizontal, px(16)).padding(.vertical, px(9)).background(.black.opacity(0.55), in: .capsule).overlay(Capsule().stroke(host.canFollow ? Theme.lamp.opacity(0.75) : Theme.line)).contentShape(.capsule)
     }
 }
 

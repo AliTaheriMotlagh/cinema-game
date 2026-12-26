@@ -14,6 +14,7 @@ struct FloorDesk: View {
                 Text(say("This is how it is done. Touch anything, and it is your turn.")).font(.label(14)).foregroundStyle(Theme.black).multilineTextAlignment(.center).padding(.horizontal, px(14)).padding(.vertical, px(7)).background(Theme.lamp, in: .capsule)
                     .reads().transition(.opacity).accessibilityIdentifier("shown")
             }
+            if let step = host.lesson { FloorCoach(host: host, step: step, isOnGlass: false).transition(.opacity).id(step) }
             if let caption = host.caption { Subtitle(caption: caption, isMine: caption.person == FloorWorld.player).transition(.opacity) }
             if let line = host.line {
                 LineStrip(host: host, line: line).transition(.move(edge: .bottom).combined(with: .opacity))
@@ -24,7 +25,7 @@ struct FloorDesk: View {
             }
         }
         .frame(maxWidth: px(room.isTall ? 460 : 620)).animation(.snappy(duration: 0.25), value: host.choices).animation(.easeOut(duration: 0.2), value: host.caption).animation(.snappy(duration: 0.25), value: host.line)
-        .animation(.easeOut(duration: 0.25), value: host.isShown)
+        .animation(.easeOut(duration: 0.25), value: host.isShown).animation(.easeOut(duration: 0.25), value: host.lesson)
     }
 }
 
@@ -106,7 +107,7 @@ struct KeyCap: View {
     var host: FloorHost
 
     var body: some View {
-        if Device.hasKeyboardFirst || host.hands.isOnPad {
+        if host.hands.hasNames {
             let names = host.hands.isOnPad ? ["X", "Y", "B", "↓"] : [1, 2, 3, 4].map { numeral($0) }
             if names.indices.contains(i) {
                 Text(names[i]).font(.gear(14)).foregroundStyle(Theme.black).frame(width: px(20), height: px(20)).background(.white.opacity(0.9), in: .rect(cornerRadius: px(4))).accessibilityHidden(true)

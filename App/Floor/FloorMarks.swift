@@ -26,7 +26,10 @@ struct FloorGlass: View {
                     #endif
             }
             .accessibilityElement().accessibilityLabel(say("The set")).accessibilityIdentifier("set")
-            .accessibilityActions { ForEach(CrewMember.all) { member in Button(say("Go to \(member.name)")) { host.go(to: member.id) } } }
+            .accessibilityActions {
+                if host.canFollow { Button(say("Walk there")) { host.follow() } }
+                ForEach(CrewMember.all) { member in Button(say("Go to \(member.name)")) { host.go(to: member.id) } }
+            }
             if let stick { thumb(stick.from, stick.to) }
         }
         #endif
@@ -44,11 +47,14 @@ struct FloorGlass: View {
         .allowsHitTesting(false)
     }
 
-    private func begin() { if touched == nil { touched = (.now, 0) } }
+    private func begin() {
+        host.hands.touch()
+        if touched == nil { touched = (.now, 0) }
+    }
 
     /// A short touch that went nowhere was meant for something in the picture.
     private func end(_ place: CGPoint, _ size: CGSize) {
-        if let touched, touched.far < px(9), Date.now.timeIntervalSince(touched.at) < 0.35 { host.tap(CGPoint(x: place.x / size.width, y: place.y / size.height)) }
+        if let touched, touched.far < px(9), Date.now.timeIntervalSince(touched.at) < 0.35 { host.tap(place, in: size) }
         touched = nil
     }
 
@@ -86,6 +92,26 @@ struct FloorGlass: View {
     #endif
 }
 
+/// Everybody in the picture, for whoever hears the screen instead of seeing it.
+struct FloorPeople: View {
+    var host: FloorHost
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 0.5)) { [isThere = host.hasLanded && !host.isInFinder] time in
+            GeometryReader { g in
+                let all = isThere && time.date > .distantPast ? host.sights(in: g.size) : [], glass = CGRect(origin: .zero, size: g.size)
+                ForEach(all) { one in
+                    let frame = one.frame.intersection(glass)
+                    Color.clear.frame(width: max(1, frame.width), height: max(1, frame.height)).position(x: frame.midX, y: frame.midY)
+                        .accessibilityElement().accessibilityLabel([host.name(of: one.id), CrewMember.named(one.id)?.job.said].compactMap(\.self).joined(separator: ", ")).accessibilityAddTraits(.isButton)
+                        .accessibilityAction { host.approach(one.id) }.accessibilityIdentifier("person.\(one.id)")
+                }
+            }
+        }
+        .allowsHitTesting(false)
+    }
+}
+
 /// Names, places and what a press would do, written over the picture where they belong.
 struct FloorMarks: View {
     var host: FloorHost
@@ -99,9 +125,10 @@ struct FloorMarks: View {
                 guard !world.isInFinder else { corners(size, world, &context); return }
                 let place: (SIMD3<Float>) -> (CGPoint, Double)? = { at in host.project(at).map { (CGPoint(x: $0.point.x * size.width, y: $0.point.y * size.height), $0.depth) } }
                 if host.line == nil, !world.isRolling, host.request == nil || host.request == .gestures { names(world, day, place, size, &context) }
-                if let goal = world.goal { mark(goal, world, place, size, &context) }
+                if let goal = world.goal { mark(goal, world, size, &context) }
                 // What the player does with their own hands has its key on the button at the edge.
-                if let prompt = host.prompt, host.choices.isEmpty, world.distance(to: prompt.place) > 0.6, let (at, _) = place(prompt.place + SIMD3(0, 0.12, 0)) { hint(at, &context) }
+                // On a person it stands at the chest, and not on the face.
+                if let prompt = host.prompt, host.choices.isEmpty, world.distance(to: prompt.place) > 0.6, let (at, _) = place(prompt.place + SIMD3(0, prompt.id.hasPrefix("talk.") ? -0.42 : 0.12, 0)) { hint(at, &context) }
             }
         }
         .allowsHitTesting(false).accessibilityHidden(true)
@@ -169,20 +196,9 @@ struct FloorMarks: View {
         }
     }
 
-    private func mark(_ goal: FloorGoal, _ world: FloorWorld, _ place: (SIMD3<Float>) -> (CGPoint, Double)?, _ size: CGSize, _ context: inout GraphicsContext) {
-        let far = world.distance(to: goal.place), inset = px(54)
-        var at = CGPoint(x: size.width / 2, y: size.height - inset), isSeen = false
-        if let (point, _) = place(goal.place + SIMD3(0, 0.35, 0)) {
-            at = point
-            isSeen = point.x > inset && point.x < size.width - inset && point.y > inset && point.y < size.height - inset
-        } else {
-            // Behind the eye: at the edge where one has to turn to.
-            let gap = SIMD2(goal.place.x, goal.place.z) - SIMD2(host.camera.position.x, host.camera.position.z), right = SIMD2(cos(host.eye.yaw), -sin(host.eye.yaw))
-            at.x = simd_dot(gap, right) > 0 ? size.width - inset : inset
-            at.y = size.height * 0.6
-        }
-        at = CGPoint(x: min(max(at.x, inset), size.width - inset), y: min(max(at.y, inset), size.height - inset))
-        guard far > goal.radius || !isSeen else { return }
+    private func mark(_ goal: FloorGoal, _ world: FloorWorld, _ size: CGSize, _ context: inout GraphicsContext) {
+        guard let at = host.arrow(in: size) else { return }
+        let far = world.distance(to: goal.place)
         let r = px(8)
         var arrow = Path()
         arrow.move(to: CGPoint(x: at.x - r, y: at.y - r * 1.2))
@@ -199,7 +215,7 @@ struct FloorMarks: View {
 
     /// The key for it, where there are keys.
     private func hint(_ at: CGPoint, _ context: inout GraphicsContext) {
-        guard Device.hasKeyboardFirst || host.hands.isOnPad else { return }
+        guard host.hands.hasNames else { return }
         let key = host.hands.isOnPad ? "A" : "E"
         let word = context.resolve(Text(verbatim: key).font(.gear(17)).foregroundStyle(Theme.black)), side = px(26), box = CGRect(x: at.x - side / 2, y: at.y - side / 2, width: side, height: side)
         context.fill(Path(roundedRect: box, cornerRadius: host.hands.isOnPad ? side / 2 : px(5)), with: .color(.white))

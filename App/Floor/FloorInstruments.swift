@@ -77,7 +77,7 @@ struct FinderHeights: View {
             ForEach(Array(host.choices.enumerated()).filter { $0.element.id.hasPrefix("level.") }.reversed(), id: \.element.id) { i, choice in
                 VStack(spacing: px(3)) {
                     MonitorButton(symbol: Self.symbols[min(i, 2)], label: choice.title, isOn: choice.isOn) { host.choose(i) }.accessibilityIdentifier("answer.\(choice.id)")
-                    if Device.hasKeyboardFirst || host.hands.isOnPad { KeyCap(i: i, host: host) }
+                    if host.hands.hasNames { KeyCap(i: i, host: host) }
                 }
             }
         }

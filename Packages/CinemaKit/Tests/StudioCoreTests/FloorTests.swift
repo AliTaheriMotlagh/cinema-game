@@ -188,6 +188,25 @@ import Wording
         for task in FloorTask.ready { #expect(task.steps.count >= 3, "\(task.id) does not say how") }
     }
 
+    @Test("A newcomer learns to walk, to look round and to talk, each of them once")
+    func firstSteps() {
+        var steps = FirstSteps()
+        #expect(steps.step == .walk)
+        // Looking round first is no reason to forget the feet.
+        steps.turn(radians: -0.7)
+        #expect(steps.step == .walk)
+        steps.walk(metres: 0.6)
+        #expect(steps.step == .walk)
+        steps.walk(metres: 0.6)
+        #expect(steps.step == .talk)
+        steps.talk()
+        #expect(steps.step == nil)
+        // Whoever walks straight up to somebody and talks needs no lesson at all.
+        var quick = FirstSteps()
+        quick.talk()
+        #expect(quick.step == nil)
+    }
+
     @Test("Whatever happens on the set can be heard", arguments: FloorWorld.Noise.allCases)
     func sounds(_ noise: FloorWorld.Noise) {
         let audio = noise.audio(SoundKit()), peak = audio.left.reduce(Float(0)) { max($0, abs($1)) }, isWhole = audio.left.allSatisfy(\.isFinite)
