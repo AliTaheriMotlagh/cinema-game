@@ -1,0 +1,14 @@
+17662 969808  40.6   00:55 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+ 1001  33312   1.3   11:01 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd318878514
+16160  70736   0.2   01:57 /System/Library/PrivateFrameworks/Noticeboard.framework/Versions/A/Resources/nbagent.app/Contents/MacOS/nbagent
+  165  22256   0.2   12:01 /usr/libexec/trustd
+  227  22240   0.1   11:58 /usr/libexec/symptomsd
+    1  20032   0.1   12:06 /sbin/launchd
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    17507.
+Pages active:                                 142650.
+Pages inactive:                               141947.
+Pages speculative:                               493.
+Pages throttled:                                   0.
+Pages wired down:                             108695.
+Pages purgeable:                                2600.
