@@ -1,0 +1,26 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "B766C7E0-6EA8-4BB9-A141-C90842BA90DA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "A Persian lesson_0_9DDE894C-6E70-4D9B-AB69-E9F57EB4E9BE.png",
+        "timestamp" : 1798273587.691
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "EFDE2B0A-455F-483B-B173-A31B931EC204.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Persian_0_ECEB41E0-93D7-4CA9-9C8B-A168C5AA4479.png",
+        "timestamp" : 1798273565.829
+      }
+    ],
+    "testIdentifier" : "RollCreditsUITests/testBothLanguages()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/RollCreditsUITests/testBothLanguages"
+  }
+]

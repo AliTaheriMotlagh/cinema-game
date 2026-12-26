@@ -1616,3 +1616,40 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testBothLanguages]' started.
     t =    51.52s Get all elements bound by index for: Elements matching predicate '"back" IN identifiers'
     t =    51.57s Find the "back" Any
     t =    51.67s Find the "back" Button
+    t =    51.78s Tap "back" Button
+    t =    51.78s     Wait for com.rollcredits.game to idle
+    t =    51.79s     Find the "back" Button
+    t =    51.91s     Check for interrupting elements affecting "back" Button
+    t =    51.96s     Synthesize event
+    t =    52.27s     Wait for com.rollcredits.game to idle
+    t =    52.79s Waiting 20.0s for "language.en" Any to exist
+    t =    53.83s     Checking `Expect predicate `existsNoRetry == 1` for object "language.en" Any`
+    t =    53.83s         Checking existence of `"language.en" Any`
+    t =    54.29s Tap "language.en" Any
+    t =    54.29s     Wait for com.rollcredits.game to idle
+    t =    54.31s     Find the "language.en" Any
+    t =    54.55s     Check for interrupting elements affecting "language.en" Button
+    t =    54.77s     Synthesize event
+    t =    55.17s     Wait for com.rollcredits.game to idle
+    t =    55.28s Waiting 10.0s for "Roll Credits" StaticText to exist
+    t =    56.35s     Checking `Expect predicate `existsNoRetry == 1` for object "Roll Credits" StaticText`
+    t =    56.35s         Checking existence of `"Roll Credits" StaticText`
+    t =    56.63s Find the "language.en" Any
+    t =    57.08s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testBothLanguages]' passed (57.947 seconds).
+Test Suite 'RollCreditsUITests' passed at 2026-12-26 08:26:36.829.
+	 Executed 1 test, with 0 failures (0 unexpected) in 57.947 (57.951) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-26 08:26:36.830.
+	 Executed 1 test, with 0 failures (0 unexpected) in 57.947 (57.952) seconds
+Test Suite 'Selected tests' passed at 2026-12-26 08:26:36.831.
+	 Executed 1 test, with 0 failures (0 unexpected) in 57.947 (57.955) seconds
+2026-12-26 08:26:38.946 xcodebuild[19286:57470] [MT] IDETestOperationsObserverDebug: 99.544 elapsed -- Testing started completed.
+2026-12-26 08:26:38.947 xcodebuild[19286:57470] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 08:26:38.947 xcodebuild[19286:57470] [MT] IDETestOperationsObserverDebug: 99.544 sec, +99.544 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-testBothLanguages.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

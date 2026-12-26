@@ -12,3 +12,8 @@ macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'fl
 ✘ Suite CompletenessTests failed after 17.683 seconds with 1 issue.
 ✘ Test run with 212 tests in 45 suites failed after 38.253 seconds with 1 issue.
 try-testBothLanguages on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.RollCreditsUITests testBothLanguages]' passed (57.947 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 57.947 (57.951) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 57.947 (57.952) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 57.947 (57.955) seconds
+PASS try-testBothLanguages (865 s)
