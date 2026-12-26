@@ -213,7 +213,7 @@ private struct Papers: View {
                             Text(film.title.said).font(.title(32)).accessibilityAddTraits(.isHeader).accessibilityIdentifier("reviews")
                             HStack(spacing: px(4)) { ForEach(0 ..< 5, id: \.self) { Image(systemName: $0 < report.stars ? "star.fill" : "star").font(.symbol(18)).foregroundStyle($0 < report.stars ? Theme.lamp : .white.opacity(0.3)) } }
                                 .accessibilityElement().accessibilityLabel(say("\(report.stars) of 5 stars"))
-                            Text(say("\(report.tickets.formatted(.number.locale(Wording.language.locale))) tickets. \(report.audience)% of the audience would see it again.")).font(.label(16)).foregroundStyle(Theme.dim)
+                            Text(say("\(money(Double(report.tickets))) tickets. \(report.audience)% of the audience would see it again.")).font(.label(16)).foregroundStyle(Theme.dim)
                             ForEach(report.awards, id: \.self) { award in Label(award.said, systemImage: "laurel.leading").font(.label(16)).foregroundStyle(Theme.lamp) }
                         }
                     }

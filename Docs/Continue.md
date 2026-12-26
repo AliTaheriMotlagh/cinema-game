@@ -28,7 +28,7 @@ everything you need is in this repository. Answer me in the language I write in,
 2. *A complete Persian and a complete English version, with exact film terms everywhere.* Done: about 4400 sentences, a
    switch on the first screen, right to left, Persian figures. Tests fail when a sentence has no Persian. Run with
    `-log -language fa` and read the lines that begin with `unsaid`: English words that a player of the Persian game got to
-   see. Names are fine, anything else is a mistake. The actors speak English, with Persian subtitles.
+   see. Names are fine, anything else is a mistake. The actors speak Persian in the Persian game and English in the English one.
 3. *Deeper play for every role: the hard moments and the real decisions of the job.* Done: a working day for each of the 31
    jobs (`Shifts*.swift`), and a call to answer after each job of a film (`FilmCalls.swift`).
 4. *Better, more professional sound.* Done with recorded music, steps, telephone, thunder and rooms, all under free

@@ -34,6 +34,11 @@ struct MenuScreen: View {
 
     private var task: MenuTask? { tasks.indices.contains(place) ? tasks[place] : nil }
     private var isWide: Bool { room.width > room.height * 1.15 }
+    private var pictureHeight: CGFloat {
+        guard isWide else { return room.height * 0.27 }
+        return min(room.width * 0.46 / 1.85, room.height * (room.isShallow && score == nil ? 0.4 : 0.52))
+    }
+
     private var colour: Color {
         switch menu.layout {
         case .tiles: Theme.lamp
@@ -49,12 +54,19 @@ struct MenuScreen: View {
             StageView().onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { whole = $0; frame() }.ignoresSafeArea().accessibilityHidden(true)
             layout {
                 VStack(alignment: .leading, spacing: px(10)) {
-                    Color.clear.frame(height: isWide ? min(room.width * 0.46 / 1.85, room.height * 0.52) : room.height * 0.27).onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { window = $0; frame() }
-                    if let score { result(score) } else { call }
+                    Color.clear.frame(height: pictureHeight).onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { window = $0; frame() }
+                    if score == nil {
+                        call
+                        answers
+                    } else if let score, !isWide { result(score) }
                     Spacer(minLength: 0)
                 }
                 .frame(maxWidth: isWide ? room.width * 0.46 : .infinity, alignment: .leading)
-                if score == nil { display.frame(maxWidth: .infinity, maxHeight: .infinity) }
+                if let score {
+                    if isWide { result(score).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading) }
+                } else {
+                    display.frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
             }
             .padding(.horizontal, px(isWide ? 26 : 16)).padding(.vertical, px(12))
             BackButton(symbol: "xmark").inCorner()
@@ -89,19 +101,23 @@ struct MenuScreen: View {
                     }
                     if isDone { Text(task.lesson.said).font(.label(15)).foregroundStyle(.white.opacity(0.85)).fixedSize(horizontal: false, vertical: true) }
                     if let word { Text(word).font(.label(15)).foregroundStyle(Theme.lamp).fixedSize(horizontal: false, vertical: true) }
-                    Flow(spacing: px(10)) {
-                        if isDone {
-                            ActionButton(title: place + 1 < tasks.count ? say("The next task") : say("How did I do?"), symbol: "arrow.forward", action: goOn).accessibilityIdentifier("goOn")
-                        } else {
-                            ActionButton(title: "Camera ready", symbol: "checkmark", action: ready).accessibilityIdentifier("ready")
-                            MonitorButton(symbol: "lightbulb", label: say("Show me where to look. Costs \(MenuTask.helpCost) points"), action: help).accessibilityIdentifier("help")
-                        }
-                    }
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .scrollIndicators(.never)
+    }
+
+    /// Always in sight, however long the call is.
+    private var answers: some View {
+        Flow(spacing: px(10)) {
+            if isDone {
+                ActionButton(title: place + 1 < tasks.count ? say("The next task") : say("How did I do?"), symbol: "arrow.forward", action: goOn).accessibilityIdentifier("goOn")
+            } else {
+                ActionButton(title: "Camera ready", symbol: "checkmark", action: ready).accessibilityIdentifier("ready")
+                MonitorButton(symbol: "lightbulb", label: say("Show me where to look. Costs \(MenuTask.helpCost) points"), action: help).accessibilityIdentifier("help")
+            }
+        }
     }
 
     // MARK: The display

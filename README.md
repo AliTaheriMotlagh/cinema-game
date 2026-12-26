@@ -29,8 +29,13 @@ it on a live set, then make a whole film with every job at once.
 - **Premiere:** the film plays with its titles and rolling credits, the papers review what they could measure, and the
   film can be saved as a movie file.
 
+- **The rental house:** 102 things that stand on a set. Walk round them, put them together, load the van, and switch on the
+  menus of four cameras while the crew waits.
+- **The dubbing room:** hear what is played, find the word that changes a meaning, and give your own voice to an actor. The
+  game follows you word by word.
+
 The whole game is in English and in Persian, from right to left, with the words that are used on a Persian set. The actors
-speak English. Lines of your own are spoken in your voice, or in one that the device has for their language.
+and the crew speak both, with voices that are made on the device. Lines of your own film can be spoken in your voice.
 
 Nothing is prerendered. The sets, the light, the lenses, the voices and the music are all worked out on the device, by a
 Metal renderer and a sound engine written for this game. Recorded instruments play the notes. There is no account and no network use. The game answers to Siri,
