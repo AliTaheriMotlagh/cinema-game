@@ -899,4 +899,72 @@ Test Suite 'All tests' passed at 2026-12-26 16:05:21.515.
 ◇ Test "The mirror shows somebody who stands behind the camera" started.
 ◇ Test case passing 1 argument one → (task: "set.slate", scene: "salt2") to "A machine that knows the trade finishes every job" started.
 ✔ Test "The mirror shows somebody who stands behind the camera" passed after 0.589 seconds.
-◇ Test "A picture t
+◇ Test "A picture that cannot be made is an error, and the next ones still come" started.
+◇ Test case passing 1 argument one → (task: "set.boom", scene: "reel2") to "A machine that knows the trade finishes every job" started.
+✔ Test "A picture that cannot be made is an error, and the next ones still come" passed after 0.397 seconds.
+◇ Test "The same frame renders the same way twice" started.
+◇ Test case passing 1 argument one → (task: "set.boom", scene: "notes1") to "A machine that knows the trade finishes every job" started.
+✔ Test "The same frame renders the same way twice" passed after 0.619 seconds.
+✔ Suite "Renderer" passed after 41.220 seconds.
+◇ Test case passing 1 argument one → (task: "set.frame", scene: "inventory1") to "A machine that knows the trade finishes every job" started.
+✔ Test "Every stage lesson starts unsolved and its reference solution wins" passed after 42.056 seconds.
+◇ Test "Every mishap of a day on the job spoils the set, and the same work puts it right" started.
+✔ Test "Every mishap of a day on the job spoils the set, and the same work puts it right" passed after 3.668 seconds.
+◇ Test "Timed lessons can be played, and mashing the button does not win" started.
+✔ Test "Timed lessons can be played, and mashing the button does not win" passed after 0.078 seconds.
+◇ Test "Whoever has to be followed can be seen from the first moment to the last" started.
+◇ Test case passing 1 argument one → (task: "set.frame", scene: "chair1") to "A machine that knows the trade finishes every job" started.
+✔ Test "Whoever leans on the right word is heard, and whoever leans on another one is not" with 2 test cases passed after 52.019 seconds.
+◇ Test case passing 1 argument one → (task: "set.direct", scene: "salt1") to "A machine that knows the trade finishes every job" started.
+✔ Test "A feeling is told from a plain take, and from another feeling" with 2 test cases passed after 53.493 seconds.
+✔ Suite "The dubbing room" passed after 53.502 seconds.
+✔ Test "Textures hold what MetalKit reads from the same files" passed after 53.532 seconds.
+✔ Suite "Content" passed after 53.536 seconds.
+✔ Test "Whoever has to be followed can be seen from the first moment to the last" passed after 10.370 seconds.
+◇ Test "Continuous lessons reward a steady hand and punish an idle one" started.
+✔ Test "Continuous lessons reward a steady hand and punish an idle one" passed after 0.115 seconds.
+✔ Suite "Lessons on the set" passed after 56.299 seconds.
+◇ Test case passing 1 argument one → (task: "set.direct", scene: "chair2") to "A machine that knows the trade finishes every job" started.
+✔ Test "A machine that knows the trade finishes every job" with 8 test cases passed after 25.997 seconds.
+◇ Test "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.act" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.slate" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.boom" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.frame" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.direct" to "Care is worth something, and whoever has none gets home as well" started.
+✔ Test "Care is worth something, and whoever has none gets home as well" with 5 test cases passed after 31.721 seconds.
+◇ Test "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "alley" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "desert" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "living" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "office" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "stage" to "Everybody has a place on the set, and there is a way to it" started.
+✔ Test "Everybody has a place on the set, and there is a way to it" with 5 test cases passed after 0.950 seconds.
+◇ Test "What was shot on the set becomes a scene of a film" started.
+✔ Test "What was shot on the set becomes a scene of a film" passed after 4.486 seconds.
+◇ Test "Films and players from before the set opened are still there" started.
+✔ Test "Films and players from before the set opened are still there" passed after 0.007 seconds.
+◇ Test "The next job is always one that is still open" started.
+✔ Test "The next job is always one that is still open" passed after 0.001 seconds.
+◇ Test "Every job says who gives it, what it is for and how it is done" started.
+✔ Test "Every job says who gives it, what it is for and how it is done" passed after 0.001 seconds.
+◇ Test "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .bell to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .bells to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .breaker to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .clap to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .radio to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .tape to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .lift to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .put to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .powder to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .shutter to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .thunder to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .plane to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .rustle to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .fridge to "Whatever happens on the set can be heard" started.
+✔ Test "Whatever happens on the set can be heard" with 14 test cases passed after 0.055 seconds.
+◇ Test "Nobody plays against their own face" started.
+✔ Test "Nobody plays against their own face" passed after 0.001 seconds.
+✔ Suite "On set" passed after 102.216 seconds.
+✔ Test run with 237 tests in 49 suites passed after 102.218 seconds.
