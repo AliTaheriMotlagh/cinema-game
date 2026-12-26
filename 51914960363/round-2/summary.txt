@@ -1,0 +1,3 @@
+46c51db The dubbing room: five games for the ears and for the player's own voice [skip ci]
+try-testBothLanguages on iPhone 17e, iOS-26-5
+FAIL try-testBothLanguages (64 s)
