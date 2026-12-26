@@ -1,2 +1,13 @@
 9bf5796 The camera menus: four cameras switched on, eleven tasks from the set, and the picture answers [skip ci]
 PASS mac (313 s)
+FAIL package (183 s)
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✘ Test "Every sentence in the source has a Persian one" recorded an issue at CompletenessTests.swift:12:9: Expectation failed: (missing → ["K": "CameraMenu.swift:128"]).isEmpty → false
+↳ CameraMenu.swift:128: K
+✘ Test "Every sentence in the source has a Persian one" failed after 17.242 seconds with 1 issue.
+✘ Suite CompletenessTests failed after 17.683 seconds with 1 issue.
+✘ Test run with 212 tests in 45 suites failed after 38.253 seconds with 1 issue.
