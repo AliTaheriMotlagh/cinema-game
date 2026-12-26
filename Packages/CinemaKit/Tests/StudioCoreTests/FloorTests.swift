@@ -19,6 +19,8 @@ import Wording
         /// People who were told to go somewhere and marched on the spot for longer than three seconds.
         var stuck: Set<String> = []
         var lines: [String] = []
+        /// What was said about each take.
+        var sheets: [FloorVerdict] = []
     }
 
     /// One bench for all days. The tests of this suite run one after another, so nobody uses it at the same moment as somebody else.
@@ -31,20 +33,24 @@ import Wording
     }
 
     /// Plays one job from the first hello to the verdict. The camera needs a light meter, everybody else can do without a picture.
-    static func work(_ task: String, in scene: String, part: String? = nil, skill: Double = 1, seed: UInt64 = 1, for longest: Double = 600) throws -> Outcome {
+    static func work(_ task: String, in scene: String, part: String? = nil, skill: Double = 1, seed: UInt64 = 1, for longest: Double = 600, meddle: (FloorAct, inout SetDay) -> Void = { _, _ in }) throws -> Outcome {
         let bench = try openBench(), dt: Float = 1.0 / 30
         var out = try Outcome(day: bench.day(scene, cast: "theo", seed: seed)), bot = FloorBot(task: task, skill: skill, part: part), eye = Companion(behind: out.day.world.plan.door.facing)
         out.day.begin(isNew: true, name: "Sam")
         var metered = 0.0, steps = 0, moved: [String: (place: SIMD2<Float>, time: Double)] = [:]
         while out.verdict == nil, out.day.world.time < longest {
             let hands = bot.play(out.day, eye: SIMD2(eye.yaw, eye.pitch), dt: dt)
-            for act in hands.acts { out.day.act(act) }
+            for act in hands.acts {
+                meddle(act, &out.day)
+                out.day.act(act)
+            }
             eye.turn(hands.turn)
             for thing in out.day.step(dt, lead: .init(go: hands.go), yaw: eye.yaw, pitch: eye.pitch, turned: hands.wheel) {
                 switch thing {
                 case let .look(yaw, pitch): (eye.yaw, eye.pitch) = (yaw, pitch)
                 case let .speech(_, text, _, _): out.lines.append(text)
                 case let .verdict(verdict, _): out.verdict = verdict
+                case let .sheet(sheet): out.sheets.append(sheet)
                 default: break
                 }
             }
@@ -62,7 +68,7 @@ import Wording
                     if world.time - (moved[person.id]?.time ?? 0) > 3 { out.stuck.insert(person.id) }
                 }
             }
-            if ["set.frame", "set.direct"].contains(task), world.time >= metered {
+            if ["set.frame", "set.direct", "set.lamp"].contains(task), world.time >= metered {
                 metered = world.time + 0.5
                 _ = try bench.photograph(out.day, from: nil, width: 192)
                 out.day.change { $0.meters = bench.renderer.meters }
@@ -205,6 +211,33 @@ import Wording
         var quick = FirstSteps()
         quick.talk()
         #expect(quick.step == nil)
+    }
+
+    @Test("A lamp without a sandbag falls sooner or later, and Viktor says so")
+    func fallenLamp() throws {
+        var fallen = 0, stood = 0
+        for seed in UInt64(1) ... 6 where fallen == 0 || stood == 0 {
+            let out = try Self.work("set.lamp", in: "reel1", seed: seed, for: 160) { act, day in
+                // The last thing before the take: somebody borrows the bag.
+                guard case .use = act, day.prompt?.id == "lamp.done", let i = day.world.choices.firstIndex(where: { $0.id == "tool.bag" && $0.isOn }) else { return }
+                day.act(.choose(i))
+            }
+            let words = Wording.$rehearsed.withValue(.english) { "That is why every stand gets a sandbag. Every one. Every time." }
+            let sheet = try #require(out.sheets.first), bag = try #require(sheet.parts.last)
+            #expect(bag.share == 0 && sheet.score < 95)
+            if out.lines.contains(words) { fallen += 1 } else { stood += 1 }
+        }
+        #expect(fallen > 0 && stood > 0, "It fell \(fallen) times and stood \(stood) times")
+    }
+
+    @Test("The lamp that somebody has set burns in the film as well")
+    func lampInTheFilm() throws {
+        let bench = try Self.openBench(), footage = try #require(Self.work("set.lamp", in: "reel1").day.kept)
+        #expect(footage.jobs == [.lighting] && footage.angles.isEmpty)
+        let story = try #require(Story.all.first { $0.scenes.first?.id == "reel1" }), film = FilmProject(story: story) { try? bench.content.manifest($0) }
+        let work = try bench.call(footage.take.work(from: film.scenes[0])).assemble(footage, into: film.scenes[0], isForFilm: true)
+        #expect(work.isLitByPlayer && work.state.lights.contains { $0.id == "key.player" && $0.isOn })
+        #expect(!work.shots.isEmpty && !work.cuts.isEmpty)
     }
 
     @Test("Whatever happens on the set can be heard", arguments: FloorWorld.Noise.allCases)

@@ -173,7 +173,7 @@ public struct FloorWorld: Sendable {
         case look(yaw: Float, pitch: Float)
     }
 
-    public enum Noise: String, CaseIterable, Hashable, Sendable { case bell, bells, breaker, clap, radio, tape, lift, put, powder, shutter, thunder, plane, rustle, fridge, hammer, trolley, creak }
+    public enum Noise: String, CaseIterable, Hashable, Sendable { case bell, bells, breaker, clap, radio, tape, lift, put, powder, shutter, thunder, plane, rustle, fridge, hammer, trolley, creak, crash }
 
     /// One thing after another, across everybody: how a set gets ready to roll.
     public enum Step: Sendable {

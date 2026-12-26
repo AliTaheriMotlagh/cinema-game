@@ -278,6 +278,7 @@ public struct SetDay: Sendable {
         case "set.boom": { BoomGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.frame": { FrameGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.slate": { SlateGame($0.film, story: $0.story, cast: $0.cast) }
+        case "set.lamp": { LampGame($0.film, story: $0.story, cast: $0.cast, isSunny: $0.world.manifest.isExterior && (7 ... 17).contains($0.film.script.hour)) }
         case "set.direct": { DirectGame($0.film, story: $0.story, cast: $0.cast) }
         default: nil
         }

@@ -30,7 +30,7 @@ extension GearRoom {
         guard let (item, model) = Self.shelf[lamp.fixture] else { return nil }
         let known = equipment(item, model)
         guard let tilt = known.actions.first(where: { $0.id == "tilt" }) else { return nil }
-        let level = simd_quatf(angle: lamp.yaw, axis: SIMD3(0, 1, 0)), turn = level * simd_quatf(angle: lamp.pitch, axis: SIMD3(1, 0, 0))
+        let turn = lamp.orientation, upright = simd_quatf(angle: lamp.yaw, axis: SIMD3(0, 1, 0)), level = lamp.lean.map { $0 * upright } ?? upright
         // The light comes from the glass, and the yoke holds the lamp further back.
         let glass = known.parts.first { ["front", "diffuser", "glass"].contains($0.part.id) }?.part, front = max(0, -(glass?.low.z ?? 0)), wide = item == "softbox" ? max(0.5, Float(lamp.kind.width) / 0.9) : 1
         let pivot = lamp.position + turn.act(SIMD3(0, 0, front)), back = simd_float4x4(translation: -tilt.at)
@@ -46,7 +46,7 @@ extension GearRoom {
             default: moving.contains(part) ? head : nil
             }
         }
-        return (gear, pivot - SIMD3(0, drop, 0))
+        return (gear, pivot - level.act(SIMD3(0, drop, 0)))
     }
 
     /// The camera, and what carries it.

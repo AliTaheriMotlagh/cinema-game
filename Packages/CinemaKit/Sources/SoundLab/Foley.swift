@@ -137,6 +137,24 @@ public enum Foley {
         return Room.hall.apply(Audio(mono: sum(parts).map { $0 * 0.6 }), tail: 1)
     }
 
+    /// A lamp on its stand hits the floor: the pole, the housing, and then all the glass.
+    public static func crash(seed: UInt64 = 1) -> Audio {
+        var dice = Dice(seed &+ 71)
+        var parts: [(sound: [Float], at: Double)] = [
+            (ring(0.5, [(96, 0.07, 0.9), (173, 0.05, 0.5)]), 0),
+            (ring(1.1, [(412, 0.24, 0.34), (1130, 0.2, 0.2), (2270, 0.13, 0.12)]), 0.004),
+            (burst(0.12, attack: 0.0005, decay: 0.03, seed: seed, filter: .bandPass(1400, q: 0.5), gain: 0.9), 0),
+            (burst(0.5, attack: 0.001, decay: 0.12, seed: seed &+ 1, filter: .highPass(3600), gain: 0.5), 0.03),
+            (ring(0.6, [(388, 0.12, 0.2), (960, 0.09, 0.12)]), 0.31),
+        ]
+        for i in 0 ..< 14 {
+            // Splinters jump, and each of them has a note of its own.
+            let at = 0.06 + Double(i) * 0.045 + Double(dice.pick(0 ... 0.04)), note = Double(dice.pick(3200 ... 7800)), force = 0.2 * exp(-Double(i) * 0.16)
+            parts.append((ring(0.12, [(note, 0.022, force), (note * 1.47, 0.014, force * 0.5)]), at))
+        }
+        return Room.hall.apply(Audio(mono: sum(parts).map { $0 * 0.55 }), tail: 1.4)
+    }
+
     /// An editor's cut: a soft mechanical tick.
     public static func cut() -> Audio {
         Audio(mono: sum([(ring(0.07, [(1900, 0.006, 0.3), (3100, 0.004, 0.2)]), 0), (burst(0.03, attack: 0.0004, decay: 0.004, seed: 5, filter: .highPass(2500), gain: 0.35), 0.028)]))

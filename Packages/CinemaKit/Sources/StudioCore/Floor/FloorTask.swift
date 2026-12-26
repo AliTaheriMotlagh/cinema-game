@@ -19,7 +19,7 @@ public struct FloorTask: Identifiable, Hashable, Sendable {
     /// What whoever does it is called on the call sheet.
     public var job: String { CrewMember.all.first { $0.role == role }?.job ?? Role.named(role).title }
     /// It needs a hand for the feet and one for the eyes at the same time, which the remote of a television has not got.
-    public var needsBothHands: Bool { ["set.boom", "set.frame", "set.direct"].contains(id) }
+    public var needsBothHands: Bool { ["set.boom", "set.frame", "set.lamp", "set.direct"].contains(id) }
 
     /// What can be played.
     public static let ready: [FloorTask] = all.filter { SetDay.isReady($0.id) }
@@ -40,6 +40,10 @@ public struct FloorTask: Identifiable, Hashable, Sendable {
         "set.slate": [
             "Scene, shot, take. Write it before anybody asks for it.", "Wait for \"Rolling\". Say it aloud, and clap once.", "Clap softly beside a face, and properly in a wide shot.",
             "Out by the shortest way, and then stand like a lamp post.", "At the end of a take the board is held upside down.",
+        ],
+        "set.lamp": [
+            "Ask what the light is for. Then from where, and only then with which lamp.", "Off and cold you carry it, with both hands on the stand.", "Go round the face, and never through the picture.",
+            "First the height, then the beam, and the dimmer in the end.", "Read the meter at the face. And no stand without a sandbag.",
         ],
         "set.direct": [
             "Tell people what they want. Nobody can play a feeling.", "First a wide one, so that everybody knows where they are. Then a face for each of them.", "Stay on one side of the line between the two.",

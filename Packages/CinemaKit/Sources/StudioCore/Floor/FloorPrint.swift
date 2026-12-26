@@ -15,6 +15,8 @@ public struct FloorPrint: Sendable {
 
     public var take: ActedTake
     var eyes: Eyes
+    /// The lamps that burned, when somebody set one of them by hand.
+    var lamps: [FilmLight]?
 
     /// The places of the camera that somebody chose, as an editor calls them.
     public var angles: [AutoCrew.Angle] {
@@ -27,10 +29,11 @@ public struct FloorPrint: Sendable {
 
     /// The jobs of a film that were done with it.
     public var jobs: Set<FilmProject.Job> {
-        switch eyes {
-        case .crew: []
-        case .setups: [.direction, .camera]
-        case .shoulder: [.camera]
+        let light: Set<FilmProject.Job> = lamps == nil ? [] : [.lighting]
+        return switch eyes {
+        case .crew: light
+        case .setups: light.union([.direction, .camera])
+        case .shoulder: light.union([.camera])
         }
     }
 }
@@ -94,6 +97,7 @@ public extension CrewCall {
     /// angles that one picture from beginning to end leaves out.
     func assemble(_ print: FloorPrint, into work: SceneWork, isForFilm: Bool = false) -> SceneWork {
         var out = print.take.work(from: work)
+        if let lamps = print.lamps { (out.state.lights, out.isLitByPlayer) = (lamps, true) }
         guard let play = out.performance else { return out }
         let step = 0.1, count = Int((play.duration / step).rounded(.up)) + 1, state = out.state
         let all = (0 ... count).map { people(state, play, at: Double($0) * step) }

@@ -112,6 +112,8 @@ public struct FilmLight: Codable, Hashable, Identifiable, Sendable {
     /// Honeycomb that keeps soft light from spilling sideways.
     public var hasGrid: Bool
     public var isOn: Bool
+    /// Where the stand meets the floor when it no longer stands upright. Nil means straight below.
+    public var foot: SIMD3<Float>?
 
     public init(
         id: String, name: String, fixture: String, position: SIMD3<Float>, target: SIMD3<Float>,
@@ -139,10 +141,21 @@ public struct FilmLight: Codable, Hashable, Identifiable, Sendable {
 
     public var kind: Fixture { .named(fixture) }
 
-    public var direction: SIMD3<Float> { SIMD3(-sin(yaw) * cos(pitch), sin(pitch), -cos(yaw) * cos(pitch)) }
+    /// How far a stand that falls has taken the lamp with it.
+    public var lean: simd_quatf? {
+        guard let foot else { return nil }
+        let way = position - foot, long = simd_length(way)
+        return long > 1e-3 ? simd_quatf(from: SIMD3(0, 1, 0), to: way / long) : nil
+    }
+
+    public var direction: SIMD3<Float> {
+        let upright = SIMD3(-sin(yaw) * cos(pitch), sin(pitch), -cos(yaw) * cos(pitch))
+        return lean.map { $0.act(upright) } ?? upright
+    }
 
     public var orientation: simd_quatf {
-        simd_quatf(angle: yaw, axis: SIMD3(0, 1, 0)) * simd_quatf(angle: pitch, axis: SIMD3(1, 0, 0))
+        let upright = simd_quatf(angle: yaw, axis: SIMD3(0, 1, 0)) * simd_quatf(angle: pitch, axis: SIMD3(1, 0, 0))
+        return lean.map { $0 * upright } ?? upright
     }
 
     public mutating func aim(at target: SIMD3<Float>) {

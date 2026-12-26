@@ -752,7 +752,7 @@ public final class StageRenderer {
             gearTransforms = transforms
             // What somebody carries past the eye goes the same way as they do. Boards as large as a wall stay.
             if frame.isAtWork, let eye = frame.viewer?.position {
-                for i in first ..< list.count where simd_distance(list[i].low, list[i].high) < 1.7 { list[i].missing = Drawable.missing(at: simd_distance(eye, simd_clamp(eye, list[i].low, list[i].high)), whole: 0.4) }
+                for i in first ..< list.count where simd_distance(list[i].low, list[i].high) < 1.7 { list[i].missing = Drawable.missing(at: simd_distance(eye, simd_clamp(eye, list[i].low, list[i].high)), whole: 0.62) }
             }
         }
         brightestFace = frame.viewer == nil ? .infinity : 2.6 / max(adaptation, 1e-6)
@@ -771,9 +771,15 @@ public final class StageRenderer {
                 ))
             }
         }
-        func stand(under position: SIMD3<Float>, id: String, owner: String) {
+        func stand(under position: SIMD3<Float>, id: String, owner: String, from base: SIMD3<Float>? = nil) {
             // The take never shows stands: grips hide them. Lamps and boards themselves can still end up in shot.
-            guard frame.viewer != nil, position.y > 0.45 else { return }
+            guard frame.viewer != nil, position.y > 0.45 || base != nil else { return }
+            if let base {
+                // It falls, or it has fallen.
+                let way = position - base, long = max(simd_length(way), 0.1)
+                add(gear.lightStand(height: long), simd_float4x4(position: base, rotation: simd_quatf(from: SIMD3(0, 1, 0), to: way / long)), id: "\(id)-stand", radius: max(long, 0.6), owner: owner)
+                return
+            }
             let foot = SIMD3(position.x, floor(under: position), position.z), height = position.y - foot.y
             if frame.isAtWork, simd_distance(SIMD2(foot.x, foot.z), SIMD2(frame.camera.position.x, frame.camera.position.z)) < frame.clearance { return }
             add(frame.isAtWork ? gear.lightStand(height: height) : gear.stand(height: height - 0.05), simd_float4x4(translation: foot), id: "\(id)-stand", radius: max(height, 0.6), owner: owner)
@@ -798,18 +804,18 @@ public final class StageRenderer {
         let shown = list.count
         defer { for i in shown ..< list.count { list[i].isPaintedOut = true } }
         for lamp in frame.state.lights {
-            let rotation = simd_quatf(angle: lamp.yaw, axis: SIMD3(0, 1, 0)) * simd_quatf(angle: lamp.pitch, axis: SIMD3(1, 0, 0))
+            let rotation = lamp.orientation
             let area = lamp.faceSize.x * lamp.faceSize.y * (lamp.kind.shape == .lantern ? .pi / 4 : 1)
             let glow = SIMD4(SIMD3<Float>(lamp.colour), Float(lamp.candela / area))
             let size = Float(max(lamp.kind.width, lamp.kind.height, lamp.diffusion.frameSize))
             if frame.isAtWork, let (head, foot) = gear.head(of: lamp, glow: glow) {
                 gather(head, of: frame, moved: &transforms, into: &list)
                 if lamp.kind.shape == .spot, lamp.diffusion != .none { add(gear.diffusion(lamp), simd_float4x4(position: lamp.position, rotation: rotation), id: "\(lamp.id)-frame", radius: size + 0.3, owner: lamp.id, glow: glow) }
-                stand(under: foot, id: lamp.id, owner: lamp.id)
+                stand(under: foot, id: lamp.id, owner: lamp.id, from: lamp.foot)
                 continue
             }
             add(gear.head(lamp), simd_float4x4(position: lamp.position, rotation: rotation), id: lamp.id, radius: size * 0.75 + 0.6, owner: lamp.id, glow: glow)
-            if lamp.kind.shape != .lantern, !lamp.id.hasPrefix("hand.") { stand(under: lamp.position - lamp.direction * 0.12, id: lamp.id, owner: lamp.id) }
+            if lamp.kind.shape != .lantern, !lamp.id.hasPrefix("hand.") { stand(under: lamp.position - lamp.direction * 0.12, id: lamp.id, owner: lamp.id, from: lamp.foot) }
         }
         for piece in frame.state.grip {
             add(gear.board(piece), simd_float4x4(position: piece.position, rotation: piece.orientation), id: piece.id,

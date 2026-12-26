@@ -84,8 +84,8 @@ public struct SceneRun: Sendable {
     }
 
     /// The lamps for the scene come on one after another.
-    mutating func lightScene(_ world: inout FloorWorld, after seconds: Double = 1.6) {
-        unlit = film.state.lights.filter { lamp in !world.lamps.contains { $0.id == lamp.id && $0.isOn } }
+    mutating func lightScene(_ world: inout FloorWorld, after seconds: Double = 1.6, but dark: Set<String> = []) {
+        unlit = film.state.lights.filter { lamp in !dark.contains(lamp.id) && !world.lamps.contains { $0.id == lamp.id && $0.isOn } }
         spark = world.time + seconds
         guard !unlit.isEmpty, let mark = script.mark(script.marks.keys.min() ?? "a", in: world.manifest) else { return }
         world.floor.command("viktor", [.look(.point(mark.position + SIMD3(0, 1.4, 0))), .gesture("gestic_presentation_left_01", 3)])
@@ -320,6 +320,14 @@ public struct SceneRun: Sendable {
         world.floor.now(FloorWorld.player, [.say("Cut!".said)])
         cut(&world)
         world.perform([.wait(0.5), .bell(isLong: false), .red(false), .work(true)])
+    }
+
+    /// Something has gone wrong in the middle of a take, and nobody waits for the last word of the scene.
+    mutating func breakOff(_ world: inout FloorWorld, _ steps: [FloorWorld.Step]) {
+        guard moment == .playing else { return }
+        moment = .cutting
+        cut(&world)
+        world.perform(steps + [.bell(isLong: false), .red(false), .work(true)])
     }
 
     /// Leo's arms get tired, or he thinks of something else, and the microphone comes down into the picture.

@@ -21,6 +21,8 @@ struct FloorDesk: View {
                 LineStrip(host: host, line: line).transition(.move(edge: .bottom).combined(with: .opacity))
             } else if host.hasLens {
                 if let wheel = host.wheel { LensRing(host: host, wheel: wheel).transition(.move(edge: .bottom).combined(with: .opacity)) }
+            } else if host.hasTools {
+                ToolBelt(host: host).transition(.move(edge: .bottom).combined(with: .opacity))
             } else if !host.choices.isEmpty {
                 Answers(host: host).transition(.move(edge: .bottom).combined(with: .opacity))
             }
@@ -109,7 +111,7 @@ struct KeyCap: View {
 
     var body: some View {
         if host.hands.hasNames {
-            let names = host.hands.isOnPad ? ["X", "Y", "B", "↓"] : [1, 2, 3, 4].map { numeral($0) }
+            let names = host.hands.isOnPad ? ["X", "Y", "B", "↓", "L"] : [1, 2, 3, 4, 5].map { numeral($0) }
             if names.indices.contains(i) {
                 Text(names[i]).font(.gear(14)).foregroundStyle(Theme.black).frame(width: px(20), height: px(20)).background(.white.opacity(0.9), in: .rect(cornerRadius: px(4))).accessibilityHidden(true)
             }
@@ -142,6 +144,77 @@ private struct Answers: View {
             }
         }
         .reads()
+    }
+}
+
+/// The parts of a lamp that a hand can turn: which of them, and the wheel for it.
+private struct ToolBelt: View {
+    var host: FloorHost
+
+    private static func symbol(_ id: String) -> String {
+        switch id {
+        case "tool.high": "arrow.up.and.down"
+        case "tool.dim": "sun.max.fill"
+        case "tool.beam": "flashlight.on.fill"
+        case "tool.bag": "scalemass.fill"
+        default: "arrow.up.and.down.and.arrow.left.and.right"
+        }
+    }
+
+    var body: some View {
+        VStack(spacing: px(8)) {
+            HStack(alignment: .top, spacing: px(6)) {
+                ForEach(Array(host.choices.enumerated()), id: \.element.id) { i, choice in
+                    VStack(spacing: px(3)) {
+                        MonitorButton(symbol: Self.symbol(choice.id), label: choice.title, isOn: choice.isOn) { host.choose(i) }.accessibilityIdentifier("answer.\(choice.id)")
+                        Text(choice.title.said).font(.label(11)).foregroundStyle(choice.isOn ? .white : Theme.dim).multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.8).accessibilityHidden(true)
+                        KeyCap(i: i, host: host)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+            }
+            if let wheel = host.wheel { HandWheel(host: host, wheel: wheel) }
+        }
+        .padding(.horizontal, px(10)).padding(.vertical, px(9)).background(.black.opacity(0.6), in: .rect(cornerRadius: px(10))).overlay(RoundedRectangle(cornerRadius: px(10)).stroke(Theme.line)).reads()
+    }
+}
+
+/// A knurled wheel that lies under the thumb. It has no marks, and what it does is read beside it.
+private struct HandWheel: View {
+    var host: FloorHost
+    var wheel: FloorWheel
+    @State private var began: Double?
+    @State private var width: CGFloat = 300
+
+    var body: some View {
+        HStack(spacing: px(10)) {
+            Canvas { [value = wheel.value] context, size in
+                let gap = px(9), all = Path(roundedRect: CGRect(origin: .zero, size: size), cornerRadius: px(7))
+                context.fill(all, with: .linearGradient(Gradient(colors: [.black, Color(white: 0.32), .black]), startPoint: .zero, endPoint: CGPoint(x: size.width, y: 0)))
+                context.clip(to: all)
+                // The ribs go with the thumb, and stand closer where the wheel turns away.
+                let count = Int(size.width / gap) + 2, shift = (value * Double(size.width)).truncatingRemainder(dividingBy: Double(gap))
+                for i in 0 ..< count {
+                    let x = CGFloat(i - 1) * gap + CGFloat(shift), off = abs(x / size.width - 0.5) * 2
+                    context.fill(Path(CGRect(x: x, y: 0, width: px(2.5), height: size.height)), with: .color(.white.opacity(0.42 * max(0, 1 - Double(off * off)))))
+                }
+                let end = CGRect(x: 0, y: size.height - px(3), width: size.width * value, height: px(3))
+                context.fill(Path(end), with: .color(Theme.lamp))
+            }
+            .frame(height: px(40)).onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+            .contentShape(.rect)
+            #if !os(tvOS)
+            .gesture(DragGesture(minimumDistance: 1).onChanged { drag in
+                let from = began ?? wheel.value
+                began = from
+                host.turn(to: min(1, max(0, from + Double(drag.translation.width / max(width, 1)))))
+            }.onEnded { _ in began = nil })
+            #endif
+            .keepsItsSides()
+            Text(wheel.text).font(.gear(15)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.7).frame(width: px(58), alignment: .trailing)
+        }
+        .accessibilityElement().accessibilityLabel(wheel.label.said).accessibilityValue(wheel.text).accessibilityIdentifier("wheel")
+        .accessibilityAdjustableAction { way in host.turn(to: min(1, max(0, wheel.value + (way == .increment ? 0.05 : -0.05)))) }
     }
 }
 

@@ -127,7 +127,7 @@ struct FloorScreen: View {
                 if host.hasLens, let i = host.choices.firstIndex(where: { $0.id == "done" }) {
                     RoundAction(symbol: "checkmark", text: host.choices[i].title.said, isMain: false) { host.choose(i) }.accessibilityIdentifier("answer.done")
                 }
-                if let prompt = host.prompt, host.choices.isEmpty || host.hasLens {
+                if let prompt = host.prompt, host.choices.isEmpty || host.hasLens || host.hasTools {
                     RoundAction(symbol: Self.symbol(for: prompt), text: "\(prompt.verb.said) \(prompt.name.said)", isMain: true, key: host.hands.isOnPad ? "A" : host.hands.hasNames ? "E" : nil) { host.act(.use); Haptics.click() }.transition(.scale.combined(with: .opacity)).accessibilityIdentifier("use")
                 }
             }
@@ -153,6 +153,7 @@ struct FloorScreen: View {
         case "up": "arrow.up.square.fill"
         case "clap": "hands.clap.fill"
         case "pole": "mic.fill"
+        case "lamp": prompt.id == "lamp.done" ? "checkmark" : prompt.id == "lamp.put" ? "arrow.down.to.line" : "hand.raised.fill"
         default: "hand.raised.fill"
         }
     }

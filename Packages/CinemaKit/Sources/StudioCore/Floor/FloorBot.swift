@@ -67,7 +67,7 @@ public struct FloorBot: Sendable {
         guard world.time - since >= 0.35 + Double(lazy) * 1.6, world.time >= due else { return out }
         waited = nil
         due = world.time + 0.5
-        if case let .choose(i) = act, world.choices.indices.contains(i), ["want", "turn", "note", "see"].contains(world.choices[i].id.prefix { $0 != "." }) {
+        if case let .choose(i) = act, world.choices.indices.contains(i), ["want", "turn", "note", "see", "way", "lamp"].contains(world.choices[i].id.prefix { $0 != "." }) {
             questions += 1
             // Half of what a careless one says is wrong.
             if lazy > 0.5, questions.isMultiple(of: 2) { out.acts = [.choose((i + 1) % world.choices.count)]; return out }

@@ -25,6 +25,7 @@ public extension FloorWorld.Noise {
         case .hammer: Foley.hammer(seed: seed)
         case .trolley: Foley.track()
         case .creak: kit.effect(.creak)
+        case .crash: Foley.crash()
         }
     }
 }

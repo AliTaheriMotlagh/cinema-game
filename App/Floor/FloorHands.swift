@@ -85,7 +85,7 @@ final class FloorHands {
             if step != .zero || look != .zero { kind = .keys }
             isFast = isFast || isHeld(.leftShift) || isHeld(.rightShift)
             press("e", isHeld(.keyE) || isHeld(.returnOrEnter) || isHeld(.spacebar), .use, up: .release)
-            for (i, codes) in [[GCKeyCode.one, .keypad1], [.two, .keypad2], [.three, .keypad3], [.four, .keypad4]].enumerated() { press("\(i)", codes.contains(where: isHeld), .choose(i)) }
+            for (i, codes) in [[GCKeyCode.one, .keypad1], [.two, .keypad2], [.three, .keypad3], [.four, .keypad4], [.five, .keypad5]].enumerated() { press("\(i)", codes.contains(where: isHeld), .choose(i)) }
             press("g", isHeld(.keyG), .gestures)
             press("v", isHeld(.keyV), .finder)
             press("f", isHeld(.keyF), .follow)
@@ -105,6 +105,7 @@ final class FloorHands {
             press("A", pad.buttonA.isPressed, .use, up: .release)
             for (i, button) in [pad.buttonX, pad.buttonY, pad.buttonB].enumerated() where hasChoices { press("c\(i)", button.isPressed, .choose(i)) }
             for (i, button) in [pad.dpad.left, pad.dpad.up, pad.dpad.right, pad.dpad.down].enumerated() { press("d\(i)", button.isPressed, .choose(i)) }
+            if hasChoices { press("c4", pad.leftTrigger.isPressed, .choose(4)) }
             if !hasChoices {
                 press("Y", pad.buttonY.isPressed, .gestures)
                 press("X", pad.buttonX.isPressed, .finder)

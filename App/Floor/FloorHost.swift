@@ -54,6 +54,8 @@ final class FloorHost {
     private(set) var isInFinder = false
     /// The player holds a finder of their own and looks for a place for the camera.
     private(set) var hasLens = false
+    /// What is on offer are the parts of something that the hands hold, and not answers.
+    private(set) var hasTools = false
     /// The button of the finder does something right now.
     private(set) var canLook = false
     private(set) var wheel: FloorWheel?
@@ -388,6 +390,7 @@ final class FloorHost {
         set(\.isRolling, world.isRolling)
         set(\.isInFinder, world.isInFinder)
         set(\.hasLens, world.isInFinder && world.finder != nil)
+        set(\.hasTools, world.choices.first?.id.hasPrefix("tool.") == true)
         set(\.canLook, day?.canLook ?? false)
         set(\.wheel, world.wheel)
         set(\.needles, world.gauges.map { Needle(id: $0.id, label: $0.label.said) })
@@ -545,8 +548,8 @@ final class FloorHost {
             sound.play(kit.footstep(world.surface(at: place), seed: steps), at: place, gain: isPlayer ? (isRunning ? 0.34 : 0.2) : 0.16)
         case let .speech(person, text, emotion, _): utter(person, text, emotion)
         case let .noise(noise, place):
-            sound.play(noise.audio(kit, seed: steps), at: place ?? world.over(world.place, 1.2), gain: noise == .bell || noise == .bells ? 1 : 0.7)
-            if noise == .clap { Haptics.thump() }
+            sound.play(noise.audio(kit, seed: steps), at: place ?? world.over(world.place, 1.2), gain: [.bell, .bells, .crash].contains(noise) ? 1 : 0.7)
+            if noise == .clap || noise == .crash { Haptics.thump() }
         case .blink:
             withAnimation(.easeIn(duration: 0.18)) { isBlinking = true }
             Task {

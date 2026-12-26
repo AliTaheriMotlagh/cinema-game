@@ -31,6 +31,8 @@ enum Days {
             last = Date()
             let hands = bot.play(day, eye: SIMD2(eye.yaw, eye.pitch), dt: dt)
             for act in hands.acts {
+                // --undo ID: what is switched on is switched off again before the next press, as by somebody who forgets it.
+                if case .use = act, let id = option("undo"), let i = day.world.choices.firstIndex(where: { $0.id == id && $0.isOn }) { day.act(.choose(i)) }
                 note("[\(act)] \(day.prompt?.id ?? "") \(day.world.choices.map(\.id))".replacingOccurrences(of: "StudioCore.", with: ""))
                 day.act(act)
             }
