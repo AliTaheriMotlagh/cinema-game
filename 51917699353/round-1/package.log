@@ -1,0 +1,21 @@
+Building for production...
+[0/24] Write sources
+[2/24] /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/arm64-apple-macosx/release/CinemaKitPackageTests.derived/runner.swift
+[3/24] Write sources
+[15/24] Copying fa.json
+[15/24] Copying Shaders
+[17/24] Write sources
+[18/24] Write swift-version-7974D3F7F03D5E95.txt
+[19/25] Compiling StageShared shared.c
+[21/25] Compiling Wording Language.swift
+[22/27] Compiling FilmScience ColorScience.swift
+[23/29] Compiling WordingTests CompletenessTests.swift
+[24/30] Compiling FilmScienceTests FilmScienceTests.swift
+[25/30] Compiling SoundLab Audio.swift
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/SoundLab/Speech/Ear.swift:179:41: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+177 |     }
+178 | 
+179 |     private static let waves: [Float] = (1 ... kinds).flatMap { k in (0 ..< bands).map { Float(cos(.pi * Double(k) * (Double($0) + 0.5) / Double(bands)) * (2 / Double(bands)).squareRoot()) } }
+    |                                         `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+180 | 
+181 |     // MARK: Melody

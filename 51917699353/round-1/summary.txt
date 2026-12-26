@@ -19,3 +19,6 @@ error: The file “StudioCore.abi.json” couldn’t be opened because there is 
 error: The file “StudioCore.swiftdoc” couldn’t be opened because there is no such file. (in target 'StudioCore' from project 'CinemaKit')
 error: The file “StudioCore.swiftmodule” couldn’t be opened because there is no such file. (in target 'StudioCore' from project 'CinemaKit')
 error: The file “StudioCore.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'StudioCore' from project 'CinemaKit')
+FAIL package (36 s)
+Packages/CinemaKit/Sources/SoundLab/Speech/Ear.swift:179:41: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |                                         `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
