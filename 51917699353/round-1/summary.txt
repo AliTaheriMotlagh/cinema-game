@@ -22,3 +22,4 @@ error: The file “StudioCore.swiftsourceinfo” couldn’t be opened because th
 FAIL package (36 s)
 Packages/CinemaKit/Sources/SoundLab/Speech/Ear.swift:179:41: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
     |                                         `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+try-testBothLanguages on iPhone 17e, iOS-26-5
