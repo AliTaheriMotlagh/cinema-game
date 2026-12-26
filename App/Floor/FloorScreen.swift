@@ -19,7 +19,7 @@ struct FloorScreen: View {
                 FloorMarks(host: host).ignoresSafeArea().opacity(host.request == .screening ? 0 : 1)
                 if host.request == .screening { FloorDailies(host: host) } else { floor }
             } else {
-                CallSheet(host: host, walkIn: walkIn).transition(.opacity)
+                CallSheet(host: host, walkIn: walkIn).reads().transition(.opacity)
             }
             Color.black.opacity(host.isBlinking ? 1 : 0).ignoresSafeArea().allowsHitTesting(false)
         }

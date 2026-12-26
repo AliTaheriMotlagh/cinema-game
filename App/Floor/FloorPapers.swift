@@ -58,7 +58,10 @@ struct CallSheet: View {
             Text(shown.heading.said).font(.script(17, bold: true))
             Text(shown.action.said).font(.script(15)).lineSpacing(2).fixedSize(horizontal: false, vertical: true)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: px(190)), spacing: px(18), alignment: .leading)], alignment: .leading, spacing: px(5)) {
-                ForEach(shown.marks.keys.sorted(), id: \.self) { part in row(host.story.character(part).said, host.story.parts[part]?.said ?? "") }
+                ForEach(shown.marks.keys.sorted(), id: \.self) { part in
+                    let name = host.story.character(part).said
+                    row(name, Self.rest(host.story.parts[part]?.said ?? "", after: name))
+                }
             }
             if isWide, !room.isShallow {
                 Rectangle().fill(Theme.ink.opacity(0.2)).frame(height: 1)
@@ -69,6 +72,9 @@ struct CallSheet: View {
             Text(say("Your call: now. Nora meets you at the door.")).font(.script(14, bold: true)).padding(.top, px(2))
         }
     }
+
+    /// What a list of characters says behind the name, because the name stands there already.
+    private static func rest(_ note: String, after name: String) -> String { note.hasPrefix(name) ? String(note.dropFirst(name.count).drop { !$0.isLetter && !$0.isNumber }) : note }
 
     private func row(_ name: String, _ job: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: px(6)) {
@@ -116,7 +122,7 @@ private struct JobRow: View {
                 Spacer(minLength: px(6))
                 if let stars { Stars(count: stars) }
             }
-            .foregroundStyle(isOn ? Theme.black : .white).padding(.horizontal, px(9)).frame(maxWidth: .infinity, minHeight: px(56)).background(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(Theme.key), in: .rect(cornerRadius: px(7)))
+            .foregroundStyle(isOn ? Theme.black : .white).padding(.horizontal, px(9)).padding(.vertical, px(7)).frame(maxWidth: .infinity, minHeight: px(56)).background(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(Theme.key), in: .rect(cornerRadius: px(7)))
             .overlay(RoundedRectangle(cornerRadius: px(7)).stroke(isOn ? .clear : Theme.line)).contentShape(.rect)
         }
         .buttonStyle(Press()).accessibilityElement(children: .combine).accessibilityAddTraits(isOn ? [.isButton, .isSelected] : .isButton)
