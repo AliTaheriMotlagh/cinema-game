@@ -37,6 +37,18 @@ private func tone(_ frequency: Double, gain: Float, seconds: Double = 3) -> Audi
         #expect(sound.left.allSatisfy { $0.isFinite })
     }
 
+    @Test("A hammer behind the wall and the bars at the end of a job are audible and do not clip")
+    func setSounds() {
+        let kit = SoundKit()
+        for sound in [Foley.hammer(seed: 1), Foley.hammer(seed: 2), kit.close(isGood: true), kit.close(isGood: false)] {
+            #expect(sound.peak > 0.05 && sound.peak <= 1, "\(sound.peak)")
+        }
+        // The desk brings every piece of music to the same loudness, so it is the notes that tell them apart.
+        let good = kit.close(isGood: true), poor = kit.close(isGood: false)
+        let gap = abs(Loudness.integrated(good) - Loudness.integrated(poor))
+        #expect(good != poor && gap < 6, "\(gap)")
+    }
+
     @Test("No two steps are the same, and the same step always is", arguments: Foley.Surface.allCases)
     func steps(surface: Foley.Surface) {
         #expect(Foley.footstep(surface, seed: 1) == Foley.footstep(surface, seed: 1))

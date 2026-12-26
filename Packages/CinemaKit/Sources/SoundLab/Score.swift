@@ -293,3 +293,20 @@ public extension Score {
         return notes
     }()
 }
+
+// MARK: The end of a job
+
+public extension Score {
+    /// Two bars when a job on the set is over: the tune of the game comes home, or it stays in the air for the next take.
+    static func close(isGood: Bool) -> [Note] {
+        func note(_ voice: Note.Voice, _ time: Double, _ length: Double, _ pitch: Int, _ strength: Float) -> Note { Note(voice: voice, time: time, length: length, pitch: pitch, strength: strength) }
+        guard isGood else {
+            return [note(.piano, 0.05, 1.4, 57, 0.32), note(.piano, 0.55, 1.4, 61, 0.28), note(.piano, 1.05, 2.4, 64, 0.26), note(.strings, 0.9, 2.4, 45, 0.18), note(.strings, 0.9, 2.4, 57, 0.16)]
+        }
+        // D major, where the waltz never got to.
+        var notes = [note(.bass, 0.95, 3, 38, 0.36), note(.horn, 0.95, 2.8, 50, 0.24), note(.line, 0.95, 3, 78, 0.34), note(.piano, 0.05, 0.6, 69, 0.44), note(.piano, 0.35, 0.6, 73, 0.44), note(.piano, 0.65, 0.6, 76, 0.46), note(.piano, 0.95, 3, 78, 0.5)]
+        for pitch in [50, 57, 62, 66] { notes.append(note(.strings, 0.95, 3, pitch, 0.28)) }
+        for (i, pitch) in [62, 66, 69, 74, 78, 81].enumerated() { notes.append(note(.harp, 0.95 + Double(i) * 0.09, 1.8, pitch, 0.24)) }
+        return notes
+    }
+}

@@ -1,0 +1,145 @@
+import FilmScience
+import Foundation
+import simd
+import StageModel
+
+/// What a camera has in its picture.
+struct FilmFrame: Sendable {
+    let camera: CameraState
+    let view: CameraGeometry
+
+    init(_ camera: CameraState) { (self.camera, view) = (camera, CameraGeometry(camera)) }
+}
+
+/// What the film camera sees besides the scene: whoever of the crew stands in its way, and where they go instead.
+extension FloorWorld {
+    /// Whether a camera sees any of somebody who stands there.
+    func sees(_ place: SIMD2<Float>, _ frame: FilmFrame, margin: Double = 0) -> Bool {
+        let lens = frame.camera.position, gap = SIMD2(place.x - lens.x, place.y - lens.z), far = simd_length(gap)
+        guard far > 0.05 else { return false }
+        // Where the fourth wall belongs, the film has a wall. Nobody behind it is in the picture.
+        if let hall = manifest.hall, place.y > hall.roomHigh.z, looksOut(frame.camera) { return false }
+        let across = SIMD2(-gap.y, gap.x) / far * 0.24, range = -margin ... 1 + margin
+        for side in [Float(0), 1, -1] {
+            for height in [Float(0.35), 1, 1.5, 1.72] {
+                guard let seen = frame.view.project(over(place + across * side, height)) else { continue }
+                if range.contains(seen.frame.x), range.contains(seen.frame.y) { return true }
+            }
+        }
+        return false
+    }
+
+    /// The picture as it is, and before the first word every picture that this shot will be.
+    func frames(isWholeShot: Bool) -> [FilmFrame] { [FilmFrame(camera)] + (isWholeShot ? shot : []) }
+
+    /// Whoever of the crew is in the picture right now.
+    public var intruders: [String] {
+        let frame = FilmFrame(camera)
+        return floor.people.filter { !inScene.contains($0.id) && sees($0.place, frame) }.map(\.id)
+    }
+
+    /// The nearest place outside the picture where somebody has room to stand and does not stand on anybody's toes.
+    func wayOut(from here: SIMD2<Float>, _ frames: [FilmFrame], taken: [SIMD2<Float>] = []) -> SIMD2<Float>? {
+        var found: [(place: SIMD2<Float>, cost: Float)] = []
+        // In a narrow street the way out may lead past the camera, so it can be long.
+        for reach in (1 ... 14).map({ Float($0) * 0.45 }) + (7 ... 16).map({ Float($0) }) {
+            if reach > 6.5, !found.isEmpty { break }
+            for step in 0 ..< 20 {
+                let angle = Float(step) / 20 * 2 * .pi, place = here + SIMD2(sin(angle), cos(angle)) * reach
+                guard floor.ground.isFree(place, radius: 0.3), !frames.contains(where: { sees(place, $0, margin: 0.1) }), !taken.contains(where: { simd_distance($0, place) < 0.6 }) else { continue }
+                // Not where the scene is played either, even if this picture does not show it.
+                let crowd = inScene.compactMap { floor[$0].map { simd_distance($0.place, place) } }.min() ?? 9
+                let beside = simd_distance(place, SIMD2(camera.position.x, camera.position.z))
+                found.append((place, reach + max(0, 1.6 - crowd) * 3 + max(0, 1 - beside) * 4))
+            }
+        }
+        return found.sorted { $0.cost < $1.cost }.prefix(12).first { reaches($0.place, from: here) }?.place
+    }
+
+    /// Whoever of the crew is in the picture goes out of it by the shortest way. It is what people on a set do, and nobody has to say it.
+    mutating func clearFrame(but busy: Set<String>, isWholeShot: Bool) {
+        guard time >= cleared else { return }
+        cleared = time + 0.6
+        let frames = frames(isWholeShot: isWholeShot), scene = inScene.compactMap { floor[$0]?.place }
+        let middle = scene.isEmpty ? place : scene.reduce(.zero, +) / Float(scene.count)
+        var taken = floor.people.map(\.place)
+        for person in floor.people where !busy.contains(person.id) && person.id != Self.player && !inScene.contains(person.id) && person.isIdle && frames.contains(where: { sees(person.place, $0, margin: 0.05) }) {
+            guard let place = wayOut(from: person.place, frames, taken: taken) ?? wayOut(from: person.place, [frames[0]], taken: taken) else { continue }
+            taken.append(place)
+            stoodAside.insert(person.id)
+            floor.command(person.id, [.go(place, pace: 1), .face(Walker.angle(from: place, to: middle))])
+        }
+    }
+
+    private static let excuses = ["Excuse me, please.", "Mind your back!", "Coming through."]
+
+    /// The player stands in the way of somebody who carries something. They say so, and whoever does not move by themselves
+    /// is taken by the shoulders and put a step to the side.
+    mutating func stepAside(for person: String, to place: SIMD2<Float>) {
+        guard let there = floor[person], player?.isIdle == true, simd_length(lead.go) < 0.1 else { return }
+        if !floor.isSpeaking(person) { floor.now(person, [.say(pick(Self.excuses).said, .warm)]) }
+        let way = place - there.place, along = way / max(simd_length(way), 0.01)
+        var best: (place: SIMD2<Float>, cost: Float)?
+        for ring in [Float(0.9), 1.3, 1.8] {
+            for step in 0 ..< 16 {
+                let angle = Float(step) / 16 * 2 * .pi, free = self.place + SIMD2(sin(angle), cos(angle)) * ring, off = free - there.place
+                guard isClear(free), reaches(free) else { continue }
+                // Beside the way that they take, and not further along on it.
+                let beside = abs(off.x * along.y - off.y * along.x), ahead = simd_dot(off, along)
+                let cost: Float = ring + (ahead > -0.4 ? max(0, 0.85 - beside) * 6 : 0) + max(0, 0.9 - simd_distance(free, place)) * 4
+                if cost < best?.cost ?? .infinity { best = (free, cost) }
+            }
+        }
+        guard let free = best?.place else { return }
+        floor.command(Self.player, [.go(free, pace: 0.8), .face(Walker.angle(from: free, to: there.place))])
+    }
+
+    /// Whoever stands in the way of somebody with something heavy takes two steps aside. Nobody has to ask.
+    mutating func giveWay(at place: SIMD2<Float>, but busy: Set<String> = [], within reach: Float = 0.75) {
+        guard time >= gaveWay else { return }
+        gaveWay = time + 0.5
+        var taken = floor.people.map(\.place)
+        for person in floor.people where person.id != Self.player && !busy.contains(person.id) && !inScene.contains(person.id) && person.isIdle && simd_distance(person.place, place) < reach {
+            var best: (place: SIMD2<Float>, cost: Float)?
+            for ring in [Float(1.2), 1.6, 2.1] {
+                for step in 0 ..< 16 {
+                    let angle = Float(step) / 16 * 2 * .pi, spot = place + SIMD2(sin(angle), cos(angle)) * ring
+                    guard floor.ground.isFree(spot, radius: 0.3), !taken.contains(where: { simd_distance($0, spot) < 0.6 }) else { continue }
+                    let cost = simd_distance(spot, person.place) + (sees(spot, FilmFrame(camera)) ? 2 : 0)
+                    if cost < best?.cost ?? .infinity { best = (spot, cost) }
+                }
+            }
+            guard let spot = best?.place else { continue }
+            taken.append(spot)
+            stoodAside.insert(person.id)
+            floor.command(person.id, [.go(spot, pace: 0.9), .face(Walker.angle(from: spot, to: place))])
+        }
+    }
+
+    /// Everybody who had to leave their place for a take goes back to it.
+    mutating func comeBack(but busy: Set<String> = []) {
+        for name in stoodAside.sorted() where !busy.contains(name) { floor.sendHome(name) }
+        stoodAside = []
+    }
+}
+
+extension Tracking {
+    /// Every picture that this shot will be, from the first beat of the scene to the last.
+    func pictures(of script: ScriptScene, world: FloorWorld, stock: CameraState) -> [CameraState] {
+        var probe = self
+        return Self.stages(of: script, in: world.manifest).map { probe.picture(of: $0, world: world, stock: stock) }
+    }
+
+    /// Flags and boards that this picture would show. Somebody takes them away before the camera rolls.
+    func inTheWay(_ grip: [GripPiece], script: ScriptScene, world: FloorWorld, stock: CameraState) -> Set<String> {
+        let views = pictures(of: script, world: world, stock: stock).map { CameraGeometry($0) }
+        let corners = [SIMD3<Float>(0, 0, 0), SIMD3(0.35, 0.35, 0), SIMD3(-0.35, 0.35, 0), SIMD3(0.35, -0.35, 0), SIMD3(-0.35, -0.35, 0), SIMD3(0, 0.35, 0.35), SIMD3(0, -0.35, -0.35)]
+        func isSeen(_ piece: GripPiece, _ view: CameraGeometry) -> Bool {
+            corners.contains { corner in
+                guard let seen = view.project(piece.position + corner)?.frame else { return false }
+                return (-0.02 ... 1.02).contains(seen.x) && (-0.02 ... 1.02).contains(seen.y)
+            }
+        }
+        return Set(grip.filter { piece in views.contains { isSeen(piece, $0) } }.map(\.id))
+    }
+}

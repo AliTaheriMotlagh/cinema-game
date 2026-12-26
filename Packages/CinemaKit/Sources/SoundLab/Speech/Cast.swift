@@ -23,6 +23,8 @@ public extension Timbre {
         "helen": Timbre(english: ["F2": 0.6, "M2": 0.4], Build(pitch: -4.5, breath: 1, grain: 0.12), persian: ["mana": 0.8, "parisa": 0.2], Build(length: 1.02, pitch: -3.5, breath: 1, grain: 0.12), pace: 0.88, range: 0.9),
         "frank": Timbre(english: ["M2": 1.1, "F2": -0.1], Build(length: 1.01, pitch: -5, edge: 0.3), persian: ["parisa": 0.75, "mana": 0.25], Build(length: 1.14, pitch: -9), range: 1.1),
         "viktor": Timbre(english: ["M2": 1.2, "F2": -0.2], Build(length: 1.05, pitch: -6.5, grain: 0.08), persian: ["parisa": 0.9, "mana": 0.1], Build(length: 1.17, pitch: -10.5, grain: 0.08), pace: 0.98),
+        "bruno": Timbre(english: ["M2": 1.15, "F2": -0.15], Build(length: 1.06, pitch: -5.5, breath: 0.6), persian: ["parisa": 0.85, "mana": 0.15], Build(length: 1.18, pitch: -9.5, breath: 0.6), pace: 0.93, range: 0.9),
+        "mina": Timbre(english: ["F2": 0.8, "en_f2": 0.2], Build(length: 0.95, pitch: -0.5), persian: ["parisa": 0.55, "mana": 0.45], Build(length: 0.94, pitch: 1.5), pace: 1.08, range: 1.1),
         "leo": Timbre(english: ["M2": 0.75, "F2": 0.25], Build(length: 0.97, pitch: -3), persian: ["parisa": 0.5, "mana": 0.5], Build(length: 1.08, pitch: -6), pace: 1.08, range: 1.1),
     ]
 }

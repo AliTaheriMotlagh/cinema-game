@@ -1,0 +1,155 @@
+import simd
+import StageModel
+
+/// Something that somebody on the set needs a hand with.
+public struct FloorTask: Identifiable, Hashable, Sendable {
+    public let id: String
+    public let title: String
+    /// Who asks for it.
+    public let giver: String
+    /// The job it belongs to.
+    public let role: String
+    /// What one says to get it.
+    public let ask: String
+    /// What it is about, for the call sheet.
+    public let note: String
+    public let symbol: String
+    /// How it is done by whoever does it well, one thing after the other.
+    public var steps: [String] { Self.steps[id] ?? [] }
+    /// What whoever does it is called on the call sheet.
+    public var job: String { CrewMember.all.first { $0.role == role }?.job ?? Role.named(role).title }
+    /// It needs a hand for the feet and one for the eyes at the same time, which the remote of a television has not got.
+    public var needsBothHands: Bool { ["set.boom", "set.frame", "set.direct"].contains(id) }
+
+    /// What can be played.
+    public static let ready: [FloorTask] = all.filter { SetDay.isReady($0.id) }
+
+    private static let steps: [String: [String]] = [
+        "set.act": [
+            "Count your steps back from the mark. Then your feet find it, and you never look down.", "When the lamp is warm on your cheek, the lens sees your face.",
+            "Do something to the other one with every line: beg, push, comfort. A feeling alone cannot be played.", "Listen. Your next line begins while they still speak.",
+        ],
+        "set.boom": [
+            "In a room take the short microphone, and outside the long one in its fur.", "Stand where you reach both mouths, and where your pole does not hang in front of the key.",
+            "Come down slowly until the operator sees you, and go up again by a hand. That is your edge.", "Be over the next one before they speak, and say it when a plane was in it.",
+        ],
+        "set.frame": [
+            "First hear what the director wants to feel. Then choose the lens.", "Go nearer with your feet, and not with the lens.", "Eyes on the upper third, and room in front of them.",
+            "When somebody walks, walk with them. When nobody moves, do not breathe.",
+        ],
+        "set.slate": [
+            "Scene, shot, take. Write it before anybody asks for it.", "Wait for \"Rolling\". Say it aloud, and clap once.", "Clap softly beside a face, and properly in a wide shot.",
+            "Out by the shortest way, and then stand like a lamp post.", "At the end of a take the board is held upside down.",
+        ],
+        "set.direct": [
+            "Tell people what they want. Nobody can play a feeling.", "First a wide one, so that everybody knows where they are. Then a face for each of them.", "Stay on one side of the line between the two.",
+            "In a take look at one thing only: do you believe them?", "After the last word count to three before you say \"Cut!\".",
+        ],
+    ]
+
+    public static let all: [FloorTask] = [
+        FloorTask(id: "set.act", title: "Play the scene", giver: "frank", role: "actor", ask: "I am ready for the scene.", note: "Find your mark, find the light, and mean it.", symbol: "theatermasks.fill"),
+        FloorTask(id: "set.run", title: "Fetch and carry", giver: "nora", role: "ad", ask: "What can I bring?", note: "Know every thing by its name, and stand still when the red lamp burns.", symbol: "shippingbox.fill"),
+        FloorTask(id: "set.slate", title: "Mark the take", giver: "mina", role: "clapper", ask: "May I do the slate?", note: "One clap, in the frame, in time, and out again.", symbol: "rectangle.portrait.on.rectangle.portrait.angled.fill"),
+        FloorTask(id: "set.boom", title: "Hold the boom", giver: "leo", role: "sound", ask: "Can I hold the pole?", note: "Near the mouth and out of the picture.", symbol: "mic.fill"),
+        FloorTask(id: "set.lamp", title: "Set the key", giver: "viktor", role: "gaffer", ask: "Shall I set a lamp?", note: "Carry it, aim it, dim it, and read the meter.", symbol: "lightbulb.fill"),
+        FloorTask(id: "set.frame", title: "Hold the frame", giver: "bruno", role: "operator", ask: "Can I operate this one?", note: "The camera on your shoulder and two people who walk.", symbol: "video.fill"),
+        FloorTask(id: "set.match", title: "Match the last take", giver: "anna", role: "script", ask: "Is everything where it was?", note: "Somebody moved things. You have a photograph.", symbol: "photo.on.rectangle.angled"),
+        FloorTask(id: "set.call", title: "Get the set ready", giver: "nora", role: "ad", ask: "Shall I call the roll?", note: "Find what is wrong before the camera does, then call it.", symbol: "megaphone.fill"),
+        FloorTask(id: "set.looks", title: "Last looks", giver: "helen", role: "makeup", ask: "Is there time for last looks?", note: "Thirty seconds, one powder puff, and skin that shines.", symbol: "sparkles"),
+        FloorTask(id: "set.direct", title: "Direct the scene", giver: "frank", role: "director", ask: "May I direct one?", note: "Place the camera, give one note, and know when you have it.", symbol: "person.fill.viewfinder"),
+    ]
+
+    public static func named(_ id: String) -> FloorTask? { all.first { $0.id == id } }
+    public static func tasks(of person: String) -> [FloorTask] { all.filter { $0.giver == person } }
+}
+
+/// A task while somebody is at it. It says what is wanted, watches the player and the crew, and knows when it is over.
+public protocol FloorGame: Sendable {
+    var task: FloorTask { get }
+    /// Everybody and everything goes where the task needs them.
+    mutating func begin(_ world: inout FloorWorld)
+    /// One moment. `world.signals` holds what came to an end in it.
+    mutating func step(_ dt: Float, _ world: inout FloorWorld)
+    /// What a press would do in this task, right here.
+    func prompts(_ world: FloorWorld) -> [FloorPrompt]
+    /// Returns true when the task has taken care of it.
+    mutating func act(_ act: FloorAct, on prompt: FloorPrompt?, _ world: inout FloorWorld) -> Bool
+    /// The set is put in order again, however far the task has come.
+    mutating func end(_ world: inout FloorWorld)
+    var verdict: FloorVerdict? { get }
+    /// Nobody chats in the middle of a take.
+    var isBusy: Bool { get }
+    /// The scene while it is played, and nil as long as nobody plays.
+    var play: ScenePlay? { get }
+    /// What can be watched on the monitor: the last take that somebody played to its end, or a whole scene.
+    var footage: FloorPrint? { get }
+    /// The player has to look through a lens right now, and nobody may take it away.
+    var ownsFinder: Bool { get }
+    /// Whom the player has to keep an eye on. The view leaves room for them.
+    func interest(_ world: FloorWorld) -> String?
+    /// What somebody who has done this job for years would do right now. The machine that plays in the tests goes by it, and so
+    /// does whoever shows it to a beginner.
+    func expert(_ world: FloorWorld) -> FloorMove
+}
+
+/// What two hands and two feet do in one moment.
+public struct FloorMove: Sendable {
+    public var act: FloorAct?
+    /// Which way over the floor, as for a walker. Nil leaves the feet alone.
+    public var go: SIMD2<Float>?
+    /// Where the eyes go: yaw and pitch, as for a camera.
+    public var look: SIMD2<Float>?
+    /// Which way the wheel turns.
+    public var wheel = 0.0
+
+    public init(_ act: FloorAct? = nil, go: SIMD2<Float>? = nil, look: SIMD2<Float>? = nil, wheel: Double = 0) { (self.act, self.go, self.look, self.wheel) = (act, go, look, wheel) }
+
+    /// The one of the things on offer that has this name.
+    static func press(_ id: String, _ world: FloorWorld) -> FloorMove { FloorMove(world.choices.firstIndex { $0.id == id }.map { .choose($0) }) }
+
+    /// To a place over the floor, slower in the end. Nil when it is reached.
+    static func step(to place: SIMD2<Float>, _ world: FloorWorld, within: Float = 0.07) -> SIMD2<Float>? {
+        let gap = place - world.place, far = simd_length(gap)
+        return far < within ? nil : gap / far * min(1, max(0.25, far / 0.6))
+    }
+}
+
+public extension FloorGame {
+    func prompts(_ world: FloorWorld) -> [FloorPrompt] { [] }
+    mutating func act(_ act: FloorAct, on prompt: FloorPrompt?, _ world: inout FloorWorld) -> Bool { false }
+    mutating func end(_ world: inout FloorWorld) {}
+    var isBusy: Bool { false }
+    var play: ScenePlay? { nil }
+    var footage: FloorPrint? { nil }
+    var ownsFinder: Bool { false }
+    func interest(_ world: FloorWorld) -> String? { nil }
+    func expert(_ world: FloorWorld) -> FloorMove { FloorMove() }
+}
+
+public extension ScriptScene {
+    /// Every scene that one can walk into, in the order of the board.
+    static let onSet: [ScriptScene] = Story.all.flatMap(\.scenes)
+
+    /// Under the sky, for the colour of the strip.
+    var isOutside: Bool { ["alley", "desert"].contains(set) }
+    var isAtNight: Bool { !(6 ... 18.5).contains(hour) }
+}
+
+public extension Progress {
+    /// The player has worked on the walkable set before.
+    var knowsTheSet: Bool { FloorTask.ready.contains { attempts($0.id) > 0 } }
+
+    /// The next job on the set. First each of them once, every time on another set, and then whatever is still open anywhere.
+    var nextOnSet: (scene: ScriptScene, task: FloorTask) {
+        let scenes = ScriptScene.onSet, tasks = FloorTask.ready
+        if let i = tasks.firstIndex(where: { !isPassed($0.id) }) { return (scenes[i % scenes.count], tasks[i]) }
+        for turn in 0 ..< scenes.count {
+            for (i, task) in tasks.enumerated() {
+                let scene = scenes[(i + turn) % scenes.count]
+                if !isPassed("\(task.id).\(scene.id)") { return (scene, task) }
+            }
+        }
+        return (scenes[0], tasks[0])
+    }
+}

@@ -99,6 +99,9 @@ public final class SoundKit: @unchecked Sendable {
 
     public func score(_ settings: ScoreSettings, seconds: Double) -> Audio { Score.render(settings, seconds: seconds, orchestra: orchestra) }
 
+    /// A few bars when a job on the set is over.
+    public func close(isGood: Bool) -> Audio { Score.render(Score.close(isGood: isGood), seconds: 5, orchestra: orchestra) }
+
     /// The tune the game opens with.
     public func theme() -> Audio { Score.render(Score.theme, seconds: Score.themeLength, orchestra: orchestra) }
 }

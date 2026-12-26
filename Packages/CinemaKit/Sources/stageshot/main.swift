@@ -33,6 +33,18 @@ if CommandLine.arguments.count >= 2, CommandLine.arguments[1] == "follow" { try 
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "act" { try await Voices.act(to: CommandLine.arguments[2]); exit(0) }
 if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "voices" { try Voices.many(CommandLine.arguments[2], to: CommandLine.arguments[3]); exit(0) }
 
+if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "ground" { try Walks.ground(CommandLine.arguments[2], to: CommandLine.arguments[3]); exit(0) }
+if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "look" { try Walks.look(CommandLine.arguments[2], to: CommandLine.arguments[3]); exit(0) }
+if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "walk" { try Walks.walk(CommandLine.arguments[2], to: CommandLine.arguments[3]); exit(0) }
+if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "hall" { try Walks.hall(CommandLine.arguments[2], to: CommandLine.arguments[3]); exit(0) }
+if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "crew" { try Walks.crew(to: CommandLine.arguments[2]); exit(0) }
+if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "motions" { try Walks.motions(to: CommandLine.arguments[2]); exit(0) }
+if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "floor" { try Walks.floor(CommandLine.arguments[2], to: CommandLine.arguments[3]); exit(0) }
+
+if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "scenes" { try Days.scenes(to: CommandLine.arguments[2]); exit(0) }
+if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "cost" { try Days.cost(CommandLine.arguments[2]); exit(0) }
+if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "day" { try Days.play(CommandLine.arguments[2], to: CommandLine.arguments[3]); exit(0) }
+
 // stageshot lessons FOLDER [ID...]: photographs lessons before and after their solution and prints every goal.
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "lessons" {
     let folder = CommandLine.arguments[2], wanted = Set(CommandLine.arguments.dropFirst(3))
@@ -115,7 +127,7 @@ if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "film" {
     exit(0)
 }
 
-// stageshot gear FOLDER [ITEM or ITEM/MODEL...] [--spread 1] [--turn 30] [--pitch 12] [--pick PART]: equipment on the turntable, whole
+// stageshot gear FOLDER [ITEM or ITEM/MODEL...] [--spread 1] [--turn 30] [--pitch 12] [--pick PART] [--writing "a|b"]: equipment on the turntable, whole
 // and taken apart.
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "gear", CommandLine.arguments[2] == "list" {
     for (item, models) in EquipmentModel.shelves {
@@ -155,7 +167,7 @@ if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "gear", let dev
     for (item, models) in EquipmentModel.shelves {
         for model in models where wanted.isEmpty ? model == models[0] : wanted.contains(item) || wanted.contains("\(item)/\(model)") {
             for spread in spreads {
-                guard var room = Showroom(item, model) else { print("no", item, model); continue }
+                guard var room = Showroom(item, model + (option("writing").map { "|" + $0 } ?? "")) else { print("no", item, model); continue }
                 room.set(turn: (Float(option("turn") ?? "") ?? 0) * .pi / 180, spread: spread)
                 for (id, _) in room.actions { if let amount = option(id).flatMap(Float.init) { room.exhibit.moves[id] = amount } }
                 if option("on") != nil { room.light(1) }
