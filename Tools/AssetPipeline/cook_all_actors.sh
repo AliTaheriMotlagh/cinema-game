@@ -7,4 +7,9 @@ printf '%s\n' "Male_Adult_07 theo" "Female_Adult_11 mara" "Business_Female_01 in
     "Male_Adult_03 walter" "Business_Male_05 julian" "Business_Male_04 otis" "Male_Adult_02 sam" |
     xargs -P 2 -L 1 sh -c '"$0" --background --factory-startup --disable-autoexec --python "$1/cook_actor.py" -- "$2/actors/$4" "$4" "$5" "$3" 2>&1 | grep -E "COOKED|Error|error:|Traceback" ' \
     "$blender" "$here" "$1" "$2"
+# The crew, with textures half the size.
+printf '%s\n' "Male_Adult_05 frank" "Female_Adult_04 nora" "Delivery_Male_01 viktor" "Male_Adult_04 leo" \
+    "Female_Adult_09 anna" "Female_Adult_13 helen" "Male_Adult_11 bruno" "Female_Adult_12 mina" |
+    xargs -P 2 -L 1 sh -c '"$0" --background --factory-startup --disable-autoexec --python "$1/cook_actor.py" -- "$2/actors/$4" "$4" "$5" "$3" 1024 2>&1 | grep -E "COOKED|Error|error:|Traceback" ' \
+    "$blender" "$here" "$1" "$2"
 python3 "$here/cook_hair.py" "$1" "$2"

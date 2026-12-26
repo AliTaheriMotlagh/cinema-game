@@ -1,6 +1,8 @@
 """Turn a Rocketbox avatar into a game actor. Run inside Blender:
 
-    blender --background --factory-startup --disable-autoexec --python cook_actor.py -- RAW_DIR SOURCE_NAME ACTOR_ID OUT_DIR
+    blender --background --factory-startup --disable-autoexec --python cook_actor.py -- RAW_DIR SOURCE_NAME ACTOR_ID OUT_DIR [SIZE]
+
+SIZE is the edge of the largest texture. The crew is never seen in close-up and does with half of what the cast gets.
 """
 import glob
 import pathlib
@@ -108,7 +110,8 @@ def refine(world, normal, tangent, sign, uv, triangles, vertex, joints, weights,
 
 
 def main():
-    raw, source, actor, out = sys.argv[sys.argv.index("--") + 1:][:4]
+    raw, source, actor, out, *rest = sys.argv[sys.argv.index("--") + 1:]
+    size = int(rest[0]) if rest else 2048
     raw, out = pathlib.Path(raw), pathlib.Path(out)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.wm.fbx_import(filepath=str(raw / f"{source}_facial.fbx"))
@@ -254,19 +257,19 @@ def main():
         color[:, :, 3] = 1
         png = temporary / f"{actor}_{name}_base.png"
         save_png(color, png)
-        jobs.append(((png, out / "textures" / f"{actor}_{name}_base.ktx", "color"), {"size": 2048}))
+        jobs.append(((png, out / "textures" / f"{actor}_{name}_base.ktx", "color"), {"size": size}))
         gloss = halve(image(f"{stem}_specular.tga"))[:, :, :3].mean(axis=2)
         rough = np.clip(0.80 - 0.95 * gloss, 0.40, 0.84) if name == "head" else np.clip(0.93 - 1.5 * gloss, 0.22, 0.95)
         surface = np.stack([np.ones_like(rough), rough, np.zeros_like(rough), np.ones_like(rough)], axis=2)
         png = temporary / f"{actor}_{name}_surface.png"
         save_png(surface, png)
-        jobs.append(((png, out / "textures" / f"{actor}_{name}_surface.ktx", "data"), {"quality": "ASTC8x8"}))
+        jobs.append(((png, out / "textures" / f"{actor}_{name}_surface.ktx", "data"), {"quality": "ASTC8x8", "size": size // 2}))
         relief = image(glob.glob(f"{stem}_normal.tga")[0])
         if name == "body":
             relief = halve(relief)
         png = temporary / f"{actor}_{name}_normal.png"
         save_png(relief, png)
-        jobs.append(((png, out / "textures" / f"{actor}_{name}_normal.ktx", "normal"), {"quality": "ASTC6x6"}))
+        jobs.append(((png, out / "textures" / f"{actor}_{name}_normal.ktx", "normal"), {"quality": "ASTC6x6", "size": size}))
     kit.compress_all(jobs)
     print(f"COOKED {actor}: {count} vertices, {len(indices) // 3} triangles, {morph_count} moving, {len(blob) // 1024} KB, "
           f"parts {[(s['name'], s['indexCount'] // 3) for s in submeshes]}, tone {np.round(tone, 2)}")
