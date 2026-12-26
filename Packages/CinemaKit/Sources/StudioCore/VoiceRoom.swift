@@ -266,8 +266,8 @@ public struct VoiceVerdict: Hashable, Sendable {
         // A take can be moved as a whole. Any editor does that without being asked.
         let slips = first.indices.map { mine[$0].start - first[$0].start }, shift = slips.sorted()[slips.count / 2]
         let off = first.indices.map { slips[$0] - shift } + [mine[last].end - first[last].end - shift]
-        let score = off.reduce(0.0) { $0 + min(max((0.45 - abs($1)) / 0.35, 0), 1) } / Double(off.count) * 100
-        let length = (mine[last].end - mine[0].start) - (first[last].end - first[0].start), worst = off.dropLast().indices.max { abs(off[$0]) < abs(off[$1]) } ?? 0
+        let fits: [Double] = off.map { slip in min(max((0.45 - abs(slip)) / 0.35, 0), 1) }, score: Double = fits.reduce(0, +) / Double(off.count) * 100
+        let my: Double = mine[last].end - mine[0].start, its: Double = first[last].end - first[0].start, length: Double = my - its, worst = off.dropLast().indices.max { abs(off[$0]) < abs(off[$1]) } ?? 0
         var notes = [abs(length) < 0.2 ? ReviewNote("As long as the first one", isGood: true) : length > 0 ? ReviewNote("\(Self.seconds(length)) seconds too long", isGood: false) : ReviewNote("\(Self.seconds(-length)) seconds too short", isGood: false)]
         if abs(off[worst]) > 0.2 {
             let word = quoted(String(heard.text[heard.words[worst].range]))

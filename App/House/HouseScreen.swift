@@ -71,27 +71,32 @@ struct HouseScreen: View {
     private var games: some View {
         ScrollView(.horizontal) {
             HStack(spacing: px(12)) {
-                ForEach(RentalGame.allCases) { quiz in
-                    Button { game.path.append(.rental(quiz)); Haptics.click() } label: {
-                        VStack(alignment: .leading, spacing: px(6)) {
-                            HStack {
-                                Image(systemName: quiz.symbol).font(.symbol(20, .semibold)).foregroundStyle(Theme.lamp)
-                                Spacer()
-                                if game.progress.attempts(quiz.id) > 0 { Stars(count: game.progress.stars(quiz.id), size: 13) }
-                            }
-                            Text(quiz.title.said).font(.title(19)).multilineTextAlignment(.leading)
-                            Text(quiz.line.said).font(.label(14)).foregroundStyle(.white.opacity(0.75)).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-                            Spacer(minLength: 0)
-                        }
-                        .padding(px(16)).frame(width: px(268), alignment: .leading).frame(minHeight: px(150)).background(Theme.slate.opacity(0.94), in: .rect(cornerRadius: px(8)))
-                        .overlay(RoundedRectangle(cornerRadius: px(8)).stroke(Theme.line)).contentShape(.rect)
-                    }
-                    .buttonStyle(Press()).accessibilityElement(children: .combine).accessibilityIdentifier("rental.\(quiz.rawValue)")
-                }
+                ForEach(RentalGame.allCases) { quiz in card(quiz.symbol, quiz.title.said, quiz.line.said, record: quiz.id) { game.path.append(.rental(quiz)) }.accessibilityIdentifier("rental.\(quiz.rawValue)") }
+                // Whichever menu has been learned least comes next.
+                let menu = CameraMenu.all.min { game.progress.stars(MenuTask.record($0.id)) < game.progress.stars(MenuTask.record($1.id)) } ?? CameraMenu.all[0]
+                card("slider.horizontal.3", say("The camera menus"), say("Four cameras, four menus, and a crew that needs something from you now."), record: MenuTask.record(menu.id)) { game.path += [.item("camera"), .menu(menu.id)] }.accessibilityIdentifier("menus")
             }
             .padding(.horizontal, px(26))
         }
         .scrollIndicators(.never).scrollClipDisabled(!Device.canPoint).remoteRegion()
+    }
+
+    private func card(_ symbol: String, _ title: String, _ line: String, record: String, action: @escaping () -> Void) -> some View {
+        Button { action(); Haptics.click() } label: {
+            VStack(alignment: .leading, spacing: px(6)) {
+                HStack {
+                    Image(systemName: symbol).font(.symbol(20, .semibold)).foregroundStyle(Theme.lamp)
+                    Spacer()
+                    if game.progress.attempts(record) > 0 { Stars(count: game.progress.stars(record), size: 13) }
+                }
+                Text(title).font(.title(19)).multilineTextAlignment(.leading)
+                Text(line).font(.label(14)).foregroundStyle(.white.opacity(0.75)).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+            }
+            .padding(px(16)).frame(width: px(268), alignment: .leading).frame(minHeight: px(150)).background(Theme.slate.opacity(0.94), in: .rect(cornerRadius: px(8)))
+            .overlay(RoundedRectangle(cornerRadius: px(8)).stroke(Theme.line)).contentShape(.rect)
+        }
+        .buttonStyle(Press()).accessibilityElement(children: .combine)
     }
 
     private func shelf(_ department: Department) -> some View {

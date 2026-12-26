@@ -10,7 +10,7 @@ enum Tour {
     private static let samples = ["op.closeup", "dp.nd", "gf.three", "pd.palette", "vx.key", "cl.balance", "di.block", "op.pan", "fp.rack", "so.boom", "op.zolly", "gr.dolly", "ac.clap", "fo.steps", "ad.day", "pr.budget", "sd.mix", "cm.score", "st.fall", "wr.subtext", "sc.continuity", "ca.read", "di.eyes", "di.rhyme", "ed.join", "ar.caption", "wr.secret", "ac.small", "id.pitch", "op.moment", "ed.hold"]
 
     /// Named like the switch on the command line that asks for it.
-    enum Kind: String, CaseIterable { case short = "tour", full = "fullTour", days = "dayTour", own = "ownTour", house = "houseTour", voices = "voiceTour" }
+    enum Kind: String, CaseIterable { case short = "tour", full = "fullTour", days = "dayTour", own = "ownTour", house = "houseTour", voices = "voiceTour", menus = "menuTour" }
 
     static func run(_ game: Game, _ kind: Kind) async {
         try? await Task.sleep(for: .seconds(3))
@@ -21,6 +21,7 @@ enum Tour {
         case .own: await own(game)
         case .house: await house(game)
         case .voices: await voices(game)
+        case .menus: await menus(game)
         }
         LaunchPlan.log("tour over")
     }
@@ -98,6 +99,18 @@ enum Tour {
         game.guide = nil
         await visit(game, "32-role", [.career, .role("gaffer")])
         await visit(game, "33-house", [.house], seconds: 3)
+    }
+
+    /// Every camera, switched on.
+    private static func menus(_ game: Game) async {
+        for menu in CameraMenu.all {
+            var isOver = false
+            game.guide = { await stop("menu-\(menu.id)-\($0)", seconds: 0.3); isOver = $0 == "verdict" }
+            game.path = [.house, .item("camera"), .menu(menu.id)]
+            await until(120) { isOver }
+        }
+        game.guide = nil
+        await visit(game, "50-house", [.house], seconds: 3)
     }
 
     /// The dubbing room. In a tour a voice of the game speaks for the player.

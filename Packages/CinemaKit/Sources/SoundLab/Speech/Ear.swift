@@ -71,15 +71,16 @@ public enum Ear {
         guard samples.count > 16 else { return [] }
         let step = rate / Self.rate, half = max(1, Int((step * 8).rounded())), cut = min(1, 1 / step) * 0.94
         let filter: [Float] = (-half ... half).map { i in
-            let t = Double(i) * cut, near = 0.5 + 0.5 * cos(.pi * Double(i) / Double(half + 1))
-            return Float((t == 0 ? 1 : sin(.pi * t) / (.pi * t)) * cut * near)
+            let t = Double(i) * cut, turn = Double.pi * Double(i) / Double(half + 1), near = 0.5 + 0.5 * cos(turn)
+            let wave: Double = t == 0 ? 1 : sin(Double.pi * t) / (Double.pi * t)
+            return Float(wave * cut * near)
         }
         var smooth = [Float](repeating: 0, count: samples.count)
         let padded = [Float](repeating: 0, count: half) + samples + [Float](repeating: 0, count: half)
         vDSP_conv(padded, 1, filter, 1, &smooth, 1, vDSP_Length(samples.count), vDSP_Length(filter.count))
         var out = [Float](repeating: 0, count: Int(Double(samples.count - 1) / step)), slow: Float = 0
         for i in out.indices {
-            let at = Double(i) * step, k = Int(at), share = Float(at - Double(k)), value = smooth[k] + (smooth[min(k + 1, smooth.count - 1)] - smooth[k]) * share
+            let at = Double(i) * step, k = Int(at), share = Float(at - Double(k)), here: Float = smooth[k], next: Float = smooth[min(k + 1, smooth.count - 1)], value: Float = here + (next - here) * share
             slow += (value - slow) * 0.02
             out[i] = value - slow
         }
@@ -108,16 +109,25 @@ public enum Ear {
 
     // MARK: Colour
 
-    private static let hann = (0 ..< window).map { Float(0.5 - 0.5 * cos(2 * Double.pi * (Double($0) + 0.5) / Double(window))) }
+    private static let hann: [Float] = (0 ..< window).map { i in
+        let turn: Double = 2 * Double.pi * (Double(i) + 0.5) / Double(window)
+        return Float(0.5 - 0.5 * cos(turn))
+    }
 
     /// Which frequencies count for which band, the way an ear sorts them: fine at the bottom, coarse at the top.
     private static let filters: [(first: Int, weights: [Float])] = {
         func mel(_ hertz: Double) -> Double { 2595 * log10(1 + hertz / 700) }
         func hertz(_ mel: Double) -> Double { 700 * (pow(10, mel / 2595) - 1) }
-        let low = mel(90), high = mel(7400), edges = (0 ... bands + 1).map { hertz(low + (high - low) * Double($0) / Double(bands + 1)) * Double(narrow.size) / rate }
+        let low: Double = mel(90), high: Double = mel(7400), step: Double = (high - low) / Double(bands + 1), bins = Double(narrow.size) / rate
+        let edges: [Double] = (0 ... bands + 1).map { i in hertz(low + step * Double(i)) * bins }
         return (0 ..< bands).map { b in
             let from = Int(edges[b].rounded(.up)), to = Int(edges[b + 2])
-            return (from, (from ... max(from, to)).map { k in Float(max(0, Double(k) <= edges[b + 1] ? (Double(k) - edges[b]) / (edges[b + 1] - edges[b]) : (edges[b + 2] - Double(k)) / (edges[b + 2] - edges[b + 1]))) })
+            let left: Double = edges[b], top: Double = edges[b + 1], right: Double = edges[b + 2]
+            let weights: [Float] = (from ... max(from, to)).map { k in
+                let at = Double(k), share: Double = at <= top ? (at - left) / (top - left) : (right - at) / (right - top)
+                return Float(max(0, share))
+            }
+            return (from, weights)
         }
     }()
 
@@ -162,23 +172,42 @@ public enum Ear {
         // Whoever has a dark voice has it all the time. What is left when that is taken away are the sounds.
         let span = heard.span.isEmpty ? 0 ..< frames : heard.span
         for k in 0 ..< kinds {
-            let column = span.map { list[$0, k] }, mean = column.reduce(0, +) / Float(max(column.count, 1))
-            let spread = max((column.reduce(0) { $0 + ($1 - mean) * ($1 - mean) } / Float(max(column.count, 1))).squareRoot(), 1e-3)
+            let column: [Float] = span.map { list[$0, k] }, mean: Float = vDSP.mean(column)
+            let square: Float = vDSP.meanSquare(column) - mean * mean
+            let spread: Float = max(max(square, 0).squareRoot(), 1e-3)
             for t in 0 ..< frames { list[t, k] = min(max((list[t, k] - mean) / spread, -3), 3) }
         }
         var out = Grid(rows: frames, columns: size)
         for t in 0 ..< frames {
             for k in 0 ..< kinds {
                 out[t, k] = list[t, k]
-                out[t, kinds + k] = (list[min(t + 3, frames - 1), k] - list[max(t - 3, 0), k]) * 0.6
+                let ahead: Float = list[min(t + 3, frames - 1), k], back: Float = list[max(t - 3, 0), k]
+                out[t, kinds + k] = (ahead - back) * 0.6
             }
         }
         return out
     }
 
-    private static let waves: [Float] = (1 ... kinds).flatMap { k in (0 ..< bands).map { Float(cos(.pi * Double(k) * (Double($0) + 0.5) / Double(bands)) * (2 / Double(bands)).squareRoot()) } }
+    private static let waves: [Float] = {
+        let scale: Double = (2 / Double(bands)).squareRoot()
+        var out: [Float] = []
+        for k in 1 ... kinds {
+            for b in 0 ..< bands {
+                let turn = Double.pi * Double(k) * (Double(b) + 0.5) / Double(bands)
+                out.append(Float(cos(turn) * scale))
+            }
+        }
+        return out
+    }()
 
     // MARK: Melody
+
+    /// What it costs to go from one height to another within a hundredth of a second.
+    private static func jump(from: Float, to: Float) -> Float {
+        if from == 0, to == 0 { return 0 }
+        if from == 0 || to == 0 { return 0.14 }
+        return 0.5 * abs(log2(to / from))
+    }
 
     /// How often the sound repeats itself, by its likeness to itself a moment later (Paul Boersma, 1993).
     private static func melody(_ x: [Float], _ frames: Int, _ heard: Listening, loud gate: Float) -> (pitch: [Float], clearness: [Float]) {
@@ -209,7 +238,7 @@ public enum Ear {
                     let after = piece[lag + 1] / all / fade[lag + 1]
                     if now > 0.35, now >= before, now > after {
                         // The top of the hill lies between two samples.
-                        let bend = before - 2 * now + after, shift = bend < 0 ? (before - after) / (2 * bend) : 0, height = now - (before - after) * shift / 4
+                        let tilt: Float = before - after, bend: Float = before - 2 * now + after, shift: Float = bend < 0 ? tilt / (2 * bend) : 0, height: Float = now - tilt * shift / 4
                         let hertz = Float(rate) / (Float(lag) + shift)
                         // Every second hill is as high as the first. The first one is right.
                         list.append((hertz, min(height, 1) + 0.02 * log2(hertz / 62)))
@@ -228,7 +257,7 @@ public enum Ear {
             for guess in guesses[t] {
                 var best = -Float.infinity, who = 0
                 for (j, last) in guesses[t - 1].enumerated() {
-                    let cost: Float = guess.hertz == 0 && last.hertz == 0 ? 0 : guess.hertz == 0 || last.hertz == 0 ? 0.14 : 0.5 * abs(log2(guess.hertz / last.hertz))
+                    let cost = jump(from: last.hertz, to: guess.hertz)
                     if worth[j] - cost > best { (best, who) = (worth[j] - cost, j) }
                 }
                 next.append(best + guess.worth)

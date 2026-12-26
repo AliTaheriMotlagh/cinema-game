@@ -47,24 +47,24 @@ struct VoiceBand: View {
             Canvas { context, size in
                 let full = max(length ?? trace.duration, 0.3), now = clock?()
                 func x(_ time: Double) -> Double { let share = time / full * size.width; return isMirrored ? size.width - share : share }
-                let base = size.height * 0.74, tall = size.height * 0.42, step = max(1, Int(full * Listening.pace / (size.width / px(4))))
+                let base = size.height * 0.74, tall = size.height * 0.42, step = max(1, Int(full * Listening.pace * px(4) / size.width))
                 for i in stride(from: 0, to: trace.level.count, by: step) {
                     let peak = Double(trace.level[i ..< min(i + step, trace.level.count)].max() ?? 0), time = Double(i) / Listening.pace, height = max(px(2), peak * tall)
-                    let isPast = now.map { time <= $0 } ?? true
-                    context.fill(Path(roundedRect: CGRect(x: x(time) - px(1.2), y: base - height / 2, width: px(2.4), height: height), cornerRadius: px(1.2)), with: .color(colour.opacity(isPast ? 0.75 : 0.28)))
+                    let isPast = now.map { time <= $0 } ?? true, bar = CGRect(x: x(time) - px(1.2), y: base - height / 2, width: px(2.4), height: height)
+                    context.fill(Path(roundedRect: bar, cornerRadius: px(1.2)), with: .color(colour.opacity(isPast ? 0.75 : 0.28)))
                 }
                 var line = Path(), isDrawing = false
                 for i in stride(from: 0, to: trace.melody.count, by: 2) {
                     guard let height = trace.melody[i] else { isDrawing = false; continue }
-                    let point = CGPoint(x: x(Double(i) / Listening.pace), y: base + tall * 0.42 - Double(height) * tall * 0.84)
+                    let up: Double = base + tall * 0.42 - Double(height) * tall * 0.84, point = CGPoint(x: x(Double(i) / Listening.pace), y: up)
                     if isDrawing { line.addLine(to: point) } else { line.move(to: point); isDrawing = true }
                 }
                 context.stroke(line, with: .color(.white.opacity(0.9)), style: StrokeStyle(lineWidth: px(2), lineCap: .round, lineJoin: .round))
                 // Two rows, so that short words do not sit on each other.
                 for (i, word) in trace.words.enumerated() {
                     let isStrong = i == strong, isNow = now.map { word.start <= $0 && $0 < word.end } ?? false
-                    let text = context.resolve(Text(word.text).font(.label(isStrong ? 20 : 15)).foregroundStyle(isStrong ? Theme.lamp : isNow ? .white : .white.opacity(0.72)))
-                    let wide = text.measure(in: size).width, middle = min(max(x((word.start + word.end) / 2), wide / 2), size.width - wide / 2)
+                    let tone: Color = isStrong ? Theme.lamp : isNow ? .white : .white.opacity(0.72), text = context.resolve(Text(word.text).font(.label(isStrong ? 20 : 15)).foregroundStyle(tone))
+                    let wide: Double = text.measure(in: size).width, centre: Double = x((word.start + word.end) / 2), middle: Double = min(max(centre, wide / 2), size.width - wide / 2)
                     context.draw(text, at: CGPoint(x: middle, y: size.height * (i % 2 == 0 ? 0.13 : 0.33)))
                     context.fill(Path(CGRect(x: x(word.start) - px(0.5), y: base - tall / 2, width: px(1), height: tall)), with: .color(.white.opacity(0.18)))
                 }

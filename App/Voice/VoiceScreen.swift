@@ -108,7 +108,7 @@ struct VoiceScreen: View {
         if let modelTrace, isDone { VoiceBand(trace: modelTrace, strong: round.word, clock: clock(isTake: false)) }
         QuietButton(title: listenings == 0 ? "Hear it" : "Hear it again", symbol: "speaker.wave.2.fill") { listen() }.disabled(playing != nil).opacity(playing == nil ? 1 : 0.5).accessibilityIdentifier("hear")
         VStack(spacing: px(9)) {
-            ForEach(Array(round.options.enumerated()), id: \.offset) { i, option in
+            ForEach(Array(round.options.enumerated()).filter { !isDone || $0.offset == round.answer || $0.offset == choice }, id: \.offset) { i, option in
                 Button { choose(i) } label: {
                     HStack {
                         Text(option.said).font(.label(17)).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
@@ -117,7 +117,7 @@ struct VoiceScreen: View {
                     }
                     .foregroundStyle(.white).padding(.horizontal, px(15)).padding(.vertical, px(8)).frame(maxWidth: .infinity, minHeight: px(48)).background(Theme.key, in: .rect(cornerRadius: px(7)))
                     .overlay(RoundedRectangle(cornerRadius: px(7)).stroke(!isDone ? Theme.line : i == round.answer ? Theme.good : i == choice ? Theme.record : Theme.line, lineWidth: px(isDone && (i == round.answer || i == choice) ? 2.5 : 1)))
-                    .opacity(isDone && i != round.answer && i != choice ? 0.4 : 1).contentShape(.rect)
+                    .contentShape(.rect)
                 }
                 .buttonStyle(Press()).allowsHitTesting(!isDone && listenings > 0).accessibilityIdentifier("option.\(i)")
             }

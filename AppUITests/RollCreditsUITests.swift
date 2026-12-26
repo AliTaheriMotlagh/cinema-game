@@ -274,6 +274,15 @@ final class RollCreditsUITests: XCTestCase {
         keep("On the table")
         wayOut().tap()
         XCTAssertTrue(element("today").waitForExistence(timeout: 20))
+        // Into the menu of a camera: a line opens, a value is chosen, and the picture is called ready.
+        launch("-openMenu", "s35")
+        tap("line.view")
+        tap("value.1")
+        tap("menuBack")
+        tap("help")
+        keep("A camera menu")
+        tap("ready")
+        XCTAssertTrue(element("ready").exists || element("goOn").exists)
     }
 
     /// The whole game turns round for Persian, and back.

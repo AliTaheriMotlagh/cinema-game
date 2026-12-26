@@ -69,6 +69,7 @@ struct ItemScreen: View {
                 Text(item.does.said).font(.script(16)).lineSpacing(3).foregroundStyle(.white.opacity(0.92)).fixedSize(horizontal: false, vertical: true)
             }
             build(parts.count)
+            if item.id == "camera" { switchOn }
             VStack(alignment: .leading, spacing: px(10)) {
                 if item.models.count > 1 { Choices(options: item.models.map { ($0.id, $0.name) }, selection: $model).padding(.horizontal, -px(2)) }
                 Text(model.spec.said).font(.gear(16)).foregroundStyle(Theme.lamp).fixedSize(horizontal: false, vertical: true)
@@ -133,6 +134,24 @@ struct ItemScreen: View {
             .foregroundStyle(Theme.black).padding(.horizontal, px(15)).frame(minHeight: px(54)).background(.white, in: .rect(cornerRadius: px(7))).contentShape(.rect)
         }
         .buttonStyle(Press()).accessibilityIdentifier("build")
+    }
+
+    /// The other half of every camera.
+    private var switchOn: some View {
+        let record = MenuTask.record(model)
+        return Button { game.path.append(.menu(model)); Haptics.click() } label: {
+            HStack(spacing: px(12)) {
+                Image(systemName: "slider.horizontal.3").font(.symbol(18))
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(say("Into its menu")).font(.label(18))
+                    Text(say("Five calls from the set")).font(.label(12.5)).opacity(0.65)
+                }
+                Spacer(minLength: px(6))
+                if game.progress.attempts(record) > 0 { Stars(count: game.progress.stars(record), size: 14) } else { Image(systemName: "arrow.forward").font(.symbol(14, .semibold)) }
+            }
+            .padding(.horizontal, px(15)).frame(minHeight: px(54)).background(Theme.key, in: .rect(cornerRadius: px(7))).overlay(RoundedRectangle(cornerRadius: px(7)).stroke(Theme.line)).contentShape(.rect)
+        }
+        .buttonStyle(Press()).accessibilityIdentifier("menu")
     }
 
     private func row(_ i: Int, _ part: Equipment.Part) -> some View {

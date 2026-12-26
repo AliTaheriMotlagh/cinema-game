@@ -81,13 +81,18 @@ public extension Speaker {
             let at = time * Listening.pace - Double(model.listening.span.lowerBound), k = Int(at.rounded(.down))
             guard k >= 0 else { return frames / Listening.pace }
             guard k + 1 < map.count else { return end }
-            return (frames + map[k] + (map[k + 1] - map[k]) * (at - Double(k))) / Listening.pace
+            let here: Double = map[k], next: Double = map[k + 1], moment: Double = frames + here + (next - here) * (at - Double(k))
+            return moment / Listening.pace
         }
         out.sounds = model.said.sounds.map { ($0.sound, place($0.start), place($0.end)) }
         out.words = model.said.words.map { ($0.range, place($0.start), place($0.end)) }
         let mine = Self.weights(listening, out.words.map { ($0.start, $0.end) }), plain = Self.weights(model.listening, model.said.words.map { ($0.start, $0.end) })
-        let more = zip(mine, plain).map { Self.held(($0.height - $1.height) / 3.2) + Self.held(($0.force - $1.force) / 4) + Self.held(log2(max($0.length, 0.04) / max($1.length, 0.04)) / 0.6) }
-        let mean = more.reduce(0, +) / Double(max(more.count, 1))
+        let more: [Double] = zip(mine, plain).map { my, its in
+            let height: Double = (my.height - its.height) / 3.2, force: Double = (my.force - its.force) / 4
+            let length: Double = log2(max(my.length, 0.04) / max(its.length, 0.04)) / 0.6
+            return Self.held(height) + Self.held(force) + Self.held(length)
+        }
+        let mean: Double = more.reduce(0, +) / Double(max(more.count, 1))
         out.leans = more.map { $0 - mean }
         return out
     }
@@ -127,8 +132,9 @@ public extension Speaker {
         func cost(_ i: Int, _ j: Int) -> Float {
             // Silence belongs to nobody, and costs little wherever it is.
             guard speaks[i], spoken[j] else { return speaks[i] == spoken[j] ? 0.1 : rest }
-            let far = (max(0, la[i] + lb[j] - 2 * both[i, j]) / size).squareRoot()
-            return far + ((take.pitch[rows.lowerBound + i] > 0) == (model.pitch[columns.lowerBound + j] > 0) ? 0 : 0.25)
+            let square: Float = la[i] + lb[j] - 2 * both[i, j], far: Float = (max(0, square) / size).squareRoot()
+            let swings = take.pitch[rows.lowerBound + i] > 0, shouldSwing = model.pitch[columns.lowerBound + j] > 0
+            return swings == shouldSwing ? far : far + 0.25
         }
         // Everybody is allowed to take their time, but not to stand still.
         let slope = Float(m) / Float(n), reach = max(Float(m) * 0.45, 60), never = Float.greatestFiniteMagnitude / 4, stay: Float = 0.22
@@ -140,9 +146,10 @@ public extension Speaker {
                 let here = cost(i, j)
                 if i == 0, j == 0 { now[0] = here; continue }
                 var best = never, step: UInt8 = 0
-                if i > 0, j > 0, last[j - 1] + 2 * here < best { (best, step) = (last[j - 1] + 2 * here, 1) }
-                if i > 0, last[j] + here + (speaks[i] ? stay : 0) < best { (best, step) = (last[j] + here + (speaks[i] ? stay : 0), 2) }
-                if j > 0, now[j - 1] + here + (spoken[j] ? stay : 0) < best { (best, step) = (now[j - 1] + here + (spoken[j] ? stay : 0), 3) }
+                let down: Float = speaks[i] ? here + stay : here, along: Float = spoken[j] ? here + stay : here
+                if i > 0, j > 0 { let sum: Float = last[j - 1] + 2 * here; if sum < best { (best, step) = (sum, 1) } }
+                if i > 0 { let sum: Float = last[j] + down; if sum < best { (best, step) = (sum, 2) } }
+                if j > 0 { let sum: Float = now[j - 1] + along; if sum < best { (best, step) = (sum, 3) } }
                 now[j] = best
                 came[i * m + j] = step
             }

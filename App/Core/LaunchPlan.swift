@@ -10,6 +10,7 @@ import Wording
 ///     -openLesson ID       a lesson, and -walkOn to skip its brief
 ///     -openShift ROLE      a day in one job
 ///     -openHouse           the rental house
+///     -openMenu CAMERA     the menu of s35, lf, hybrid or fast
 ///     -openVoices          the dubbing room
 ///     -openVoice GAME      ear, word, lean, play or dub
 ///     -openItem ID         one thing in it, or -openBuild ID to put it together
@@ -33,6 +34,7 @@ struct LaunchPlan {
     var role: String?, lesson: String?, shift: String?, film: String?, item: String?, assembly: String?
     var rental: RentalGame?
     var voice: VoiceGame?
+    var menu: String?
     var opensVoices = false
     var tour: Tour.Kind?
     var job: FilmProject.Job?
@@ -57,6 +59,7 @@ struct LaunchPlan {
         assembly = value("-openBuild")
         rental = value("-openRental").flatMap(RentalGame.init)
         voice = value("-openVoice").flatMap(VoiceGame.init)
+        menu = value("-openMenu")
         opensVoices = arguments.contains("-openVoices")
         role = value("-openRole")
         lesson = value("-openLesson")
@@ -72,5 +75,5 @@ struct LaunchPlan {
     /// Prints every English word that a player of the Persian game gets to see.
     static func watchWords() { if current.logs { Wording.whenMissing { FileHandle.standardOutput.write(Data("unsaid \($0)\n".utf8)) } } }
 
-    var goesSomewhere: Bool { opensOwnPlan || opensCareer || opensFilms || opensHouse || item != nil || assembly != nil || rental != nil || voice != nil || opensVoices || role != nil || lesson != nil || shift != nil || film != nil }
+    var goesSomewhere: Bool { opensOwnPlan || opensCareer || opensFilms || opensHouse || item != nil || assembly != nil || rental != nil || voice != nil || menu != nil || opensVoices || role != nil || lesson != nil || shift != nil || film != nil }
 }
