@@ -1,0 +1,13 @@
+545fde9 On set: the walkable game, for the older compiler [skip ci]
+FAIL mac (127 s)
+App/House/AssemblyScreen.swift:1:8: error: unable to resolve module dependency: 'StageEngine'
+App/House/AssemblyScreen.swift:1:8: error: Unable to resolve module dependency: 'StageEngine'
+Packages/CinemaKit/Sources/StageEngine/StageRenderer.swift:678:41: error: cannot call value of non-function type '[String]'
+error: The file “RollCredits.abi.json” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftdoc” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftmodule” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “StageEngine.abi.json” couldn’t be opened because there is no such file. (in target 'StageEngine' from project 'CinemaKit')
+error: The file “StageEngine.swiftdoc” couldn’t be opened because there is no such file. (in target 'StageEngine' from project 'CinemaKit')
+error: The file “StageEngine.swiftmodule” couldn’t be opened because there is no such file. (in target 'StageEngine' from project 'CinemaKit')
+error: The file “StageEngine.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'StageEngine' from project 'CinemaKit')
