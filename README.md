@@ -10,6 +10,9 @@ it on a live set, then make a whole film with every job at once.
 | ![A take is rolling on the shooting day](Site/pictures/day.jpg) | ![A note for one line of the script](Site/pictures/note.jpg) |
 | ![A woman in front of a mirror](Site/pictures/mirror.jpg) | ![Two people and a covered car in the desert](Site/pictures/desert.jpg) |
 
+- **Go on set:** walk about a studio with a body of your own, talk to the crew and do their work: play a part, hold the boom,
+  carry the camera, mark the take, direct. Every take is judged by whoever knows the trade, plays on the monitor, and can
+  be cut into your film.
 - **Learn:** 31 jobs and 113 lessons, from the first idea to letting the film go: story, writing, directing, camera, focus,
   light, grip, sound, editing, archive pictures, design, colour and more. Pass every lesson of a job and your name appears
   in the credits.
@@ -69,6 +72,7 @@ every team.
 | Mac | drag, or arrow keys | W A S D, Q and E for height, scroll to push in |
 | Apple TV | press Operate, then swipe | Play/Pause switches between aiming, walking and lifting |
 | Vision Pro | pinch and drag | thumb stick |
+| On set | drag on the right half, mouse, or right stick | left thumb, W A S D, or left stick; tap the floor to walk there; E or the white button to act |
 | Game controller, anywhere | right stick | left stick, triggers for height |
 
 ## Test it

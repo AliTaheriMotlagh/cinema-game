@@ -8,6 +8,7 @@ App            SwiftUI screens, one target for every platform
   Stations     the seven kinds of lesson
   Films        the film builder: ten jobs and the premiere
   House        the rental house: equipment to walk round, put together and switch on
+  Floor        the walkable set: a body of one's own, the crew, and their jobs
   Voice        the dubbing room: games for the ears and for the player's own voice
   Core         the game's memory, the live stage, sound, playback, export
   Kit          controls and the look
@@ -92,6 +93,18 @@ settings with values, and the settings know what they do to each other: a larger
 **One stage.** There is one `Stage`, one renderer and one sound stage in the app (see `Game`). A screen opens a setup on
 the stage when it appears. Nothing heavy waits behind the screen in front.
 
+**The walkable set is a world that needs no screen.** `FloorWorld` holds the people, their orders, the lamps, the tape on the
+floor and what the player is told; `SetFloor` moves the crew round obstacles. A job is a `FloorGame` (`ActingGame`, `BoomGame`,
+`FrameGame`, `SlateGame`, `DirectGame`) on top of `SceneRun`, which rolls sound and camera and plays the scene. `SetDay` ties
+them together and turns presses into acts. Every game has an expert: `FloorBot` plays with it, which is how "Show me how"
+works and how the tests finish every job in every scene. The verdict is a `TakeSheet` of measured things. What was shot
+leaves as a `FloorPrint`, and `CrewCall` makes a scene of a film out of it. `FloorHost` in the app only draws, listens and
+speaks. In a studio `HallBuilder` puts the hall round the cooked set.
+
+**On the set every sound has a place.** `SoundStage` puts noises and voices round the ears of the player, or at the end of the
+boom for whoever wears the headphones. `StudioLife` says what goes on elsewhere between two takes. Everything meets at one
+desk with a limiter behind it. `-tape YES` writes what is heard to a file.
+
 ## Time
 
 `FilmPlayer` follows the sound card: `SoundStage.programmeTime` is the moment being heard, corrected for output delay, and
@@ -117,7 +130,7 @@ stands up.
 ## Checks
 
 `Tools/tour.sh` lets the game walk through its own screens (`Tour`) and photographs each one, on any simulator: all kinds of
-screens, or only the `days`, the `own` film, the `house`, the `voices` or the `menus`. The
+screens, or only the `days`, the `own` film, the `house`, the `voices`, the `menus` or the `floor`. The
 `Check` workflow runs the package tests and the UI tests on every push. The `Workshop` workflow keeps one Mac busy with
 everything else: every platform, every tour, and another round whenever new code arrives. Its results land on the branch
 `workshop-results`.

@@ -19,6 +19,10 @@ one thing at a time: package tests, or one simulator, or one build.
 
 ## What works
 
+**On set** (`App/Floor`, `StudioCore/Floor`) is a studio to walk about in with a body of one's own, on glass, with keys, a mouse or
+a controller. Five jobs can be done there in eight scenes: acting, boom, camera, slate and directing. Each has its steps,
+somebody who shows it, a verdict by the crew, dailies on the monitor, and a way into the film builder.
+
 Seven kinds of lesson, 113 lessons for 31 jobs, the director's road with five shooting days, a working day for each of the
 31 jobs, five stories, ten jobs in the film builder with a call to answer after each, premiere, reviews, credits, export and
 sharing. All of it in English and in Persian, with one switch on the first screen. The actors and the crew speak both
@@ -38,10 +42,12 @@ What was run, and where, is in the table below. GitHub's Macs did all of it; sim
 
 | Where | What was run | What came of it |
 |---|---|---|
-| The engine on a Mac | 180 package tests: film science, every lesson won, every working day mended, every film made and judged, own films, both languages, picture, sound | all pass |
+| The engine on a Mac | 180 package tests (241 in version 1.2): film science, every lesson won, every working day mended, every film made and judged, own films, both languages, picture, sound | all pass |
 | iPhone 17e, iOS 26.5 | 8 runs by touch: first launch to a finished lesson, both languages, a board, a shooting day, a day on the job, a film up to its movie file, an own film up to its book, every station both ways | 7 passed. The one through both languages did not get out of a Persian brief. The way out had been there; the button of the set under it stood in its way (`BackButton`). Repaired on 26 December |
 | iPhone 16 Pro, iOS 27.2 | every kind of screen photographed, and the own film in both languages | looked at, one by one |
 | iPhone 17e | the Persian game and the Persian own film photographed | looked at, one by one |
+| iPhone 17e, iOS 27 (version 1.2) | 11 runs by touch, two of them on the walkable set: a newcomer's first day, and a scene played and put into a film | all pass, pictures looked at in English |
+| Mac (version 1.2) | 241 package tests, and all five jobs on the set played by a machine; the acting job in Persian; what is heard written to a file and measured | all pass, nothing distorts, 51 frames a second |
 | Mac | 5 runs with a mouse and the menu bar, the own film among them. The Persian game and the English own film photographed | all pass, 50 frames a second |
 | iPad Pro 11 | the same 8 runs by touch as on the iPhone, and the Persian own film photographed, standing up | 7 passed, and the one through both languages failed as on the iPhone |
 | Apple TV 4K, tvOS 27.2 | 5 runs with the remote alone, the own film among them, and every kind of screen photographed in English | all pass, looked at, 18 frames a second. **Nobody has looked at Persian or at the own film there** |
@@ -65,19 +71,25 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 - VoiceOver was given labels and values everywhere, but nobody has played a lesson with it.
 - The licence of the AgX curve was read in other projects that quote it, because its own page did not open.
 
+- The walkable set on a real device: the frame rate, two thumbs at once, a real controller, and the sound of it in headphones.
+  On an Apple TV the jobs that need both hands ask for a game controller.
+
 ## What is left, in order
 
-0. Finish the table above:
+0. More jobs on the walkable set. `FloorTask.all` already names five that have no game yet: the lamp (`set.lamp`), continuity
+   (`set.match`), calling the roll (`set.call`), last looks (`set.looks`) and the runner (`set.run`). After them: decisions on the set
+   that change the crew, the film and its ending, and a bench where one scene can be shot in two ways and compared.
+1. Finish the table above:
    `play-vision` and the tours `tour-fa-pad tour-fa-tv tour-fa-vision
    tour-own-tv tour-own-vision` in the `Workshop` workflow, or the same on a Mac of your own. Look at every picture,
    Persian on Apple TV and Vision Pro first.
-1. Run it on your own devices, one lesson, one shooting day and one film to the end. Note the frame rate with `-log`.
-2. Look at the faces up close. Light, hair, skin and sets are good; the heads are game models from 2020 and show it: stiff
+2. Run it on your own devices, one lesson, one shooting day and one film to the end. Note the frame rate with `-log`.
+3. Look at the faces up close. Light, hair, skin and sets are good; the heads are game models from 2020 and show it: stiff
    lids, no wrinkles that come and go, and little play in the cheeks. New heads with more expressions would help most.
-3. A small Apple Watch companion, if wanted: 39 of the 113 lessons are questions, boards and mixes that need no set.
+4. A small Apple Watch companion, if wanted: 39 of the 113 lessons are questions, boards and mixes that need no set.
    `StudioCore` runs on a watch as it is; `StageEngine` cannot, because watchOS has no Metal.
-4. TestFlight, once there is a paid Apple Developer account. See below.
-5. Things that also need the paid account: iCloud progress, Game Center, SharePlay for a premiere with friends.
+5. TestFlight, once there is a paid Apple Developer account. See below.
+6. Things that also need the paid account: iCloud progress, Game Center, SharePlay for a premiere with friends.
 
 ## Ways of working that kept it healthy
 
@@ -108,7 +120,7 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 |---|---|---|
 | Engine, lessons, films | `cd Packages/CinemaKit && swift build -c release --build-tests && swift test -c release --skip-build` | 4 min on an M1, then 30 s |
 | Screens by touch | `xcodebuild test -project RollCredits.xcodeproj -scheme RollCredits -destination 'platform=iOS Simulator,name=iPhone 17e'` | 10 min |
-| Every screen as a picture | `Tools/tour.sh <simulator> <RollCredits.app> <folder>`, with `full` for every lesson, `days` for the shooting days or `own` for a film of one's own, and `fa` for Persian | 6 to 20 min |
+| Every screen as a picture | `Tools/tour.sh <simulator> <RollCredits.app> <folder>`, with `full` for every lesson, `days` for the shooting days, `own` for a film of one's own, `house`, `voices`, `menus` or `floor`, and `fa` for Persian | 6 to 20 min |
 | Large stills | `cd Packages/CinemaKit && swift run -c release stageshot living living.png --width 1920 --samples 16` | seconds |
 | Style | `swiftlint --strict && swiftformat --lint .` | seconds |
 
