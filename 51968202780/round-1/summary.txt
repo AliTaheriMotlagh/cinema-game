@@ -11,3 +11,6 @@ error: The file “StageEngine.abi.json” couldn’t be opened because there is
 error: The file “StageEngine.swiftdoc” couldn’t be opened because there is no such file. (in target 'StageEngine' from project 'CinemaKit')
 error: The file “StageEngine.swiftmodule” couldn’t be opened because there is no such file. (in target 'StageEngine' from project 'CinemaKit')
 error: The file “StageEngine.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'StageEngine' from project 'CinemaKit')
+FAIL package (46 s)
+Packages/CinemaKit/Sources/StageEngine/StageRenderer.swift:678:41: error: cannot call value of non-function type '[String]'
+     |                                         `- error: cannot call value of non-function type '[String]'
