@@ -223,8 +223,10 @@ public struct FrameGame: FloorGame {
     private mutating func show(_ world: inout FloorWorld) {
         guard let wish else { return }
         asked += 1
-        let people = people(world)
-        guard let fault = wish.fault(people, world.camera) else {
+        let people = people(world), found = wish.fault(people, world.camera)
+        // The day is short: after a while every picture with the face in it is good enough.
+        let isGoodEnough = asked >= 5 && found.map { ![.lost, .away, .covered].contains($0) } == true
+        guard let fault = found, !isGoodEnough else {
             phase = .ready
             spot = world.place
             world.goal = nil
@@ -232,7 +234,7 @@ public struct FrameGame: FloorGame {
             world.tape.append(TapeMark("camera", at: world.place, facing: world.camera.yaw + .pi, colour: "yellow", shape: .cross))
             world.title = "That is the picture"
             world.hint = "The yellow cross is where you stand."
-            world.perform([.line("frank", "That is it. Do not move. Well, move, when they move.".said, .warm)])
+            world.perform([.line("frank", (isGoodEnough ? "The light does not wait for us. We shoot it like that." : "That is it. Do not move. Well, move, when they move.").said, .warm)])
             world.choices = []
             return
         }
@@ -250,11 +252,17 @@ public struct FrameGame: FloorGame {
         case .away: "I see a neck. I want the face.".said
         }
         world.perform([.line("frank", words, .neutral)])
-        // Nobody has to look for it for ever.
-        guard asked == 3, let tip else { return }
+        // Nobody has to look for it for ever: first there is a cross on the floor, and then a hand on the shoulder.
+        guard asked == 3 || asked >= 6, let tip else { return }
         let feet = CameraMount(tip).post(over: world.floor.ground.height(at: world.place)).place
         world.goal = FloorGoal(world.over(feet), radius: 0.3, "From here")
-        world.perform([.line("bruno", "Try it from there. I have marked it for you.".said, .warm)])
+        if asked == 3 {
+            world.perform([.line("bruno", "Try it from there. I have marked it for you.".said, .warm)])
+        } else {
+            world.perform([.line("bruno", "Come, I take you there. And now look.".said, .warm)])
+            world.floor.command(FloorWorld.player, [.go(feet, pace: 0.6)])
+            world.happenings.append(.look(yaw: tip.yaw, pitch: tip.pitch))
+        }
     }
 
     private var readyChoices: [FloorChoice] { [FloorChoice("roll", "Camera is ready.", "When you say so, Nora calls the roll"), FloorChoice("glass", "Another lens, please.")] }
@@ -297,7 +305,7 @@ public struct FrameGame: FloorGame {
         world.perform([.line("bruno", sheet.remark.said, sheet.isPassed ? .warm : .determined)])
         world.happenings.append(.sheet(sheet))
         world.choices = footage == nil ? [] : [FloorChoice("watch", "Can I see it?")]
-        if best?.isPassed == true { world.choices.append(FloorChoice("keep", "That is the one.")) }
+        world.choices += best?.isPassed == true ? [FloorChoice("keep", "That is the one.")] : run.goHome
         world.choices.append(FloorChoice("again.next", "The next picture.", ActingGame.name(setups[(setup + 1) % setups.count])))
         if !sheet.isPassed { world.choices.append(FloorChoice("again.same", "Once more, the same.")) }
     }
@@ -345,7 +353,7 @@ public struct FrameGame: FloorGame {
                 final = best
                 world.choices = []
                 world.stopPerforming()
-                world.perform([.line("frank", "We have it. Thank you. Bruno, you can go on holiday.".said, .amused)])
+                world.perform([.line("frank", (final?.isPassed == true ? "We have it. Thank you. Bruno, you can go on holiday." : "She was heavy today. Sleep, and tomorrow we do it again.").said, .amused)])
             case "again": again(choice.rest == "same", &world)
             case "watch": world.happenings.append(.screening)
             default: break

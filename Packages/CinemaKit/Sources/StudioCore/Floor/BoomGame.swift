@@ -337,7 +337,7 @@ public struct BoomGame: FloorGame {
         world.happenings.append(.sheet(sheet))
         world.choices = []
         // A spoilt take is a spoilt take, however well the pole was held.
-        if best?.isPassed == true { world.choices.append(FloorChoice("keep", "Then we have it.", "Only the silence of the room is missing")) }
+        world.choices += best?.isPassed == true ? [FloorChoice("keep", "Then we have it.", "Only the silence of the room is missing")] : run.goHome
         world.choices.append(FloorChoice("again.next", "One more, from another side.", ActingGame.name(setups[(setup + 1) % setups.count])))
         if !sheet.isPassed || watch.isSpoilt { world.choices.append(FloorChoice("again.same", "Once more, the same.")) }
     }

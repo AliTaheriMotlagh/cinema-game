@@ -22,6 +22,10 @@ public struct FloorBot: Sendable {
     private var waited: Double?
     private var went = 0.0
     private var round = 0
+    /// Questions with one good answer that it has heard.
+    private var questions = 0
+    /// Seconds for which it has looked at something without knowing whether it is right.
+    private var hesitated: Float = 0
 
     public init(task: String, skill: Double = 1, part: String? = nil, takes: Int = 1, watches: Bool = false) {
         (self.task, self.skill, self.part, self.takes, self.watches) = (task, skill, part, takes, watches)
@@ -50,13 +54,24 @@ public struct FloorBot: Sendable {
             let step = gap * rate, far = simd_length(step), most: Float = 2.4 * dt
             out.turn = far > most ? step / far * most : step
         }
-        guard let act = move.act else { waited = nil; return out }
+        guard let act = move.act else {
+            waited = nil
+            // Whoever is not sure of a picture shows it at some point and hears what is wrong with it.
+            hesitated = lazy > 0 && move.look != nil && move.go == nil && day.prompt != nil ? hesitated + dt : 0
+            if hesitated > 5 { (hesitated, out.acts) = (0, [.use]) }
+            return out
+        }
         // Nobody presses in the moment in which something can be pressed.
         let since = waited ?? world.time
         waited = since
         guard world.time - since >= 0.35 + Double(lazy) * 1.6, world.time >= due else { return out }
         waited = nil
         due = world.time + 0.5
+        if case let .choose(i) = act, world.choices.indices.contains(i), ["want", "turn", "note", "see"].contains(world.choices[i].id.prefix { $0 != "." }) {
+            questions += 1
+            // Half of what a careless one says is wrong.
+            if lazy > 0.5, questions.isMultiple(of: 2) { out.acts = [.choose((i + 1) % world.choices.count)]; return out }
+        }
         if case let .choose(i) = act, world.choices.indices.contains(i), world.choices[i].id == "keep" {
             asked += 1
             if asked < takes { out.acts = [again(world) ?? act]; return out }

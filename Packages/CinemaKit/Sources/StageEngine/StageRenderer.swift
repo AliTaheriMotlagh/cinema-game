@@ -675,11 +675,11 @@ public final class StageRenderer {
     private func dress(_ exhibits: [Exhibit]) throws -> [Drawable] {
         guard !exhibits.isEmpty else { return [] }
         gear.dress(content)
-        let pieces = exhibits.flatMap { pieces(of: $0, brightness: 60) }
-        let uniforms = pieces.map { InstanceUniforms(model: $0.transform, previousModel: $0.transform, tint: $0.tint) }
+        let parts = exhibits.flatMap { self.pieces(of: $0, brightness: 60) }
+        let uniforms = parts.map { InstanceUniforms(model: $0.transform, previousModel: $0.transform, tint: $0.tint) }
         guard !uniforms.isEmpty else { return [] }
         let buffer = try uniforms.withUnsafeBytes { try content.buffer($0, label: "dressing") }
-        return pieces.enumerated().map { i, piece in
+        return parts.enumerated().map { i, piece in
             Drawable(
                 vertices: piece.solid.vertices, previous: piece.solid.vertices, indices: piece.solid.indices, indexCount: piece.solid.indexCount, material: piece.material,
                 instances: buffer, instanceOffset: i * MemoryLayout<InstanceUniforms>.stride, low: piece.low, high: piece.high, castsShadow: piece.casts, screen: piece.screen

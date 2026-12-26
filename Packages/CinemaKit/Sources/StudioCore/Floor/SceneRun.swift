@@ -21,6 +21,8 @@ public struct SceneRun: Sendable {
     public private(set) var number = 0
     /// Takes of the shot in hand, as the slate counts them.
     public private(set) var takes = 0
+    /// What somebody can say after the third take that was not good enough. Nobody is kept on the set until it works.
+    var goHome: [FloorChoice] { number >= 3 ? [FloorChoice("keep", "Enough for today.", "Tomorrow it goes better")] : [] }
     /// Where everybody stands when the scene begins, with stand-ins.
     private(set) var opening: People = [:]
     private(set) var tracking: Tracking?

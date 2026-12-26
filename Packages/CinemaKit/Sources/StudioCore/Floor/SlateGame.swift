@@ -294,7 +294,7 @@ public struct SlateGame: FloorGame {
         world.hint = ""
         world.perform([.line("mina", verdict.remark.said, verdict.isPassed ? .warm : .neutral)])
         world.happenings.append(.sheet(verdict))
-        world.choices = best?.isPassed == true ? [FloorChoice("keep", "Here you have it back.")] : []
+        world.choices = best?.isPassed == true ? [FloorChoice("keep", "Here you have it back.")] : run.goHome
         world.choices.append(FloorChoice("again.same", "The next take."))
         world.choices.append(FloorChoice("again.next", "The next shot.", ActingGame.name(setups[(setup + 1) % setups.count])))
         isLate = false
@@ -362,7 +362,7 @@ public struct SlateGame: FloorGame {
                 world.choices = []
                 world.hold(FloorWorld.player, nil)
                 world.stopPerforming()
-                world.perform([.line("mina", "Clean hands. You may come back.".said, .warm)])
+                world.perform([.line("mina", (final?.isPassed == true ? "Clean hands. You may come back." : "My first week was worse. Come back tomorrow.").said, .warm)])
             case "again": again(choice.rest == "same", &world)
             default: break
             }

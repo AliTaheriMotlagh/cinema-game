@@ -99,9 +99,9 @@ import Wording
         if ["set.frame", "set.direct"].contains(one.task) { #expect(out.day.kept?.angles.isEmpty == false) }
     }
 
-    @Test("Care is worth something", arguments: ["set.act", "set.boom", "set.slate"])
+    @Test("Care is worth something, and whoever has none gets home as well", arguments: FloorTask.ready.map(\.id))
     func care(_ task: String) throws {
-        let good = try #require(Self.work(task, in: "reel1").verdict), bad = try #require(Self.work(task, in: "reel1", skill: 0).verdict, "Whoever makes mistakes gets home as well")
+        let good = try #require(Self.work(task, in: "reel1").verdict), bad = try #require(Self.work(task, in: "reel1", skill: 0).verdict, "The day never ended")
         #expect(good.score > bad.score + 5, "\(good.score) with care, \(bad.score) without")
         #expect(good.remark != bad.remark)
     }
@@ -120,7 +120,11 @@ import Wording
             let place = SIMD2(mark.position.x, mark.position.z)
             #expect(ground.isFree(place, radius: Ground.shoulder - 0.03) && ground.path(from: inside, to: place) != nil, "Nobody gets to the mark \(mark.id)")
         }
-        for seat in plan.seats { #expect(ground.path(from: inside, to: seat.front).map { simd_distance($0[$0.count - 1], seat.front) < 0.35 } == true, "Nobody gets to the seat \(seat.id)") }
+        for seat in plan.seats {
+            let off = ground.path(from: inside, to: seat.front).map { simd_distance($0[$0.count - 1], seat.front) } ?? .infinity
+            // A chair at a table is pushed under it, so one comes from the side.
+            #expect(off < 0.5, "Whoever wants to sit on \(seat.id) stands \(off) metres beside it")
+        }
         for (name, post) in [("the monitor", plan.village), ("the mirror", plan.mirror), ("the corner", plan.corner)] { #expect(ground.path(from: inside, to: post.place) != nil, "No way to \(name)") }
         // Whoever keeps walking ends at a wall or at the edge, and not in the dark behind it.
         for way in [SIMD2<Float>(1, 0), SIMD2(-1, 0), SIMD2(0, 1), SIMD2(0, -1)] { #expect(!ground.isFree(inside + way * 60)) }
@@ -186,9 +190,9 @@ import Wording
 
     @Test("Whatever happens on the set can be heard", arguments: FloorWorld.Noise.allCases)
     func sounds(_ noise: FloorWorld.Noise) {
-        let audio = noise.audio(SoundKit()), peak = audio.left.reduce(Float(0)) { max($0, abs($1)) }
+        let audio = noise.audio(SoundKit()), peak = audio.left.reduce(Float(0)) { max($0, abs($1)) }, isWhole = audio.left.allSatisfy(\.isFinite)
         #expect(audio.left.count > 1500 && peak > 0.02 && peak <= 1.01, "\(audio.left.count) samples, peak \(peak)")
-        #expect(audio.left.allSatisfy(\.isFinite))
+        #expect(isWhole)
     }
 
     @Test("Nobody plays against their own face")

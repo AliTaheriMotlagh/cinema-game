@@ -249,7 +249,7 @@ public struct ActingGame: FloorGame {
         if let home = world.floor["frank"]?.home, simd_distance(home.place, world.floor["frank"]?.place ?? home.place) > 0.4 { world.perform([.tell("frank", [.go(home.place, pace: 0.8), .face(home.facing)])]) }
         world.happenings.append(.sheet(sheet))
         world.choices = [FloorChoice("watch", "Can I see it?")]
-        if sheet.isPassed || best?.verdict.isPassed == true { world.choices.append(FloorChoice("keep", "That is the one.")) }
+        world.choices += sheet.isPassed || best?.verdict.isPassed == true ? [FloorChoice("keep", "That is the one.")] : run.goHome
         world.choices.append(FloorChoice("again.next", "One more, from another side.", Self.name(next(after: run.angle))))
         if !sheet.isPassed { world.choices.append(FloorChoice("again.same", "Once more, the same.")) }
     }

@@ -208,7 +208,7 @@ public enum Foley {
         }
     }
 
-    public static func thump() -> Audio { Audio(mono: ring(0.5, [(52, 0.12, 0.8), (88, 0.07, 0.35)])) }
+    public static func thump() -> Audio { Audio(mono: ring(0.5, [(52, 0.12, 0.76), (88, 0.07, 0.33)])) }
 
     public static func named(_ name: String, surface: Surface = .wood, seed: UInt64 = 1) -> Audio {
         switch name {
