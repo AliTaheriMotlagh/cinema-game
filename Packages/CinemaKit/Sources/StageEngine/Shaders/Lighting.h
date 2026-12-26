@@ -12,7 +12,17 @@ struct ShadowQuery {
     int blockerTaps;
     int filterTaps;
     float rotation;
+    float sun;          // how much of the sun gets here at all
 };
+
+// A set inside a studio: 1 in the room, 0 in the dark hall round it. Light falls out where a wall has rolled away, towards +Z.
+inline float roomShare(constant FrameUniforms& frame, float3 p) {
+    if (frame.roomLow.w <= 0.0) { return 1.0; }
+    float3 over = max(frame.roomLow.xyz - p, p - frame.roomHigh.xyz);
+    float side = max(max(over.x, over.y), frame.roomLow.z - p.z) * 9.0;
+    float front = (p.z - frame.roomHigh.z) * 0.5;
+    return 1.0 - smoothstep(0.0, 1.0, max(side, front));
+}
 
 inline float shadowLinearDepth(float depth, float nearPlane, float farPlane) {
     return nearPlane * farPlane / (farPlane - depth * (farPlane - nearPlane));
@@ -48,9 +58,11 @@ inline float shadowVisibility(
     float2 search = sun ? halfSize * min(receiver, 6.0) * scale : halfSize * scale * (1.0 / nearestBlocker - 1.0 / receiver);
     search = clamp(search * 0.5, texel * 1.5, 0.12);
 
-    float blockerSum = 0.0, blockers = 0.0;
+    float blockerSum = 0.0, blockers = 0.0, share = 1.0 / float(query.blockerTaps);
+    float2 way = float2(cos(query.rotation), sin(query.rotation));
     for (int i = 0; i < query.blockerTaps; ++i) {
-        float2 offset = vogelDisk(i, query.blockerTaps, query.rotation) * search;
+        float2 offset = way * sqrt((float(i) + 0.5) * share) * search;
+        way = goldenTurn * way;
         float d = shadows.sample(nearestClamp, uv + offset, slice, level(0));
         float bias = 0.0005 + length(offset) * 0.004;
         if (d < ndc.z - bias) {
@@ -59,6 +71,8 @@ inline float shadowVisibility(
         }
     }
     if (blockers == 0.0) { return 1.0; }
+    // Whatever way the light could come, something stands in it.
+    if (blockers == float(query.blockerTaps)) { return 0.0; }
     float blocker = blockerSum / blockers;
 
     float2 radius = sun ? halfSize * max(receiver - blocker, 0.0) * scale
@@ -66,11 +80,14 @@ inline float shadowVisibility(
     radius = clamp(radius * 0.5, texel * 0.9, 0.12);
 
     float lit = 0.0;
+    share = 1.0 / float(query.filterTaps);
+    way = float2(cos(query.rotation + 1.7), sin(query.rotation + 1.7));
     for (int i = 0; i < query.filterTaps; ++i) {
-        float2 offset = vogelDisk(i, query.filterTaps, query.rotation + 1.7) * radius;
+        float2 offset = way * sqrt((float(i) + 0.5) * share) * radius;
+        way = goldenTurn * way;
         lit += shadows.sample_compare(shadowCompare, uv + offset, slice, ndc.z - length(offset) * 0.004, level(0));
     }
-    return lit / float(query.filterTaps);
+    return lit * share;
 }
 
 inline float shadowHard(constant LightUniforms& light, float3 position, depth2d_array<float> shadows) {
@@ -235,6 +252,14 @@ struct LightResult {
     float3 specular;
 };
 
+// How much of a glossy reflection the glowing face fills.
+inline float glossOf(LightQuad quad, float3 toLight, thread const SpecularFrame& frame, texture2d<float> table2) {
+    float3 g = formFactor(quad, frame.transform);
+    float gloss = length(g);
+    g = dot(g, frame.transform * toLight) < 0.0 ? -g : g;
+    return horizonClip(g.z / max(gloss, 1e-6), gloss, table2) * gloss;
+}
+
 inline LightResult evaluateLight(
     constant LightUniforms& light, thread const Surface& s, thread const SpecularFrame& frame,
     depth2d_array<float> shadows, texture2d<float> table2, ShadowQuery query
@@ -243,8 +268,8 @@ inline LightResult evaluateLight(
     if (light.direction.w == LIGHT_KIND_SUN) {
         float3 L = -light.direction.xyz;
         float3 response = diffuseResponse(s, L, 0.0, table2);
-        if (all(response <= 0.0) && s.hair <= 0.0) { return r; }
-        float visible = shadowVisibility(light, s.position, s.smoothNormal, shadows, query);
+        if ((all(response <= 0.0) && s.hair <= 0.0) || query.sun <= 0.0) { return r; }
+        float visible = shadowVisibility(light, s.position, s.smoothNormal, shadows, query) * query.sun;
         if (visible <= 0.0) { return r; }
         // radiance.rgb holds illuminance / pi, so diffuse matches the panels below.
         r.diffuse = light.radiance.rgb * response * visible;
@@ -274,14 +299,14 @@ inline LightResult evaluateLight(
     float size = length(f);
     float3 response = diffuseResponse(s, f / max(size, 1e-6), size, table2);
 
-    float3 g = formFactor(quad, frame.transform);
-    float gloss = length(g);
-    float3 centre = frame.transform * toLight;
-    g = dot(g, centre) < 0.0 ? -g : g;
-    float specular = horizonClip(g.z / max(gloss, 1e-6), gloss, table2) * gloss;
-
-    if (all(response <= 1e-6) && specular <= 1e-6 && s.hair <= 0.0) { return r; }
+    // A surface that looks away can still shine at its edge. For every other one the shadow decides first: in the dark
+    // there is nothing to work out.
+    bool looksAway = all(response <= 1e-6) && s.hair <= 0.0;
+    float specular = looksAway ? glossOf(quad, toLight, frame, table2) : 0.0;
+    if (looksAway && specular <= 1e-6) { return r; }
     float visible = shadowVisibility(light, s.position, s.smoothNormal, shadows, query);
+    if (visible <= 0.0) { return r; }
+    if (!looksAway) { specular = glossOf(quad, toLight, frame, table2); }
     r.diffuse = light.radiance.rgb * response * shape * visible;
     r.specular = light.radiance.rgb * specular * frame.scale * shape * visible;
     if (s.hair > 0.0) {
@@ -314,7 +339,7 @@ inline float3 plainIrradiance(
         amount = light.radiance.rgb * shape * horizonClip(dot(normal, f / max(size, 1e-6)), size, table2) * size;
     }
     if (all(amount <= 1e-7)) { return 0.0; }
-    ShadowQuery query = { 12, 24, rotation };
+    ShadowQuery query = { 12, 24, rotation, 1.0 };
     return amount * (soft ? shadowVisibility(light, position, normal, shadows, query)
                           : shadowHard(light, position + normal * 0.03, shadows));
 }
@@ -330,6 +355,14 @@ inline ProbeSample sampleProbes(
     p.red = red.sample(linearClamp, uvw, level(0)) * frame.probeCount.w;
     p.green = green.sample(linearClamp, uvw, level(0)) * frame.probeCount.w;
     p.blue = blue.sample(linearClamp, uvw, level(0)) * frame.probeCount.w;
+    float share = roomShare(frame, position + normal * 0.25);
+    if (share < 1.0) {
+        // The hall is the same in every direction: a little light that has been everywhere.
+        float3 even = frame.hallLight.rgb / 0.282095;
+        p.red = mix(float4(even.r, 0.0, 0.0, 0.0), p.red, share);
+        p.green = mix(float4(even.g, 0.0, 0.0, 0.0), p.green, share);
+        p.blue = mix(float4(even.b, 0.0, 0.0, 0.0), p.blue, share);
+    }
     return p;
 }
 

@@ -30,6 +30,9 @@ struct Sculpt {
         solids[finish, default: MeshBuilder()].add(moved, faces, uv: uv)
     }
 
+    /// Flat shapes that somebody else has cut out.
+    mutating func lay(_ finish: Finish, _ corners: [(p: SIMD3<Float>, n: SIMD3<Float>)], _ faces: [UInt32]) { if !faces.isEmpty { add(finish, corners, faces) } }
+
     /// A box with its edges broken, the way everything is that people carry about.
     mutating func block(_ finish: Finish, _ centre: SIMD3<Float>, _ size: SIMD3<Float>, round: Float = 0.004) {
         let h = simd_abs(size) / 2, r = min(round, h.min() * 0.98)
@@ -252,7 +255,10 @@ struct Sculpt {
             corners += [(a - n, out), (b - n, out), (b + n, out), (a + n, out)]
             faces += [base, base + 1, base + 2, base, base + 2, base + 3]
         }
-        add(finish, corners, faces)
+        guard finish == .face else { return add(finish, corners, faces) }
+        // Light spreads over the whole face, from its middle.
+        let low = outline.reduce(outline[0], simd_min), high = outline.reduce(outline[0], simd_max)
+        add(finish, corners, faces, uv: corners.map { c in (SIMD2(simd_dot(c.p - centre, u), simd_dot(c.p - centre, v)) - low) / (high - low) })
     }
 
     /// Cloth, paper or a sheet of anything thin, seen from both sides.

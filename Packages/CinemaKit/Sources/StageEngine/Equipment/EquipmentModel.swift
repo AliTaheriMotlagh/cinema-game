@@ -59,6 +59,9 @@ public struct EquipmentModel: Sendable {
     /// Everything the rental house has on its shelves: each thing with its models, the plainest first.
     public static let shelves: [(item: String, models: [String])] = cameraShelf + lightShelf + gripShelf + soundShelf
 
+    /// Things that nobody rents, but that lie about on every set.
+    static let unlisted: [(item: String, models: [String])] = [("tape", ["red", "blue", "yellow", "green", "orange"])]
+
     private static let made = OSAllocatedUnfairLock<[String: EquipmentModel]>(initialState: [:])
 
     /// The same, but built only once. The last few are kept.
@@ -67,7 +70,7 @@ public struct EquipmentModel: Sendable {
         if let known = made.withLock({ $0[key] }) { return known }
         guard let new = make(item, model) else { return nil }
         made.withLock { all in
-            if all.count >= 6 { all.removeAll() }
+            if all.count >= 12 { all.removeAll() }
             all[key] = new
         }
         return new
@@ -81,10 +84,13 @@ public struct EquipmentModel: Sendable {
     /// How far a thing is turned so that we see its face, a little from the side.
     public static func facing(_ item: String) -> Float { faceUs.contains(item) ? 0.5 : .pi + 0.6 }
 
-    /// A thing off the shelf. An unknown model is taken for the first one.
+    /// A thing off the shelf. An unknown model is taken for the first one. What is written on it stands behind its name, each
+    /// word after a bar: "clapper|The Last Reel|…".
     public static func make(_ item: String, _ model: String = "") -> EquipmentModel? {
-        guard let shelf = shelves.first(where: { $0.item == item }) else { return nil }
-        var bench = Bench(), model = shelf.models.contains(model) ? model : shelf.models[0]
+        guard let shelf = (shelves + unlisted).first(where: { $0.item == item }) else { return nil }
+        let words = model.split(separator: "|", omittingEmptySubsequences: false).map(String.init), name = words.first ?? ""
+        var bench = Bench(), model = shelf.models.contains(name) ? name : shelf.models[0]
+        bench.words = Array(words.dropFirst())
         if model.isEmpty { model = item }
         guard bench.camera(item, model) || bench.light(item, model) || bench.grip(item, model) || bench.sound(item, model) else { return nil }
         return EquipmentModel(bench.parts, actions: bench.actions)
@@ -95,6 +101,8 @@ public struct EquipmentModel: Sendable {
 struct Bench {
     private(set) var parts: [EquipmentModel.Part] = []
     private(set) var actions: [EquipmentModel.Action] = []
+    /// What is written on it.
+    var words: [String] = []
 
     mutating func action(
         _ id: String, _ parts: Set<String>, at: SIMD3<Float> = .zero, axis: SIMD3<Float> = SIMD3(0, 1, 0), angle: Float = 0, slide: SIMD3<Float> = .zero, rest: Float = 0,

@@ -11,17 +11,17 @@ extension StageRenderer {
     /// Blends the new picture with the ones before it, which removes jagged edges and noise.
     func encodeResolve(_ p: Prepared, targets t: RenderTargets, commands: MTLCommandBuffer) throws {
         var u = screenUniforms(p, targets: t)
-        u.historyWeight = hasHistory ? 0.92 : 0
-        let next = 1 - historyIndex
+        u.historyWeight = memory.hasHistory ? 0.92 : 0
+        let next = 1 - memory.historyIndex
         try pass("temporal", to: t.history[next], commands: commands) { encoder in
             encoder.setFragmentBytes(&u, length: MemoryLayout<ScreenUniforms>.stride, index: 0)
             encoder.setFragmentTexture(t.color, index: 0)
-            encoder.setFragmentTexture(t.history[historyIndex], index: 1)
+            encoder.setFragmentTexture(t.history[memory.historyIndex], index: 1)
             encoder.setFragmentTexture(t.velocity, index: 2)
             encoder.setFragmentTexture(t.depth, index: 3)
         }
-        historyIndex = next
-        hasHistory = true
+        memory.historyIndex = next
+        memory.hasHistory = true
     }
 
     private func lensUniforms(_ p: Prepared, targets t: RenderTargets) -> LensUniforms {
@@ -54,7 +54,7 @@ extension StageRenderer {
     func encodeLens(_ p: Prepared, targets t: RenderTargets, commands: MTLCommandBuffer) throws -> MTLTexture {
         var u = lensUniforms(p, targets: t)
         let size = MemoryLayout<LensUniforms>.stride
-        var picture = t.history[historyIndex]
+        var picture = t.history[memory.historyIndex]
         if u.blurScale > 0.3 {
             try pass("focusPrepare", to: t.prepared, commands: commands) { encoder in
                 encoder.setFragmentBytes(&u, length: size, index: 0)
@@ -179,7 +179,8 @@ extension StageRenderer {
         u.bloom = Float(family.veil + (camera.matteBox ? 0 : 0.03))
         u.halation = Float(look.halation * grade.lookStrength)
         u.diffusion = Float(camera.diffusion) * 0.62
-        u.grain = isMeasuring ? 0 : Float(look.grain * grade.lookStrength)
+        // There is no film in an eye.
+        u.grain = isMeasuring || !isThroughLens ? 0 : Float(look.grain * grade.lookStrength)
         u.grainSize = Float(look.grainSize)
         u.fade = isMeasuring ? 1 : Float(p.frame.monitor.fade)
         u.headroom = isMeasuring ? 1 : max(1, p.frame.headroom)
@@ -206,7 +207,10 @@ extension StageRenderer {
         return u
     }
 
-    private func develop(_ uniforms: LabUniforms, picture: MTLTexture, plate: MTLTexture, targets t: RenderTargets, output: MTLTexture, commands: MTLCommandBuffer) throws {
+    private func develop(
+        _ uniforms: LabUniforms, picture: MTLTexture, plate: MTLTexture, targets t: RenderTargets, output: MTLTexture, commands: MTLCommandBuffer,
+        then more: (MTLRenderCommandEncoder) throws -> Void = { _ in }
+    ) throws {
         var u = uniforms
         try pass("lab", to: output, commands: commands) { encoder in
             encoder.setFragmentBytes(&u, length: MemoryLayout<LabUniforms>.stride, index: 0)
@@ -215,7 +219,8 @@ extension StageRenderer {
             encoder.setFragmentTexture(t.bloom[2], index: 2)
             encoder.setFragmentTexture(t.flare, index: 3)
             encoder.setFragmentTexture(plate, index: 4)
-        }
+            encoder.setFragmentTexture(noise, index: 5)
+        } then: { try more($0) }
     }
 
     private func plate(_ p: Prepared) -> MTLTexture {
@@ -224,7 +229,7 @@ extension StageRenderer {
 
     func encodeLab(_ p: Prepared, picture: MTLTexture, targets t: RenderTargets, output: MTLTexture, commands: MTLCommandBuffer) throws {
         let u = labUniforms(p, picture: picture, output: SIMD2(Float(output.width), Float(output.height)))
-        try develop(u, picture: picture, plate: plate(p), targets: t, output: output, commands: commands)
+        try develop(u, picture: picture, plate: plate(p), targets: t, output: output, commands: commands) { try inset(p.frame.feed?.place, into: output, with: $0) }
     }
 
     /// Two small copies of the recorded frame, log and graded, read back for scopes and scoring.

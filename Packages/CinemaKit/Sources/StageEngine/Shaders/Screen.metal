@@ -116,6 +116,8 @@ fragment float4 hazeFragment(
     for (int i = 0; i < steps; ++i) {
         float3 p = origin + direction * (float(i) + noise) * stepLength;
         float density = frame.haze.w * exp(-max(p.y, 0.0) * frame.hazeHeight);
+        // Smoke is made for the set. Little of it drifts out into the hall.
+        if (frame.roomLow.w > 0.0) { density *= mix(0.16, 1.0, roomShare(frame, p)); }
         // Smoke is never perfectly even.
         density *= 0.75 + 0.5 * (sin(p.x * 1.7 + frame.cameraPosition.w * 0.21) * sin(p.y * 2.3 - frame.cameraPosition.w * 0.13) * sin(p.z * 1.9 + 0.7) * 0.5 + 0.5);
         float3 scattered = 0.0;
@@ -125,7 +127,7 @@ fragment float4 hazeFragment(
             float3 toLight, radiance;
             if (l.direction.w == LIGHT_KIND_SUN) {
                 toLight = -l.direction.xyz;
-                radiance = l.radiance.rgb * kPi;
+                radiance = l.radiance.rgb * kPi * roomShare(frame, p);
             } else {
                 toLight = l.position.xyz - p;
                 float dd = dot(toLight, toLight);

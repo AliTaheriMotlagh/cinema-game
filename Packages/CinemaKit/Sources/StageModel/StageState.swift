@@ -216,6 +216,20 @@ public struct SetManifest: Codable, Sendable {
         public var radius: Float
     }
 
+    /// A big dark room with a small lit one in it.
+    public struct Hall: Codable, Sendable {
+        /// How far one can walk.
+        public var low: SIMD3<Float>
+        public var high: SIMD3<Float>
+        /// The set inside, from wall to wall. Sunlight and bounce light belong there.
+        public var roomLow: SIMD3<Float>
+        public var roomHigh: SIMD3<Float>
+        /// Switches of the lamps under the roof. They go out when the camera rolls.
+        public var work: [String]
+        /// The switch of the red lamp over the door. It burns when the camera rolls.
+        public var red: String
+    }
+
     public var id: String
     public var name: String
     public var note: String
@@ -235,6 +249,8 @@ public struct SetManifest: Codable, Sendable {
     public var sun: SunModel?
     /// The compass direction one looks in towards the back wall: 0 north, 90 east.
     public var facing: Double?
+    /// The studio round the set, when somebody walks about in it.
+    public var hall: Hall?
     public var vertexCount: Int
     public var indexCount: Int
 

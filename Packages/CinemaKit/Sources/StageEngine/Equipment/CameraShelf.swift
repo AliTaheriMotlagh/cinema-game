@@ -288,7 +288,7 @@ extension Bench {
     // MARK: Small things
 
     private mutating func slate(_ model: String) {
-        let wide: Float = 0.28, high: Float = 0.22, isSmart = model == "timecode"
+        let wide: Float = 0.28, high: Float = 0.22, isSmart = model == "timecode", words = words
         part("board", out: .zero, anchor: v(-0.07, 0.07, 0.004)) { s in
             s.block(isSmart ? .black : .white, v(0, high / 2, 0), v(wide, high, 0.008), round: 0.003)
             for y in [Float(0.3), 0.56, 0.78] { s.block(isSmart ? .grey : .black, v(0, high * y, 0.0042), v(wide * 0.96, 0.0016, 0.0008), round: 0.0002) }
@@ -296,6 +296,7 @@ extension Bench {
         }
         part("fields", out: v(0, 0, 0.09)) { s in
             // What is written on it: roll, scene, take, and the names.
+            guard words.count < 11 else { Self.write(&s, words, wide: wide, high: high, isSmart: isSmart); return }
             func bars(_ x: Float, _ y: Float, _ n: Int, _ tall: Float) { for i in 0 ..< n { s.block(isSmart ? .white : .black, v(x + Float(i) * tall * 0.72, y, 0.0052), v(tall * 0.42, tall, 0.0008), round: 0.0003) } }
             bars(-0.108, high * 0.655, 3, 0.03); bars(-0.012, high * 0.655, 2, 0.03); bars(0.085, high * 0.655, 1, 0.03)
             bars(-0.11, high * 0.42, 9, 0.012); bars(-0.11, high * 0.16, 7, 0.012)
@@ -314,6 +315,23 @@ extension Bench {
             s.block(.steel, v(-wide / 2 + 0.014, high + 0.008, 0.008), v(0.016, 0.03, 0.002), round: 0.0008)
         }
         action("clap", ["upper"], at: v(-wide / 2 + 0.012, high + 0.024, 0), axis: v(0, 0, 1), angle: -0.415)
+    }
+
+    /// The film, then scene, shot and take in large figures, and who directs and who has the camera. Each word stands behind its label.
+    /// Somebody who writes from the right begins on the right.
+    private static func write(_ s: inout Sculpt, _ words: [String], wide: Float, high: Float, isSmart: Bool) {
+        let ink: GearPart.Finish = isSmart ? .white : .black, z: Float = 0.0053, isFromRight = Lettering.isFromRight(words[1]), side: Float = isFromRight ? -1 : 1
+        s.write(ink, words[0], at: v(0, high * 0.83, z), tall: high * 0.1, wide: wide * 0.86, along: 0.5, .marker)
+        for i in 0 ..< 3 {
+            let middle = side * wide * 0.32 * Float(i - 1)
+            s.write(ink, words[1 + i * 2], at: v(middle - side * wide * 0.135, high * 0.715, z), tall: high * 0.032, wide: wide * 0.2, along: isFromRight ? 1 : 0)
+            s.write(ink, words[2 + i * 2], at: v(middle + side * wide * 0.04, high * 0.583, z), tall: high * 0.125, wide: wide * 0.2, along: 0.5, .marker)
+        }
+        for i in 0 ..< 2 {
+            let y = high * (i == 0 ? 0.4 : 0.13)
+            s.write(ink, words[7 + i * 2], at: v(-side * wide * 0.455, y, z), tall: high * 0.036, wide: wide * 0.24, along: isFromRight ? 1 : 0)
+            s.write(ink, words[8 + i * 2], at: v(-side * wide * 0.16, y - high * 0.012, z), tall: high * 0.075, wide: wide * 0.56, along: isFromRight ? 1 : 0, .marker)
+        }
     }
 
     private mutating func monitor(_ model: String) {

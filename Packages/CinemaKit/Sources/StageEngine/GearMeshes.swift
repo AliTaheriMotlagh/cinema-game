@@ -119,6 +119,11 @@ struct GearPart {
         case paint, metal, cloth, glow, lens, white, black
         // What the equipment room needs besides.
         case steel, brass, rubber, wood, silver, red, blue, yellow, orange, green, grey, foam, fur, screen, silk, readout
+        /// Cloth with a lamp behind it: brighter in the middle than at its edges.
+        case face
+
+        /// It gives light, and does not stand in its own way.
+        var isLight: Bool { self == .glow || self == .face }
     }
 
     var vertices: MTLBuffer
@@ -157,23 +162,47 @@ final class GearRoom {
         .screen: .plain(color: SIMD3(1, 1, 1), roughness: 0.12, model: MATERIAL_EMISSIVE, emissive: SIMD3(1, 1, 1)),
         .silk: .plain(color: SIMD3(0.8, 0.8, 0.79), roughness: 1, model: MATERIAL_FABRIC, emissive: SIMD3(1, 0.98, 0.94)),
         .readout: .plain(color: SIMD3(1, 1, 1), roughness: 0.12, model: MATERIAL_EMISSIVE, emissive: SIMD3(1, 1, 1)),
+        .face: .plain(color: SIMD3(1, 1, 1), roughness: 0.7, model: MATERIAL_EMISSIVE, emissive: SIMD3(1, 1, 1)),
     ]
 
-    init(device: MTLDevice) { self.device = device }
+    init(device: MTLDevice) {
+        self.device = device
+        materials[.face]?.base = Self.hotspot(on: device)
+        materials[.face]?.uniforms.maps = MAP_BASE
+    }
 
-    private func parts(_ key: String, _ build: () -> [(GearPart.Finish, MeshBuilder)]) -> [GearPart] {
+    /// How the light of a lamp spreads over the cloth in front of it.
+    private static func hotspot(on device: MTLDevice) -> MTLTexture? {
+        let size = 64, d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba8Unorm, width: size, height: size, mipmapped: false)
+        guard let texture = device.makeTexture(descriptor: d) else { return nil }
+        var pixels = [UInt8](repeating: 255, count: size * size * 4)
+        for y in 0 ..< size {
+            for x in 0 ..< size {
+                let u: Float = (Float(x) + 0.5) / Float(size) * 2 - 1, v: Float = (Float(y) + 0.5) / Float(size) * 2 - 1
+                let far: Float = u * u + v * v, light: Float = 0.34 + 0.66 * exp(-far * 1.5), i = (y * size + x) * 4
+                pixels[i] = UInt8(light * 255)
+                // What comes through at the edges has gone further through the cloth, and that makes it a little warmer.
+                pixels[i + 1] = UInt8(light * (1 - 0.03 * min(far, 1)) * 255)
+                pixels[i + 2] = UInt8(light * (1 - 0.09 * min(far, 1)) * 255)
+            }
+        }
+        texture.replace(region: MTLRegionMake2D(0, 0, size, size), mipmapLevel: 0, withBytes: pixels, bytesPerRow: size * 4)
+        return texture
+    }
+
+    func parts(_ key: String, _ build: () -> [(GearPart.Finish, MeshBuilder)]) -> [GearPart] {
         if let parts = cache[key] { return parts }
         let parts = build().compactMap { buffers($0.0, $0.1) }
         cache[key] = parts
         return parts
     }
 
-    /// Every part of a piece of equipment. Only the last few things that were looked at are kept.
+    /// Every part of a piece of equipment. What stands about on a set is kept, and the rental house does not grow for ever.
     func equipment(_ item: String, _ model: String) -> Shown {
         let key = "\(item)/\(model)"
         if let known = shown[key] { return known }
         guard let equipment = EquipmentModel.find(item, model) else { return ([], []) }
-        if shown.count >= 4 { shown.removeAll() }
+        if shown.count >= 48 { shown.removeAll() }
         let made: Shown = (equipment.parts.map { part in (part: part, solids: part.solids.compactMap { self.buffers($0.finish, $0.mesh) }) }, equipment.actions)
         shown[key] = made
         return made
@@ -252,7 +281,7 @@ final class GearRoom {
         }
     }
 
-    private static func frame(_ mesh: inout MeshBuilder, size: SIMD2<Float>, z: Float) {
+    static func frame(_ mesh: inout MeshBuilder, size: SIMD2<Float>, z: Float) {
         let x = size.x / 2, y = size.y / 2, r: Float = 0.012
         mesh.rod(from: SIMD3(-x, -y, z), to: SIMD3(x, -y, z), radius: r, sides: 8)
         mesh.rod(from: SIMD3(-x, y, z), to: SIMD3(x, y, z), radius: r, sides: 8)
@@ -314,6 +343,25 @@ final class GearRoom {
     }
 
     /// Microphone in its zeppelin, pointing down −Z, with the pole running back.
+    /// The same without its pole, and a pole of one metre that goes off along +Z.
+    func capsule() -> [GearPart] {
+        parts("capsule") {
+            var cloth = MeshBuilder()
+            cloth.rod(from: SIMD3(0, 0, -0.14), to: SIMD3(0, 0, 0.14), radius: 0.042, sides: 18)
+            cloth.ball(centre: SIMD3(0, 0, -0.14), radius: 0.042)
+            cloth.ball(centre: SIMD3(0, 0, 0.14), radius: 0.042)
+            return [(.cloth, cloth)]
+        }
+    }
+
+    func pole() -> [GearPart] {
+        parts("pole") {
+            var pole = MeshBuilder()
+            pole.rod(from: .zero, to: SIMD3(0, 0, 1), radius: 0.013, sides: 14)
+            return [(.paint, pole)]
+        }
+    }
+
     func boom() -> [GearPart] {
         parts("boom") {
             var cloth = MeshBuilder(), pole = MeshBuilder()

@@ -24,7 +24,7 @@ public final class Troupe: Sendable {
         for actor in actors {
             guard let rig = rigs[actor.cast] else { continue }
             let place = performance.tracks[actor.id]?.place(at: time) ?? (actor.position, actor.facing, 0, 0, .normal)
-            let isSeated = (performance.tracks[actor.id]?.posture ?? actor.posture) == .sit && place.stride == 0
+            let isSeated = (performance.tracks[actor.id]?.stance(at: time) ?? actor.posture) == .sit && place.stride == 0
             heads[actor.id] = place.position + SIMD3(0, rig.manifest.height * (isSeated ? 0.66 : 0.935), 0)
         }
         var poses: [String: BodyPose] = [:]
@@ -44,7 +44,7 @@ public final class Troupe: Sendable {
         var blends: [ActorRig.Blend] = []
         if let i = track.clips.lastIndex(where: { $0.time <= time }) ?? track.clips.indices.first {
             let cue = track.clips[i]
-            let fade = Float(min(1, max(0, (time - cue.time) / 0.65)))
+            let fade = Float(min(1, max(0, (time - cue.time) / (cue.fade ?? 0.65))))
             if i > 0, fade < 1 {
                 let old = track.clips[i - 1]
                 blends.append(.init(clip: old.clip, time: time - old.time + old.offset, weight: 1 - fade))
@@ -52,7 +52,12 @@ public final class Troupe: Sendable {
             let eased = i > 0 ? fade * fade * (3 - 2 * fade) : 1
             blends.append(.init(clip: cue.clip, time: time - cue.time + cue.offset, weight: max(eased, 0.0011)))
         }
-        if place.stride > 0 {
+        if let step = track.step(at: time) {
+            if place.stride > 0 {
+                for i in blends.indices { blends[i].weight *= 1 - place.stride }
+                blends += legs(step, female: track.isFemale, manner: track.manner, weight: place.stride)
+            }
+        } else if place.stride > 0 {
             let clip = Self.walkClip(place.gait, female: track.isFemale)
             let speed = Double(library.clips[clip]?.speed ?? 1.1)
             // Feet advance with the ground covered, so they never skate.
@@ -60,10 +65,55 @@ public final class Troupe: Sendable {
             blends.append(.init(clip: clip, time: place.walked / speed, weight: place.stride))
         }
         let look = look(track, time: time, heads: heads, own: own, seed: seed, walking: place.stride)
+        let gestures = (track.gestures ?? []).filter { time > $0.time && time < $0.time + $0.duration }.map {
+            ActorRig.Blend(clip: $0.clip, time: time - $0.time + $0.offset, weight: $0.weight(at: time))
+        }
         return rig.pose(
-            blends: blends, library: library, position: place.position, facing: place.facing, look: look,
-            morphs: track.face(at: time, seed: seed)
+            blends: blends, over: gestures, library: library, position: place.position, facing: place.facing, look: look,
+            reaches: grasps(track, time: time, position: place.position, facing: place.facing), morphs: track.face(at: time, seed: seed)
         )
+    }
+
+    /// The gaits on either side of a speed, in step with each other, so that somebody can walk at any pace.
+    private func legs(_ step: ActorTrack.Step, female: Bool, manner: String?, weight: Float) -> [ActorRig.Blend] {
+        var ladder = [ActorTrack.Gait.slow, .normal, .fast, .run].map { Self.walkClip($0, female: female) }
+        if let manner, case let own = "\(female ? "f_" : "m_")walk_\(manner)", library.clips[own] != nil { (ladder[0], ladder[1]) = (own, own) }
+        let speeds = ladder.map { Float(library.clips[$0]?.speed ?? 1.1) }, speed = abs(step.speed)
+        var low = 0
+        while low < ladder.count - 2, speed > speeds[low + 1] { low += 1 }
+        let share = speeds[low + 1] > speeds[low] ? min(1, max(0, (speed - speeds[low]) / (speeds[low + 1] - speeds[low]))) : 1
+        func blend(_ i: Int, _ weight: Float) -> ActorRig.Blend {
+            let gait = library.gait(ladder[i])
+            return .init(clip: ladder[i], time: gait.left + Double(step.phase) * gait.cycle, weight: weight)
+        }
+        if ladder[low] == ladder[low + 1] || share > 0.999 { return [blend(low + 1, weight)] }
+        return [blend(low, weight * (1 - share)), blend(low + 1, weight * share)]
+    }
+
+    /// Metres that both feet together cover at a speed. Whoever moves somebody asks, so that feet never skate.
+    public func pace(at speed: Float, female: Bool, manner: String? = nil) -> Float {
+        let step = ActorTrack.Step(time: 0, position: .zero, facing: 0, phase: 0, speed: speed)
+        let parts = legs(step, female: female, manner: manner, weight: 1)
+        let total = parts.reduce(Float(0)) { sum, part in
+            let gait = library.gait(part.clip)
+            return sum + part.weight * Float(gait.cycle * gait.speed)
+        }
+        return max(0.3, total)
+    }
+
+    /// Where the hands are that hold on to something.
+    private func grasps(_ track: ActorTrack, time: Double, position: SIMD3<Float>, facing: Float) -> [ActorRig.Reach] {
+        guard let grasps = track.grasps else { return [] }
+        let turn = simd_quatf(angle: facing, axis: SIMD3(0, 1, 0))
+        return [ActorTrack.Grasp.Hand.left, .right].compactMap { hand in
+            guard let i = grasps.lastIndex(where: { $0.hand == hand && $0.time <= time }) else { return nil }
+            let now = grasps[i], last = grasps[..<i].last { $0.hand == hand }, before = last?.place
+            let x = Float(min(1, (time - now.time) / 0.4)), eased = x * x * (3 - 2 * x)
+            guard let place = now.place ?? before else { return nil }
+            let from = now.place != nil ? before : nil, at = from.map { $0 + (place - $0) * eased } ?? place
+            let weight: Float = now.place == nil ? 1 - eased : before == nil ? eased : 1
+            return .init(hand: hand, target: position + turn.act(at), weight: weight, along: (now.along ?? (now.place == nil ? last?.along : nil)).map(turn.act))
+        }
     }
 
     private func look(
@@ -104,7 +154,14 @@ public final class Troupe: Sendable {
 
     /// Times at which an actor's feet hit the floor, for the foley stage.
     public func footsteps(_ track: ActorTrack) -> [Double] {
-        track.moves.flatMap { move -> [Double] in
+        if let path = track.path {
+            // A foot comes down with every half of the cycle.
+            return zip(path, path.dropFirst()).flatMap { a, b -> [Double] in
+                let first = (a.phase * 2).rounded(.down), last = (b.phase * 2).rounded(.down)
+                return last > first && b.speed > 0.25 ? [b.time] : []
+            }
+        }
+        return track.moves.flatMap { move -> [Double] in
             guard let clip = library.clips[Self.walkClip(move.gait, female: track.isFemale)], clip.speed > 0 else { return [] }
             let cycle = Double(clip.frames - 1) / library.rate
             var steps: [Double] = []

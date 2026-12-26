@@ -269,7 +269,7 @@ extension Bench {
             }
         }
         part("baffle", out: v(0, 0, -0.95), anchor: v(-half.x * 0.3, y + half.y * 0.3, -depth * 0.62)) { s in s.slab(.white, (0 ..< sides).map { rim($0) * 0.68 }, thick: 0.002, at: v(0, y, -depth * 0.62)) }
-        part("front", out: v(0, 0, -0.95), anchor: v(-half.x * 0.5, y - half.y * 0.5, -depth)) { s in s.slab(.glow, (0 ..< sides).map { rim($0) * 0.99 }, thick: 0.002, at: v(0, y, -depth - 0.002)) }
+        part("front", out: v(0, 0, -0.95), anchor: v(-half.x * 0.5, y - half.y * 0.5, -depth)) { s in s.slab(.face, (0 ..< sides).map { rim($0) * 0.99 }, thick: 0.002, at: v(0, y, -depth - 0.002)) }
         part("grid", out: v(0, 0, -1.15), anchor: v(half.x * 0.7, y + half.y * 0.5, -depth - 0.05)) { s in
             let n = 9, z = -depth - 0.045
             for i in 0 ... n {

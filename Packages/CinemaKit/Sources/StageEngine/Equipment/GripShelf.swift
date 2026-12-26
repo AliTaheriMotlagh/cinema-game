@@ -30,9 +30,19 @@ extension Bench {
         case "dolly": dolly(model)
         case "crane": crane(model)
         case "stabiliser": stabiliser(model)
+        case "tape": tape(model)
         default: return false
         }
         return true
+    }
+
+    /// Two strips on the floor: the toes go to the long one.
+    private mutating func tape(_ colour: String) {
+        let finish: Sculpt.Finish = switch colour { case "blue": .blue; case "yellow": .yellow; case "green": .green; case "orange": .orange; default: .red }
+        part("tape", out: .zero, anchor: .zero) { s in
+            s.block(finish, v(0, 0.0015, 0.2), v(0.3, 0.002, 0.05), round: 0.0005)
+            s.block(finish, v(0, 0.0015, 0.08), v(0.05, 0.002, 0.2), round: 0.0005)
+        }
     }
 
     private mutating func cStand(_ model: String) {
