@@ -1,0 +1,4 @@
+18b31ad The rental house, and a cast that speaks both languages [skip ci]
+try-testBothLanguages on iPhone 17e, iOS-26-5
+Packages/CinemaKit/Sources/SoundLab/Speech/PersianSpelling.swift:127:56: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+FAIL try-testBothLanguages (434 s)
