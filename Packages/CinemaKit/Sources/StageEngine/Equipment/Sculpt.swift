@@ -154,8 +154,13 @@ struct Sculpt {
                 let p0 = points[max(i - 1, 0)], p1 = points[i], p2 = points[i + 1], p3 = points[min(i + 2, points.count - 1)]
                 for k in 0 ..< 6 {
                     let t = Float(k) / 6
-                    let a = 2 * p1, b = (p2 - p0) * t, c = (2 * p0 - 5 * p1 + 4 * p2 - p3) * (t * t), d = (3 * p1 - p0 - 3 * p2 + p3) * (t * t * t)
-                    path.append((a + b + c + d) / 2)
+                    // One step at a time: older compilers lose their way in a longer sum.
+                    var point: SIMD3<Float> = 3 * (p1 - p2)
+                    point = (point + p3 - p0) * t
+                    point += 2 * p0 - 5 * p1
+                    point = (point + 4 * p2 - p3) * t
+                    point = (point + p2 - p0) * t
+                    path.append(point / 2 + p1)
                 }
             }
             path.append(points[points.count - 1])

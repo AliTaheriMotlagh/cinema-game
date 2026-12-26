@@ -63,6 +63,14 @@ final class VoiceTape {
         return take
     }
 
+    /// A take as the microphone heard it: nothing cut, nothing made louder. It is gone from the disk afterwards.
+    func hand(over key: String) -> (samples: [Float], rate: Double)? {
+        defer { erase(key) }
+        guard let file = try? AVAudioFile(forReading: Self.file(key)), let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length)),
+              (try? file.read(into: buffer)) != nil, let channels = buffer.floatChannelData else { return nil }
+        return (Array(UnsafeBufferPointer(start: channels[0], count: Int(buffer.frameLength))), file.processingFormat.sampleRate)
+    }
+
     func erase(_ key: String) {
         try? FileManager.default.removeItem(at: Self.file(key))
         ready[key] = nil

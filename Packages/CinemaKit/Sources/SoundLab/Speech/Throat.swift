@@ -43,10 +43,11 @@ package struct Throat: Sendable {
     }
 
     /// - Parameter noise: a fixed breath, for tests. Otherwise the seed makes one.
-    package func sing(_ score: SpeechNetwork.Score, _ build: Build, seed: UInt64, noise given: [Float]? = nil) -> [Float] {
+    package func sing(_ score: SpeechNetwork.Score, _ build: Build, seed: UInt64, isWhispered: Bool = false, noise given: [Float]? = nil) -> [Float] {
         let frames = score.pitch.count, count = frames * config.hop * scale
         guard frames > 0 else { return [] }
-        let pulses = pulses(score.pitch, grain: Float(build.grain)), breath = given ?? Self.breath(count, seed: seed, strength: Float(scale).squareRoot())
+        // Whoever whispers says the same with the same mouth, but the cords stand open: only air goes through.
+        let pulses = isWhispered ? Self.breath(count, seed: seed &+ 7, strength: 0.6) : pulses(score.pitch, grain: Float(build.grain)), breath = given ?? Self.breath(count, seed: seed, strength: Float(scale).squareRoot())
         let h = score.harmonic, n = score.noise, front = config.cepCausal, back = config.cepAnti, split = front + back
         let slow = config.hop / config.synthHop, quick = config.hop / config.noiseHop
 

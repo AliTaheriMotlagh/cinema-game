@@ -40,7 +40,7 @@ final class Company {
         for (index, cue) in work.cues(manifest: manifest).enumerated() {
             guard case let .speak(text) = cue.action, let actor = work.state.actor(cue.actor) else { continue }
             if let page = work.page, let own = tape.recording(of: text, by: page.character(cue.actor), in: page.id) {
-                out[index] = own
+                out[index] = await booth.lips(for: own, saying: text)
                 continue
             }
             let way = Delivery.feeling(cue.emotion.rawValue).played(0.4 + 0.6 * work.intensity)

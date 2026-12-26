@@ -211,7 +211,8 @@ extension Bench {
                 s.knob(.red, v(0.072, 0, 0.026), axis: v(1, 0, 0), 0.007, 0.014)
             }
         }
-        for (i, name) in (isBig ? ["tray", "tray2"] : ["tray"]).enumerated() {
+        let trays: [String] = isBig ? ["tray", "tray2"] : ["tray"]
+        for (i, name) in trays.enumerated() {
             let z = -0.012 - 0.022 * Float(i)
             part(name, out: v(0, 0.16 + 0.05 * Float(i), 0), anchor: v(0.03, high * 0.6, z)) { s in
                 s.frame(.grey, v(0, 0.004, z), SIMD2(wide * 0.68, high * 0.88), 0.0045)

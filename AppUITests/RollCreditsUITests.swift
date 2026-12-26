@@ -248,6 +248,34 @@ final class RollCreditsUITests: XCTestCase {
         XCTAssertTrue(element("shift.writer").waitForExistence(timeout: 10), "The day does not lead back to the job")
     }
 
+    /// A round for the ears in the dubbing room, and one in the rental house. Any answer will do: what counts is that nobody gets stuck.
+    func testRoundsOfTheQuickGames() {
+        func round(_ questions: Int, _ what: String) {
+            for i in 0 ..< questions {
+                let option = element("option.0"), next = element("goOn")
+                XCTAssertTrue(option.waitForExistence(timeout: 30), "\(what): question \(i + 1) never came")
+                // A line has to be heard before anybody may answer it.
+                for _ in 0 ..< 20 where !next.exists { option.tap(); if next.waitForExistence(timeout: 1) { break } }
+                if i == 0 { keep(what) }
+                tap("goOn")
+            }
+            XCTAssertTrue(element("verdict").waitForExistence(timeout: 20), "\(what): no verdict")
+            keep("\(what), over")
+        }
+        launch("-openVoice", "word")
+        round(5, "The dubbing room")
+        tap("leave")
+        XCTAssertTrue(element("voice.ear").waitForExistence(timeout: 20))
+        launch("-openRental", "name")
+        round(6, "The rental house")
+        tap("leave")
+        tap("today")
+        XCTAssertTrue(wayOut().waitForExistence(timeout: 30))
+        keep("On the table")
+        wayOut().tap()
+        XCTAssertTrue(element("today").waitForExistence(timeout: 20))
+    }
+
     /// The whole game turns round for Persian, and back.
     func testBothLanguages() {
         launch("-language", "en")

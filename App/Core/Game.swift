@@ -29,6 +29,9 @@ enum Route: Hashable {
     case item(String)
     case assembly(String, String)
     case rental(RentalGame)
+    /// The dubbing room, and one of its games.
+    case voices
+    case voice(VoiceGame)
     case notices
 }
 

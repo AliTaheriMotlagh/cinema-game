@@ -26,6 +26,10 @@ func write(_ image: CGImage, to path: String) throws {
 if CommandLine.arguments.dropFirst().first == "read" { Voices.read(); exit(0) }
 if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "say" { try Voices.say(CommandLine.arguments[3], to: CommandLine.arguments[2]); exit(0) }
 
+if CommandLine.arguments.count >= 2, CommandLine.arguments[1] == "ear" { Voices.ear(); exit(0) }
+if CommandLine.arguments.count >= 2, CommandLine.arguments[1] == "lean" { Voices.lean(); exit(0) }
+if CommandLine.arguments.count >= 2, CommandLine.arguments[1] == "manner" { Voices.manner(); exit(0) }
+if CommandLine.arguments.count >= 2, CommandLine.arguments[1] == "follow" { try Voices.follow(); exit(0) }
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "act" { try await Voices.act(to: CommandLine.arguments[2]); exit(0) }
 if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "voices" { try Voices.many(CommandLine.arguments[2], to: CommandLine.arguments[3]); exit(0) }
 

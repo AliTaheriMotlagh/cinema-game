@@ -1,0 +1,96 @@
+import FilmScience
+import StageEngine
+import StageModel
+import StudioCore
+import SwiftUI
+import Wording
+
+/// The dubbing room: a dark room, a face on the screen, and five games with voices.
+struct VoicesScreen: View {
+    @Environment(Game.self) private var game
+    @Environment(Stage.self) private var stage
+    @Environment(\.room) private var room
+
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            StageView().ignoresSafeArea().accessibilityHidden(true)
+            LinearGradient(colors: [.black.opacity(0.15), .black.opacity(0.2), .black.opacity(0.92)], startPoint: .top, endPoint: .bottom).ignoresSafeArea().allowsHitTesting(false)
+            ScrollView {
+                VStack(alignment: .leading, spacing: px(20)) {
+                    VStack(alignment: .leading, spacing: px(8)) {
+                        Spacer(minLength: 0)
+                        Text(say("The dubbing room")).font(.title(40)).accessibilityAddTraits(.isHeader)
+                        Text(say("Hear feelings, change a meaning with one word, and give your own voice to a film.")).font(.label(17)).foregroundStyle(.white.opacity(0.85)).fixedSize(horizontal: false, vertical: true)
+                    }
+                    .shadow(color: .black.opacity(0.8), radius: 6).frame(maxWidth: px(480), minHeight: room.height * (room.isShallow ? 0.42 : 0.58), alignment: .leading)
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: px(250)), spacing: px(12), alignment: .top)], spacing: px(12)) {
+                        ForEach(VoiceGame.allCases.filter { VoiceTape.isPossible || !$0.speaks }) { card($0) }
+                    }
+                    .remoteRegion()
+                    Text(say("Every line in this room is said by a voice that was made for the game, or by you. What you record is listened to on this device and then forgotten.")).font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true).frame(maxWidth: px(620), alignment: .leading)
+                }
+                .padding(.horizontal, px(26)).padding(.bottom, px(40)).frame(maxWidth: px(1180)).frame(maxWidth: .infinity)
+            }
+            .scrollClipDisabled()
+            BackButton().inCorner()
+        }
+        .background(Theme.black)
+        .onAppear {
+            VoiceSet.open(stage, game.content, cast: "ines", isWide: room.width > room.height * 1.15, isMirrored: game.language.isRightToLeft, room: room)
+            game.sound.ambience(set: "office", isNight: true, gain: 0.25)
+        }
+    }
+
+    private func card(_ quiz: VoiceGame) -> some View {
+        Button { game.path.append(.voice(quiz)); Haptics.click() } label: {
+            VStack(alignment: .leading, spacing: px(6)) {
+                HStack {
+                    Image(systemName: quiz.symbol).font(.symbol(20, .semibold)).foregroundStyle(quiz.speaks ? Theme.record : Theme.lamp)
+                    Spacer()
+                    if game.progress.attempts(quiz.id) > 0 { Stars(count: game.progress.stars(quiz.id), size: 13) } else if quiz.speaks { Text(say("Needs your voice")).font(.label(12)).foregroundStyle(Theme.dim) }
+                }
+                Text(quiz.title.said).font(.title(19)).multilineTextAlignment(.leading)
+                Text(quiz.line.said).font(.label(14)).foregroundStyle(.white.opacity(0.75)).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+            }
+            .padding(px(16)).frame(maxWidth: .infinity, alignment: .leading).frame(minHeight: px(150)).background(Theme.slate.opacity(0.94), in: .rect(cornerRadius: px(8)))
+            .overlay(RoundedRectangle(cornerRadius: px(8)).stroke(Theme.line)).contentShape(.rect)
+        }
+        .buttonStyle(Press()).accessibilityElement(children: .combine).accessibilityIdentifier("voice.\(quiz.rawValue)")
+    }
+}
+
+extension VoiceGame {
+    var symbol: String {
+        switch self {
+        case .ear: "ear"
+        case .word: "text.word.spacing"
+        case .lean: "mic.fill"
+        case .play: "theatermasks.fill"
+        case .dub: "film"
+        }
+    }
+}
+
+/// A face in the light of a dark office. It listens, or it speaks with whatever voice it is given.
+enum VoiceSet {
+    static func open(_ stage: Stage, _ content: StageContent, cast: String, isWide: Bool, isMirrored: Bool, room: CGSize) {
+        guard let manifest = try? content.manifest("office"), let mark = manifest.marks.first(where: { $0.id == "desk" }) else { return }
+        var state = StageState(set: "office", camera: AutoCrew.stock(for: .named("reel1")), actors: [ActorState(id: "a", cast: cast, position: mark.position, facing: mark.facing)], atmosphere: ScriptScene.named("reel1").atmosphere())
+        state.camera.aspect = .wide
+        state.camera.focalLength = 65
+        stage.open(Setup(state: state, grade: Grade(look: "ember", lookStrength: 0.8)))
+        guard let person = stage.people["a"] else { return }
+        // The picture covers the whole screen, and the face stands where the words are not.
+        let aspect = state.camera.aspect.rawValue, margin = px(60), wide = max(room.width + margin * 2, (room.height + margin * 2) * aspect), tall = wide / aspect
+        let x = isWide ? (isMirrored ? 0.25 : 0.75) : 0.5, y = isWide ? 0.36 : 0.21
+        let eyes = SIMD2(0.5 + (x - 0.5) * room.width / wide, 0.5 + (y - 0.5) * room.height / tall)
+        Operator.frame(&stage.setup.state.camera, on: person, heads: (isWide ? 3.1 : 6) * tall / room.height, angle: isMirrored ? 14 : -14, eyes: eyes)
+        AutoCrew.light(&stage.setup.state, people: stage.people, manifest: manifest, mood: .tense)
+        stage.hidesGear = true
+        stage.allowsCamera = false
+        stage.monitor = Monitor()
+        let side = -(wide - room.width) / 2, over = -(tall - room.height) / 2
+        stage.insets = EdgeInsets(top: over, leading: side, bottom: over, trailing: side)
+    }
+}

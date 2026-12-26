@@ -14,7 +14,6 @@ package struct Acting: Sendable {
     package var range: Float = 1
     /// Semitones for the whole line, by the build of the throat: the mouth does not know about it.
     package var shift: Float = 0
-    package var isWhispered = false
     /// Semitones that the voice shakes when somebody is close to tears.
     package var tremble: Float = 0
     /// Semitones that it wanders by itself. Nobody holds a note like an organ.
@@ -34,7 +33,6 @@ package struct Acting: Sendable {
         }
         if !lifts.isEmpty { for (row, lift) in Self.soft(owner.map { lifts[$0] }, over: Int(config.pace * 0.07)).enumerated() { plan[row, 0] += lift * semitone } }
         if !forces.isEmpty { for (row, force) in Self.soft(owner.map { forces[$0] }, over: Int(config.pace * 0.05)).enumerated() { plan[row, 2] += force / 8.686 / Float(config.energyScale) } }
-        if isWhispered { for row in 0 ..< frames { plan[row, 1] = -1 } }
         var state = seed &+ 77, drift: Float = 0
         return (0 ..< frames).map { row in
             state = state &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407

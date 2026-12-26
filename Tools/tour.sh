@@ -1,10 +1,10 @@
 #!/bin/bash
 # Lets the game walk through its screens and photographs each one when it says it is ready.
 #
-#     Tools/tour.sh <booted simulator, or "mac"> <RollCredits.app> <folder for the pictures> [short|full|days|own|house] [en|fa]
+#     Tools/tour.sh <booted simulator, or "mac"> <RollCredits.app> <folder for the pictures> [short|full|days|own|house|voices] [en|fa]
 set -uo pipefail
 device=$1 app=$2 out=$3 flag=-tour language=${5:-en}
-case ${4:-short} in full) flag=-fullTour;; days) flag=-dayTour;; own) flag=-ownTour;; house) flag=-houseTour;; esac
+case ${4:-short} in full) flag=-fullTour;; days) flag=-dayTour;; own) flag=-ownTour;; house) flag=-houseTour;; voices) flag=-voiceTour;; esac
 mkdir -p "$out"
 out=$(cd "$out" && pwd) log=$out/tour.log
 : > "$log"
@@ -43,6 +43,9 @@ else
     xcrun simctl terminate "$device" "$id" > /dev/null 2>&1
     notes=$(xcrun simctl get_app_container "$device" "$id" data)/tmp
     mkdir -p "$notes"; rm -f "$notes"/shot-*
+    # A simulator keeps everything under /tmp to itself, so the log lies where both of us can read it.
+    log=$notes/tour.log
+    : > "$log"
     xcrun simctl launch --terminate-running-process --stdout="$log" --stderr="$log.err" "$device" "$id" -freshStart $flag -hush YES -language "$language" > /dev/null || { echo "The game did not launch"; exit 1; }
     shoot() { xcrun simctl io "$device" screenshot --type=jpeg "$1" > /dev/null 2>&1; }
     # Asked for as a whole: grep leaving early would look like a crash.
@@ -81,4 +84,5 @@ grep "^unsaid" "$log" | sort -u | head -60
 grep "^frames" "$log" | sed 's/[^0-9 ]//g' | awk '{n++; s+=$1; if (min == "" || $1 < min) min = $1} END {if (n) printf "frames: %.0f a second on average, %d at worst\n", s / n, min}'
 echo "graphics memory: $(sed -n 's/^frames.* \([0-9]*\) MB.*/\1/p' "$log" | sort -n | tail -1) MB at most"
 stop
+[ "$log" = "$out/tour.log" ] || cp "$log" "$out/tour.log"
 [ $state = over ]

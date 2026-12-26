@@ -58,6 +58,18 @@ public actor VoiceBooth {
         return take
     }
 
+    /// Lays somebody's take over the words they were given. Nothing of it is kept.
+    public func follow(_ samples: [Float], rate: Double, saying text: String) -> Heard? { speaker.follow(Ear.listen(to: samples, rate: rate), saying: text) }
+
+    /// A line from the microphone has no lips yet. The words are known, so the ear can find them.
+    public func lips(for take: Recording, saying text: String) -> Recording {
+        guard take.mouth.isEmpty, let heard = speaker.follow(Ear.listen(to: take.audio), saying: text), heard.nearness < 1 else { return take }
+        var out = take
+        out.words = heard.words
+        out.mouth = heard.sounds.compactMap { $0.end > $0.start ? ($0.sound.mouth, $0.start, $0.end) : nil }
+        return out
+    }
+
     private static let run = (before: 0.02, after: 0.12)
 
     /// From just before the first sound to just after the last one.

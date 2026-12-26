@@ -99,6 +99,7 @@ public final class Speaker: Sendable {
 
     private let english: Lazy<Voice>, persian: Lazy<Voice>
     private let englishReader: Lazy<EnglishReader>, persianReader: Lazy<PersianReader>
+    let models = Models()
 
     /// - Parameter folder: Content/voices.
     public init(folder: URL) {
@@ -131,11 +132,13 @@ public final class Speaker: Sendable {
         build.breath += way.breath
         build.grain = min(1, build.grain + way.grain)
         build.length *= 1 - 0.04 * way.smile
+        // Without the cords there is little left down low.
+        if way.isWhispered { build.edge += 2.5 }
         var out = Utterance(rate: Double(voice.throat.rate), pace: 1 / frame), heard = [Int: (Double, Double)]()
         for (n, breath) in reading.breaths(limit: 170).enumerated() {
             let acting = acting(breath, timbre, build, way, seed: way.seed &+ UInt64(n) &* 131, config)
             let score = voice.network.score(breath, voice: mix.isEmpty ? [0: 1] : mix, acting: acting)
-            let samples = voice.throat.sing(score, build, seed: way.seed &+ UInt64(n))
+            let samples = voice.throat.sing(score, build, seed: way.seed &+ UInt64(n), isWhispered: way.isWhispered)
             var time = out.duration
             for (sound, length) in zip(breath, score.lengths) {
                 let end = time + Double(length) * frame
@@ -143,7 +146,7 @@ public final class Speaker: Sendable {
                 if let word = sound.word { heard[word] = (heard[word]?.0 ?? time, end) }
                 time = end
             }
-            out.pitch += zip(score.pitch, score.isVoiced).map { $1 ? $0 : 0 }
+            out.pitch += zip(score.pitch, score.isVoiced).map { $1 && !way.isWhispered ? $0 : 0 }
             out.strength += score.strength.map { $0 * Float(config.energyScale) * 8.686 }
             out.samples += samples
         }
@@ -186,7 +189,6 @@ public final class Speaker: Sendable {
         }
         acting.range = Float(timbre.range * way.range)
         acting.shift = Float(build.pitch)
-        acting.isWhispered = way.isWhispered
         acting.tremble = Float(way.tremble)
         acting.seed = seed
         return acting
