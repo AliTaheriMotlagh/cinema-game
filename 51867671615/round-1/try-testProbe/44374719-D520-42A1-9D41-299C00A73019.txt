@@ -1,0 +1,60 @@
+Application, 0x109c421c0, pid: 37245, label: 'Roll Credits' <App element pid: 37245>
+  Window (Main), 0x109c41900, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 37245, elementOrHash.elementID: 4415212544.4>
+    Other, 0x109c41a40, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 37245, elementOrHash.elementID: 4485360128.5>
+      Other, 0x109c41b80, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 37245, elementOrHash.elementID: 4487628032.6>
+        Other, 0x109c41cc0, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 37245, elementOrHash.elementID: 4415210496.7>
+          Other, 0x109c41e00, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 37245, elementOrHash.elementID: 4484776384.8>
+            Other, 0x109c41f40, {{0.0, 0.0}, {844.0, 390.0}}, Disabled <AX element pid: 37245, elementOrHash.elementID: 4878066688.98>
+            Other, 0x109c42940, {{0.0, 0.0}, {844.0, 390.0}}, identifier: 'picture', label: 'تصویر', Disabled <AX element pid: 37245, elementOrHash.elementID: 4484825088.99>
+            Other, 0x109c42a80, {{0.0, 0.0}, {844.0, 390.0}}, Disabled <AX element pid: 37245, elementOrHash.elementID: 4484830464.100>
+            Button, 0x109c417c0, {{22.0, 10.0}, {44.0, 44.0}}, identifier: 'back', label: 'برگشت', Disabled <AX element pid: 37245, elementOrHash.elementID: 4484825984.116>
+            Other, 0x109c41040, {{407.7, 10.0}, {136.0, 32.0}}, identifier: 'goal.Close-up', label: 'نمای نزدیک', value: نمای باز، هنوز نه, Disabled <AX element pid: 37245, elementOrHash.elementID: 4484833152.102>
+              StaticText, 0x109c41180, {{461.7, 16.5}, {54.0, 19.0}}, label: 'نمای نزدیک', Disabled <AX element pid: 37245, elementOrHash.elementID: 4484830016.117>
+              StaticText, 0x109c412c0, {{416.7, 15.8}, {40.0, 20.3}}, label: 'نمای باز', Disabled <AX element pid: 37245, elementOrHash.elementID: 4484832256.118>
+            Other, 0x109c41400, {{218.7, 10.0}, {184.0, 32.0}}, identifier: 'goal.Eyes on the upper third', label: 'چشم‌ها روی یک‌سوم بالا', value: ۳۶%، برآورده شد, Disabled <AX element pid: 37245, elementOrHash.elementID: 4484834944.103>
+              Image, 0x109c41540, {{383.3, 23.0}, {7.0, 6.3}}, identifier: 'checkmark', label: 'Selected', Selected, Disabled <AX element pid: 37245, elementOrHash.elementID: 4484831808.119>
+              StaticText, 0x109c41680, {{258.0, 16.5}, {116.7, 19.0}}, label: 'چشم‌ها روی یک‌سوم بالا', Disabled <AX element pid: 37245, elementOrHash.elementID: 4484833600.120>
+              StaticText, 0x109c42d00, {{227.7, 15.8}, {25.3, 20.3}}, label: '۳۶%', Disabled <AX element pid: 37245, elementOrHash.elementID: 4484834496.121>
+            Other, 0x109c42e40, {{74.0, 10.0}, {139.7, 32.0}}, identifier: 'goal.Eyes sharp', label: 'چشم‌ها واضح', value: واضح، برآورده شد, Disabled <AX element pid: 37245, elementOrHash.elementID: 4484836288.104>
+              Image, 0x109c42f80, {{194.3, 23.0}, {7.0, 6.3}}, identifier: 'checkmark', label: 'Selected', Selected, Disabled <AX element pid: 37245, elementOrHash.elementID: 4484831360.122>
+              StaticText, 0x109c430c0, {{117.7, 16.5}, {68.0, 19.0}}, label: 'چشم‌ها واضح', Disabled <AX element pid: 37245, elementOrHash.elementID: 4484835392.123>
+              StaticText, 0x109c43200, {{83.0, 15.8}, {29.7, 20.3}}, label: 'واضح', Disabled <AX element pid: 37245, elementOrHash.elementID: 4484835840.124>
+            Button, 0x109c43340, {{726.0, 10.0}, {44.0, 44.0}}, identifier: 'showMe', label: 'نشانم بده. ۸ امتیاز کم می‌کند', Disabled <AX element pid: 37245, elementOrHash.elementID: 4484836736.125>
+            Button, 0x109c43480, {{778.0, 10.0}, {44.0, 44.0}}, identifier: 'steps', label: 'مرحله‌ها', Disabled <AX element pid: 37245, elementOrHash.elementID: 4484837184.126>
+            Button, 0x109c435c0, {{753.0, 142.0}, {44.0, 44.0}}, identifier: 'peaking', label: 'پیکینگ فوکوس', Disabled <AX element pid: 37245, elementOrHash.elementID: 4484837632.127>
+            Other, 0x109c43700, {{22.0, 274.0}, {96.0, 96.0}}, identifier: 'stick', label: 'راه بردن دوربین', Disabled <AX element pid: 37245, elementOrHash.elementID: 4484838976.108>
+              Image, 0x109c43840, {{22.0, 274.0}, {96.0, 96.0}}, identifier: 'arrow.up.and.down.and.arrow.left.and.right', label: 'arrow.up.and.down.and.arrow.left.and.right', Disabled <AX element pid: 37245, elementOrHash.elementID: 4484838528.128>
+            Button, 0x109c43980, {{128.0, 326.0}, {85.7, 44.0}}, identifier: 'tool.move', label: 'حرکت', value: دسته, Disabled <AX element pid: 37245, elementOrHash.elementID: 4484840768.109>
+              StaticText, 0x109c43ac0, {{139.0, 338.5}, {28.7, 19.0}}, label: 'حرکت', Disabled <AX element pid: 37245, elementOrHash.elementID: 4484839424.129>
+              StaticText, 0x109c43c00, {{173.7, 337.8}, {29.0, 20.3}}, label: 'دسته', Disabled <AX element pid: 37245, elementOrHash.elementID: 4484839872.130>
+            Button, 0x109c43d40, {{218.7, 326.0}, {81.7, 44.0}}, identifier: 'tool.lens', label: 'لنز', value: 35 mm, Selected, Disabled <AX element pid: 37245, elementOrHash.elementID: 4484901824.110>
+              StaticText, 0x109c43e80, {{229.7, 338.5}, {12.7, 19.0}}, label: 'لنز', Disabled <AX element pid: 37245, elementOrHash.elementID: 4484900928.131>
+              StaticText, 0x106623980, {{248.3, 337.8}, {41.0, 20.3}}, label: '35 mm', Disabled <AX element pid: 37245, elementOrHash.elementID: 4484901376.132>
+            Button, 0x106623200, {{305.3, 326.0}, {114.0, 44.0}}, identifier: 'tool.focus', label: 'فوکوس', value: ۵٫۸۷ متر, Disabled <AX element pid: 37245, elementOrHash.elementID: 4484904064.111>
+              StaticText, 0x106623340, {{316.3, 338.5}, {36.3, 19.0}}, label: 'فوکوس', Disabled <AX element pid: 37245, elementOrHash.elementID: 4484902720.133>
+              StaticText, 0x106623480, {{358.7, 337.8}, {49.7, 20.3}}, label: '۵٫۸۷ متر', Disabled <AX element pid: 37245, elementOrHash.elementID: 4484903168.134>
+            Other, 0x1066235c0, {{431.3, 330.0}, {318.7, 36.0}}, identifier: 'dial.Focal length', label: 'فاصله‌ی کانونی', value: 35 mm, Disabled <AX element pid: 37245, elementOrHash.elementID: 4484904512.112>
+            Button, 0x106623700, {{760.0, 290.7}, {62.0, 79.3}}, identifier: 'take', label: '۲ هدف از ۳ هدف برآورده شده', Disabled <AX element pid: 37245, elementOrHash.elementID: 4484906304.113>
+              StaticText, 0x106623840, {{779.8, 310.7}, {22.3, 22.0}}, label: '⁦۲/۳⁩', Disabled <AX element pid: 37245, elementOrHash.elementID: 4484904960.135>
+              StaticText, 0x109d38000, {{773.8, 352.7}, {34.3, 17.3}}, label: 'هدف‌ها', Disabled <AX element pid: 37245, elementOrHash.elementID: 4484905408.136>
+            ScrollView, 0x109d38140, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 37245, elementOrHash.elementID: 4879256576.114>
+              Other, 0x109d38280, {{0.0, 0.0}, {797.0, 415.3}} <AX element pid: 37245, elementOrHash.elementID: 4877979648.137>
+                StaticText, 0x109d383c0, {{560.3, 46.0}, {136.7, 22.0}}, label: 'فیلم‌بردار (اپراتور دوربین)' <AX element pid: 37245, elementOrHash.elementID: 4484775936.139>
+                StaticText, 0x109d38500, {{572.7, 82.0}, {124.3, 50.3}}, label: 'نمای نزدیک' <AX element pid: 37245, elementOrHash.elementID: 4484858304.140>
+                StaticText, 0x109d38640, {{147.0, 146.3}, {550.0, 50.0}}, label: 'نمای نزدیک می‌گوید: این مهم است. قاب را با چهره پر کن، باریکه‌ای از مو را بِبُر و چشم‌ها را روی یک‌سوم بالا نگه دار.' <AX element pid: 37245, elementOrHash.elementID: 4484859200.141>
+                StaticText, 0x109d38780, {{692.0, 210.3}, {5.0, 25.0}}, label: '۱' <AX element pid: 37245, elementOrHash.elementID: 4484859648.142>
+                StaticText, 0x109d388c0, {{483.0, 210.3}, {184.0, 25.0}}, label: 'جلو برو تا چهره قاب را پر کند.' <AX element pid: 37245, elementOrHash.elementID: 4484860096.143>
+                StaticText, 0x109d38a00, {{688.0, 244.3}, {9.0, 25.0}}, label: '۲' <AX element pid: 37245, elementOrHash.elementID: 4484860544.144>
+                StaticText, 0x109d38b40, {{434.3, 244.3}, {232.7, 25.0}}, label: 'چشم‌ها را حدود یک‌سوم از بالا بگذار.' <AX element pid: 37245, elementOrHash.elementID: 4484860992.145>
+                StaticText, 0x109d38c80, {{686.0, 278.3}, {11.0, 25.0}}, label: '۳' <AX element pid: 37245, elementOrHash.elementID: 4484861440.146>
+                StaticText, 0x109d38dc0, {{360.3, 278.3}, {306.7, 25.0}}, label: 'روی چشم‌ها فوکوس کن، هیچ وقت روی بینی نه.' <AX element pid: 37245, elementOrHash.elementID: 4484862336.147>
+                Button, 0x109d38f00, {{559.7, 321.3}, {137.3, 48.0}}, identifier: 'start', label: 'برو سر صحنه' <AX element pid: 37245, elementOrHash.elementID: 4484862784.148>
+              Other, 0x109d39040, {{8.0, 47.3}, {30.0, 295.3}}, label: 'Vertical scroll bar, 2 pages', value: 0% <AX element pid: 37245, elementOrHash.elementID: 4898747392.138>
+                Other, 0x109d39180, {{35.0, 50.3}, {3.0, 259.3}} <AX element pid: 37245, elementOrHash.elementID: 4484865920.149>
+              Other, 0x109d392c0, {{8.0, 47.3}, {30.0, 295.3}}, label: 'Vertical scroll bar, 2 pages', value: 0% <AX element pid: 37245, elementOrHash.elementID: 4898747392.138>
+                Other, 0x109d39400, {{35.0, 50.3}, {3.0, 259.3}} <AX element pid: 37245, elementOrHash.elementID: 4484865920.149>
+            Button, 0x109d39540, {{778.0, 12.0}, {44.0, 44.0}}, identifier: 'back', label: 'برگشت' <AX element pid: 37245, elementOrHash.elementID: 4484863680.115>
+            StaticText, 0x109d39680, {{358.0, 361.3}, {128.0, 8.7}}, identifier: 'probe', label: 'depth 2 presses 0 downs 2 no touch' <AX element pid: 37245, elementOrHash.elementID: 4484785792.26>
+  Window, 0x109d397c0, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 37245, elementOrHash.elementID: 4415270144.29>
+    Other, 0x109d39900, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 37245, elementOrHash.elementID: 4484792320.31>
+      Other, 0x109d39a40, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 37245, elementOrHash.elementID: 4484794560.33>

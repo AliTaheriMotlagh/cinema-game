@@ -1604,3 +1604,85 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testProbe]' started.
     t =     9.11s         Interface orientation changed to Landscape Right
     t =     9.91s         Setting up automation session
     t =    12.00s         Wait for com.rollcredits.game to idle
+    t =    60.43s Waiting 60.0s for "name" Any to exist
+    t =    61.66s     Checking `Expect predicate `existsNoRetry == 1` for object "name" Any`
+    t =    61.77s         Checking existence of `"name" Any`
+    t =    63.37s NOTE awake: true
+    t =    63.38s Open com.rollcredits.game
+    t =    63.38s     Launch com.rollcredits.game
+    t =    63.38s         Terminate com.rollcredits.game:35588
+    t =    64.81s             Interface orientation changed to Portrait
+2026-12-26 00:18:19.238 xcodebuild[8479:31744] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-26 00:18:19.238 xcodebuild[8479:31744] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    66.14s         Interface orientation changed to Landscape Right
+    t =    66.82s         Setting up automation session
+    t =    68.67s         Wait for com.rollcredits.game to idle
+    t =    74.17s Waiting 40.0s for "name" Any to exist
+    t =    75.18s     Checking `Expect predicate `existsNoRetry == 1` for object "name" Any`
+    t =    75.18s         Checking existence of `"name" Any`
+    t =    75.48s Tap "language.fa" Any
+    t =    75.48s     Wait for com.rollcredits.game to idle
+    t =    75.49s     Find the "language.fa" Any
+    t =    75.77s     Check for interrupting elements affecting "language.fa" Button
+    t =    76.52s     Synthesize event
+    t =    77.10s     Wait for com.rollcredits.game to idle
+    t =    77.17s Waiting 10.0s for "تیتراژ" StaticText to exist
+    t =    78.22s     Checking `Expect predicate `existsNoRetry == 1` for object "تیتراژ" StaticText`
+    t =    78.23s         Checking existence of `"تیتراژ" StaticText`
+    t =    78.42s Tap "name" Any
+    t =    78.42s     Wait for com.rollcredits.game to idle
+    t =    78.43s     Find the "name" Any
+    t =    78.75s     Check for interrupting elements affecting "name" TextField
+    t =    79.18s     Synthesize event
+    t =    79.58s     Wait for com.rollcredits.game to idle
+    t =    82.38s Type 'Ada
+' into "name" TextField
+    t =    82.39s     Wait for com.rollcredits.game to idle
+    t =    83.32s     Find the "name" TextField
+    t =    85.96s     Check for interrupting elements affecting "name" TextField
+    t =    87.00s     Synthesize event
+    t =    87.37s     Wait for com.rollcredits.game to idle
+    t =    89.85s Waiting 20.0s for "start" Any to exist
+    t =    90.92s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    90.92s         Checking existence of `"start" Any`
+    t =    95.34s Get all elements bound by index for: Elements matching predicate '"back" IN identifiers'
+    t =    96.51s Find the "back" Any
+    t =    97.30s Find the "back" Button
+    t =    97.76s Find the "back" Any
+    t =   101.00s Find the "back" Button
+    t =   102.39s Find the "back" Button
+    t =   104.04s Added attachment named '1 variant 0'
+    t =   104.05s Checking existence of `"start" Any`
+    t =   109.95s Get all elements bound by index for: Elements matching predicate '"back" IN identifiers'
+    t =   112.34s Find the "back" Any
+    t =   112.97s Find the "back" Button
+    t =   113.61s Requesting snapshot of accessibility hierarchy for app with pid 37245
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:34: error: -[RollCreditsUITests.RollCreditsUITests testProbe] : Failed to determine hittability of "back" Button: Activation point invalid and no suggested hit points based on element frame
+    t =   115.64s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testProbe]' failed (122.727 seconds).
+2026-12-26 00:19:16.348183+0000 RollCreditsUITests-Runner[35286:97530] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-26 00:19:16.539417+0000 RollCreditsUITests-Runner[35286:98138] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-26 00:19:40.220695+0000 RollCreditsUITests-Runner[38194:106097] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-26 00:19:42.299.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-26 00:19:42.300.
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-26 00:19:42.300.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-26 00:19:42.301.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+2026-12-26 00:19:42.797 xcodebuild[8479:31744] [MT] IDETestOperationsObserverDebug: 191.588 elapsed -- Testing started completed.
+2026-12-26 00:19:42.797 xcodebuild[8479:31744] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 00:19:42.797 xcodebuild[8479:31744] [MT] IDETestOperationsObserverDebug: 191.588 sec, +191.588 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-testProbe.xcresult
+
+Failing tests:
+	RollCreditsUITests.testProbe()
+
+** TEST FAILED **
+
+Testing started

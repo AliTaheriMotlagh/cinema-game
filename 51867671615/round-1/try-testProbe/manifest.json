@@ -1,0 +1,71 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "247082B7-66AF-44DA-B229-7FDFCC2276AE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "1 variant 0_0_56F875E2-365B-4CBC-8DF9-8E2B28FB95D5.png",
+        "timestamp" : 1798244337.659
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "8F0CD490-388F-4654-A3D6-CD8E70AF9593",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-26 at 12.18.40 AM",
+        "timestamp" : 1798244320.987
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "8B24A45A-01D0-436A-9EBF-526E2BEF85D4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-26 at 12.18.33 AM",
+        "timestamp" : 1798244313.194
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "08BC230E-F73B-40B4-BB14-51CDE0535A70",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-26 at 12.18.30 AM",
+        "timestamp" : 1798244310.711
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "F33C05F1-F07A-4DC0-B10F-5DB6D539EAB3.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-26 at 12.17.14 AM.mp4",
+        "timestamp" : 1798244234.719
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "44374719-D520-42A1-9D41-299C00A73019.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.rollcredits_0_4ECAEC4C-1566-4F59-AEDA-1C68AE1431E5.game",
+        "timestamp" : 1798244347.357
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "B5920F83-29C4-43CC-9693-CD4F61FC2FEF",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-26 at 12.19.07 AM",
+        "timestamp" : 1798244347.357
+      }
+    ],
+    "testIdentifier" : "RollCreditsUITests/testProbe()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/RollCreditsUITests/testProbe"
+  }
+]

@@ -1,2 +1,7 @@
 d34ccf0 The experiment repeats the steps of the test that failed [skip ci]
 try-testProbe on iPhone 17e, iOS-26-5
+AppUITests/RollCreditsUITests.swift:34: error: -[RollCreditsUITests.RollCreditsUITests testProbe] : Failed to determine hittability of "back" Button: Activation point invalid and no suggested hit points based on element frame
+Test Case '-[RollCreditsUITests.RollCreditsUITests testProbe]' failed (122.727 seconds).
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+FAIL try-testProbe (1195 s)
