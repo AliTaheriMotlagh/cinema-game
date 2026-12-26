@@ -150,7 +150,10 @@ final class FilmPlayer {
         stage.allowsCamera = hand != nil && allowsCamera
         stage.pilot = { [weak self] t, people in
             guard let self, index < film.scenes.count else { return (work.state.camera, false) }
-            if let hand { return (hand(t, people), false) }
+            if let hand {
+                game.stage.touch()
+                return (hand(t, people), false)
+            }
             let live = film.scenes[index]
             guard let cut = live.cut(at: t), let shot = live.shot(cut.shot) else { return (work.state.camera, false) }
             let isCut = shot.id != lastShot

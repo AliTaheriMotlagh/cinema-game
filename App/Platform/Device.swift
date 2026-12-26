@@ -1,3 +1,4 @@
+import StageEngine
 import SwiftUI
 import Wording
 
@@ -67,6 +68,28 @@ nonisolated enum Device {
         #else
         false
         #endif
+    }
+
+    /// How warm the machine is, and what helps it to stay cool.
+    @MainActor static func climate(screenRate: Int) -> Climate {
+        let heat: Climate.Heat = switch LaunchPlan.current.heat ?? ProcessInfo.processInfo.thermalState {
+        case .nominal: .cool
+        case .fair: .warm
+        case .serious: .hot
+        case .critical: .burning
+        @unknown default: .hot
+        }
+        #if os(macOS) || os(visionOS)
+        let isCooled = true
+        #else
+        let isCooled = false
+        #endif
+        #if os(tvOS)
+        let isSaving = false
+        #else
+        let isSaving = ProcessInfo.processInfo.isLowPowerModeEnabled
+        #endif
+        return Climate(heat: heat, isSaving: isSaving, isCooled: isCooled, screenRate: screenRate)
     }
 
     #if os(macOS)

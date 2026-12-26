@@ -41,23 +41,22 @@ private struct LivePicture: View {
 
 /// A needle on its scale: green is where it belongs. The value moves with every picture, so it is drawn and not laid out.
 private struct NeedleScale: View {
+    @Environment(Stage.self) private var stage
     var host: FloorHost
     var needle: FloorHost.Needle
 
     var body: some View {
         VStack(spacing: px(3)) {
             Text(needle.label).font(.label(12)).foregroundStyle(.white.opacity(0.85)).lineLimit(1).minimumScaleFactor(0.7).frame(maxWidth: .infinity, alignment: .leading)
-            TimelineView(.animation) { time in
-                Canvas { [date = time.date] context, size in
-                    guard date > .distantPast, let gauge = host.day?.world.gauges.first(where: { $0.id == needle.id }) else { return }
-                    let high = px(7), bar = CGRect(x: 0, y: size.height - high, width: size.width, height: high), isGood = gauge.good.contains(gauge.value)
-                    let good = CGRect(x: size.width * gauge.good.lowerBound, y: bar.minY, width: size.width * (gauge.good.upperBound - gauge.good.lowerBound), height: high)
-                    context.fill(Path(roundedRect: bar, cornerRadius: high / 2), with: .color(.white.opacity(0.16)))
-                    context.fill(Path(roundedRect: good, cornerRadius: high / 2), with: .color(Theme.good.opacity(0.45)))
-                    let x = min(size.width - px(2), max(px(2), size.width * gauge.value))
-                    context.fill(Path(roundedRect: CGRect(x: x - px(1.75), y: bar.minY - px(4), width: px(3.5), height: high + px(4)), cornerRadius: px(1.5)), with: .color(isGood ? .white : Theme.record))
-                    if !gauge.text.isEmpty { context.draw(Text(gauge.text).font(.gear(12)).foregroundStyle(isGood ? .white : Theme.record), at: CGPoint(x: size.width, y: 0), anchor: .topTrailing) }
-                }
+            Canvas { [picture = stage.pictures] context, size in
+                guard picture >= 0, let gauge = host.day?.world.gauges.first(where: { $0.id == needle.id }) else { return }
+                let high = px(7), bar = CGRect(x: 0, y: size.height - high, width: size.width, height: high), isGood = gauge.good.contains(gauge.value)
+                let good = CGRect(x: size.width * gauge.good.lowerBound, y: bar.minY, width: size.width * (gauge.good.upperBound - gauge.good.lowerBound), height: high)
+                context.fill(Path(roundedRect: bar, cornerRadius: high / 2), with: .color(.white.opacity(0.16)))
+                context.fill(Path(roundedRect: good, cornerRadius: high / 2), with: .color(Theme.good.opacity(0.45)))
+                let x = min(size.width - px(2), max(px(2), size.width * gauge.value))
+                context.fill(Path(roundedRect: CGRect(x: x - px(1.75), y: bar.minY - px(4), width: px(3.5), height: high + px(4)), cornerRadius: px(1.5)), with: .color(isGood ? .white : Theme.record))
+                if !gauge.text.isEmpty { context.draw(Text(gauge.text).font(.gear(12)).foregroundStyle(isGood ? .white : Theme.record), at: CGPoint(x: size.width, y: 0), anchor: .topTrailing) }
             }
             .frame(height: px(24)).keepsItsSides()
         }

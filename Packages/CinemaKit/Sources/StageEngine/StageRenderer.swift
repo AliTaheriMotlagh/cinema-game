@@ -44,9 +44,12 @@ public final class StageRenderer {
     public let device: MTLDevice
     public let content: StageContent
     public var quality: RenderQuality
-    /// Share of the quality's resolution in use, lowered when the device cannot keep up.
-    public private(set) var resolutionScale = 1.0
-    public var adaptsResolution = false
+    /// How often somebody wants a picture and how fine it may be. Without it every picture is as fine as the quality says.
+    public var pace: Pace?
+    public var adaptsResolution = false { didSet { if !adaptsResolution { fineness.startOver() } } }
+    private var fineness = Fineness()
+    /// Share of the quality's lines in use, lowered to keep the device cool and when it cannot keep up.
+    public var resolutionScale: Double { (pace?.share ?? 1) * fineness.share }
     /// Latest light-meter readings, a frame or two old.
     public private(set) var meters: [String: MeterResult] = [:]
     public private(set) var scope: ScopeImage?
@@ -54,7 +57,7 @@ public final class StageRenderer {
     /// How long the last picture had to wait until the graphics had room for it.
     public private(set) var waited = 0.0
 
-    let queue: MTLCommandQueue
+    private(set) var queue: MTLCommandQueue
     let library: ShaderLibrary
     let arena: FrameArena
     let gear: GearRoom
@@ -131,6 +134,15 @@ public final class StageRenderer {
         /// Something was drawn besides that is not drawn every time, so it says nothing about how fast the device is.
         var isLonger: Bool
     }
+
+    /// The graphics did not finish a picture. A phone takes them away from a game that somebody leaves, in the middle of the work.
+    private let failures = Mailbox<String>()
+    /// Why the last picture was not finished, for tests and logs.
+    public private(set) var failure: String?
+    /// How many pictures in a row were not finished.
+    private var losses = 0
+    /// For tests: the next picture is lost, as on a phone whose player answers a call.
+    public var losesNext = false
 
     private final class ActorBody {
         let asset: ActorAsset
@@ -357,7 +369,17 @@ public final class StageRenderer {
     }
 
     private func collect() {
+        if let failure = failures.take() {
+            self.failure = failure
+            _ = results.take()
+            losses += 1
+            // Whoever fails too often is no longer listened to. A new line to the graphics starts with a clean sheet.
+            if losses > 3, let new = device.makeCommandQueue() { queue = new }
+            startOver()
+            return
+        }
         guard let r = results.take() else { return }
+        losses = 0
         meters = r.meters
         if let s = r.scope { scope = s }
         if let a = r.adapted { adaptation = a }
@@ -366,13 +388,26 @@ public final class StageRenderer {
             received[String(id.dropFirst(Self.boardPrefix.count))] = SIMD3<Float>(m.colour)
         }
         guard adaptsResolution, !r.isLonger else { return }
-        // Stay under a 60 Hz frame with room for the interface.
-        if gpuTime > 0.0145, resolutionScale > 0.55 {
-            resolutionScale = max(0.55, resolutionScale - 0.1)
-        } else if gpuTime < 0.0075, resolutionScale < 1 {
-            resolutionScale = min(1, resolutionScale + 0.1)
-        }
+        fineness.follow(taken: gpuTime, rate: pace?.rate ?? 60)
     }
+
+    /// Forgets everything that is drawn once and then kept: shadows, sky, bounce light, reflections and the last picture. Some of
+    /// it was to be in a picture that never came about, and without this it would be missing for good: a room without its sky, or a
+    /// lamp that has everything in its shadow.
+    public func startOver() {
+        shadowKeys = [:]
+        shadowsWithMovers = []
+        skyKey = 0
+        (hasCapture, captureFace, captureKey, finishedCaptureKey) = (false, 0, 0, 0)
+        received = [:]
+        meters = [:]
+        (memory, live) = (Memory(), nil)
+        adaptation = 0.02
+        needsClearing = true
+    }
+
+    /// Bounce light goes on from what was there before, so after an accident it has to begin with darkness.
+    private var needsClearing = false
 
     private static let boardPrefix = "board:"
 
@@ -386,7 +421,12 @@ public final class StageRenderer {
         let requests = meterRequests(prepared.frame).map(\.id), lightIDs = prepared.plan.ids
         let height = scopeTarget?.graded.height ?? 0
         let adapting = prepared.frame.viewer != nil, exposure = prepared.exposure, limit = prepared.frame.darkest
-        commands.addCompletedHandler { [gate, results] buffer in
+        commands.addCompletedHandler { [gate, results, failures] buffer in
+            guard buffer.status == .completed else {
+                failures.post(buffer.error.map { String(describing: $0) } ?? "not finished")
+                gate.signal()
+                return
+            }
             var readings: [String: MeterResult] = [:]
             if let pointer = raw.meters {
                 for (i, id) in requests.enumerated() {
@@ -410,6 +450,12 @@ public final class StageRenderer {
             results.post(Results(meters: readings, scope: scope, gpuTime: buffer.gpuEndTime - buffer.gpuStartTime, adapted: adapted, isLonger: isLonger))
             gate.signal()
         }
+        if losesNext {
+            losesNext = false
+            failures.post("lost on purpose")
+            gate.signal()
+            return
+        }
         commands.commit()
     }
 
@@ -428,7 +474,8 @@ public final class StageRenderer {
     }
 
     private func internalSize(for target: MTLTexture) -> (width: Int, height: Int) {
-        let height = Double(min(target.height, quality.maxHeight)) * resolutionScale
+        // A small picture is drawn as it is. Only what is stretched over a screen saves lines.
+        let height = min(Double(target.height), Double(quality.maxHeight) * resolutionScale)
         let width = height * Double(target.width) / Double(target.height)
         return (Int(width / 8) * 8, Int(height / 8) * 8)
     }
@@ -612,6 +659,10 @@ public final class StageRenderer {
                 surfelRadiance = buffer
                 try clear(buffer, probes)
             }
+        }
+        if needsClearing, let surfelRadiance {
+            try clear(surfelRadiance, probes)
+            needsClearing = false
         }
         var hasher = Hasher()
         hasher.combine(state.set)

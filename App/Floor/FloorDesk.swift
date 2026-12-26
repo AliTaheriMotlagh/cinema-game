@@ -83,22 +83,21 @@ private struct LineStrip: View {
 
 /// How long nobody has spoken. The light part is how long the page wants it.
 private struct SilenceBar: View {
+    @Environment(Stage.self) private var stage
     var host: FloorHost
 
     var body: some View {
-        TimelineView(.animation) { time in
-            Canvas { [date = time.date] context, size in
-                guard date > .distantPast else { return }
-                let whole = Path(roundedRect: CGRect(origin: .zero, size: size), cornerRadius: size.height / 2)
-                context.fill(whole, with: .color(Theme.ink.opacity(0.14)))
-                guard let silence = host.silence else { return }
-                // The best moment is a little after the wanted silence, and the bar ends well after it.
-                let end = max(silence.wanted * 2.2, 2.2), good = CGRect(x: size.width * silence.wanted / end, y: 0, width: size.width * 0.75 / end, height: size.height)
-                context.clip(to: whole)
-                context.fill(Path(good), with: .color(Color(red: 0.25, green: 0.6, blue: 0.32)))
-                let x = size.width * min(1, silence.now / end), isLate = silence.now > silence.wanted + 1.2
-                context.fill(Path(CGRect(x: 0, y: size.height * 0.28, width: x, height: size.height * 0.44)), with: .color(isLate ? Theme.record : Theme.ink))
-            }
+        Canvas { [picture = stage.pictures] context, size in
+            guard picture >= 0 else { return }
+            let whole = Path(roundedRect: CGRect(origin: .zero, size: size), cornerRadius: size.height / 2)
+            context.fill(whole, with: .color(Theme.ink.opacity(0.14)))
+            guard let silence = host.silence else { return }
+            // The best moment is a little after the wanted silence, and the bar ends well after it.
+            let end = max(silence.wanted * 2.2, 2.2), good = CGRect(x: size.width * silence.wanted / end, y: 0, width: size.width * 0.75 / end, height: size.height)
+            context.clip(to: whole)
+            context.fill(Path(good), with: .color(Color(red: 0.25, green: 0.6, blue: 0.32)))
+            let x = size.width * min(1, silence.now / end), isLate = silence.now > silence.wanted + 1.2
+            context.fill(Path(CGRect(x: 0, y: size.height * 0.28, width: x, height: size.height * 0.44)), with: .color(isLate ? Theme.record : Theme.ink))
         }
         .frame(height: px(6)).accessibilityHidden(true)
     }

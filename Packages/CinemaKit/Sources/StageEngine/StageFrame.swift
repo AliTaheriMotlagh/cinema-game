@@ -112,7 +112,8 @@ public struct StageFrame: Sendable {
         self.time = time
     }
 
-    var camera: CameraState { viewer ?? state.camera }
+    /// Where the picture is seen from: the film camera, or the eyes of whoever walks about.
+    public var camera: CameraState { viewer ?? state.camera }
     /// Somebody walks about among people who work, so the equipment is to look like what it is.
     var isAtWork: Bool { viewer != nil && !crew.isEmpty }
     /// Everybody with a body, in front of the camera and behind it.

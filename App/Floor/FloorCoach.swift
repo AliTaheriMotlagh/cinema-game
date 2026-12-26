@@ -31,7 +31,7 @@ private struct GhostThumb: View {
 
     var body: some View {
         GeometryReader { g in
-            TimelineView(.animation(paused: reduceMotion)) { time in
+            TimelineView(.animation(minimumInterval: 1 / 30, paused: reduceMotion)) { time in
                 // There and back in two seconds, with a rest at the beginning.
                 let share = reduceMotion ? 0.5 : max(0, sin((time.date.timeIntervalSinceReferenceDate / 2).truncatingRemainder(dividingBy: 1) * 2 * .pi))
                 VStack(spacing: px(12)) {

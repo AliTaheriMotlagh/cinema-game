@@ -14,7 +14,7 @@ struct FloorScreen: View {
 
     var body: some View {
         ZStack {
-            StageView().onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { host.glass = $0 }.ignoresSafeArea().accessibilityHidden(true)
+            StageView().onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { host.glass = $0 }.ignoresSafeArea().accessibilityHidden(true).environment(\.isCovered, !isIn || isCovered)
             if isIn {
                 FloorMarks(host: host).ignoresSafeArea().opacity(host.request == .screening ? 0 : 1)
                 if host.request == .screening { FloorDailies(host: host) } else { floor }

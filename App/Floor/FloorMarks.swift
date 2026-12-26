@@ -126,22 +126,22 @@ struct FloorPeople: View {
 
 /// Names, places and what a press would do, written over the picture where they belong.
 struct FloorMarks: View {
+    @Environment(Stage.self) private var stage
     var host: FloorHost
 
     var body: some View {
-        TimelineView(.animation) { time in
-            // The moment is part of what is drawn. Without it a canvas that depends on nothing else stays as it is.
-            Canvas { [date = time.date] context, size in
-                guard let day = host.day, host.hasLanded, host.request == nil || host.request == .gestures, date > .distantPast else { return }
-                let world = day.world
-                guard !world.isInFinder else { corners(size, world, &context); return }
-                let place: (SIMD3<Float>) -> (CGPoint, Double)? = { at in host.project(at).map { (CGPoint(x: $0.point.x * size.width, y: $0.point.y * size.height), $0.depth) } }
-                if host.line == nil, !world.isRolling, host.request == nil || host.request == .gestures { names(world, day, place, size, &context) }
-                if let goal = world.goal { mark(goal, world, size, &context) }
-                // What the player does with their own hands has its key on the button at the edge.
-                // On a person it stands at the chest, and not on the face.
-                if let prompt = host.prompt, host.choices.isEmpty, world.distance(to: prompt.place) > 0.6, let (at, _) = place(prompt.place + SIMD3(0, prompt.id.hasPrefix("talk.") ? -0.42 : 0.12, 0)) { hint(at, &context) }
-            }
+        // The number of the picture is part of what is drawn, so the words move with it. Without it a canvas that depends on
+        // nothing else stays as it is.
+        Canvas { [picture = stage.pictures] context, size in
+            guard let day = host.day, host.hasLanded, host.request == nil || host.request == .gestures, picture >= 0 else { return }
+            let world = day.world
+            guard !world.isInFinder else { corners(size, world, &context); return }
+            let place: (SIMD3<Float>) -> (CGPoint, Double)? = { at in host.project(at).map { (CGPoint(x: $0.point.x * size.width, y: $0.point.y * size.height), $0.depth) } }
+            if host.line == nil, !world.isRolling, host.request == nil || host.request == .gestures { names(world, day, place, size, &context) }
+            if let goal = world.goal { mark(goal, world, size, &context) }
+            // What the player does with their own hands has its key on the button at the edge.
+            // On a person it stands at the chest, and not on the face.
+            if let prompt = host.prompt, host.choices.isEmpty, world.distance(to: prompt.place) > 0.6, let (at, _) = place(prompt.place + SIMD3(0, prompt.id.hasPrefix("talk.") ? -0.42 : 0.12, 0)) { hint(at, &context) }
         }
         .allowsHitTesting(false).accessibilityHidden(true)
     }

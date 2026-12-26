@@ -65,13 +65,13 @@ struct PartLabels: View {
     var showsAll: Bool
 
     var body: some View {
-        TimelineView(.animation(paused: !showsAll && table.picked == nil)) { _ in
-            Canvas { context, size in
-                let picture = stage.pictureFrame(in: size), isRoomy = picture.width > px(520)
-                let points = table.anchors(stage.setup.camera).filter { showsAll || $0.id == table.picked }
-                    .map { (id: $0.id, point: CGPoint(x: picture.minX + $0.point.x * picture.width, y: picture.minY + $0.point.y * picture.height)) }
-                if isRoomy { names(points, picture, &context) } else { numbers(points, picture, &context) }
-            }
+        // The names hang on the parts, so they move with every picture, and only then.
+        Canvas { [count = showsAll || table.picked != nil ? stage.pictures : 0] context, size in
+            guard count >= 0 else { return }
+            let picture = stage.pictureFrame(in: size), isRoomy = picture.width > px(520)
+            let points = table.anchors(stage.setup.camera).filter { showsAll || $0.id == table.picked }
+                .map { (id: $0.id, point: CGPoint(x: picture.minX + $0.point.x * picture.width, y: picture.minY + $0.point.y * picture.height)) }
+            if isRoomy { names(points, picture, &context) } else { numbers(points, picture, &context) }
         }
         .allowsHitTesting(false).accessibilityHidden(true)
     }

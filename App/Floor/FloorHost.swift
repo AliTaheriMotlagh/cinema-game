@@ -263,7 +263,7 @@ final class FloorHost {
         guard day != nil else { return nil }
         let wish = hands.read(dt)
         // The call sheet, the mirror and the pause stop the clock of the set.
-        if isWaiting || request == .mirror || request == .pause { return photograph(size) }
+        if isWaiting || request == .mirror || request == .pause { return photograph(size, after: dt) }
         arrived += Double(dt)
         let isAway = request == .wrap
         if isShown, wish.turn != .zero || !wish.presses.isEmpty || hands.walk != .zero { takeOver() } else if !isAway {
@@ -282,7 +282,7 @@ final class FloorHost {
             advance(step, wheel: wheel, isAway: isAway)
             wheel = 0
         }
-        return photograph(size)
+        return photograph(size, after: dt)
     }
 
     private func advance(_ dt: Float, wheel: Double, isAway: Bool) {
@@ -303,7 +303,7 @@ final class FloorHost {
         if day?.talk != nil { first?.talk() }
     }
 
-    private func photograph(_ size: CGSize) -> StageFrame? {
+    private func photograph(_ size: CGSize, after dt: Float) -> StageFrame? {
         guard let day else { return nil }
         let world = day.world
         read(world)
@@ -311,7 +311,7 @@ final class FloorHost {
         window = world.isInFinder ? FrameWindow.fitted(aspect: camera.aspect.rawValue, in: SIMD2(size.width, size.height), margin: SIMD2(0.08, 0.1)) : Self.window(for: size)
         // Whoever wears headphones hears from the end of the pole.
         game.sound.listen(at: world.ears ?? eye.camera.position, yaw: eye.yaw)
-        game.sound.breathe(1.0 / 60, isQuiet: world.isRolling || world.isRedLit)
+        game.sound.breathe(dt, isQuiet: world.isRolling || world.isRedLit)
         for person in world.floor.people where world.floor.isSpeaking(person.id) { if let mouth = world.people[person.id]?.mouth { game.sound.move(person.id, to: mouth) } }
         var frame = StageFrame(state: world.state(like: day.film.state), poses: world.poses, time: world.time)
         frame.crew = world.floor.people.map(\.state)

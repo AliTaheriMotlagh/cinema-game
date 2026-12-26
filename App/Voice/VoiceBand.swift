@@ -43,7 +43,7 @@ struct VoiceBand: View {
     var body: some View {
         // The band runs the way the words are read.
         let isMirrored = Wording.language.isRightToLeft
-        TimelineView(.animation(minimumInterval: 1 / 60, paused: clock == nil)) { _ in
+        TimelineView(.animation(minimumInterval: 1 / 30, paused: clock == nil)) { _ in
             Canvas { context, size in
                 let full = max(length ?? trace.duration, 0.3), now = clock?()
                 func x(_ time: Double) -> Double { let share = time / full * size.width; return isMirrored ? size.width - share : share }

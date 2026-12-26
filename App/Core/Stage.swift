@@ -80,6 +80,18 @@ final class Stage {
     @ObservationIgnored private var frameTimes: [Double] = []
     @ObservationIgnored private var change: Move?
 
+    /// The player would rather have smooth movement than a cool device.
+    @ObservationIgnored var isSmooth = false
+    @ObservationIgnored private var climate = Climate()
+    @ObservationIgnored private var lastFeel = -10.0
+    @ObservationIgnored private var lastHand = -10.0
+    /// The setup of the last picture.
+    @ObservationIgnored private var shown: Setup?
+    /// Where somebody who walks about looked from in the last picture.
+    @ObservationIgnored private var seen: CameraState?
+    /// Counts the pictures. Whatever is written over the picture reads it, and so it moves with the picture and never more often.
+    private(set) var pictures = 0
+
     /// A change of setup on its way from one state to another.
     private struct Move {
         var from: Setup
@@ -192,6 +204,7 @@ final class Stage {
     /// Turns the camera by a drag, as a share of the picture.
     func look(_ dx: Double, _ dy: Double) {
         guard allowsCamera else { return }
+        touch()
         setup.camera.yaw += Float(dx * setup.camera.horizontalFieldOfView)
         setup.camera.pitch = min(max(setup.camera.pitch + Float(dy * setup.camera.verticalFieldOfView), -1.4), 1.4)
     }
@@ -199,6 +212,7 @@ final class Stage {
     /// Pushes the camera along its own aim, in metres.
     func push(_ metres: Float) {
         guard allowsCamera else { return }
+        touch()
         var ahead = setup.camera.forward
         ahead.y = 0
         guard simd_length(ahead) > 0.01 else { return }
@@ -243,6 +257,7 @@ final class Stage {
         // Heavy supports are slow to start and slow to stop.
         let blend = 1 - exp(-dt / max(support.inertia, 0.03))
         speed += (wanted - speed) * blend
+        if simd_length(speed) > 0.002 || simd_length(pan) > 0.01 { touch() }
         if simd_length(speed) > 0.002 { move(speed * dt) }
         turn += (pan - turn) * blend
         if simd_length(turn) > 0.002 {
@@ -284,6 +299,22 @@ final class Stage {
 
     // MARK: Pictures
 
+    /// Somebody has a hand on the camera, so for a moment there are more pictures.
+    func touch() { lastHand = CACurrentMediaTime() }
+
+    /// How often there is to be a picture just now, and how fine it may be.
+    func pace(isCovered: Bool, screenRate: Int) -> Pace {
+        let now = CACurrentMediaTime()
+        if now - lastFeel > 1 || climate.screenRate != screenRate {
+            lastFeel = now
+            climate = Device.climate(screenRate: screenRate)
+        }
+        let isLively = change != nil || usesMotion || now - lastHand < 1.5
+        let new = Pace(isCovered ? .behind : isLively ? .lively : .calm, in: climate, isSmooth: isSmooth)
+        renderer.pace = new
+        return new
+    }
+
     /// Advances the set by one display frame and draws it.
     func draw(in view: MTKView) {
         let now = CACurrentMediaTime(), dt = min(now - lastTick, 0.1)
@@ -291,6 +322,8 @@ final class Stage {
         guard view.drawableSize.width > 8 else { return }
         if let world {
             guard let frame = world(dt, view.bounds.size) else { return }
+            if let seen, frame.camera.hasMoved(since: seen, in: dt) { touch() }
+            seen = frame.camera
             spent.world += CACurrentMediaTime() - now
             guard present(frame, in: view, at: now) else { return }
             onMeters?(renderer.meters)
@@ -302,6 +335,8 @@ final class Stage {
         idleTime += dt
         if let clock { time = clock() } else if isPlaying { time += dt }
         if let performance, clock == nil, time > performance.duration { time = performance.duration }
+        // Whatever a player changes, they want to see it move.
+        if setup != shown { touch() }
         updatePeople()
         var cutNow = isCut
         if let pilot {
@@ -310,6 +345,7 @@ final class Stage {
             cutNow = cutNow || isCutHere
         }
         onTick?(time, livePeople)
+        shown = setup
 
         var frame = StageFrame(state: setup.state, poses: poses(), time: clock == nil && !isPlaying ? idleTime : time)
         // Handheld and stabilised cameras are never quite still.
@@ -356,6 +392,7 @@ final class Stage {
         do {
             let start = CACurrentMediaTime()
             try renderer.draw(frame, to: drawable.texture) { $0.present(drawable) }
+            pictures &+= 1
             spent.drawing += CACurrentMediaTime() - start - renderer.waited
             spent.gpu += renderer.gpuTime
             return true
@@ -374,7 +411,7 @@ final class Stage {
         let slow = gaps.isEmpty ? 0 : gaps[gaps.count * 19 / 20]
         let share = 1000 / Double(max(gaps.count, 1))
         let speed = String(format: "frames %.0f a second, slowest twentieth %.0f ms, %d MB of pictures", Double(gaps.count) / (now - first), slow * 1000, renderer.device.currentAllocatedSize >> 20)
-        let cost = String(format: "one takes %.1f ms for the set, %.1f to prepare, %.1f to draw at %.0f %%", spent.world * share, spent.drawing * share, spent.gpu * share, renderer.resolutionScale * 100)
+        let cost = String(format: "one takes %.1f ms for the set, %.1f to prepare, %.1f to draw at %.0f %%, %d wanted, heat %d", spent.world * share, spent.drawing * share, spent.gpu * share, renderer.resolutionScale * 100, renderer.pace?.rate ?? 0, climate.heat.rawValue)
         LaunchPlan.log("\(speed); \(cost)")
         (frameTimes, spent) = ([], (0, 0, 0))
     }
