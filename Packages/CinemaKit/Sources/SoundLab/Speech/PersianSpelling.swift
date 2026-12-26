@@ -124,13 +124,21 @@ final class PersianSpelling: Sendable {
     private static func attend(_ ask: Grid, _ keys: Grid, _ values: Grid, _ place: ((Int, Int, Int) -> Float)?) -> Grid {
         let n = ask.rows, m = keys.rows
         var out = Grid(rows: n, columns: heads * wide)
-        func part(_ grid: Grid, _ head: Int) -> Grid { Grid(columns: wide, values: (0 ..< grid.rows).flatMap { grid.values[$0 * grid.columns + head * wide ..< $0 * grid.columns + (head + 1) * wide] }) }
+        func part(_ grid: Grid, _ head: Int) -> Grid {
+            var values: [Float] = []
+            values.reserveCapacity(grid.rows * wide)
+            for row in 0 ..< grid.rows {
+                let from = row * grid.columns + head * wide
+                values += grid.values[from ..< from + wide]
+            }
+            return Grid(columns: wide, values: values)
+        }
         for head in 0 ..< heads {
             var share = part(ask, head).times(part(keys, head).turned)
             if let place { for i in 0 ..< n { for k in 0 ..< m { share[i, k] += place(i, k, head) } } }
             Curve.shares(&share.values, columns: m)
             let heard = share.times(part(values, head))
-            for i in 0 ..< n { out.values.replaceSubrange(i * out.columns + head * wide ..< i * out.columns + (head + 1) * wide, with: heard.row(i)) }
+            for i in 0 ..< n { let from = i * out.columns + head * wide; out.values.replaceSubrange(from ..< from + wide, with: heard.row(i)) }
         }
         return out
     }
