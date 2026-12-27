@@ -109,16 +109,20 @@ final class ShaderLibrary {
         var alphaTested = false
         var glass = false
         var capture = false
+        /// Skin, hair and eyes need more code than everything else.
+        var isBody = false
+        /// For finished films and stills.
+        var isCareful = false
     }
 
     func surface(_ variant: SurfaceVariant, colors: [MTLPixelFormat]) throws -> MTLRenderPipelineState {
         let key = "surface-\(variant.hashValue)-\(colors.map(\.rawValue))"
         if let state = render[key] { return state }
         let constants = MTLFunctionConstantValues()
-        var (alpha, glass, capture) = (variant.alphaTested, variant.glass, variant.capture)
-        constants.setConstantValue(&alpha, type: .bool, index: 0)
-        constants.setConstantValue(&glass, type: .bool, index: 1)
-        constants.setConstantValue(&capture, type: .bool, index: 2)
+        for (i, value) in [variant.alphaTested, variant.glass, variant.capture, variant.isBody, variant.isCareful].enumerated() {
+            var value = value
+            constants.setConstantValue(&value, type: .bool, index: i)
+        }
         let descriptor = MTLRenderPipelineDescriptor()
         descriptor.label = "surface"
         descriptor.vertexFunction = try function("surfaceVertex")

@@ -118,10 +118,12 @@ enum Days {
     }
 
     /// stageshot cost SCENE [--task set.boom] [--at 40,55] [--size 2560x1520] [--lines 495] [--frames 90]: what a picture of the day costs the graphics,
-    /// with the monitor of the film camera and without it, as an app would draw it.
+    /// with the monitor of the film camera and without it, as an app would draw it. With --passes yes also what each pass of it costs, and
+    /// with --pictures FOLDER what it looks like then, to see whether something cheaper looks the same.
     static func cost(_ scene: String) throws {
         let bench = try StageBench(quality: .fine), renderer = bench.renderer
         renderer.quality.maxHeight = option("lines").flatMap(Int.init) ?? 495
+        if option("passes") != nil { renderer.clock = PassClock(renderer.device) }
         let size = (option("size") ?? "2560x1520").split(separator: "x").compactMap { Int($0) }, frames = option("frames").flatMap(Int.init) ?? 90
         let shape = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: size[0], height: size[1], mipmapped: false)
         shape.usage = [.renderTarget, .shaderRead]
@@ -143,8 +145,13 @@ enum Days {
         while let at = moments.first {
             moments.removeFirst()
             while day.world.time < at { live(1 / 30) }
+            if let folder = option("pictures") {
+                try FileManager.default.createDirectory(atPath: folder, withIntermediateDirectories: true)
+                try write(bench.photograph(day, from: eye.camera, width: 960, warmUp: 60), to: "\(folder)/\(scene)-\(Int(at)).png")
+            }
             for hasMonitor in [true, false] {
                 var before = day, sum = 0.0, most = 0.0, eyes = eye
+                var laps: [String: (corners: Double, points: Double)] = [:]
                 for i in 0 ..< frames + 20 {
                     live(1 / 60)
                     var frame = bench.frame(of: day, from: day.world.isInFinder ? nil : eye.camera, monitor: FrameWindow(origin: SIMD2(0.72, 0.03), size: SIMD2(0.26, 0.246)))
@@ -153,11 +160,21 @@ enum Days {
                     try renderer.draw(frame, to: target)
                     renderer.waitUntilIdle()
                     if i >= 20 { sum += renderer.gpuTime; most = max(most, renderer.gpuTime) }
+                    for lap in renderer.clock?.laps() ?? [] where i >= 20 {
+                        // All shadows and all faces of the reflection are one thing each.
+                        let name = String(lap.name.split(separator: " ").first ?? "")
+                        laps[name, default: (0, 0)].corners += lap.corners
+                        laps[name, default: (0, 0)].points += lap.points
+                    }
                     day.change { $0.meters = renderer.meters }
                 }
                 // Both ways see the same moment.
                 if hasMonitor { swap(&day, &before); swap(&eye, &eyes) }
                 print(String(format: "%@ at %.0f s, %@: %.1f ms a picture, %.1f at most", scene, at, hasMonitor ? "with the monitor" : "without it", sum / Double(frames) * 1000, most * 1000))
+                for (name, lap) in laps.sorted(by: { $0.value.corners + $0.value.points > $1.value.corners + $1.value.points }).prefix(16) {
+                    print(String(format: "    %6.2f ms  %@ (%.2f for the corners)", (lap.corners + lap.points) / Double(frames) * 1000, name, lap.corners / Double(frames) * 1000))
+                }
+                if !hasMonitor { for lamp in renderer.clock?.lamps ?? [] { print("    lamp", lamp) } }
             }
         }
     }

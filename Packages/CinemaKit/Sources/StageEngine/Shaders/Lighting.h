@@ -9,8 +9,6 @@
 constexpr sampler shadowCompare(filter::linear, address::clamp_to_edge, compare_func::less_equal);
 
 struct ShadowQuery {
-    int blockerTaps;
-    int filterTaps;
     float rotation;
     float sun;          // how much of the sun gets here at all
 };
@@ -24,14 +22,13 @@ inline float roomShare(constant FrameUniforms& frame, float3 p) {
     return 1.0 - smoothstep(0.0, 1.0, max(side, front));
 }
 
-inline float shadowLinearDepth(float depth, float nearPlane, float farPlane) {
-    return nearPlane * farPlane / (farPlane - depth * (farPlane - nearPlane));
-}
-
 // Share of the light that reaches a point, 0...1. The penumbra widens with the size of the fixture and the
-// distance from the object that casts the shadow, as it does on set.
+// distance from the object that casts the shadow, as it does on set. First it looks for what stands in the way, then it asks
+// how much of the light gets past. How often it does either is known when the shader is compiled: that makes the loops
+// twice as fast, and shadows are most of the work of a picture.
+template <int looks, int taps>
 inline float shadowVisibility(
-    constant LightUniforms& light, float3 position, float3 normal, depth2d_array<float> shadows, ShadowQuery query
+    constant LightUniforms& light, float3 position, float3 normal, depth2d_array<float> shadows, float rotation
 ) {
     int slice = int(light.shadow.x);
     if (slice < 0) { return 1.0; }
@@ -48,46 +45,42 @@ inline float shadowVisibility(
     if (any(abs(ndc.xy) > 1.0) || ndc.z > 1.0) { return 1.0; }
     float2 uv = float2(ndc.x * 0.5 + 0.5, 0.5 - ndc.y * 0.5);
 
-    float nearPlane = light.shadow.y, farPlane = light.shadow.z, scale = light.shadow.w;
+    float nearPlane = light.shadow.y, farPlane = light.shadow.z;
     float texel = 1.0 / float(shadows.get_width());
-    float2 halfSize = float2(light.right.w, light.up.w);
-    float receiver = sun ? ndc.z * (farPlane - nearPlane) : shadowLinearDepth(ndc.z, nearPlane, farPlane);
+    float2 halfSize = float2(light.right.w, light.up.w) * light.shadow.w;
+    // Depths in the map times this are metres for the sun, and the other way up, one over metres, for a lamp. That is just
+    // what the width of a penumbra is worked out from.
+    float unit = (farPlane - nearPlane) / (sun ? 1.0 : farPlane * nearPlane);
 
-    // Offset, in texture space, at which a ray to the edge of the source crosses the blocker's plane.
-    float nearestBlocker = sun ? 0.0 : max(nearPlane, receiver * 0.3);
-    float2 search = sun ? halfSize * min(receiver, 6.0) * scale : halfSize * scale * (1.0 / nearestBlocker - 1.0 / receiver);
-    search = clamp(search * 0.5, texel * 1.5, 0.12);
+    // Offset, in texture space, at which a ray to the edge of the source crosses the plane of the nearest blocker there can be.
+    float gap = sun ? min(ndc.z * unit, 6.0) : min(2.3333 * (1.0 / nearPlane - ndc.z * unit), ndc.z * unit);
+    float2 search = clamp(halfSize * gap * 0.5, texel * 1.5, 0.12);
 
-    float blockerSum = 0.0, blockers = 0.0, share = 1.0 / float(query.blockerTaps);
-    float2 way = float2(cos(query.rotation), sin(query.rotation));
-    for (int i = 0; i < query.blockerTaps; ++i) {
-        float2 offset = way * sqrt((float(i) + 0.5) * share) * search;
+    float blockerSum = 0.0, blockers = 0.0, lean = max(search.x, search.y) * 0.004;
+    float2 way = float2(cos(rotation), sin(rotation));
+    for (int i = 0; i < looks; ++i) {
+        float far = sqrt((float(i) + 0.5) / float(looks));
+        float d = shadows.sample(nearestClamp, uv + way * far * search, slice, level(0));
         way = goldenTurn * way;
-        float d = shadows.sample(nearestClamp, uv + offset, slice, level(0));
-        float bias = 0.0005 + length(offset) * 0.004;
-        if (d < ndc.z - bias) {
-            blockerSum += sun ? d * (farPlane - nearPlane) : shadowLinearDepth(d, nearPlane, farPlane);
+        if (d < ndc.z - 0.0005 - far * lean) {
+            blockerSum += d;
             blockers += 1.0;
         }
     }
     if (blockers == 0.0) { return 1.0; }
     // Whatever way the light could come, something stands in it.
-    if (blockers == float(query.blockerTaps)) { return 0.0; }
-    float blocker = blockerSum / blockers;
-
-    float2 radius = sun ? halfSize * max(receiver - blocker, 0.0) * scale
-                        : halfSize * scale * max(1.0 / blocker - 1.0 / receiver, 0.0);
-    radius = clamp(radius * 0.5, texel * 0.9, 0.12);
+    if (blockers == float(looks)) { return 0.0; }
+    float2 radius = clamp(halfSize * max(ndc.z - blockerSum / blockers, 0.0) * unit * 0.5, texel * 0.9, 0.12);
 
     float lit = 0.0;
-    share = 1.0 / float(query.filterTaps);
-    way = float2(cos(query.rotation + 1.7), sin(query.rotation + 1.7));
-    for (int i = 0; i < query.filterTaps; ++i) {
-        float2 offset = way * sqrt((float(i) + 0.5) * share) * radius;
+    lean = max(radius.x, radius.y) * 0.004;
+    way = float2(cos(rotation + 1.7), sin(rotation + 1.7));
+    for (int i = 0; i < taps; ++i) {
+        float far = sqrt((float(i) + 0.5) / float(taps));
+        lit += shadows.sample_compare(shadowCompare, uv + way * far * radius, slice, ndc.z - far * lean, level(0));
         way = goldenTurn * way;
-        lit += shadows.sample_compare(shadowCompare, uv + offset, slice, ndc.z - length(offset) * 0.004, level(0));
     }
-    return lit * share;
+    return lit / float(taps);
 }
 
 inline float shadowHard(constant LightUniforms& light, float3 position, depth2d_array<float> shadows) {
@@ -106,9 +99,8 @@ inline float beamShape(constant LightUniforms& light, float3 fromLight) {
     if (light.direction.w == LIGHT_KIND_OMNI) { return 1.0; }
     float c = dot(fromLight, light.direction.xyz);
     float edge = saturate((c - light.beam.y) / max(light.beam.x - light.beam.y, 1e-4));
-    float cone = pow(edge * edge * (3.0 - 2.0 * edge), light.beam.z);
-    float grid = light.beam.w > 0.0 ? pow(saturate(c), light.beam.w) : 1.0;
-    return cone * grid;
+    // A grid lets through what comes straight ahead.
+    return edge * edge * (3.0 - 2.0 * edge) * (light.beam.w > 0.0 ? square(saturate(c)) : 1.0);
 }
 
 inline float rangeFade(float distanceSquared, float range) {
@@ -184,6 +176,8 @@ struct Surface {
 struct SpecularFrame {
     float3x3 transform;
     float3 scale;
+    float determinant;
+    float stretch;       // how much longer it can make an edge, squared
 };
 
 inline SpecularFrame specularFrame(thread const Surface& s, texture2d<float> table1, texture2d<float> table2) {
@@ -197,6 +191,8 @@ inline SpecularFrame specularFrame(thread const Surface& s, texture2d<float> tab
     SpecularFrame f;
     f.transform = inverseM * transpose(float3x3(tangent, bitangent, s.normal));
     f.scale = s.f0 * t2.x + (1.0 - s.f0) * t2.y;
+    f.determinant = abs(t1.x * t1.w - t1.y * t1.z);
+    f.stretch = max(1.0, max(t1.x * t1.x + t1.y * t1.y, t1.z * t1.z + t1.w * t1.w));
     return f;
 }
 
@@ -252,14 +248,25 @@ struct LightResult {
     float3 specular;
 };
 
-// How much of a glossy reflection the glowing face fills.
-inline float glossOf(LightQuad quad, float3 toLight, thread const SpecularFrame& frame, texture2d<float> table2) {
-    float3 g = formFactor(quad, frame.transform);
+// How much of a glossy reflection the glowing face fills. `fill` is the share of the hemisphere that the face would cover if
+// it were small, and `wide` its half diagonal over the distance, squared. Next to a soft reflection most lamps are small, and
+// then one direction says the same as four corners, for a tenth of the work.
+inline float glossOf(
+    constant LightUniforms& light, float3 position, float3 L, float fill, float wide, thread const SpecularFrame& frame, texture2d<float> table2
+) {
+    float3 way = frame.transform * L;
+    float shrink = rsqrt(dot(way, way));
+    if (wide * frame.stretch * shrink * shrink < 0.1) {
+        float share = fill * frame.determinant * shrink * shrink * shrink * saturate(way.z * shrink);
+        return share / (1.0 + share);
+    }
+    float3 g = formFactor(quadOf(light, position), frame.transform);
     float gloss = length(g);
-    g = dot(g, frame.transform * toLight) < 0.0 ? -g : g;
+    g = dot(g, way) < 0.0 ? -g : g;
     return horizonClip(g.z / max(gloss, 1e-6), gloss, table2) * gloss;
 }
 
+template <int looks, int taps>
 inline LightResult evaluateLight(
     constant LightUniforms& light, thread const Surface& s, thread const SpecularFrame& frame,
     depth2d_array<float> shadows, texture2d<float> table2, ShadowQuery query
@@ -269,7 +276,7 @@ inline LightResult evaluateLight(
         float3 L = -light.direction.xyz;
         float3 response = diffuseResponse(s, L, 0.0, table2);
         if ((all(response <= 0.0) && s.hair <= 0.0) || query.sun <= 0.0) { return r; }
-        float visible = shadowVisibility(light, s.position, s.smoothNormal, shadows, query) * query.sun;
+        float visible = shadowVisibility<looks, taps>(light, s.position, s.smoothNormal, shadows, query.rotation) * query.sun;
         if (visible <= 0.0) { return r; }
         // radiance.rgb holds illuminance / pi, so diffuse matches the panels below.
         r.diffuse = light.radiance.rgb * response * visible;
@@ -290,27 +297,34 @@ inline LightResult evaluateLight(
     float3 L = toLight * rsqrt(distanceSquared);
     float shape = beamShape(light, -L) * rangeFade(distanceSquared, light.position.w);
     if (shape <= 0.0005) { return r; }
-    if (light.direction.w == LIGHT_KIND_PANEL && dot(light.direction.xyz, -toLight) <= 0.0) { return r; }
+    float facing = light.direction.w == LIGHT_KIND_PANEL ? dot(light.direction.xyz, -L) : 1.0;
+    if (facing <= 0.0) { return r; }
 
-    LightQuad quad = quadOf(light, s.position);
-    float3 f = formFactor(quad, float3x3(1.0));
-    // The winding decides the sign, so point the vector at the light instead of trusting it.
-    f = dot(f, L) < 0.0 ? -f : f;
-    float size = length(f);
-    float3 response = diffuseResponse(s, f / max(size, 1e-6), size, table2);
+    // From far enough away a lamp is a point that has a size. Only a near one needs its four corners.
+    float fill = 4.0 * light.right.w * light.up.w * facing / (kPi * distanceSquared);
+    float wide = (square(light.right.w) + square(light.up.w)) / distanceSquared;
+    float size = fill / (1.0 + fill);
+    float3 way = L;
+    if (wide > 0.12) {
+        float3 f = formFactor(quadOf(light, s.position), float3x3(1.0));
+        size = length(f);
+        // The winding decides the sign, so point the vector at the light instead of trusting it.
+        way = f * ((dot(f, L) < 0.0 ? -1.0 : 1.0) / max(size, 1e-6));
+    }
+    float3 response = diffuseResponse(s, way, size, table2);
 
     // A surface that looks away can still shine at its edge. For every other one the shadow decides first: in the dark
     // there is nothing to work out.
     bool looksAway = all(response <= 1e-6) && s.hair <= 0.0;
-    float specular = looksAway ? glossOf(quad, toLight, frame, table2) : 0.0;
+    float specular = looksAway ? glossOf(light, s.position, L, fill, wide, frame, table2) : 0.0;
     if (looksAway && specular <= 1e-6) { return r; }
-    float visible = shadowVisibility(light, s.position, s.smoothNormal, shadows, query);
+    float visible = shadowVisibility<looks, taps>(light, s.position, s.smoothNormal, shadows, query.rotation);
     if (visible <= 0.0) { return r; }
-    if (!looksAway) { specular = glossOf(quad, toLight, frame, table2); }
+    if (!looksAway) { specular = glossOf(light, s.position, L, fill, wide, frame, table2); }
     r.diffuse = light.radiance.rgb * response * shape * visible;
     r.specular = light.radiance.rgb * specular * frame.scale * shape * visible;
     if (s.hair > 0.0) {
-        float3 shine = kPi * size * strandResponse(s, f / max(size, 1e-6), 0.5 * sqrt(size));
+        float3 shine = kPi * size * strandResponse(s, way, 0.5 * sqrt(size));
         r.specular = mix(r.specular, light.radiance.rgb * shine * shape * visible, s.hair);
     }
     return r;
@@ -339,8 +353,7 @@ inline float3 plainIrradiance(
         amount = light.radiance.rgb * shape * horizonClip(dot(normal, f / max(size, 1e-6)), size, table2) * size;
     }
     if (all(amount <= 1e-7)) { return 0.0; }
-    ShadowQuery query = { 12, 24, rotation, 1.0 };
-    return amount * (soft ? shadowVisibility(light, position, normal, shadows, query)
+    return amount * (soft ? shadowVisibility<12, 24>(light, position, normal, shadows, rotation)
                           : shadowHard(light, position + normal * 0.03, shadows));
 }
 

@@ -140,7 +140,7 @@ fragment float4 hazeFragment(
             }
             if (all(radiance < 1e-5)) { continue; }
             float c = dot(direction, toLight);
-            float phase = (1.0 - g * g) / (4.0 * kPi * pow(1.0 + g * g - 2.0 * g * c, 1.5));
+            float turn = 1.0 + g * g - 2.0 * g * c, phase = (1.0 - g * g) / (4.0 * kPi * turn * sqrt(turn));
             scattered += radiance * l.radiance.w * phase * shadowHard(l, p, shadows);
         }
         if (frame.flags & FRAME_HAS_PROBES) {

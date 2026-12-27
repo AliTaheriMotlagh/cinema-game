@@ -134,6 +134,8 @@ struct SurfaceMaterial {
     var isDoubleSided = false
     var isAlphaTested = false
     var isGlass = false
+    /// Skin, hair and eyes. They have their own way with light.
+    var isBody: Bool { [MATERIAL_SKIN, MATERIAL_HAIR, MATERIAL_EYE].contains(uniforms.model) }
     var paint: String?
     var practical: String?
 

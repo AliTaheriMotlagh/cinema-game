@@ -67,7 +67,6 @@ typedef struct {
     float hazeAnisotropy;
     float hazeHeight;
     float wetness;
-    float shadowTaps;
     int lightCount;
     int flags;
     float mipBias;

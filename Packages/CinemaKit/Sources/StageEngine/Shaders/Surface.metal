@@ -4,6 +4,10 @@
 constant bool alphaTested [[function_constant(0)]];
 constant bool glassPass [[function_constant(1)]];
 constant bool capturePass [[function_constant(2)]];
+// Skin, hair and eyes. Everything else is drawn without the code for them, which is quicker.
+constant bool bodyPass [[function_constant(3)]];
+// Finished films and stills take more samples of every shadow.
+constant bool carefulPass [[function_constant(4)]];
 
 struct SurfaceVaryings {
     float4 position [[position]];
@@ -120,7 +124,8 @@ fragment SurfaceOutput surfaceFragment(
         normal = normalize(tangent * detail.x + bitangent * detail.y + smoothNormal * detail.z);
     }
 
-    if (!capturePass && material.model == MATERIAL_SKIN && (material.maps & MAP_BASE)) {
+    int model = bodyPass ? material.model : MATERIAL_STANDARD;
+    if (!capturePass && model == MATERIAL_SKIN && (material.maps & MAP_BASE)) {
         normal = poreNormal(normal, in.world, normalize(frame.cameraPosition.xyz - in.world), uv, texel.rgb, frame.mipBias, baseMap);
     }
 
@@ -147,7 +152,7 @@ fragment SurfaceOutput surfaceFragment(
     // People keep the lie of their hair where props keep their shadows and metal. See Tools/AssetPipeline/cook_hair.py.
     float hair = 0.0, combed = 1.0;
     float3 strand = smoothNormal;
-    if ((material.model == MATERIAL_SKIN || material.model == MATERIAL_HAIR) && (material.maps & MAP_SURFACE)) {
+    if ((model == MATERIAL_SKIN || model == MATERIAL_HAIR) && (material.maps & MAP_SURFACE)) {
         occlusion = 1.0;
         hair = packed.b;
         if (hair > 0.01) {
@@ -182,23 +187,21 @@ fragment SurfaceOutput surfaceFragment(
     s.normal = normal;
     s.smoothNormal = smoothNormal;
     s.view = normalize(frame.cameraPosition.xyz - in.world);
-    s.model = material.model;
+    s.model = model;
     s.scatter = frame.skinScatter;
-    s.hair = hair;
+    s.hair = bodyPass ? hair : 0.0;
     s.single = packed.g;
     s.combed = combed;
     s.strand = strand;
-    if (material.model == MATERIAL_SKIN) { dielectric = mix(0.028, 0.018, hair); }
-    if (material.model == MATERIAL_EYE) { roughness = 0.06; dielectric = 0.04; s.normal = normalize(mix(normal, smoothNormal, 0.8)); }
+    if (model == MATERIAL_SKIN) { dielectric = mix(0.028, 0.018, hair); }
+    if (model == MATERIAL_EYE) { roughness = 0.06; dielectric = 0.04; s.normal = normalize(mix(normal, smoothNormal, 0.8)); }
     s.roughness = roughness;
-    s.albedo = base.rgb * (1.0 - metallic) * (material.model == MATERIAL_EYE ? 0.76 : 1.0);  // lids and lashes keep an eye darker than a sheet of paper
+    s.albedo = base.rgb * (1.0 - metallic) * (model == MATERIAL_EYE ? 0.76 : 1.0);  // lids and lashes keep an eye darker than a sheet of paper
     s.f0 = mix(float3(dielectric), base.rgb, metallic);
 
     float NoV = saturate(dot(s.normal, s.view));
     SpecularFrame specular = specularFrame(s, table1, table2);
     ShadowQuery query;
-    query.blockerTaps = capturePass ? 4 : max(6, int(frame.shadowTaps * 0.6));
-    query.filterTaps = capturePass ? 4 : int(frame.shadowTaps);
     query.rotation = interleavedNoise(in.position.xy, frame.frameIndex) * 2.0 * kPi;
     float inRoom = roomShare(frame, in.world);
     query.sun = inRoom;
@@ -206,7 +209,10 @@ fragment SurfaceOutput surfaceFragment(
     float3 diffuse = 0.0, gloss = 0.0;
     // Only the lights that can reach this thing at all.
     for (uint left = material.lights; left != 0; left &= left - 1) {
-        LightResult r = evaluateLight(lights[ctz(left)], s, specular, shadows, table2, query);
+        constant LightUniforms& light = lights[ctz(left)];
+        LightResult r = capturePass ? evaluateLight<4, 4>(light, s, specular, shadows, table2, query)
+            : carefulPass ? evaluateLight<10, 16>(light, s, specular, shadows, table2, query)
+                          : evaluateLight<6, 8>(light, s, specular, shadows, table2, query);
         diffuse += r.diffuse;
         gloss += r.specular;
     }
@@ -216,7 +222,7 @@ fragment SurfaceOutput surfaceFragment(
     float3 ambientSpecular = frame.ambient.rgb;
     if (frame.flags & FRAME_HAS_PROBES) {
         ProbeSample p = sampleProbes(frame, in.world, smoothNormal, probeRed, probeGreen, probeBlue);
-        ambientDiffuse += irradiance(p, material.model == MATERIAL_SKIN ? normalize(normal + smoothNormal) : normal) / kPi;
+        ambientDiffuse += irradiance(p, model == MATERIAL_SKIN ? normalize(normal + smoothNormal) : normal) / kPi;
         ambientSpecular += radianceTowards(p, reflected, mix(0.9, 0.35, roughness));
     }
     if (!capturePass && (frame.flags & FRAME_HAS_REFLECTIONS)) {
@@ -276,7 +282,7 @@ fragment SurfaceOutput surfaceFragment(
     }
     out.direct = float4(min(direct, 30000.0), luminance(response) * specularOcclusion * (1.0 - silvered));
     out.ambient = float4(min(ambient + mirrored, 30000.0), 1.0);
-    out.normal = float4(encodeNormal(s.normal), roughness, material.model == MATERIAL_SKIN ? 1.0 - hair : 0.0);
+    out.normal = float4(encodeNormal(s.normal), roughness, model == MATERIAL_SKIN ? 1.0 - hair : 0.0);
     float2 now = in.current.xy / in.current.w, then = in.previous.xy / in.previous.w;
     out.velocity = (now - then) * float2(0.5, -0.5);
     return out;

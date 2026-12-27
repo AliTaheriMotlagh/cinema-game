@@ -82,7 +82,8 @@ struct LightingBuilder {
             // Cloud and dust widen the disc, which softens shadows.
             let size = Float(0.0047 + 0.09 * pow(cloud, 1.5))
             addDistant(id: "sky.sun", towards: plan.sunDirection, lux: sunLux, colour: ColorScience.lampColor(kelvin: SunModel.sunKelvin(altitude: altitude)), size: size, to: &plan)
-        } else if manifest.isExterior || manifest.practicals.contains(where: \.isWindow) {
+        } else if manifest.hall == nil, manifest.isExterior || manifest.practicals.contains(where: \.isWindow) {
+            // Inside a studio there is no moon. What shines through the window there is a lamp.
             addDistant(id: "sky.moon", towards: direction(48, azimuth + 200), lux: 0.35, colour: RGB(0.72, 0.95, 1.55), size: 0.006, to: &plan)
         }
     }
@@ -205,8 +206,11 @@ struct LightingBuilder {
     }
 }
 
-/// The part of a room that a light can reach at all. What lies outside of it is drawn without asking the light.
+/// The part of a room that a light can reach at all, or where anybody would see it. What lies outside of it is drawn without
+/// asking the light.
 struct LightReach {
+    /// Light on a white wall that nobody can tell from the dark: eight stops below middle grey.
+    private static let unseen: Float = 0.0005
     private let place, ahead: SIMD3<Float>
     private let range, edge, side: Float
     private let isEverywhere, isRound: Bool
@@ -214,8 +218,10 @@ struct LightReach {
     init(_ light: LightUniforms) {
         place = SIMD3(light.position.x, light.position.y, light.position.z)
         ahead = SIMD3(light.direction.x, light.direction.y, light.direction.z)
-        range = light.position.w
-        (isEverywhere, isRound) = (light.direction.w == Float(LIGHT_KIND_SUN), light.direction.w == Float(LIGHT_KIND_OMNI))
+        let isFar = light.direction.w == Float(LIGHT_KIND_SUN), brightness = max(light.radiance.x, light.radiance.y, light.radiance.z)
+        // The light of a lamp falls with the square of the distance.
+        range = isFar ? 0 : min(light.position.w, (brightness * 4 * light.right.w * light.up.w / (Float.pi * Self.unseen)).squareRoot())
+        (isEverywhere, isRound) = (isFar && brightness > Self.unseen, light.direction.w == Float(LIGHT_KIND_OMNI))
         // The shader fades a beam out completely at this angle.
         edge = min(1, max(-1, light.beam.y))
         side = max(0, 1 - edge * edge).squareRoot()
@@ -223,6 +229,7 @@ struct LightReach {
 
     func meets(_ low: SIMD3<Float>, _ high: SIMD3<Float>) -> Bool {
         if isEverywhere { return true }
+        guard range > 0 else { return false }
         let nearest = simd_clamp(place, low, high)
         guard simd_distance_squared(nearest, place) <= range * range else { return false }
         if isRound { return true }

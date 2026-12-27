@@ -54,6 +54,8 @@ public final class StageRenderer {
     public private(set) var meters: [String: MeterResult] = [:]
     public private(set) var scope: ScopeImage?
     public private(set) var gpuTime = 0.0
+    /// Times every pass, for whoever wants to know what a picture costs. The game has none.
+    public var clock: PassClock?
     /// How long the last picture had to wait until the graphics had room for it.
     public private(set) var waited = 0.0
 
@@ -191,8 +193,7 @@ public final class StageRenderer {
     enum Haste {
         case none, some, most
 
-        var taps: Int { self == .most ? 8 : self == .some ? 12 : .max }
-        var steps: Int { self == .most ? 9 : self == .some ? 12 : .max }
+        var steps: Int { self == .most ? 6 : self == .some ? 8 : .max }
     }
 
     // MARK: Setup
@@ -603,7 +604,6 @@ public final class StageRenderer {
         u.exposure = exposure
         u.frameIndex = Float(frameIndex % 4096)
         u.wetness = Float(state.atmosphere.wetness)
-        u.shadowTaps = Float(min(quality.shadowTaps, haste.taps))
         u.lightCount = Int32(plan.lights.count)
         u.mipBias = isMaster ? -0.4 : -0.6
         u.skinScatter = 1
@@ -978,6 +978,7 @@ public final class StageRenderer {
 
     /// Everything up to a lit, hazy picture in `targets.color`. Returns where the meters will write.
     private func encodeScene(_ p: Prepared, targets: RenderTargets, commands: MTLCommandBuffer, iterations: Int) throws -> FrameArena.Slice? {
+        note(p.plan)
         try encodeBodies(p, commands: commands)
         try encodeShadows(p, commands: commands)
         let meterSlice = try encodeBounce(p, commands: commands, iterations: iterations)
@@ -999,8 +1000,7 @@ public final class StageRenderer {
     }
 
     private func encodeBodies(_ p: Prepared, commands: MTLCommandBuffer) throws {
-        guard let encoder = commands.makeComputeCommandEncoder() else { return }
-        encoder.label = "bodies and sky"
+        guard let encoder = computing(commands, "bodies and sky") else { return }
         let skin = try library.kernel("skinVertices")
         encoder.setComputePipelineState(skin)
         for actor in p.frame.bodies {
@@ -1082,8 +1082,7 @@ public final class StageRenderer {
         pass.depthAttachment.loadAction = load
         pass.depthAttachment.clearDepth = 1
         pass.depthAttachment.storeAction = .store
-        guard let encoder = commands.makeRenderCommandEncoder(descriptor: pass) else { return }
-        encoder.label = "shadow \(slice)"
+        guard let encoder = rendering(commands, pass, "shadow \(slice)") else { return }
         encoder.setDepthStencilState(shadowDepth)
         encoder.setCullMode(.none)
         var matrix = matrix
@@ -1116,8 +1115,7 @@ public final class StageRenderer {
 
     /// Lights the patches, gathers them into probes, and reads the meters.
     private func encodeBounce(_ p: Prepared, commands: MTLCommandBuffer, iterations: Int) throws -> FrameArena.Slice? {
-        guard let encoder = commands.makeComputeCommandEncoder() else { return nil }
-        encoder.label = "bounce light and meters"
+        guard let encoder = computing(commands, "bounce light and meters") else { return nil }
         if let info = set?.manifest.probes, let surfels = set?.surfels, let hits = set?.hits, let surfelRadiance {
             var u = RadiosityUniforms()
             u.surfelCount = UInt32(info.surfelCount)
@@ -1185,8 +1183,7 @@ public final class StageRenderer {
             blit.generateMipmaps(for: captured)
             blit.endEncoding()
         }
-        guard let encoder = commands.makeComputeCommandEncoder() else { return }
-        encoder.label = "blur reflections"
+        guard let encoder = computing(commands, "blur reflections") else { return }
         try encoder.setComputePipelineState(library.kernel("prefilterReflections"))
         encoder.setTexture(captured, index: 0)
         for (mip, views) in filteredViews.enumerated() {
@@ -1230,8 +1227,7 @@ public final class StageRenderer {
         pass.depthAttachment.loadAction = .clear
         pass.depthAttachment.clearDepth = 0
         pass.depthAttachment.storeAction = .dontCare
-        guard let encoder = commands.makeRenderCommandEncoder(descriptor: pass) else { return }
-        encoder.label = "reflection face \(face)"
+        guard let encoder = rendering(commands, pass, "reflection face \(face)") else { return }
         try encoder.setRenderPipelineState(library.screen("captureSkyFragment", format: .rgba16Float, depth: .depth32Float))
         encoder.setFragmentBuffer(slice.buffer, offset: slice.offset, index: 3)
         encoder.setFragmentTexture(sky, index: 7)
@@ -1280,8 +1276,7 @@ public final class StageRenderer {
         pass.depthAttachment.loadAction = .clear
         pass.depthAttachment.clearDepth = 0
         pass.depthAttachment.storeAction = .dontCare
-        guard let encoder = commands.makeRenderCommandEncoder(descriptor: pass) else { return nil }
-        encoder.label = "looking glass"
+        guard let encoder = rendering(commands, pass, "looking glass") else { return nil }
         try encoder.setRenderPipelineState(library.screen("captureSkyFragment", format: .rgba16Float, depth: .depth32Float))
         encoder.setFragmentBuffer(slice.buffer, offset: slice.offset, index: 3)
         encoder.setFragmentTexture(sky, index: 7)
@@ -1319,8 +1314,9 @@ public final class StageRenderer {
         encoder.setFragmentTexture(mirror ?? emptyColor, index: 10)
     }
 
+    /// - Parameter tested: only what has holes in it, or only what has none. Without it everything.
     private func draw(
-        _ items: [Drawable], of p: Prepared, frustum: Frustum, variant: ShaderLibrary.SurfaceVariant, colors: [MTLPixelFormat], screens: Screens?, fades: Bool = false, with encoder: MTLRenderCommandEncoder
+        _ items: [Drawable], of p: Prepared, frustum: Frustum, variant: ShaderLibrary.SurfaceVariant, colors: [MTLPixelFormat], screens: Screens?, fades: Bool = false, tested: Bool? = nil, with encoder: MTLRenderCommandEncoder
     ) throws {
         var bound: ShaderLibrary.SurfaceVariant?
         let reaches = p.plan.lights.map(LightReach.init)
@@ -1329,6 +1325,8 @@ public final class StageRenderer {
             guard missing < 0.99 else { continue }
             var v = variant
             v.alphaTested = item.material.isAlphaTested || missing > 0
+            if let tested, tested != v.alphaTested { continue }
+            v.isBody = item.material.isBody
             if v != bound {
                 try encoder.setRenderPipelineState(library.surface(v, colors: colors))
                 bound = v
@@ -1344,7 +1342,10 @@ public final class StageRenderer {
             }
             material.missing = missing
             material.lights = 0
-            for (i, reach) in reaches.enumerated() where reach.meets(item.low, item.high) { material.lights |= 1 << UInt32(i) }
+            for (i, reach) in reaches.enumerated() where reach.meets(item.low, item.high) {
+                material.lights |= 1 << UInt32(i)
+                clock?.asked[i] += 1
+            }
             encoder.setFragmentBytes(&material, length: MemoryLayout<MaterialUniforms>.stride, index: 5)
             encoder.setFragmentTexture(base, index: 0)
             encoder.setFragmentTexture(item.material.normal ?? flat, index: 1)
@@ -1364,15 +1365,17 @@ public final class StageRenderer {
         pass.depthAttachment.loadAction = .clear
         pass.depthAttachment.clearDepth = 0
         pass.depthAttachment.storeAction = .store
-        guard let encoder = commands.makeRenderCommandEncoder(descriptor: pass) else { return }
-        encoder.label = "surfaces"
+        guard let encoder = rendering(commands, pass, "surfaces") else { return }
         encoder.setDepthStencilState(depthWrite)
         encoder.setFrontFacing(.counterClockwise)
         bindSurfaces(p, frame: p.uniformSlice, mirror: mirror, to: encoder)
         let frustum = Frustum(p.viewProjection, isBounded: false)
         let formats: [MTLPixelFormat] = [.rgba16Float, .rg11b10Float, .rgb10a2Unorm, .rg16Float]
-        try draw(p.movers, of: p, frustum: frustum, variant: .init(), colors: formats, screens: p.screens, fades: p.frame.viewer != nil, with: encoder)
-        try draw(p.solid, of: p, frustum: frustum, variant: .init(), colors: formats, screens: p.screens, with: encoder)
+        // Whatever has no holes comes first. The graphics then know what is hidden behind it, and do not work it out at all.
+        for tested in [false, true] {
+            try draw(p.movers, of: p, frustum: frustum, variant: .init(isCareful: p.isMaster), colors: formats, screens: p.screens, fades: p.frame.viewer != nil, tested: tested, with: encoder)
+            try draw(p.solid, of: p, frustum: frustum, variant: .init(isCareful: p.isMaster), colors: formats, screens: p.screens, tested: tested, with: encoder)
+        }
         encoder.endEncoding()
     }
 
@@ -1439,8 +1442,7 @@ public final class StageRenderer {
         glass.depthAttachment.texture = t.depth
         glass.depthAttachment.loadAction = .load
         glass.depthAttachment.storeAction = .store
-        guard let encoder = commands.makeRenderCommandEncoder(descriptor: glass) else { return }
-        encoder.label = "glass"
+        guard let encoder = rendering(commands, glass, "glass") else { return }
         encoder.setDepthStencilState(depthRead)
         encoder.setFrontFacing(.counterClockwise)
         bindSurfaces(p, frame: p.uniformSlice, to: encoder)
@@ -1469,8 +1471,7 @@ public final class StageRenderer {
         descriptor.colorAttachments[0].texture = target
         descriptor.colorAttachments[0].loadAction = load
         descriptor.colorAttachments[0].storeAction = .store
-        guard let encoder = commands.makeRenderCommandEncoder(descriptor: descriptor) else { return }
-        encoder.label = name
+        guard let encoder = rendering(commands, descriptor, name) else { return }
         try encoder.setRenderPipelineState(library.screen(name, format: target.pixelFormat, blend: blend))
         encoder.setBlendColor(red: blendAmount, green: blendAmount, blue: blendAmount, alpha: blendAmount)
         configure(encoder)

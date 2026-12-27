@@ -60,7 +60,7 @@ public struct EquipmentModel: Sendable {
     public static let shelves: [(item: String, models: [String])] = cameraShelf + lightShelf + gripShelf + soundShelf
 
     /// Things that nobody rents, but that lie about on every set.
-    static let unlisted: [(item: String, models: [String])] = [("tape", ["red", "blue", "yellow", "green", "orange"])]
+    public static let unlisted: [(item: String, models: [String])] = [("tape", ["red", "blue", "yellow", "green", "orange"])] + propShelf
 
     private static let made = OSAllocatedUnfairLock<[String: EquipmentModel]>(initialState: [:])
 
@@ -78,7 +78,7 @@ public struct EquipmentModel: Sendable {
 
     /// Things whose face looks along +Z. All the others look along −Z, like a camera.
     private static let faceUs: Set<String> = [
-        "chart", "console", "drives", "edit", "foley", "grading", "lavalier", "makeup", "markers", "mat", "meter", "monitor", "power", "recorder", "slate", "walkie", "wardrobe",
+        "chart", "console", "drives", "edit", "foley", "grading", "lavalier", "makeup", "markers", "mat", "meter", "monitor", "power", "recorder", "slate", "walkie", "wardrobe", "prop", "table",
     ]
 
     /// How far a thing is turned so that we see its face, a little from the side.
@@ -92,7 +92,7 @@ public struct EquipmentModel: Sendable {
         var bench = Bench(), model = shelf.models.contains(name) ? name : shelf.models[0]
         bench.words = Array(words.dropFirst())
         if model.isEmpty { model = item }
-        guard bench.camera(item, model) || bench.light(item, model) || bench.grip(item, model) || bench.sound(item, model) else { return nil }
+        guard bench.camera(item, model) || bench.light(item, model) || bench.grip(item, model) || bench.sound(item, model) || bench.prop(item, model) else { return nil }
         return EquipmentModel(bench.parts, actions: bench.actions)
     }
 }

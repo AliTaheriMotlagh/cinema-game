@@ -42,8 +42,23 @@ if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "motions" { try
 if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "floor" { try Walks.floor(CommandLine.arguments[2], to: CommandLine.arguments[3]); exit(0) }
 
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "scenes" { try Days.scenes(to: CommandLine.arguments[2]); exit(0) }
+if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "plan" { try Plans.draw(CommandLine.arguments[2]); exit(0) }
+if CommandLine.arguments.count >= 2, CommandLine.arguments[1] == "sizes" { Plans.sizes(); exit(0) }
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "cost" { try Days.cost(CommandLine.arguments[2]); exit(0) }
 if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "day" { try Days.play(CommandLine.arguments[2], to: CommandLine.arguments[3]); exit(0) }
+
+// stageshot title OUT.jpg [--mirrored yes] [--drift 1]: what stands behind the first menu, in the shape of a phone.
+if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "title" {
+    let bench = try StageBench(quality: .fine), isMirrored = option("mirrored") != nil
+    let manifest = try bench.content.manifest("office")
+    var setup = TitleShot.setup(manifest, isMirrored: isMirrored)
+    let poses = try bench.poses(setup.state.actors), people = try bench.people(setup.state.actors, poses: poses)
+    AutoCrew.light(&setup.state, people: people, manifest: manifest, mood: .night)
+    setup.camera = TitleShot.camera(setup.camera, isMirrored: isMirrored, drift: Float(option("drift") ?? "") ?? 0)
+    setup.camera.aspect = .wide
+    try write(bench.photograph(setup, people: people, poses: poses, width: Int(option("width") ?? "") ?? 1200, samples: 4, hidesGear: true), to: CommandLine.arguments[2])
+    exit(0)
+}
 
 // stageshot lessons FOLDER [ID...]: photographs lessons before and after their solution and prints every goal.
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "lessons" {
@@ -164,7 +179,7 @@ if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "gear", let dev
     let folder = CommandLine.arguments[2], wanted = Set(CommandLine.arguments.dropFirst(3).prefix { !$0.hasPrefix("--") })
     let renderer = try StageRenderer(content: StageContent(device: device, folder: StageContent.locate()), quality: .master)
     let spreads: [Float] = option("spread").flatMap(Float.init).map { [$0] } ?? [0, 1], width = Int(option("width") ?? "") ?? 960
-    for (item, models) in EquipmentModel.shelves {
+    for (item, models) in EquipmentModel.shelves + (wanted.isEmpty ? [] : EquipmentModel.unlisted) {
         for model in models where wanted.isEmpty ? model == models[0] : wanted.contains(item) || wanted.contains("\(item)/\(model)") {
             for spread in spreads {
                 guard var room = Showroom(item, model + (option("writing").map { "|" + $0 } ?? "")) else { print("no", item, model); continue }
