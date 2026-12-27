@@ -28,6 +28,8 @@ public struct FrameGame: FloorGame {
     private var watch = FrameWatch()
     private var setup = 0
     private var asked = 0
+    /// When Frank last looked at it.
+    private var shown = 0.0
     /// From where this lens gives Frank his picture.
     private var tip: CameraState?
     private var breath: Float = 0
@@ -113,16 +115,31 @@ public struct FrameGame: FloorGame {
     }
 
     /// A place where this lens has nothing wrong in its picture. Whoever has done it for years sees it at once, and whoever
-    /// looks for it in vain is shown.
-    private func place(_ world: FloorWorld) -> CameraState? {
+    /// looks for it in vain is shown. Nobody stands on their mark to the centimetre, neither the actors nor the camera, so it
+    /// is best to have a hand's breadth to spare on every side.
+    private func place(_ world: FloorWorld) -> CameraState? { place(world, spare: 0.1) ?? place(world, spare: 0) }
+
+    private func place(_ world: FloorWorld, spare: Float) -> CameraState? {
         guard let wish, let first = ideal(world, lens: nil) else { return nil }
-        let people = run.opening, faces = wish.faces(people)
-        if var same = ideal(world, lens: lens) {
-            same.support = .handheld
-            if wish.fault(people, same) == nil { return same }
-        }
+        // Once everybody is there, it counts where they really stand.
+        let isSet = run.isSet(world), people = isSet ? self.people(world) : run.opening, faces = wish.faces(people)
         guard !faces.isEmpty else { return nil }
         let middle: SIMD3<Float> = faces.map(\.eyes).reduce(.zero, +) / Float(faces.count), eyes = faces.count > 1 ? SIMD2(0.5, wish.eyes.y) : wish.eyes
+        func works(_ camera: CameraState) -> Bool {
+            guard wish.fault(people, camera) == nil else { return false }
+            guard spare > 0 else { return true }
+            let steps: [SIMD3<Float>] = [SIMD3(spare, 0, 0), SIMD3(-spare, 0, 0), SIMD3(0, 0, spare), SIMD3(0, 0, -spare)]
+            return steps.allSatisfy { step in
+                var beside = camera
+                beside.position += step
+                Operator.compose(&beside, on: middle, at: eyes)
+                return wish.fault(people, beside) == nil
+            }
+        }
+        if var same = ideal(world, lens: lens) {
+            same.support = .handheld
+            if works(same) { return same }
+        }
         // The same size of a face with another lens is another distance.
         let share = Float(lens / first.focalLength), off = SIMD2(first.position.x - middle.x, first.position.z - middle.z) * share
         var best: (camera: CameraState, cost: Float)?
@@ -135,7 +152,7 @@ public struct FrameGame: FloorGame {
                 (camera.support, camera.focalLength, camera.position) = (.handheld, lens, SIMD3(middle.x + way.x, ground + 1.54, middle.z + way.y))
                 Operator.compose(&camera, on: middle, at: eyes)
                 let feet = CameraMount(camera).post(over: ground).place
-                guard world.isOpen(feet), wish.fault(people, camera) == nil, world.reaches(feet) else { continue }
+                guard world.isOpen(feet), works(camera), world.reaches(feet) else { continue }
                 best = (camera, cost)
             }
         }
@@ -223,6 +240,7 @@ public struct FrameGame: FloorGame {
     private mutating func show(_ world: inout FloorWorld) {
         guard let wish else { return }
         asked += 1
+        shown = world.time
         let people = people(world), found = wish.fault(people, world.camera)
         // The day is short: after a while every picture with the face in it is good enough.
         let isGoodEnough = asked >= 5 && found.map { ![.lost, .away, .covered].contains($0) } == true
@@ -252,6 +270,8 @@ public struct FrameGame: FloorGame {
         case .away: "I see a neck. I want the face.".said
         }
         world.perform([.line("frank", words, .neutral)])
+        // It was looked for before the actors came. Now they are here, and they stand a little beside their marks.
+        if run.isSet(world) { tip = place(world) ?? tip }
         // Nobody has to look for it for ever: first there is a cross on the floor, and then a hand on the shoulder.
         guard asked == 3 || asked >= 6, let tip else { return }
         let feet = CameraMount(tip).post(over: world.floor.ground.height(at: world.place)).place
@@ -379,7 +399,7 @@ public extension FrameGame {
             let good = Self.lenses.map(\.length).max { Self.glass($0, for: angle) < Self.glass($1, for: angle) } ?? 50
             return .press("lens.\(Int(good))", world)
         case .pick:
-            if world.distance(to: world.camera.position) < 1.1 { return FloorMove(.use) }
+            if world.distance(to: world.camera.position) < 1.1 { return FloorMove(.use, on: "camera") }
             guard let goal = world.goal, world.player?.isIdle == true else { return FloorMove() }
             return FloorMove(.walk(SIMD2(goal.place.x, goal.place.z)))
         case .frame:
@@ -391,7 +411,9 @@ public extension FrameGame {
             let way = FloorMove.step(to: world.floor.nextCorner(FloorWorld.player, to: post) ?? post, world, within: 0.1)
             let isThere = simd_distance(post, world.place) < 0.12, look = eyes(world, people(world))
             let isSteady = abs(Walker.difference(world.camera.yaw, look?.x ?? 0)) < 0.02 && !world.isPerforming
-            return FloorMove(isThere && isSteady && wish?.fault(people(world), world.camera) == nil || isThere && isSteady && asked == 0 ? .use : nil, go: isThere ? nil : way, look: look)
+            // Whoever sees nothing wrong shows it. And whoever finds nothing better shows it too, after a while.
+            let isFine = asked == 0 || world.time > shown + 8 || wish?.fault(people(world), world.camera) == nil
+            return FloorMove(isThere && isSteady && isFine ? .use : nil, go: isThere ? nil : way, look: look)
         case .ready: return FloorMove(world.choices.firstIndex { $0.id == "roll" }.map { .choose($0) }, look: eyes(world, people(world)))
         case .take: return FloorMove(world.asked?.id == "rolling" ? .use : nil, go: follow(world), look: eyes(world, people(world)))
         case .notes: return .press(world.choices.contains { $0.id == "keep" } ? "keep" : "again.same", world)

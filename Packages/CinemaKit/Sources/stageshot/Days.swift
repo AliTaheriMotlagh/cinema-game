@@ -11,7 +11,7 @@ import StudioCore
 /// A day on the set, played by a machine: who says what, what the director thinks, and pictures from behind the shoulder
 /// and through the film camera.
 enum Days {
-    /// stageshot day SCENE FOLDER [--task set.act] [--part a] [--cast theo] [--skill 1] [--takes 1] [--every 3] [--from 0] [--seconds 240] [--seed 1]
+    /// stageshot day SCENE FOLDER [--task set.act] [--part a] [--cast theo] [--skill 1] [--takes 1] [--every 3] [--from 0] [--seconds 240] [--seed 1] [--near call.]
     static func play(_ scene: String, to folder: String) throws {
         let bench = try StageBench(quality: .balanced), cast = option("cast") ?? "theo"
         var day = try bench.day(scene, cast: cast, seed: option("seed").flatMap(UInt64.init) ?? 1)
@@ -24,7 +24,7 @@ enum Days {
             for lamp in day.world.lamps { print(String(format: "%@ %@ at %.2f %.2f %.2f along %.2f %.2f %.2f, %.0f cd, beam %.0f", lamp.id, lamp.fixture, lamp.position.x, lamp.position.y, lamp.position.z, lamp.direction.x, lamp.direction.y, lamp.direction.z, lamp.candela, lamp.beam), lamp.diffusion.rawValue) }
             for piece in day.film.state.grip { print(String(format: "%@ %@ at %.2f %.2f %.2f, %.2f x %.2f", piece.id, piece.kind.rawValue, piece.position.x, piece.position.y, piece.position.z, piece.width, piece.height)) }
         }
-        var eye = Companion(behind: day.world.player?.walker.facing ?? 0), shot = option("from").flatMap(Double.init) ?? 0, metered = 0.0, title = "", prompt = "", last = Date(), work = 0.0, steps = 0, crowd: [String] = [], strays: [String: Double] = [:]
+        var eye = Companion(behind: day.world.player?.walker.facing ?? 0), shot = option("from").flatMap(Double.init) ?? 0, metered = 0.0, title = "", prompt = "", last = Date(), work = 0.0, steps = 0, crowd: [String] = [], strays: [String: Double] = [:], near: [String] = []
         let dt: Float = 1.0 / 30, ceiling = Float(day.world.manifest.hall == nil ? 6 : 5)
         func note(_ text: String) { print(String(format: "%6.1f  ", day.world.time) + text) }
         while day.world.time < longest {
@@ -54,9 +54,12 @@ enum Days {
             }
             if day.world.title != title { title = day.world.title; note("title: \(title)") }
             if (day.prompt?.id ?? "") != prompt { prompt = day.prompt?.id ?? ""; if !prompt.isEmpty { note("prompt: \(prompt)") } }
-            // --watch NAME: where somebody is, what they still have to do, and who is next to them.
+            // --watch NAME: where somebody is, what they still have to do, and who and what is next to them.
             if let name = option("watch"), steps % 15 == 0, let who = day.world.floor[name] {
-                let near = day.world.floor.people.filter { $0.id != name && simd_distance($0.place, who.place) < 0.7 }.map(\.id)
+                var near = day.world.floor.people.filter { $0.id != name && simd_distance($0.place, who.place) < 0.7 }.map(\.id)
+                near += (day.world.things + day.world.plan.equipment).filter { simd_distance(SIMD2($0.position.x, $0.position.z), who.place) < 0.8 }.map(\.item)
+                near += day.world.lamps.filter { simd_distance(SIMD2($0.position.x, $0.position.z), who.place) < 0.8 }.map(\.id)
+                if simd_distance(SIMD2(day.world.camera.position.x, day.world.camera.position.z), who.place) < 0.8 { near.append(String(format: "the film camera at %.2f %.2f", day.world.camera.position.x, day.world.camera.position.z)) }
                 note(String(format: "%@ at %.2f %.2f, %.2f m/s, ", name, who.place.x, who.place.y, who.walker.speed) + "\(who.orders.prefix(2)), near \(near)".replacingOccurrences(of: "StudioCore.SetFloor.Order.", with: ""))
             }
             // --watch finder: what somebody sees who looks through a finder of their own.
@@ -89,12 +92,26 @@ enum Days {
                     let sides: [Float] = [0.6, 2.6]
                     for (i, side) in sides.enumerated() {
                         let angle: Float = who.walker.facing + side
-                        var near = CameraState(focalLength: 50, aspect: .wide)
-                        near.position = middle + SIMD3<Float>(sin(angle) * 0.95, 0.16, cos(angle) * 0.95)
-                        near.aim(at: middle)
-                        let picture = try bench.photograph(day, from: near, width: 1000, warmUp: 12)
+                        var camera = CameraState(focalLength: 50, aspect: .wide)
+                        camera.position = middle + SIMD3<Float>(sin(angle) * 0.95, 0.16, cos(angle) * 0.95)
+                        camera.aim(at: middle)
+                        let picture = try bench.photograph(day, from: camera, width: 1000, warmUp: 12)
                         try write(picture, to: "\(folder)/\(scene)-\(stamp)-hands\(i + 1).jpg")
                     }
+                }
+            }
+            // --near call.: every thing whose name begins like that, once, from an arm's length.
+            if let start = option("near"), day.world.time > 1, near.isEmpty {
+                for thing in day.world.things where thing.id.hasPrefix(start) {
+                    var camera = CameraState(focalLength: 35, aspect: .wide)
+                    let middle: SIMD3<Float> = thing.position + SIMD3<Float>(0, 0.06, 0)
+                    let away: SIMD2<Float> = SIMD2(day.world.plan.camera.x, day.world.plan.camera.z) - SIMD2(middle.x, middle.z)
+                    let way: SIMD2<Float> = simd_length(away) > 0.01 ? simd_normalize(away) : SIMD2(0, 1)
+                    camera.position = middle + SIMD3<Float>(way.x * 1.1, 0.5, way.y * 1.1)
+                    camera.aim(at: middle)
+                    try write(bench.photograph(day, from: camera, width: 900, warmUp: 12), to: "\(folder)/\(scene)-near-\(thing.id).jpg")
+                    note(String(format: "%@ (%@) at %.2f %.2f %.2f", thing.id, thing.model, thing.position.x, thing.position.y, thing.position.z))
+                    near.append(thing.id)
                 }
             }
             if isOver { break }
@@ -175,6 +192,26 @@ enum Days {
                     print(String(format: "    %6.2f ms  %@ (%.2f for the corners)", (lap.corners + lap.points) / Double(frames) * 1000, name, lap.corners / Double(frames) * 1000))
                 }
                 if !hasMonitor { for lamp in renderer.clock?.lamps ?? [] { print("    lamp", lamp) } }
+            }
+        }
+    }
+
+    /// stageshot eyes FOLDER [--cast walter] [--look ember] [--width 960]: both pictures of every round of the eye test, under the
+    /// name of what is different in them. What the game says about it has to be seen.
+    static func eyes(to folder: String) throws {
+        let bench = try StageBench(quality: .balanced), manifest = try bench.content.manifest(BlindTest.place.set)
+        try FileManager.default.createDirectory(atPath: folder, withIntermediateDirectories: true)
+        var state = BlindTest.stage(cast: option("cast") ?? "walter", in: manifest)
+        let poses = try bench.poses(state.actors), people = try bench.people(state.actors, poses: poses)
+        BlindTest.prepare(&state, people: people, manifest: manifest)
+        let test = BlindTest(CameraPackage(state.camera, look: option("look") ?? "ember"), seed: 1, count: 6), width = option("width").flatMap(Int.init) ?? 960
+        for round in test.rounds {
+            for (name, package) in [("1", round.first), ("2", round.second)] {
+                var setup = Setup(state: state, grade: Grade(look: package.look, lookStrength: 0.8))
+                setup.camera = package.load(state.camera, isLit: true)
+                let e = setup.camera.exposure
+                print(round.answer, name, String(format: "%.0f mm T%.1f EI%.0f ND%.1f", setup.camera.focalLength, e.tStop, e.exposureIndex, e.neutralDensity))
+                try write(bench.photograph(setup, people: people, poses: poses, width: width, samples: option("samples").flatMap(Int.init) ?? 1, hidesGear: true), to: "\(folder)/\(round.answer.rawValue)-\(name).jpg")
             }
         }
     }

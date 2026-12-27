@@ -113,6 +113,7 @@ public extension FilmProject {
                 scenes[i].state.atmosphere = scenes[i].script.atmosphere()
                 let stock = AutoCrew.stock(for: scenes[i].script)
                 scenes[i].expose(stock.exposure, whiteBalance: stock.whiteBalance)
+                scenes[i].loadCamera()
             }
         case .camera:
             for i in scenes.indices { for shot in scenes[i].shots where shot.isPlayers { scenes[i].removeShot(shot.id) } }

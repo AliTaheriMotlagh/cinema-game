@@ -48,6 +48,8 @@ public final class StageRenderer {
     public var pace: Pace?
     public var adaptsResolution = false { didSet { if !adaptsResolution { fineness.startOver() } } }
     private var fineness = Fineness()
+    /// When the graphics were done with the last picture, on their own clock.
+    private var lastEnd = 0.0
     /// Share of the quality's lines in use, lowered to keep the device cool and when it cannot keep up.
     public var resolutionScale: Double { (pace?.share ?? 1) * fineness.share }
     /// Latest light-meter readings, a frame or two old.
@@ -132,6 +134,8 @@ public final class StageRenderer {
         var meters: [String: MeterResult]
         var scope: ScopeImage?
         var gpuTime: Double
+        /// When the graphics were done with it.
+        var ended: Double
         var adapted: Float?
         /// Something was drawn besides that is not drawn every time, so it says nothing about how fast the device is.
         var isLonger: Bool
@@ -388,8 +392,10 @@ public final class StageRenderer {
         for (id, m) in r.meters where id.hasPrefix(Self.boardPrefix) {
             received[String(id.dropFirst(Self.boardPrefix.count))] = SIMD3<Float>(m.colour)
         }
+        let since = r.ended - lastEnd
+        lastEnd = r.ended
         guard adaptsResolution, !r.isLonger else { return }
-        fineness.follow(taken: gpuTime, rate: pace?.rate ?? 60)
+        fineness.follow(gpuTime, since: since, rate: pace?.rate ?? 60)
     }
 
     /// Forgets everything that is drawn once and then kept: shadows, sky, bounce light, reflections and the last picture. Some of
@@ -448,7 +454,7 @@ public final class StageRenderer {
                 scope = image
                 if adapting { adapted = Self.adapt(exposure, to: image, limit: limit) }
             }
-            results.post(Results(meters: readings, scope: scope, gpuTime: buffer.gpuEndTime - buffer.gpuStartTime, adapted: adapted, isLonger: isLonger))
+            results.post(Results(meters: readings, scope: scope, gpuTime: buffer.gpuEndTime - buffer.gpuStartTime, ended: buffer.gpuEndTime, adapted: adapted, isLonger: isLonger))
             gate.signal()
         }
         if losesNext {

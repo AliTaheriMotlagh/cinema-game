@@ -55,6 +55,8 @@ public struct SceneWork: Codable, Hashable, Identifiable, Sendable {
     public var viewpoint: String?
     /// What the whole film has forbidden itself.
     public var rule: Rule?
+    /// The camera that the whole film is shot with. Nil leaves it to the camera team. See CameraTest.swift.
+    public var package: CameraPackage?
     /// What the director asked of the actors, line by line. Nil leaves them with the page.
     public var reading: Reading?
     /// The page itself, when the player wrote it.

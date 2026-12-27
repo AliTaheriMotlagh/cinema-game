@@ -41,6 +41,7 @@ if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "crew" { try Wa
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "motions" { try Walks.motions(to: CommandLine.arguments[2]); exit(0) }
 if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "floor" { try Walks.floor(CommandLine.arguments[2], to: CommandLine.arguments[3]); exit(0) }
 
+if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "eyes" { try Days.eyes(to: CommandLine.arguments[2]); exit(0) }
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "scenes" { try Days.scenes(to: CommandLine.arguments[2]); exit(0) }
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "plan" { try Plans.draw(CommandLine.arguments[2]); exit(0) }
 if CommandLine.arguments.count >= 2, CommandLine.arguments[1] == "sizes" { Plans.sizes(); exit(0) }

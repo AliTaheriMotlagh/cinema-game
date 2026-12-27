@@ -1,3 +1,4 @@
+import Foundation
 import simd
 import StageModel
 
@@ -89,35 +90,54 @@ public extension CameraState {
 
 /// Finds out how finely a device can draw at a pace without falling behind.
 ///
-/// The graphics run slower when they have little to do, to stay cool, and then every picture takes them longer. So a
-/// picture that takes half its time is no reason to draw more, and only one that nearly takes all of it is a reason to
-/// draw less.
-struct Fineness: Hashable, Sendable {
-    private(set) var share = 1.0
-    static let least = 0.6
-    private var patience = 0
+/// The graphics of a phone choose their own speed: just fast enough for what there is to do, to stay cool. Whatever they draw,
+/// they are busy for about 70 % of the time, and for nearly all of it in the first seconds after somebody wants more pictures.
+/// So the time that a picture takes says nothing. A device is too slow when its pictures keep coming late although it never
+/// rests between them, and that for longer than it needs to get going.
+public struct Fineness: Hashable, Sendable {
+    public private(set) var share = 1.0
+    public static let least = 0.6
+    /// Seconds for which the graphics have to be behind before the pictures get coarser.
+    public static let patience = 5.0
+    /// What a picture took lately, and how long after the last one it was ready, in seconds.
+    private var taken = 0.0, gap = 0.0
+    private var late = 0.0, calm = 0.0
+    /// Seconds in time until finer pictures are tried again. A try that fails makes them more.
+    private var pause = 15.0
+    private var isTried = false
+
+    public init() {}
 
     /// - Parameters:
-    ///   - taken: what the graphics needed for the last picture, in seconds.
+    ///   - picture: what the graphics needed for the last picture, in seconds.
+    ///   - since: how long after the one before it was ready.
     ///   - rate: how many pictures there are to be in a second.
-    mutating func follow(taken: Double, rate: Int) {
-        guard rate > 0, taken > 0 else { return }
-        let whole = 1 / Double(rate), use = taken / whole
-        if use > 0.86 {
-            patience = min(patience, 0) - 1
-            // One slow picture is an accident. Three are a habit.
-            guard patience <= -3 else { return }
-            share = max(Self.least, share - 0.1)
-            patience = 0
-        } else if use < 0.42 {
-            patience = max(patience, 0) + 1
-            guard patience >= 90, share < 1 else { return }
-            share = min(1, share + 0.1)
-            patience = 0
+    public mutating func follow(_ picture: Double, since: Double, rate: Int) {
+        guard rate > 0, picture > 0, since > 0 else { return }
+        // Nobody wanted a picture for a while, so none was late.
+        guard since < 0.4 else { (taken, gap, late) = (0, 0, 0); return }
+        let blend = gap == 0 ? 1 : 1 - exp(-since / 0.5), whole = 1 / Double(rate)
+        taken += (picture - taken) * blend
+        gap += (since - gap) * blend
+        if gap > whole * 1.1, taken > gap * 0.93 {
+            (late, calm) = (late + since, 0)
+            guard late > Self.patience, share > Self.least else { return }
+            if isTried { pause = min(pause * 2, 240) }
+            // Twice as many dots take twice as long.
+            let fitting = share * (whole * 0.95 / taken).squareRoot()
+            change(to: min(share - 0.1, fitting), isTried: false)
         } else {
-            patience = 0
+            late = max(0, late - since)
+            calm += since
+            guard share < 1, calm > pause else { return }
+            change(to: share + 0.1, isTried: true)
         }
     }
 
-    mutating func startOver() { (share, patience) = (1, 0) }
+    private mutating func change(to new: Double, isTried: Bool) {
+        share = min(1, max(Self.least, (new * 10 + 0.001).rounded(.down) / 10))
+        (taken, gap, late, calm, self.isTried) = (0, 0, 0, 0, isTried)
+    }
+
+    mutating func startOver() { self = Fineness() }
 }

@@ -48,6 +48,8 @@ public struct FloorBot: Sendable {
         var out = Hands(go: move.go ?? .zero, wheel: move.wheel)
         // Whoever has their thoughts elsewhere walks on when everybody else stands still.
         if lazy > 0.5, game is RunGame, world.isRolling { out.go = SIMD2(sin(Float(world.time)), cos(Float(world.time))) * 0.6 }
+        // They have a look round, find the first things, and then they think that this is all.
+        if lazy > 0.5, let call = game as? CallGame, call.isSearching, call.found >= 2 { return Hands() }
         if var look = move.look {
             // A beginner is late, and looks a little beside it.
             let clock = Float(world.time)
@@ -63,13 +65,20 @@ public struct FloorBot: Sendable {
             if hesitated > 5 { (hesitated, out.acts) = (0, [.use]) }
             return out
         }
+        // What lies behind somebody is not on offer, and neither is what lies next to something nearer. A step towards it, and it is.
+        if let thing = move.on, day.prompt?.id.hasPrefix(thing) != true {
+            waited = nil
+            guard let place = game.prompts(world).first(where: { $0.id.hasPrefix(thing) })?.place else { return out }
+            out.go = FloorMove.step(to: SIMD2(place.x, place.z), world, within: 0.25) ?? .zero
+            return out
+        }
         // Nobody presses in the moment in which something can be pressed.
         let since = waited ?? world.time
         waited = since
         guard world.time - since >= 0.35 + Double(lazy) * 1.6, world.time >= due else { return out }
         waited = nil
         due = world.time + 0.5
-        if case let .choose(i) = act, world.choices.indices.contains(i), ["want", "turn", "note", "see", "way", "lamp"].contains(world.choices[i].id.prefix { $0 != "." }) {
+        if case let .choose(i) = act, world.choices.indices.contains(i), ["want", "turn", "note", "see", "way", "lamp", "word"].contains(world.choices[i].id.prefix { $0 != "." }) {
             questions += 1
             // Half of what a careless one says is wrong.
             if lazy > 0.5, questions.isMultiple(of: 2) { out.acts = [.choose((i + 1) % world.choices.count)]; return out }

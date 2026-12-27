@@ -310,6 +310,34 @@ final class RollCreditsUITests: XCTestCase {
         XCTAssertTrue(element("ready").exists || element("goOn").exists)
     }
 
+    /// Two cameras on a scene: one is changed, one is taken for the film, and the pictures are guessed.
+    func testCameraTest() {
+        launch("-openFilm", "reel", "-openCameras")
+        tap("camera.b", timeout: 60)
+        tap("part.stop")
+        tap("more.stop")
+        keep("Camera B")
+        tap("camera.both")
+        XCTAssertTrue(element("stills").waitForExistence(timeout: 20))
+        keep("Both cameras")
+        tap("stills")
+        XCTAssertEqual(element("stills").label, "Picture 1 alone")
+        keep("One of them large")
+        tap("adopt")
+        XCTAssertTrue(element("word").waitForExistence(timeout: 10), "Nobody said that the camera is taken")
+        tap("blind")
+        for i in 0 ..< 5 {
+            tap("option.0", timeout: 20)
+            keep("Guess the difference \(i + 1)")
+            tap("goOn")
+        }
+        XCTAssertTrue(element("verdict").waitForExistence(timeout: 20))
+        tap("leave")
+        wayOut().tap()
+        XCTAssertTrue(element("cameraTest").waitForExistence(timeout: 20))
+        keep("The board with a camera")
+    }
+
     /// The whole game turns round for Persian, and back.
     func testBothLanguages() {
         launch("-language", "en")

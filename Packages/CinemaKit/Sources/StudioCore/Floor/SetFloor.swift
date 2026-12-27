@@ -90,6 +90,10 @@ public struct SetFloor: Sendable {
         fileprivate var isDawdling = false
         fileprivate var lastPlace: SIMD2<Float>
         fileprivate var lastMoved: Double = 0
+        /// Seconds for which they have pushed against something and got nowhere, one at most.
+        fileprivate var pushes: Float = 0
+        /// How much narrower they have made themselves to get past it, in metres.
+        fileprivate var slim: Float = 0
         fileprivate var dice: Dice
 
         public var place: SIMD2<Float> { walker.place }
@@ -100,6 +104,21 @@ public struct SetFloor: Sendable {
         fileprivate mutating func step(_ wish: Walker.Wish, at time: Double, dt: Float, ground: Ground, others: [Walker.Obstacle], troupe: Troupe) -> Int {
             walker.step(wish, at: time, dt: dt, ground: ground, others: others, troupe: troupe, into: &track)
         }
+
+        /// Nobody stands for ever in front of a gap that is a little too narrow for their shoulders. After a moment they turn
+        /// sideways and squeeze past, and once they are through they have their shoulders back.
+        fileprivate mutating func squeeze(_ wish: Walker.Wish, past others: [Walker.Obstacle], _ dt: Float) {
+            let isPushing = simd_length(wish.go) > 0.15 && walker.speed < 0.12
+            pushes = min(1, max(0, pushes + (isPushing ? dt : -dt)))
+            if isPushing, pushes >= 1 {
+                slim = min(slim + dt * 0.25, Self.slimmest)
+            } else if slim > 0, pushes == 0, !others.contains(where: { simd_distance($0.at, place) < $0.radius + Ground.shoulder - 0.01 }) {
+                slim = 0
+            }
+        }
+
+        /// Sideways, with the belly in.
+        fileprivate static let slimmest: Float = 0.4
 
         fileprivate mutating func sit(on seat: Seat, at time: Double, troupe: Troupe) { walker.sit(on: seat.place, facing: seat.facing, at: time, troupe: troupe, into: &track) }
         fileprivate mutating func standUp(at time: Double, troupe: Troupe) { walker.standUp(at: time, troupe: troupe, into: &track) }
@@ -283,6 +302,11 @@ public struct SetFloor: Sendable {
             var others = obstacles
             for k in people.indices where k != i { others.append(.init(at: people[k].place, radius: 0.2)) }
             for (owner, thing) in belongings where owner != people[i].id { others.append(thing) }
+            people[i].squeeze(wish, past: others, dt)
+            if people[i].slim > 0 {
+                let bodies = obstacles.count ..< obstacles.count + people.count - 1
+                for k in others.indices { others[k] = others[k].passed(by: people[i].slim, isBody: bodies.contains(k)) }
+            }
             if !isLed, simd_length(wish.go) > 0.1 { wish.go = aside(i, wish.go, others) }
             let feet = people[i].step(wish, at: time, dt: dt, ground: ground, others: others, troupe: troupe)
             if feet > 0 { events.append(.footstep(person: people[i].id, at: people[i].walker.position, isRunning: people[i].walker.speed > 2)) }
@@ -385,12 +409,14 @@ public struct SetFloor: Sendable {
 
     /// The way there: round everybody who stands about, or straight through them when there is no other.
     private func way(_ i: Int, to place: SIMD2<Float>) -> [SIMD2<Float>] {
-        openWay(i, to: place) ?? ground.path(from: people[i].place, to: place) ?? [ground.nearest(place)]
+        openWay(i, to: place) ?? openWay(i, to: place, slim: Person.slimmest) ?? ground.path(from: people[i].place, to: place) ?? [ground.nearest(place)]
     }
 
-    /// The way round everybody and everything that stands about, when there is one.
-    private func openWay(_ i: Int, to place: SIMD2<Float>) -> [SIMD2<Float>]? {
+    /// The way round everybody and everything that stands about, when there is one. Whoever makes themselves slim gets past more
+    /// things, but not past more people.
+    private func openWay(_ i: Int, to place: SIMD2<Float>, slim: Float = 0) -> [SIMD2<Float>]? {
         var others = obstacles + belongings.filter { $0.key != people[i].id }.map(\.value)
+        if slim > 0 { others = others.map { $0.passed(by: slim, isBody: false) } }
         for k in people.indices where k != i && people[k].walker.speed < 0.3 { others.append(.init(at: people[k].place, radius: 0.2)) }
         return ground.path(from: people[i].place, to: place, round: others)
     }
@@ -424,7 +450,7 @@ public struct SetFloor: Sendable {
             let goal = people[i].route[people[i].route.count - 1]
             // Nearly there is there, when somebody else has the place.
             if time - (people[i].began ?? time) > 25 || simd_distance(here, goal) < 0.7 { return nil }
-            let round = openWay(i, to: goal)
+            let round = openWay(i, to: goal) ?? openWay(i, to: goal, slim: Person.slimmest)
             if let round { people[i].route = round }
             (people[i].lastMoved, people[i].looksAgain) = (time, round == nil ? time + 1 : nil)
         }
@@ -512,4 +538,13 @@ public struct SetFloor: Sendable {
 
     /// Everybody as the troupe wants them: who does what on one clock.
     public var performance: Performance { Performance(duration: time + 3600, tracks: Dictionary(people.map { ($0.id, $0.track) }, uniquingKeysWith: { a, _ in a })) }
+}
+
+private extension Walker.Obstacle {
+    /// What is left of it for somebody who has made themselves slimmer by so many metres. Nobody goes through the middle of a
+    /// thing, and nobody is nearer to somebody else than shoulder to shoulder.
+    func passed(by slim: Float, isBody: Bool) -> Walker.Obstacle {
+        let least: Float = (isBody ? 0.3 : 0.16) - Ground.shoulder
+        return .init(at: at, radius: min(radius, max(least, radius - slim)))
+    }
 }

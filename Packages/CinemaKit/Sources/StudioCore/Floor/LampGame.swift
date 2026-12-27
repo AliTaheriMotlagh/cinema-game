@@ -734,7 +734,7 @@ public extension LampGame {
         case .lamp: return .press("lamp.\(lamps[0])", world)
         case .fetch:
             guard let lamp = self.lamp(world) else { return FloorMove() }
-            if world.distance(to: lamp.position) < 1.05 { return FloorMove(.use) }
+            if world.distance(to: lamp.position) < 1.05 { return FloorMove(.use, on: "lamp.take") }
             guard world.player?.isIdle == true else { return FloorMove() }
             return FloorMove(.walk(SIMD2(lamp.position.x, lamp.position.z)))
         case .carry:

@@ -3,6 +3,7 @@
 #
 #     ./install.sh          takes the newest version, makes the Xcode project and opens it
 #     ./install.sh mac      builds the game and puts it in the Applications folder of this Mac
+#     ./install.sh phone    builds the game and puts it on every iPhone and iPad that is connected to this Mac
 #
 # It never throws away anything you changed in this folder, and it installs nothing but the game.
 set -uo pipefail
@@ -52,6 +53,49 @@ if [ "${1:-}" = mac ]; then
     say "Done: $target"
     open "$target"
     exit
+fi
+
+if [ "${1:-}" = phone ]; then
+    [ -n "$team" ] || stop "First run ./install.sh alone, choose your team in Xcode under Signing & Capabilities, and then try this again."
+    work=$(mktemp -d) || exit 1
+    trap 'rm -rf "$work"' EXIT
+    xcrun devicectl list devices --json-output "$work/devices.json" > /dev/null 2>&1
+    devices=$(python3 -I -c '
+import json, sys
+for device in json.load(open(sys.argv[1]))["result"]["devices"]:
+    kind, link = device["hardwareProperties"], device["connectionProperties"]
+    if kind.get("platform") == "iOS" and kind.get("reality") == "physical" and link.get("pairingState") == "paired" and link.get("transportType"):
+        print(kind["udid"], kind.get("marketingName") or "device", sep="\t")' "$work/devices.json" 2> /dev/null)
+    [ -n "$devices" ] || stop "I see no iPhone or iPad. Connect it with a cable, unlock it, tap Trust, and turn on Developer Mode in its settings."
+    app=$work/Build/Products/Release-iphoneos/RollCredits.app
+    permit() { security cms -D -i "$app/embedded.mobileprovision" 2> /dev/null; }
+    build() {
+        local device=$1
+        shift
+        xcodebuild build -project RollCredits.xcodeproj -scheme RollCredits -configuration Release -destination "id=$device" -derivedDataPath "$work" \
+            COMPILER_INDEX_STORE_ENABLE=NO "$@" -quiet > "$work/build.log" 2>&1
+    }
+    failed=0
+    while IFS=$'\t' read -r device name; do
+        # One build serves every device that Apple's permission names.
+        if ! permit | grep -q "$device"; then
+            say "Building for the $name. This takes a few minutes."
+            # A free account signs for seven days. As long as they last, nobody has to ask Apple. After that, and for a device that is
+            # new, a new permission is fetched.
+            build "$device" || { grep -qiE "provisioning|signing" "$work/build.log" && build "$device" -allowProvisioningUpdates -allowProvisioningDeviceRegistration; } \
+                || { grep -E "error:" "$work/build.log" | sort -u | head -20; stop "The build failed. If it says something about signing: open Xcode > Settings > Apple Accounts, sign in, and try again."; }
+        fi
+        if xcrun devicectl device install app --device "$device" "$app" > "$work/install.log" 2>&1; then
+            say "Version $(plutil -extract CFBundleShortVersionString raw "$app/Info.plist") is on the $name. Your progress in the game is still there."
+        else
+            grep -iE "error|reason" "$work/install.log" | head -5
+            say "The game could not be put on the $name. Unlock it, leave it connected, and try again."
+            failed=1
+        fi
+    done <<< "$devices"
+    ends=$(permit | plutil -extract ExpirationDate raw - 2> /dev/null)
+    [ -n "$ends" ] && say "Apple lets it run until $ends. After that, run this again."
+    exit $failed
 fi
 
 free=$(df -g . | awk 'NR == 2 {print $4}')

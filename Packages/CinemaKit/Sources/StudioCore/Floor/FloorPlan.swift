@@ -12,6 +12,14 @@ public struct FloorPlan: Sendable {
         init(_ x: Float, _ z: Float, facing: Float = .pi) { (place, self.facing) = (SIMD2(x, z), facing) }
     }
 
+    /// A place for something small on a piece of furniture, and how far it is turned round there.
+    public struct Shelf: Hashable, Sendable {
+        public var at: SIMD3<Float>
+        public var turn: Float
+
+        init(_ x: Float, _ y: Float, _ z: Float, turn: Float) { (at, self.turn) = (SIMD3(x, y, z), turn) }
+    }
+
     /// Places of the crew, by name.
     public var posts: [String: Post] = [:]
     /// What stands about. Nobody moves it during a day.
@@ -31,6 +39,10 @@ public struct FloorPlan: Sendable {
     /// Room for two folding tables with small things on them, which look at whoever stands in front, and beside them for four large ones.
     public var tables: [Post] = []
     public var stores: [SIMD2<Float>] = []
+    /// Where small things can lie in the scene itself, on its furniture: two that belong there, and one that does not.
+    public var shelves: [Shelf] = []
+    /// How thick the cloth is that lies on the floor of a scene. Without that a letter would disappear in it.
+    public var cloth: Float = 0
     /// Lanterns that burn while nobody films, where no hall has lamps of its own.
     public var work: [FilmLight] = []
     /// Where the bell hangs, and where the switches of the work lights are.
@@ -55,7 +67,17 @@ public struct FloorPlan: Sendable {
             }
         }
         seats += Self.furniture[name] ?? []
+        shelves = Self.surfaces[name] ?? []
+        cloth = name == "stage" ? 0.006 : 0
     }
+
+    /// Measured on the furniture itself, and clear of what the sets have standing there: a projector, a lamp, papers, a vase, a tea set.
+    /// The lid of the box in the alley is a little roof, so what lies on it lies along the ridge.
+    static let surfaces: [String: [Shelf]] = [
+        "office": [Shelf(0.84, 0.787, -1.1, turn: 0.4), Shelf(-0.27, 0.787, -0.6, turn: 0.5), Shelf(0.45, 0.787, -0.47, turn: 0.3)],
+        "living": [Shelf(1.62, 0.783, 1.42, turn: 0.4), Shelf(2.2, 0.783, 1.76, turn: 1.4), Shelf(-0.3, 0.42, -0.2, turn: 0.3)],
+        "alley": [Shelf(-2.63, 1.12, -0.9, turn: 1.57)],
+    ]
 
     private mutating func bring(_ item: String, _ model: String, _ x: Float, _ z: Float, turn: Float = 0, up: Float = 0) {
         equipment.append(Exhibit(id: "floor.\(equipment.count)", item: item, model: model, position: SIMD3(x, up, z), turn: turn))

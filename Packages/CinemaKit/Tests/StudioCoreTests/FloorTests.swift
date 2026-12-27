@@ -105,6 +105,38 @@ import Wording
         if ["set.frame", "set.direct"].contains(one.task) { #expect(out.day.kept?.angles.isEmpty == false) }
     }
 
+    /// On every day other things are wrong, and they lie in other places. All of them can be found, and nobody gets stuck on the way.
+    @Test("A set can be made ready on any day", arguments: ScriptScene.onSet.map(\.id))
+    func anyDay(_ scene: String) throws {
+        for seed in UInt64(21) ... 24 {
+            let out = try Self.work("set.call", in: scene, seed: seed), verdict = try #require(out.verdict, "Day \(seed) never ended")
+            #expect(verdict.score >= 90, "Day \(seed): \(verdict.score), \(verdict.parts.map { "\($0.name) \($0.share)" })")
+            #expect(out.stuck.isEmpty, "Day \(seed): \(out.stuck) marched on the spot")
+        }
+    }
+
+    /// The camera stands in the middle of the only way out, as it does when Bruno puts it down between a desk and a wall.
+    @Test("Nobody is shut in by the camera, and nobody walks through it", arguments: [false, true])
+    func squeezing(_ isLed: Bool) throws {
+        let wall = stride(from: Float(-4), through: 4, by: 0.2).filter { abs($0) > 0.75 }.map { (at: SIMD2<Float>(0, $0), radius: Float(0.24)) }
+        let ground = Ground(low: SIMD2(-4, -4), high: SIMD2(4, 4), things: wall), camera = Walker.Obstacle(at: .zero, radius: 0.3)
+        #expect(ground.path(from: SIMD2(-2, 0), to: SIMD2(2, 0), round: [camera]) == nil)
+        var floor = try SetFloor(ground: ground, troupe: Self.openBench().day("reel1", cast: "theo", seed: 1).world.floor.troupe)
+        floor.add("sam", cast: "theo", isFemale: false, at: SIMD2(-2, 0), facing: .pi / 2)
+        floor.obstacles = [camera]
+        if !isLed { floor.command("sam", [.go(SIMD2(2, 0), pace: 0.95)]) }
+        var nearest = Float.infinity, here = SIMD2<Float>(-2, 0)
+        while here.x < 1.6, floor.time < 20 {
+            // A hand on the stick goes for the gap and then on.
+            let way = (here.x < 0 ? SIMD2<Float>(0.05, 0.36) : SIMD2(2, 0.36)) - here
+            _ = floor.step(1 / 30, player: isLed ? "sam" : nil, lead: isLed ? .init(go: simd_normalize(way)) : .init())
+            here = try #require(floor["sam"]).place
+            nearest = min(nearest, simd_length(here))
+        }
+        #expect(here.x >= 1.6, "Still at \(here) after \(floor.time) seconds")
+        #expect(nearest > 0.14, "\(nearest) metres from the middle of the camera")
+    }
+
     @Test("Care is worth something, and whoever has none gets home as well", arguments: FloorTask.ready.map(\.id))
     func care(_ task: String) throws {
         let good = try #require(Self.work(task, in: "reel1").verdict), bad = try #require(Self.work(task, in: "reel1", skill: 0).verdict, "The day never ended")

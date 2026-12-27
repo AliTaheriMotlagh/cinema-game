@@ -22,6 +22,7 @@ enum Route: Hashable {
     case script(UUID)
     case page(UUID, String)
     case plan(UUID)
+    case cameras(UUID)
     /// A place that somebody measured for a film.
     case location(UUID, String)
     /// The rental house, one thing in it, that thing in pieces, and a quick game with all of them.

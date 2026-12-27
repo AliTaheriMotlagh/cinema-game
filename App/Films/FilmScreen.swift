@@ -67,6 +67,7 @@ struct FilmScreen: View {
             RuleStrip(film: film)
             if film.premiere == nil, let job = film.ringing { Ringing(film: film, job: job) }
             if film.isOwn { PaperStrip(title: "The script", detail: say("\(film.script.scenes.count) scenes, about \(clock(film.script.length))"), symbol: "pencil.line", paper: .story, to: .script(film.id)).accessibilityIdentifier("script") }
+            PaperStrip(title: "Camera test", detail: film.package.map { say("\(CameraPackage.values(.sensor)[$0[.sensor]]), \(CameraPackage.values(.family)[$0[.family]])") } ?? say("Try cameras on your scene, and choose one for the film"), symbol: "camera.metering.matrix", paper: .camera, to: .cameras(film.id)).accessibilityIdentifier("cameraTest")
             ForEach(FilmProject.Job.allCases) { job in
                 Strip(film: film, job: job)
             }

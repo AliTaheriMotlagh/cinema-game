@@ -49,6 +49,10 @@ public struct FloorTask: Identifiable, Hashable, Sendable {
             "Listen first. Some say what a thing is called, and some only say what they want to do.", "Go to the tables, read what everything is called, and take the thing that does it.",
             "When the bell rings and the red lamp burns, the camera rolls. Get out of the picture and do not move until it rings again.", "In the end three people get something to drink. Remember who wants what.",
         ],
+        "set.call": [
+            "Walk round the set slowly. First look at the floor, then at the picture, and in the end only listen.", "Two things belong to the scene and stay where they are. Nora says which.",
+            "Every stand gets a sandbag, every cable gets tape, and every actor gets a mark.", "The roll is always the same: last looks, first positions, quiet, sound, camera.",
+        ],
         "set.direct": [
             "Tell people what they want. Nobody can play a feeling.", "First a wide one, so that everybody knows where they are. Then a face for each of them.", "Stay on one side of the line between the two.",
             "In a take look at one thing only: do you believe them?", "After the last word count to three before you say \"Cut!\".",
@@ -104,6 +108,8 @@ public protocol FloorGame: Sendable {
 /// What two hands and two feet do in one moment.
 public struct FloorMove: Sendable {
     public var act: FloorAct?
+    /// What the hand is meant for, by the beginning of its name. Nobody presses before that is what is on offer.
+    public var on: String?
     /// Which way over the floor, as for a walker. Nil leaves the feet alone.
     public var go: SIMD2<Float>?
     /// Where the eyes go: yaw and pitch, as for a camera.
@@ -111,7 +117,9 @@ public struct FloorMove: Sendable {
     /// Which way the wheel turns.
     public var wheel = 0.0
 
-    public init(_ act: FloorAct? = nil, go: SIMD2<Float>? = nil, look: SIMD2<Float>? = nil, wheel: Double = 0) { (self.act, self.go, self.look, self.wheel) = (act, go, look, wheel) }
+    public init(_ act: FloorAct? = nil, on: String? = nil, go: SIMD2<Float>? = nil, look: SIMD2<Float>? = nil, wheel: Double = 0) {
+        (self.act, self.on, self.go, self.look, self.wheel) = (act, on, go, look, wheel)
+    }
 
     /// The one of the things on offer that has this name.
     static func press(_ id: String, _ world: FloorWorld) -> FloorMove { FloorMove(world.choices.firstIndex { $0.id == id }.map { .choose($0) }) }

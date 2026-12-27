@@ -838,7 +838,7 @@ public struct DirectGame: FloorGame {
         case .talk:
             if isAsked { return FloorMove(world.choices.firstIndex { $0.id.hasSuffix(".good") }.map { .choose($0) } ?? (world.choices.isEmpty ? nil : .choose(0))) }
             guard let person = talks.first?.person else { return FloorMove() }
-            if isBeside(person, world) { return FloorMove(.use) }
+            if isBeside(person, world) { return FloorMove(.use, on: "direct.\(person)") }
             guard let goal = world.goal, world.player?.isIdle == true else { return FloorMove() }
             return FloorMove(.walk(SIMD2(goal.place.x, goal.place.z)))
         case .look:

@@ -331,7 +331,7 @@ public struct RunGame: FloorGame {
         if isSeen, !isWarned {
             isWarned = true
             world.hint = "You are in the picture. Get out of it quickly, and then do not move."
-            world.goal = world.wayOut(from: world.place, frames).map { FloorGoal(world.over($0), radius: 0.35, "Out of the picture") }
+            world.goal = world.wayOut(from: world.place, frames).map { FloorGoal(world.over($0), radius: 0.35, "Out of the picture|a place") }
         } else if !isSeen, isWarned, world.goal != nil {
             world.goal = nil
             world.hint = "Here nobody sees you. And now do not move."
@@ -429,7 +429,7 @@ public struct RunGame: FloorGame {
         return [
             SheetNote("The right thing", right, say("\(errands.count { $0.slips == 0 }) of \(errands.count) at once"), weight: 3, good: "You know the things by their names, and you know what they are good for. That is half of this job.",
                       bad: "You brought the wrong things. First listen to what somebody wants to do. Then look at what does it."),
-            SheetNote("In time", quick, say("\(TakeSheet.mean(needed), digits: 0) seconds each time"), weight: 1.5, good: "Nobody had to wait for you.", bad: "They waited too long for you. On a set forty people stand still while one of them waits."),
+            SheetNote("In time|for work", quick, say("\(TakeSheet.mean(needed), digits: 0) seconds each time"), weight: 1.5, good: "Nobody had to wait for you.", bad: "They waited too long for you. On a set forty people stand still while one of them waits."),
             SheetNote("Quiet in the take", quiet, (first == nil ? "Not a single step" : first == .steps ? "Steps on the sound" : "You were in the picture").said, weight: 2, good: "When the bell rang, you were a tree. Thank you.",
                       bad: first == .seen ? "You stood in the picture. When the bell rings, look where the camera looks, and go behind it." : "You walked while the camera was rolling. When the red lamp burns, nobody walks, whatever they carry."),
             SheetNote("The coffee", TakeSheet.mean(cups), say("\(cups.count { $0 > 0 }) of \(cups.count) right"), weight: 1, good: "And everybody has got their coffee. People remember that for years.", bad: "You mixed up the drinks. Listen once and say it to yourself on the way."),
@@ -559,19 +559,20 @@ public extension RunGame {
         switch phase {
         case .fetch:
             let wanted = errand.ware
-            if inHand == wanted { return world.distance(to: wanted.who) < 1.5 ? FloorMove(.use) : go(to: wanted.who, world) }
+            if inHand == wanted { return world.distance(to: wanted.who) < 1.5 ? FloorMove(.use, on: "run.give.\(wanted.who)") : go(to: wanted.who, world) }
             guard let place = places[wanted.id] else { return FloorMove() }
-            if reachable(world).first?.ware == wanted, world.player?.isIdle == true { return FloorMove(.use) }
+            // Whoever has it in their back goes to it as if it were far away, and that turns them round.
+            if reachable(world).first?.ware == wanted, world.effort(to: place.at) < FloorWorld.arm, world.player?.isIdle == true { return FloorMove(.use, on: "run.take.\(wanted.id)") }
             return go(to: SIMD2(place.at.x, place.at.z), world)
         case .take:
             guard run.moment == .rolling, world.player?.isIdle == true, let goal = world.goal else { return FloorMove() }
             return FloorMove(.walk(SIMD2(goal.place.x, goal.place.z)))
         case .tray:
             guard let place = places["tray"] else { return FloorMove() }
-            return world.distance(to: place.at) < 1.2 && world.player?.isIdle == true ? FloorMove(.use) : go(to: SIMD2(place.at.x, place.at.z), world)
+            return world.distance(to: place.at) < 1.2 && world.player?.isIdle == true ? FloorMove(.use, on: "run.tray") : go(to: SIMD2(place.at.x, place.at.z), world)
         case .serve:
             guard let next else { return FloorMove() }
-            return world.distance(to: next.id) < 1.5 ? FloorMove(.use) : go(to: next.id, world)
+            return world.distance(to: next.id) < 1.5 ? FloorMove(.use, on: "run.serve.\(next.id)") : go(to: next.id, world)
         case let .ask(person): return .press("want.\(guests.first { $0.id == person }?.drink.rawValue ?? "")", world)
         case .notes: return .press(world.choices.contains { $0.id == "keep" } ? "keep" : "again.next", world)
         case .brief, .thanks, .over: return FloorMove()

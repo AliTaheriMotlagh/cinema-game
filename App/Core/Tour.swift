@@ -81,6 +81,7 @@ enum Tour {
             }
             await stop("job-\(job.rawValue)", seconds: job == .casting ? 6 : 5)
         }
+        await cameras(game, id)
         game.path = [.films, .film(id), .premiere(id)]
         await until(90) { game.stage.clock != nil }
         await stop("20-title", seconds: 2)
@@ -92,6 +93,15 @@ enum Tour {
         await visit(game, "23-notices", [.notices])
         await house(game, isShort: true)
         await export(game, id)
+    }
+
+    /// Two cameras on one scene, one of them for the whole film, and the game with two pictures.
+    private static func cameras(_ game: Game, _ id: UUID) async {
+        var isOver = false
+        game.guide = { await stop("cameras-\($0)", seconds: 0.3); isOver = $0 == "verdict" }
+        game.path = [.films, .film(id), .cameras(id)]
+        await until(90) { isOver }
+        game.guide = nil
     }
 
     /// Along the shelves: things whole, apart and alight, one of them put together, and the three quick games.

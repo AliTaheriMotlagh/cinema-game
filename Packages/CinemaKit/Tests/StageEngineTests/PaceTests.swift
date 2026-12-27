@@ -83,6 +83,93 @@ import Testing
     }
 }
 
+/// The graphics of a phone, which choose their own speed, and a screen that shows a new picture only on its own beats. An
+/// iPhone 16 Pro does it like that on the set: busy for 70 % of the time at 37 % of the lines as well as at 62 %, and in no
+/// hurry to go faster.
+private struct Graphics {
+    /// Seconds for a picture with all of its lines, at full speed.
+    var work: Double
+    /// How much faster they go from one picture to the next when they have too much to do.
+    var hurry = 1.01
+    /// 1 is as fast as they can.
+    var speed = 0.3
+    private var busy = 0.7, asked = 0.0, before = 0.0
+    private(set) var time = 0.0
+
+    init(work: Double, hurry: Double = 1.01, speed: Double = 0.3) { (self.work, self.hurry, self.speed) = (work, hurry, speed) }
+
+    /// Draws one picture and says what it took and how long after the last one it was ready.
+    mutating func draw(_ share: Double, rate: Int) -> (taken: Double, since: Double) {
+        let beat = 1.0 / 120, taken = work * share * share / speed
+        // Two pictures may be on their way, and the next one waits for the beat after that.
+        asked = max(asked + 1 / Double(rate), ((before - 0.001) / beat).rounded(.up) * beat)
+        let end = max(asked, time) + taken, since = end - time
+        (before, time) = (time, end)
+        busy += (min(1, taken / since) - busy) * 0.05
+        if busy > 0.8 { speed = min(1, speed * hurry) } else if busy < 0.65 { speed = max(0.2, speed * 0.99) }
+        return (taken, since)
+    }
+}
+
+@Suite("Fineness") struct FinenessTests {
+    /// Draws for some seconds and tells every share that it went through.
+    private func shares(_ graphics: inout Graphics, _ fineness: inout Fineness, seconds: Double, rate: (Double) -> Int) -> [Double] {
+        var out = [fineness.share]
+        let end = graphics.time + seconds
+        while graphics.time < end {
+            let wanted = rate(graphics.time), (taken, since) = graphics.draw(fineness.share, rate: wanted)
+            fineness.follow(taken, since: since, rate: wanted)
+            if fineness.share != out.last { out.append(fineness.share) }
+        }
+        return out
+    }
+
+    /// Somebody walks, stands and walks again. The graphics are never in a hurry, and that is no reason for a coarse picture.
+    @Test("A phone that has time to spare keeps all of its lines", arguments: [0.005, 0.008, 0.012, 0.016, 0.02], [4.0, 12, 40])
+    func steady(work: Double, seconds: Double) {
+        var graphics = Graphics(work: work), fineness = Fineness()
+        let seen = shares(&graphics, &fineness, seconds: 600) { Int($0 / seconds).isMultiple(of: 2) ? 30 : 40 }
+        #expect(seen == [1], "\(work): \(seen)")
+    }
+
+    /// Even with graphics that need half a minute to get going it is never for good.
+    @Test("What was taken away for nothing comes back")
+    func returns() {
+        var graphics = Graphics(work: 0.02, hurry: 1.002), fineness = Fineness()
+        _ = shares(&graphics, &fineness, seconds: 300) { Int($0 / 12).isMultiple(of: 2) ? 30 : 40 }
+        #expect(fineness.share == 1)
+    }
+
+    @Test("A device that cannot keep up draws coarser until it does, and soon", arguments: [(0.045, 30), (0.036, 40), (0.06, 40), (0.2, 30)])
+    func slow(work: Double, rate: Int) {
+        var graphics = Graphics(work: work, speed: 1), fineness = Fineness()
+        let seen = shares(&graphics, &fineness, seconds: 12) { _ in rate }
+        #expect(seen.count > 1 && seen == seen.sorted(by: >), "\(work): \(seen)")
+        let taken = work * fineness.share * fineness.share
+        #expect(taken < 1.12 / Double(rate) || fineness.share == Fineness.least, "\(work) at \(fineness.share)")
+        // Now and then it tries whether there is more to it, and less and less often.
+        let later = shares(&graphics, &fineness, seconds: 1200) { _ in rate }
+        #expect(later.count < 20, "\(work): \(later)")
+    }
+
+    @Test("When there is less to draw again, the lines come back")
+    func light() {
+        var graphics = Graphics(work: 0.1, speed: 1), fineness = Fineness()
+        _ = shares(&graphics, &fineness, seconds: 30) { _ in 40 }
+        #expect(fineness.share == Fineness.least)
+        graphics.work = 0.01
+        _ = shares(&graphics, &fineness, seconds: 180) { _ in 40 }
+        #expect(fineness.share == 1)
+    }
+
+    @Test("A picture that nobody wanted for a while was not late")
+    func pauses() {
+        var fineness = Fineness()
+        for i in 0 ..< 2000 { fineness.follow(0.02, since: i.isMultiple(of: 3) ? 1.5 : 0.025, rate: 40) }
+        #expect(fineness.share == 1)
+    }
+}
+
 @Suite("Lost pictures", .serialized) struct LostPictureTests {
     /// How far two pictures are apart on average, 0...1.
     private func distance(_ a: CGImage, _ b: CGImage) throws -> Double {

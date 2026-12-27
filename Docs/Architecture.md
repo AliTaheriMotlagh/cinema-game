@@ -94,16 +94,27 @@ settings with values, and the settings know what they do to each other: a larger
 the stage when it appears. Nothing heavy waits behind the screen in front.
 
 **The walkable set is a world that needs no screen.** `FloorWorld` holds the people, their orders, the lamps, the tape on the
-floor and what the player is told; `SetFloor` moves the crew round obstacles. A job is a `FloorGame` (`ActingGame`, `BoomGame`,
-`FrameGame`, `SlateGame`, `DirectGame`) on top of `SceneRun`, which rolls sound and camera and plays the scene. `SetDay` ties
-them together and turns presses into acts. Every game has an expert: `FloorBot` plays with it, which is how "Show me how"
-works and how the tests finish every job in every scene. The verdict is a `TakeSheet` of measured things. What was shot
+floor and what the player is told; `SetFloor` moves the crew round obstacles, and lets whoever is stuck squeeze past them. A job is
+a `FloorGame` (`ActingGame`, `BoomGame`, `FrameGame`, `SlateGame`, `DirectGame`, `LampGame`, `RunGame`, `CallGame`) on top of
+`SceneRun`, which rolls sound and camera and plays the scene. `SetDay` ties them together and turns presses into acts. Every game
+has an expert: `FloorBot` plays with it, which is how "Show me how" works and how the tests finish every job in every scene. An
+expert names the thing that a press is meant for (`FloorMove.on`), and the hand waits until that thing is on offer. The verdict is a
+`TakeSheet` of measured things. What was shot
 leaves as a `FloorPrint`, and `CrewCall` makes a scene of a film out of it. `FloorHost` in the app only draws, listens and
 speaks. In a studio `HallBuilder` puts the hall round the cooked set.
 
 **On the set every sound has a place.** `SoundStage` puts noises and voices round the ears of the player, or at the end of the
 boom for whoever wears the headphones. `StudioLife` says what goes on elsewhere between two takes. Everything meets at one
 desk with a limiter behind it. `-tape YES` writes what is heard to a file.
+
+**A camera belongs to a film.** `CameraPackage` is a sensor, lenses, exposure, filter, shape and look. A film keeps one
+(`SceneWork.package`), and the crew frames and exposes with it. `CameraTest` compares two of them and `BlindTest` asks for the
+difference; both are pure functions in `StudioCore`.
+
+**A picture that nobody needs is only warmth.** `Pace` says how many pictures a second are wanted and how finely they are drawn, from
+what happens in the picture and from how warm the device is. `Fineness` then watches whether the device keeps up. The graphics of a
+phone choose their own speed and are about 70 % busy whatever they draw, so the time that a picture takes tells nothing: only
+pictures that come too late one after another, without a pause between them, make the next ones coarser.
 
 ## Time
 

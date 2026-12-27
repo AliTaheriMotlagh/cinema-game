@@ -123,6 +123,14 @@ public enum AutoCrew {
     /// Stands a camera for an angle. All angles stay on the same side of the line between the actors.
     /// With a `lens` given there is no other one: a wall that stops the camera makes the picture tighter.
     public static func camera(_ angle: Angle, base: CameraState, people: People, manifest: SetManifest?, side: Float? = nil, lens: Double? = nil) -> CameraState {
+        // Another sensor or other lenses change neither the place of the camera nor the picture, only the lens on it.
+        if lens == nil, base.sensor != SensorFormat.super35.id || base.family != .modern {
+            var usual = base
+            (usual.sensor, usual.family) = (SensorFormat.super35.id, .modern)
+            var c = camera(angle, base: usual, people: people, manifest: manifest, side: side)
+            c.refit(sensor: base.sensor, family: base.family)
+            return c
+        }
         var c = base
         guard let a = people["a"] else { return c }
         guard let b = people["b"] else {

@@ -133,23 +133,39 @@ private func tone(_ frequency: Double, gain: Float, seconds: Double = 3) -> Audi
     }
 }
 
+/// Something that has to happen on the main thread many times a second, like the picture, and like the picture it is called by the
+/// clock of that thread. A task that sleeps would first wait for a free thread among all the other tests, and measure their queue.
+@MainActor private final class Beat {
+    private let timer = DispatchSource.makeTimerSource(queue: .main)
+    private var last = ContinuousClock.now, longest = Duration.zero
+
+    init() {
+        timer.schedule(deadline: .now(), repeating: .milliseconds(10))
+        timer.setEventHandler { [weak self] in MainActor.assumeIsolated { self?.strike() } }
+        timer.resume()
+    }
+
+    private func strike() {
+        longest = max(longest, .now - last)
+        last = .now
+    }
+
+    /// The longest time in which nothing could happen there.
+    func stop() -> Duration {
+        strike()
+        timer.cancel()
+        return longest
+    }
+}
+
 @Suite("Voices") struct VoiceTests {
     @Test("A line is recorded once, with its words in order, and nobody else has to wait for it", .timeLimit(.minutes(2)))
     @MainActor func line() async throws {
         let booth = VoiceBooth(folder: SpeechTests.folder), request = VoiceRequest("Leave the light on.", as: .named("ines"))
-        // The picture is drawn by the main actor. While the voices wake up, it has to keep running.
-        let picture = Task { @MainActor in
-            var last = ContinuousClock.now, longest = Duration.zero
-            while !Task.isCancelled {
-                try? await Task.sleep(for: .milliseconds(10))
-                longest = max(longest, .now - last)
-                last = .now
-            }
-            return longest
-        }
+        // The picture is drawn on the main thread. While the voices wake up, it has to keep running.
+        let picture = Beat()
         let recording = try #require(await booth.record(request))
-        picture.cancel()
-        #expect(await picture.value < .seconds(2))
+        #expect(picture.stop() < .seconds(2))
         #expect(recording.audio.duration > 0.6 && recording.audio.duration < 4)
         #expect(zip(recording.words, recording.words.dropFirst()).allSatisfy { $0.start <= $1.start })
         #expect(await booth.record(request)?.audio.duration == recording.audio.duration)

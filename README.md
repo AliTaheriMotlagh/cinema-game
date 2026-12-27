@@ -11,8 +11,8 @@ it on a live set, then make a whole film with every job at once.
 | ![A woman in front of a mirror](Site/pictures/mirror.jpg) | ![Two people and a covered car in the desert](Site/pictures/desert.jpg) |
 
 - **Go on set:** walk about a studio with a body of your own, talk to the crew and do their work: play a part, hold the boom,
-  carry the camera, mark the take, direct. Every take is judged by whoever knows the trade, plays on the monitor, and can
-  be cut into your film.
+  carry the camera, set the key light, mark the take, fetch what is missing, find what is wrong before the camera does, and
+  direct. Every take is judged by whoever knows the trade, plays on the monitor, and can be cut into your film.
 - **Learn:** 31 jobs and 113 lessons, from the first idea to letting the film go: story, writing, directing, camera, focus,
   light, grip, sound, editing, archive pictures, design, colour and more. Pass every lesson of a job and your name appears
   in the credits.
@@ -23,7 +23,8 @@ it on a live set, then make a whole film with every job at once.
   actors, a clock and things that go wrong. Give every line a verb, choose the angle, watch the take, print it or go again.
 - **Make a film:** five scripts and ten jobs, from casting to release. The company does every job you leave open. Decide
   whose scene it is, and give the film a rule of its own: one lens, no music, or three cuts a scene. After every job of
-  yours somebody telephones, and wants a decision.
+  yours somebody telephones, and wants a decision. Before you shoot, put two cameras in front of your own scene: change the
+  sensor, the lenses, the iris, the filter or the look, see at once what becomes of the picture, and take the better one.
 - **Make your own film, before you make it:** write your scenes, build the real flat or street to its measures and walk
   through it with a lens and an hour of the day, then cast, light, shoot and cut it like any other film here. The game
   turns it into a plan for the real set: storyboard, lighting plans, power, clothes and props, days, money, a list of what
@@ -55,6 +56,7 @@ You need a Mac with Apple silicon, Xcode 26 or later and [XcodeGen](https://gith
 git clone --depth 1 https://github.com/AliTaheriMotlagh/cinema-game.git ~/RollCredits
 ~/RollCredits/install.sh          # makes the project and opens it in Xcode
 ~/RollCredits/install.sh mac      # or builds the game and puts it in this Mac's Applications folder
+~/RollCredits/install.sh phone    # or builds it and puts it on every iPhone and iPad that is connected
 ```
 
 Run the script again later and it brings the newest version along.
@@ -63,8 +65,8 @@ Run the script again later and it brings the newest version along.
 Accounts, choose your team once under Signing & Capabilities, connect the device, turn on Developer Mode on it, pick it at
 the top of the window and press Run. The first time, the device asks you to trust yourself under Settings > General > VPN &
 Device Management. With a free account the game [runs for seven days](https://developer.apple.com/support/compare-memberships/);
-press Run again to go on. The game asks for no capability that needs a paid account, and gives itself a name of its own for
-every team.
+press Run again to go on, or use `install.sh phone`, which also keeps your progress. The game asks for no capability that
+needs a paid account, and gives itself a name of its own for every team.
 
 | Controls | Look | Move |
 |---|---|---|

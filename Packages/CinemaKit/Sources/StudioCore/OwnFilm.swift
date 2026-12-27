@@ -265,7 +265,7 @@ public extension FilmProject {
     /// Takes in a new draft. What the crew has done stays wherever the page did not touch it.
     mutating func rewrite(_ draft: Story, manifests: (String) -> SetManifest?) {
         guard draft != own else { return }
-        let before = Dictionary(scenes.map { ($0.scene, $0) }, uniquingKeysWith: { a, _ in a }), rule = rule, tone = own?.tone, places = own?.locations ?? []
+        let before = Dictionary(scenes.map { ($0.scene, $0) }, uniquingKeysWith: { a, _ in a }), rule = rule, package = package, tone = own?.tone, places = own?.locations ?? []
         let rebuilt = Set((draft.locations ?? []).filter { !places.contains($0) }.map(\.id))
         own = draft
         title = draft.title
@@ -279,7 +279,7 @@ public extension FilmProject {
         scenes = draft.scenes.compactMap { page in
             guard let manifest = manifests(page.set) else { return nil }
             func key(_ set: String) -> Substring? { set.firstIndex(of: "~").map { set[$0...] } }
-            guard var work = before[page.id], let old = work.page, old.set == page.set || key(old.set) != nil && key(old.set) == key(page.set) else { return scene(page, manifest: manifest, rule: rule) }
+            guard var work = before[page.id], let old = work.page, old.set == page.set || key(old.set) != nil && key(old.set) == key(page.set) else { return scene(page, manifest: manifest, rule: rule, package: package) }
             work.page = page
             let isRebuilt = rebuilt.contains(page.set)
             guard old.staging != page.staging || isRebuilt else { return work }
@@ -292,6 +292,7 @@ public extension FilmProject {
                 let stock = AutoCrew.stock(for: page, manifest: manifest)
                 work.state.lights = []
                 work.expose(stock.exposure, whiteBalance: stock.whiteBalance)
+                work.loadCamera()
             }
             work.restage()
             return work
@@ -299,13 +300,15 @@ public extension FilmProject {
         premiere = nil
     }
 
-    internal func scene(_ page: ScriptScene, manifest: SetManifest, rule: Rule? = nil) -> SceneWork {
+    internal func scene(_ page: ScriptScene, manifest: SetManifest, rule: Rule? = nil, package: CameraPackage? = nil) -> SceneWork {
         let state = StageState(
             set: page.set, camera: AutoCrew.stock(for: page, manifest: manifest), actors: page.actors(cast: cast, manifest: manifest, wardrobe: wardrobe), practicals: page.practicals, atmosphere: page.atmosphere(), struck: page.struck
         )
         var work = SceneWork(scene: page.id, state: state)
         if isOwn { work.page = page }
         work.rule = rule
+        work.package = package
+        work.loadCamera()
         return work
     }
 }

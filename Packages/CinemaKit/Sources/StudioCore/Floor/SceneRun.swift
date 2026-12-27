@@ -35,6 +35,8 @@ public struct SceneRun: Sendable {
     /// Lamps that are not burning yet, and when the next one comes on.
     private var unlit: [FilmLight] = []
     private var spark = 0.0
+    /// When whoever is not on their mark is sent there again.
+    private var calls = 0.0
 
     public init(_ film: SceneWork, story: Story, player duty: Duty? = nil) {
         (self.film, self.story) = (film, story)
@@ -121,11 +123,31 @@ public struct SceneRun: Sendable {
     /// The camera stands where it is wanted, or nearly.
     func isFramed(_ world: FloorWorld) -> Bool { tracking?.isThere(world, stock: film.state.camera, people: opening) != false }
 
-    /// Everybody of the company is on their mark and quiet.
+    /// Everybody of the company is on their mark and quiet, or as near to it as they get: whoever finds the camera on their mark
+    /// plays from beside it.
     func isSet(_ world: FloorWorld) -> Bool {
         parts.allSatisfy { part, id in
-            guard id != FloorWorld.player, let there = world.floor[id], let mark = script.mark(part, in: world.manifest) else { return true }
-            return there.isIdle && simd_distance(there.place, SIMD2(mark.position.x, mark.position.z)) < 0.5
+            guard id != FloorWorld.player, let there = world.floor[id], let place = first(part, world) else { return true }
+            let gap = simd_distance(there.place, place)
+            return there.isIdle && (gap < 0.5 || gap < 1.2 && isTaken(place, from: id, world))
+        }
+    }
+
+    /// Where a part stands when the scene begins.
+    private func first(_ part: String, _ world: FloorWorld) -> SIMD2<Float>? { script.mark(part, in: world.manifest).map { SIMD2($0.position.x, $0.position.z) } }
+
+    /// Something or somebody else stands there.
+    private func isTaken(_ place: SIMD2<Float>, from id: String, _ world: FloorWorld) -> Bool {
+        !world.isClear(place) || world.floor.people.contains { $0.id != id && simd_distance($0.place, place) < 0.46 }
+    }
+
+    /// Whoever stopped a step before their mark, because somebody was in the way, goes on when the way is free again.
+    private mutating func callAgain(_ world: inout FloorWorld) {
+        guard world.time >= calls else { return }
+        calls = world.time + 3
+        for (part, id) in parts.sorted(by: { $0.key < $1.key }) where id != FloorWorld.player {
+            guard let there = world.floor[id], there.isIdle, let place = first(part, world), simd_distance(there.place, place) >= 0.5, !isTaken(place, from: id, world) else { continue }
+            world.floor.command(id, [.go(place, pace: 0.75), .face(facing(part, world))])
         }
     }
 
@@ -134,6 +156,7 @@ public struct SceneRun: Sendable {
     /// Bruno has the camera and Leo the pole, and both go where the scene goes, unless the player has one of them.
     mutating func step(_ dt: Float, _ world: inout FloorWorld, isWaiting: Bool) {
         lightUp(&world)
+        if isWaiting { callAgain(&world) }
         var people: People = [:]
         // Before the first take the camera waits for people who stand where they belong.
         if isWaiting { people = opening } else { for (part, id) in parts { people[part] = world.people[id] } }
@@ -241,6 +264,13 @@ public struct SceneRun: Sendable {
         run(&world)
         world.perform(word(.call, "quiet", "Quiet on set, please!", .determined) + [.bell(isLong: true), .work(false), .red(true), .wait(1)]
             + word(.sound, "speed", "Speed.") + word(.camera, "rolling", "Rolling.") + [.wait(0.8)] + word(.direct, "action", "Action!", .warm) + [.signal("action")])
+    }
+
+    /// The player has called the whole roll by themselves, and the last word is said. Now only the camera and the director are missing.
+    mutating func rollCalled(_ world: inout FloorWorld) {
+        moment = .rolling
+        run(&world)
+        world.perform([.wait(1.2)] + word(.camera, "rolling", "Rolling.") + [.wait(0.8)] + word(.direct, "action", "Action!", .warm) + [.signal("action")])
     }
 
     static func announcement(scene: Int, shot: Int, take: Int) -> String { say("Scene \(scene), shot \(shot), take \(take).") }

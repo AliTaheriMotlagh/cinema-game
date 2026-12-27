@@ -1,6 +1,7 @@
 # Handover
 
-Where the game stands, what is left, and how to go on. How it is built is in [Architecture.md](Architecture.md).
+Where the game stands, what is left, and how to go on. How it is built is in [Architecture.md](Architecture.md), and everything
+that is not finished, with a design for each part, in [Roadmap.md](Roadmap.md).
 
 ## Start on a fresh copy
 
@@ -9,7 +10,7 @@ next to it:
 
 ```sh
 git clone --single-branch https://github.com/AliTaheriMotlagh/cinema-game.git ~/RollCredits
-cd ~/RollCredits && ./install.sh        # opens Xcode; ./install.sh mac puts the game in Applications
+cd ~/RollCredits && ./install.sh        # opens Xcode; `mac` behind it puts the game in Applications, `phone` on a connected iPhone
 ```
 
 A normal clone needs about 400 MB and a build another 2 GB. On a Mac with 8 GB of memory run
@@ -20,8 +21,9 @@ one thing at a time: package tests, or one simulator, or one build.
 ## What works
 
 **On set** (`App/Floor`, `StudioCore/Floor`) is a studio to walk about in with a body of one's own, on glass, with keys, a mouse or
-a controller. Seven jobs can be done there in eight scenes: acting, boom, camera, slate, key light, fetching and directing. Each has its steps,
-somebody who shows it, a verdict by the crew, dailies on the monitor, and a way into the film builder.
+a controller. Eight jobs can be done there in eight scenes: acting, fetching, slate, boom, key light, camera, getting the set ready
+and calling the roll, and directing. Each has its steps, somebody who shows it, a verdict by the crew, dailies on the monitor, and a
+way into the film builder.
 
 Seven kinds of lesson, 113 lessons for 31 jobs, the director's road with five shooting days, a working day for each of the
 31 jobs, five stories, ten jobs in the film builder with a call to answer after each, premiere, reviews, credits, export and
@@ -38,7 +40,17 @@ the game follows a spoken line word by word, hears which word carries it and how
 to their measures and walked through at any hour, clothes, props, storyboard with lens and distance, light plan with watts,
 days with call times, a list of what is easily forgotten, what you own, money, and all of it as a PDF to print.
 
-What was run, and where, is in the table below. GitHub's Macs did all of it; simulators are not devices.
+**The camera test** (`CameraTestScreen.swift`, `CameraTest.swift`) opens from the page of a film. Two cameras stand in front of the
+player's own scene, and each of them can have another sensor, lenses, iris, shutter, ISO, filter, shape and look. The picture stays as
+large and as bright as it was, so nothing but the choice is seen, and whole sentences say what it means for the crew. The better one
+shoots the film (`SceneWork.package`; the crew frames and exposes with it from then on). Beside it is an eye test: five pairs of
+pictures with one difference each (`BlindTest`).
+
+**It stays cool.** `Pace` decides how many pictures a second a screen needs and how finely they are drawn: nothing while nobody can see
+the picture, few when nothing moves, and less of both when the device says that it is warm. `StageRenderer` makes the same picture for
+40 to 47 % less than in 1.2.
+
+What was run, and where, is in the table below. Up to 1.1 GitHub's Macs did all of it; simulators are not devices.
 
 | Where | What was run | What came of it |
 |---|---|---|
@@ -48,19 +60,26 @@ What was run, and where, is in the table below. GitHub's Macs did all of it; sim
 | iPhone 17e | the Persian game and the Persian own film photographed | looked at, one by one |
 | iPhone 17e, iOS 27 (version 1.2) | 11 runs by touch, two of them on the walkable set: a newcomer's first day, and a scene played and put into a film | all pass, pictures looked at in English |
 | Mac (version 1.2) | 241 package tests, and all five jobs on the set played by a machine; the acting job in Persian; what is heard written to a file and measured | all pass, nothing distorts, 51 frames a second |
+| iPhone 18 Pro, iOS 27 (version 1.3) | 11 runs by touch, and 8 more that turn the phone and leave the game and come back; every top menu looked at on a phone that lies down, in both languages | all pass, and the picture is there after every turn |
+| iPhone 18 Pro, iOS 27 (version 1.4) | 6 runs by touch: the camera test with its eye test, both ways to a film, a scene on the set, both languages, every station both ways. The new job played in Persian and in English | all pass, 30 pictures a second in the simulator |
+| Mac (version 1.4) | all package tests, and every job on the set played by a machine in all eight scenes, on two to four different days each | all pass. Three jobs got stuck on some days and were repaired |
+| A real iPhone 16 Pro (version 1.4) | about 15 minutes on the walkable set and the title, on the cable, somebody playing part of the time; turned on the set; the menus at the top of the set, in Persian | 30 pictures a second throughout. iOS called it "slightly warm" and never more. The picture was there after every turn. 1.2 had made this phone hot, with 60 pictures a second at 15.5 to 17.8 ms each |
 | Mac | 5 runs with a mouse and the menu bar, the own film among them. The Persian game and the English own film photographed | all pass, 50 frames a second |
 | iPad Pro 11 | the same 8 runs by touch as on the iPhone, and the Persian own film photographed, standing up | 7 passed, and the one through both languages failed as on the iPhone |
 | Apple TV 4K, tvOS 27.2 | 5 runs with the remote alone, the own film among them, and every kind of screen photographed in English | all pass, looked at, 18 frames a second. **Nobody has looked at Persian or at the own film there** |
 | Apple Vision Pro, visionOS 27.2 | builds, and every kind of screen photographed in English | what could be seen is right. The rented Mac was so slow that eight jobs of the film and the premiere show only the rehearsal, and all 5 runs with a pinch ended because the simulator no longer answered. **They have to be run again. No Persian and no own film looked at yet** |
 | Archives for the App Store | iPhone and iPad, Mac, Apple TV, Vision Pro, unsigned | all four complete: version, icons, shaders, sets, privacy and encryption answers |
 
-The frame rates come from simulators on rented Macs without a graphics chip of their own. Real devices should be faster, and
-the renderer lowers its resolution when they are not, but nobody has measured one.
+Most frame rates come from simulators on rented Macs without a graphics chip of their own. Real devices are faster. What the
+renderer does when one of them is not is in `Pace.swift` and `Fineness`.
 
 ## What nobody has checked yet
 
-- A real iPhone, iPad, Apple TV or Vision Pro: installing, the real frame rate, heat, the gyroscope, haptics, the voices of
-  the device, and lamps that go past white.
+- A real iPhone for longer than a quarter of an hour, without a cable, and in its other screens: a lesson, the rental house, the menus of
+  the cameras, a premiere. On the title, pictures taken after turning were black, most likely because the phone had switched its
+  screen off. Look at that again.
+- A real Apple TV or Vision Pro at all, and on any device the gyroscope, haptics, the voices of the device, and lamps that go past white.
+- The camera test and the job "Get the set ready" on iPad, Mac, Apple TV and Vision Pro. They were played on an iPhone only.
 - A real microphone. The own film and the dubbing room record lines (`VoiceTape`), and no simulator has anything to say into
   it. Only the voices of the game itself were measured, and four that it does not know.
 - What the new voices sound like to somebody who speaks Persian or English from childhood.
@@ -71,29 +90,30 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 - VoiceOver was given labels and values everywhere, but nobody has played a lesson with it.
 - The licence of the AgX curve was read in other projects that quote it, because its own page did not open.
 
-- The walkable set on a real device: the frame rate, two thumbs at once, a real controller, and the sound of it in headphones.
+- The walkable set with two thumbs at once, with a real controller, and the sound of it in headphones.
   On an Apple TV the jobs that need both hands ask for a game controller.
 
 ## What is left, in order
 
-0. More jobs on the walkable set. `FloorTask.all` names three that have no game yet: continuity (`set.match`), calling the roll
-   (`set.call`) and last looks (`set.looks`). After them: decisions on the set that change the crew, the film and its ending,
-   and a bench where one scene can be shot in two ways and compared.
-1. Finish the table above:
-   `play-vision` and the tours `tour-fa-pad tour-fa-tv tour-fa-vision
-   tour-own-tv tour-own-vision` in the `Workshop` workflow, or the same on a Mac of your own. Look at every picture,
-   Persian on Apple TV and Vision Pro first.
-2. Run it on your own devices, one lesson, one shooting day and one film to the end. Note the frame rate with `-log`.
-3. Look at the faces up close. Light, hair, skin and sets are good; the heads are game models from 2020 and show it: stiff
-   lids, no wrinkles that come and go, and little play in the cheeks. New heads with more expressions would help most.
-4. A small Apple Watch companion, if wanted: 39 of the 113 lessons are questions, boards and mixes that need no set.
-   `StudioCore` runs on a watch as it is; `StageEngine` cannot, because watchOS has no Metal.
-5. TestFlight, once there is a paid Apple Developer account. See below.
-6. Things that also need the paid account: iCloud progress, Game Center, SharePlay for a premiere with friends.
+The road map has the details and a design for each of these. In short:
+
+1. **On the real phone:** the screens beside the walkable set, microphone, haptics, half an hour without a cable.
+2. **Two more jobs on the walkable set:** continuity (`set.match`) and last looks (`set.looks`). `FloorTask.all` names both already.
+3. **A story that remembers what you decided**, "The Lantern", with at least five endings.
+4. **The same moment in two ways:** famous techniques, shot twice and compared while both run.
+5. **More for a film of one's own:** more than two people in a scene, several ideas for one scene, genres.
+6. **Voices:** a better Persian accent, real male voices, and more to do with the player's own voice.
+7. Menus for more equipment, a real room from the scanner of a phone, practice without an end.
+8. New heads with more expressions, a title in front of the picture house, a more artistic typeface.
+9. Apple TV and Vision Pro in Persian, `OtherDevicesUITests` on iPad and Mac, large text, saving a film while the game is away.
+10. What needs a paid Apple Developer account: TestFlight (see below), iCloud, Game Center, SharePlay.
 
 ## Ways of working that kept it healthy
 
-- `main` is always playable. A push without `[skip ci]` runs `Check`; if it passes, a release and the download page follow.
+- `main` is always playable. A push without `[skip ci]` runs `Check`; if it passes, a release and the download page follow. It takes
+  about 45 minutes, and another push without `[skip ci]` in the meantime stops it, so wait until the release is there.
+- GitHub builds with an older Xcode than the newest. Its compiler gives up on long sums that mix literals, `Float` and `Double`: take
+  short steps with a type for each.
 - Never weaken a test to get green. The tests play every lesson and every film, so a red one is usually a real fault.
 - Scoring stays in `StudioCore`, in pure functions, with tests. Views show; they never decide.
 - An answer to a lesson never shows the crew's own lamps and boards (`gearInShot`). The tests look for them.
@@ -123,6 +143,9 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 - What a real place looks like is made by `SetBuilder` while the game runs. It took 0.1 to 0.3 seconds on a
   server, and nobody has timed a phone, so call it when somebody has stopped moving things, not while they do.
 - After touching the picture, run `stageshot` and look. After touching a screen, run `Tools/tour.sh` and look.
+  `stageshot day SCENE <folder> --task set.X` plays a job on the set and photographs it, and `stageshot eyes <folder>` takes the pairs of the
+  eye test. A still with 2 to 8 `--samples` breaks a soft background into copies: take 1, or 32 and more.
+- `Tools/persian.py` adds sentences to the dictionary and checks them, and lists the ones that a run of the tests has missed.
 - Add a line to `Site/news.json` when a player would notice the change.
 
 ## Building and testing

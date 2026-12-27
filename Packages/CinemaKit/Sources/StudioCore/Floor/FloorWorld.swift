@@ -173,7 +173,7 @@ public struct FloorWorld: Sendable {
         case look(yaw: Float, pitch: Float)
     }
 
-    public enum Noise: String, CaseIterable, Hashable, Sendable { case bell, bells, breaker, clap, radio, tape, lift, put, powder, shutter, thunder, plane, rustle, fridge, hammer, trolley, creak, crash }
+    public enum Noise: String, CaseIterable, Hashable, Sendable { case bell, bells, breaker, clap, radio, tape, lift, put, powder, shutter, thunder, plane, rustle, fridge, hammer, trolley, creak, crash, ring, tune }
 
     /// One thing after another, across everybody: how a set gets ready to roll.
     public enum Step: Sendable {
@@ -512,8 +512,10 @@ public struct FloorWorld: Sendable {
     /// Lamps, carts and stands leave room there for somebody who brings the camera.
     func isOpen(_ place: SIMD2<Float>, radius: Float = 0.26) -> Bool { floor.ground.isFree(place, radius: radius) && !equipment.contains { thing in simd_distance(thing.at, place) < thing.radius + radius } }
 
-    /// There is a way from here to there on which nobody has to move a lamp.
-    func reaches(_ place: SIMD2<Float>, from start: SIMD2<Float>? = nil) -> Bool { floor.ground.path(from: start ?? self.place, to: place, round: equipment) != nil }
+    /// There is a way from here to there on which nobody has to move a lamp, or one of the others.
+    func reaches(_ place: SIMD2<Float>, from start: SIMD2<Float>? = nil, others: [Walker.Obstacle] = []) -> Bool {
+        floor.ground.path(from: start ?? self.place, to: place, round: equipment + others) != nil
+    }
 
     /// Where somebody stands who reaches for a thing at this place: on the side from which they come if there is room for their
     /// feet, or else round the thing, but never where no way leads. `others` will stand there too.
@@ -526,6 +528,17 @@ public struct FloorWorld: Sendable {
         }
         return floor.ground.nearest(place)
     }
+
+    /// How far away something is for a hand: in metres, and further when one would have to turn round for it.
+    func effort(to place: SIMD3<Float>) -> Float {
+        guard let me = player else { return .infinity }
+        let gap = SIMD2<Float>(place.x, place.z) - me.place, length = simd_length(gap)
+        guard length > 0.25 else { return length }
+        return length + (1 - simd_dot(gap / length, me.walker.ahead)) * 0.55
+    }
+
+    /// Nothing is offered that takes more than that.
+    static let arm: Float = 2.1
 
     /// Somebody has room for their feet there, between all the things that stand about.
     func isClear(_ place: SIMD2<Float>, radius: Float = 0.26) -> Bool {

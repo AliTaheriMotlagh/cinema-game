@@ -280,6 +280,7 @@ public struct SetDay: Sendable {
         case "set.slate": { SlateGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.lamp": { LampGame($0.film, story: $0.story, cast: $0.cast, isSunny: $0.world.manifest.isExterior && (7 ... 17).contains($0.film.script.hour)) }
         case "set.direct": { DirectGame($0.film, story: $0.story, cast: $0.cast) }
+        case "set.call": { CallGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.run": { RunGame($0.film, story: $0.story, cast: $0.cast) }
         default: nil
         }
@@ -365,13 +366,7 @@ public struct SetDay: Sendable {
         if world.isInFinder { return all.first ?? (canLook ? FloorPrompt("finder", "Leave the finder", at: world.camera.position) : nil) }
         if me.walker.posture == .sitting { return all.first ?? FloorPrompt("stand", "Stand up", at: world.over(me.place, 1.3)) }
         if game?.isBusy != true { all += everyday() }
-        let ahead = me.walker.ahead
-        func far(_ prompt: FloorPrompt) -> Float {
-            let gap = SIMD2(prompt.place.x, prompt.place.z) - me.place, length = simd_length(gap)
-            guard length > 0.25 else { return length }
-            return length + (1 - simd_dot(gap / length, ahead)) * 0.55
-        }
-        return all.map { ($0, far($0)) }.filter { $0.1 < 2.1 }.min { $0.1 < $1.1 }?.0
+        return all.map { ($0, world.effort(to: $0.place)) }.filter { $0.1 < FloorWorld.arm }.min { $0.1 < $1.1 }?.0
     }
 
     /// What people here call somebody: the crew by their names, and the actors by the names of their parts.

@@ -155,6 +155,29 @@ public enum Foley {
         return Room.hall.apply(Audio(mono: sum(parts).map { $0 * 0.55 }), tail: 1.4)
     }
 
+    /// A small telephone: four quick tones up and down, twice. It is a tune of our own.
+    public static func mobile() -> Audio {
+        let tones: [Double] = [1568, 1976, 1760, 2349]
+        var parts: [(sound: [Float], at: Double)] = []
+        for i in 0 ..< 8 {
+            let note: Double = tones[i % 4], at = Double(i) * 0.13 + (i > 3 ? 0.28 : 0)
+            parts.append((ring(0.24, [(note, 0.07, 0.34), (note * 2.01, 0.03, 0.1)]), at))
+        }
+        return Audio(mono: sum(parts))
+    }
+
+    /// A few bars out of a small loudspeaker: a bass that walks, and a tune over it. It is a tune of our own.
+    public static func tune() -> Audio {
+        let tune: [Double] = [523, 659, 784, 659, 880, 784, 659, 587], bass: [Double] = [262, 330, 349, 392]
+        var parts: [(sound: [Float], at: Double)] = []
+        for (i, note) in tune.enumerated() {
+            let at = Double(i) * 0.38 + (i.isMultiple(of: 2) ? 0 : 0.05)
+            parts.append((ring(0.5, [(note, 0.16, 0.16), (note * 2, 0.09, 0.07), (note * 3.01, 0.05, 0.03)]), at))
+        }
+        for (i, note) in bass.enumerated() { parts.append((ring(0.6, [(note, 0.2, 0.16), (note * 2, 0.08, 0.05)]), Double(i) * 0.76)) }
+        return Audio(mono: sum(parts))
+    }
+
     /// An editor's cut: a soft mechanical tick.
     public static func cut() -> Audio {
         Audio(mono: sum([(ring(0.07, [(1900, 0.006, 0.3), (3100, 0.004, 0.2)]), 0), (burst(0.03, attack: 0.0004, decay: 0.004, seed: 5, filter: .highPass(2500), gain: 0.35), 0.028)]))
