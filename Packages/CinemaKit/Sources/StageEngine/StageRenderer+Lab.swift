@@ -175,6 +175,7 @@ extension StageRenderer {
             u.aberration = Float(family.aberration)
         } else {
             u.clip = 24
+            u.eye = isMeasuring ? 0 : 0.45
         }
         u.bloom = Float(family.veil + (camera.matteBox ? 0 : 0.03))
         u.halation = Float(look.halation * grade.lookStrength)

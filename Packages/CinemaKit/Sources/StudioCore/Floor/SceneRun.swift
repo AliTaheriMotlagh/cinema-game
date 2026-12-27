@@ -195,12 +195,7 @@ public struct SceneRun: Sendable {
     /// How a set gets ready to roll. The words are the same everywhere, because everybody has to know what comes next.
     /// Where a player has one of the duties, everybody waits for them.
     mutating func roll(_ world: inout FloorWorld) {
-        number += 1
-        takes += 1
-        play = nil
-        world.isRolling = true
-        world.floor.remembersFrom = world.time
-        if !isPlayers(.sound) { booming.stand(&world, over: world.inScene.compactMap { world.people[$0]?.mouth }) }
+        run(&world)
         let slate = isPlayers(.slate) ? nil : who(.slate)
         // What stands on the slate, each word behind its label.
         let writing = writing(shot: shot, take: takes), post = world.slatePost(), frames = world.frames(isWholeShot: true)
@@ -228,6 +223,24 @@ public struct SceneRun: Sendable {
         steps += word(.direct, "action", "Action!", .warm)
         if let slate { steps.append(.hold(slate, nil)) }
         world.perform(steps + [.signal("action")])
+    }
+
+    /// The machines run, and the microphone goes up.
+    private mutating func run(_ world: inout FloorWorld) {
+        number += 1
+        takes += 1
+        play = nil
+        world.isRolling = true
+        world.floor.remembersFrom = world.time
+        if !isPlayers(.sound) { booming.stand(&world, over: world.inScene.compactMap { world.people[$0]?.mouth }) }
+    }
+
+    /// The same in a hurry: nobody brings the slate, because it is clapped at the end.
+    mutating func rollShort(_ world: inout FloorWorld) {
+        moment = .rolling
+        run(&world)
+        world.perform(word(.call, "quiet", "Quiet on set, please!", .determined) + [.bell(isLong: true), .work(false), .red(true), .wait(1)]
+            + word(.sound, "speed", "Speed.") + word(.camera, "rolling", "Rolling.") + [.wait(0.8)] + word(.direct, "action", "Action!", .warm) + [.signal("action")])
     }
 
     static func announcement(scene: Int, shot: Int, take: Int) -> String { say("Scene \(scene), shot \(shot), take \(take).") }

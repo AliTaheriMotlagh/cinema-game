@@ -46,6 +46,8 @@ public struct FloorBot: Sendable {
         guard let game = day.game, !(game is ActingGame) else { return Hands(acts: acts(day)) }
         let world = day.world, move = game.expert(world), lazy = Float(1 - skill)
         var out = Hands(go: move.go ?? .zero, wheel: move.wheel)
+        // Whoever has their thoughts elsewhere walks on when everybody else stands still.
+        if lazy > 0.5, game is RunGame, world.isRolling { out.go = SIMD2(sin(Float(world.time)), cos(Float(world.time))) * 0.6 }
         if var look = move.look {
             // A beginner is late, and looks a little beside it.
             let clock = Float(world.time)

@@ -470,7 +470,7 @@ public final class StageRenderer {
         let mean = levels.reduce(0, +) / Double(levels.count)
         levels.sort()
         let bright = levels[levels.count * 9 / 10]
-        let stops = min(max(min(log2(0.13) - mean, log2(0.62) - bright), -3), 3)
+        let stops = min(max(min(log2(0.13) - mean, log2(1.2) - bright), -3), 3)
         return min(max(exposure * Float(pow(2, stops * 0.12)), 1e-6), limit)
     }
 

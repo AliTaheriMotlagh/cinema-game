@@ -165,6 +165,7 @@ struct FloorScreen: View {
         case "clap": "hands.clap.fill"
         case "pole": "mic.fill"
         case "lamp": prompt.id == "lamp.done" ? "checkmark" : prompt.id == "lamp.put" ? "arrow.down.to.line" : "hand.raised.fill"
+        case "run": prompt.id.hasPrefix("run.give") ? "hand.point.right.fill" : prompt.id == "run.back" ? "arrow.down.to.line" : prompt.id.hasPrefix("run.serve") ? "cup.and.saucer.fill" : "hand.raised.fill"
         default: "hand.raised.fill"
         }
     }

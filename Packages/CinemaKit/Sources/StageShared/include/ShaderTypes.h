@@ -229,6 +229,7 @@ typedef struct {
     float keySpill;
     float keySoftness;
     float headroom;                     // how many times brighter than white the screen can go, 1 on an ordinary one
+    float eye;                          // how much an eye evens out what is far too bright or too dark, 0 for a camera
 } LabUniforms;
 
 typedef struct {

@@ -45,6 +45,10 @@ public struct FloorTask: Identifiable, Hashable, Sendable {
             "Ask what the light is for. Then from where, and only then with which lamp.", "Off and cold you carry it, with both hands on the stand.", "Go round the face, and never through the picture.",
             "First the height, then the beam, and the dimmer in the end.", "Read the meter at the face. And no stand without a sandbag.",
         ],
+        "set.run": [
+            "Listen first. Some say what a thing is called, and some only say what they want to do.", "Go to the tables, read what everything is called, and take the thing that does it.",
+            "When the bell rings and the red lamp burns, the camera rolls. Get out of the picture and do not move until it rings again.", "In the end three people get something to drink. Remember who wants what.",
+        ],
         "set.direct": [
             "Tell people what they want. Nobody can play a feeling.", "First a wide one, so that everybody knows where they are. Then a face for each of them.", "Stay on one side of the line between the two.",
             "In a take look at one thing only: do you believe them?", "After the last word count to three before you say \"Cut!\".",

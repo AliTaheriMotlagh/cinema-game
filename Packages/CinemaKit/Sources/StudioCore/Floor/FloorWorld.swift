@@ -231,6 +231,9 @@ public struct FloorWorld: Sendable {
     var cleared = 0.0
     var stoodAside: Set<String> = []
     var gaveWay = 0.0
+    /// Since when the player wants to go somewhere and does not get on, and who has made room for them because of that.
+    var stuck: Double?
+    var madeRoom: Set<String> = []
     /// Every picture that the shot in hand will be, from its first beat to its last.
     var shot: [FilmFrame] = []
     /// Flags and boards that are not up for this picture, because they would be in it.
@@ -512,6 +515,18 @@ public struct FloorWorld: Sendable {
     /// There is a way from here to there on which nobody has to move a lamp.
     func reaches(_ place: SIMD2<Float>, from start: SIMD2<Float>? = nil) -> Bool { floor.ground.path(from: start ?? self.place, to: place, round: equipment) != nil }
 
+    /// Where somebody stands who reaches for a thing at this place: on the side from which they come if there is room for their
+    /// feet, or else round the thing, but never where no way leads. `others` will stand there too.
+    func feet(at place: SIMD2<Float>, from side: SIMD2<Float>, reach: Float = 0.8, others: [Walker.Obstacle] = []) -> SIMD2<Float> {
+        let gap = side - place, ahead = atan2(gap.x, gap.y), around = equipment + others
+        for turn in [Float(0), 0.35, -0.35, 0.7, -0.7, 1.05, -1.05, 1.4, -1.4, 1.8, -1.8, 2.3, -2.3, .pi] {
+            let spot = place + SIMD2(sin(ahead + turn), cos(ahead + turn)) * reach
+            guard isClear(spot, radius: Ground.shoulder), !others.contains(where: { simd_distance($0.at, spot) < $0.radius + Ground.shoulder }) else { continue }
+            if floor.ground.path(from: side, to: spot, round: around) != nil { return spot }
+        }
+        return floor.ground.nearest(place)
+    }
+
     /// Somebody has room for their feet there, between all the things that stand about.
     func isClear(_ place: SIMD2<Float>, radius: Float = 0.26) -> Bool {
         floor.ground.isFree(place, radius: radius) && !obstacles.contains { thing in simd_distance(thing.at, place) < thing.radius + radius }
@@ -528,6 +543,7 @@ public struct FloorWorld: Sendable {
             (wish.isBound, wish.isRunning) = (true, false)
         }
         wish.go *= burden
+        makeRoom()
         for event in floor.step(dt, player: Self.player, lead: wish) {
             switch event {
             case let .footstep(person, at, isRunning): happenings.append(.footstep(at: at, isRunning: isRunning, isPlayer: person == Self.player))

@@ -104,6 +104,13 @@ fragment float4 labFragment(
     color += flare.sample(linearClamp, uv, level(0)).rgb;
     color *= 1.0 / square(1.0 + lab.vignette * r2 * 0.5);
 
+    // An eye gets used to every part of what it sees: it still sees a face beside a lamp, and the wall behind it.
+    if (lab.eye > 0.0) {
+        float own = log2(max(luminance(color), 1e-5) / 0.18), around = log2(max(luminance(wide), 1e-5) / 0.18);
+        float off = mix(own, around, 0.6), beyond = sign(off) * max(abs(off) - 1.0, 0.0);
+        color *= exp2(-beyond * lab.eye);
+    }
+
     float3x3 balance = float3x3(lab.whiteBalance[0].xyz, lab.whiteBalance[1].xyz, lab.whiteBalance[2].xyz);
     color = max(balance * color, 0.0) * lab.flicker;
 

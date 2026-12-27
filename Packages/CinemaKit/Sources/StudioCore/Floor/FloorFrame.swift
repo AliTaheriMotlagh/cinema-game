@@ -94,6 +94,42 @@ extension FloorWorld {
         floor.command(Self.player, [.go(free, pace: 0.8), .face(Walker.angle(from: free, to: there.place))])
     }
 
+    /// A narrow street with people in it: whoever stands before a player who wants to pass, and does not get on, makes room for
+    /// them, and goes back when they are gone. In a take nobody moves for anybody.
+    mutating func makeRoom() {
+        guard !isRolling else { stuck = nil; return }
+        goBack()
+        guard wantsToWalk else { stuck = nil; return }
+        let since: Double = stuck ?? time
+        stuck = since
+        guard time - since > 0.5, time >= gaveWay else { return }
+        let before = stoodAside
+        var busy: Set<String> = []
+        if let operated { busy.insert(operated) }
+        giveWay(at: place, but: busy, within: 1)
+        madeRoom.formUnion(stoodAside.subtracting(before))
+    }
+
+    /// The player has a hand on the stick, or a way to go, and stands on the spot all the same.
+    private var wantsToWalk: Bool {
+        guard let me = player, !me.walker.isBusy else { return false }
+        let speed: Float = me.walker.speed, push: Float = simd_length(lead.go)
+        guard speed < 0.2 else { return false }
+        return push > 0.3 || floor.destination(Self.player) != nil
+    }
+
+    /// Whoever has made room goes back when the player is gone.
+    private mutating func goBack() {
+        for name in madeRoom {
+            guard let there = floor[name], there.isIdle, let home = there.home else { continue }
+            let far: Float = simd_distance(home.place, place)
+            guard far > 1.7 else { continue }
+            madeRoom.remove(name)
+            stoodAside.remove(name)
+            floor.sendHome(name)
+        }
+    }
+
     /// Whoever stands in the way of somebody with something heavy takes two steps aside. Nobody has to ask.
     mutating func giveWay(at place: SIMD2<Float>, but busy: Set<String> = [], within reach: Float = 0.75) {
         guard time >= gaveWay else { return }

@@ -132,6 +132,16 @@ import Wording
             #expect(off < 0.5, "Whoever wants to sit on \(seat.id) stands \(off) metres beside it")
         }
         for (name, post) in [("the monitor", plan.village), ("the mirror", plan.mirror), ("the corner", plan.corner)] { #expect(ground.path(from: inside, to: post.place) != nil, "No way to \(name)") }
+        // Whoever fetches something finds two tables and four large things, and gets to each of them past all the others.
+        #expect(plan.tables.count == 2 && plan.stores.count == 4)
+        let store = plan.tables.map(\.place) + plan.stores
+        for (i, spot) in store.enumerated() {
+            #expect(ground.isFree(spot, radius: 0.24), "No room for the thing at \(spot)")
+            #expect(store.enumerated().allSatisfy { $0.offset == i || simd_distance($0.element, spot) > 0.6 }, "Two things stand on one place at \(spot)")
+            let around = store.enumerated().filter { $0.offset != i }.map { Walker.Obstacle(at: $0.element, radius: 0.34) }
+            let feet = (0 ..< 12).map { spot + SIMD2(sin(Float($0) * .pi / 6), cos(Float($0) * .pi / 6)) * 0.8 }
+            #expect(feet.contains { ground.isFree($0) && ground.path(from: inside, to: $0, round: world.floor.obstacles + around) != nil }, "Nobody gets to the thing at \(spot)")
+        }
         // Whoever keeps walking ends at a wall or at the edge, and not in the dark behind it.
         for way in [SIMD2<Float>(1, 0), SIMD2(-1, 0), SIMD2(0, 1), SIMD2(0, -1)] { #expect(!ground.isFree(inside + way * 60)) }
     }

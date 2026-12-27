@@ -28,6 +28,9 @@ public struct FloorPlan: Sendable {
     public var mirror = Post(0, 0)
     /// Where whoever is not needed can wait, out of everybody's way.
     public var corner = Post(0, 0)
+    /// Room for two folding tables with small things on them, which look at whoever stands in front, and beside them for four large ones.
+    public var tables: [Post] = []
+    public var stores: [SIMD2<Float>] = []
     /// Lanterns that burn while nobody films, where no hall has lamps of its own.
     public var work: [FilmLight] = []
     /// Where the bell hangs, and where the switches of the work lights are.
@@ -60,7 +63,11 @@ public struct FloorPlan: Sendable {
 
     /// How much of the floor a thing takes, from its middle. Nil for what one steps over.
     public static func footprint(of thing: Exhibit) -> Float? {
-        switch thing.item {
+        // What stands on a table is in nobody's way. The table is.
+        guard thing.position.y < 0.6 else { return nil }
+        return switch thing.item {
+        case "prop": nil
+        case "table": 0.4
         case "sandbag", "walkie", "meter", "slate", "lens", "makeup", "chart", "clamps", "applebox": thing.item == "applebox" ? 0.24 : nil
         case "monitor", "tripod", "cstand", "flags", "tube", "panel", "power", "fog": 0.22
         case "recorder": thing.model == "cart" ? 0.32 : 0.2
@@ -117,6 +124,9 @@ public struct FloorPlan: Sendable {
         bring("dolly", "platform", -2.3, f + 6.1, turn: 0.5, up: floor)
         bring("tripod", "baby", -1.0, f + 4.5, turn: 0.3, up: floor)
         bring("makeup", "kit", 5.2, hall.high.z - 0.1, turn: .pi, up: floor + 0.76)
+        let wall: Float = -5.8
+        tables = [Post(wall, f + 4.6, facing: .pi / 2), Post(wall, f + 5.6, facing: .pi / 2)]
+        stores = [SIMD2(wall, f + 6.7), SIMD2(wall, f + 7.6), SIMD2(-4.5, f + 8), SIMD2(-3.7, f + 7.4)]
         // Folding chairs beside the monitor and at the mirror. The hall has them; see HallBuilder.
         seats = [
             Seat("village.1", SIMD3(3.95, floor, f + 4.35), facing: -2.75), Seat("village.2", SIMD3(3.05, floor, f + 4.6), facing: -3.0), Seat("mirror", SIMD3(5.45, floor, f + 7.55), facing: 0),
@@ -139,11 +149,13 @@ public struct FloorPlan: Sendable {
         village = Post(1.95, 5.25)
         mirror = Post(2.2, 6.0)
         corner = Post(0.1, 6.5)
-        (bell, power) = (SIMD3(-0.3, 1.5, 4.4), SIMD3(-0.55, 0.6, 7.35))
+        (bell, power) = (SIMD3(-0.3, 1.5, 4.4), SIMD3(2.45, 0.6, 7.3))
         lantern(-2.2, 4.9)
+        tables = [Post(-2, 7.35), Post(-0.95, 7.35)]
+        stores = [SIMD2(-0.2, 5.3), SIMD2(-0.2, 6), SIMD2(1.7, 7.35), SIMD2(2.4, 3.5)]
         bring("monitor", "director", 1.95, 4.35)
         bring("recorder", "bag", 2.35, 2.55, turn: 0.6)
-        bring("power", "generator", -0.55, 7.35, turn: 0.4)
+        bring("power", "generator", 2.45, 7.3, turn: -0.4)
         bring("applebox", "set", 1.15, 6.95, turn: 0.5)
         bring("sandbag", "bag", -2.45, 1.0, turn: 1.2)
         bring("fog", "fogger", -2.25, -2.3, turn: 2.4)
@@ -162,6 +174,8 @@ public struct FloorPlan: Sendable {
         corner = Post(4.5, 9.4)
         (bell, power) = (SIMD3(1.6, 1.5, 6.3), SIMD3(-7.4, 0.6, 9.7))
         lantern(2.1, 8.1, height: 3)
+        tables = [Post(-1.5, 8.6), Post(-0.4, 8.6)]
+        stores = [SIMD2(-2.8, 8.5), SIMD2(-3.7, 8.1), SIMD2(0.7, 8.8), SIMD2(1.6, 9)]
         bring("monitor", "director", 3.2, 6.0, turn: -0.2)
         bring("recorder", "cart", -3.1, 5.7, turn: 0.3)
         bring("butterfly", "twelve", 5.4, 8.7, turn: 0.2)
@@ -190,6 +204,8 @@ public struct FloorPlan: Sendable {
         (bell, power) = (SIMD3(-5.3, 2.3, 6.2), SIMD3(-5.3, 1.2, 5.6))
         lantern(-2.2, 5.4)
         lantern(4.6, 4.4)
+        tables = [Post(2.75, 6.5), Post(3.75, 6.5)]
+        stores = [SIMD2(-3, 6.4), SIMD2(-5.2, 5), SIMD2(5.35, 4.9), SIMD2(5.35, 4)]
         bring("monitor", "director", 2.8, 4.3)
         bring("recorder", "cart", -3.6, 4.5, turn: 0.2)
         bring("wardrobe", "rail", 1.4, 6.6, turn: .pi)
