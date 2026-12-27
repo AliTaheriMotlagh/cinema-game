@@ -49,6 +49,14 @@ final class RollCreditsUITests: XCTestCase {
                 let place = target.frame
                 // XCTest cannot say of a card that is partly outside whether it can be touched.
                 if glass.contains(place) ? target.isHittable : isInReach(place, glass) { break }
+                // Some rows move sideways, like the shelves of the furniture store.
+                let beyond = place.maxX > glass.maxX ? place.maxX - glass.maxX : min(0, place.minX - glass.minX)
+                if abs(beyond) > 1, place.minY > glass.minY, place.maxY < glass.maxY {
+                    let row = (place.midY - glass.minY) / glass.height, way = max(-0.6, min(0.6, beyond / glass.width + (beyond > 0 ? 0.1 : -0.1)))
+                    app.coordinate(withNormalizedOffset: CGVector(dx: 0.5 + way / 2, dy: row))
+                        .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5 - way / 2, dy: row)), withVelocity: .default, thenHoldForDuration: 0.3)
+                    continue
+                }
                 share = max(-0.5, min(0.5, (place.midY - glass.midY) / glass.height))
                 if place.midX > glass.minX, place.midX < glass.maxX { column = (place.midX - glass.minX) / glass.width }
             }
@@ -223,7 +231,7 @@ final class RollCreditsUITests: XCTestCase {
         keep("The book")
     }
 
-    /// Every set and every script lies where a finger gets to it, and what stands in them can stand in a place of one's own.
+    /// Every set and every script lies where a finger gets to it.
     func testEveryPlaceIsInReach() {
         launch("-openSets")
         XCTAssertTrue(element("set.\(ScriptScene.onSet[0].id)").waitForExistence(timeout: 30), "The board never appeared")
@@ -237,6 +245,12 @@ final class RollCreditsUITests: XCTestCase {
         XCTAssertTrue(element("ownFilm").waitForExistence(timeout: 30), "The scripts never appeared")
         for story in Story.all { show("story.\(story.id)") }
         keep("The last scripts")
+    }
+
+    /// What stands in the places of the game can stand in a place of one's own as well.
+    func testAPlaceOfOnesOwnGetsNewThings() {
+        launch("-openFilms")
+        XCTAssertTrue(element("ownFilm").waitForExistence(timeout: 30), "The scripts never appeared")
         reach("ownFilm")
         tap("example")
         tap("location.The flat on the third floor")

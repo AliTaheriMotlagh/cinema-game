@@ -21,14 +21,19 @@ one thing at a time: package tests, or one simulator, or one build.
 ## What works
 
 **On set** (`App/Floor`, `StudioCore/Floor`) is a studio to walk about in with a body of one's own, on glass, with keys, a mouse or
-a controller. Eight jobs can be done there in eight scenes: acting, fetching, slate, boom, key light, camera, getting the set ready
+a controller. Eight jobs can be done there in 17 scenes on eleven sets: acting, fetching, slate, boom, key light, camera, getting the set ready
 and calling the roll, and directing. Each has its steps, somebody who shows it, a verdict by the crew, dailies on the monitor, and a
 way into the film builder.
 
 Seven kinds of lesson, 113 lessons for 31 jobs, the director's road with five shooting days, a working day for each of the
-31 jobs, five stories, ten jobs in the film builder with a call to answer after each, premiere, reviews, credits, export and
+31 jobs, eleven stories, ten jobs in the film builder with a call to answer after each, premiere, reviews, credits, export and
 sharing. All of it in English and in Persian, with one switch on the first screen. The actors and the crew speak both
 languages, with voices that the game brings along and makes on the device (`SoundLab/Speech`, `Content/voices`).
+
+**Eleven places.** Office, living room, alley, desert and studio were there from the beginning. Since 1.5 there are a café, an interview
+room, a hospital corridor, a classroom, an old house with a courtyard, and a roof over the city, and a film for each of them
+(`StoriesAway.swift`). 43 things from them can be put into a place of one's own. How to make another one is in
+[Architecture.md](Architecture.md), under "Adding a place".
 
 **The rental house** (`App/House`) has 102 models of real equipment: walk round them, take them apart and put them together,
 load the van, find what is missing, name them. **The menus of four cameras** can be switched on there, with eleven tasks from
@@ -64,6 +69,10 @@ What was run, and where, is in the table below. Up to 1.1 GitHub's Macs did all 
 | iPhone 18 Pro, iOS 27 (version 1.4) | 6 runs by touch: the camera test with its eye test, both ways to a film, a scene on the set, both languages, every station both ways. The new job played in Persian and in English | all pass, 30 pictures a second in the simulator |
 | Mac (version 1.4) | all package tests, and every job on the set played by a machine in all eight scenes, on two to four different days each | all pass. Three jobs got stuck on some days and were repaired |
 | A real iPhone 16 Pro (version 1.4) | about 15 minutes on the walkable set and the title, on the cable, somebody playing part of the time; turned on the set; the menus at the top of the set, in Persian | 30 pictures a second throughout. iOS called it "slightly warm" and never more. The picture was there after every turn. 1.2 had made this phone hot, with 60 pictures a second at 15.5 to 17.8 ms each |
+| Mac (version 1.5) | all 279 package tests; every job on the set played by a machine in all 17 scenes, on three or four different days each, and the job "Get the set ready" on ten; every film of the six new places shot by the crew | all pass. On the way five things were repaired: people who swung to and fro in front of a narrow gap, a pole holder who walked through the picture, a cable that lay where nobody can get to, a lamp that stood in the picture for ever, and light that stayed when its lamp was carried away |
+| iPhone 17e, iOS 27 (version 1.5) | 2 runs by touch: every scene on the board and every script, and new furniture put into a place of one's own and walked round | all pass, pictures looked at in English |
+| A real iPhone 16 Pro (version 1.5) | the board of sets, and half a minute each in the courtyard and on the roof, in Persian | 30 pictures a second. It stayed cool in the courtyard, and "slightly warm" on the roof |
+| A real iPad Pro 11 of 2018 (version 1.5) | installed over the cable and opened | it opens and does not crash. **Nobody has measured the pictures a second or looked at its screens there yet** |
 | Mac | 5 runs with a mouse and the menu bar, the own film among them. The Persian game and the English own film photographed | all pass, 50 frames a second |
 | iPad Pro 11 | the same 8 runs by touch as on the iPhone, and the Persian own film photographed, standing up | 7 passed, and the one through both languages failed as on the iPhone |
 | Apple TV 4K, tvOS 27.2 | 5 runs with the remote alone, the own film among them, and every kind of screen photographed in English | all pass, looked at, 18 frames a second. **Nobody has looked at Persian or at the own film there** |
@@ -78,6 +87,8 @@ renderer does when one of them is not is in `Pace.swift` and `Fineness`.
 - A real iPhone for longer than a quarter of an hour, without a cable, and in its other screens: a lesson, the rental house, the menus of
   the cameras, a premiere. On the title, pictures taken after turning were black, most likely because the phone had switched its
   screen off. Look at that again.
+- A real iPad: its chip is from 2018, the oldest one that the game was ever put on. How fast and how warm, the title, a set, a lesson and the
+  camera test, standing and lying, in both languages.
 - A real Apple TV or Vision Pro at all, and on any device the gyroscope, haptics, the voices of the device, and lamps that go past white.
 - The camera test and the job "Get the set ready" on iPad, Mac, Apple TV and Vision Pro. They were played on an iPhone only.
 - A real microphone. The own film and the dubbing room record lines (`VoiceTape`), and no simulator has anything to say into
@@ -99,14 +110,16 @@ The road map has the details and a design for each of these. In short:
 
 1. **On the real phone:** the screens beside the walkable set, microphone, haptics, half an hour without a cable.
 2. **Two more jobs on the walkable set:** continuity (`set.match`) and last looks (`set.looks`). `FloorTask.all` names both already.
-3. **A story that remembers what you decided**, "The Lantern", with at least five endings.
-4. **The same moment in two ways:** famous techniques, shot twice and compared while both run.
-5. **More for a film of one's own:** more than two people in a scene, several ideas for one scene, genres.
-6. **Voices:** a better Persian accent, real male voices, and more to do with the player's own voice.
-7. Menus for more equipment, a real room from the scanner of a phone, practice without an end.
-8. New heads with more expressions, a title in front of the picture house, a more artistic typeface.
-9. Apple TV and Vision Pro in Persian, `OtherDevicesUITests` on iPad and Mac, large text, saving a film while the game is away.
-10. What needs a paid Apple Developer account: TestFlight (see below), iCloud, Game Center, SharePlay.
+3. **Six more places, each with a film:** a candle-lit hall, a jetty in the mist, a workshop, an underground platform, a spaceship, a kitchen.
+   Their scenes are written and their models are chosen.
+4. **A story that remembers what you decided**, "The Lantern", with at least five endings.
+5. **The same moment in two ways:** famous techniques, shot twice and compared while both run.
+6. **More for a film of one's own:** more than two people in a scene, several ideas for one scene, genres.
+7. **Voices:** a better Persian accent, real male voices, and more to do with the player's own voice.
+8. Menus for more equipment, a real room from the scanner of a phone, practice without an end.
+9. New heads with more expressions, a title in front of the picture house, a more artistic typeface.
+10. Apple TV and Vision Pro in Persian, `OtherDevicesUITests` on iPad and Mac, large text, saving a film while the game is away.
+11. What needs a paid Apple Developer account: TestFlight (see below), iCloud, Game Center, SharePlay.
 
 ## Ways of working that kept it healthy
 

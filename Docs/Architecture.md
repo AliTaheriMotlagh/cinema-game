@@ -173,9 +173,31 @@ something changes that a player would notice. `Site/tested.json` says what was s
 
 `Content/` holds compiled assets: meshes and set manifests, ASTC textures and one file of animation clips.
 `Tools/AssetPipeline` makes them from the sources named in `manifest.json` with Blender: `cook_actor.py`, then `cook_hair.py`
-for people, `cook_set.py` for sets, `paint_backings.py` and `hang_backings.py` for the views beyond them.
+and `cook_mouths.py` for people (`cook_all_actors.sh` runs all three), `cook_set.py` for sets, `paint_backings.py` and
+`hang_backings.py` for the views beyond them. The layouts of the sets are in `set_layouts.py` and `places.py`.
 `Tools/Icon/make_icon.py` draws the icons. `Content/gear` holds a photograph of every model (`Tools/gear.sh`), and
 `Content/voices` the networks and word lists of the voices (`Tools/Voices`); where they come from is in `THIRD_PARTY.md`.
+
+## Adding a place
+
+1. **Build it** as a class in `Tools/AssetPipeline/places.py`: walls with holes in them, furniture by its Poly Haven name, marks, and
+   not more than five practicals, because 16 lights have to be enough for the set and for everything that the crew brings. A room gets
+   an item "wild wall" towards the camera; the studio round it comes by itself (`HallBuilder`). A lamp that stands for many flames or
+   bulbs is `many=True`, so that it makes no highlight of its own. New models and surfaces go into `manifest.json` and
+   `THIRD_PARTY.md`.
+2. **Cook it:** `Blender --background --factory-startup --disable-autoexec --python Tools/AssetPipeline/cook_set.py -- <cache> <content> <id>`. It
+   takes about six seconds, with the light that the walls throw back.
+3. **Look at it:** `stageshot place <id> x.jpg --hour 21 --who theo:0.5,0,90` with people in it, `stageshot ground <id>.hall x.png` for where
+   a body fits, `stageshot floor <id> x.jpg` for the studio round it.
+4. **Tell the game what it is:** room tone, echo and steps in `SoundLab` (`Ambience`, `Room`, `Foley`, `SoundKit`), chairs in
+   `FloorPlan.furniture` and flat tops in `FloorPlan.surfaces`, both measured in the cooked set. A place in the open needs a plan of its
+   own in `FloorPlan`, because no hall stands round it.
+5. **Write a scene for it:** a `ScriptScene` in a `Story`, with a mark for each part. `stageshot scenes --only <scene>` takes its picture for
+   `Content/scenes`, and `stageshot film <story> <folder>` lets the crew shoot the whole film.
+6. **Work there:** play every job on several days with `stageshot day <scene> <folder> --task set.X --every 0 --seed 1`, and look at the last
+   line. It names everybody who was in the picture and did not belong there.
+7. **Give it to the players:** a line in `PropStore` for each thing that they can put into a place of their own. `stageshot store <folder>`
+   photographs all of them, with somebody beside each.
 
 ## Adding a lesson
 

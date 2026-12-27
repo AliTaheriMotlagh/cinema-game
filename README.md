@@ -9,8 +9,9 @@ it on a live set, then make a whole film with every job at once.
 |---|---|
 | ![A take is rolling on the shooting day](Site/pictures/day.jpg) | ![A note for one line of the script](Site/pictures/note.jpg) |
 | ![A woman in front of a mirror](Site/pictures/mirror.jpg) | ![Two people and a covered car in the desert](Site/pictures/desert.jpg) |
+| ![The crew at work in the courtyard of an old house](Site/pictures/yard.jpg) | ![The crew at work on a roof, in the light of a hotel sign](Site/pictures/roof.jpg) |
 
-- **Go on set:** walk about a studio with a body of your own, talk to the crew and do their work: play a part, hold the boom,
+- **Go on set:** walk about eleven sets with a body of your own, talk to the crew and do their work: play a part, hold the boom,
   carry the camera, set the key light, mark the take, fetch what is missing, find what is wrong before the camera does, and
   direct. Every take is judged by whoever knows the trade, plays on the monitor, and can be cut into your film.
 - **Learn:** 31 jobs and 113 lessons, from the first idea to letting the film go: story, writing, directing, camera, focus,
@@ -21,7 +22,7 @@ it on a live set, then make a whole film with every job at once.
   the film, and what came of it is told after the wrap.
 - **Direct:** the director's road runs through twelve chapters and ends on the floor: five shooting days with a scene, two
   actors, a clock and things that go wrong. Give every line a verb, choose the angle, watch the take, print it or go again.
-- **Make a film:** five scripts and ten jobs, from casting to release. The company does every job you leave open. Decide
+- **Make a film:** eleven scripts and ten jobs, from casting to release. The company does every job you leave open. Decide
   whose scene it is, and give the film a rule of its own: one lens, no music, or three cuts a scene. After every job of
   yours somebody telephones, and wants a decision. Before you shoot, put two cameras in front of your own scene: change the
   sensor, the lenses, the iris, the filter or the look, see at once what becomes of the picture, and take the better one.

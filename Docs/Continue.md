@@ -25,10 +25,11 @@ that is not finished, in order, with a design for each part), `Docs/Architecture
 **What I asked for, and where it stands**
 
 1. *It has to fit an iPhone 16 Pro, and every other device.* Done for the filming screens (1.1) and for all menus at the top (1.3).
-   Seen on simulators, and still to be seen on my own phone.
+   The set was seen on my own phone with 1.4. The title, a lesson, a premiere and the rental house were not.
 2. *No device may get hot, and the picture must not go away when I turn the phone.* Done in 1.3: 40 to 47 % less work for the same
-   picture, fewer pictures when nothing moves, and a picture that comes back. Measured on a Mac, **not yet on my phone**.
-3. *A complete Persian and a complete English version, in clear sentences, with exact film terms.* Done: 6900 sentences, all Persian
+   picture, fewer pictures when nothing moves, and a picture that comes back. Measured on my phone with 1.4: a quarter of an hour at 30
+   pictures a second, "slightly warm" and never more.
+3. *A complete Persian and a complete English version, in clear sentences, with exact film terms.* Done: about 7300 sentences, all Persian
    written anew in 1.3. Tests fail when a sentence has no Persian. Run with `-log -language fa` and read the lines that begin with
    `unsaid`: English words that a player of the Persian game got to see. Names are fine, anything else is a mistake.
 4. *Deeper play for every role: the hard moments and the real decisions of the job.* Done: a working day for each of the 31
@@ -41,11 +42,14 @@ that is not finished, in order, with a design for each part), `Docs/Architecture
 7. *More control over my own film, and trying out what the equipment does.* Done in 1.4: the camera test with two cameras in front
    of my own scene, and an eye test.
 8. *Decisions that change the story, with different endings, and famous scenes with another choice.* **Open.** The designs are in
-   the road map, points 3 and 4.
+   the road map, points 4 and 5.
 9. *Better sound, and small, realistic voices with a good Persian accent.* Recorded music, steps and rooms, voices made on the
    device, and stress in the right place since 1.3. The accent is still not that of a person.
 10. *The interface right and exact on every device, no bugs, best practice throughout.* This never ends. Every screen has to be
     looked at in both languages on iPhone, iPad, Mac, Apple TV and Vision Pro; the handover says which were.
+
+11. *More scenarios, more sets, more locations.* Half of it is done in 1.5: six new places, six films with nine scenes, and 43 things for
+    places of one's own. Six more places with their films are written down in the road map, point 3, ready to be built.
 
 **Start with this, in this order**
 
