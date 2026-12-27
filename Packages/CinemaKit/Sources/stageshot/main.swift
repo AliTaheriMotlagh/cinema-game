@@ -33,6 +33,8 @@ if CommandLine.arguments.count >= 2, CommandLine.arguments[1] == "follow" { try 
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "act" { try await Voices.act(to: CommandLine.arguments[2]); exit(0) }
 if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "voices" { try Voices.many(CommandLine.arguments[2], to: CommandLine.arguments[3]); exit(0) }
 
+if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "place" { try Places.shoot(CommandLine.arguments[2], to: CommandLine.arguments[3]); exit(0) }
+if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "store" { try Places.store(to: CommandLine.arguments[2]); exit(0) }
 if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "ground" { try Walks.ground(CommandLine.arguments[2], to: CommandLine.arguments[3]); exit(0) }
 if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "look" { try Walks.look(CommandLine.arguments[2], to: CommandLine.arguments[3]); exit(0) }
 if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "walk" { try Walks.walk(CommandLine.arguments[2], to: CommandLine.arguments[3]); exit(0) }

@@ -23,9 +23,23 @@ namaqualand_boulder_02, namaqualand_boulder_03, namaqualand_boulder_05, namaqual
 namaqualand_cliff_02, quiver_tree_01, quiver_tree_02, dead_quiver_trunk, wild_rooibos_bush, stone_fire_pit,
 mountainside, ladder_sectioned_01, tool_cart, modular_airduct_circular_01
 
+For the café, the interview room, the hospital corridor, the classroom, the courtyard and the roof, fetched on 27
+December 2026 under the same licence: CashRegister_01, SchoolChair_01, SchoolDesk_01, WetFloorSign_01,
+bar_chair_round_01, brass_pot_01, carrot_cake, cassette_player, ceramic_pot, clipboard, croissant, fire_alarm,
+food_apple_01, food_pomegranate_01, hanging_industrial_lamp, jug_01, korean_fire_extinguisher_01,
+korean_public_payphone_01, medical_box, metal_jug, modular_airduct_rectangular_01, painted_wooden_chair_01,
+planter_pot_clay, plastic_monobloc_chair_01, potted_plant_04, power_box_01, round_wooden_table_02, security_camera_01,
+standing_chalkboard_01, stationery_supplies, strawberry_chocolate_cake, vintage_crutches_01, vintage_electric_kettle,
+vintage_microscope, vintage_oil_lamp, wall_clock, watering_can_metal_01, wheelchair_01, wooden_bowl_01, wooden_broom,
+wooden_bucket_02, wooden_ladder
+
 Textures: wood_floor_worn, herringbone_parquet, painted_plaster_wall, beige_wall_001, worn_plaster_wall,
 concrete_floor_worn_001, smooth_concrete_floor, asphalt_02, brick_wall_001, factory_brick, red_brick_03,
 concrete_wall_008, sand_01, dry_ground_rocks, velour_velvet, cotton_jersey, dark_wooden_planks, metal_plate
+
+For the six places of 27 December 2026: bitumen, brick_wall_10, concrete_floor_painted, corrugated_iron,
+dark_paneled_wood, floor_tiles_06, green_rough_planks, grey_plaster_03, marble_01, painted_concrete, plastered_wall_02,
+square_brick_paving, square_tiled_wall, terrazzo_tiles, wood_floor, yellow_brick
 
 ## Actors and movement: Microsoft Rocketbox
 

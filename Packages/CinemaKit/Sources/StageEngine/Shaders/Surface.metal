@@ -18,6 +18,7 @@ struct SurfaceVaryings {
     float4 current;
     float4 previous;
     float4 tint [[flat]];
+    float shut;  // of people only: how little light gets in, as inside a mouth. See Tools/AssetPipeline/cook_mouths.py
 };
 
 struct SurfaceOutput {
@@ -51,6 +52,7 @@ vertex SurfaceVaryings surfaceVertex(
     out.current = frame.steadyViewProjection * world;
     out.previous = frame.previousViewProjection * before;
     out.tint = instance.tint;
+    out.shut = float(v.normal >> 30) / 3.0;
     return out;
 }
 
@@ -177,6 +179,9 @@ fragment SurfaceOutput surfaceFragment(
         occlusion = mix(occlusion, 1.0, puddle);
     }
 
+    float shut = bodyPass ? saturate(in.shut) : 0.0;
+    occlusion *= 1.0 - shut * (0.55 + 0.27 * shut);
+
     // Widen highlights where the normal changes faster than the pixels can show.
     float3 dx = dfdx(normal), dy = dfdy(normal);
     float variance = min(0.18, 0.25 * (dot(dx, dx) + dot(dy, dy)));
@@ -251,8 +256,9 @@ fragment SurfaceOutput surfaceFragment(
     float horizon = saturate(1.0 + dot(reflected, smoothNormal));
     float specularOcclusion = saturate(pow(NoV + occlusion, exp2(-16.0 * roughness - 1.0)) - 1.0 + occlusion) * horizon * horizon;
 
-    float3 direct = diffuse * s.albedo + gloss;
-    float3 ambient = ambientDiffuse * s.albedo * occlusion;
+    float3 direct = (diffuse * s.albedo + gloss) * (1.0 - 0.6 * shut);
+    // What light there is inside of a mouth has been on flesh before.
+    float3 ambient = ambientDiffuse * s.albedo * occlusion * mix(float3(1.0), float3(1.0, 0.66, 0.58), shut);
     float3 mirrored = ambientSpecular * response * specularOcclusion;
     if (material.model == MATERIAL_FABRIC) {
         // Loose fibres catch light at grazing angles.

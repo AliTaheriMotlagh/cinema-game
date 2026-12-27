@@ -5,4 +5,7 @@ public extension String {
 
     /// Whether somebody measured this set. The studio's own sets have no key.
     var isMeasuredSet: Bool { contains("~") }
+
+    /// Whether there is no roof over it.
+    var isOpenAirSet: Bool { ["alley", "desert", "yard", "roof"].contains(setFamily) }
 }

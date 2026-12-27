@@ -1,0 +1,434 @@
+"""Pictures for the sets, painted with arithmetic: a rug, glazed tiles, coloured glass, chalk on a blackboard, children's
+drawings and two signs. They are made here from scratch, so they carry nobody else's licence.
+
+A picture is a sheet of colour as wide as `w / h` and one high, with its corner at the top left.
+"""
+import math
+import random
+
+import bpy
+import numpy as np
+
+CREAM, NAVY, MADDER, GOLD, ROSE, TEAL = (0.86, 0.79, 0.64), (0.075, 0.09, 0.19), (0.45, 0.07, 0.065), (0.72, 0.5, 0.2), (0.75, 0.42, 0.36), (0.13, 0.33, 0.35)
+
+
+class Picture:
+    def __init__(self, w, h, colour, seed=1):
+        self.w, self.h, self.random, self.dice = w, h, random.Random(seed), np.random.default_rng(seed)
+        self.p = np.tile(np.asarray(colour, np.float64), (h, w, 1))
+        y, x = np.mgrid[0:h, 0:w]
+        self.x, self.y = (x + 0.5) / h, (y + 0.5) / h
+
+    def cover(self, amount, colour):
+        """Paint of one colour, thick where `amount` is 1."""
+        self.p += (np.asarray(colour, float) - self.p) * np.clip(amount, 0, 1)[..., None]
+
+    def edge(self, distance, soft=1.2):
+        """1 inside of a shape (where the distance to its rim is negative), 0 outside."""
+        return np.clip(0.5 - distance * self.h / soft, 0, 1)
+
+    def near(self, points, reach):
+        """The part of the sheet round some points."""
+        xs, ys = [p[0] for p in points], [p[1] for p in points]
+        return (slice(max(0, int((min(ys) - reach) * self.h)), max(0, int((max(ys) + reach) * self.h) + 1)),
+                slice(max(0, int((min(xs) - reach) * self.h)), max(0, int((max(xs) + reach) * self.h) + 1)))
+
+    def line(self, points, width, colour, rough=0.0, soft=1.2):
+        """A stroke through points. `rough` lets the paper show, as chalk and crayon do."""
+        for a, b in zip(points, points[1:]):
+            window = self.near((a, b), width)
+            x, y = self.x[window], self.y[window]
+            if not x.size:
+                continue
+            dx, dy = b[0] - a[0], b[1] - a[1]
+            t = np.clip(((x - a[0]) * dx + (y - a[1]) * dy) / max(dx * dx + dy * dy, 1e-12), 0, 1)
+            cover = np.clip(0.5 - (np.hypot(x - a[0] - t * dx, y - a[1] - t * dy) - width / 2) * self.h / soft, 0, 1)
+            if rough:
+                cover = cover * (self.dice.random(cover.shape) > rough)
+            self.p[window] += (np.asarray(colour, float) - self.p[window]) * cover[..., None]
+
+    def curve(self, f, steps=40):
+        return [f(i / steps) for i in range(steps + 1)]
+
+    def ring(self, cx, cy, r, width, colour, rough=0.0, start=0.0, turn=1.0, squash=1.0):
+        self.line([(cx + r * math.cos((start + turn * i / 40) * 2 * math.pi), cy + r * squash * math.sin((start + turn * i / 40) * 2 * math.pi)) for i in range(41)], width, colour, rough)
+
+    def disc(self, cx, cy, r, colour, squash=1.0, soft=1.2):
+        window = self.near(((cx - r, cy - r * squash), (cx + r, cy + r * squash)), 0.01)
+        x, y = self.x[window], self.y[window]
+        cover = np.clip(0.5 - (np.hypot(x - cx, (y - cy) / squash) - r) * self.h / soft, 0, 1)
+        self.p[window] += (np.asarray(colour, float) - self.p[window]) * cover[..., None]
+
+    def shape(self, points, colour, amount=1.0):
+        """A filled outline."""
+        window = self.near(points, 0.002)
+        x, y = self.x[window], self.y[window]
+        inside = np.zeros(x.shape, bool)
+        for (ax, ay), (bx, by) in zip(points, points[1:] + points[:1]):
+            if ay != by:
+                inside ^= ((ay > y) != (by > y)) & (x < (bx - ax) * (y - ay) / (by - ay) + ax)
+        self.p[window] += (np.asarray(colour, float) - self.p[window]) * (inside * amount)[..., None]
+
+    def scribble(self, points, colour, pitch=0.012, width=0.007, rough=0.35):
+        """An outline that a child has filled in with a crayon."""
+        ys = [p[1] for p in points]
+        y = min(ys) + pitch / 2
+        while y < max(ys):
+            cuts = sorted((bx - ax) * (y - ay) / (by - ay) + ax for (ax, ay), (bx, by) in zip(points, points[1:] + points[:1]) if (ay > y) != (by > y))
+            for a, b in zip(cuts[::2], cuts[1::2]):
+                self.line([(a, y + self.random.uniform(-1, 1) * pitch * 0.6), (b, y + self.random.uniform(-1, 1) * pitch * 0.6)], width, colour, rough)
+            y += pitch
+        self.line(points + points[:1], width * 0.9, tuple(c * 0.6 for c in colour), rough * 0.5)
+
+    def noise(self, cells, seed=0):
+        """Soft clouds between 0 and 1."""
+        out, total, dice = np.zeros(self.x.shape), 0.0, np.random.default_rng(seed)
+        for octave in range(4):
+            n, share = cells * 2 ** octave, 0.5 ** octave
+            grid = dice.random((n + 2, int(n * self.w / self.h) + 3))
+            gx, gy = self.x * n, self.y * n
+            ix, iy = gx.astype(int), gy.astype(int)
+            fx, fy = gx - ix, gy - iy
+            fx, fy = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy)
+            top, low = grid[iy, ix] * (1 - fx) + grid[iy, ix + 1] * fx, grid[iy + 1, ix] * (1 - fx) + grid[iy + 1, ix + 1] * fx
+            out += (top * (1 - fy) + low * fy) * share
+            total += share
+        return out / total
+
+    def digits(self, text, x, y, size, width, colour, rough=0.35, shaky=0.03):
+        """Numbers and signs in one stroke of chalk each."""
+        r = self.random
+        for c in text:
+            for stroke in STROKES.get(c, ()):
+                self.line([(x + (px + r.uniform(-shaky, shaky)) * size * 0.55, y + (py + r.uniform(-shaky, shaky)) * size) for px, py in stroke], width, colour, rough)
+            x += size * (0.36 if c in ".1 " else 0.74)
+        return x
+
+    def save(self, path):
+        data = np.ones((self.h, self.w, 4), np.float32)
+        data[:, :, :3] = np.clip(self.p, 0, 1)[::-1]
+        out = bpy.data.images.new("painting", self.w, self.h, alpha=False)
+        out.colorspace_settings.name = "Non-Color"
+        out.pixels.foreach_set(data.ravel())
+        out.filepath_raw, out.file_format = str(path), "PNG"
+        out.save()
+        bpy.data.images.remove(out)
+        return path
+
+
+def arc(cx, cy, rx, ry, a, b, n=14):
+    return [(cx + rx * math.cos(math.radians(a + (b - a) * i / n)), cy + ry * math.sin(math.radians(a + (b - a) * i / n))) for i in range(n + 1)]
+
+
+STROKES = {
+    "0": [arc(0.5, 0.5, 0.4, 0.5, 0, 360)], "1": [[(0.25, 0.2), (0.5, 0), (0.5, 1)]], "2": [arc(0.5, 0.28, 0.4, 0.28, 180, 390) + [(0.1, 1), (0.95, 1)]],
+    "3": [arc(0.45, 0.25, 0.38, 0.25, 200, 450) + arc(0.45, 0.74, 0.42, 0.26, -90, 160)], "4": [[(0.62, 0), (0.05, 0.68), (0.95, 0.68)], [(0.7, 0.42), (0.7, 1)]],
+    "5": [[(0.88, 0), (0.22, 0), (0.16, 0.45)] + arc(0.46, 0.69, 0.42, 0.31, -140, 150)], "6": [[(0.75, 0.02), (0.2, 0.5)] + arc(0.5, 0.72, 0.38, 0.28, 190, 540)],
+    "7": [[(0.08, 0), (0.92, 0), (0.4, 1)], [(0.3, 0.5), (0.82, 0.5)]], "8": [arc(0.5, 0.26, 0.34, 0.26, 90, 450), arc(0.5, 0.76, 0.42, 0.24, -90, 270)],
+    "9": [arc(0.48, 0.28, 0.38, 0.28, 0, 360), [(0.86, 0.28), (0.7, 1)]], "+": [[(0.1, 0.55), (0.9, 0.55)], [(0.5, 0.25), (0.5, 0.85)]], "-": [[(0.12, 0.55), (0.88, 0.55)]],
+    "=": [[(0.1, 0.42), (0.9, 0.42)], [(0.1, 0.68), (0.9, 0.68)]], "x": [[(0.18, 0.3), (0.82, 0.85)], [(0.82, 0.3), (0.18, 0.85)]], ".": [[(0.3, 0.96), (0.32, 1)]], ":": [[(0.5, 0.35), (0.5, 0.38)], [(0.5, 0.78), (0.5, 0.81)]],
+    "?": [arc(0.5, 0.26, 0.34, 0.26, 190, 430) + [(0.5, 0.72)], [(0.5, 0.95), (0.5, 0.98)]],
+}
+
+
+def rug():
+    """A hand-knotted rug: a medallion on madder red, four corners, a broad blue border between two narrow ones."""
+    k = Picture(832, 1248, MADDER, 4)
+    wide = k.w / k.h
+    u, v = np.abs(k.x / wide * 2 - 1), np.abs(k.y * 3 - 1.5)  # half a width is 1, half a length 1.5
+    side, end = 1 - u, 1.5 - v
+    d = np.minimum(side, end)
+    along = np.where(side < end, v, u)
+
+    def inside(distance, soft=0.006):
+        return np.clip(0.5 - distance / soft, 0, 1)
+
+    def flowers(px, py, pitch_x, pitch_y, size, petals, colour, heart, where, shift=0.0):
+        row = np.floor(py / pitch_y)
+        lx, ly = (px + shift * (row % 2)) % pitch_x - pitch_x / 2, py % pitch_y - pitch_y / 2
+        r, a = np.hypot(lx, ly), np.arctan2(ly, lx)
+        k.cover(inside(r - size * (0.72 + 0.28 * np.cos(petals * a))) * where, colour)
+        k.cover(inside(r - size * 0.3) * where, heart)
+
+    field = (d > 0.33).astype(float)
+    # Vines: thin lines that wind between the flowers.
+    for f, c in ((np.sin(u * 13 + 1.3 * np.sin(v * 7)) * np.cos(v * 11 - 0.8 * np.cos(u * 9)), TEAL), (np.sin(u * 9 - v * 6) + np.cos(v * 13 + u * 5) * 0.8, GOLD)):
+        k.cover(np.clip(1 - np.abs(f - 0.12) / 0.075, 0, 1) * field * 0.75, c)
+    flowers(u + 0.09, v + 0.1, 0.18, 0.2, 0.052, 6, CREAM, GOLD, field, 0.09)
+    flowers(u + 0.0, v + 0.0, 0.18, 0.2, 0.034, 5, ROSE, NAVY, field, 0.09)
+
+    def medallion(px, py, a, b, lobes, depth):
+        angle = np.arctan2(py / b, px / a)
+        return np.hypot(px / a, py / b) / (1 + depth * np.abs(np.cos(lobes * angle)) ** 0.7) - 1
+
+    m = medallion(u, v, 0.4, 0.66, 8, 0.13)
+    for limit, c in ((0.07, GOLD), (0.03, NAVY)):
+        k.cover(inside(m - limit, 0.02) * field, c)
+    ring = ((m < -0.02) & (m > -0.42)).astype(float)
+    flowers(np.arctan2(v / 0.66, u / 0.4) + 0.196, np.hypot(u / 0.4, v / 0.66) + 0.02, 0.3927, 0.27, 0.075, 6, CREAM, MADDER, ring)
+    for limit, c in ((-0.44, GOLD), (-0.47, MADDER), (-0.72, GOLD), (-0.75, CREAM), (-0.88, NAVY)):
+        k.cover(inside(m - limit, 0.02), c)
+    for y, a, b in ((0.86, 0.1, 0.13), (1.06, 0.05, 0.07)):
+        p = medallion(u, v - y, a, b, 4, 0.18)
+        for limit, c in ((0.12, GOLD), (0.0, NAVY), (-0.5, CREAM)):
+            k.cover(inside(p - limit, 0.05) * field, c)
+    corner = medallion(0.67 - u, 1.17 - v, 0.33, 0.45, 8, 0.12)
+    for limit, c in ((0.08, GOLD), (0.03, TEAL)):
+        k.cover(inside(corner - limit, 0.02) * field, c)
+    flowers(u + 0.02, v + 0.05, 0.13, 0.13, 0.042, 6, CREAM, MADDER, field * (corner < -0.04))
+    # The borders.
+    for low, high, c in ((0.29, 0.33, GOLD), (0.09, 0.29, NAVY), (0.05, 0.09, GOLD), (0.0, 0.05, NAVY)):
+        k.cover(((d >= low) & (d < high)).astype(float), c)
+    broad = ((d > 0.1) & (d < 0.28)).astype(float)
+    k.cover(np.clip(1 - np.abs(d - 0.19 - 0.045 * np.sin(along * 2 * math.pi / 0.25)) / 0.007, 0, 1) * broad, ROSE)
+    for shift, size, petals, c, heart in ((0.0, 0.07, 8, MADDER, CREAM), (0.125, 0.045, 6, CREAM, GOLD)):
+        px = (along + shift) % 0.25 - 0.125
+        r, a = np.hypot(px, d - 0.19), np.arctan2(d - 0.19, px)
+        k.cover(inside(r - size * (0.78 + 0.22 * np.cos(petals * a))) * broad, c)
+        k.cover(inside(r - size * 0.42) * broad, heart)
+    for middle, pitch in ((0.31, 0.07), (0.07, 0.07)):
+        k.cover(inside(np.abs(along % pitch - pitch / 2) + np.abs(d - middle) - 0.013), MADDER if middle > 0.2 else NAVY)
+    # Wool from many dye baths, and many feet.
+    bath = np.repeat(k.dice.random(k.h // 26 + 2), 26)[:k.h]
+    bath = np.convolve(np.pad(bath, 6, "edge"), np.ones(13) / 13, "valid")[:k.h]
+    k.p *= (0.88 + 0.2 * bath)[:, None, None] * (0.9 + 0.2 * k.dice.random((k.h, k.w)))[..., None] * (0.86 + 0.28 * k.noise(3, 8))[..., None]
+    return k
+
+
+def star_tiles():
+    """Glazed tiles: eight-pointed stars in turquoise, and white crosses between them with a blue flower."""
+    k = Picture(512, 512, (0.8, 0.82, 0.78), 9)
+    cells = 4
+    x, y = k.x * cells % 1 - 0.5, k.y * cells % 1 - 0.5
+    square = np.maximum(np.abs(x), np.abs(y)) - 0.345
+    diamond = (np.abs(x) + np.abs(y)) / math.sqrt(2) - 0.345
+    star = np.minimum(square, diamond)
+    tone = np.random.default_rng(3).random((cells, cells))[(k.y * cells).astype(int), (k.x * cells).astype(int)]
+    k.cover(k.edge(star / cells), (0.02, 0.36, 0.4))
+    k.p *= (0.8 + 0.35 * tone)[..., None]
+    r, a = np.hypot(x, y), np.arctan2(y, x)
+    k.cover(k.edge((r - 0.2 * (0.7 + 0.3 * np.cos(8 * a))) / cells), (0.86, 0.85, 0.78))
+    k.cover(k.edge((r - 0.085) / cells), (0.05, 0.12, 0.42))
+    cx, cy = (x + 0.5 + 0.5) % 1 - 0.5, (y + 0.5 + 0.5) % 1 - 0.5
+    r, a = np.hypot(cx, cy), np.arctan2(cy, cx)
+    k.cover(k.edge((r - 0.13 * (0.6 + 0.4 * np.cos(4 * a))) / cells), (0.06, 0.16, 0.48))
+    k.cover(np.clip(1 - np.abs(star) / 0.012, 0, 1) * 0.9, (0.33, 0.3, 0.26))
+    k.p *= (0.86 + 0.24 * k.noise(5, 2))[..., None]
+    return k
+
+
+def coloured_glass():
+    """One leaf of a window of coloured glass between thin wooden bars."""
+    k = Picture(384, 768, (0.02, 0.015, 0.01), 5)
+    columns, rows = 4, 8
+    x, y = k.x / (k.w / k.h) * columns, k.y * rows
+    ix, iy, fx, fy = x.astype(int), y.astype(int), x % 1 - 0.5, y % 1 - 0.5
+    red, blue, amber, green, clear = np.array([(0.95, 0.1, 0.05), (0.05, 0.2, 0.92), (0.98, 0.6, 0.07), (0.05, 0.55, 0.2), (0.98, 0.88, 0.66)])
+    diamond = np.abs(fx) + np.abs(fy) - 0.33
+    even, second = ((ix + iy) % 2 == 0)[..., None], (iy % 4 >= 2)[..., None]
+    middle = np.where(even, np.where(second, clear, blue), np.where(second, red, green))
+    corner = np.where(even, np.where(second, red, amber), np.where(second, blue, clear))
+    k.p = np.where((diamond < 0)[..., None], middle, corner) * (0.7 + 0.45 * k.noise(9, 4))[..., None]
+    bars = np.minimum(np.minimum(0.5 - np.abs(fx), 0.5 - np.abs(fy)), np.abs(diamond) * 0.7)
+    k.cover(np.clip((0.045 - bars) * 40, 0, 1), (0.012, 0.009, 0.006))
+    rim = np.minimum(np.minimum(k.x, k.w / k.h - k.x), np.minimum(k.y, 1 - k.y))
+    k.cover((rim < 0.02).astype(float), (0.012, 0.009, 0.006))
+    return k
+
+
+def blackboard():
+    """What is left of a day at school: sums, a triangle, a sun with its planets, and a boat that nobody wiped off."""
+    k = Picture(1536, 576, (0.055, 0.1, 0.082), 6)
+    chalk, yellow, rose, blue = (0.86, 0.87, 0.82), (0.9, 0.78, 0.36), (0.88, 0.52, 0.5), (0.5, 0.68, 0.86)
+    k.p += (0.1 * np.clip(k.noise(3, 3) - 0.42, 0, 1) + 0.05 * np.clip(k.noise(14, 5) - 0.5, 0, 1))[..., None]
+    for x, y, a, b in ((0.35, 0.6, 0.5, 0.2), (1.5, 0.25, 0.45, 0.3), (2.2, 0.7, 0.4, 0.2)):
+        cloud = np.clip(1 - np.hypot((k.x - x) / a, (k.y - y) / b), 0, 1) * k.noise(8, 7)
+        k.p += (0.09 * cloud)[..., None]
+    for i, (row, answer) in enumerate((("7 x 8 = ", "56"), ("6 x 9 = ", "54"), ("8 x 12 = ", "96"), ("9 x 9 = ", "?"))):
+        x = k.digits(row, 0.1, 0.13 + i * 0.2, 0.105, 0.008, chalk)
+        k.digits(answer, x, 0.13 + i * 0.2, 0.105, 0.009, yellow)
+    k.line([(0.78, 0.08), (0.78, 0.92)], 0.006, chalk, 0.5)
+    # A triangle and what belongs to it.
+    a, b, c = (0.92, 0.82), (1.42, 0.82), (0.92, 0.42)
+    k.line([a, b, c, a], 0.008, chalk, 0.3)
+    k.line([(0.92, 0.77), (0.97, 0.77), (0.97, 0.82)], 0.006, rose, 0.3)
+    k.digits("3", 0.85, 0.58, 0.075, 0.007, rose), k.digits("4", 1.14, 0.86, 0.075, 0.007, rose), k.digits("5", 1.2, 0.54, 0.075, 0.007, yellow)
+    k.digits("9+16=25", 0.92, 0.16, 0.1, 0.008, chalk)
+    k.line([(0.9, 0.31), (1.42, 0.31)], 0.006, yellow, 0.35)
+    # The sun and who goes round it.
+    k.ring(1.92, 0.5, 0.075, 0.02, yellow, 0.25)
+    for i in range(12):
+        t = i * math.pi / 6
+        k.line([(1.92 + 0.105 * math.cos(t), 0.5 + 0.105 * math.sin(t)), (1.92 + 0.135 * math.cos(t), 0.5 + 0.135 * math.sin(t))], 0.008, yellow, 0.35)
+    for r, at, size, colour in ((0.2, 0.6, 0.014, rose), (0.29, 2.5, 0.022, blue), (0.385, 5.3, 0.034, chalk)):
+        k.ring(1.92, 0.5, r, 0.004, chalk, 0.55, squash=0.9)
+        k.ring(1.92 + r * math.cos(at), 0.5 + r * 0.9 * math.sin(at), size, 0.012, colour, 0.2)
+    k.line([(1.92 + 0.385 * math.cos(5.3) - 0.06, 0.5 + 0.385 * 0.9 * math.sin(5.3) + 0.015), (1.92 + 0.385 * math.cos(5.3) + 0.06, 0.5 + 0.385 * 0.9 * math.sin(5.3) - 0.015)], 0.006, chalk, 0.3)
+    # Somebody could draw boats.
+    k.line([(2.38, 0.8), (2.58, 0.8), (2.54, 0.87), (2.42, 0.87), (2.38, 0.8)], 0.007, blue, 0.3)
+    k.line([(2.48, 0.8), (2.48, 0.62), (2.56, 0.77), (2.48, 0.77)], 0.007, chalk, 0.3)
+    k.line([(2.32 + i * 0.02, 0.91 + 0.008 * math.sin(i * 1.3)) for i in range(17)], 0.006, blue, 0.4)
+    return k
+
+
+def menu_board():
+    """The board behind the counter: a cup, a croissant, a slice of cake, and what they cost."""
+    k = Picture(1024, 448, (0.045, 0.05, 0.05), 12)
+    chalk, yellow, rose = (0.9, 0.89, 0.83), (0.93, 0.76, 0.36), (0.9, 0.55, 0.5)
+    k.p += (0.07 * np.clip(k.noise(4, 3) - 0.45, 0, 1))[..., None]
+    k.line([(0.05, 0.06), (2.23, 0.06), (2.23, 0.94), (0.05, 0.94), (0.05, 0.06)], 0.007, chalk, 0.35)
+
+    def cup(x, y, s, colour):
+        k.line([(x - 0.6 * s, y), (x + 0.6 * s, y), (x + 0.45 * s, y + 0.7 * s), (x - 0.45 * s, y + 0.7 * s), (x - 0.6 * s, y)], 0.011, colour, 0.25)
+        k.ring(x + 0.7 * s, y + 0.27 * s, 0.2 * s, 0.01, colour, 0.25)
+        k.line([(x - 0.85 * s, y + 0.8 * s), (x + 0.85 * s, y + 0.8 * s)], 0.011, colour, 0.25)
+        for dx in (-0.25, 0.05, 0.35):
+            k.line([(x + dx * s + 0.06 * s * math.sin(i * 0.9), y - 0.12 * s - i * 0.05 * s) for i in range(11)], 0.007, colour, 0.35)
+
+    cup(0.43, 0.42, 0.26, chalk)
+    rows = ((0.9, 0.16, "2.5", 1), (0.9, 0.35, "3.2", 2), (0.9, 0.54, "3.8", 3))
+    for x, y, price, cups in rows:
+        for i in range(cups):
+            k.line([(x + i * 0.13, y), (x + 0.09 + i * 0.13, y), (x + 0.075 + i * 0.13, y + 0.075), (x + 0.015 + i * 0.13, y + 0.075), (x + i * 0.13, y)], 0.008, yellow, 0.25)
+        k.line([(x + 0.42, y + 0.08), (x + 0.64, y + 0.08)], 0.004, chalk, 0.75)
+        k.digits(price, x + 0.68, y - 0.02, 0.1, 0.009, chalk, 0.25)
+    # The croissant and the cake.
+    k.line(arc(1.98, 0.36, 0.17, 0.15, 190, 350) + arc(1.98, 0.38, 0.1, 0.05, 350, 190), 0.01, yellow, 0.25)
+    for t in (220, 250, 290, 320):
+        k.line([(1.98 + 0.17 * math.cos(math.radians(t)), 0.36 + 0.15 * math.sin(math.radians(t))), (1.98 + 0.1 * math.cos(math.radians(t)), 0.36 + 0.06 * math.sin(math.radians(t)))], 0.007, yellow, 0.3)
+    k.digits("2", 1.93, 0.44, 0.085, 0.009, chalk, 0.25)
+    k.line([(1.82, 0.72), (2.12, 0.66), (2.12, 0.8), (1.82, 0.86), (1.82, 0.72), (2.02, 0.62), (2.12, 0.66)], 0.01, rose, 0.25)
+    k.line([(1.82, 0.79), (2.12, 0.73)], 0.007, chalk, 0.3)
+    k.digits("4", 1.66, 0.72, 0.085, 0.009, chalk, 0.25)
+    k.line([(0.9 + i * 0.02, 0.76 + 0.012 * math.sin(i * 0.9)) for i in range(34)], 0.007, rose, 0.35)
+    return k
+
+
+def drawings():
+    """Six sheets that hang in a classroom, three in a row. The first shows somebody with a telephone at each ear."""
+    k = Picture(1152, 768, (0.9, 0.89, 0.85), 21)
+    r, red, blue, green, yellow, brown, black, skin = k.random, (0.8, 0.13, 0.1), (0.13, 0.27, 0.72), (0.18, 0.5, 0.18), (0.95, 0.75, 0.12), (0.42, 0.24, 0.1), (0.08, 0.08, 0.1), (0.93, 0.7, 0.55)
+    for i in range(6):
+        x, y = i % 3 * 0.5, i // 3 * 0.5
+        k.cover(((k.x >= x) & (k.x < x + 0.5) & (k.y >= y) & (k.y < y + 0.5)).astype(float), ((0.93, 0.92, 0.88), (0.95, 0.91, 0.78), (0.86, 0.91, 0.94), (0.94, 0.94, 0.93), (0.93, 0.9, 0.86), (0.89, 0.93, 0.87))[i])
+
+    def person(x, y, s, dress, hair, arms=((-0.5, 0.35), (0.5, 0.35))):
+        k.scribble([(x - 0.3 * s, y + 1.25 * s), (x + 0.3 * s, y + 1.25 * s), (x + 0.12 * s, y + 0.42 * s), (x - 0.12 * s, y + 0.42 * s)], dress)
+        for side in (-1, 1):
+            k.line([(x + side * 0.12 * s, y + 1.25 * s), (x + side * 0.14 * s, y + 1.65 * s), (x + side * 0.24 * s, y + 1.65 * s)], 0.008, black, 0.2)
+        for (ax, ay), side in zip(arms, (-1, 1)):
+            k.line([(x + side * 0.12 * s, y + 0.5 * s), (x + side * 0.42 * s, y + 0.62 * s if ay < 0.3 else y + 0.75 * s), (x + ax * s, y + ay * s)], 0.009, skin, 0.15)
+        k.disc(x, y + 0.12 * s, 0.24 * s, skin)
+        k.ring(x, y + 0.12 * s, 0.24 * s, 0.006, brown, 0.2)
+        for j in range(9):
+            t = math.pi * (1 + j / 8)
+            k.line([(x + 0.23 * s * math.cos(t), y + 0.12 * s + 0.23 * s * math.sin(t)), (x + 0.33 * s * math.cos(t), y + 0.13 * s + 0.31 * s * math.sin(t) + r.uniform(0, 0.03))], 0.011, hair, 0.2)
+        for side in (-1, 1):
+            k.disc(x + side * 0.08 * s, y + 0.08 * s, 0.022 * s + 0.002, black)
+        k.line(arc(x, y + 0.14 * s, 0.1 * s, 0.09 * s, 20, 160), 0.006, red, 0.1)
+
+    def sun(x, y, s):
+        k.disc(x, y, s, yellow)
+        for j in range(9):
+            t = j * math.pi / 4.5
+            k.line([(x + s * 1.25 * math.cos(t), y + s * 1.25 * math.sin(t)), (x + s * 1.8 * math.cos(t), y + s * 1.8 * math.sin(t))], 0.007, yellow, 0.2)
+
+    def grass(x, y):
+        for j in range(44):
+            k.line([(x + 0.01 + j * 0.011, y), (x + 0.012 + j * 0.011, y - r.uniform(0.012, 0.03))], 0.006, green, 0.2)
+
+    # 1: her with two telephones, in front of a long black car.
+    person(0.2, 0.13, 0.19, black, brown, ((-0.3, 0.12), (0.3, 0.12)))
+    for side in (-1, 1):
+        k.shape([(0.2 + side * 0.052, 0.12), (0.2 + side * 0.075, 0.12), (0.2 + side * 0.075, 0.175), (0.2 + side * 0.052, 0.175)], blue if side < 0 else red)
+    k.line([(0.17, 0.146), (0.23, 0.146)], 0.014, black)
+    k.scribble([(0.3, 0.42), (0.3, 0.36), (0.35, 0.35), (0.37, 0.31), (0.44, 0.31), (0.46, 0.36), (0.49, 0.37), (0.49, 0.42)], black, 0.01)
+    k.disc(0.34, 0.425, 0.02, black), k.disc(0.45, 0.425, 0.02, black)
+    grass(0.0, 0.48)
+    # 2: a house with smoke.
+    k.scribble([(0.62, 0.42), (0.88, 0.42), (0.88, 0.24), (0.62, 0.24)], red)
+    k.scribble([(0.59, 0.24), (0.91, 0.24), (0.75, 0.1)], brown)
+    k.scribble([(0.72, 0.42), (0.78, 0.42), (0.78, 0.31), (0.72, 0.31)], blue, 0.009)
+    k.line([(0.83, 0.17), (0.83, 0.1), (0.86, 0.1), (0.86, 0.2)], 0.008, black, 0.2)
+    k.line([(0.845 + 0.018 * math.sin(i * 0.8) + i * 0.004, 0.09 - i * 0.005) for i in range(14)], 0.008, (0.5, 0.5, 0.55), 0.2)
+    sun(0.56, 0.08, 0.026), grass(0.5, 0.45)
+    # 3: a boat and fish.
+    k.scribble([(1.1, 0.28), (1.4, 0.28), (1.34, 0.36), (1.16, 0.36)], brown)
+    k.line([(1.25, 0.28), (1.25, 0.07)], 0.01, brown, 0.1)
+    k.scribble([(1.265, 0.08), (1.265, 0.25), (1.39, 0.25)], red)
+    for j in range(4):
+        k.line([(1.02 + i * 0.012, 0.385 + j * 0.026 + 0.008 * math.sin(i * 0.9 + j)) for i in range(39)], 0.008, blue, 0.25)
+    for fx, fy in ((1.14, 0.43), (1.36, 0.44)):
+        k.shape([(fx - 0.03, fy), (fx, fy - 0.014), (fx + 0.03, fy), (fx + 0.045, fy - 0.013), (fx + 0.045, fy + 0.013), (fx + 0.03, fy), (fx, fy + 0.014)], yellow)
+    # 4: the family.
+    for px, s, dress, hair in ((0.1, 0.17, blue, black), (0.24, 0.16, red, yellow), (0.35, 0.11, green, brown), (0.43, 0.085, yellow, brown)):
+        person(px, 0.9 - 1.65 * s, s, dress, hair)
+    grass(0.0, 0.95), sun(0.44, 0.57, 0.025)
+    # 5: a rocket at night.
+    k.scribble([(0.53, 0.53), (0.97, 0.53), (0.97, 0.97), (0.53, 0.97)], (0.1, 0.12, 0.35), 0.011, 0.01, 0.2)
+    k.shape([(0.7, 0.86), (0.7, 0.68), (0.75, 0.58), (0.8, 0.68), (0.8, 0.86)], (0.88, 0.88, 0.9))
+    k.disc(0.75, 0.71, 0.022, blue)
+    for side in (-1, 1):
+        k.shape([(0.75 + side * 0.05, 0.78), (0.75 + side * 0.09, 0.87), (0.75 + side * 0.05, 0.86)], red)
+    k.shape([(0.72, 0.865), (0.75, 0.94), (0.78, 0.865)], yellow)
+    for _ in range(14):
+        k.disc(r.uniform(0.55, 0.95), r.uniform(0.55, 0.95), 0.006, yellow)
+    # 6: a cat.
+    k.scribble(arc(1.24, 0.82, 0.12, 0.09, 0, 350, 20), (0.95, 0.55, 0.15))
+    k.disc(1.14, 0.68, 0.065, (0.95, 0.55, 0.15))
+    for side in (-1, 1):
+        k.shape([(1.14 + side * 0.06, 0.66), (1.14 + side * 0.055, 0.59), (1.14 + side * 0.015, 0.625)], (0.95, 0.55, 0.15))
+        k.disc(1.14 + side * 0.024, 0.675, 0.008, black)
+        for dy in (-0.008, 0.008):
+            k.line([(1.14 + side * 0.02, 0.703), (1.14 + side * 0.085, 0.703 + dy)], 0.004, black)
+    k.line([(1.35, 0.8), (1.41, 0.74), (1.4, 0.66), (1.44, 0.62)], 0.02, (0.95, 0.55, 0.15), 0.15)
+    for lx in (1.16, 1.21, 1.29, 1.33):
+        k.line([(lx, 0.88), (lx, 0.95)], 0.014, (0.95, 0.55, 0.15), 0.15)
+    grass(1.0, 0.97)
+    k.p *= (0.95 + 0.08 * k.noise(6, 2))[..., None]
+    return k
+
+
+def way_out():
+    """The sign over a door that leads out: somebody who runs, and an arrow."""
+    k = Picture(512, 256, (0.02, 0.42, 0.16), 2)
+    white = (0.95, 1.0, 0.96)
+    k.shape([(1.18, 0.12), (1.52, 0.12), (1.52, 0.88), (1.18, 0.88)], white)
+    k.disc(1.12, 0.24, 0.075, (0.02, 0.42, 0.16)), k.disc(1.12, 0.24, 0.06, white)
+    man = [[(1.08, 0.36), (1.0, 0.56)], [(1.0, 0.56), (1.1, 0.68), (1.05, 0.88)], [(1.0, 0.56), (0.92, 0.72), (0.76, 0.74)], [(1.07, 0.38), (1.18, 0.5), (1.29, 0.46)], [(1.06, 0.37), (0.93, 0.38), (0.86, 0.5)]]
+    for stroke in man:
+        k.line(stroke, 0.13, (0.02, 0.42, 0.16))
+    for stroke in man:
+        k.line(stroke, 0.09, white)
+    k.line([(0.62, 0.5), (0.18, 0.5)], 0.1, white)
+    k.shape([(0.08, 0.5), (0.3, 0.27), (0.3, 0.73)], white)
+    return k
+
+
+def table_nine():
+    """The number of table nine, white on black enamel."""
+    k = Picture(256, 256, (0.9, 0.88, 0.8), 3)
+    k.disc(0.5, 0.5, 0.44, (0.05, 0.12, 0.09)), k.ring(0.5, 0.5, 0.4, 0.012, (0.8, 0.62, 0.3))
+    k.digits("9", 0.36, 0.24, 0.52, 0.075, (0.95, 0.93, 0.86), 0, 0)
+    return k
+
+
+def globe():
+    """Seas, and land that somebody made up."""
+    k = Picture(768, 384, (0.1, 0.27, 0.42), 14)
+    lat = np.abs(k.y - 0.5) * 2
+    land = k.noise(4, 21) * 0.6 + k.noise(9, 22) * 0.4 - 0.06 * lat
+    # Left and right edge meet at the back.
+    edge = np.clip(np.minimum(k.x, 2 - k.x) / 0.12, 0, 1)
+    land = land * edge + 0.4 * (1 - edge)
+    k.cover(np.clip((land - 0.52) * 60, 0, 1), (0.66, 0.6, 0.36)), k.cover(np.clip((land - 0.57) * 40, 0, 1), (0.42, 0.5, 0.24)), k.cover(np.clip((land - 0.63) * 40, 0, 1), (0.55, 0.4, 0.22))
+    k.cover(np.clip(1 - np.abs(land - 0.52) / 0.006, 0, 1) * 0.6, (0.2, 0.15, 0.1)), k.cover(np.clip((lat - 0.86 - 0.05 * k.noise(8, 5)) * 60, 0, 1), (0.88, 0.9, 0.9))
+    for i in range(12):
+        k.cover(np.clip(1 - np.abs(k.x - (i + 0.5) / 6) / 0.0018, 0, 1) * 0.35, (0.05, 0.08, 0.12))
+    for i in range(1, 6):
+        k.cover(np.clip(1 - np.abs(k.y - i / 6) / 0.0018, 0, 1) * 0.35, (0.05, 0.08, 0.12))
+    return k
+
+
+ALL = {"painted_globe": globe, "painted_rug": rug, "painted_star_tiles": star_tiles, "painted_coloured_glass": coloured_glass, "painted_blackboard": blackboard, "painted_menu_board": menu_board,
+       "painted_drawings": drawings, "painted_way_out": way_out, "painted_table_nine": table_nine}

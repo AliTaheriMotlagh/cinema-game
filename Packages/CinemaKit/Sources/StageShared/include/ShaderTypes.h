@@ -79,7 +79,7 @@ typedef struct {
     vector_float4 direction;    // xyz the way it points, w: LIGHT_KIND_*
     vector_float4 right;        // unit axis, w: half width
     vector_float4 up;           // unit axis, w: half height
-    vector_float4 beam;         // cosine of inner and outer angle, z: edge falloff power, w: grid tightness
+    vector_float4 beam;         // cosine of inner and outer angle, z: how much of a highlight it makes, w: grid tightness
     vector_float4 shadow;       // x: slice or -1, y: near, z: far, w: projection scale
     matrix_float4x4 shadowMatrix;
 } LightUniforms;
@@ -115,7 +115,7 @@ typedef struct {                // 28 bytes
 
 typedef struct {                // 36 bytes
     float px, py, pz;
-    unsigned int normal;
+    unsigned int normal;        // the spare bits say how little light gets there, 0 for open skin to 3 for the back of a mouth
     unsigned int tangent;
     float u, v;
     unsigned int joints;        // four 8-bit indices

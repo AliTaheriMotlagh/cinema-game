@@ -74,7 +74,11 @@ enum Days {
             if day.world.isRolling, day.game?.play != nil, steps % 6 == 0 {
                 let seen = day.world.intruders
                 for name in seen { strays[name, default: 0] += 0.2 }
-                if seen != crowd { crowd = seen; note("IN THE PICTURE: \(seen)") }
+                if seen != crowd {
+                    crowd = seen
+                    let eye = day.world.camera, places = seen.compactMap { name in day.world.floor[name].map { String(format: "%@ %.1f %.1f", name, $0.place.x, $0.place.y) } }
+                    note(String(format: "IN THE PICTURE: %@ of the camera at %.1f %.1f, %.0f° to the right of the back wall, %.0f mm", places.description, eye.position.x, eye.position.z, -eye.yaw * 180 / .pi, eye.focalLength))
+                }
             } else if !day.world.isRolling { crowd = [] }
             if day.world.time >= metered {
                 metered = day.world.time + 0.5
@@ -216,8 +220,8 @@ enum Days {
         }
     }
 
-    /// stageshot scenes FOLDER [--only reel1] [--pick 0]: the photographs on the board, taken on every set while it is at work. Without a pick there are
-    /// several to choose from.
+    /// stageshot scenes FOLDER [--only reel1] [--pick 0] [--from x,y,z --to x,y,z]: the photographs on the board, taken on every set while it is at work.
+    /// Without a pick there are several to choose from, and with a place of one's own there is that one.
     static func scenes(to folder: String) throws {
         let bench = try StageBench(quality: .master)
         try FileManager.default.createDirectory(atPath: folder, withIntermediateDirectories: true)
@@ -258,11 +262,16 @@ enum Days {
                 let sides: [Float] = [-1.8, 0, 1.8]
                 for side in sides { spots.append(SIMD3((hall.roomLow.x + hall.roomHigh.x) / 2 + side, 2.1, hall.roomHigh.z + 1.1)) }
             }
+            func place(_ name: String) -> SIMD3<Float>? {
+                let numbers = option(name)?.split(separator: ",").compactMap { Float($0) } ?? []
+                return numbers.count == 3 ? SIMD3(numbers[0], numbers[1], numbers[2]) : nil
+            }
+            if let own = place("from") { spots = [own] }
             for (i, spot) in spots.enumerated() where option("pick") == nil || option("pick") == "\(i)" {
                 var view = CameraState(focalLength: 24, aspect: .television)
                 view.position = spot
                 let middle: SIMD3<Float> = faces * 0.62 + film.position * 0.38
-                view.aim(at: SIMD3(middle.x, 1.35, middle.z))
+                view.aim(at: place("to") ?? SIMD3(middle.x, 1.35, middle.z))
                 view.focusDistance = Double(simd_distance(view.position, faces))
                 var frame = bench.frame(of: day, from: view)
                 frame.clearance = 0.4

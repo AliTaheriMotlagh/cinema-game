@@ -8,17 +8,20 @@ LARGE = {"metal_office_desk", "wooden_bookshelf_worn", "Sofa_01", "sofa_02", "Ar
          "namaqualand_cliff_01", "namaqualand_cliff_02", "mountainside", "namaqualand_boulder_03", "modular_fire_escape", "vintage_cabinet_01",
          "rollershutter_door", "GreenChair_01", "round_wooden_table_01", "vintage_grandfather_clock_01"}
 FOLIAGE = {"potted_plant_01", "potted_plant_02", "wild_rooibos_bush", "quiver_tree_01", "quiver_tree_02"}
+# Chairs without cushions.
+HARD = {"painted_wooden_chair_01", "plastic_monobloc_chair_01", "SchoolChair_01", "wheelchair_01"}
 
 
 def mark(id, label, x, z, facing, posture="stand", y=0.0):
     return {"id": id, "label": label, "position": [x, y, z], "facing": round(math.radians(facing), 4), "posture": posture}
 
 
-def practical(id, label, position, direction, size, lumens, kelvin, beam, window=False, shadow=True):
+def practical(id, label, position, direction, size, lumens, kelvin, beam, window=False, shadow=True, many=False):
+    """A lamp in the picture. `many` is one that stands for a lot of small flames or bulbs, and has no highlight of its own."""
     d = np.array(direction, float)
     d /= np.linalg.norm(d)
     return {"id": id, "label": label, "position": position, "direction": [round(float(v), 4) for v in d], "width": size[0], "height": size[1],
-            "lumens": lumens, "kelvin": kelvin, "beam": beam, "isWindow": window, "castsShadow": shadow}
+            "lumens": lumens, "kelvin": kelvin, "beam": beam, "isWindow": window, "castsShadow": shadow, **({"isMany": True} if many else {})}
 
 
 def plain(name, tint, roughness=0.7, metallic=0.0, **extra):

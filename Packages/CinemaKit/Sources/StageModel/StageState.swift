@@ -36,6 +36,9 @@ public struct Practical: Codable, Hashable, Identifiable, Sendable {
     public var beam: Double
     public var isWindow: Bool
     public var castsShadow: Bool
+    /// Whether it stands for many small flames or bulbs. Then it lights the place as they do together, and leaves no
+    /// highlight of its own in a pool, where nobody could see what makes it.
+    public var isMany: Bool?
 }
 
 public struct PracticalSetting: Codable, Hashable, Sendable {
@@ -277,4 +280,17 @@ public struct SetManifest: Codable, Sendable {
     }
 
     public func mark(_ id: String) -> Mark? { marks.first { $0.id == id } }
+
+    /// The lamps that still belong to the set when these things are gone. Whoever carries out the last thing that a lamp
+    /// shines in takes its light along. A window, and a street lamp that nobody sees, stay.
+    public func practicals(without struck: Set<String>) -> [Practical] {
+        guard !struck.isEmpty else { return practicals }
+        var gone: Set<String> = [], left: Set<String> = []
+        for instance in instances {
+            guard let lamp = materials[meshes[instance.mesh].material].practical else { continue }
+            if struck.contains(instance.item) { gone.insert(lamp) } else { left.insert(lamp) }
+        }
+        gone.subtract(left)
+        return gone.isEmpty ? practicals : practicals.filter { !gone.contains($0.id) }
+    }
 }

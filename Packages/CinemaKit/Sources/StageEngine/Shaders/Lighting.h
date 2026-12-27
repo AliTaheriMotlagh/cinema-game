@@ -327,6 +327,7 @@ inline LightResult evaluateLight(
         float3 shine = kPi * size * strandResponse(s, way, 0.5 * sqrt(size));
         r.specular = mix(r.specular, light.radiance.rgb * shine * shape * visible, s.hair);
     }
+    r.specular *= light.beam.z;
     return r;
 }
 

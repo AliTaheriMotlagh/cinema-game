@@ -70,6 +70,8 @@ public struct HallBuilder {
         let view = bringViewNearer()
         hallLow = simd_min(low - SIMD3(4.6, 0, 1.9), view.low - SIMD3(1.3, 0, 1.3))
         hallHigh = simd_max(high + SIMD3(4.6, 0, 9), view.high + SIMD3(1.3, 0, 1.3))
+        // A corridor is narrow, and the crew in front of it needs as much room as anywhere else.
+        (hallLow.x, hallHigh.x) = (min(hallLow.x, -7.8), max(hallHigh.x, 7.8))
         (hallLow.y, hallHigh.y) = (0, Self.roof)
         backsOfWalls()
         try shell()
@@ -237,7 +239,8 @@ public struct HallBuilder {
             }
             battens.append(Self.box(x, (from + h - 0.07) / 2, middle, 0.045, h - 0.07 - from, deep))
             guard braced, i % 2 == 1, i < count else { continue }
-            let height = h * 0.72, reach: Float = 0.95, long = (height * height + reach * reach).squareRoot(), root = sheet - deep
+            // Short enough for somebody to walk round its foot along the wall of the hall.
+            let height = h * 0.72, reach: Float = 0.8, long = (height * height + reach * reach).squareRoot(), root = sheet - deep
             battens.append(Self.box(x, height / 2, root - reach / 2, 0.045, long, 0.07, tilt: atan2(reach, height)))
             battens.append(Self.box(x, 0.02, root - reach / 2, 0.07, 0.04, reach))
         }

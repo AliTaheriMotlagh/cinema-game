@@ -453,6 +453,16 @@ public struct Landmarks: Hashable, Sendable {
         )
     }
 
+    /// The same person on a chair, with both hands on their knees. The feet are where the body has its middle. Measured on the company.
+    public init(sitting height: Float, at feet: SIMD3<Float>, facing: SIMD3<Float>) {
+        func up(_ share: Float, _ out: Float = 0) -> SIMD3<Float> { feet + SIMD3(0, height * share, 0) + facing * out }
+        let side = SIMD3(facing.z, 0, -facing.x) * height * 0.08
+        self.init(
+            headTop: up(0.846), eyes: up(0.767, 0.04), chin: up(0.706, 0.03), mouth: up(0.73, 0.05), nose: up(0.747, 0.07), chest: up(0.57), hips: up(0.35), feet: feet, facing: facing,
+            leftHand: up(0.37, 0.36) + side, rightHand: up(0.37, 0.36) - side
+        )
+    }
+
     init(
         headTop: SIMD3<Float>, eyes: SIMD3<Float>, chin: SIMD3<Float>, mouth: SIMD3<Float>, nose: SIMD3<Float>, chest: SIMD3<Float>, hips: SIMD3<Float>, feet: SIMD3<Float>, facing: SIMD3<Float>,
         leftHand: SIMD3<Float>, rightHand: SIMD3<Float>

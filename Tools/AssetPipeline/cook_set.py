@@ -2,7 +2,7 @@
 
     blender --background --factory-startup --disable-autoexec --python cook_set.py -- CACHE_DIR OUT_DIR SET...
 
-Layouts live in set_layouts.py. Positions are game coordinates: metres, Y up.
+Layouts live in set_layouts.py and places.py. Positions are game coordinates: metres, Y up.
 """
 import json
 import math
@@ -15,6 +15,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import places  # noqa: E402
 import set_layouts  # noqa: E402
 import stagekit as kit  # noqa: E402
 
@@ -78,9 +79,12 @@ class Library:
                 "normal": self.texture(f"{base}_nor.jpg", "normal", 1024), "surface": self.texture(f"{base}_arm.jpg", "data", 1024),
                 "tint": [1, 1, 1], "roughness": 1, "metallic": 1, **extra}
 
-    def prop(self, name, budget):
-        """Mesh parts of a prop: (material, positions, normals, tangents, signs, uvs, triangles)."""
-        key = (name, budget)
+    def prop(self, name, budget, piece=None):
+        """Mesh parts of a prop: (material, positions, normals, tangents, signs, uvs, triangles). `piece` takes one thing out
+        of a model that is a collection of them, and stands it where the collection had its middle. It is the whole name of the
+        thing, with or without the name of the model before it, or several names of parts that belong together."""
+        wanted = None if piece is None else {n for p in ([piece] if isinstance(piece, str) else piece) for n in (p, f"{name}_{p}")}
+        key = (name, budget, piece)
         if key in self.props:
             return self.props[key]
         folder = self.cache / "props" / name
@@ -90,7 +94,7 @@ class Library:
         for o in list(bpy.data.objects):
             bpy.data.objects.remove(o)
         bpy.ops.import_scene.gltf(filepath=str(folder / f"{name}.gltf"))
-        meshes = [o for o in bpy.data.objects if o.type == "MESH"]
+        meshes = [o for o in bpy.data.objects if o.type == "MESH" and (wanted is None or o.name in wanted)]
         total = sum(len(o.data.polygons) for o in meshes)
         parts = []
         for o in meshes:
@@ -113,6 +117,10 @@ class Library:
                 parts.append((self.gltf_material(folder, images, info, source, name), world, vertex, n, t, -sign, uv, chosen))
             o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh_clear()
         parts = [p for p in parts if p[0] is not None]
+        if piece and parts:
+            low, high = np.min([p[1].min(axis=0) for p in parts], axis=0), np.max([p[1].max(axis=0) for p in parts], axis=0)
+            foot = np.array([(low[0] + high[0]) / 2, low[1], (low[2] + high[2]) / 2], np.float32)
+            parts = [(p[0], p[1] - foot, *p[2:]) for p in parts]
         self.props[key] = parts
         return parts
 
@@ -146,7 +154,7 @@ class Library:
         relief = path(m.get("normalTexture"))
         if relief:
             out["normal"] = self.texture(relief, "normal", size)
-        if any(k in prop.lower() for k in ("chair_01", "sofa", "pillow", "lounge", "covered_car")):
+        if prop not in set_layouts.HARD and any(k in prop.lower() for k in ("chair_01", "sofa", "pillow", "lounge", "covered_car")):
             out["model"] = "fabric"
             out["metallic"] = 0
         return out
@@ -197,9 +205,9 @@ class Builder:
             self.world_triangles.append(world.astype(np.float32))
             self.world_material.append(np.full(len(world), material))
 
-    def place(self, prop, x, z, y=0.0, yaw=0.0, scale=1.0, item=None, budget=9000, casts=True, tilt=0.0, only=None, skirt=0.0, **changes):
+    def place(self, prop, x, z, y=0.0, yaw=0.0, scale=1.0, item=None, budget=9000, casts=True, tilt=0.0, only=None, skirt=0.0, piece=None, **changes):
         matrix = transform(x, y, z, yaw, tilt, scale)
-        for i, (m, world, vertex, n, t, sign, uv, triangles) in enumerate(self.library.prop(prop, budget)):
+        for i, (m, world, vertex, n, t, sign, uv, triangles) in enumerate(self.library.prop(prop, budget, piece)):
             if only and only not in m["name"]:
                 continue
             m = {**m, **changes}
@@ -209,7 +217,7 @@ class Builder:
                 corners, source, strips = kit.skirts(position, triangles, skirt)
                 position, triangles = np.concatenate([position, corners]), np.concatenate([triangles, strips])
                 n, t, sign, uv = (np.concatenate([v, v[source]]) for v in (n, t, sign, uv))
-            mesh, shape = self.add_mesh((prop, i, budget, index), index, position, n, t, sign, uv, triangles)
+            mesh, shape = self.add_mesh((prop, i, budget, piece, index), index, position, n, t, sign, uv, triangles)
             self.add_instance(mesh, shape, matrix, item or prop, casts, index, prop not in set_layouts.FOLIAGE)
 
     def quads(self, material, quads, item="set", tile=1.0, casts=True, smooth=None, baked=True):
@@ -352,10 +360,12 @@ class Builder:
         folder.mkdir(parents=True, exist_ok=True)
         (folder / f"{name}.bin").write_bytes(blob)
         layout = self.layout
+        # Which way the set looks, and on which day of the year, where the sun has to stand somewhere.
+        sky = {key: getattr(layout, key) for key in ("facing", "sun") if hasattr(layout, key)}
         kit.write_json(folder / f"{name}.json", {
             "id": name, "name": layout.name, "note": layout.note, "isExterior": layout.is_exterior, "low": layout.low, "high": layout.high,
             "reflectionCentre": layout.centre, "materials": self.materials, "meshes": self.meshes, "instances": self.instances,
-            "marks": layout.marks, "practicals": layout.practicals, "probes": probes, "mirror": layout.mirror, "vertexCount": self.vertex_count, "indexCount": self.index_count,
+            "marks": layout.marks, "practicals": layout.practicals, "probes": probes, "mirror": layout.mirror, "vertexCount": self.vertex_count, "indexCount": self.index_count, **sky,
         })
         triangles = sum(self.meshes[i["mesh"]]["indexCount"] // 3 for i in self.instances)
         print(f"COOKED {name}: {len(self.instances)} pieces, {triangles} triangles, {len(self.materials)} materials, {len(blob) // 1024} KB")
@@ -381,7 +391,7 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     library = Library(cache, out)
     for name in names:
-        layout = set_layouts.ALL[name]
+        layout = {**set_layouts.ALL, **places.ALL}[name]
         builder = Builder(library, layout)
         layout.build(builder, library)
         builder.write(out, name)

@@ -48,7 +48,7 @@ struct LightingBuilder {
         var plan = LightingPlan()
         addSunAndSky(to: &plan)
         for light in state.lights where light.isOn && light.dimmer > 0.001 { addLamp(light, to: &plan) }
-        for practical in manifest.practicals { addPractical(practical, to: &plan) }
+        for practical in manifest.practicals(without: state.struck) { addPractical(practical, to: &plan) }
         for piece in state.grip where piece.kind != .flag { addBoard(piece, to: &plan) }
         return plan
     }
@@ -140,7 +140,7 @@ struct LightingBuilder {
         let candela = isOmni ? lumens / (4 * .pi) : lumens / (2 * .pi * (1 - cos(half)))
         add(id: practical.id, position: practical.position, direction: practical.direction, size: SIMD2(practical.width, practical.height),
             candela: candela, colour: ColorScience.lampColor(kelvin: kelvin),
-            beam: SIMD4(Float(cos(half * 0.6)), Float(cos(half)), 1, 0), halfAngle: half, isOmni: isOmni,
+            beam: SIMD4(Float(cos(half * 0.6)), Float(cos(half)), practical.isMany == true ? 0 : 1, 0), halfAngle: half, isOmni: isOmni,
             castsShadow: practical.castsShadow, to: &plan)
     }
 

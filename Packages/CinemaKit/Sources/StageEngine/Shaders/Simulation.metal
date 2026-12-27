@@ -29,7 +29,7 @@ kernel void skinVertices(
     out.px = world.x;
     out.py = world.y;
     out.pz = world.z;
-    out.normal = packDirection(normal, 1.0);
+    out.normal = (packDirection(normal, 1.0) & 0x3fffffff) | (v.normal & 0xc0000000);  // the spare bits stay: see `shut` in Surface.metal
     out.tangent = packDirection(along, tangent.w);
     out.u = v.u;
     out.v = v.v;

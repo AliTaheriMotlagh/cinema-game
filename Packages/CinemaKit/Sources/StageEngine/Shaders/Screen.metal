@@ -217,11 +217,18 @@ fragment float4 compositeFragment(
             float3 n = decodeNormal(encoded.xy);
             float3 p = worldPosition(in.uv, depth, frame.inverseViewProjection);
             float3 r = reflect(normalize(p - frame.cameraPosition.xyz), n);
-            float3 fallback = (frame.flags & FRAME_HAS_REFLECTIONS)
-                ? room.sample(linearClamp, r, level(sqrt(encoded.z) * float(STAGE_REFLECTION_MIPS - 1))).rgb * frame.reflectionCentre.w
-                : float3(0.0);
-            color += (mirror.rgb - fallback) * direct.a * mirror.a;
-            color = max(color, 0.0);
+            float3 fallback = 0.0;
+            if (frame.flags & FRAME_HAS_REFLECTIONS) {
+                // The same view of the room that the surface was given, from where it stands.
+                float3 furthest = max((frame.reflectionMax.xyz - p) / r, (frame.reflectionMin.xyz - p) / r);
+                float travel = min(min(furthest.x, furthest.y), furthest.z);
+                float3 direction = p + r * max(travel, 0.01) - frame.reflectionCentre.xyz;
+                fallback = room.sample(linearClamp, direction, level(sqrt(encoded.z) * float(STAGE_REFLECTION_MIPS - 1))).rgb * frame.reflectionCentre.w;
+                fallback = mix(frame.hallLight.rgb, fallback, roomShare(frame, p));
+            }
+            // Never take away more than was there, or a shining floor turns black and red.
+            float3 taken = min(fallback * direct.a, ambient) * ao;
+            color += (mirror.rgb * direct.a - taken) * mirror.a;
         }
     }
     if (frame.haze.w > 0.0) {

@@ -147,19 +147,59 @@ public struct Ground: Sendable {
             return reach > 0.12 ? .init(at: other.at, radius: reach) : nil
         }
         if isClear(from: a, to: b, radius: radius), Self.misses(around, a, b) { return [b] }
-        // Squares of about fifteen centimetres are fine enough for a doorway and quick enough for a phone.
-        let stride = max(1, Int((0.15 / cell).rounded())), columns = (width + stride - 1) / stride, rows = (depth + stride - 1) / stride
-        func middle(_ i: Int) -> SIMD2<Float> {
-            let x = min((i % columns) * stride + stride / 2, width - 1), z = min((i / columns) * stride + stride / 2, depth - 1)
-            return centre(x, z)
+        let squares = Squares(self)
+        guard let first = squares.opening(a, radius: radius), let last = squares.opening(b, radius: radius) else { return nil }
+        let (cost, from) = squares.flood(from: first, to: last, radius: radius, round: around)
+        guard cost[last] < .infinity else { return nil }
+        var steps = [last]
+        while let back = steps.last, from[back] >= 0 { steps.append(Int(from[back])) }
+        var way = steps.reversed().map(squares.middle)
+        way.append(b)
+        return pulled(way, from: a, radius: radius, round: around)
+    }
+
+    /// How long the way on foot is from here to each of these places, about. Nil where no way leads.
+    public func walks(from start: SIMD2<Float>, to goals: [SIMD2<Float>], radius: Float = Ground.shoulder, round others: [Walker.Obstacle] = []) -> [Float?] {
+        let a = nearest(start, radius: radius), squares = Squares(self)
+        let around = others.compactMap { other -> Walker.Obstacle? in
+            let reach = min(other.radius + radius, simd_distance(other.at, a) - 0.02)
+            return reach > 0.12 ? .init(at: other.at, radius: reach) : nil
         }
+        guard let first = squares.opening(a, radius: radius) else { return goals.map { _ in nil } }
+        let cost = squares.flood(from: first, to: nil, radius: radius, round: around).cost
+        return goals.map { goal in
+            if isClear(from: a, to: goal, radius: radius), Self.misses(around, a, goal) { return simd_distance(a, goal) }
+            guard let last = squares.opening(goal, radius: radius), cost[last] < .infinity else { return nil }
+            return cost[last] + simd_distance(squares.middle(last), goal)
+        }
+    }
+
+    /// The same floor in larger squares: about fifteen centimetres are fine enough for a doorway and quick enough for a phone.
+    private struct Squares {
+        let ground: Ground
+        let stride: Int
+        let columns: Int
+        let rows: Int
+
+        init(_ ground: Ground) {
+            self.ground = ground
+            stride = max(1, Int((0.15 / ground.cell).rounded()))
+            (columns, rows) = ((ground.width + stride - 1) / stride, (ground.depth + stride - 1) / stride)
+        }
+
+        func middle(_ i: Int) -> SIMD2<Float> {
+            let x = min((i % columns) * stride + stride / 2, ground.width - 1), z = min((i / columns) * stride + stride / 2, ground.depth - 1)
+            return ground.centre(x, z)
+        }
+
         func square(_ p: SIMD2<Float>) -> Int {
-            let q = (p - origin) / (cell * Float(stride))
+            let q = (p - ground.origin) / (ground.cell * Float(stride))
             let x = min(max(Int(q.x), 0), columns - 1), z = min(max(Int(q.y), 0), rows - 1)
             return z * columns + x
         }
+
         /// The square itself may touch a wall although the person in it does not.
-        func opening(_ p: SIMD2<Float>) -> Int? {
+        func opening(_ p: SIMD2<Float>, radius: Float) -> Int? {
             let own = square(p)
             var best: Int?, least = Float.infinity
             for dz in -2 ... 2 {
@@ -167,42 +207,42 @@ public struct Ground: Sendable {
                     let x = own % columns + dx, z = own / columns + dz
                     guard x >= 0, z >= 0, x < columns, z < rows else { continue }
                     let i = z * columns + x, q = middle(i), d = simd_distance(q, p)
-                    if d < least, isFree(q, radius: radius * 0.92), isClear(from: p, to: q, radius: radius * 0.8) { (best, least) = (i, d) }
+                    if d < least, ground.isFree(q, radius: radius * 0.92), ground.isClear(from: p, to: q, radius: radius * 0.8) { (best, least) = (i, d) }
                 }
             }
             return best
         }
-        guard let first = opening(a), let last = opening(b) else { return nil }
-        var cost = [Float](repeating: .infinity, count: columns * rows), from = [Int32](repeating: -1, count: columns * rows)
-        var open = Heap()
-        cost[first] = 0
-        open.push(first, 0)
-        let target = middle(last)
-        while let i = open.pop() {
-            if i == last { break }
-            let x = i % columns, z = i / columns, here = cost[i]
-            for (dx, dz) in Self.neighbours {
-                let nx = x + dx, nz = z + dz
-                guard nx >= 0, nz >= 0, nx < columns, nz < rows else { continue }
-                let n = nz * columns + nx, q = middle(n), free = room(at: q)
-                guard free >= radius * 0.92, !around.contains(where: { simd_distance_squared($0.at, q) < $0.radius * $0.radius }) else { continue }
-                let length: Float = (dx != 0 && dz != 0 ? 1.4142 : 1) * cell * Float(stride)
-                // People do not brush along furniture when there is room to walk.
-                let brush: Float = 1 + 0.8 * max(0, 1 - (free - radius) / 0.25)
-                let total = here + length * brush
-                if total < cost[n] {
-                    cost[n] = total
-                    from[n] = Int32(i)
-                    open.push(n, total + simd_distance(q, target))
+
+        /// What it costs to walk from one square to the others, and from which one somebody comes to each. With a goal it
+        /// looks in its direction first and stops there.
+        func flood(from first: Int, to last: Int?, radius: Float, round around: [Walker.Obstacle]) -> (cost: [Float], from: [Int32]) {
+            var cost = [Float](repeating: .infinity, count: columns * rows), from = [Int32](repeating: -1, count: columns * rows)
+            var open = Heap()
+            cost[first] = 0
+            open.push(first, 0)
+            let target = last.map(middle)
+            while let i = open.pop() {
+                if i == last { break }
+                let x = i % columns, z = i / columns, here = cost[i]
+                for (dx, dz) in Ground.neighbours {
+                    let nx = x + dx, nz = z + dz
+                    guard nx >= 0, nz >= 0, nx < columns, nz < rows else { continue }
+                    let n = nz * columns + nx, q = middle(n), free = ground.room(at: q)
+                    // Somebody who stands next to the goal does not close it.
+                    guard free >= radius * 0.92, n == last || !around.contains(where: { simd_distance_squared($0.at, q) < $0.radius * $0.radius }) else { continue }
+                    let length: Float = (dx != 0 && dz != 0 ? 1.4142 : 1) * ground.cell * Float(stride)
+                    // People do not brush along furniture when there is room to walk.
+                    let brush: Float = 1 + 0.8 * max(0, 1 - (free - radius) / 0.25)
+                    let total = here + length * brush
+                    if total < cost[n] {
+                        cost[n] = total
+                        from[n] = Int32(i)
+                        open.push(n, total + (target.map { simd_distance(q, $0) } ?? 0))
+                    }
                 }
             }
+            return (cost, from)
         }
-        guard cost[last] < .infinity else { return nil }
-        var squares = [last]
-        while let back = squares.last, from[back] >= 0 { squares.append(Int(from[back])) }
-        var way = squares.reversed().map(middle)
-        way.append(b)
-        return pulled(way, from: a, radius: radius, round: around)
     }
 
     /// A straight line that passes everybody at their distance.

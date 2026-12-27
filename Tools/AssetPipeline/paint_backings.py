@@ -1,9 +1,10 @@
 """Build the views beyond the sets as models, and photograph each one by day and by night. Run inside Blender's Python:
 
-    python3 paint_backings.py OUT_DIR [street] [cinema] [skyline]
+    python3 paint_backings.py OUT_DIR [street] [cinema] [skyline] [shops]
 
 A film studio hangs a painted or photographed backing behind a window. These are the game's: a row of town houses across
-the street, a small picture house at the end of the alley, and the city at night. Everything on them is modelled here, so
+the street, a small picture house at the end of the alley, the city at night, and a row of shops as one sees them from a café.
+Everything on them is modelled here, so
 they carry nobody else's licence.
 
 The day picture holds how much light every point gives back under an even sky (1 is white). The night picture holds what
@@ -20,6 +21,20 @@ import numpy as np
 FONT = next((p for p in ("/System/Library/Fonts/Supplemental/Futura.ttc", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") if pathlib.Path(p).exists()), None)
 
 
+def fastest():
+    """The graphics chip of a Mac does in seconds what its processor does in minutes."""
+    try:
+        settings = bpy.context.preferences.addons["cycles"].preferences
+        settings.compute_device_type = "METAL"
+        settings.get_devices()
+        chips = [d for d in settings.devices if d.type == "METAL"]
+        for device in settings.devices:
+            device.use = device.type == "METAL"
+        return "GPU" if chips else "CPU"
+    except (KeyError, TypeError):
+        return "CPU"
+
+
 class Kit:
     """Boxes and sheets, gathered by material and turned into one mesh each."""
 
@@ -30,7 +45,7 @@ class Kit:
 
     # Materials ----------------------------------------------------------------------------------------------------
 
-    def material(self, name, colour=(0.5, 0.5, 0.5), rough=0.8, bricks=None, stains=0.35, wave=0.0, glow=0.0, metal=0.0, spots=0.0):
+    def material(self, name, colour=(0.5, 0.5, 0.5), rough=0.8, bricks=None, stains=0.35, wave=0.0, glow=0.0, metal=0.0, spots=0.0, relief=0.6):
         """Weathered paint, plaster, brick or metal. `glow` switches on at night."""
         if name in self.materials:
             return name
@@ -102,7 +117,7 @@ class Kit:
             surface = mixed(surface, tuple(c * 0.4 for c in colour), between(streak.outputs["Fac"], 0.58, 1.0 + (1 - stains)))
         links.new(surface, shader.inputs["Base Color"])
         bump = nodes.new("ShaderNodeBump")
-        bump.inputs["Strength"].default_value, bump.inputs["Distance"].default_value = 0.6, 0.012
+        bump.inputs["Strength"].default_value, bump.inputs["Distance"].default_value = relief, 0.012
         bump.invert = bool(bricks)
         links.new(height, bump.inputs["Height"]), links.new(bump.outputs[0], shader.inputs["Normal"])
         return name
@@ -268,10 +283,12 @@ class Kit:
             o = bpy.data.objects.new(name, mesh)
             bpy.context.collection.objects.link(o)
 
-    def photograph(self, out, name, x0, x1, z0, z1, width=2048, night_sky=(0.004, 0.006, 0.013), samples=64, clear=False):
+    def photograph(self, out, name, x0, x1, z0, z1, width=2048, night_sky=(0.004, 0.006, 0.013), samples=64, clear=False, eye=None):
+        """`eye` is how far in front of the picture somebody stands, and how high their eyes are. Without it nothing gets
+        smaller with distance, which is right for a view from an upper floor and wrong for a street one could step out into."""
         scene = bpy.context.scene
         scene.render.engine = "CYCLES"
-        scene.cycles.device, scene.cycles.samples, scene.cycles.use_denoising = "CPU", samples, True
+        scene.cycles.device, scene.cycles.samples, scene.cycles.use_denoising = fastest(), samples, True
         scene.cycles.max_bounces, scene.cycles.transparent_max_bounces = 4, 12
         scene.view_settings.view_transform = "Standard"
         scene.render.resolution_x, scene.render.resolution_y = width, round(width * (z1 - z0) / (x1 - x0))
@@ -280,6 +297,10 @@ class Kit:
         camera = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
         camera.data.type, camera.data.ortho_scale, camera.data.clip_end = "ORTHO", x1 - x0, 200
         camera.location, camera.rotation_euler = ((x0 + x1) / 2, -60, (z0 + z1) / 2), (math.pi / 2, 0, 0)
+        if eye:
+            camera.data.type, camera.data.lens = "PERSP", camera.data.sensor_width * eye[0] / (x1 - x0)
+            camera.data.shift_y = ((z0 + z1) / 2 - eye[1]) / (x1 - x0)
+            camera.location = ((x0 + x1) / 2, -eye[0], eye[1])
         bpy.context.collection.objects.link(camera)
         scene.camera = camera
         scene.world = scene.world or bpy.data.worlds.new("sky")
@@ -523,8 +544,130 @@ def skyline(out):
     k.photograph(out, "skyline", -13, 13, -3, 10, night_sky=(0.01, 0.0085, 0.009))
 
 
+def shops(out):
+    """The other side of a small street in the evening, seen from a table at a café window."""
+    k = Kit(37)
+    r = k.random
+    k.common()
+    k.material("stone", (0.5, 0.47, 0.41)), k.material("cream paint", (0.66, 0.6, 0.47), 0.5, stains=0.2), k.material("shop green", (0.045, 0.12, 0.085), 0.35, stains=0.1)
+    k.material("shop red", (0.3, 0.045, 0.035), 0.35, stains=0.1), k.material("shop blue", (0.05, 0.09, 0.17), 0.35, stains=0.1), k.material("slate", (0.13, 0.14, 0.16), 0.6), k.material("clay", (0.45, 0.2, 0.12), stains=0.1)
+    k.material("pavement", (0.27, 0.26, 0.25), 0.35), k.material("road", (0.055, 0.055, 0.06), 0.24, stains=0, relief=0.05), k.material("kerb", (0.34, 0.33, 0.31), 0.5)
+    k.material("shop light", (1, 0.62, 0.3), glow=0.75), k.material("cool light", (0.72, 0.9, 1), glow=0.6), k.material("letters", (1, 0.8, 0.52), glow=2.6), k.material("green cross", (0.05, 1, 0.3), glow=3.4)
+    k.material("lamp glass", (1, 0.72, 0.42), glow=6), k.material("shelf", (0.2, 0.11, 0.06), stains=0), k.material("shutter", (0.3, 0.31, 0.32), 0.45, metal=0.5)
+    paints = [k.material(f"spine {i}", c, 0.7, stains=0) for i, c in enumerate(((0.42, 0.06, 0.05), (0.06, 0.13, 0.28), (0.55, 0.42, 0.18), (0.08, 0.2, 0.12), (0.6, 0.55, 0.45), (0.25, 0.1, 0.2)))]
+    blooms = [k.material(f"bloom {i}", c, 0.7, stains=0) for i, c in enumerate(((0.75, 0.1, 0.12), (0.85, 0.62, 0.1), (0.8, 0.45, 0.55), (0.75, 0.72, 0.68), (0.4, 0.16, 0.5)))]
+    k.material("stem", (0.07, 0.18, 0.05), stains=0)
+
+    # Behind every pane it is dark, unless somebody has left a lamp on.
+    k.box("dark room", -15, 15, -0.5, 14, 3.2, 3.3), k.box("dark room", -15, 15, 3.05, 3.3, 0.45, 3.2), k.box("dark room", -15, 15, 6.35, 6.6, 0.45, 3.2), k.box("dark room", -15, 15, 9.3, 9.5, 0.45, 3.2)
+
+    houses = [  # left, right, roof, wall, bricks, frames of the windows, how many windows a floor
+        (-12.5, -4.9, 9.4, ("red brick", (0.36, 0.14, 0.09)), (0.47, 0.2, 0.12), "cream paint", 4),
+        (-4.9, 2.0, 8.7, ("ochre plaster", (0.62, 0.45, 0.25)), None, "shop green", 3),
+        (2.0, 12.5, 9.8, ("grey plaster", (0.42, 0.42, 0.4)), None, "cream paint", 5),
+    ]
+    fronts = {0: [(-10.9, -6.3)], 1: [(-2.7, 1.4)], 2: [(2.6, 5.6), (6.6, 10.8)]}
+    doors = {0: [(-5.95, -5.15)], 1: [(-4.4, -3.5)], 2: []}
+    for n, (x0, x1, roof, (name, colour), bricks, frame, columns) in enumerate(houses):
+        k.material(name, colour, bricks=bricks)
+        holes, width = [], (x1 - x0) / columns
+        for z in (4.3, 7.2):
+            for c in range(columns):
+                middle = x0 + width * (c + 0.5)
+                hole = (middle - 0.5, middle + 0.5, z, z + 1.75)
+                holes.append(hole)
+                k.window(*hole, frame, "stone", r.choice([0.3, 0.5, 0.8]) if r.random() < 0.5 else None, bars=(2, 3), shutters="shop green" if n == 0 else None)
+        for a, b in doors[n]:
+            holes.append((a, b, 0.32, 2.75))
+            k.box("shop blue" if n else "shop red", a + 0.05, b - 0.05, 0.32, 2.3, 0.22, 0.28)
+            k.sheet("shop light", [(a + 0.08, 0.3, 2.36), (b - 0.08, 0.3, 2.36), (b - 0.08, 0.3, 2.7), (a + 0.08, 0.3, 2.7)])
+            for x, z in ((a + 0.14, 0.45), ((a + b) / 2 + 0.03, 0.45), (a + 0.14, 1.35), ((a + b) / 2 + 0.03, 1.35)):
+                k.box("silhouette", x, x + (b - a) / 2 - 0.2, z, z + 0.75, 0.2, 0.22)
+            for step in range(2):
+                k.box("stone", a - 0.25, b + 0.25, 0.0, 0.16 * (2 - step), -0.75 + step * 0.32, 0.3)
+            k.ball("lamp glass", b + 0.28, -0.16, 2.35, 0.085)
+            o = k.lamp(b + 0.28, -0.3, 2.3, 26, (1, 0.66, 0.36), 0.12)
+            o.rotation_euler = (math.radians(20), 0, 0)
+        for a, b in fronts[n]:
+            holes.append((a, b, 0.5, 2.85))
+        k.wall(name, x0, x1, 0, roof, holes)
+        k.box("stone", x0, x1, 3.62, 3.8, -0.16, 0.2), k.box("stone", x0, x1, roof - 0.15, roof + 0.1, -0.3, 0.4)
+        k.box("iron", x1 - 0.14, x1 - 0.03, 0, roof, -0.13, -0.02)
+
+    def front(a, b, paint, light, sign, tint):
+        """A shop: a stall riser, panes between slim posts, a board with its name, and a lit room."""
+        k.box(paint, a - 0.15, b + 0.15, 0, 0.5, -0.1, 0.1), k.box(paint, a - 0.15, b + 0.15, 2.85, 3.45, -0.16, 0.1)
+        for x in (a - 0.15, b):
+            k.box(paint, x, x + 0.15, 0, 3.45, -0.14, 0.1)
+        for i in range(1, 4):
+            x = a + (b - a) * i / 4
+            k.box(paint, x - 0.025, x + 0.025, 0.5, 2.85, 0.0, 0.08)
+        k.sheet("pane", [(a, 0.05, 0.5), (b, 0.05, 0.5), (b, 0.05, 2.85), (a, 0.05, 2.85)])
+        k.sheet(light, [(a - 0.4, 2.2, 0.3), (b + 0.4, 2.2, 0.3), (b + 0.4, 2.2, 3.0), (a - 0.4, 2.2, 3.0)])
+        for x in (a - 0.45, b + 0.4):
+            k.box("shelf", x, x + 0.05, 0.3, 3.05, 0.1, 2.2)
+        k.sheet("shelf", [(a - 0.4, 0.1, 0.5), (b + 0.4, 0.1, 0.5), (b + 0.4, 2.2, 0.5), (a - 0.4, 2.2, 0.5)])
+        if sign:
+            k.text("letters", sign, (a + b) / 2, 3.15, 0.36, -0.19)
+        o = k.lamp((a + b) / 2, -0.35, 2.75, 60, tint, 1.2)
+        o.rotation_euler = (math.radians(-28), 0, 0)
+
+    # Books, flowers, a shutter that is down, and a chemist.
+    front(-10.9, -6.3, "shop green", "shop light", "BOOKS", (1, 0.66, 0.36))
+    for row, z in enumerate((0.95, 1.45, 1.95)):
+        k.box("shelf", -10.8, -6.4, z - 0.03, z, 1.5, 1.8)
+        x = -10.7
+        while x < -6.5:
+            w, h = r.uniform(0.03, 0.075), r.uniform(0.24, 0.4)
+            if r.random() < 0.9:
+                k.box(r.choice(paints), x, x + w, z, z + h, 1.52, 1.72)
+            x += w + 0.004
+    for i in range(12):
+        x = -10.6 + i * 0.36
+        k.box(r.choice(paints), x, x + 0.24, 0.5, 0.5 + r.uniform(0.28, 0.42), 0.3 + r.uniform(0, 0.2), 0.36 + 0.2)
+    front(-2.7, 1.4, "shop red", "shop light", "FLOWERS", (1, 0.7, 0.4))
+    stripe = [k.material("awning red", (0.5, 0.08, 0.06), stains=0.1), k.material("awning white", (0.75, 0.72, 0.64), stains=0.1)]
+    for s in range(15):
+        a = -2.85 + s * 0.295
+        k.sheet(stripe[s % 2], [(a, -1.35, 2.42), (a + 0.295, -1.35, 2.42), (a + 0.295, -0.18, 2.88), (a, -0.18, 2.88)]), k.sheet(stripe[s % 2], [(a, -1.35, 2.2), (a + 0.295, -1.35, 2.2), (a + 0.295, -1.35, 2.42), (a, -1.35, 2.42)])
+    for row, (y, z) in enumerate(((-0.35, 0.72), (-0.8, 0.38), (-1.2, 0.0))):
+        k.box("shelf", -2.6, 1.3, z - 0.04, z, y - 0.16, y + 0.2)
+        for i in range(8):
+            x = -2.35 + i * 0.49 + r.uniform(-0.05, 0.05)
+            k.box(r.choice(("clay", "slate", "shutter")), x - 0.1, x + 0.1, z, z + 0.24, y - 0.1, y + 0.1)
+            bloom = r.choice(blooms)
+            for _ in range(26):
+                dx, dy, dz = r.gauss(0, 0.1), r.gauss(0, 0.07), r.uniform(0.32, 0.62)
+                k.box("stem", x + dx * 0.5 - 0.004, x + dx * 0.5 + 0.004, z + 0.2, z + dz, y + dy - 0.004, y + dy + 0.004), k.ball(bloom, x + dx, y + dy, z + dz, r.uniform(0.022, 0.04))
+    k.box("shop blue", 2.45, 5.75, 2.85, 3.45, -0.16, 0.1)
+    k.box("iron", 2.55, 5.65, 0, 2.85, 0.05, 0.1)
+    for i in range(27):
+        k.box("shutter", 2.6, 5.6, 0.0 + i * 0.106, 0.0 + i * 0.106 + 0.085, -0.03 + 0.012 * (i % 2), 0.05)
+    front(6.6, 10.8, "cream paint", "cool light", None, (0.8, 0.93, 1))
+    for z in (0.9, 1.35, 1.8):
+        k.box("cream paint", 6.7, 10.7, z - 0.03, z, 1.2, 1.5)
+        for i in range(30):
+            x = 6.8 + i * 0.13
+            k.box(r.choice(paints + ["cream paint"]), x, x + 0.08, z, z + r.uniform(0.1, 0.22), 1.25, 1.35)
+    for a, b, c, d in ((8.42, 8.59, 3.06, 3.23), (8.59, 8.76, 2.89, 3.4), (8.76, 8.93, 3.06, 3.23)):
+        k.box("green cross", a, b, c, d, -0.24, -0.18)
+    # The street itself, wet, and what stands on it.
+    k.box("pavement", -14, 14, -0.12, 0.0, -2.3, 0.2), k.box("kerb", -14, 14, -0.16, 0.005, -2.45, -2.3), k.box("road", -14, 14, -0.3, -0.13, -9.4, -2.3)
+    k.box("kerb", -14, 14, -0.16, 0.005, -9.5, -9.35), k.box("pavement", -14, 14, -0.12, 0.0, -14, -9.5)
+    for x in (-4.0, 6.05):
+        k.box("iron", x - 0.045, x + 0.045, 0, 3.7, -2.05, -1.96), k.box("iron", x - 0.1, x + 0.1, 0, 0.5, -2.1, -1.9), k.box("iron", x - 0.17, x + 0.17, 3.68, 3.74, -2.17, -1.83)
+        k.ball("lamp glass", x, -2.0, 3.92, 0.17)
+        o = k.lamp(x, -2.0, 3.66, 240, (1, 0.62, 0.3), 0.3)
+        o.rotation_euler = (0, 0, 0)
+    k.tree(-11.4, 0, 5.4, 1.5, y=-1.7), k.tree(10.9, 0, 5.0, 1.4, y=-1.7)
+    for x in (2.1, 2.9):
+        k.box("iron", x - 0.03, x + 0.03, 0, 0.8, -2.0, -1.94)
+    k.finish()
+    k.photograph(out, "shops", -11, 11, -3.5, 7.5, night_sky=(0.006, 0.008, 0.017), samples=96, eye=(10.5, 1.5))
+
+
 if __name__ == "__main__":
     folder = pathlib.Path(sys.argv[1])
     folder.mkdir(parents=True, exist_ok=True)
-    for job in sys.argv[2:] or ("street", "cinema", "skyline"):
-        {"street": street, "cinema": cinema, "skyline": skyline}[job](folder)
+    for job in sys.argv[2:] or ("street", "cinema", "skyline", "shops"):
+        {"street": street, "cinema": cinema, "skyline": skyline, "shops": shops}[job](folder)

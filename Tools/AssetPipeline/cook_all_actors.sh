@@ -13,3 +13,4 @@ printf '%s\n' "Male_Adult_05 frank" "Female_Adult_04 nora" "Delivery_Male_01 vik
     xargs -P 2 -L 1 sh -c '"$0" --background --factory-startup --disable-autoexec --python "$1/cook_actor.py" -- "$2/actors/$4" "$4" "$5" "$3" 1024 2>&1 | grep -E "COOKED|Error|error:|Traceback" ' \
     "$blender" "$here" "$1" "$2"
 python3 "$here/cook_hair.py" "$1" "$2"
+"$blender" --background --factory-startup --disable-autoexec --python "$here/cook_mouths.py" -- "$2"
