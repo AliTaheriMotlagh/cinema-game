@@ -20,7 +20,7 @@ one thing at a time: package tests, or one simulator, or one build.
 ## What works
 
 **On set** (`App/Floor`, `StudioCore/Floor`) is a studio to walk about in with a body of one's own, on glass, with keys, a mouse or
-a controller. Five jobs can be done there in eight scenes: acting, boom, camera, slate and directing. Each has its steps,
+a controller. Seven jobs can be done there in eight scenes: acting, boom, camera, slate, key light, fetching and directing. Each has its steps,
 somebody who shows it, a verdict by the crew, dailies on the monitor, and a way into the film builder.
 
 Seven kinds of lesson, 113 lessons for 31 jobs, the director's road with five shooting days, a working day for each of the
@@ -76,9 +76,9 @@ the renderer lowers its resolution when they are not, but nobody has measured on
 
 ## What is left, in order
 
-0. More jobs on the walkable set. `FloorTask.all` already names five that have no game yet: the lamp (`set.lamp`), continuity
-   (`set.match`), calling the roll (`set.call`), last looks (`set.looks`) and the runner (`set.run`). After them: decisions on the set
-   that change the crew, the film and its ending, and a bench where one scene can be shot in two ways and compared.
+0. More jobs on the walkable set. `FloorTask.all` names three that have no game yet: continuity (`set.match`), calling the roll
+   (`set.call`) and last looks (`set.looks`). After them: decisions on the set that change the crew, the film and its ending,
+   and a bench where one scene can be shot in two ways and compared.
 1. Finish the table above:
    `play-vision` and the tours `tour-fa-pad tour-fa-tv tour-fa-vision
    tour-own-tv tour-own-vision` in the `Workshop` workflow, or the same on a Mac of your own. Look at every picture,
