@@ -90,6 +90,16 @@ public struct Companion: Sendable {
         base = ground.height(at: shoulder + back * reach) + 0.22
     }
 
+    /// How much somebody at `place` stands between the eye and the body it follows: 0 not at all, 1 right in the middle. Whoever
+    /// stands beside that body, before it or behind the eye is in nobody's way.
+    public static func hidden(by place: SIMD2<Float>, from eye: SIMD2<Float>, to body: SIMD2<Float>) -> Float {
+        let line = body - eye, far = simd_length(line)
+        guard far > 0.7 else { return 0 }
+        let way = line / far, off = place - eye, along = simd_dot(off, way), beside = abs(off.x * way.y - off.y * way.x)
+        guard along > 0 else { return 0 }
+        return (1 - simd_smoothstep(0.4, 0.62, beside)) * (1 - simd_smoothstep(far - 0.75, far - 0.5, along))
+    }
+
     private var top: Float = 10
     private var base: Float = 0.2
 

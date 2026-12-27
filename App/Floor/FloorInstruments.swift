@@ -6,6 +6,8 @@ import Wording
 struct FloorInstruments: View {
     @Environment(\.room) private var room
     var host: FloorHost
+    /// Which of the two layouts these belong to: the one for a device that stands, or the one for a device that lies.
+    var stands: Bool
     var showsPicture = true
     var showsNeedles = true
 
@@ -14,7 +16,7 @@ struct FloorInstruments: View {
     var body: some View {
         let width = Self.width(in: room)
         VStack(alignment: .trailing, spacing: px(6)) {
-            if showsPicture, host.isFeedWanted { LivePicture(host: host).frame(width: width, height: width * 9 / 16) }
+            if showsPicture, host.isFeedWanted { LivePicture(host: host, stands: stands).frame(width: width, height: width * 9 / 16) }
             if showsNeedles, !host.needles.isEmpty {
                 VStack(spacing: px(7)) { ForEach(host.needles) { NeedleScale(host: host, needle: $0) } }.monitorPanel(9).frame(width: min(width, px(250)))
             }
@@ -25,10 +27,11 @@ struct FloorInstruments: View {
 /// The place where the renderer lays the little picture in, with the frame round it.
 private struct LivePicture: View {
     var host: FloorHost
+    var stands: Bool
 
     var body: some View {
         Color.clear
-            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { host.pane = $0 }
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { host.panes[stands] = $0 }
             .overlay { Rectangle().stroke(host.isRolling ? Theme.record : .white.opacity(0.55), lineWidth: px(1.5)) }
             .overlay(alignment: .topLeading) {
                 HStack(spacing: px(4)) {
@@ -37,7 +40,7 @@ private struct LivePicture: View {
                 }
                 .padding(.horizontal, px(5)).padding(.vertical, px(2)).background(.black.opacity(0.5), in: .rect(cornerRadius: px(3))).padding(px(5))
             }
-            .onDisappear { host.pane = .zero }
+            .onDisappear { host.panes[stands] = nil }
             .accessibilityElement().accessibilityLabel(say("What the film camera sees")).accessibilityIdentifier("livePicture")
     }
 }

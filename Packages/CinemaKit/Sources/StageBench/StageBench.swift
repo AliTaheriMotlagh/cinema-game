@@ -172,7 +172,7 @@ public final class StageBench {
         if let boom = world.boom { frame.microphone = .init(position: boom.tip, target: boom.target, end: boom.end) }
         frame.meters = world.meterRequests
         frame.viewer = eye
-        if let eye, let me = world.people[FloorWorld.player]?.eyes { frame.clearance = simd_distance(eye.position, me) + 0.1 }
+        if let eye, let me = world.people[FloorWorld.player]?.eyes { (frame.clearance, frame.followed) = (simd_distance(eye.position, me) + 0.1, FloorWorld.player) }
         frame.hidesGear = eye == nil
         frame.isCut = true
         frame.darkest = world.manifest.hall == nil ? 4 : 0.12

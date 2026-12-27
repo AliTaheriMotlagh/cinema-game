@@ -36,9 +36,10 @@ struct VoicesScreen: View {
         }
         .background(Theme.black)
         .onAppear {
-            VoiceSet.open(stage, game.content, cast: "ines", isWide: room.width > room.height * 1.15, isMirrored: game.language.isRightToLeft, room: room)
+            VoiceSet.open(stage, game.content, cast: "ines", isMirrored: game.language.isRightToLeft, room: room)
             game.sound.ambience(set: "office", isNight: true, gain: 0.25)
         }
+        .onChange(of: room) { VoiceSet.frame(stage, isMirrored: game.language.isRightToLeft, room: room) }
     }
 
     private func card(_ quiz: VoiceGame) -> some View {
@@ -74,23 +75,28 @@ extension VoiceGame {
 
 /// A face in the light of a dark office. It listens, or it speaks with whatever voice it is given.
 enum VoiceSet {
-    static func open(_ stage: Stage, _ content: StageContent, cast: String, isWide: Bool, isMirrored: Bool, room: CGSize, isFramed: Bool = false) {
+    static func open(_ stage: Stage, _ content: StageContent, cast: String, isMirrored: Bool, room: CGSize, isFramed: Bool = false) {
         guard let manifest = try? content.manifest("office"), let mark = manifest.marks.first(where: { $0.id == "desk" }) else { return }
         var state = StageState(set: "office", camera: AutoCrew.stock(for: .named("reel1")), actors: [ActorState(id: "a", cast: cast, position: mark.position, facing: mark.facing)], atmosphere: ScriptScene.named("reel1").atmosphere())
         state.camera.aspect = .wide
         state.camera.focalLength = 65
         stage.open(Setup(state: state, grade: Grade(look: "ember", lookStrength: 0.8)))
-        guard let person = stage.people["a"] else { return }
-        // The picture covers the whole screen, and the face stands where the words are not.
-        let aspect: Double = state.camera.aspect.rawValue, margin: Double = px(60) * 2, wide: Double = max(room.width + margin, (room.height + margin) * aspect), tall: Double = wide / aspect
-        let x: Double = isWide ? (isMirrored ? 0.25 : 0.75) : 0.5, y: Double = isWide ? 0.36 : 0.21
-        let across: Double = (x - 0.5) * room.width / wide, down: Double = (y - 0.5) * room.height / tall, eyes = SIMD2<Double>(0.5 + across, 0.5 + down)
-        Operator.frame(&stage.setup.state.camera, on: person, heads: (isWide ? 3.1 : 6) * tall / room.height, angle: isMirrored ? 14 : -14, eyes: eyes)
-        if isFramed { Operator.frame(&stage.setup.state.camera, on: person, heads: 2.7, angle: 16, eyes: SIMD2(0.5, 0.4)) }
+        frame(stage, isMirrored: isMirrored, room: room, isFramed: isFramed)
         AutoCrew.light(&stage.setup.state, people: stage.people, manifest: manifest, mood: .tense)
         stage.hidesGear = true
         stage.allowsCamera = false
         stage.monitor = Monitor()
+    }
+
+    /// The picture covers the whole screen, and the face stands where the words are not. After a turn that is somewhere else.
+    static func frame(_ stage: Stage, isMirrored: Bool, room: CGSize, isFramed: Bool = false) {
+        guard let person = stage.people["a"] else { return }
+        let isWide = room.width > room.height * 1.15, aspect: Double = stage.setup.state.camera.aspect.rawValue, margin: Double = px(60) * 2
+        let wide: Double = max(room.width + margin, (room.height + margin) * aspect), tall: Double = wide / aspect
+        let x: Double = isWide ? (isMirrored ? 0.25 : 0.75) : 0.5, y: Double = isWide ? 0.36 : 0.21
+        let across: Double = (x - 0.5) * room.width / wide, down: Double = (y - 0.5) * room.height / tall, eyes = SIMD2<Double>(0.5 + across, 0.5 + down)
+        Operator.frame(&stage.setup.state.camera, on: person, heads: (isWide ? 3.1 : 6) * tall / room.height, angle: isMirrored ? 14 : -14, eyes: eyes)
+        if isFramed { Operator.frame(&stage.setup.state.camera, on: person, heads: 2.7, angle: 16, eyes: SIMD2(0.5, 0.4)) }
         let side = -(wide - room.width) / 2, over = -(tall - room.height) / 2
         guard !isFramed else { return }
         stage.insets = EdgeInsets(top: over, leading: side, bottom: over, trailing: side)

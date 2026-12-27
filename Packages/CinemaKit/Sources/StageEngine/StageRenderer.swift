@@ -34,6 +34,21 @@ struct Drawable {
     static func missing(at distance: Float, whole: Float) -> Float { 1 - simd_smoothstep(whole * 0.45, whole, distance) }
 }
 
+/// The eye of somebody who walks about, and the body it walks behind, both on the floor.
+private struct Following {
+    var eye: SIMD2<Float>
+    var body: SIMD2<Float>
+
+    init?(_ frame: StageFrame) {
+        guard let eye = frame.viewer?.position, let places = frame.followed.flatMap({ frame.poses[$0]?.positions }), !places.isEmpty else { return nil }
+        let middle: SIMD3<Float> = places.reduce(.zero, +) / Float(places.count)
+        self.eye = SIMD2(eye.x, eye.z)
+        body = SIMD2(middle.x, middle.z)
+    }
+
+    func hidden(by place: SIMD3<Float>) -> Float { Companion.hidden(by: SIMD2(place.x, place.z), from: eye, to: body) }
+}
+
 /// Draws the set through a film camera: real lamps, bounce light, lens and shutter, then the lab.
 ///
 /// Not thread-safe. The app keeps one on the main actor; an export creates its own.
@@ -763,6 +778,7 @@ public final class StageRenderer {
     private func gatherMovers(_ frame: StageFrame, plan: LightingPlan) throws -> (solid: [Drawable], glass: [Drawable]) {
         var solid: [Drawable] = []
         var bodies: [String: ActorBody] = [:]
+        let follows = Following(frame)
         for actor in frame.bodies {
             guard let pose = frame.poses[actor.id] else { continue }
             let key = "\(actor.id)-\(actor.cast)"
@@ -780,8 +796,9 @@ public final class StageRenderer {
                 arena.upload(InstanceUniforms(model: matrix_identity_float4x4, previousModel: matrix_identity_float4x4, tint: SIMD4(tint, 1)))
             }
             let plain = instance(.one), dyed = instance(dye)
-            // Nobody wants the back of a head before their eyes.
+            // Nobody wants the back of a head before their eyes, or somebody between them and the body they walk about in.
             let near = frame.viewer.map { eye in pose.positions.reduce(Float.infinity) { min($0, simd_distance_squared($1, eye.position)) }.squareRoot() } ?? .infinity
+            let missing = max(Drawable.missing(at: near, whole: 0.75), actor.id == frame.followed ? 0 : follows?.hidden(by: (low + high) / 2) ?? 0)
             for (i, part) in body.asset.manifest.submeshes.enumerated() {
                 var material = body.asset.materials[i]
                 if part.model == "skin" {
@@ -793,7 +810,7 @@ public final class StageRenderer {
                 solid.append(Drawable(
                     vertices: body.buffers[body.current], previous: body.buffers[body.previous], indices: body.asset.indices,
                     indexOffset: part.indexStart * 4, indexCount: part.indexCount, material: material, instances: slice.buffer,
-                    instanceOffset: slice.offset, low: low, high: high, missing: Drawable.missing(at: near, whole: 0.75)
+                    instanceOffset: slice.offset, low: low, high: high, missing: missing
                 ))
             }
         }
@@ -809,7 +826,11 @@ public final class StageRenderer {
             gearTransforms = transforms
             // What somebody carries past the eye goes the same way as they do. Boards as large as a wall stay.
             if frame.isAtWork, let eye = frame.viewer?.position {
-                for i in first ..< list.count where simd_distance(list[i].low, list[i].high) < 1.7 { list[i].missing = Drawable.missing(at: simd_distance(eye, simd_clamp(eye, list[i].low, list[i].high)), whole: 0.62) }
+                let follows = Following(frame)
+                for i in first ..< list.count where simd_distance(list[i].low, list[i].high) < 1.7 {
+                    let near: Float = simd_distance(eye, simd_clamp(eye, list[i].low, list[i].high)), between: Float = follows?.hidden(by: (list[i].low + list[i].high) / 2) ?? 0
+                    list[i].missing = max(Drawable.missing(at: near, whole: 0.62), between)
+                }
             }
         }
         brightestFace = frame.viewer == nil ? .infinity : 2.6 / max(adaptation, 1e-6)

@@ -190,7 +190,10 @@ struct FloorMarks: View {
             taken.append(CGRect(x: (top.x + low.x) / 2 - half, y: top.y, width: half * 2, height: max(high, 1)))
         }
         var all: [(id: String, at: CGPoint, depth: Double)] = []
+        let eye = SIMD2(host.camera.position.x, host.camera.position.z)
         for person in world.floor.people where person.id != FloorWorld.player && person.id != day.talk {
+            // Whoever stands between the eye and the player has dissolved, and their name goes with them.
+            guard Companion.hidden(by: person.place, from: eye, to: world.place) < 0.5 else { continue }
             guard let head = world.people[person.id]?.headTop, let (at, depth) = place(head + SIMD3(0, 0.14, 0)), depth < 7 else { continue }
             all.append((person.id, at, depth))
         }

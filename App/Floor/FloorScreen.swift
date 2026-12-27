@@ -69,7 +69,7 @@ struct FloorScreen: View {
         VStack(spacing: px(8)) {
             top
             if room.isTall {
-                HStack(alignment: .top, spacing: px(8)) { sheet; Spacer(minLength: 0); FloorInstruments(host: host) }.padding(.horizontal, px(14))
+                HStack(alignment: .top, spacing: px(8)) { sheet; Spacer(minLength: 0); FloorInstruments(host: host, stands: true) }.padding(.horizontal, px(14))
             }
             Spacer(minLength: 0)
             if room.isTall {
@@ -89,8 +89,8 @@ struct FloorScreen: View {
         .padding(.vertical, px(12))
         if !room.isTall {
             sheet.padding(px(14)).padding(.top, px(48)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            FloorInstruments(host: host, showsNeedles: !hasNeedlesApart).padding(.horizontal, px(14)).padding(.top, px(64)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
-            if hasNeedlesApart { FloorInstruments(host: host, showsPicture: false).padding(.horizontal, px(14)).padding(.top, px(64)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).allowsHitTesting(false) }
+            FloorInstruments(host: host, stands: false, showsNeedles: !hasNeedlesApart).padding(.horizontal, px(14)).padding(.top, px(64)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+            if hasNeedlesApart { FloorInstruments(host: host, stands: false, showsPicture: false).padding(.horizontal, px(14)).padding(.top, px(64)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).allowsHitTesting(false) }
             heights.padding(.horizontal, px(14)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         }
     }

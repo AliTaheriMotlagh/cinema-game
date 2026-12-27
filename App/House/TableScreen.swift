@@ -19,7 +19,8 @@ struct TableScreen<Words: View, Desk: View>: View {
     @ViewBuilder var words: Words
     @ViewBuilder var desk: Desk
     @State private var whole = CGRect.zero
-    @State private var window = CGRect.zero
+    /// The gap for the picture, for a device that stands and for one that lies. While it turns, both are there for a moment.
+    @State private var gaps: [Bool: CGRect] = [:]
     @State private var board = LabelBoard()
     /// Few handles stand in the middle, many can be pushed sideways.
     @State private var strip = 0.0
@@ -41,12 +42,13 @@ struct TableScreen<Words: View, Desk: View>: View {
         }
         .onAppear { table.turnsByItself = !reduceMotion; place() }
         .onChange(of: stage.isReady) { place() }
+        .onChange(of: edges) { place() }
         .onDisappear { table.leave(stage) }
     }
 
     private var standing: some View {
         VStack(spacing: 0) {
-            finder.frame(height: room.height * 0.4)
+            finder(stands: true).frame(height: room.height * 0.4)
             handles.padding(.bottom, px(8))
             panel
         }
@@ -56,7 +58,7 @@ struct TableScreen<Words: View, Desk: View>: View {
         HStack(spacing: 0) {
             panel.frame(width: min(px(room.isSnug ? 330 : 410), room.width * 0.46))
             VStack(spacing: px(4)) {
-                finder.padding(.top, px(room.isShallow ? 6 : 26))
+                finder(stands: false).padding(.top, px(room.isShallow ? 6 : 26))
                 handles
             }
             .padding(.bottom, px(10))
@@ -79,16 +81,15 @@ struct TableScreen<Words: View, Desk: View>: View {
             .onGeometryChange(for: Double.self) { $0.size.width } action: { strip = $0 }.remoteRegion()
     }
 
-    private var finder: some View {
-        Color.clear.allowsHitTesting(false).frame(maxWidth: .infinity, maxHeight: .infinity).onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { window = $0; place() }
+    private func finder(stands: Bool) -> some View {
+        Color.clear.allowsHitTesting(false).frame(maxWidth: .infinity, maxHeight: .infinity).onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { gaps[stands] = $0 }
     }
 
+    /// What words and handles take from the glass on every side.
+    private var edges: EdgeInsets? { gaps[room.isTall].flatMap { whole.edges(around: $0) } }
+
     /// Tells the stage which part of the glass is free.
-    private func place() {
-        guard whole.width > 1, window.width > 1 else { return }
-        let new = EdgeInsets(top: window.minY - whole.minY, leading: window.minX - whole.minX, bottom: whole.maxY - window.maxY, trailing: whole.maxX - window.maxX)
-        if stage.insets != new { stage.insets = new }
-    }
+    private func place() { if let edges, stage.insets != edges { stage.insets = edges } }
 
     private func part(at point: CGPoint) -> String? {
         if showsNames, let id = board.part(at: point) { return id }

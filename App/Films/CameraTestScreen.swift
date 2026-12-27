@@ -95,7 +95,7 @@ struct CameraTestScreen: View {
         Color.clear.frame(height: pictureHeight)
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { window = $0; frame() }
             .overlay { if showsStills { stills } }
-            .overlay(alignment: .bottomLeading) { if !showsStills { tag(hand).padding(px(8)) } }
+            .overlay { if !showsStills { Color.clear.aspectRatio(stage.setup.camera.aspect.rawValue, contentMode: .fit).overlay(alignment: .bottomLeading) { tag(hand).padding(px(8)) } } }
     }
 
     /// Two still pictures, side by side or one above the other, whichever makes them larger.
@@ -266,8 +266,7 @@ struct CameraTestScreen: View {
     }
 
     private func frame() {
-        guard whole.width > 0, window.width > 0 else { return }
-        stage.insets = EdgeInsets(top: window.minY - whole.minY, leading: window.minX - whole.minX, bottom: whole.maxY - window.maxY, trailing: whole.maxX - window.maxX)
+        if let edges = whole.edges(around: window) { stage.insets = edges }
     }
 
     private func setup(_ package: CameraPackage) -> Setup? {

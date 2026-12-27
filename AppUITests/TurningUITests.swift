@@ -29,6 +29,35 @@ final class TurningUITests: XCTestCase {
     func testTurningAtTheVoices() { turn("voice", waitingFor: "back", ["-openVoice", "ear"]) }
     func testTurningAtAShift() { turn("shift", waitingFor: "back", ["-openShift", "dp"]) }
 
+    /// A picture can be there and still be lost: as a stamp in a corner, or half off the glass. That was so on every iPad that
+    /// was turned in a lesson, until version 1.5.
+    func testThePictureKeepsItsPlace() {
+        for lesson in ["op.closeup", "dp.balance"] {
+            XCUIDevice.shared.orientation = .landscapeLeft
+            app.launchArguments = ["-hush", "YES", "-freshStart", "-log", "-openLesson", lesson, "-walkOn"]
+            app.launch()
+            let picture = element("picturePlace")
+            XCTAssertTrue(picture.waitForExistence(timeout: 60), "\(lesson): no picture")
+            for way in [UIDeviceOrientation.portrait, .landscapeRight, .portrait, .landscapeLeft] {
+                XCUIDevice.shared.orientation = way
+                let name = "\(lesson), \(way.isLandscape ? "lying" : "standing")"
+                for _ in 1 ... 10 where (app.frame.width > app.frame.height) != way.isLandscape { Thread.sleep(forTimeInterval: 1) }
+                Thread.sleep(forTimeInterval: 3)
+                var place = picture.frame, glass = app.frame
+                for _ in 1 ... 4 where !isOnTheGlass(place, glass) || share(place, glass) <= 0.4 {
+                    Thread.sleep(forTimeInterval: 1.5)
+                    (place, glass) = (picture.frame, app.frame)
+                }
+                XCTAssertEqual(glass.width > glass.height, way.isLandscape, "\(name): the glass did not turn: \(glass)")
+                XCTAssertTrue(isOnTheGlass(place, glass), "\(name): the picture reaches past the glass: \(place) on \(glass)")
+                XCTAssertGreaterThan(share(place, glass), 0.4, "\(name): the picture is only a stamp: \(place) on \(glass)")
+                _ = look("\(name), its place")
+            }
+        }
+    }
+
+    private func isOnTheGlass(_ place: CGRect, _ glass: CGRect) -> Bool { glass.insetBy(dx: -1, dy: -1).contains(place) }
+    private func share(_ place: CGRect, _ glass: CGRect) -> CGFloat { max(place.width / glass.width, place.height / glass.height) }
     private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
 
     private func turn(_ name: String, waitingFor id: String, _ arguments: [String], patience: TimeInterval = 40, first: () -> Void = {}) {

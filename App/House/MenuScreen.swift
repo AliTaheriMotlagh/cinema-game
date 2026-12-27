@@ -335,7 +335,7 @@ struct MenuScreen: View {
     /// The picture stands above the words, or beside the display.
     private func lay() {
         guard score == nil else { return }
-        VoiceSet.open(stage, game.content, cast: ["mara", "ines", "ruth", "theo", "sam"][place % 5], isWide: isWide, isMirrored: false, room: room, isFramed: true)
+        VoiceSet.open(stage, game.content, cast: ["mara", "ines", "ruth", "theo", "sam"][place % 5], isMirrored: false, room: room, isFramed: true)
         stage.monitor.outsideDim = 0
         frame()
         stage.showsFlicker = task?.id == "tubes"
@@ -343,8 +343,7 @@ struct MenuScreen: View {
     }
 
     private func frame() {
-        guard whole.width > 0, window.width > 0 else { return }
-        stage.insets = EdgeInsets(top: window.minY - whole.minY, leading: window.minX - whole.minX, bottom: whole.maxY - window.maxY, trailing: whole.maxX - window.maxX)
+        if let edges = whole.edges(around: window) { stage.insets = edges }
     }
 
     private func show() {

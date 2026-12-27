@@ -38,11 +38,16 @@ struct HouseScreen: View {
             table.turnsByItself = !reduceMotion
             let thing = today
             table.open(thing.id, thing.models[0].id, on: stage)
-            // The thing stands beside the words where there is room, and above them where there is none.
-            let isWide = room.width > room.height * 1.15, mirrored = game.language.isRightToLeft, side = room.width * 0.42
-            stage.insets = isWide ? EdgeInsets(top: px(10), leading: mirrored ? 0 : side, bottom: room.height * 0.2, trailing: mirrored ? side : 0) : EdgeInsets(top: px(20), leading: 0, bottom: room.height * 0.5, trailing: 0)
+            place()
         }
+        .onChange(of: room) { place() }
         .onDisappear { table.leave(stage) }
+    }
+
+    /// The thing stands beside the words where there is room, and above them where there is none.
+    private func place() {
+        let isWide = room.width > room.height * 1.15, mirrored = game.language.isRightToLeft, side = room.width * 0.42
+        stage.insets = isWide ? EdgeInsets(top: px(10), leading: mirrored ? 0 : side, bottom: room.height * 0.2, trailing: mirrored ? side : 0) : EdgeInsets(top: px(20), leading: 0, bottom: room.height * 0.5, trailing: 0)
     }
 
     private var front: some View {

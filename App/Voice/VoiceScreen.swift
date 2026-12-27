@@ -58,6 +58,7 @@ struct VoiceScreen: View {
         .background(Theme.black)
         .animation(.easeOut(duration: 0.25), value: place)
         .onAppear(perform: start)
+        .onChange(of: room) { VoiceSet.frame(stage, isMirrored: game.language.isRightToLeft, room: room) }
         .onChange(of: scenePhase) { if scenePhase != .active, moment == .rolling || moment == .counting { breakOff() } }
         .onChange(of: tape.state) { if tape.state == .idle, moment == .rolling { judge() } else if tape.state == .refused { breakOff() } }
         .onDisappear { job?.cancel(); tape.cut(sound: game.sound); tape.erase(Self.key); game.sound.hush() }
@@ -394,7 +395,7 @@ struct VoiceScreen: View {
         (model, modelTrace, take, takeTrace, verdict, choice, hint) = (nil, nil, nil, nil, nil, nil, nil)
         listenings = 0
         moment = .listening
-        VoiceSet.open(stage, game.content, cast: round.voice, isWide: isWide, isMirrored: game.language.isRightToLeft, room: room)
+        VoiceSet.open(stage, game.content, cast: round.voice, isMirrored: game.language.isRightToLeft, room: room)
         perform {
             let made = await game.voices.booth.record(VoiceRequest(round.text, as: .named(round.voice), round.delivery))
             guard let made, !Task.isCancelled else { return }

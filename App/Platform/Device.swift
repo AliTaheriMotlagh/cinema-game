@@ -126,6 +126,14 @@ extension CGSize {
     var isTall: Bool { height > width }
 }
 
+extension CGRect {
+    /// How far the edges of this view are from what lies in it. Nil as long as one of the two has no size.
+    func edges(around inner: CGRect) -> EdgeInsets? {
+        guard width > 1, inner.width > 1 else { return nil }
+        return EdgeInsets(top: inner.minY - minY, leading: inner.minX - minX, bottom: maxY - inner.maxY, trailing: maxX - inner.maxX)
+    }
+}
+
 extension View {
     /// A field for somebody's name: capital letters where a keyboard on glass can offer them, and no corrections.
     func namesOnly() -> some View {

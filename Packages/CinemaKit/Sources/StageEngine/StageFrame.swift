@@ -62,6 +62,8 @@ public struct StageFrame: Sendable {
     public var viewer: CameraState?
     /// Nobody wants a lamp stand before their eyes: none is drawn nearer to the viewer than this, in metres.
     public var clearance: Float = 0
+    /// The one whom the viewer walks behind, by id. Whoever comes between the two of them dissolves.
+    public var followed: String?
     /// How far the eye of somebody who walks about opens in the dark. In a studio it stops early, and the dark stays dark.
     public var darkest: Float = 4
     /// Brightness multiplier from lamps that pulse with the mains.

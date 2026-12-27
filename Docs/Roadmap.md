@@ -18,7 +18,8 @@ What was learnt there: the graphics of a phone choose their own speed. They are 
 to go faster, so the time that a picture takes says nothing about being too slow. `Fineness` therefore only draws less when pictures
 come late for five seconds.
 
-- **Longer, and other screens.** Half an hour without a cable, a lesson, the rental house, a premiere. The phone has to be unlocked and
+- **Longer, and other screens.** Half an hour without a cable, the menus of the cameras, a premiere. The iPad of 2018 was measured for
+  five minutes only: 30 to 40 pictures a second, cool. The device has to be unlocked and
   in nobody's hand. Put the game on it with `./install.sh phone`, then:
 
   ```sh
@@ -30,10 +31,11 @@ come late for five seconds.
   if the device were cool or hot. Never use `-freshStart` or `-bot` on somebody's own phone: they change what the player has
   reached. A phone may show 40 pictures a second while somebody walks, and 30 when it is warm. Whoever would rather have 60
   could get a switch: `Stage.isSmooth` is there, and nothing sets it yet.
-- **Turning.** On the set the picture is there after every turn, on the real phone too. Still to be turned there: the title, a lesson, a
-  premiere, the rental house. On the title the photographs were black after a while, most likely because the phone had switched its
-  screen off; set Auto-Lock to "Never" and look again. Eight tests turn the simulator (`TurningUITests`), and all of them pass.
-- **The menus at the top**, lying to both sides, next to the camera of the phone, in both languages.
+- **Turning.** On the real phone the set, the title, a lesson, the rental house and the dubbing room keep their picture. On the real iPad a
+  lesson lost it: while a device turns, the outgoing layout still reports where its picture is, and it speaks last. So every layout
+  writes its place under a key of its own (`SetScreen.gaps`), and the picture follows the one that is shown. Look at that once on the real
+  iPad: open a lesson and turn it. Still to be turned on both: a premiere. Nine tests turn the simulator (`TurningUITests`), and
+  the check on GitHub now does it on every push.
 - **The rest that a simulator does not have:** the microphone, moving the camera with the phone, two thumbs at once, what the
   hand feels, and the sound in headphones.
 - **The Mac:** the frame time of the app itself, also with `-heat 2`.

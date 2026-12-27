@@ -96,6 +96,8 @@ struct TitleScreen: View {
         // Fill the screen: this is a window on the set, not a film frame.
         stage.setup.camera.aspect = .wide
         stage.insets = EdgeInsets(top: -60, leading: -60, bottom: -60, trailing: -60)
+        // An iPad has more height than a film. The set goes on there as bright as it is, and nobody sees where the frame ends.
+        stage.monitor.outsideDim = 1
         let from = stage.setup.camera, still = reduceMotion, started = CACurrentMediaTime()
         stage.pilot = { _, _ in (TitleShot.camera(from, isMirrored: isMirrored, drift: still ? 0 : Float(sin((CACurrentMediaTime() - started) / 14))), false) }
     }

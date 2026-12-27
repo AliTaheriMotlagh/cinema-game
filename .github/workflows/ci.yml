@@ -2,7 +2,7 @@ name: Check
 
 # One Mac per push: the package tests, the game played by itself on a Mac and on a phone, and the download. What passes
 # everything is released, and the page with it. A failure leaves the last good download where it is. Macs are scarce, so
-# the iPad joins only when somebody asks, and a newer push replaces an older one that still runs.
+# an iPad is only turned every time, and plays the whole game when somebody asks. A newer push replaces one that still runs.
 on:
   push:
     branches: [main]
@@ -28,7 +28,7 @@ jobs:
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
       HOMEBREW_NO_INSTALL_CLEANUP: 1
-      PHASES: package mac play-mac ios play-small ${{ inputs.pad && 'play-pad' || '' }} pack
+      PHASES: package mac play-mac ios play-small ${{ inputs.pad && 'play-pad' || 'turn-pad' }} pack
       # One round: a failure is reported, not waited on.
       ROUND: 30
     steps:

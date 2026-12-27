@@ -92,7 +92,9 @@ final class FloorHost {
     @ObservationIgnored var haste: Float = LaunchPlan.current.haste
     /// Where the whole view and the little picture in it lie on the glass.
     @ObservationIgnored var glass = CGRect.zero
-    @ObservationIgnored var pane = CGRect.zero
+    /// The little picture has a place on a device that stands and one on a device that lies. While it turns, both are there.
+    @ObservationIgnored var panes: [Bool: CGRect] = [:]
+    var pane: CGRect { panes[glass.height > glass.width] ?? .zero }
     /// What the frame of a phone takes from the glass on either side, with the cut-out for its camera in it.
     @ObservationIgnored var margin: CGFloat = 0
 
@@ -328,7 +330,7 @@ final class FloorHost {
         if world.isInFinder { frame.monitor.outsideDim = 0.12 } else {
             frame.viewer = camera
             frame.monitor.outsideDim = 1
-            if let eyes = world.people[FloorWorld.player]?.eyes, hasLanded { frame.clearance = simd_distance(camera.position, eyes) + 0.1 }
+            if let eyes = world.people[FloorWorld.player]?.eyes, hasLanded { (frame.clearance, frame.followed) = (simd_distance(camera.position, eyes) + 0.1, FloorWorld.player) }
             if !isWaiting, let live = world.monitor(like: day.film.state) { frame.feed = .init(camera: live.camera, struck: live.struck, place: isFeedWanted ? place : nil) }
         }
         (isFresh, wasInFinder) = (false, world.isInFinder)

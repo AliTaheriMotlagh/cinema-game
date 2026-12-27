@@ -51,6 +51,20 @@ struct WalkerTests {
         #expect(middle < walker.speed * 0.3, "It slides with \(middle) metres a second under a body that goes \(walker.speed)")
     }
 
+    @Test func `Whoever stands between the eye and the body it follows is in the way, and nobody else is`() {
+        let eye = SIMD2<Float>(0.42, 2.5), me = SIMD2<Float>.zero
+        func hides(_ x: Float, _ z: Float) -> Float { Companion.hidden(by: SIMD2(x, z), from: eye, to: me) }
+        #expect(hides(0.2, 1.4) == 1 && hides(0.5, 1.2) == 1, "Half way, on the line or a little beside it")
+        #expect(hides(1.1, 1.3) == 0 && hides(-0.7, 1.3) == 0, "A step aside")
+        #expect(hides(0.5, 0.2) == 0 && hides(-0.5, 0) == 0, "Beside the player")
+        #expect(hides(0, -1) == 0 && hides(0.5, 3) == 0, "Before the player, and behind the eye")
+        // They come and go softly. The renderer dissolves them by just this much.
+        let across = stride(from: Float(-1.2), through: 1.6, by: 0.02).map { hides($0, 1.3) }
+        #expect(zip(across, across.dropFirst()).allSatisfy { abs($0 - $1) < 0.16 }, "Somebody pops out of the picture")
+        // With a wall behind the player the eye is so near that nobody fits between.
+        #expect(Companion.hidden(by: SIMD2(0.1, 0.3), from: SIMD2(0.2, 0.6), to: me) == 0)
+    }
+
     @Test func `The way leads round whatever stands there`() throws {
         let table = (at: SIMD2<Float>(0, 0), radius: Float(1)), ground = Self.floor([table]), start = SIMD2<Float>(-3, 0.1), goal = SIMD2<Float>(3, -0.1)
         #expect(!ground.isClear(from: start, to: goal) && ground.isFree(start) && !ground.isFree(.zero))
