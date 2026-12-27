@@ -58,7 +58,7 @@ public struct LampGame: FloorGame {
         (run, self.cast) = (SceneRun(film, story: story), cast)
         wishes = LampWish.all(for: film.script, isSunny: isSunny)
         let soft = LampWish(kind: .open).lamp("softbox", at: .zero, kelvin: 4000), settings = film.state.camera.exposure
-        isBright = Self.stops(soft, from: 1.9, settings) < -0.4
+        isBright = Self.stops(soft, from: 2.4, settings) < -0.4
     }
 
     /// Stops over or under the stop of the camera that a lamp gives at its brightest, straight ahead.
@@ -310,7 +310,10 @@ public struct LampGame: FloorGame {
                     let full = strongest(from: Double(simd_distance(world.over(place, height), face.eyes)), world)
                     // The eye of the player goes along behind them, and needs some room there.
                     let away = post - eyes, behind = post + away / max(simd_length(away), 0.1) * 0.8, isTight = !world.floor.ground.isFree(behind, radius: 0.1)
-                    let cost: Double = (isTight ? 0.7 : 0) + abs(off) + (seen.isFarSide || wish.kind == .edge ? 0 : 1.4) + Double(abs(far - 1.9)) * 0.35 + max(0, 0.6 - full) * 1.5
+                    var cost: Double = (isTight ? 0.7 : 0) + abs(off) + (seen.isFarSide || wish.kind == .edge ? 0 : 1.4) + Double(abs(far - 1.9)) * 0.35 + max(0, 0.6 - full) * 1.5
+                    guard cost < best?.cost ?? .infinity else { continue }
+                    // Nobody puts a stand down to the centimetre, and right at the edge of the picture that would be needed.
+                    if isAtTheEdge(place, height: height, world) { cost += 1.2 }
                     guard cost < best?.cost ?? .infinity, objection(place, post: post, height: height, world) == nil, world.isOpen(post), isRoomy(post, world), !isShaded(place, by: eyes, world), world.reaches(post) else { continue }
                     best = (place, height, post, cost)
                 }
@@ -323,6 +326,12 @@ public struct LampGame: FloorGame {
     private func isRoomy(_ post: SIMD2<Float>, _ world: FloorWorld) -> Bool {
         let frames = pictures(world), steps: [SIMD2<Float>] = [SIMD2(0.2, 0), SIMD2(-0.2, 0), SIMD2(0, 0.2), SIMD2(0, -0.2)]
         return !steps.contains { step in frames.contains { world.sees(post + step, $0, margin: 0.03) } }
+    }
+
+    /// A step further on, and the camera would see it.
+    private func isAtTheEdge(_ place: SIMD2<Float>, height: Float, _ world: FloorWorld) -> Bool {
+        let frames = pictures(world), steps: [SIMD2<Float>] = [SIMD2(0.2, 0), SIMD2(-0.2, 0), SIMD2(0, 0.2), SIMD2(0, -0.2)]
+        return steps.contains { step in frames.contains { isSeen(place + step, height: height, $0, world) } }
     }
 
     /// The other one of the two stands between the lamp and the face.
@@ -478,6 +487,7 @@ public struct LampGame: FloorGame {
         guard let lamp = self.lamp(world), let seen = self.seen(world) else { return }
         let place = SIMD2(lamp.position.x, lamp.position.z)
         if let no = complaint(place, post: world.place, height: lamp.position.y - world.floor.ground.height(at: place), world) {
+            refused += 1
             world.perform([.line(no.who, no.words.said, .amused)])
             return
         }
@@ -740,16 +750,18 @@ public extension LampGame {
         case .carry:
             guard let tip, let face = self.face(world) else { return FloorMove(.use) }
             // First to the place where the feet belong, and then a look at the face over the lamp.
-            let look = SIMD2(Self.yaw(from: world.place, to: face.eyes), 0), isThere = simd_distance(tip.post, world.place) < 0.14
-            let way = FloorMove.step(to: world.floor.nextCorner(FloorWorld.player, to: tip.post) ?? tip.post, world, within: 0.1)
+            // After a complaint a hand's breadth counts.
+            let near: Float = refused > 0 ? 0.05 : 0.1
+            let look = SIMD2(Self.yaw(from: world.place, to: face.eyes), 0), isThere = simd_distance(tip.post, world.place) < near + 0.04
+            let way = world.stepping(to: tip.post, within: near)
             let isTurned = abs(Walker.difference(world.yaw, look.x)) < 0.05
             return FloorMove(isThere && isTurned && !world.isPerforming ? .use : nil, go: isThere ? nil : way, look: look)
         case .aim: return handle(world)
         case .take:
             // The camera walks with the actors, and whoever stands beside a lamp makes room for it.
-            let frames = pictures(world)
+            let frames = world.frames(isWholeShot: true)
             guard frames.contains(where: { world.sees(world.place, $0) }), let out = world.wayOut(from: world.place, frames) else { return FloorMove() }
-            return FloorMove(go: FloorMove.step(to: out, world, within: 0.1))
+            return FloorMove(go: world.stepping(to: out))
         case .fallen, .over: return FloorMove()
         case .notes: return .press(world.choices.contains { $0.id == "keep" } ? "keep" : "again.same", world)
         }
@@ -774,6 +786,9 @@ public extension LampGame {
         let isAimed = abs(Walker.difference(world.yaw, look.x)) < 0.03 && abs(world.pitch - look.y) < 0.04
         guard isAimed, let off = self.off(world) else { return FloorMove(look: look) }
         if abs(off) > 0.16, off > 0 ? dial(.dim, lamp, world) > 0.01 : dial(.dim, lamp, world) < 0.995 { return tool == .dim ? turn(off > 0 ? -min(1, off) : min(1, -off)) : press("tool.dim") }
+        // Bruno would see it, so it goes on to where he does not.
+        let place = SIMD2(lamp.position.x, lamp.position.z)
+        if complaint(place, post: world.place, height: lamp.position.y - world.floor.ground.height(at: place), world) != nil, refused > 0 { return press("tool.move") }
         return FloorMove(world.isPerforming ? nil : .use, look: look)
     }
 }

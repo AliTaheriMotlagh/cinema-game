@@ -137,6 +137,33 @@ import Wording
         #expect(nearest > 0.14, "\(nearest) metres from the middle of the camera")
     }
 
+    /// A lamp stands where the way between two rows of desks begins, and somebody stands beside it. Whoever comes round the desk
+    /// has to be past the corner before they turn, and slim when they pass the lamp. There is room for a body that goes sideways,
+    /// and it used to take them ten seconds to find it.
+    @Test("Nobody swings to and fro at a narrow corner", arguments: [Float(0.42), 0.45])
+    func corner(_ lampAt: Float) throws {
+        var desks: [(at: SIMD2<Float>, radius: Float)] = []
+        for i in 0 ... 43 {
+            let x: Float = -3.4 + 0.1 * Float(i)
+            for z: Float in [-0.85, -0.65, -0.45, -0.2, 0.93] { desks.append((at: SIMD2(x, z), radius: 0.15)) }
+        }
+        let ground = Ground(low: SIMD2(-4, -1.1), high: SIMD2(2.2, 1.1), things: desks), lamp = Walker.Obstacle(at: SIMD2(1.08, lampAt), radius: 0.16), goal = SIMD2<Float>(-2.5, 0.4)
+        #expect(ground.path(from: SIMD2(1.7, -0.4), to: goal) != nil && ground.path(from: SIMD2(1.7, -0.4), to: goal, round: [lamp]) == nil)
+        var floor = try SetFloor(ground: ground, troupe: Self.openBench().day("reel1", cast: "theo", seed: 1).world.floor.troupe)
+        floor.add("sam", cast: "theo", isFemale: false, at: SIMD2(1.7, -0.4), facing: 0)
+        floor.add("mina", cast: "mina", isFemale: true, at: SIMD2(1.75, 0.68), facing: 0)
+        floor.obstacles = [lamp]
+        floor.command("sam", [.go(goal, pace: 0.95)])
+        var here = SIMD2<Float>(1.7, -0.4), nearest = Float.infinity
+        while simd_distance(here, goal) > 0.3, floor.time < 25 {
+            _ = floor.step(1 / 30, player: nil, lead: .init())
+            here = try #require(floor["sam"]).place
+            nearest = min(nearest, simd_distance(here, lamp.at))
+        }
+        #expect(floor.time < 6, "At \(here) after \(floor.time) seconds")
+        #expect(nearest > 0.14, "\(nearest) metres from the middle of the lamp")
+    }
+
     @Test("Care is worth something, and whoever has none gets home as well", arguments: FloorTask.ready.map(\.id))
     func care(_ task: String) throws {
         let good = try #require(Self.work(task, in: "reel1").verdict), bad = try #require(Self.work(task, in: "reel1", skill: 0).verdict, "The day never ended")
@@ -156,7 +183,14 @@ import Wording
         }
         for mark in world.manifest.marks {
             let place = SIMD2(mark.position.x, mark.position.z)
-            #expect(ground.isFree(place, radius: Ground.shoulder - 0.03) && ground.path(from: inside, to: place) != nil, "Nobody gets to the mark \(mark.id)")
+            if mark.posture == .sit {
+                // This mark is on a chair, and nobody stands in the middle of a chair. They have to get to it, and it has to be under them.
+                let seat = try #require(plan.seats.first { $0.id == mark.id }, "Nothing to sit on at the mark \(mark.id)")
+                #expect(simd_distance(SIMD2(seat.place.x, seat.place.z), place) < 0.2, "The chair is not under the mark \(mark.id)")
+                #expect(ground.path(from: inside, to: seat.front) != nil, "Nobody gets to the chair \(mark.id)")
+            } else {
+                #expect(ground.isFree(place, radius: Ground.shoulder - 0.03) && ground.path(from: inside, to: place) != nil, "Nobody gets to the mark \(mark.id)")
+            }
         }
         for seat in plan.seats {
             let off = ground.path(from: inside, to: seat.front).map { simd_distance($0[$0.count - 1], seat.front) } ?? .infinity
@@ -176,6 +210,29 @@ import Wording
         }
         // Whoever keeps walking ends at a wall or at the edge, and not in the dark behind it.
         for way in [SIMD2<Float>(1, 0), SIMD2(-1, 0), SIMD2(0, 1), SIMD2(0, -1)] { #expect(!ground.isFree(inside + way * 60)) }
+    }
+
+    /// The lamps of the crew stand on legs, and the camera has its place. The parts still come to their marks past all of that.
+    @Test("No lamp shuts in whoever has to walk", arguments: ScriptScene.onSet.map(\.id))
+    func between(_ id: String) throws {
+        let scene = try #require(ScriptScene.onSet.first { $0.id == id }), world = try Self.openBench().day(id, cast: "theo").world, ground = world.floor.ground, door = world.plan.door
+        let inside = ground.nearest(door.place + SIMD2(sin(door.facing), cos(door.facing)) * world.plan.entry)
+        let walked = scene.beats.compactMap { if case let .walk(mark) = $0.kind { mark } else { nil } }, marks = Set(scene.marks.values).union(walked)
+        for name in marks.sorted() {
+            let mark = try #require(world.manifest.mark(name)), place = SIMD2(mark.position.x, mark.position.z)
+            // Whoever sits down comes to the chair from one side of it.
+            let ends = mark.posture == .sit ? world.plan.seats.filter { simd_distance(SIMD2($0.place.x, $0.place.z), place) < 0.4 }.map(\.front) : [place]
+            let culprits = world.floor.obstacles.filter { one in ends.allSatisfy { ground.path(from: inside, to: $0, round: [one]) == nil } }
+            #expect(ends.contains { ground.path(from: inside, to: $0, round: world.floor.obstacles) != nil }, "Nobody gets to \(name), and \(culprits) stand in the way")
+        }
+    }
+
+    @Test("Whoever plays somebody on a chair sits on it when the camera runs", arguments: ScriptScene.onSet.flatMap { scene in scene.marks.keys.sorted().map { (scene.id, $0) } })
+    func chairs(_ one: (scene: String, part: String)) throws {
+        let scene = try #require(ScriptScene.onSet.first { $0.id == one.scene }), manifest = try Self.openBench().content.manifest(scene.set), name = try #require(scene.marks[one.part]), mark = try #require(manifest.mark(name))
+        guard mark.posture == .sit else { return }
+        let out = try Self.work("set.act", in: one.scene, part: one.part), track = try #require(out.day.kept?.take.performance.tracks[one.part])
+        #expect(track.posture == .sit && simd_distance(SIMD2(track.start.x, track.start.z), SIMD2(mark.position.x, mark.position.z)) < 0.2, "\(track.posture) at \(track.start)")
     }
 
     @Test("What was shot on the set becomes a scene of a film")

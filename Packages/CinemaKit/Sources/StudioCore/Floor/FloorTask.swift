@@ -148,7 +148,7 @@ public extension ScriptScene {
     static let onSet: [ScriptScene] = Story.all.flatMap(\.scenes)
 
     /// Under the sky, for the colour of the strip.
-    var isOutside: Bool { ["alley", "desert"].contains(set) }
+    var isOutside: Bool { self.set.isOpenAirSet }
     var isAtNight: Bool { !(6 ... 18.5).contains(hour) }
 }
 

@@ -347,7 +347,7 @@ public extension AutoCrew {
     static func stock(for scene: ScriptScene, manifest: SetManifest? = nil) -> CameraState {
         var c = CameraState(focalLength: 40, whiteBalance: 3600, aspect: .scope)
         c.exposure = ExposureSettings(tStop: 2.8, exposureIndex: 800, neutralDensity: 0)
-        let family = scene.set.setFamily, isDay = (6 ... 17.3).contains(scene.hour), isOutside = ["alley", "desert"].contains(family)
+        let family = scene.set.setFamily, isDay = (6 ... 17.3).contains(scene.hour), isOutside = scene.set.isOpenAirSet
         if let manifest, !isOutside, isDay, let light = daylight(in: manifest) {
             c.exposure = ExposureSettings(tStop: 4, exposureIndex: 800, neutralDensity: min(max((2 + log2(light / 0.13)).rounded(), 0), 6))
             // Light from a window is blue beside the sun, and a warm scene wants none of that.
@@ -366,6 +366,20 @@ public extension AutoCrew {
             c.exposure = ExposureSettings(tStop: 4, exposureIndex: 400, neutralDensity: scene.hour > 18 ? 1 : 7)
             c.whiteBalance = scene.hour > 18 ? 4600 : 5600
         case "alley":
+            c.exposure = ExposureSettings(tStop: isDay ? 4 : 2, exposureIndex: 800, neutralDensity: isDay ? 6 : 0)
+            if isDay { c.whiteBalance = 5600 }
+        case "cafe":
+            if isDay { c.exposure = ExposureSettings(tStop: 4, exposureIndex: 800, neutralDensity: 2) }
+            c.whiteBalance = isDay ? 5400 : 3300
+        case "school":
+            if isDay { c.exposure = ExposureSettings(tStop: 4, exposureIndex: 800, neutralDensity: 2) }
+            c.whiteBalance = isDay ? 5400 : 3200
+        case "ward": c.whiteBalance = 4000
+        case "yard":
+            let isLow = scene.hour < 8 || scene.hour > 16.4
+            c.exposure = ExposureSettings(tStop: isDay && !isLow ? 4 : 2.8, exposureIndex: 800, neutralDensity: isDay && !isLow ? 6 : isDay && scene.hour < 12 ? 3 : 0)
+            c.whiteBalance = isDay && !isLow ? 5600 : isDay && scene.hour < 12 ? 5200 : 4000
+        case "roof":
             c.exposure = ExposureSettings(tStop: isDay ? 4 : 2, exposureIndex: 800, neutralDensity: isDay ? 6 : 0)
             if isDay { c.whiteBalance = 5600 }
         default: break

@@ -95,11 +95,11 @@ struct Tracking: Sendable {
             var out: People = [:]
             for (part, mark) in marks {
                 var way = SIMD3<Float>(sin(mark.facing), 0, cos(mark.facing))
-                if let other = marks.first(where: { $0.key != part })?.value {
+                if mark.posture == .stand, let other = marks.first(where: { $0.key != part })?.value {
                     let gap = SIMD3(other.position.x - mark.position.x, 0, other.position.z - mark.position.z)
                     if simd_length(gap) > 0.2 { way = simd_normalize(gap) }
                 }
-                out[part] = Landmarks(standing: 1.72, at: mark.position, facing: way)
+                out[part] = mark.posture == .sit ? Landmarks(sitting: 1.72, at: mark.position, facing: way) : Landmarks(standing: 1.72, at: mark.position, facing: way)
             }
             return out
         }
@@ -259,7 +259,8 @@ struct Tracking: Sendable {
     /// The nearest place to the wanted one where whoever carries the camera has room for their feet, on the same side of the
     /// line between the two, with nothing between the lens and the face.
     private mutating func reachable(_ world: FloorWorld, _ wanted: CameraState, _ people: People) -> SIMD3<Float> {
-        if let spot, simd_distance(spot.wanted, wanted.position) < 0.15 { return spot.place }
+        // Heads sway a little while nobody walks. That is no reason to carry a camera about.
+        if let spot, simd_distance(spot.wanted, wanted.position) < (settled > 0.5 ? 0.32 : 0.15) { return spot.place }
         guard let name = angle.favours ?? people.keys.min(), let face = people[name]?.eyes, let there = world.floor[who] else { return wanted.position }
         let ground = world.floor.ground, other = people.first { $0.key != name }?.value.eyes, off = SIMD2(wanted.position.x - face.x, wanted.position.z - face.z)
         func side(_ p: SIMD3<Float>) -> Float {
@@ -282,6 +283,8 @@ struct Tracking: Sendable {
                 var cost: Float = abs(turn) + abs(log(scale)) * 1.2
                 if AutoCrew.isBlocked(from: camera.position, to: face, world.manifest) { cost += 3 }
                 if side(camera.position) * mine < 0 { cost += 2.5 }
+                // Where it is already is better than another place that is just as good, as long as nobody walks.
+                if settled > 0.5, let spot { cost += min(1, simd_distance(spot.place, camera.position)) * 0.4 }
                 if let other {
                     // A shoulder at the edge of the picture is wanted. A head in the middle of it is not.
                     let gap = SIMD2(other.x - camera.position.x, other.z - camera.position.z), long = simd_length(way), along = simd_dot(gap, -way) / long, beside = abs(gap.x * way.y - gap.y * way.x) / long
@@ -291,7 +294,7 @@ struct Tracking: Sendable {
                 found.append((camera.position, feet, cost))
             }
         }
-        let best = found.sorted { $0.cost < $1.cost }.prefix(8).first { world.reaches($0.feet, from: there.place) }?.place ?? wanted.position
+        let best = found.sorted { $0.cost < $1.cost }.prefix(8).first { world.reaches($0.feet, from: there.place) }?.place ?? spot?.place ?? wanted.position
         spot = (wanted.position, best)
         return best
     }
@@ -461,15 +464,23 @@ struct Booming: Sendable {
     func stand(_ world: inout FloorWorld, over people: [SIMD3<Float>]) {
         guard let there = world.floor[who], !people.isEmpty else { return }
         let middle = people.reduce(.zero, +) / Float(people.count), centre = SIMD2(middle.x, middle.z), frame = FilmFrame(world.camera)
-        var places: [(place: SIMD2<Float>, miss: Float)] = [], isTooWide = true
+        var spots: [(place: SIMD2<Float>, reach: Float)] = [], places: [(place: SIMD2<Float>, miss: Float)] = [], isTooWide = true
         for reach in [Float(1.9), 2.3, 2.7, 3.2, 3.8, 4.4] {
             for step in 0 ..< 24 {
                 let angle = Float(step) / 24 * 2 * .pi, place = centre + SIMD2(sin(angle), cos(angle)) * reach
-                guard world.floor.ground.isFree(place, radius: 0.3) else { continue }
-                var miss = simd_distance(place, there.place) * 0.3 + abs(reach - 2.1)
-                if world.sees(place, frame, margin: 0.1) { miss += 9 } else { isTooWide = false }
+                if world.floor.ground.isFree(place, radius: 0.3) { spots.append((place, reach)) }
+            }
+        }
+        // A place behind a wall may be near by, and yet the way to it leads through the picture.
+        let ways = world.floor.ground.walks(from: there.place, to: spots.map(\.place)), later = world.sweep
+        for (spot, way) in zip(spots, ways) {
+            if let way {
+                let (place, reach) = spot
+                var miss = way * 0.3 + abs(reach - 2.1)
+                let isSeen = world.sees(place, frame, margin: 0.1), isSeenLater = later.contains { world.sees(place, $0, margin: 0.05) }
+                if !isSeen, !isSeenLater { isTooWide = false }
                 // Where the picture will go later is only the second best place.
-                if world.shot.contains(where: { world.sees(place, $0, margin: 0.05) }) { miss += 1.6 }
+                miss += (isSeen ? 9 : 0) + (isSeenLater ? 3 : 0)
                 // Nobody walks through the picture to get to a better place.
                 if world.isRolling {
                     for share in [Float(0.3), 0.6, 0.85] where world.sees(there.place + (place - there.place) * share, frame, margin: 0.03) { miss += 1.4 }
@@ -488,11 +499,12 @@ struct Booming: Sendable {
             refused.append(one.place)
             if refused.count == 6 { break }
         }
-        // Too wide for a pole: everybody wears a wire, and he waits beside the picture.
-        if isTooWide, let place = world.wayOut(from: there.place, [frame]) { best.place = place }
+        // Too wide for a pole, or a picture that turns to every side: everybody wears a wire, and he waits where this shot never looks.
+        if isTooWide, let place = world.wayOut(from: there.place, [frame] + later) ?? world.wayOut(from: there.place, [frame]) { best.place = place }
         let facing = Walker.angle(from: best.place, to: centre)
         // With the pole up he goes sideways and keeps his eyes on the scene.
-        world.floor.command(who, tip != nil && simd_distance(best.place, there.place) < 2.4 ? [.shift(best.place, facing: facing), .go(best.place, pace: 0.6), .face(facing)] : [.go(best.place, pace: 0.85), .face(facing)])
+        let isBeside = simd_distance(best.place, there.place) < 2.4 && world.floor.ground.isClear(from: there.place, to: best.place)
+        world.floor.command(who, tip != nil && isBeside ? [.shift(best.place, facing: facing), .go(best.place, pace: 0.6), .face(facing)] : [.go(best.place, pace: 0.85), .face(facing)])
     }
 
     /// How low the microphone may come over a face before the lens sees it.

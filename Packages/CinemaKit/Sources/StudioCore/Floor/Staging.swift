@@ -58,5 +58,41 @@ public struct Staging: Hashable, Sendable {
             "b": "You are Mister Linden. You want your chair back where the light is.",
         ]),
         "chair2": Staging(moves: [Move(after: 2, "a", "window")], wants: ["a": "You are Ada. You want him to answer, and nobody is there."]),
+        "cafe1": Staging(moves: [Move(after: 8, "a", "across")], wants: [
+            "a": "You are Lena. You have watched him for months. You want to ask, and you do not want to hurt him.",
+            "b": "You are Jonas. You want to be left alone with two cups. You are glad that she stays.",
+        ]),
+        "cafe2": Staging(moves: [Move(after: 6, "a", "end")], wants: [
+            "a": "You are Lena. He has come on the wrong day. You want to know whether it is because of you.",
+            "b": "You are Jonas. You want to do something for the first time, and nobody should make a fuss about it.",
+        ]),
+        "inter1": Staging(moves: [Move(after: 6, "a", "mirror")], wants: [
+            "a": "You are Sorel. Something is wrong with this confession. You want to find out what before he smiles again.",
+            "b": "You are Page. You need her as your witness. Keep her in this room, and stay polite.",
+        ]),
+        "inter2": Staging(moves: [Move(after: 3, "a", "left")], wants: [
+            "a": "You are Sorel. He has used you. You want one sentence from him that you can use.",
+            "b": "You are Page. You have won already. Do not let her see how much you enjoy it.",
+        ]),
+        "ward1": Staging(moves: [Move(after: 6, "b", "deep")], wants: [
+            "a": "You are Emil. You want to stay at this door for a while, and you do not want to beg.",
+            "b": "You are Nadia. You know the rules. You want a reason to forget them.",
+        ]),
+        "yard1": Staging(moves: [], wants: [
+            "a": "You are the father. You have waited for this evening for ten years. She must not see it.",
+            "b": "You are Shirin. You want him to ask why you have come. He is not going to ask.",
+        ]),
+        "yard2": Staging(moves: [Move(after: 4, "b", "beside")], wants: [
+            "a": "You are the father. You want to close a gate and not talk about it.",
+            "b": "You are Shirin. You want to hear what he has never told you.",
+        ]),
+        "school1": Staging(moves: [Move(after: 6, "a", "window")], wants: [
+            "a": "You are Mister Hale. You want that car to go away, and you have to stay polite.",
+            "b": "You are Mrs. Moss. You want to know how much he has understood.",
+        ]),
+        "roof1": Staging(moves: [Move(after: 0, "a", "door"), Move(after: 2, "a", "vents"), Move(after: 6, "b", "edge")], wants: [
+            "a": "You are Max. You want to get off this roof alive, and you have one thing to sell: the truth.",
+            "b": "You are Cleo. You want to know who has the necklace, and he has to be a little afraid.",
+        ]),
     ]
 }

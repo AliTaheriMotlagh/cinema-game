@@ -408,7 +408,7 @@ public extension FrameGame {
             carried.support = .handheld
             let post = CameraMount(carried).post(over: world.floor.ground.height(at: world.place)).place
             // Nobody makes room for a picture that only exists in a head, so the feet begin.
-            let way = FloorMove.step(to: world.floor.nextCorner(FloorWorld.player, to: post) ?? post, world, within: 0.1)
+            let way = world.stepping(to: post)
             let isThere = simd_distance(post, world.place) < 0.12, look = eyes(world, people(world))
             let isSteady = abs(Walker.difference(world.camera.yaw, look?.x ?? 0)) < 0.02 && !world.isPerforming
             // Whoever sees nothing wrong shows it. And whoever finds nothing better shows it too, after a while.

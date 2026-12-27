@@ -206,7 +206,7 @@ public struct ScenePlay: Sendable {
             guard let mark = world.manifest.mark(name) else { next(&world); return true }
             if !isSaid {
                 isSaid = true
-                send(item.part, to: mark, seat: nil, &world)
+                send(item.part, to: mark, seat: world.seat(mark), &world)
                 world.floor.now(who(item.part), [.feel(item.emotion, 0.8)])
             }
             if isMine {
@@ -226,7 +226,7 @@ public struct ScenePlay: Sendable {
     private mutating func next(_ world: inout FloorWorld) {
         for name in scene.marks.keys.sorted() {
             guard let move = staging.move(of: name, after: beat), let mark = world.manifest.mark(move.mark) else { continue }
-            send(name, to: mark, seat: move.seat.flatMap { id in world.plan.seats.first { $0.id == id } }, &world)
+            send(name, to: mark, seat: move.seat.flatMap { id in world.plan.seats.first { $0.id == id } } ?? world.seat(mark), &world)
         }
         beat += 1
         isSaid = false
@@ -321,6 +321,12 @@ public struct ScenePlay: Sendable {
         target = nil
     }
 
+    /// Whoever walks or sits down fills the silence, so the way there is not held against them. What counts is how soon they speak then.
+    private mutating func arrive(_ world: inout FloorWorld) {
+        settle(&world, isInTime: true)
+        if nextLine != nil, !isBeingSaid { since = max(since, world.time - wanted) }
+    }
+
     // MARK: Watching
 
     /// Feet and shoulders go after the eyes. An actor stops a little before that, on the side of the lens, so that it sees more of the face.
@@ -346,10 +352,10 @@ public struct ScenePlay: Sendable {
         if let goal = target {
             let place = goal.seat.map { SIMD2($0.place.x, $0.place.z) } ?? SIMD2(goal.mark.position.x, goal.mark.position.z)
             if goal.seat != nil {
-                if me.walker.posture == .sitting { settle(&world, isInTime: true) }
+                if me.walker.posture == .sitting { arrive(&world) }
             } else {
                 still = me.walker.speed < 0.06 && simd_distance(me.place, place) < 0.75 ? still + Double(dt) : 0
-                if still > 0.35 { settle(&world, isInTime: true) }
+                if still > 0.35 { arrive(&world) }
             }
         } else if gone < 0.5 {
             wandered += gone

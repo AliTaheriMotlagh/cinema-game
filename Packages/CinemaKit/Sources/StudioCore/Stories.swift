@@ -55,9 +55,9 @@ public struct ScriptScene: Codable, Hashable, Identifiable, Sendable {
     public func actors(cast: [String: String], manifest: SetManifest, wardrobe: [String: RGB] = [:]) -> [ActorState] {
         marks.keys.sorted().compactMap { part in
             guard let mark = mark(part, in: manifest), let member = cast[character(part)] else { return nil }
-            var state = ActorState(id: part, cast: member, position: mark.position, facing: mark.facing, wardrobe: wardrobe[character(part)] ?? .one)
-            // Partners face each other whatever the mark says.
-            if let other = marks.keys.first(where: { $0 != part }), let there = self.mark(other, in: manifest) {
+            var state = ActorState(id: part, cast: member, position: mark.position, facing: mark.facing, posture: mark.posture, wardrobe: wardrobe[character(part)] ?? .one)
+            // Partners face each other whatever the mark says. A chair looks where it looks.
+            if mark.posture == .stand, let other = marks.keys.first(where: { $0 != part }), let there = self.mark(other, in: manifest) {
                 let d = there.position - mark.position
                 state.facing = atan2(d.x, d.z)
             }
@@ -70,12 +70,23 @@ public struct ScriptScene: Codable, Hashable, Identifiable, Sendable {
 
     /// Pieces of the set that are not in this script: a theatre has no green screen.
     public var struck: Set<String> { isTheatre ? ["green screen"] : [] }
-    public var practicals: [String: PracticalSetting] { isTheatre ? ["screen": .init(isOn: false)] : [:] }
+    public var practicals: [String: PracticalSetting] {
+        // By day nobody burns a lamp that nobody needs, and at first light the candles are out.
+        let out: [String] = switch id {
+        case "cafe2": ["nine", "street"]
+        case "yard2": ["candles", "bulbs", "lamp", "lantern"]
+        default: isTheatre ? ["screen"] : []
+        }
+        return Dictionary(uniqueKeysWithValues: out.map { ($0, PracticalSetting(isOn: false)) })
+    }
     private var isTheatre: Bool { self.set == "stage" }
+
+    /// How wet the ground is where a script says nothing about the weather: after rain, and in a courtyard that somebody has sprinkled for a guest.
+    private static let wet: [String: Double] = ["alley": 0.85, "roof": 0.8, "yard": 0.45]
 
     public func atmosphere() -> Atmosphere {
         let isDark = mood == .night || mood == .tense
-        guard let weather else { return Atmosphere(hour: hour, cloud: mood == .day ? 0.25 : 0.35, haze: isDark ? 0.45 : 0.1, wetness: set == "alley" ? 0.85 : 0) }
+        guard let weather else { return Atmosphere(hour: hour, cloud: mood == .day ? 0.25 : 0.35, haze: isDark ? 0.45 : 0.1, wetness: Self.wet[set] ?? 0) }
         return Atmosphere(hour: hour, cloud: weather == .dry ? 0.25 : 0.6, haze: weather == .mist ? 0.8 : isDark ? 0.4 : 0.1, wetness: weather == .wet ? 0.9 : weather == .mist ? 0.3 : 0)
     }
 }
@@ -125,13 +136,13 @@ public struct Story: Codable, Hashable, Identifiable, Sendable {
               parts: ["a": "Pip, plays the corpse", "b": "Baum, directs"], scenes: [notesStage], look: "meadow"),
         Story(id: "chair", title: "The Reading Chair", logline: "She moved in in September. He died in March. They cannot agree about a chair.", genre: "Ghost story",
               parts: ["a": "Ada, the new tenant", "b": "Mister Linden, the old one"], scenes: [chairNight, chairMorning], look: "harbour"),
-    ]
+    ] + away
 
     public static func named(_ id: String) -> Story { all.first { $0.id == id } ?? all[0] }
 
-    private static func l(_ part: String, _ text: String, _ e: Emotion) -> ScriptScene.Beat { .init(part: part, kind: .line(text), emotion: e) }
-    private static func p(_ part: String, _ seconds: Double, _ e: Emotion) -> ScriptScene.Beat { .init(part: part, kind: .pause(seconds), emotion: e) }
-    private static func w(_ part: String, _ mark: String, _ e: Emotion) -> ScriptScene.Beat { .init(part: part, kind: .walk(mark), emotion: e) }
+    static func l(_ part: String, _ text: String, _ e: Emotion) -> ScriptScene.Beat { .init(part: part, kind: .line(text), emotion: e) }
+    static func p(_ part: String, _ seconds: Double, _ e: Emotion) -> ScriptScene.Beat { .init(part: part, kind: .pause(seconds), emotion: e) }
+    static func w(_ part: String, _ mark: String, _ e: Emotion) -> ScriptScene.Beat { .init(part: part, kind: .walk(mark), emotion: e) }
 
     static let reelOffice = ScriptScene(
         id: "reel1", set: "office", heading: "INT. PROJECTIONIST’S OFFICE — NIGHT", action: "Rain light through the blinds. HARLAN stands behind the desk. VERA has not sat down.",
@@ -222,5 +233,7 @@ public extension ScriptScene {
     static let defaultCast: [String: [String: String]] = [
         "reel1": ["a": "walter", "b": "ines"], "reel2": ["a": "walter", "b": "ines"], "inventory1": ["a": "mara", "b": "sam"],
         "salt1": ["a": "ruth", "b": "otis"], "salt2": ["a": "ruth", "b": "otis"], "notes1": ["a": "sam", "b": "otis"], "chair1": ["a": "mara", "b": "walter"], "chair2": ["a": "mara", "b": "walter"],
+        "cafe1": ["a": "ruth", "b": "theo"], "cafe2": ["a": "ruth", "b": "theo"], "inter1": ["a": "ines", "b": "julian"], "inter2": ["a": "ines", "b": "julian"], "ward1": ["a": "walter", "b": "mara"],
+        "yard1": ["a": "walter", "b": "ruth"], "yard2": ["a": "walter", "b": "ruth"], "school1": ["a": "sam", "b": "ines"], "roof1": ["a": "sam", "b": "mara"],
     ]
 }

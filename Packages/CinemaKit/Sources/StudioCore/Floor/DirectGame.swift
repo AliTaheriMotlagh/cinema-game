@@ -183,6 +183,9 @@ public struct DirectGame: FloorGame {
         return best?.place ?? world.floor.ground.nearest(there.place)
     }
 
+    /// Metres from a suggested place that are as good as being there.
+    private static let near: Float = 0.15
+
     /// Near enough to speak softly, even with a desk between the two.
     private func isBeside(_ person: String, _ world: FloorWorld) -> Bool {
         world.distance(to: person) < 1.5 || world.distance(to: person) < 2.1 && world.goal.map { world.distance(to: $0.place) < 0.5 } == true
@@ -460,7 +463,7 @@ public struct DirectGame: FloorGame {
             hold(&world)
             guard let suggestion else { break }
             let gap = simd_distance(world.place, suggestion.feet)
-            if gap < nearest.gap - 0.05 || gap < 0.15 { nearest = (gap, world.time) }
+            if gap < nearest.gap - 0.05 || gap < Self.near { nearest = (gap, world.time) }
             // Whatever is in the way there: somewhere else is a picture too.
             if world.time - nearest.at > 9, spoiled.count < 5 { spoiled.append(suggestion.feet); suggest(again: &world) }
         case .coming:
@@ -848,8 +851,8 @@ public struct DirectGame: FloorGame {
             let gap = simd_distance(world.place, suggestion.feet), wanted = Double(suggestion.lens) / Double(Self.lenses.count - 1), turn = wanted - dial
             let wheel = abs(turn) < 0.02 ? 0 : max(-0.02, min(0.02, turn))
             if gap > 1.1 { return world.player?.isIdle == true ? FloorMove(.walk(suggestion.feet)) : FloorMove() }
-            let isThere = gap < 0.12, isAimed = abs(Walker.difference(world.yaw, suggestion.look.x)) < 0.025 && abs(world.pitch - suggestion.look.y) < 0.025
-            return FloorMove(isThere && isAimed && wheel == 0 ? .use : nil, go: FloorMove.step(to: world.floor.nextCorner(FloorWorld.player, to: suggestion.feet) ?? suggestion.feet, world, within: 0.08), look: suggestion.look, wheel: wheel)
+            let isThere = gap < Self.near, isAimed = abs(Walker.difference(world.yaw, suggestion.look.x)) < 0.025 && abs(world.pitch - suggestion.look.y) < 0.025
+            return FloorMove(isThere && isAimed && wheel == 0 ? .use : nil, go: world.stepping(to: suggestion.feet, within: 0.08), look: suggestion.look, wheel: wheel)
         case .ready:
             if let goal = world.goal { return world.player?.isIdle == true ? FloorMove(.walk(SIMD2(goal.place.x, goal.place.z))) : FloorMove() }
             return .press("roll", world)

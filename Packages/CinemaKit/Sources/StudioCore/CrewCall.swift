@@ -55,7 +55,10 @@ public struct CrewCall: Sendable {
         func read() -> Double? {
             let meters = meter(Setup(state: work.state), poses, people)
             let reading = StageReading(state: work.state, people: people, meters: meters)
-            return Metric.faceStops("a").value(reading)
+            guard let first = Metric.faceStops("a").value(reading) else { return nil }
+            // Whoever sits with their back to the window counts too, or there is only an outline of them.
+            guard work.script.mood == .day, !manifest.isExterior, let second = Metric.faceStops("b").value(reading), first - second > 1 else { return first }
+            return (first + second) / 2
         }
         // Set the stop for the place first, then bring lamps that belong with it.
         if isDay {

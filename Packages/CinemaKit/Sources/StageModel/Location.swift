@@ -113,7 +113,7 @@ public struct Location: Codable, Hashable, Identifiable, Sendable {
     public var amperes: Double
 
     public static let widths: ClosedRange<Float> = 1.6 ... 20, depths: ClosedRange<Float> = 1.6 ... 20, heights: ClosedRange<Float> = 2 ... 7
-    public static let mostPieces = 24, mostOpenings = 6, mostMarks = 8
+    public static let mostPieces = 40, mostOpenings = 6, mostMarks = 8
 
     /// A plain room with a door, a window, and somewhere to sit.
     public static func room(named name: String) -> Location {
@@ -143,9 +143,20 @@ public struct Location: Codable, Hashable, Identifiable, Sendable {
     }
 
     /// What a scene calls it. The first half is the set it sounds like, see `setFamily`.
-    public var id: String {
-        let family = isOutside ? (ground == .earth ? "desert" : "alley") : pieces.contains { $0.prop == "clock" } ? "living" : ground == .concrete || width * depth > 60 ? "stage" : "office"
-        return "\(family)~\(key)"
+    public var id: String { "\(family)~\(key)" }
+
+    /// The set of the studio that sounds most like it. What stands about says more than the walls do: a room with a
+    /// blackboard is a classroom, and one with a hospital bed is not a garage.
+    private var family: String {
+        func has(_ props: Set<String>) -> Bool { pieces.contains { props.contains($0.prop) } }
+        if isOutside { return ground == .earth ? "desert" : has(["pool", "persimmonTree"]) ? "yard" : has(["waterTank"]) ? "roof" : "alley" }
+        if has(["clock"]) { return "living" }
+        // Steps sound like the floor that they fall on, so a café with parquet does not get the tiles of ours.
+        let isHard = ground == .concrete
+        if !isHard, has(["blackboard", "teachersDesk"]) { return "school" }
+        if isHard, has(["counter", "coffeeMachine"]) { return "cafe" }
+        if isHard, has(["hospitalBed", "wheelchair"]) { return "ward" }
+        return isHard || width * depth > 60 ? "stage" : "office"
     }
 
     public var standing: Set<Wall> { isOutside ? walls : Set(Wall.allCases) }

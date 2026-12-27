@@ -63,14 +63,60 @@ struct LocationTests {
             let size = high - low, turned = prop.stands == .hanging && abs(alone.pieces[0].x) > 5 ? SIMD3(prop.size.z, prop.size.y, prop.size.x) : prop.size
             #expect(abs(size.x - turned.x) < 0.35 && abs(size.y - turned.y) < 0.25 && abs(size.z - turned.z) < 0.35, "\(prop.id) is \(size), not \(turned)")
             switch prop.stands {
-            case .floor, .onTop: #expect(abs(low.y) < 0.03, "\(prop.id) floats at \(low.y)")
+            case .floor, .onTop: #expect(abs(low.y + prop.sunk) < 0.03, "\(prop.id) floats at \(low.y)")
             case .hanging: #expect(low.y > 0.3 && (abs(low.x + place.width / 2) < 0.05 || abs(high.x - place.width / 2) < 0.05 || abs(low.z + place.depth / 2) < 0.05 || abs(high.z - place.depth / 2) < 0.05), "\(prop.id) hangs in the air")
             case .ceiling: #expect(abs(high.y - place.height) < 0.05)
             }
         }
         // Every lamp that came along has a switch of its own.
         #expect(Set(set.manifest.practicals.map(\.id)).count == set.manifest.practicals.count)
-        #expect(set.manifest.practicals.count == 6)
+        #expect(set.manifest.practicals.count == 2 + Prop.all.count { $0.shelf == .light })
+    }
+
+    /// Three sets have a lamp that is just called `lamp` at home.
+    @Test func `Every lamp has a switch that turns off its own shade and no other`() throws {
+        var place = Location.room(named: "Lamps")
+        place.openings = []
+        place.pieces = [.init(prop: "table", x: -1, z: 0), .init(prop: "lamp", x: -1, z: 0), .init(prop: "oilLamp", x: 1.5, z: 1), .init(prop: "tinLamp", x: 0, z: -0.8), .init(prop: "tinLamp", x: 1, z: -0.8), .init(prop: "candles", x: 0, z: 1)]
+        let m = try SetBuilder.build(place, store: Self.store).manifest, lamps = m.practicals.map(\.id)
+        #expect(lamps.count == 5 && Set(lamps).count == 5, "\(lamps)")
+        let glowing = m.instances.compactMap { part in m.materials[m.meshes[part.mesh].material].practical.map { (part.item, $0) } }
+        #expect(Set(glowing.map(\.1)) == Set(lamps))
+        for lamp in lamps { #expect(Set(glowing.filter { $0.1 == lamp }.map(\.0)).count == 1, "\(lamp) switches \(glowing)") }
+        // Each hangs or stands where its lamp does.
+        let tin = m.practicals.filter { $0.label == "Tin hanging lamp" }.map(\.position.x).sorted()
+        #expect(tin.count == 2 && abs(tin[0]) < 0.05 && abs(tin[1] - 1) < 0.05)
+        // Many small flames make no highlight that looks like one large lamp.
+        #expect(m.practicals.filter { $0.isMany == true }.map(\.label) == ["Candles in bowls"])
+    }
+
+    @Test func `A lamp that is carried out of the set takes its light along`() throws {
+        for id in ["office", "living", "alley", "desert", "stage", "cafe", "interview", "ward", "school", "yard", "roof"] {
+            let set = try Self.store(id).manifest
+            var things: [String: Set<String>] = [:]
+            for instance in set.instances { if let lamp = set.materials[set.meshes[instance.mesh].material].practical { things[lamp, default: []].insert(instance.item) } }
+            #expect(set.practicals(without: []).map(\.id) == set.practicals.map(\.id))
+            #expect(set.practicals(without: ["wild wall"]).count == set.practicals.count, "\(id): the camera takes the wall out, and no lamp")
+            for (lamp, items) in things {
+                let left = set.practicals(without: items).map(\.id)
+                #expect(!left.contains(lamp), "\(id): \(lamp) burns on without \(items.sorted())")
+                for other in set.practicals where things[other.id].map({ !$0.isSubset(of: items) }) ?? true { #expect(left.contains(other.id), "\(id): \(other.id) went out with \(items.sorted())") }
+            }
+        }
+    }
+
+    @Test func `A place sounds like what stands in it`() {
+        func family(_ props: [String], _ ground: Location.Ground, outside: Bool = false) -> String {
+            var place = outside ? Location.outside(named: "Place") : .room(named: "Place")
+            (place.ground, place.pieces) = (ground, props.map { .init(prop: $0, x: 0, z: 0) })
+            return String(place.id.prefix { $0 != "~" })
+        }
+        #expect(family(["sofa"], .parquet) == "office" && family(["sofa"], .concrete) == "stage" && family(["clock", "counter"], .concrete) == "living")
+        #expect(family(["blackboard", "schoolDesk"], .boards) == "school" && family(["counter"], .concrete) == "cafe" && family(["hospitalBed"], .concrete) == "ward")
+        // Steps on parquet do not sound like steps on tiles, whatever stands there.
+        #expect(family(["counter"], .parquet) == "office")
+        #expect(family(["pool"], .asphalt, outside: true) == "yard" && family(["waterTank"], .concrete, outside: true) == "roof")
+        #expect(family([], .asphalt, outside: true) == "alley" && family(["pool"], .earth, outside: true) == "desert")
     }
 
     @Test func `A window is a hole of the size that was measured`() throws {

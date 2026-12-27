@@ -67,18 +67,55 @@ import Testing
         #expect(abs(open - closed - 1) < 0.12)
     }
 
-    @Test("Every set renders a picture with something in it", arguments: ["office", "living", "alley", "desert", "stage"])
+    @Test("Every set renders a picture with something in it", arguments: ["office", "living", "alley", "desert", "stage", "cafe", "interview", "ward", "school", "yard", "roof"])
     func sets(id: String) throws {
-        let manifest = try bench.content.manifest(id)
+        let manifest = try bench.content.manifest(id), isByDay = ["living", "desert", "yard", "school"].contains(id)
         #expect(manifest.marks.count >= 4)
         var c = CameraState(position: SIMD3(0.3, 1.5, 4), focalLength: 28)
         c.aim(at: SIMD3(0, 1.3, -1))
-        c.exposure = ExposureSettings(tStop: 4, exposureIndex: 800, neutralDensity: id == "desert" ? 5 : id == "living" ? 2 : 0)
-        let state = StageState(set: id, camera: c, atmosphere: Atmosphere(hour: id == "office" || id == "alley" ? 23 : 15))
+        c.exposure = ExposureSettings(tStop: 4, exposureIndex: 800, neutralDensity: id == "desert" || id == "yard" ? 5 : id == "living" || id == "school" ? 2 : 0)
+        let state = StageState(set: id, camera: c, atmosphere: Atmosphere(hour: isByDay || id == "stage" ? 15 : 23))
         let image = try bench.photograph(Setup(state: state), people: [:], poses: [:], width: 320)
         #expect(image.width == 320)
         let s = try PictureStatistics(#require(bench.renderer.scope))
         #expect(s.averageStops > -7 && s.averageStops < 3 && s.spread > 1, "\(s)")
+    }
+
+    @Test("Whoever strikes the neon sign takes its light along")
+    func struckLamp() throws {
+        let manifest = try bench.content.manifest("cafe"), sign = try #require(manifest.practicals.first { $0.id == "neon" })
+        func lux(_ struck: Set<String>) throws -> Double {
+            var state = StageState(set: "cafe", atmosphere: Atmosphere(hour: 23, haze: 0))
+            state.struck = struck
+            for lamp in manifest.practicals where lamp.id != sign.id { state.practicals[lamp.id] = PracticalSetting(isOn: false) }
+            var frame = StageFrame(state: state, poses: [:], time: 0)
+            frame.meters = [MeterRequest(id: "m", position: sign.position + sign.direction * 1.2, normal: -sign.direction)]
+            _ = try bench.renderer.still(frame, width: 192, height: 108)
+            return try #require(bench.renderer.meters["m"]).lux
+        }
+        let lit = try lux([]), dark = try lux(["neon sign"])
+        #expect(lit > 5 && dark < lit / 20, "\(lit) lux with the sign, \(dark) without")
+    }
+
+    /// Six candles float on the pool. Together they are one lamp in the middle, which nobody may see in the water.
+    @Test("A lamp that stands for many flames leaves no highlight of its own")
+    func candles() throws {
+        var c = CameraState(position: SIMD3(1.6, 2.2, 2.6), focalLength: 32, whiteBalance: 3200, aspect: .scope)
+        c.aim(at: SIMD3(0, 0.3, 0))
+        c.exposure = ExposureSettings(tStop: 2, exposureIndex: 1600)
+        var state = StageState(set: "yard", camera: c, atmosphere: Atmosphere(hour: 21, haze: 0))
+        for lamp in ["glass", "lamp", "bulbs", "lantern"] { state.practicals[lamp] = PracticalSetting(isOn: false) }
+        let image = try bench.photograph(Setup(state: state), people: [:], poses: [:], width: 480), data = try #require(image.dataProvider?.data as Data?)
+        let from = image.height * 58 / 100 ..< image.height * 72 / 100, across = image.width * 50 / 100 ..< image.width * 58 / 100, size = image.bitsPerPixel / 8
+        var bright = 0, all = 0
+        for y in from {
+            for x in across {
+                let at = data.startIndex + y * image.bytesPerRow + x * size
+                all += 1
+                if (0 ..< 3).contains(where: { data[at + $0] > 150 }) { bright += 1 }
+            }
+        }
+        #expect(bright * 20 < all, "\(bright) of \(all) points of the water shine")
     }
 
     @Test("A bright screen shows lamps brighter than white, and everything else as before")
@@ -171,6 +208,17 @@ import Testing
         }
         // A slice of a longer file counts from its own start.
         #expect(try TextureFile((Data([1, 2, 3]) + good).dropFirst(3), name: "slice").levels.last?.upperBound == good.count)
+    }
+
+    /// The two spare bits of a normal say how little light gets there. Without them the sky shines on teeth from inside.
+    @Test("No light gets into a mouth from the inside", arguments: ["anna", "bruno", "frank", "helen", "ines", "julian", "leo", "mara", "mina", "nora", "otis", "ruth", "sam", "theo", "viktor", "walter"])
+    func mouths(_ cast: String) throws {
+        struct Listing: Decodable { var vertexCount: Int }
+        let folder = StageContent.locate().appending(path: "actors"), count = try JSONDecoder().decode(Listing.self, from: Data(contentsOf: folder.appending(path: "\(cast).json"))).vertexCount
+        let data = try Data(contentsOf: folder.appending(path: "\(cast).bin"), options: .mappedIfSafe)
+        let shut = data.withUnsafeBytes { bytes in (0 ..< count).map { bytes.loadUnaligned(fromByteOffset: $0 * 36 + 12, as: UInt32.self) >> 30 } }
+        let dark = shut.count { $0 == 3 }, open = shut.count { $0 == 0 }
+        #expect(dark > 60 && open > count / 2, "\(dark) points of \(count) are dark, \(open) are open")
     }
 
     @Test("Textures hold what MetalKit reads from the same files")

@@ -559,7 +559,7 @@ public extension RunGame {
         switch phase {
         case .fetch:
             let wanted = errand.ware
-            if inHand == wanted { return world.distance(to: wanted.who) < 1.5 ? FloorMove(.use, on: "run.give.\(wanted.who)") : go(to: wanted.who, world) }
+            if inHand == wanted { return isBeside(wanted.who, world) ? FloorMove(.use, on: "run.give.\(wanted.who)") : go(to: wanted.who, world) }
             guard let place = places[wanted.id] else { return FloorMove() }
             // Whoever has it in their back goes to it as if it were far away, and that turns them round.
             if reachable(world).first?.ware == wanted, world.effort(to: place.at) < FloorWorld.arm, world.player?.isIdle == true { return FloorMove(.use, on: "run.take.\(wanted.id)") }
@@ -572,11 +572,18 @@ public extension RunGame {
             return world.distance(to: place.at) < 1.2 && world.player?.isIdle == true ? FloorMove(.use, on: "run.tray") : go(to: SIMD2(place.at.x, place.at.z), world)
         case .serve:
             guard let next else { return FloorMove() }
-            return world.distance(to: next.id) < 1.5 ? FloorMove(.use, on: "run.serve.\(next.id)") : go(to: next.id, world)
+            return isBeside(next.id, world) ? FloorMove(.use, on: "run.serve.\(next.id)") : go(to: next.id, world)
         case let .ask(person): return .press("want.\(guests.first { $0.id == person }?.drink.rawValue ?? "")", world)
         case .notes: return .press(world.choices.contains { $0.id == "keep" } ? "keep" : "again.next", world)
         case .brief, .thanks, .over: return FloorMove()
         }
+    }
+
+    /// As near as one gets: next to them, or a long arm away where a camera or a table leaves no room.
+    private func isBeside(_ person: String, _ world: FloorWorld) -> Bool {
+        if world.distance(to: person) < 1.5 { return true }
+        guard world.player?.isIdle == true, let place = DirectGame.front(of: person, world) else { return false }
+        return simd_distance(place, world.place) < 0.3 && world.distance(to: person) < FloorWorld.arm - 0.3
     }
 
     private func go(to person: String, _ world: FloorWorld) -> FloorMove {

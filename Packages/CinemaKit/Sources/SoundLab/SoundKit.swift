@@ -78,11 +78,17 @@ public final class SoundKit: @unchecked Sendable {
         let set = set.setFamily, name = switch set {
         case "office", "living", "desert": "\(set)-\(isNight ? "night" : "day")"
         case "alley": "alley"
+        // A recording of a place like it, and on top of that what only this one has: cups, a lamp that hums, a heart behind a door.
+        case "cafe": "office-\(isNight ? "night" : "day")"
+        case "school": "living-\(isNight ? "night" : "day")"
+        case "yard": "desert-day"
+        case "roof": "alley"
         default: "stage"
         }
         guard let bed = recorded("beds/\(name).flac") else { return Ambience.bed(set: set, isNight: isNight, seconds: seconds) }
         var out = bed
         // The living room has a clock, and everyone who ever recorded there knows it.
+        if ["cafe", "school", "yard", "roof", "interview", "ward"].contains(set) { out.add(Ambience.bed(set: set, isNight: isNight, seconds: out.duration, isBare: true), at: 0) }
         if set == "living" { for i in stride(from: 0.0, to: out.duration - 0.2, by: 1) { out.add(Ambience.tick(Int(i).isMultiple(of: 2)), at: i, gain: 0.05) } }
         return out.duration < seconds ? out.looped(to: seconds) : out
     }

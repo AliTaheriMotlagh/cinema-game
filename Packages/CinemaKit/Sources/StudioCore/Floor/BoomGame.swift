@@ -36,7 +36,7 @@ public struct BoomGame: FloorGame {
     public var play: ScenePlay? { run.play }
     public var isBusy: Bool { phase != .microphone && phase != .notes }
 
-    static func isInside(_ manifest: SetManifest) -> Bool { !["alley", "desert"].contains(manifest.id) }
+    static func isInside(_ manifest: SetManifest) -> Bool { !["alley", "desert", "yard", "roof"].contains(manifest.id) }
 
     // MARK: Getting ready
 
@@ -106,17 +106,21 @@ public struct BoomGame: FloorGame {
     }
 
     /// Where the eyes want the microphone: over whoever is nearest to the middle of the view, as high as the view is tilted.
+    /// Between two people it glides from the one's distance to the other's: only a fast hand makes a pole knock.
     private func aim(_ world: FloorWorld) -> (tip: SIMD3<Float>, target: SIMD3<Float>, reach: Float) {
         let here = world.place, ahead = SIMD2<Float>(-sin(world.yaw), -cos(world.yaw)), look = atan2(ahead.x, ahead.y)
-        var reach = pole.reach, high: Float = world.over(here).y + 1.5, off = Float.infinity, mouth: SIMD3<Float>?
+        var far: Float = 0, tall: Float = 0, all: Float = 0, off = Float.infinity, mouth: SIMD3<Float>?
         for id in run.parts.values.sorted() {
             guard let face = world.people[id] else { continue }
             let at = face.mouth + face.facing * 0.22, gap = SIMD2(at.x, at.z) - here
-            let angle = abs(Walker.difference(look, atan2(gap.x, gap.y)))
-            guard angle < off else { continue }
-            (off, reach, high, mouth) = (angle, simd_length(gap), face.mouth.y, face.mouth)
+            let angle = abs(Walker.difference(look, atan2(gap.x, gap.y))), share: Float = 1 / ((angle + 0.02) * (angle + 0.02))
+            far += simd_length(gap) * share
+            tall += face.mouth.y * share
+            all += share
+            if angle < off { (off, mouth) = (angle, face.mouth) }
         }
-        reach = min(PoleHands.longest, max(0.9, reach))
+        let high: Float = all > 0 ? tall / all : world.over(here).y + 1.5
+        let reach: Float = min(PoleHands.longest, max(0.9, all > 0 ? far / all : pole.reach))
         let up: Float = min(1.6, max(0.1, 0.55 + (world.pitch + 0.14) * 1.3))
         let tip = SIMD3(here.x + ahead.x * reach, high + up, here.y + ahead.y * reach)
         return (tip, off < 0.45 ? mouth ?? tip - SIMD3(0, 0.5, 0) : SIMD3(tip.x, high, tip.z), reach)
@@ -471,14 +475,30 @@ public extension BoomGame {
         return SIMD2(atan2(-gap.x, -gap.y), (up - 0.55) / 1.3 - 0.14)
     }
 
-    /// Goes along when somebody walks away from under the pole, and out of the picture when it comes nearer.
+    /// Goes along when somebody walks away from under the pole, and out of the picture when it comes nearer. It was at the
+    /// rehearsal, so it knows every picture that this shot will be.
     private func near(_ world: FloorWorld) -> SIMD2<Float>? {
-        let frame = FilmFrame(world.camera)
-        if world.sees(world.place, frame, margin: 0.06), let place = world.wayOut(from: world.place, [frame]) { return FloorMove.step(to: place, world) }
+        let frame = FilmFrame(world.camera), all = world.frames(isWholeShot: true)
+        if world.sees(world.place, frame, margin: 0.06), let place = world.wayOut(from: world.place, all) ?? world.wayOut(from: world.place, [frame]) { return world.stepping(to: place) }
         guard let face = world.people[run.speaker(world)] else { return nil }
         let at = face.mouth + face.facing * 0.22, gap = SIMD2(at.x, at.z) - world.place, far = simd_length(gap)
-        guard far > PoleHands.longest - 0.15 else { return nil }
+        guard far > PoleHands.longest - 0.15 else { return outOfTheLight(world, face, all) }
         let step = gap / far, next = world.place + step * 0.4
-        return world.sees(next, frame, margin: 0.06) ? nil : step * 0.7
+        return all.contains { world.sees(next, $0, margin: 0.06) } ? nil : step * 0.7
+    }
+
+    /// A step round when the pole hangs in front of the key: the nearest place from which its shadow falls beside the face.
+    private func outOfTheLight(_ world: FloorWorld, _ face: Landmarks, _ frames: [FilmFrame]) -> SIMD2<Float>? {
+        guard let boom = world.boom, BoomScience.shadow(on: face, tip: boom.tip, end: boom.end ?? boom.tip, lamps: world.lamps) > 0.3 else { return nil }
+        let mouth = SIMD2(face.mouth.x, face.mouth.z)
+        var best: (place: SIMD2<Float>, far: Float)?
+        for far in [Float(0.5), 0.9, 1.3, 1.8] where best == nil {
+            for turn in 0 ..< 12 {
+                let angle = Float(turn) / 12 * 2 * .pi, place = world.place + SIMD2(sin(angle), cos(angle)) * far, reach = simd_distance(place, mouth)
+                guard reach < PoleHands.longest - 0.3, reach > 1.2, world.isClear(place, radius: 0.3), !frames.contains(where: { world.sees(place, $0, margin: 0.06) }), BoomScience.shadow(on: face, tip: boom.tip, end: world.over(place, 1.94), lamps: world.lamps) < 0.05, world.walk(to: place, from: world.place)?.count == 1 else { continue }
+                if reach < best?.far ?? .infinity { best = (place, reach) }
+            }
+        }
+        return best.flatMap { FloorMove.step(to: $0.place, world) }
     }
 }

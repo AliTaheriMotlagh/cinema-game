@@ -63,6 +63,8 @@ public struct FloorPlan: Sendable {
             switch name {
             case "alley": alley()
             case "desert": desert()
+            case "yard": yard()
+            case "roof": roof()
             default: stage()
             }
         }
@@ -77,6 +79,12 @@ public struct FloorPlan: Sendable {
         "office": [Shelf(0.84, 0.787, -1.1, turn: 0.4), Shelf(-0.27, 0.787, -0.6, turn: 0.5), Shelf(0.45, 0.787, -0.47, turn: 0.3)],
         "living": [Shelf(1.62, 0.783, 1.42, turn: 0.4), Shelf(2.2, 0.783, 1.76, turn: 1.4), Shelf(-0.3, 0.42, -0.2, turn: 0.3)],
         "alley": [Shelf(-2.63, 1.12, -0.9, turn: 1.57)],
+        "cafe": [Shelf(-0.62, 1.083, -1.42, turn: 0.3), Shelf(1.72, 1.083, -1.42, turn: -0.4), Shelf(0.98, 0.747, 0.72, turn: 0.2)],
+        "interview": [Shelf(0.12, 0.751, -0.62, turn: 0.35), Shelf(0.42, 0.751, -0.28, turn: -0.5), Shelf(0.02, 0.751, -0.2, turn: 0.2)],
+        "ward": [Shelf(1.24, 0.425, 0.34, turn: 1.3), Shelf(1.24, 0.425, 1.58, turn: 1.9), Shelf(1.05, 0.636, -3.65, turn: 0.4)],
+        "yard": [Shelf(2.3, 0.434, -1.85, turn: 0.4), Shelf(3.45, 0.434, -1.85, turn: -0.3), Shelf(1.23, 0.341, 0.4, turn: 0.2)],
+        "school": [Shelf(2.52, 0.725, -0.2, turn: 1.3), Shelf(2.3, 0.725, -0.72, turn: 1.8), Shelf(-0.75, 0.884, 1.05, turn: 0.4)],
+        "roof": [Shelf(-5.62, 0.47, -0.62, turn: 0.5), Shelf(-3.3, 0.321, 0.72, turn: 0.2)],
     ]
 
     private mutating func bring(_ item: String, _ model: String, _ x: Float, _ z: Float, turn: Float = 0, up: Float = 0) {
@@ -213,6 +221,62 @@ public struct FloorPlan: Sendable {
         bring("applebox", "full", 6.2, 9.15, turn: .pi)
     }
 
+    /// The courtyard is as wide as a room, and as long as two. The front half of it belongs to the crew.
+    private mutating func yard() {
+        posts = [
+            "bruno": Post(0.15, 4.7), "mina": Post(-0.75, 4.3, facing: 2.9), "frank": Post(2.3, 6.3, facing: -2.9), "anna": Post(3.2, 6.3, facing: -2.7), "nora": Post(1.25, 5.6, facing: -3.0),
+            "leo": Post(-2.5, 4.0, facing: 2.6), "viktor": Post(-3.6, 2.3, facing: 2.1), "helen": Post(3.0, 8.3, facing: -2.6),
+        ]
+        camera = SIMD3(0.75, 1.5, 3.4)
+        door = Post(0.3, 9.3)
+        village = Post(2.5, 6.2)
+        mirror = Post(3.75, 8.5, facing: 0)
+        corner = Post(1.6, 8.3)
+        (bell, power) = (SIMD3(1.25, 1.5, 5.6), SIMD3(-3.9, 0.6, 9.1))
+        lantern(1.5, 7.3, height: 3)
+        tables = [Post(-1.5, 9.35), Post(-2.6, 9.35)]
+        stores = [SIMD2(-3.9, 7.9), SIMD2(-3.9, 6.9), SIMD2(1.5, 9.4), SIMD2(2.5, 9.4)]
+        bring("monitor", "director", 2.5, 5.3, turn: -0.2)
+        bring("recorder", "cart", -2.9, 5.0, turn: 0.3)
+        bring("wardrobe", "rail", 4.05, 6.9, turn: -.pi / 2)
+        bring("power", "generator", -3.9, 9.1, turn: 0.8)
+        bring("daylight", "4k", -3.9, 3.35, turn: -2.4)
+        bring("reflector", "round", -3.1, 3.1, turn: -2.5)
+        bring("applebox", "set", 3.95, 4.7, turn: 0.3)
+        bring("cstand", "forty", 4.0, 3.6, turn: -2.4)
+        bring("sandbag", "bag", 3.6, 3.4, turn: 0.4)
+        bring("makeup", "kit", 3.75, 9.1, turn: .pi, up: 0.2)
+        bring("applebox", "full", 3.75, 9.1, turn: .pi)
+    }
+
+    private mutating func roof() {
+        posts = [
+            "bruno": Post(0.15, 4.6), "mina": Post(-0.75, 4.2, facing: 2.9), "frank": Post(2.9, 6.4, facing: -2.9), "anna": Post(3.8, 6.4, facing: -2.7), "nora": Post(1.5, 5.7, facing: -3.0),
+            "leo": Post(-2.7, 3.9, facing: 2.6), "viktor": Post(-4.4, 2.7, facing: 2.1), "helen": Post(4.9, 8.2, facing: -2.6),
+        ]
+        camera = SIMD3(0.8, 1.5, 3.7)
+        door = Post(0.3, 10.2)
+        village = Post(3.1, 6.3)
+        mirror = Post(5.7, 8.5, facing: 0)
+        corner = Post(3.6, 9.0)
+        (bell, power) = (SIMD3(1.5, 1.5, 5.7), SIMD3(-5.8, 0.6, 9.4))
+        lantern(2.1, 7.8, height: 3)
+        tables = [Post(-1.6, 10.2), Post(-2.75, 10.2)]
+        stores = [SIMD2(-4.2, 9.9), SIMD2(-5.8, 7.6), SIMD2(1.7, 10.2), SIMD2(2.7, 10.2)]
+        bring("monitor", "director", 3.1, 5.4, turn: -0.2)
+        bring("recorder", "cart", -3.2, 5.1, turn: 0.3)
+        bring("butterfly", "twelve", 5.6, 6.8, turn: -0.3)
+        bring("wardrobe", "rail", 5.9, 10.2, turn: 2.6)
+        bring("power", "generator", -5.8, 9.4, turn: 0.8)
+        bring("daylight", "4k", -5.4, 4.1, turn: -2.4)
+        bring("applebox", "set", 4.9, 4.9, turn: 0.3)
+        bring("cstand", "forty", -5.8, 5.6, turn: 0.4)
+        bring("sandbag", "bag", -5.0, 5.0, turn: 0.4)
+        bring("wind", "drum", 5.7, 3.6, turn: 2.2)
+        bring("makeup", "kit", 5.7, 9.1, turn: .pi, up: 0.2)
+        bring("applebox", "full", 5.7, 9.1, turn: .pi)
+    }
+
     private mutating func stage() {
         posts = [
             "bruno": Post(-0.5, 4.9), "mina": Post(-1.3, 4.4, facing: 2.8), "frank": Post(2.6, 5.3), "anna": Post(3.5, 5.3, facing: -2.9), "nora": Post(1.3, 5.0, facing: -2.9),
@@ -249,5 +313,19 @@ public struct FloorPlan: Sendable {
             Seat("dining.1", SIMD3(1.05, 0, 1.45), facing: 1.45), Seat("dining.2", SIMD3(2.85, 0, 1.85), facing: -1.8),
         ],
         "stage": [Seat("chair", SIMD3(-3.94, 0, 2.62), facing: 2.6)],
+        "cafe": [
+            Seat("table", SIMD3(-2.8, 0, -0.2), facing: .pi / 2, from: SIMD2(-2.62, 0.5)), Seat("across", SIMD3(-1.56, 0, -0.2), facing: -.pi / 2, from: SIMD2(-1.45, 0.42)),
+            Seat("middle", SIMD3(1.46, 0, 0.62), facing: -1.05, from: SIMD2(1.62, 0.1)), Seat("wall", SIMD3(2.75, 0, 0.84), facing: .pi, from: SIMD2(2.15, 0.85)),
+        ],
+        "interview": [
+            Seat("left", SIMD3(-0.98, 0, -0.45), facing: .pi / 2, from: SIMD2(-1.05, 0.2)), Seat("right", SIMD3(0.98, 0, -0.45), facing: -.pi / 2, from: SIMD2(1.05, 0.2)),
+            Seat("spare", SIMD3(-1.98, 0, 1.77), facing: 1.05),
+        ],
+        "ward": [Seat("wait", SIMD3(1.27, -0.02, 0.95), facing: -.pi / 2)],
+        "yard": [Seat("bench", SIMD3(2.06, -0.02, -2.3), facing: -.pi / 2), Seat("front", SIMD3(2.75, -0.02, -1.78), facing: 0)],
+        "school": [
+            Seat("pupil", SIMD3(0.2, 0.01, -0.35), facing: .pi / 2, from: SIMD2(0.12, 0.28)), Seat("teacher", SIMD3(3.26, -0.01, 0.73), facing: -2.1, from: SIMD2(2.8, 1.12)), Seat("last", SIMD3(-1.31, 0.01, 1.05), facing: .pi / 2, from: SIMD2(-1.38, 0.4)),
+        ],
+        "roof": [Seat("chair.left", SIMD3(2.33, -0.01, 0.92), facing: -2.62), Seat("chair.right", SIMD3(3.5, -0.01, 0.75), facing: -0.35)],
     ]
 }

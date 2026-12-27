@@ -144,6 +144,8 @@ public struct CallGame: FloorGame {
     private static let belongings: [String: [(model: String, name: String)]] = [
         "office": [("reel", "the film reel"), ("phone", "the telephone")], "alley": [("umbrella", "the umbrella"), ("torch", "the torch")], "living": [("book", "the book"), ("vase", "the vase")],
         "desert": [("canteen", "the canteen"), ("hat", "the hat")], "stage": [("candle", "the candle"), ("letter", "the letter")],
+        "cafe": [("news", "the newspaper"), ("tray", "the tray")], "interview": [("phone", "the telephone"), ("photo", "the photograph")], "ward": [("hat", "the hat"), ("news", "the newspaper")],
+        "yard": [("book", "the book"), ("candle", "the candle")], "school": [("letter", "the letter"), ("book", "the book")], "roof": [("torch", "the torch"), ("hat", "the hat")],
     ]
 
     /// On the floor of the scene, or on the cloth that lies there.
@@ -247,14 +249,22 @@ public struct CallGame: FloorGame {
         }
         all.shuffle(using: &world.dice)
         let copy = world, cameras = Self.cameras(world.frames(isWholeShot: true))
-        return all.first { (place: SIMD2<Float>) -> Bool in
+        // In a narrow room the actors on their marks may stand in the only way there.
+        let cast: [Walker.Obstacle] = marks.map { Walker.Obstacle(at: $0, radius: 0.24) }
+        func suits(_ place: SIMD2<Float>, _ width: Float) -> Bool {
             guard copy.isClear(place, radius: radius), !isTaken(place, marks) else { return false }
             if let isSeen {
-                let isInPicture: Bool = frames.contains { copy.sees(place, $0) }
+                // Behind a wall of the set nobody is in the picture, whatever the angle says.
+                let isInPicture: Bool = frames.contains { frame in
+                    let lens = SIMD2<Float>(frame.camera.position.x, frame.camera.position.z)
+                    return copy.sees(place, frame) && (!isSeen || copy.floor.ground.sight(from: lens, to: place) > 0.96)
+                }
                 if isInPicture != isSeen { return false }
             }
-            return !cameras.contains { simd_distance($0.at, place) < 0.8 } && copy.reaches(place, others: cameras)
+            return !cameras.contains { simd_distance($0.at, place) < 0.8 } && copy.reaches(place, others: cameras + cast, radius: width)
         }
+        // Where the way is as narrow as the shoulders one could get stuck, so such a place comes last.
+        return all.first { suits($0, 0.29) } ?? all.first { suits($0, Ground.shoulder) }
     }
 
     private static func middle(_ places: [SIMD2<Float>]) -> SIMD2<Float> {
@@ -643,7 +653,7 @@ public struct CallGame: FloorGame {
 
     /// Both marks lie where they belong, before the next thing goes wrong.
     private func restore(_ world: inout FloorWorld) {
-        for (i, part) in run.parts.keys.sorted().enumerated() where !world.tape.contains(where: { $0.id == "mark.\(part)" }) {
+        for (i, part) in run.parts.keys.sorted().enumerated() where run.seat(part, world) == nil && !world.tape.contains(where: { $0.id == "mark.\(part)" }) {
             guard let mark = run.script.mark(part, in: world.manifest) else { continue }
             world.tape.append(TapeMark("mark.\(part)", at: SIMD2(mark.position.x, mark.position.z), facing: mark.facing, colour: ["red", "blue"][i % 2]))
         }

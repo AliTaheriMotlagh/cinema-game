@@ -123,9 +123,10 @@ struct BoomWatch: Sendable {
         let early = TakeSheet.mean(late.map { TakeSheet.near($0, 0, within: 0.25, gone: 1.7) })
         let clean = max(0, 1 - Double(dips) * 0.3 - dipped * 0.18 - strayed * 0.25)
         let quiet = max(0, 1 - Double(knocks) * 0.2), dark = spoken > 0 ? max(0, 1 - shaded / spoken * 2.5) : 1
+        let seen = dips > 0 ? say("\(dips) times in the frame") : strayed > 0.05 ? say("\(strayed, digits: 1) seconds of you in the frame") : "Never seen".said
         var out = [
             SheetNote("Near the mouth", close, say("\(close * 100, digits: 0)% of what this frame allows"), weight: 2.5, good: "I heard them breathe. That is where the acting is.", bad: "You were a room away from them. Nearer, until Bruno complains, and then a finger back."),
-            SheetNote("Out of the picture", clean, dips == 0 ? "Never seen".said : say("\(dips) times in the frame"), weight: 2.5, good: "Bruno never saw you, and the cinema will not either.", bad: strayed > 0.4 ? "You were in the picture yourself. Look where the lens looks before you look where they speak." : "The microphone was in the picture. The best sound in the world, and nobody can use it."),
+            SheetNote("Out of the picture", clean, seen, weight: 2.5, good: "Bruno never saw you, and the cinema will not either.", bad: strayed > 0.4 ? "You were in the picture yourself. Look where the lens looks before you look where they speak." : "The microphone was in the picture. The best sound in the world, and nobody can use it."),
         ]
         if !late.isEmpty {
             out.append(SheetNote("On the word", early, say("\(first, digits: 1) seconds behind a line"), weight: 2, good: "You were there before they spoke. You know the scene.", bad: "You follow the voices. Learn who comes next, and be there before the word."))

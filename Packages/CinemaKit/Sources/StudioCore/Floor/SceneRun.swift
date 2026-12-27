@@ -60,13 +60,29 @@ public struct SceneRun: Sendable {
         guard let mark = script.mark(part, in: world.manifest) else { return }
         parts[part] = id
         if !world.inScene.contains(id) { world.inScene.append(id) }
-        let place = SIMD2(mark.position.x, mark.position.z)
-        world.tape.append(TapeMark("mark.\(part)", at: place, facing: mark.facing, colour: colour))
+        // Whoever begins on a chair needs no tape.
+        if seat(part, world) == nil { world.tape.append(TapeMark("mark.\(part)", at: SIMD2(mark.position.x, mark.position.z), facing: mark.facing, colour: colour)) }
         guard id != FloorWorld.player else { return }
         // Whoever comes second waits a step beside the first.
         let corner = world.plan.corner, beside = SIMD2<Float>(cos(corner.facing), -sin(corner.facing)) * Float(parts.count - 1) * 0.8
         world.floor.add(id, cast: cast, isFemale: CastMember.named(cast).isFemale, at: corner.place + beside, facing: corner.facing)
-        world.floor.tell(id, [.go(place, pace: 0.75), .face(facing(part, world))])
+        world.floor.tell(id, wayTo(part, world))
+    }
+
+    /// The chair on which a part begins.
+    func seat(_ part: String, _ world: FloorWorld) -> Seat? { script.mark(part, in: world.manifest).flatMap(world.seat) }
+
+    /// How somebody comes to where the scene begins for them: onto their mark, or onto their chair.
+    private func wayTo(_ part: String, pace: Float = 0.75, _ world: FloorWorld) -> [SetFloor.Order] {
+        if let seat = seat(part, world) { return [.go(seat.front, pace: pace), .face(seat.facing), .sit(seat)] }
+        guard let place = first(part, world) else { return [] }
+        return [.go(place, pace: pace), .face(facing(part, world))]
+    }
+
+    /// Sits on their own chair already.
+    func sits(_ id: String, as part: String, _ world: FloorWorld) -> Bool {
+        guard let seat = seat(part, world), let there = world.floor[id], there.walker.posture == .sitting else { return false }
+        return simd_distance(there.place, SIMD2(seat.place.x, seat.place.z)) < 0.3
     }
 
     /// Both parts for people of the company, while the player does something else.
@@ -128,9 +144,16 @@ public struct SceneRun: Sendable {
     func isSet(_ world: FloorWorld) -> Bool {
         parts.allSatisfy { part, id in
             guard id != FloorWorld.player, let there = world.floor[id], let place = first(part, world) else { return true }
+            if seat(part, world) != nil { return there.isIdle && sits(id, as: part, world) }
             let gap = simd_distance(there.place, place)
             return there.isIdle && (gap < 0.5 || gap < 1.2 && isTaken(place, from: id, world))
         }
+    }
+
+    /// On their mark or on their chair, and quiet.
+    private func isInPlace(_ part: String, _ id: String, _ world: FloorWorld) -> Bool {
+        guard let there = world.floor[id], there.walker.speed < 0.1, let place = first(part, world) else { return false }
+        return seat(part, world) != nil ? sits(id, as: part, world) : simd_distance(there.place, place) < 0.35
     }
 
     /// Where a part stands when the scene begins.
@@ -146,8 +169,9 @@ public struct SceneRun: Sendable {
         guard world.time >= calls else { return }
         calls = world.time + 3
         for (part, id) in parts.sorted(by: { $0.key < $1.key }) where id != FloorWorld.player {
-            guard let there = world.floor[id], there.isIdle, let place = first(part, world), simd_distance(there.place, place) >= 0.5, !isTaken(place, from: id, world) else { continue }
-            world.floor.command(id, [.go(place, pace: 0.75), .face(facing(part, world))])
+            guard let there = world.floor[id], there.isIdle, let place = first(part, world) else { continue }
+            if seat(part, world) != nil { if sits(id, as: part, world) { continue } } else if simd_distance(there.place, place) < 0.5 || isTaken(place, from: id, world) { continue }
+            world.floor.command(id, wayTo(part, world))
         }
     }
 
@@ -158,8 +182,9 @@ public struct SceneRun: Sendable {
         lightUp(&world)
         if isWaiting { callAgain(&world) }
         var people: People = [:]
-        // Before the first take the camera waits for people who stand where they belong.
-        if isWaiting { people = opening } else { for (part, id) in parts { people[part] = world.people[id] } }
+        // Before a take the camera waits for people who stand where they belong, and whoever is there already is seen as they are.
+        if isWaiting { people = opening }
+        for (part, id) in parts where !isWaiting || isInPlace(part, id, world) { people[part] = world.people[id] }
         if !isPlayers(.camera) {
             let ends = play == nil ? [:] : ends(world, people)
             // A copy, because the camera changes the world while it reads the run.
@@ -397,7 +422,8 @@ public struct SceneRun: Sendable {
             // With their eyes on the other one again, or on nothing.
             let way = facing(part, world), ahead = mark.position + SIMD3(sin(way) * 4, 1.5, cos(way) * 4)
             let gaze: ActorTrack.Gaze.Target = parts.first { $0.key != part }.map { .actor($0.value) } ?? .point(ahead)
-            world.floor.command(id, [.go(SIMD2(mark.position.x, mark.position.z), pace: 0.85), .face(way), .look(gaze)])
+            // Nobody gets up to sit down again.
+            world.floor.command(id, (sits(id, as: part, world) ? [] : wayTo(part, pace: 0.85, world)) + [.look(gaze)])
         }
     }
 

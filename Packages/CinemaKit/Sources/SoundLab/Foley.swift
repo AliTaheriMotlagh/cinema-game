@@ -10,7 +10,8 @@ public enum Foley {
             switch set.setFamily {
             case "alley": .wet
             case "desert": .sand
-            case "stage": .concrete
+            case "stage", "cafe", "interview", "ward", "yard": .concrete
+            case "roof": .wet
             default: .wood
             }
         }
@@ -281,10 +282,12 @@ public enum Foley {
 
 /// The sound of a place when nobody speaks. Never silence.
 public enum Ambience {
-    public static func bed(set: String, isNight: Bool, seconds: Double = 24) -> Audio {
+    /// `isBare` leaves out the air and the wind, where a recording has them already.
+    public static func bed(set: String, isNight: Bool, seconds: Double = 24, isBare: Bool = false) -> Audio {
         let n = Int(seconds * Audio.rate)
         var out = Audio(seconds: seconds)
         func pour(_ filterL: Biquad, _ filterR: Biquad, gain: Float, seed: UInt64, swing: Double = 0, period: Double = 9) {
+            guard !isBare else { return }
             var l = filterL, r = filterR, dice = Dice(seed)
             for i in 0 ..< n {
                 let t = Double(i) / Audio.rate
@@ -334,11 +337,62 @@ public enum Ambience {
             pour(.bandPass(330, q: 0.5), .bandPass(300, q: 0.5), gain: 0.05, seed: 31, swing: 0.65, period: 8.3)
             pour(.bandPass(1250, q: 1.4), .bandPass(1120, q: 1.4), gain: 0.011, seed: 32, swing: 0.9, period: 5.9)
             if isNight { sprinkle(every: 0.7, seed: 33) { dice in (cricket(seed: UInt64(dice.next() * 99)), dice.pick(0.012 ... 0.03)) } }
+        case "cafe":
+            pour(.lowPass(230), .lowPass(210), gain: 0.035, seed: 61)
+            hum(100, gain: 0.0011)
+            if isNight, !isBare { rain(0.4) }
+            sprinkle(every: isNight ? 5.5 : 3.2, seed: 62) { dice in (cup(dice.pick(2100 ... 3600)), dice.pick(0.03 ... 0.09)) }
+            sprinkle(every: 12, seed: 63) { dice in (car(seconds: 4.5, seed: UInt64(dice.next() * 999)), dice.pick(0.08 ... 0.18)) }
+        case "interview":
+            // No window: a lamp, a clock, and a building round it that never sleeps.
+            pour(.lowPass(120), .lowPass(110), gain: 0.06, seed: 71)
+            hum(100, gain: 0.0026)
+            for i in stride(from: 0.0, to: seconds - 0.2, by: 1) { out.add(tick(Int(i).isMultiple(of: 2)), at: i, gain: 0.045) }
+        case "ward":
+            pour(.lowPass(180), .lowPass(170), gain: 0.05, seed: 81, swing: 0.1, period: 15)
+            hum(100, gain: 0.0018)
+            for i in stride(from: 0.4, to: seconds - 0.3, by: 1.35) { out.add(beep(), at: i, gain: 0.008) }
+            out = Room(seconds: 1.4, size: 1.3, brightness: 0.5, wet: 0.25).apply(out)
+        case "yard":
+            pour(.bandPass(420, q: 0.5), .bandPass(380, q: 0.5), gain: 0.022, seed: 91, swing: 0.5, period: 9.1)
+            pour(.lowPass(150), .lowPass(140), gain: 0.035, seed: 92)
+            sprinkle(every: 1.3, seed: 93) { dice in (drop(dice.pick(800 ... 1700), seed: UInt64(dice.next() * 9999)), dice.pick(0.02 ... 0.07)) }
+            if !isNight { sprinkle(every: 2.2, seed: 94) { dice in (bird(seed: UInt64(dice.next() * 9999)), dice.pick(0.02 ... 0.05)) } }
+        case "school":
+            pour(.lowPass(210), .lowPass(200), gain: 0.03, seed: 101)
+            // Old radiators knock.
+            sprinkle(every: 6, seed: 102) { dice in (cup(dice.pick(420 ... 700)), dice.pick(0.03 ... 0.07)) }
+            if isNight { sprinkle(every: 13, seed: 103) { dice in (car(seconds: 4.5, seed: UInt64(dice.next() * 999)), dice.pick(0.06 ... 0.14)) } } else { sprinkle(every: 2.6, seed: 104) { dice in (bird(seed: UInt64(dice.next() * 9999)), dice.pick(0.012 ... 0.035)) } }
+        case "roof":
+            pour(.lowPass(130), .lowPass(140), gain: 0.1, seed: 111, swing: 0.2, period: 19)
+            pour(.bandPass(520, q: 0.5), .bandPass(470, q: 0.5), gain: 0.03, seed: 112, swing: 0.7, period: 7.3)
+            hum(100, gain: 0.003)
+            sprinkle(every: 7, seed: 113) { dice in (car(seconds: 6, seed: UInt64(dice.next() * 999)), dice.pick(0.05 ... 0.12)) }
         default:
             pour(.lowPass(200), .lowPass(190), gain: 0.04, seed: 51)
             hum(60, gain: 0.0018)
         }
         return out
+    }
+
+    /// Two pieces of china that touch, or iron when it is low.
+    private static func cup(_ frequency: Float) -> Audio {
+        let f = Double(frequency)
+        let samples = (0 ..< Int(0.35 * Audio.rate)).map { i -> Float in
+            let t = Double(i) / Audio.rate, attack: Double = min(1, t / 0.0006)
+            let low: Double = sin(2 * .pi * f * t) * exp(-t / 0.05), high: Double = sin(2 * .pi * f * 2.71 * t) * exp(-t / 0.022) * 0.5
+            return Float((low + high) * attack)
+        }
+        return Audio(mono: samples, pan: f.truncatingRemainder(dividingBy: 1.7) - 0.85)
+    }
+
+    /// A machine behind a door that counts somebody's heart.
+    private static func beep() -> Audio {
+        let samples = (0 ..< Int(0.12 * Audio.rate)).map { i -> Float in
+            let t = Double(i) / Audio.rate, shape: Double = min(1, t / 0.004) * min(1, (0.12 - t) / 0.01)
+            return Float(sin(2 * .pi * 880 * t) * shape)
+        }
+        return Audio(mono: samples, pan: -0.5)
     }
 
     private static func drop(_ frequency: Float, seed: UInt64) -> Audio {

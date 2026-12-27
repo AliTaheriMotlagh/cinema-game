@@ -32,6 +32,28 @@ extension FloorWorld {
     /// The picture as it is, and before the first word every picture that this shot will be.
     func frames(isWholeShot: Bool) -> [FilmFrame] { [FilmFrame(camera)] + (isWholeShot ? shot : []) }
 
+    /// Every picture that this shot will be, and what the lens passes when it turns from one to the next.
+    var sweep: [FilmFrame] {
+        // It goes to and fro between two faces, and the way is the same every time.
+        func isSame(_ a: CameraState, _ b: CameraState) -> Bool {
+            let turn: Float = (a.yaw - b.yaw).remainder(dividingBy: 2 * .pi), way: Float = simd_distance(a.position, b.position)
+            return abs(turn) < 0.05 && way < 0.15 && a.focalLength == b.focalLength
+        }
+        var out = Array(shot.prefix(1))
+        for (from, to) in zip(shot, shot.dropFirst()) {
+            let turn: Float = (to.camera.yaw - from.camera.yaw).remainder(dividingBy: 2 * .pi), steps = Int(abs(turn) / 0.22) + 1
+            for step in 1 ... steps {
+                let share = Float(step) / Float(steps)
+                var camera = step == steps ? to.camera : from.camera
+                camera.yaw = from.camera.yaw + turn * share
+                camera.pitch = from.camera.pitch + (to.camera.pitch - from.camera.pitch) * share
+                camera.position = from.camera.position + (to.camera.position - from.camera.position) * share
+                if !out.contains(where: { isSame($0.camera, camera) }) { out.append(FilmFrame(camera)) }
+            }
+        }
+        return out
+    }
+
     /// Whoever of the crew is in the picture right now.
     public var intruders: [String] {
         let frame = FilmFrame(camera)
@@ -44,16 +66,31 @@ extension FloorWorld {
         // In a narrow street the way out may lead past the camera, so it can be long.
         for reach in (1 ... 14).map({ Float($0) * 0.45 }) + (7 ... 16).map({ Float($0) }) {
             if reach > 6.5, !found.isEmpty { break }
-            for step in 0 ..< 20 {
-                let angle = Float(step) / 20 * 2 * .pi, place = here + SIMD2(sin(angle), cos(angle)) * reach
+            // From the far end of an alley the only free places are a narrow slit away.
+            let turns = reach > 6.5 ? 90 : 20
+            for step in 0 ..< turns {
+                let angle = Float(step) / Float(turns) * 2 * .pi, place = here + SIMD2(sin(angle), cos(angle)) * reach
                 guard floor.ground.isFree(place, radius: 0.3), !frames.contains(where: { sees(place, $0, margin: 0.1) }), !taken.contains(where: { simd_distance($0, place) < 0.6 }) else { continue }
                 // Not where the scene is played either, even if this picture does not show it.
                 let crowd = inScene.compactMap { floor[$0].map { simd_distance($0.place, place) } }.min() ?? 9
                 let beside = simd_distance(place, SIMD2(camera.position.x, camera.position.z))
-                found.append((place, reach + max(0, 1.6 - crowd) * 3 + max(0, 1 - beside) * 4))
+                // Right at the edge the first turn of the camera finds them again.
+                let edge: Float = frames.contains { sees(place, $0, margin: 0.4) } ? 0.7 : 0
+                found.append((place, reach + max(0, 1.6 - crowd) * 3 + max(0, 1 - beside) * 4 + edge))
             }
         }
-        return found.sorted { $0.cost < $1.cost }.prefix(12).first { reaches($0.place, from: here) }?.place
+        found.sort { $0.cost < $1.cost }
+        guard let first = found.first else { return nil }
+        // Behind a wall is near only for a bird: what counts is the way on foot.
+        if walk(to: first.place, from: here)?.count == 1 { return first.place }
+        let steps = walks(to: found.map(\.place), from: here)
+        var best: (place: SIMD2<Float>, cost: Float)?
+        for (spot, long) in zip(found, steps) {
+            guard let long else { continue }
+            let cost: Float = spot.cost + max(0, long - simd_distance(here, spot.place))
+            if cost < (best?.cost ?? .infinity) { best = (spot.place, cost) }
+        }
+        return best?.place
     }
 
     /// Whoever of the crew is in the picture goes out of it by the shortest way. It is what people on a set do, and nobody has to say it.

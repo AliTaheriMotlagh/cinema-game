@@ -15,13 +15,15 @@ public extension FloorWorld {
         func isFree(_ p: SIMD2<Float>) -> Bool { floor.ground.isFree(p) && !inScene.contains { name in floor[name].map { simd_distance($0.place, p) < 0.55 } ?? false } }
         let half = Float(tan(camera.horizontalFieldOfView / 2))
         var best: (place: SIMD2<Float>, side: Float, cost: Float)?
-        for far in [gap, gap - 0.22, gap - 0.36, gap + 0.25] {
+        for far in [gap, gap + 0.2, gap - 0.14, gap + 0.45, gap - 0.22, gap - 0.36] {
             for side in [Float(0), 0.18, -0.18, 0.36, -0.36, 0.52, -0.52, 0.68, -0.68] {
                 let place = lens + ahead * far + right * side
                 guard isFree(place) else { continue }
                 // With long arms the board is nearer to the middle than whoever holds it.
                 let off = max(0, abs(side) - 0.3), board = far - 0.36
-                let cost = abs(side) * 0.8 + abs(far - gap) + max(0, off + 0.16 - half * board) * 6
+                // A small board can be read, and one that is cut off cannot. So rather a step too far away than one too near.
+                let depth: Float = far < gap ? (gap - far) * 2.2 : (far - gap) * 0.7
+                let cost = abs(side) * 0.8 + depth + max(0, off + 0.16 - half * board) * 6
                 if cost < best?.cost ?? .infinity { best = (place, side, cost) }
             }
         }

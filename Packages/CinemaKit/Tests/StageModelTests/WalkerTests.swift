@@ -71,6 +71,47 @@ struct WalkerTests {
         #expect(room.path(from: start, to: goal, round: [.init(at: .zero, radius: 0.3)]) == nil)
     }
 
+    @Test func `A way is as long as somebody walks it, and a place that nobody gets to has none`() throws {
+        // A wall that is open at one end, and a box without a door.
+        let wall = stride(from: Float(-4), through: 2.6, by: 0.2).map { (at: SIMD2<Float>(0, $0), radius: Float(0.24)) }
+        var box: [(at: SIMD2<Float>, radius: Float)] = []
+        for i in 0 ..< 24 {
+            let turn = Float(i) * .pi / 12, side = SIMD2<Float>(cos(turn), sin(turn))
+            box.append((at: SIMD2<Float>(2.6, 2.6) + side * 0.8, radius: 0.2))
+        }
+        let ground = Self.floor(wall + box), here = SIMD2<Float>(-1, -2), goals: [SIMD2<Float>] = [SIMD2(-2, -2), SIMD2(1, -2), SIMD2(2.6, 2.6)]
+        let lengths = ground.walks(from: here, to: goals)
+        #expect(abs((lengths[0] ?? 0) - 1) < 0.1)
+        var walked: Float = 0, last = here
+        for corner in try #require(ground.path(from: here, to: goals[1])) {
+            walked += simd_distance(last, corner)
+            last = corner
+        }
+        // Two metres through the wall, and more than ten on foot.
+        #expect(walked > 9 && abs((lengths[1] ?? 0) - walked) < walked * 0.15, "\(lengths[1] ?? 0) metres, and \(walked) on foot")
+        #expect(lengths[2] == nil && ground.path(from: here, to: goals[2]) == nil)
+    }
+
+    @Test func `Somebody who stands on the goal does not close the way to it`() throws {
+        let wall = stride(from: Float(-4), through: 2.6, by: 0.2).map { (at: SIMD2<Float>(0, $0), radius: Float(0.24)) }, ground = Self.floor(wall)
+        let goal = SIMD2<Float>(1.5, -1), other = Walker.Obstacle(at: goal + SIMD2(0.2, 0.1), radius: 0.3)
+        let way = try #require(ground.path(from: SIMD2(-1.5, -1), to: goal, round: [other]))
+        #expect(way.contains { $0.y > 2.6 } && simd_distance(way[way.count - 1], goal) < 0.05)
+    }
+
+    @Test(arguments: ["theo", "mara"])
+    func `Whoever is going to sit has their head where the camera looks for it`(cast: String) throws {
+        let isFemale = cast == "mara", rig = try #require(Self.troupe.rigs[cast]), guess = Landmarks(sitting: 1.72, at: .zero, facing: SIMD3(0, 0, 1))
+        func body(_ posture: Mark.Posture) throws -> Landmarks {
+            let actor = ActorState(id: "x", cast: cast, position: .zero, facing: 0, posture: posture)
+            return try rig.landmarks(#require(Self.troupe.poses([actor], performance: Performance.waiting([actor], isFemale: { _ in isFemale }), time: 2)["x"]))
+        }
+        let sits = try body(.sit), stands = try body(.stand)
+        #expect(simd_distance(sits.eyes, guess.eyes) < 0.12, "\(sits.eyes), not \(guess.eyes)")
+        #expect(simd_distance(sits.headTop, guess.headTop) < 0.14 && simd_distance(sits.mouth, guess.mouth) < 0.12)
+        #expect(sits.eyes.y < stands.eyes.y - 0.25)
+    }
+
     @Test func `Whoever walks into a wall goes along it`() {
         let (walker, track) = Self.walk(from: SIMD2(3, -3), seconds: 3, on: Self.floor()) { _, _ in .init(go: SIMD2(0.7, 0.7)) }
         #expect(walker.place.y > -1 && walker.place.x < 4 - Ground.shoulder + 0.05)

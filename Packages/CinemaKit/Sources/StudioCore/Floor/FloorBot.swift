@@ -103,7 +103,14 @@ public struct FloorBot: Sendable {
         guard let me = world.player, !me.walker.isBusy else { return [] }
         if !world.choices.isEmpty { return choose(world) }
         if day.game == nil { return ask(world, day) }
-        if let goal = world.goal { return go(to: SIMD2(goal.place.x, goal.place.z), world) }
+        if let goal = world.goal {
+            // A chair that waits for them: down on it, and then they stay there.
+            if day.prompt?.id == ActingGame.sitDown {
+                due = world.time + 0.6
+                return me.isIdle ? [.use] : []
+            }
+            return me.walker.posture == .sitting ? [] : go(to: SIMD2(goal.place.x, goal.place.z), world)
+        }
         sent = nil
         return []
     }

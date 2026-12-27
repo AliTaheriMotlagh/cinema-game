@@ -10,15 +10,15 @@ public struct Seat: Identifiable, Hashable, Sendable {
     public var place: SIMD3<Float>
     /// Which way one looks from it.
     public var facing: Float
+    /// Where to stand before one sits down: in front of it, or beside it when a table is in the way.
+    public var front: SIMD2<Float>
 
-    public init(_ id: String, _ place: SIMD3<Float>, facing: Float) {
+    public init(_ id: String, _ place: SIMD3<Float>, facing: Float, from side: SIMD2<Float>? = nil) {
         self.id = id
         self.place = place
         self.facing = facing
+        front = side ?? SIMD2(place.x + sin(facing) * 0.5, place.z + cos(facing) * 0.5)
     }
-
-    /// Where to stand before one sits down.
-    public var front: SIMD2<Float> { SIMD2(place.x + sin(facing) * 0.5, place.z + cos(facing) * 0.5) }
 }
 
 /// A film set at work, seen from the floor: everybody who is on it, what each of them is doing, and one person whom a player
@@ -81,6 +81,8 @@ public struct SetFloor: Sendable {
 
         /// The corners of the way they are on.
         fileprivate var route: [SIMD2<Float>] = []
+        /// That way leads past things that leave no room for their shoulders.
+        fileprivate var isNarrow = false
         /// Everything is blocked: they stand and wait, and look again at this time.
         fileprivate var looksAgain: Double?
         /// When the order in hand was begun, and nil before that.
@@ -88,7 +90,8 @@ public struct SetFloor: Sendable {
         fileprivate var restless: Double
         /// What they are doing is only a habit, and gives way to anything else.
         fileprivate var isDawdling = false
-        fileprivate var lastPlace: SIMD2<Float>
+        /// How much of the way was left when they last got on, and when that was. Swinging to and fro before a gap is not getting on.
+        fileprivate var left: Float = .infinity
         fileprivate var lastMoved: Double = 0
         /// Seconds for which they have pushed against something and got nowhere, one at most.
         fileprivate var pushes: Float = 0
@@ -106,11 +109,14 @@ public struct SetFloor: Sendable {
         }
 
         /// Nobody stands for ever in front of a gap that is a little too narrow for their shoulders. After a moment they turn
-        /// sideways and squeeze past, and once they are through they have their shoulders back.
+        /// sideways and squeeze past, and once they are through they have their shoulders back. Whoever has seen from afar that
+        /// it is narrow turns before they are there.
         fileprivate mutating func squeeze(_ wish: Walker.Wish, past others: [Walker.Obstacle], _ dt: Float) {
-            let isPushing = simd_length(wish.go) > 0.15 && walker.speed < 0.12
+            let isWalking = simd_length(wish.go) > 0.15, isPushing = isWalking && walker.speed < 0.12
             pushes = min(1, max(0, pushes + (isPushing ? dt : -dt)))
-            if isPushing, pushes >= 1 {
+            if isWalking, isNarrow, others.contains(where: { simd_distance($0.at, place) < $0.radius + Ground.shoulder + 0.25 }) {
+                slim = min(slim + dt * 0.9, Self.slimmest)
+            } else if isPushing, pushes >= 1 {
                 slim = min(slim + dt * 0.25, Self.slimmest)
             } else if slim > 0, pushes == 0, !others.contains(where: { simd_distance($0.at, place) < $0.radius + Ground.shoulder - 0.01 }) {
                 slim = 0
@@ -165,7 +171,7 @@ public struct SetFloor: Sendable {
         track.path = [.init(time: time, position: position, facing: facing)]
         people.removeAll { $0.id == id }
         people.append(Person(
-            id: id, cast: cast, isFemale: isFemale, walker: walker, track: track, home: (free, facing), habits: habits, restless: time + 2 + Double(seed % 90) / 10, lastPlace: free, dice: Dice(seed: seed)
+            id: id, cast: cast, isFemale: isFemale, walker: walker, track: track, home: (free, facing), habits: habits, restless: time + 2 + Double(seed % 90) / 10, dice: Dice(seed: seed)
         ))
         return people.count - 1
     }
@@ -326,7 +332,9 @@ public struct SetFloor: Sendable {
             out += right * (off > 0.04 ? -1 : 1) * near * simd_length(go) * 0.9
         }
         let length = simd_length(out)
-        return length > 0.001 ? out / length * simd_length(go) : go
+        guard length > 0.001 else { return go }
+        // Never into a wall or a desk. There the way as it was planned is the better one.
+        return ground.isFree(here + out / length * 0.2, radius: Ground.shoulder * 0.9) ? out / length * simd_length(go) : go
     }
 
     private mutating func drop(_ i: Int) {
@@ -401,15 +409,27 @@ public struct SetFloor: Sendable {
     // MARK: Walking by themselves
 
     private mutating func setOut(_ i: Int, to place: SIMD2<Float>) {
-        people[i].route = way(i, to: place)
-        (people[i].lastPlace, people[i].lastMoved, people[i].looksAgain) = (people[i].place, time, nil)
+        take(way(i, to: place), i)
         // Whatever the arms were doing, now they walk.
         if people[i].track.clips.last.map({ $0.clip != Self.standing(people[i].track.moods.last?.emotion ?? .neutral, people[i].isFemale, 0) }) ?? true { stand(i) }
     }
 
+    private typealias Way = (corners: [SIMD2<Float>], isNarrow: Bool)
+
+    private mutating func take(_ way: Way, _ i: Int) {
+        (people[i].route, people[i].isNarrow) = way
+        (people[i].left, people[i].lastMoved, people[i].looksAgain) = (.infinity, time, nil)
+    }
+
     /// The way there: round everybody who stands about, or straight through them when there is no other.
-    private func way(_ i: Int, to place: SIMD2<Float>) -> [SIMD2<Float>] {
-        openWay(i, to: place) ?? openWay(i, to: place, slim: Person.slimmest) ?? ground.path(from: people[i].place, to: place) ?? [ground.nearest(place)]
+    private func way(_ i: Int, to place: SIMD2<Float>) -> Way {
+        wayRound(i, to: place) ?? (ground.path(from: people[i].place, to: place) ?? [ground.nearest(place)], false)
+    }
+
+    /// Round everybody and everything, and sideways past things when nothing else is left.
+    private func wayRound(_ i: Int, to place: SIMD2<Float>) -> Way? {
+        if let wide = openWay(i, to: place) { return (wide, false) }
+        return openWay(i, to: place, slim: Person.slimmest).map { ($0, true) }
     }
 
     /// The way round everybody and everything that stands about, when there is one. Whoever makes themselves slim gets past more
@@ -427,7 +447,18 @@ public struct SetFloor: Sendable {
     /// The first corner on the way to a place that is more than a step away.
     func nextCorner(_ id: String, to place: SIMD2<Float>) -> SIMD2<Float>? {
         guard let i = index(of: id) else { return nil }
-        return way(i, to: place).first { simd_distance($0, people[i].place) > 0.3 }
+        let corners = way(i, to: place).corners, here = people[i].place
+        for (k, corner) in corners.enumerated() {
+            if simd_distance(corner, here) > 0.3 || k + 1 < corners.count && !isTurned(corner, before: corners[k + 1], from: here) { return corner }
+        }
+        return nil
+    }
+
+    /// A corner is behind somebody when they stand on it, or near it with a free way to the next one. A step too early they
+    /// would walk against the desk that it leads round.
+    private func isTurned(_ corner: SIMD2<Float>, before next: SIMD2<Float>, from here: SIMD2<Float>) -> Bool {
+        let far = simd_distance(here, corner)
+        return far < 0.08 || far < 0.28 && ground.isClear(from: here, to: next, radius: Ground.shoulder * 0.8)
     }
 
     /// Where somebody is on their way to.
@@ -440,19 +471,19 @@ public struct SetFloor: Sendable {
     /// The next bit of the way, or nil when they are there.
     private mutating func goOn(_ i: Int, _ pace: Float) -> Walker.Wish? {
         let here = people[i].place
-        if simd_distance(here, people[i].lastPlace) > 0.12 { (people[i].lastPlace, people[i].lastMoved) = (here, time) }
-        while people[i].route.count > 1, simd_distance(here, people[i].route[0]) < 0.28 { people[i].route.removeFirst() }
+        while people[i].route.count > 1, isTurned(people[i].route[0], before: people[i].route[1], from: here) { people[i].route.removeFirst() }
         guard let next = people[i].route.first else { return nil }
         let gap = next - here, far = simd_length(gap)
+        var left = far
+        for k in people[i].route.indices.dropFirst() { left += simd_distance(people[i].route[k - 1], people[i].route[k]) }
+        if left < people[i].left - 0.12 { (people[i].left, people[i].lastMoved) = (left, time) }
         if people[i].route.count == 1, far < 0.05 || far < 0.3 && time - people[i].lastMoved > 0.8 { return nil }
         // Somebody stands in the way and does not move: ask for another way, wait when there is none, and in the end stay here.
         if time >= people[i].looksAgain ?? (people[i].lastMoved + 1.6) {
             let goal = people[i].route[people[i].route.count - 1]
             // Nearly there is there, when somebody else has the place.
             if time - (people[i].began ?? time) > 25 || simd_distance(here, goal) < 0.7 { return nil }
-            let round = openWay(i, to: goal) ?? openWay(i, to: goal, slim: Person.slimmest)
-            if let round { people[i].route = round }
-            (people[i].lastMoved, people[i].looksAgain) = (time, round == nil ? time + 1 : nil)
+            if let round = wayRound(i, to: goal) { take(round, i) } else { (people[i].lastMoved, people[i].looksAgain) = (time, time + 1) }
         }
         if people[i].looksAgain != nil { return .init() }
         let slow: Float = people[i].route.count == 1 ? min(1, max(0.24, far / 0.55)) : 1

@@ -66,14 +66,14 @@ package struct Carpentry {
         return m
     }()
 
-    /// Takes over a mesh from another set, with its surface. Returns its number here.
-    mutating func bring(_ number: Int, from source: BuiltSet) -> Int {
+    /// Takes over a mesh from another set, with its surface or another one. Returns its number here.
+    mutating func bring(_ number: Int, from source: BuiltSet, as surface: SetManifest.Material? = nil) -> Int {
         let old = source.manifest.meshes[number], stride = MemoryLayout<Vertex>.stride
         let start = source.data.startIndex + source.manifest.vertexCount * stride + old.indexStart * 4
         let list = source.data[start ..< start + old.indexCount * 4].withUnsafeBytes { bytes in (0 ..< old.indexCount).map { bytes.loadUnaligned(fromByteOffset: $0 * 4, as: UInt32.self) } }
         let count = Int(list.max() ?? 0) + 1, from = source.data.startIndex + old.vertexStart * stride
         var mesh = old
-        (mesh.material, mesh.vertexStart, mesh.indexStart) = (index(of: source.manifest.materials[old.material]), vertexCount, indices.count)
+        (mesh.material, mesh.vertexStart, mesh.indexStart) = (index(of: surface ?? source.manifest.materials[old.material]), vertexCount, indices.count)
         vertices.append(source.data[from ..< from + count * stride])
         vertexCount += count
         indices += list

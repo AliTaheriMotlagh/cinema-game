@@ -32,7 +32,7 @@ public struct SetBuilder {
         var mesh: Int
         var matrix: simd_float4x4
         var casts: Bool
-        /// The practical whose switch it hangs on, as the first copy knows it.
+        /// The practical whose switch it hangs on, as its own set knows it.
         var practical: String?
         var material: SetManifest.Material
         var source: SetManifest.Mesh
@@ -256,9 +256,9 @@ public struct SetBuilder {
         carried[prop.id] = parts
         let name = item(prop.name.lowercased()), copy = names[prop.name.lowercased()] ?? 1
         let y: Float = switch prop.stands {
-        case .floor: 0
+        case .floor: -prop.sunk
         case .onTop: place.rest(of: piece)
-        case .hanging: min(max(prop.shelf == .light ? 2.1 : 1.65 - prop.size.y / 2, 0.3), place.height - prop.size.y - 0.05)
+        case .hanging: min(max(prop.hangs ?? (prop.shelf == .light ? 2.1 : 1.65 - prop.size.y / 2), 0.3), place.height - prop.size.y - 0.05)
         case .ceiling: place.height - prop.size.y
         }
         let world = simd_float4x4(translation: SIMD3(piece.x, y, piece.z)) * simd_float4x4(simd_quatf(angle: piece.turn, axis: SIMD3(0, 1, 0)))
@@ -268,7 +268,7 @@ public struct SetBuilder {
                 // Every lamp has a switch of its own, so its shade needs a material of its own.
                 var shade = part.material
                 shade.name += " \(copy)"
-                shade.practical = "\(practical) \(copy)"
+                shade.practical = "\(prop.light ?? practical) \(copy)"
                 var twin = part.source
                 twin.material = timber.index(of: shade)
                 timber.meshes.append(twin)
@@ -282,7 +282,9 @@ public struct SetBuilder {
         let source = try store(prop.set).manifest, home = try anchor(of: prop, in: source)
         for practical in source.practicals where parts.contains(where: { $0.practical == practical.id }) {
             var lamp = practical
-            lamp.id = copy > 1 ? "\(practical.id) \(copy)" : practical.id
+            let name = prop.light ?? practical.id
+            lamp.id = copy > 1 ? "\(name) \(copy)" : name
+            if prop.light != nil { lamp.label = prop.name }
             let from = world * home, spot = from * SIMD4(practical.position, 1), way = from * SIMD4(practical.direction, 0)
             lamp.position = SIMD3(spot.x, spot.y, spot.z)
             lamp.direction = SIMD3(way.x, way.y, way.z)
@@ -312,7 +314,7 @@ public struct SetBuilder {
     private func anchor(of prop: Prop, in manifest: SetManifest) throws -> simd_float4x4 {
         let parts = Self.instances(of: prop, in: manifest)
         guard let first = parts.first else { throw CocoaError(.fileNoSuchFile) }
-        let back = simd_float4x4(simd_quatf(angle: -atan2(-first.transform[2], first.transform[0]), axis: SIMD3(0, 1, 0)))
+        let back = simd_float4x4(simd_quatf(angle: -atan2(-first.transform[2], first.transform[0]) - prop.looks * .pi / 180, axis: SIMD3(0, 1, 0)))
         var low = SIMD3<Float>(repeating: .infinity), high = -low
         for part in parts where !prop.extras.contains(part.item) {
             let mesh = manifest.meshes[part.mesh], matrix = back * simd_float4x4(list: part.transform)
@@ -330,10 +332,13 @@ public struct SetBuilder {
         let source = try store(prop.set), home = try anchor(of: prop, in: source.manifest)
         var known: [Int: Int] = [:]
         return Self.instances(of: prop, in: source.manifest).map { part in
-            let mesh = known[part.mesh] ?? timber.bring(part.mesh, from: source)
+            var material = source.manifest.materials[source.manifest.meshes[part.mesh].material]
+            let practical = material.practical
+            // Lamps from two sets can go by the same name at home. Here each has a switch of its own.
+            if practical != nil, let light = prop.light { material.practical = light }
+            let mesh = known[part.mesh] ?? timber.bring(part.mesh, from: source, as: material)
             known[part.mesh] = mesh
-            let material = source.manifest.materials[source.manifest.meshes[part.mesh].material]
-            return Carried(mesh: mesh, matrix: home * simd_float4x4(list: part.transform), casts: part.castsShadow ?? true, practical: material.practical, material: material, source: timber.meshes[mesh])
+            return Carried(mesh: mesh, matrix: home * simd_float4x4(list: part.transform), casts: part.castsShadow ?? true, practical: practical, material: material, source: timber.meshes[mesh])
         }
     }
 

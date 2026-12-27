@@ -176,7 +176,7 @@ struct PracticalPanel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: px(10)) {
             PanelTitle(text: "Lamps that belong to the set")
-            ForEach(stage.manifest?.practicals ?? []) { lamp in
+            ForEach(stage.manifest?.practicals(without: stage.setup.state.struck) ?? []) { lamp in
                 let now = stage.setup.state.practicals[lamp.id] ?? PracticalSetting()
                 Breaker(title: lamp.label, isOn: Binding(get: { now.isOn }, set: { stage.setup.state.practicals[lamp.id] = PracticalSetting(isOn: $0, dimmer: now.dimmer) }))
                 if now.isOn {
@@ -227,7 +227,12 @@ struct DressingPanel: View {
     @Environment(Stage.self) private var stage
 
     /// Parts of the building stay. Everything else can go to the props truck.
-    private static let fixed: Set<String> = ["view", "walls", "floor", "ceiling", "trim", "wild wall", "window frame", "panelling", "ground", "street", "city", "cliffs", "mountains", "kerb", "lighting grid", "windows", "air duct", "manhole", "door"]
+    /// What is built and not brought: without it there would be a hole.
+    private static let fixed: Set<String> = [
+        "view", "walls", "floor", "ceiling", "trim", "wild wall", "window frame", "panelling", "ground", "street", "city", "cliffs", "mountains", "kerb", "lighting grid", "windows", "air duct", "manhole", "door",
+        "tiles", "pavement", "mirror frame", "ceiling grid", "doors", "swing doors", "handrails", "window sill", "parapet", "roof door", "skylight", "stairhead",
+        "lane", "neighbours", "terrace", "steps", "pool", "water", "gate", "coloured window", "cornice", "tile frieze", "dome", "wind tower",
+    ]
 
     /// The second chair of somebody's own location is called `chair 2`, and shares its name with the first.
     private func name(of item: String) -> String {

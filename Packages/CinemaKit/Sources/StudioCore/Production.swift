@@ -137,6 +137,12 @@ public extension FilmProject {
         case "salt": ScoreSettings(tempo: 74, minor: 0.9, tension: 0.6, density: 0.2, seed: 9)
         case "notes": ScoreSettings(tempo: 104, minor: 0.05, tension: 0, density: 0.45, seed: 12)
         case "chair": ScoreSettings(tempo: 56, minor: 0.7, tension: 0.35, density: 0.2, seed: 21)
+        case "nine": ScoreSettings(tempo: 72, minor: 0.25, tension: 0, density: 0.4, seed: 31)
+        case "ten": ScoreSettings(tempo: 92, minor: 0.85, tension: 0.6, density: 0.25, seed: 37)
+        case "visit": ScoreSettings(tempo: 50, minor: 0.5, tension: 0.1, density: 0.25, seed: 41)
+        case "longest": ScoreSettings(tempo: 58, minor: 0.6, tension: 0.1, density: 0.3, seed: 43)
+        case "parents": ScoreSettings(tempo: 108, minor: 0.35, tension: 0.2, density: 0.45, seed: 47)
+        case "eleven": ScoreSettings(tempo: 80, minor: 0.95, tension: 0.75, density: 0.25, seed: 53)
         default: ScoreSettings(tempo: 64, minor: 0.9, tension: 0.4, density: 0.3, seed: 2)
         }
     }

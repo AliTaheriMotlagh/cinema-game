@@ -53,7 +53,8 @@ public struct ActingGame: FloorGame {
         if let other { run.bringOn(other, cast: SetDay.partner(in: script, as: other, cast: cast), as: ScenePlay.partner, colour: "blue", &world) }
         // The lamps for the scene come on while the director talks.
         world.perform([.line("frank", (Staging.of(script.id).wants[part] ?? script.action).said, .determined)])
-        world.perform([.line("frank", "Your mark is the red one. Take your time.".said, .warm), .signal("briefed")])
+        let place = run.seat(part, world) == nil ? "Your mark is the red one. Take your time.".said : "The free chair is yours. Take your time.".said
+        world.perform([.line("frank", place, .warm), .signal("briefed")])
         run.lightScene(&world)
         run.setUp(.master, &world)
     }
@@ -74,7 +75,11 @@ public struct ActingGame: FloorGame {
             if still > 0.3, isFramed || still > 9 {
                 still = 0
                 world.goal = nil
-                if let there = world.floor[ScenePlay.partner] { world.floor.command(FloorWorld.player, [.look(.actor(ScenePlay.partner)), .face(Walker.angle(from: world.place, to: there.place))]) }
+                if let there = world.floor[ScenePlay.partner] {
+                    // On a chair only the head turns.
+                    let turn: [SetFloor.Order] = isSitting(world) ? [] : [.face(Walker.angle(from: world.place, to: there.place))]
+                    world.floor.command(FloorWorld.player, [.look(.actor(ScenePlay.partner))] + turn)
+                }
                 if isStillRolling {
                     phase = .roll
                     world.title = ""
@@ -82,7 +87,7 @@ public struct ActingGame: FloorGame {
                     return
                 }
                 phase = .ready
-                world.title = "You are on your mark"
+                world.title = run.seat(part, world) == nil ? "You are on your mark" : "You are on your chair"
                 world.choices = [FloorChoice("roll", "I am ready."), FloorChoice("words", "First the words, please.")]
             }
         case .ready: if !isOnMark(world, within: 0.8) { call(&world) }
@@ -93,16 +98,25 @@ public struct ActingGame: FloorGame {
         }
     }
 
+    private func isSitting(_ world: FloorWorld) -> Bool { world.player?.walker.posture == .sitting }
+
+    /// Where the scene begins for the player, on their feet or on their chair.
     private func isOnMark(_ world: FloorWorld, within reach: Float = 0.3) -> Bool {
-        script.mark(part, in: world.manifest).map { simd_distance(SIMD2($0.position.x, $0.position.z), world.place) < reach } ?? true
+        if run.seat(part, world) != nil { return run.sits(FloorWorld.player, as: part, world) }
+        return script.mark(part, in: world.manifest).map { simd_distance(SIMD2($0.position.x, $0.position.z), world.place) < reach } ?? true
     }
 
     private mutating func call(_ world: inout FloorWorld) {
         phase = .toMark
         still = 0
         world.choices = []
-        world.title = "To your mark"
-        if let mark = script.mark(part, in: world.manifest) { world.goal = FloorGoal(mark.position, radius: 0.3, "Your mark") }
+        if let seat = run.seat(part, world) {
+            world.title = "To your chair"
+            world.goal = Self.goal(for: seat)
+        } else if let mark = script.mark(part, in: world.manifest) {
+            world.title = "To your mark"
+            world.goal = FloorGoal(mark.position, radius: 0.3, "Your mark")
+        }
     }
 
     // MARK: A take
@@ -127,8 +141,8 @@ public struct ActingGame: FloorGame {
         case let .lookAway(isOn) where phase == .playing:
             world.floor.now(FloorWorld.player, [.look(isOn ? .away : .actor(ScenePlay.partner))])
             return true
-        case .use where phase == .playing:
-            guard let seat = play?.wantedAt?.seat, simd_distance(world.place, seat.front) < 1.1 else { return true }
+        case .use where phase == .playing || prompt?.id == Self.sitDown:
+            guard let seat = freeChair(world) else { return true }
             world.floor.command(FloorWorld.player, [.go(seat.front, pace: 0.7), .face(seat.facing), .sit(seat)])
             return true
         default: return false
@@ -136,9 +150,22 @@ public struct ActingGame: FloorGame {
     }
 
     public func prompts(_ world: FloorWorld) -> [FloorPrompt] {
-        guard phase == .playing, let seat = play?.wantedAt?.seat, simd_distance(world.place, seat.front) < 1.1 else { return [] }
-        return [FloorPrompt("take.sit", "Sit down", at: seat.place + SIMD3(0, 0.8, 0))]
+        freeChair(world).map { [FloorPrompt(Self.sitDown, "Sit down", at: $0.place + SIMD3(0, 0.8, 0))] } ?? []
     }
+
+    static let sitDown = "take.sit"
+
+    /// The chair that waits for the player: the one the scene wants next, or the one on which it begins. Only from close by.
+    private func freeChair(_ world: FloorWorld) -> Seat? {
+        let seat: Seat? = switch phase {
+        case .playing: play?.wantedAt?.seat
+        case .brief, .toMark, .ready: isOnMark(world) ? nil : run.seat(part, world)
+        default: nil
+        }
+        return seat.flatMap { simd_distance(world.place, $0.front) < 1.1 ? $0 : nil }
+    }
+
+    private static func goal(for seat: Seat) -> FloorGoal { FloorGoal(SIMD3(seat.front.x, 0, seat.front.y), radius: 0.6, "Sit down") }
 
     private mutating func decide(_ choice: (kind: String, rest: String), _ world: inout FloorWorld) {
         switch choice.kind {
@@ -187,7 +214,8 @@ public struct ActingGame: FloorGame {
 
     private mutating func toTheTop(_ world: inout FloorWorld) {
         run.reset(&world)
-        if world.player?.walker.posture == .sitting { world.floor.command(FloorWorld.player, [.stand]) }
+        // Whoever begins on a chair stays on it.
+        if isSitting(world), !run.sits(FloorWorld.player, as: part, world) { world.floor.command(FloorWorld.player, [.stand]) }
         call(&world)
     }
 
@@ -223,8 +251,7 @@ public struct ActingGame: FloorGame {
         world.line = play.nextLine.map(play.words)
         world.choices = play.nextLine == nil ? [] : play.ways.map { FloorChoice("verb.\($0.rawValue)", $0.verb, $0.direction) }
         world.goal = play.wantedAt.map { wanted in
-            if let seat = wanted.seat { return FloorGoal(SIMD3(seat.front.x, 0, seat.front.y), radius: 0.6, "Sit down") }
-            return FloorGoal(wanted.mark.position, radius: 0.3, "Your mark")
+            wanted.seat.map(Self.goal) ?? FloorGoal(wanted.mark.position, radius: 0.3, "Your mark")
         }
     }
 

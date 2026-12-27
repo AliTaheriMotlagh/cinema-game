@@ -155,7 +155,7 @@ public extension ScriptScene {
     /// The first line of a page as a writer types it: inside or outside, where, and when.
     var slugline: String {
         let name = place.flatMap { $0.allSatisfy(\.isWhitespace) ? nil : $0 } ?? Self.setName(set).said
-        let isOutside = ["alley", "desert"].contains(set.setFamily)
+        let isOutside = set.isOpenAirSet
         return switch (isOutside, hour) {
         case (true, 6 ..< 17.3): say("EXT. \(name) — DAY")
         case (true, 17.3 ..< 19): say("EXT. \(name) — DUSK")
@@ -177,11 +177,17 @@ public extension ScriptScene {
         case "alley": "A back street"
         case "living": "A living room"
         case "desert": "Open country"
+        case "cafe": "A café"
+        case "school": "A classroom"
+        case "interview": "An interview room"
+        case "ward": "A hospital corridor"
+        case "yard": "An old courtyard"
+        case "roof": "A roof over the city"
         default: "An empty stage"
         }
     }
 
-    static let sets = ["living", "office", "alley", "desert", "stage"]
+    static let sets = ["living", "office", "cafe", "school", "interview", "ward", "yard", "roof", "alley", "desert", "stage"]
 }
 
 public extension ScriptScene {

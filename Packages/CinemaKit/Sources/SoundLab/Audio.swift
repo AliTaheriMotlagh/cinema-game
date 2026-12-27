@@ -154,6 +154,12 @@ public struct Room: Hashable, Sendable {
         case "living": living
         case "alley": alley
         case "desert": desert
+        case "cafe": Room(seconds: 0.55, size: 0.65, brightness: 0.45, wet: 0.16)
+        case "interview": Room(seconds: 0.6, size: 0.45, brightness: 0.65, wet: 0.2)
+        case "ward": Room(seconds: 1.3, size: 1.2, brightness: 0.6, wet: 0.22)
+        case "school": Room(seconds: 0.8, size: 0.8, brightness: 0.5, wet: 0.18)
+        case "yard": Room(seconds: 0.7, size: 1.1, brightness: 0.45, wet: 0.12)
+        case "roof": Room(seconds: 0.35, size: 1.7, brightness: 0.35, wet: 0.05)
         default: stage
         }
     }

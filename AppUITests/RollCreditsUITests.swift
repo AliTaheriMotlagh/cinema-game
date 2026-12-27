@@ -26,16 +26,29 @@ final class RollCreditsUITests: XCTestCase {
         target.tap()
     }
 
-    /// Scrolls until the whole of something lies on the glass and stands still, then touches it. A finger that comes down
-    /// while the list still runs lands on the neighbour, so this one stops before it lifts, and nothing runs on.
+    /// Scrolls to something, and touches it.
     private func reach(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
+        show(id, file: file, line: line)
+        element(id).tap()
+    }
+
+    /// Whether a finger gets to it: all of it is on the glass, or the middle of a card that fills more than half of the glass.
+    private func isInReach(_ place: CGRect, _ glass: CGRect) -> Bool {
+        if glass.contains(place) { return true }
+        return place.height > glass.height / 2 && glass.insetBy(dx: 0, dy: glass.height * 0.2).contains(CGPoint(x: place.midX, y: place.midY))
+    }
+
+    /// Scrolls until something lies on the glass and stands still. A finger that comes down while the list still runs lands
+    /// on the neighbour, so this one stops before it lifts, and nothing runs on.
+    private func show(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
         let target = element(id), glass = app.frame
         for _ in 0 ..< 30 {
             // Of two lists side by side the one with the thing in it is the one to push.
             var share: CGFloat = 0.5, column: CGFloat = 0.5
             if target.exists {
                 let place = target.frame
-                if glass.contains(place), target.isHittable { break }
+                // XCTest cannot say of a card that is partly outside whether it can be touched.
+                if glass.contains(place) ? target.isHittable : isInReach(place, glass) { break }
                 share = max(-0.5, min(0.5, (place.midY - glass.midY) / glass.height))
                 if place.midX > glass.minX, place.midX < glass.maxX { column = (place.midX - glass.minX) / glass.width }
             }
@@ -51,8 +64,7 @@ final class RollCreditsUITests: XCTestCase {
             last = now
             Thread.sleep(forTimeInterval: 0.25)
         }
-        XCTAssertTrue(glass.contains(target.frame), "\(id) is not on the screen: \(target.frame) on \(glass)", file: file, line: line)
-        target.tap()
+        XCTAssertTrue(isInReach(target.frame, glass), "\(id) is not on the screen: \(target.frame) on \(glass)", file: file, line: line)
     }
 
     /// The way out that a hand can reach. The set under a brief has one of its own, which counts only once the brief is gone.
@@ -209,6 +221,35 @@ final class RollCreditsUITests: XCTestCase {
         tap("printBook", timeout: 60)
         XCTAssertTrue(element("shareBook").waitForExistence(timeout: 60), "The book was not printed")
         keep("The book")
+    }
+
+    /// Every set and every script lies where a finger gets to it, and what stands in them can stand in a place of one's own.
+    func testEveryPlaceIsInReach() {
+        launch("-openSets")
+        XCTAssertTrue(element("set.\(ScriptScene.onSet[0].id)").waitForExistence(timeout: 30), "The board never appeared")
+        keep("The board of sets")
+        for (i, scene) in ScriptScene.onSet.enumerated() {
+            show("set.\(scene.id)")
+            if i % 6 == 5 { keep("The board after scene \(i + 1)") }
+        }
+        keep("The end of the board")
+        launch("-openFilms")
+        XCTAssertTrue(element("ownFilm").waitForExistence(timeout: 30), "The scripts never appeared")
+        for story in Story.all { show("story.\(story.id)") }
+        keep("The last scripts")
+        reach("ownFilm")
+        tap("example")
+        tap("location.The flat on the third floor")
+        XCTAssertTrue(element("walkIn").waitForExistence(timeout: 20), "The floor plan never appeared")
+        tap("choice.Furniture")
+        reach("choice.Shop, school, hospital")
+        reach("bring.blackboard")
+        reach("bring.hospitalBed")
+        keep("New things on the plan")
+        tap("walkIn")
+        XCTAssertTrue(element("walkFacts").waitForExistence(timeout: 60), "Nobody gets into the flat")
+        Thread.sleep(forTimeInterval: 4)
+        keep("New things in the flat")
     }
 
     private func answerWhoeverAsks() {

@@ -459,7 +459,8 @@ public struct FloorWorld: Sendable {
         out.lights = lamps
         out.grip = film.grip.filter { !laidAside.contains($0.id) }
         // Outside, and on a stage without a hall, somebody puts a lantern up, so that nobody falls over a cable in the dark.
-        if isWorkLit, manifest.hall == nil, manifest.id != "desert" || !(6.8 ... 17.6).contains(film.atmosphere.hour) { out.lights += plan.work }
+        let isSunny = ["desert", "yard", "roof"].contains(manifest.id) && (6.8 ... 17.6).contains(film.atmosphere.hour)
+        if isWorkLit, manifest.hall == nil, !isSunny { out.lights += plan.work }
         // Whoever works here is drawn as somebody who works here, and not as the cast of a scene.
         out.actors = []
         // The wall on wheels stands at the side, unless the camera is in the room and looks at the place where it belongs.
@@ -485,6 +486,9 @@ public struct FloorWorld: Sendable {
         guard let hall = manifest.hall else { return false }
         return camera.position.z < hall.roomHigh.z && camera.forward.z > -0.35
     }
+
+    /// The chair that belongs to a mark on which somebody sits.
+    func seat(_ mark: Mark) -> Seat? { mark.posture == .sit ? plan.seats.first { $0.id == mark.id } : nil }
 
     /// The tape as something that lies on the floor.
     public var marks: [Exhibit] {
@@ -513,9 +517,23 @@ public struct FloorWorld: Sendable {
     func isOpen(_ place: SIMD2<Float>, radius: Float = 0.26) -> Bool { floor.ground.isFree(place, radius: radius) && !equipment.contains { thing in simd_distance(thing.at, place) < thing.radius + radius } }
 
     /// There is a way from here to there on which nobody has to move a lamp, or one of the others.
-    func reaches(_ place: SIMD2<Float>, from start: SIMD2<Float>? = nil, others: [Walker.Obstacle] = []) -> Bool {
-        floor.ground.path(from: start ?? self.place, to: place, round: equipment + others) != nil
+    func reaches(_ place: SIMD2<Float>, from start: SIMD2<Float>? = nil, others: [Walker.Obstacle] = [], radius: Float = Ground.shoulder) -> Bool {
+        floor.ground.path(from: start ?? self.place, to: place, radius: radius, round: equipment + others) != nil
     }
+
+    /// The corners of the way there, or nil where no way leads.
+    func walk(to place: SIMD2<Float>, from start: SIMD2<Float>) -> [SIMD2<Float>]? { floor.ground.path(from: start, to: place, round: equipment) }
+
+    /// Which way the player walks to get there, round whatever stands about. Nil when they are there.
+    func stepping(to place: SIMD2<Float>, within: Float = 0.1) -> SIMD2<Float>? {
+        FloorMove.step(to: place, self, within: within).flatMap { straight in
+            guard let corner = floor.nextCorner(FloorWorld.player, to: place), simd_distance(corner, place) > 0.05 else { return straight }
+            return FloorMove.step(to: corner, self, within: 0.02) ?? straight
+        }
+    }
+
+    /// How long the way on foot is to each of these places, or nil where no way leads.
+    func walks(to places: [SIMD2<Float>], from start: SIMD2<Float>) -> [Float?] { floor.ground.walks(from: start, to: places, round: equipment) }
 
     /// Where somebody stands who reaches for a thing at this place: on the side from which they come if there is room for their
     /// feet, or else round the thing, but never where no way leads. `others` will stand there too.

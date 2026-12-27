@@ -36,9 +36,9 @@ public struct SetDay: Sendable {
         self.film = film
         self.story = story
         self.cast = cast
-        // A mark so near to a wall or a car that nobody can stand on it moves to where they can.
+        // A mark so near to a wall or a car that nobody can stand on it moves to where they can. A chair stays where it is.
         var manifest = manifest
-        for i in manifest.marks.indices {
+        for i in manifest.marks.indices where manifest.marks[i].posture == .stand {
             let mark = SIMD2(manifest.marks[i].position.x, manifest.marks[i].position.z), free = ground.nearest(mark)
             if simd_distance(mark, free) > 0.02 { manifest.marks[i].position = SIMD3(free.x, manifest.marks[i].position.y, free.y) }
         }
