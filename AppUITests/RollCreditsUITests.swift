@@ -42,6 +42,8 @@ final class RollCreditsUITests: XCTestCase {
     /// on the neighbour, so this one stops before it lifts, and nothing runs on.
     private func show(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
         let target = element(id), glass = app.frame
+        // Some lists run on a little after the finger has left them. Whoever pushed too far pushes less the next time.
+        var missed: CGFloat = 0, grip: CGFloat = 1
         for _ in 0 ..< 30 {
             // Of two lists side by side the one with the thing in it is the one to push.
             var share: CGFloat = 0.5, column: CGFloat = 0.5
@@ -57,7 +59,10 @@ final class RollCreditsUITests: XCTestCase {
                         .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5 - way / 2, dy: row)), withVelocity: .default, thenHoldForDuration: 0.3)
                     continue
                 }
-                share = max(-0.5, min(0.5, (place.midY - glass.midY) / glass.height))
+                let off = (place.midY - glass.midY) / glass.height
+                if off * missed < 0 { grip *= 0.6 }
+                missed = off
+                share = max(-0.5, min(0.5, off * grip))
                 if place.midX > glass.minX, place.midX < glass.maxX { column = (place.midX - glass.minX) / glass.width }
             }
             let start = app.coordinate(withNormalizedOffset: CGVector(dx: column, dy: 0.5 + share / 2))

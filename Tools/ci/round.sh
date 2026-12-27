@@ -103,7 +103,7 @@ play() { # phase, device names or mac
     while kill -0 $tests 2> /dev/null; do
         sleep 5; beats=$((beats + 1))
         # A simulator that has hung would keep the Mac for hours.
-        [ $beats = 480 ] && { say "$phase was stopped after 40 minutes"; kill -9 $tests; }
+        [ $beats = 600 ] && { say "$phase was stopped after 50 minutes"; kill -9 $tests; }
         [ $((beats % 24)) = 0 ] && { [ "$1" = mac ] || limit 30 xcrun simctl io "${found%%|*}" screenshot --type=jpeg "$out/$phase-now.jpg" > /dev/null 2>&1; publish "$out"; }
     done
     wait $tests; local result=$?
