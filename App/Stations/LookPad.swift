@@ -151,6 +151,8 @@ struct SetScreen<Overlay: View, Top: View, Leading: View, Trailing: View, Bottom
     @State private var whole = CGRect.zero
     @State private var window = CGRect.zero
     @State private var id = UUID()
+    /// How high the lowest row stands on a phone.
+    @State private var desk: CGFloat = 0
 
     var body: some View {
         ZStack {
@@ -209,7 +211,8 @@ struct SetScreen<Overlay: View, Top: View, Leading: View, Trailing: View, Bottom
 
     private var handheld: some View {
         // Rows along the top and the bottom reach into the corners of the glass. The middle keeps clear of the cut-out.
-        let reach = wings > 0 ? -wings : px(10), side = wings > 0 ? 0 : px(10)
+        // A desk that is taller than the corner would come up beside the cut-out, and the cut-out would lie on it.
+        let reach = wings > 0 ? -wings : px(10), side = wings > 0 ? 0 : px(10), isTallDesk = Stick.self == EmptyView.self && desk > room.height / 2 - px(95)
         return VStack(spacing: px(6)) {
             top.padding(.horizontal, reach)
             if hasPanel, !isDeskWide {
@@ -230,7 +233,8 @@ struct SetScreen<Overlay: View, Top: View, Leading: View, Trailing: View, Bottom
                     trailing
                 }
                 .padding(.horizontal, side)
-                HStack(alignment: .bottom, spacing: px(10)) { if !hasPanel { stick }; bottom; shutter }.padding(.horizontal, reach)
+                HStack(alignment: .bottom, spacing: px(10)) { if !hasPanel { stick }; bottom; shutter }
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { desk = $0 }.padding(.horizontal, isTallDesk ? side : reach)
             }
         }
         .padding(.top, px(10))

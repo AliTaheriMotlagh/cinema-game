@@ -42,9 +42,10 @@ struct ItemScreen: View {
     // MARK: Handles
 
     @ViewBuilder private var desk: some View {
-        Fader(title: "Take it apart", value: $table.spread).frame(width: px(200))
+        let width = px(room.isHandheld ? 142 : 200)
+        Fader(title: "Take it apart", value: $table.spread).frame(width: width)
         ForEach(item.actions.filter { table.moves[$0.id] != nil }) { action in
-            Fader(title: action.name, value: Binding(get: { table.moves[action.id] ?? 0 }, set: { table.moves[action.id] = $0 })).frame(width: px(200))
+            Fader(title: action.name, value: Binding(get: { table.moves[action.id] ?? 0 }, set: { table.moves[action.id] = $0 })).frame(width: width)
         }
         if table.isLamp { Breaker(title: "Light", isOn: $table.isBurning).frame(width: px(110)) }
         TableSteps(table: table)

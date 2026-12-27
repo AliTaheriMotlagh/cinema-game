@@ -113,9 +113,16 @@ struct FloorWrap: View {
         ZStack {
             LinearGradient(colors: [.black.opacity(0.45), .black.opacity(0.85)], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
             VStack(spacing: 0) {
-                ScrollView { pages }.scrollIndicators(.never)
+                PanelScroll { pages }
                 // On a phone that lies down the ways on stay in sight below the pages.
-                if room.isShallow { ways.padding(.horizontal, px(22)).padding(.vertical, px(10)).frame(maxWidth: .infinity) }
+                if room.isShallow {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: px(10)) { steps }
+                        HStack(spacing: px(6)) { steps }
+                        RowScroll { HStack(spacing: px(10)) { steps } }
+                    }
+                    .remoteRegion().padding(.horizontal, px(8)).padding(.vertical, px(10)).frame(maxWidth: .infinity)
+                }
             }
         }
         .reads()
@@ -125,7 +132,7 @@ struct FloorWrap: View {
     private var pages: some View {
         let layout = room.isTall ? AnyLayout(VStackLayout(spacing: px(20))) : AnyLayout(HStackLayout(alignment: .top, spacing: px(34)))
         return layout {
-            if !wrap.isShown { CrewPass(name: game.playerName, job: wrap.task.job, department: Role.named(wrap.task.role).department, face: face, stars: Scoring.stars(wrap.verdict.score), film: host.story.title.said, scale: scale) }
+            if !wrap.isShown { CrewPass(name: game.playerName, job: wrap.task.job, department: Role.named(wrap.task.role).department, face: face, stars: Scoring.stars(wrap.verdict.score), film: host.story.title.said, scale: room.isShallow ? 0.9 : scale, isLow: room.isShallow) }
             VStack(alignment: .leading, spacing: px(14)) {
                 Text(wrap.isShown ? say("That is how it is done.") : say("That is a wrap for you.")).font(.title(26 * scale)).accessibilityAddTraits(.isHeader)
                 TakePaper(verdict: wrap.verdict, name: host.name(of: wrap.verdict.by), scale: scale).readByRemote()
@@ -133,12 +140,14 @@ struct FloorWrap: View {
             }
             .frame(maxWidth: px(440 * scale), alignment: .leading)
         }
-        .padding(.vertical, px(24)).padding(.horizontal, px(22)).frame(maxWidth: .infinity, minHeight: room.isShallow ? nil : room.height)
+        .padding(.top, px(room.isShallow ? 14 : 24)).padding(.bottom, px(room.isShallow ? 8 : 24)).padding(.horizontal, px(22)).frame(maxWidth: .infinity, minHeight: room.isShallow ? nil : room.height)
     }
 
-    private var ways: some View {
+    private var ways: some View { Flow(spacing: px(10)) { steps }.remoteRegion() }
+
+    private var steps: some View {
         let next = game.progress.nextOnSet
-        return Flow(spacing: px(10)) {
+        return Group {
             if wrap.isShown {
                 ActionButton(title: "Now it is my turn", symbol: "hand.raised.fill") { host.again(wrap.task) }.accessibilityIdentifier("myTurn")
             } else {
@@ -155,7 +164,6 @@ struct FloorWrap: View {
             if wrap.isShown { QuietButton(title: "Stay on the set", symbol: "figure.walk") { host.stay() }.accessibilityIdentifier("stay") }
             QuietButton(title: say("Next: \(next.task.title)"), symbol: "arrow.forward") { game.path = [.sets, .floor(next.scene.id)] }.accessibilityIdentifier("nextJob")
         }
-        .remoteRegion()
     }
 
     private func put() {
@@ -181,6 +189,8 @@ struct CrewPass: View {
     var stars: Int
     var film: String
     var scale: CGFloat = 1
+    /// On a phone that lies down: a smaller photograph on a shorter band.
+    var isLow = false
     @State private var swing = 13.0
 
     private let width: CGFloat = 212
@@ -197,7 +207,7 @@ struct CrewPass: View {
                 // Nearer than the picture on a casting board: a pass is about the face.
                 if let face { Image(decorative: face, scale: 1).resizable().scaledToFill().scaleEffect(1.75, anchor: UnitPoint(x: 0.5, y: 0.34)).transition(.opacity) }
             }
-            .frame(width: big(width - 36), height: big(168)).clipped().animation(.easeOut(duration: 0.3), value: face != nil)
+            .frame(width: big(isLow ? 108 : width - 36), height: big(isLow ? 103 : 168)).clipped().animation(.easeOut(duration: 0.3), value: face != nil)
             Text(name).font(.title(24 * scale)).lineLimit(1).minimumScaleFactor(0.5).padding(.horizontal, big(14)).padding(.top, big(10))
             HStack(spacing: big(5)) { ForEach(0 ..< 3, id: \.self) { i in Image(systemName: i < stars ? "star.fill" : "star").font(.symbol(17 * scale)) } }.padding(.top, big(3)).padding(.bottom, big(12))
             Text(say("All areas")).font(.gear(15 * scale)).foregroundStyle(.white).frame(maxWidth: .infinity).padding(.vertical, big(6)).background(Theme.ink)
@@ -207,7 +217,7 @@ struct CrewPass: View {
         .background(alignment: .top) { band }
         .rotationEffect(.degrees(swing), anchor: UnitPoint(x: 0.5, y: -0.6))
         .onAppear { if reduceMotion { swing = -2 } else { withAnimation(.interpolatingSpring(stiffness: 34, damping: 3.4)) { swing = -2 } } }
-        .padding(.top, big(70)).padding(.horizontal, px(8))
+        .padding(.top, big(isLow ? 24 : 70)).padding(.horizontal, px(8))
         .accessibilityElement(children: .ignore).accessibilityLabel("\(name), \(job.said), \(numeral(stars)) / \(numeral(3))").accessibilityIdentifier("crewPass")
     }
 

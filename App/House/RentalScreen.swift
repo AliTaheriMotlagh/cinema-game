@@ -92,7 +92,7 @@ struct RentalScreen: View {
             VStack(alignment: .leading, spacing: px(16)) {
                 header
                 Text(thing?.name.said ?? "").font(.title(26)).fixedSize(horizontal: false, vertical: true)
-                VStack(spacing: px(9)) {
+                VStack(spacing: px(room.isShallow ? 7 : 9)) {
                     ForEach(Array(round.options.enumerated()), id: \.offset) { i, option in
                         Button { choose(i) } label: {
                             HStack {
@@ -100,7 +100,7 @@ struct RentalScreen: View {
                                 Spacer(minLength: 0)
                                 mark(i, round)
                             }
-                            .foregroundStyle(.white).padding(.horizontal, px(15)).frame(maxWidth: .infinity, minHeight: px(50)).background(Theme.key, in: .rect(cornerRadius: px(7)))
+                            .foregroundStyle(.white).padding(.horizontal, px(15)).frame(maxWidth: .infinity, minHeight: px(room.isShallow ? 46 : 50)).background(Theme.key, in: .rect(cornerRadius: px(7)))
                             .overlay(RoundedRectangle(cornerRadius: px(7)).stroke(edge(i, round), lineWidth: px(isAnswered && (i == round.answer || i == choice) ? 2.5 : 1))).opacity(isAnswered && i != round.answer && i != choice ? 0.4 : 1).contentShape(.rect)
                         }
                         .buttonStyle(Press()).allowsHitTesting(!isAnswered).accessibilityIdentifier("option.\(i)")
@@ -148,26 +148,35 @@ struct RentalScreen: View {
     }
 
     private func verdict(_ score: Int) -> some View {
-        let right = answers.count { $0.isRight }
+        let right = answers.count { $0.isRight }, isBeside = room.isShallow && !room.isTall
+        // What went wrong is worth a second look, and it is only one step away.
+        let missed = zip(rounds, answers).filter { !$1.isRight }.map(\.0), layout = isBeside ? AnyLayout(HStackLayout(alignment: .center, spacing: px(34))) : AnyLayout(VStackLayout(alignment: .leading, spacing: px(18)))
         return ScrollView {
-            VStack(alignment: .leading, spacing: px(18)) {
-                Text(score >= Scoring.pass ? (right == rounds.count ? say("Nobody had to call twice.") : say("Good. They can work with that.")) : say("The truck comes back half full.")).font(.title(30)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader).accessibilityIdentifier("verdict")
-                HStack(spacing: px(18)) {
-                    Text(numeral(score)).font(.gear(64)).foregroundStyle(score >= Scoring.pass ? .white : Theme.record).accessibilityLabel(say("Score \(score) of 100"))
-                    VStack(alignment: .leading, spacing: px(4)) { Stars(count: Scoring.stars(score), size: 22); Text(say("\(right) of \(rounds.count) right")).font(.label(15)).foregroundStyle(Theme.dim) }
+            layout {
+                VStack(alignment: .leading, spacing: px(18)) {
+                    Text(score >= Scoring.pass ? (right == rounds.count ? say("Nobody had to call twice.") : say("Good. They can work with that.")) : say("The truck comes back half full.")).font(.title(30)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader).accessibilityIdentifier("verdict")
+                    HStack(spacing: px(18)) {
+                        Text(numeral(score)).font(.gear(64)).foregroundStyle(score >= Scoring.pass ? .white : Theme.record).accessibilityLabel(say("Score \(score) of 100"))
+                        VStack(alignment: .leading, spacing: px(4)) { Stars(count: Scoring.stars(score), size: 22); Text(say("\(right) of \(rounds.count) right")).font(.label(15)).foregroundStyle(Theme.dim) }
+                    }
+                    if isBeside { farewell }
                 }
-                // What went wrong is worth a second look, and it is only one step away.
-                let missed = zip(rounds, answers).filter { !$1.isRight }.map(\.0)
                 if !missed.isEmpty {
-                    Text(say("Look at these again")).font(.label(15)).foregroundStyle(Theme.dim)
-                    ScrollView(.horizontal) { HStack(alignment: .top, spacing: px(12)) { ForEach(missed, id: \.item) { round in if let thing = Equipment.named(round.item) { ThingCard(item: thing).frame(width: px(150)) } } } }.scrollIndicators(.never).scrollClipDisabled(!Device.canPoint)
+                    VStack(alignment: .leading, spacing: px(10)) {
+                        Text(say("Look at these again")).font(.label(15)).foregroundStyle(Theme.dim)
+                        RowScroll { HStack(alignment: .top, spacing: px(12)) { ForEach(missed, id: \.item) { round in if let thing = Equipment.named(round.item) { ThingCard(item: thing).frame(width: px(150)) } } } }
+                    }
                 }
-                HStack(spacing: px(10)) {
-                    ActionButton(title: "Another round", symbol: "arrow.counterclockwise", action: start).accessibilityIdentifier("again")
-                    QuietButton(title: "Back to the shelves") { game.path.removeLast() }.accessibilityIdentifier("leave")
-                }
+                if !isBeside { farewell }
             }
-            .frame(maxWidth: px(620), alignment: .leading).padding(px(28)).padding(.top, px(40)).frame(maxWidth: .infinity, minHeight: room.height)
+            .frame(maxWidth: px(isBeside ? 860 : 620), alignment: .leading).padding(px(28)).padding(.top, px(isBeside ? 0 : 40)).frame(maxWidth: .infinity, minHeight: room.height)
+        }
+    }
+
+    private var farewell: some View {
+        Flow(spacing: px(10)) {
+            ActionButton(title: "Another round", symbol: "arrow.counterclockwise", action: start).accessibilityIdentifier("again")
+            QuietButton(title: "Back to the shelves") { game.path.removeLast() }.accessibilityIdentifier("leave")
         }
     }
 

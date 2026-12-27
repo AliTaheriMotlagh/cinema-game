@@ -29,7 +29,7 @@ struct AimList: View {
     var names: [String: String]
 
     var body: some View {
-        ScrollView {
+        PanelScroll {
             VStack(alignment: .leading, spacing: px(9)) {
                 ForEach(Array(day.lesson.aims.enumerated()), id: \.offset) { _, aim in
                     let share = aim.check(day.reading, in: day.script), isMet = day.isMet(aim)
@@ -66,7 +66,7 @@ struct AimList: View {
             }
             .padding(px(12)).frame(maxWidth: .infinity, alignment: .leading)
         }
-        .scrollIndicators(.never).scrollBounceBehavior(.basedOnSize).readByRemote().reads()
+        .readByRemote().reads()
         .background(.black.opacity(0.68), in: .rect(cornerRadius: px(8))).overlay(RoundedRectangle(cornerRadius: px(8)).stroke(Theme.line))
     }
 
@@ -89,13 +89,13 @@ struct ShotList: View {
     var choose: (AutoCrew.Angle) -> Void
 
     var body: some View {
-        ScrollView {
+        PanelScroll {
             VStack(spacing: px(5)) {
                 ForEach(AutoCrew.Angle.allCases, id: \.self) { angle in row(angle) }
             }
             .padding(px(8))
         }
-        .scrollIndicators(.never).reads()
+        .reads()
         .background(.black.opacity(0.68), in: .rect(cornerRadius: px(8))).overlay(RoundedRectangle(cornerRadius: px(8)).stroke(Theme.line))
     }
 
@@ -143,7 +143,7 @@ struct TroubleCard: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: px(13)) {
                     Text(trouble.who.said).font(.label(15)).foregroundStyle(Theme.lamp)
-                    Text(trouble.text.said).font(.title(21)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+                    Text(trouble.text.said).font(.prose(21)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
                     VStack(spacing: px(7)) {
                         ForEach(Array(trouble.answers.enumerated()), id: \.offset) { i, option in
                             Button { answer(i) } label: {

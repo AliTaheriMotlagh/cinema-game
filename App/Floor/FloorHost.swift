@@ -93,6 +93,8 @@ final class FloorHost {
     /// Where the whole view and the little picture in it lie on the glass.
     @ObservationIgnored var glass = CGRect.zero
     @ObservationIgnored var pane = CGRect.zero
+    /// What the frame of a phone takes from the glass on either side, with the cut-out for its camera in it.
+    @ObservationIgnored var margin: CGFloat = 0
 
     let scene: ScriptScene
     let story: Story
@@ -474,17 +476,17 @@ final class FloorHost {
     /// player is there.
     func arrow(in size: CGSize) -> CGPoint? {
         guard let world = day?.world, let goal = world.goal else { return nil }
-        let inset = px(54), low = size.height - inset
+        let inset = px(54), side = max(inset, margin + px(16)), low = size.height - inset
         var at = CGPoint(x: size.width / 2, y: low), isSeen = false
         if let hit = project(goal.place + SIMD3(0, 0.35, 0)) {
             at = CGPoint(x: hit.point.x * size.width, y: hit.point.y * size.height)
-            isSeen = at.x > inset && at.x < size.width - inset && at.y > inset && at.y < low
+            isSeen = at.x > side && at.x < size.width - side && at.y > inset && at.y < low
         } else {
             let gap = SIMD2(goal.place.x, goal.place.z) - SIMD2(camera.position.x, camera.position.z), right = SIMD2(cos(eye.yaw), -sin(eye.yaw))
-            at = CGPoint(x: simd_dot(gap, right) > 0 ? size.width - inset : inset, y: size.height * 0.6)
+            at = CGPoint(x: simd_dot(gap, right) > 0 ? size.width - side : side, y: size.height * 0.6)
         }
         guard world.distance(to: goal.place) > goal.radius || !isSeen else { return nil }
-        return CGPoint(x: min(max(at.x, inset), size.width - inset), y: min(max(at.y, inset), low))
+        return CGPoint(x: min(max(at.x, side), size.width - side), y: min(max(at.y, inset), low))
     }
 
     func wave(_ motion: String) {
@@ -589,9 +591,7 @@ final class FloorHost {
 
     func name(of person: String) -> String {
         if person == FloorWorld.player { return part.map { story.character($0).said } ?? game.playerName }
-        if person == ScenePlay.partner { return story.character(part == "a" ? "b" : "a").said }
-        if let part = scene.marks.keys.first(where: { ScenePlay.actor($0) == person }) { return story.character(part).said }
-        return (CrewMember.named(person)?.name ?? person).said
+        return day?.called(person) ?? (CrewMember.named(person)?.name ?? person).said
     }
 
     /// The part the player has in the scene.

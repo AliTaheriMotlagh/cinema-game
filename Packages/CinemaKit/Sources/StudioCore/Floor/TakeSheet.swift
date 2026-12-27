@@ -167,7 +167,7 @@ public enum TakeSheet {
             return value > 1.6 ? max(0, 1 - (value - 1.6) / 1.6) : 1
         }
         let middle = stops.sorted()[stops.count / 2]
-        return SheetNote("In the light", mean(shares), say("\(middle, digits: 1, isSigned: true) stops on the face"), weight: 1.5, good: "You found the light every time.",
+        return SheetNote("In the light|on a sheet", mean(shares), say("\(middle, digits: 1, isSigned: true) stops on the face"), weight: 1.5, good: "You found the light every time.",
                          bad: "Your face was in the dark. When you feel the lamp warm on your cheek, you are in it.")
     }
 

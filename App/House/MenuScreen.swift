@@ -36,7 +36,7 @@ struct MenuScreen: View {
     private var isWide: Bool { room.width > room.height * 1.15 }
     private var pictureHeight: CGFloat {
         guard isWide else { return room.height * 0.27 }
-        return min(room.width * 0.46 / 1.85, room.height * (room.isShallow && score == nil ? 0.4 : 0.52))
+        return min(room.width * 0.46 / 1.85, room.height * (room.isShallow && score == nil ? 0.3 : 0.52))
     }
 
     private var colour: Color {
@@ -80,32 +80,52 @@ struct MenuScreen: View {
     // MARK: The call
 
     private var call: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: px(10)) {
-                HStack(spacing: px(6)) {
-                    ForEach(tasks.indices, id: \.self) { i in
-                        RoundedRectangle(cornerRadius: 1.5).fill(scores.indices.contains(i) ? (scores[i] >= Scoring.pass ? Theme.good : Theme.record) : .white.opacity(i == place ? 0.75 : 0.18)).frame(width: px(24), height: px(5))
+        ScrollViewReader { page in
+            PanelScroll {
+                VStack(alignment: .leading, spacing: px(10)) {
+                    // On a phone the two share a line, and the words get the one that is saved.
+                    if room.isShallow {
+                        HStack(spacing: px(12)) { progress; Spacer(minLength: 0); asker }
+                    } else {
+                        progress
+                        asker
                     }
-                }
-                .accessibilityElement().accessibilityLabel(say("Task \(place + 1) of \(tasks.count)"))
-                if let task {
-                    let role = Role.named(task.role)
-                    Text(role.title.said).font(.label(14)).foregroundStyle(Theme.paper(role.department))
-                    Text(task.call.said).font(.script(17)).lineSpacing(2).fixedSize(horizontal: false, vertical: true)
-                    ForEach(task.goals, id: \.self) { goal in
-                        let isMet = goal.isMet(setup)
-                        // Whether it is right is seen in the picture. The list only tells once somebody has called the camera ready.
-                        Label { Text(goal.text.said).font(.label(15)).fixedSize(horizontal: false, vertical: true) } icon: {
-                            Image(systemName: misses > 0 || isDone ? (isMet ? "checkmark.circle.fill" : "xmark.circle") : "circle").foregroundStyle(misses > 0 || isDone ? (isMet ? Theme.good : Theme.record) : Theme.dim)
+                    if let task {
+                        // Once it is done, what it was good for takes the place of the request, where there is no room for both.
+                        if !isDone || !room.isShallow { Text(task.call.said).font(.script(17)).lineSpacing(2).fixedSize(horizontal: false, vertical: true) }
+                        ForEach(task.goals, id: \.self) { goal in
+                            let isMet = goal.isMet(setup)
+                            // Whether it is right is seen in the picture. The list only tells once somebody has called the camera ready.
+                            Label { Text(goal.text.said).font(.label(15)).fixedSize(horizontal: false, vertical: true) } icon: {
+                                Image(systemName: misses > 0 || isDone ? (isMet ? "checkmark.circle.fill" : "xmark.circle") : "circle").foregroundStyle(misses > 0 || isDone ? (isMet ? Theme.good : Theme.record) : Theme.dim)
+                            }
                         }
+                        if isDone { Text(task.lesson.said).font(.label(15)).foregroundStyle(.white.opacity(0.85)).fixedSize(horizontal: false, vertical: true) }
+                        if let word { Text(word).font(.label(15)).foregroundStyle(Theme.lamp).fixedSize(horizontal: false, vertical: true).id("word") }
                     }
-                    if isDone { Text(task.lesson.said).font(.label(15)).foregroundStyle(.white.opacity(0.85)).fixedSize(horizontal: false, vertical: true) }
-                    if let word { Text(word).font(.label(15)).foregroundStyle(Theme.lamp).fixedSize(horizontal: false, vertical: true) }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .onChange(of: word) { if word != nil { withAnimation(.easeOut(duration: 0.25)) { page.scrollTo("word", anchor: .bottom) } } }
         }
-        .scrollIndicators(.never)
+        .id(place)
+    }
+
+    private var progress: some View {
+        HStack(spacing: px(6)) {
+            ForEach(tasks.indices, id: \.self) { i in
+                RoundedRectangle(cornerRadius: 1.5).fill(scores.indices.contains(i) ? (scores[i] >= Scoring.pass ? Theme.good : Theme.record) : .white.opacity(i == place ? 0.75 : 0.18)).frame(width: px(24), height: px(5))
+            }
+        }
+        .accessibilityElement().accessibilityLabel(say("Task \(place + 1) of \(tasks.count)"))
+    }
+
+    /// Whoever wants something of the camera.
+    @ViewBuilder private var asker: some View {
+        if let task {
+            let role = Role.named(task.role)
+            Text(role.title.said).font(.label(14)).lineLimit(1).foregroundStyle(Theme.paper(role.department))
+        }
     }
 
     /// Always in sight, however long the call is.

@@ -33,7 +33,7 @@ struct BoardStation: View {
                 VStack(spacing: px(10)) { bin.frame(maxHeight: size.height * 0.24); columns; notes }
             } else {
                 HStack(alignment: .top, spacing: px(12)) {
-                    VStack(spacing: px(8)) { bin; if !isTight { notes } }.frame(width: size.width * (isTight ? 0.27 : 0.28)).remoteRegion(fills: false)
+                    VStack(spacing: px(8)) { bin; if !isTight { notes } }.frame(width: size.width * (isTight ? 0.3 : 0.28)).remoteRegion(fills: false)
                     columns.remoteRegion()
                     if isTight { notes.frame(width: size.width * 0.23) }
                 }
@@ -75,13 +75,13 @@ struct BoardStation: View {
     private var leavesSomething: Bool { !board.demands.contains { $0.rule == .placeAll } }
 
     private var bin: some View {
-        ScrollView {
+        PanelScroll {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: px(isTall ? 170 : 150)), spacing: px(6))], spacing: px(6)) {
                 ForEach(loose) { cell($0) }
             }
             .padding(px(8))
         }
-        .scrollIndicators(.never).scrollDisabled(drag != nil)
+        .scrollDisabled(drag != nil)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.black.opacity(0.28), in: .rect(cornerRadius: px(6)))
         .overlay { if loose.isEmpty { Text(say("All placed")).font(.label(14)).foregroundStyle(Theme.dim) } }
@@ -100,10 +100,11 @@ struct BoardStation: View {
     private func column(_ slot: BoardLesson.Slot) -> some View {
         let ids = placed[slot.id] ?? [], load = ids.reduce(0) { $0 + card($1).size }, isOver = load > slot.capacity + 1e-9
         return VStack(alignment: .leading, spacing: px(5)) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(slot.title.said).font(.label(14)).lineLimit(2).minimumScaleFactor(0.7)
-                Spacer(minLength: 2)
-                if slot.capacity < 100, board.slots.count > 1 || !board.unit.isEmpty { Text(BoardCard.amount(load, of: slot.capacity, board.unit)).font(.gear(16)).foregroundStyle(isOver ? Theme.record : Theme.dim) }
+            // Three columns are too narrow for a name and a number beside each other.
+            let layout = board.slots.count > 2 ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: px(4)))
+            layout {
+                Text(slot.title.said).font(.label(14)).lineLimit(2).minimumScaleFactor(0.8).frame(maxWidth: .infinity, alignment: .leading)
+                if slot.capacity < 100, board.slots.count > 1 || !board.unit.isEmpty { Text(BoardCard.amount(load, of: slot.capacity, board.unit)).font(.gear(15)).lineLimit(1).fixedSize().foregroundStyle(isOver ? Theme.record : Theme.dim) }
             }
             .frame(minHeight: px(24))
             ForEach(ids, id: \.self) { cell(card($0)) }
@@ -125,7 +126,7 @@ struct BoardStation: View {
     }
 
     private var notes: some View {
-        ScrollView {
+        PanelScroll {
             VStack(alignment: .leading, spacing: px(isTight ? 6 : 9)) {
                 Text(say("Notes from the office")).font(.label(13)).foregroundStyle(Theme.dim)
                 ForEach(Array(board.demands.enumerated()), id: \.offset) { i, demand in
@@ -140,7 +141,7 @@ struct BoardStation: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .scrollIndicators(.never).frame(maxHeight: isTall ? px(210) : .infinity)
+        .frame(maxHeight: isTall ? px(210) : .infinity)
         .keyframeAnimator(initialValue: 0.0, trigger: refusals) { view, x in view.offset(x: x) } keyframes: { _ in
             KeyframeTrack { CubicKeyframe(-7, duration: 0.07); CubicKeyframe(6, duration: 0.09); CubicKeyframe(0, duration: 0.09) }
         }
@@ -241,19 +242,29 @@ struct BoardCard: View {
         return unit.isEmpty ? say("\(number(size)) of \(number(whole))") : say("\(number(size)) of \(number(whole)) \(unit)")
     }
 
+    @ViewBuilder private var amount: some View { if !unit.isEmpty { Text(Self.amount(card.size, unit)).font(.gear(14.5)).lineLimit(1).fixedSize() } }
+
     /// The colours of production strips.
     private static let tints: [Color] = [Color(red: 0.97, green: 0.96, blue: 0.92), Color(red: 0.99, green: 0.89, blue: 0.55), Color(red: 0.66, green: 0.80, blue: 0.93), Color(red: 0.72, green: 0.88, blue: 0.70), Color(red: 0.96, green: 0.74, blue: 0.64), Color(red: 0.85, green: 0.74, blue: 0.90)]
 
     var body: some View {
-        HStack(spacing: px(8)) {
+        // With everything on it where there is room, and with its name alone in a narrow column.
+        ViewThatFits(in: .vertical) {
             VStack(alignment: .leading, spacing: 0) {
-                Text(card.title.said).font(.label(13.5)).lineLimit(2).minimumScaleFactor(0.65)
-                if !card.detail.isEmpty { Text(card.detail.said).font(.script(10.5)).opacity(0.75).lineLimit(1).minimumScaleFactor(0.7) }
+                Text(card.title.said).font(.label(13.5)).fixedSize(horizontal: false, vertical: true)
+                HStack(alignment: .firstTextBaseline, spacing: px(6)) {
+                    if !card.detail.isEmpty { Text(card.detail.said).font(.script(11)).opacity(0.75).lineLimit(1).minimumScaleFactor(0.8) }
+                    Spacer(minLength: 0)
+                    amount
+                }
             }
-            .multilineTextAlignment(.leading)
-            Spacer(minLength: 0)
-            if !unit.isEmpty { Text(Self.amount(card.size, unit)).font(.gear(17)) }
+            HStack(spacing: px(6)) {
+                Text(card.title.said).font(.label(12.5)).lineLimit(2).minimumScaleFactor(0.75)
+                Spacer(minLength: 0)
+                amount
+            }
         }
+        .multilineTextAlignment(.leading)
         .foregroundStyle(Theme.ink).padding(.horizontal, px(9)).padding(.vertical, px(3)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .background(Self.tints[card.tint % Self.tints.count], in: .rect(cornerRadius: px(3)))
         .overlay(RoundedRectangle(cornerRadius: px(3)).stroke(isPicked ? Theme.record : .clear, lineWidth: px(3)))

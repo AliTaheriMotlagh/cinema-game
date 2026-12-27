@@ -1,4 +1,6 @@
 import Foundation
+import StageBench
+import StageModel
 import StudioCore
 import Testing
 import Wording
@@ -20,6 +22,16 @@ struct TonguesTests {
                     }
                 }
             }
+        }
+    }
+
+    @Test(arguments: [false, true]) func `Behind the first menu nobody stands under the words`(isMirrored: Bool) throws {
+        let manifest = try StageBench().content.manifest("office"), setup = TitleShot.setup(manifest, isMirrored: isMirrored)
+        let man = try #require(setup.state.actors.first { $0.id == "a" })
+        for drift: Float in [-1, -0.5, 0, 0.5, 1] {
+            let camera = CameraGeometry(TitleShot.camera(setup.camera, isMirrored: isMirrored, drift: drift))
+            let face = try #require(camera.project(man.position + SIMD3(0, 1.65, 0))).frame
+            #expect((isMirrored ? 0.1 ... 0.36 : 0.64 ... 0.95).contains(face.x) && (0.1 ... 0.5).contains(face.y), "\(drift): \(face)")
         }
     }
 

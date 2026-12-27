@@ -148,7 +148,7 @@ struct ReadingBar: View {
     var body: some View {
         VStack(alignment: .leading, spacing: px(room.isShallow ? 1 : 3)) {
             HStack {
-                Text(reading.label.said).font(.label(room.isShallow ? 12 : 14)).foregroundStyle(.white.opacity(0.85)).lineLimit(1).minimumScaleFactor(0.7)
+                Text(reading.label.said).font(.label(room.isShallow ? 13.5 : 14)).foregroundStyle(.white.opacity(0.85)).lineLimit(1).minimumScaleFactor(0.7)
                 Spacer(minLength: px(4))
                 Text(reading.text).font(.gear(room.isShallow ? 16 : 19)).foregroundStyle(reading.isMet ? Theme.good : Theme.lamp).contentTransition(.numericText())
             }

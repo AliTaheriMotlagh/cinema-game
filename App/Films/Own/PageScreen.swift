@@ -184,7 +184,7 @@ struct PageScreen: View {
 
     /// What can happen next.
     private func adding(_ index: Int, names: [String: String]) -> some View {
-        ScrollView(.horizontal) {
+        RowScroll {
             HStack(spacing: px(8)) {
                 ForEach(names.keys.sorted(), id: \.self) { part in
                     QuietButton(title: say("\(names[part] ?? "") says"), symbol: "text.bubble") { add(index, .init(part: part, kind: .line(""), emotion: last(index, part))) }.accessibilityIdentifier("say.\(part)")
@@ -195,7 +195,6 @@ struct PageScreen: View {
                 QuietButton(title: "Somebody looks away", symbol: "eye.slash") { add(index, .init(part: next, kind: .lookAway, emotion: last(index, next))) }.accessibilityIdentifier("addLook")
             }
         }
-        .scrollIndicators(.never)
     }
 
     /// People stay in the mood they are in until somebody changes it.

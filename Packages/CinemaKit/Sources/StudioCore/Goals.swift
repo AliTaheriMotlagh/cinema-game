@@ -265,6 +265,15 @@ public enum Metric: Hashable, Sendable {
         )
     }
 
+    /// The same, and what is on the camera by its name instead of a yes or a no.
+    func text(_ v: Double, on camera: CameraState) -> String {
+        switch self {
+        case .lensFamily: camera.family.name.said
+        case .support: camera.support.name.said
+        default: text(v)
+        }
+    }
+
     /// The value the way a crew would say it, in the language of the game.
     public func text(_ v: Double) -> String {
         // What stands engraved on the gear is read the same way in every language.
@@ -289,7 +298,10 @@ public enum Metric: Hashable, Sendable {
         case .pictureWarmth: return abs(v) < 0.02 ? say("neutral") : v > 0 ? say("warm") : say("cool")
         case .sameSide: return v > 0.5 ? say("same side") : say("crossed!")
         case .sizeRatio: return f(1, "×")
-        case .inFrame, .offScreen, .lensFamily, .support, .struck: return v > 0.5 ? say("yes") : say("no")
+        case .inFrame: return v > 0.5 ? say("in the picture") : say("out of shot")
+        case .offScreen: return v > 0.5 ? say("out of shot") : say("in shot!")
+        case .struck: return v > 0.5 ? say("taken away|a thing on the set") : say("still there|a thing on the set")
+        case .lensFamily, .support: return v > 0.5 ? say("yes") : say("no")
         case .clipped, .greenLeft: return say("\(v, digits: 1)%")
         case .hour: return numerals(String(format: "%02d:%02d", Int(v), Int(v * 60) % 60))
         case .aspect: return f(2, ":1")
@@ -332,7 +344,7 @@ public struct Goal: Hashable, Sendable {
         let isMet = range.contains(v)
         let span = max(range.upperBound - range.lowerBound, abs(range.lowerBound) * 0.3, 0.05)
         let miss = v < range.lowerBound ? range.lowerBound - v : v - range.upperBound
-        return Result(isMet: isMet, closeness: isMet ? 1 : max(0, 1 - miss / (span * 3)), reading: metric.text(v))
+        return Result(isMet: isMet, closeness: isMet ? 1 : max(0, 1 - miss / (span * 3)), reading: metric.text(v, on: reading.state.camera))
     }
 }
 

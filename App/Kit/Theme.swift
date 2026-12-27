@@ -144,13 +144,15 @@ struct Press: ButtonStyle {
 /// Dark, legible backing for controls that lie over a picture.
 struct MonitorPanel: ViewModifier {
     var padding: CGFloat = 12
+    /// Over a white page it has to cover more than over a picture.
+    var isOverPaper = false
     func body(content: Content) -> some View {
-        content.reads().padding(px(padding)).background(.black.opacity(0.66), in: .rect(cornerRadius: px(10))).overlay(RoundedRectangle(cornerRadius: px(10)).stroke(Theme.line))
+        content.reads().padding(px(padding)).background(.black.opacity(isOverPaper ? 0.94 : 0.66), in: .rect(cornerRadius: px(10))).overlay(RoundedRectangle(cornerRadius: px(10)).stroke(Theme.line))
     }
 }
 
 extension View {
-    func monitorPanel(_ padding: CGFloat = 12) -> some View { modifier(MonitorPanel(padding: padding)) }
+    func monitorPanel(_ padding: CGFloat = 12, isOverPaper: Bool = false) -> some View { modifier(MonitorPanel(padding: padding, isOverPaper: isOverPaper)) }
 }
 
 /// A script page.

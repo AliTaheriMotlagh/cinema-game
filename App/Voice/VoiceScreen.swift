@@ -13,6 +13,7 @@ struct VoiceScreen: View {
     @Environment(Game.self) private var game
     @Environment(Stage.self) private var stage
     @Environment(\.room) private var room
+    @Environment(\.wings) private var wings
     @Environment(\.scenePhase) private var scenePhase
     var quiz: VoiceGame
 
@@ -77,17 +78,48 @@ struct VoiceScreen: View {
     // MARK: The desk
 
     private func desk(_ round: VoiceGame.Round) -> some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: px(12)) {
-                header
-                if quiz.speaks { speaker(round) } else { listener(round) }
-                if isDone, !quiz.speaks { ActionButton(title: place + 1 < rounds.count ? say("Next one") : say("How did I do?"), symbol: "arrow.forward", action: goOn).accessibilityIdentifier("goOn") }
+        VStack(alignment: .leading, spacing: 0) {
+            PanelScroll {
+                VStack(alignment: .leading, spacing: px(isPinned ? 10 : 12)) {
+                    header
+                    if quiz.speaks { speaker(round) } else { listener(round) }
+                    if !isPinned { steps }
+                }
+                .padding(.horizontal, px(26)).padding(.top, isWide ? px(top) : max(px(70), room.height * 0.36)).padding(.bottom, px(isPinned ? 8 : 28))
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(.horizontal, px(26)).padding(.top, isWide ? px(room.isShallow ? 48 : 62) : max(px(70), room.height * 0.36)).padding(.bottom, px(28))
-            .frame(maxWidth: isWide ? max(px(400), room.width * 0.5) : .infinity, alignment: .leading)
+            .frame(maxWidth: column)
+            if isPinned { steps.padding(.horizontal, px(26)).padding(.vertical, px(8)) }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).id(place).transition(.opacity)
     }
+
+    private var column: CGFloat { isWide ? max(px(400), room.width * 0.5) : .infinity }
+
+    /// On a phone the next step keeps its place at the lower edge, however much there is to read above it.
+    private var isPinned: Bool { room.isShallow && (isDone || moment == .judged) }
+
+    /// What can be done now.
+    @ViewBuilder private var steps: some View {
+        if quiz.speaks {
+            controls
+        } else if isDone {
+            Flow(spacing: px(10)) {
+                onward
+                // On a phone the band plays itself.
+                if !isPinned { again }
+            }
+        }
+    }
+
+    private var onward: some View { ActionButton(title: place + 1 < rounds.count ? say("Next one") : say("How did I do?"), symbol: "arrow.forward", action: goOn).accessibilityIdentifier("goOn") }
+
+    private var again: some View {
+        QuietButton(title: listenings == 0 ? "Hear it" : "Hear it again", symbol: "speaker.wave.2.fill") { listen() }.disabled(playing != nil).opacity(playing == nil ? 1 : 0.5).accessibilityIdentifier("hear")
+    }
+
+    /// The way out stands above the words, unless the corner of the glass has room for it beside them.
+    private var top: CGFloat { !room.isShallow ? 62 : wings > 0 ? 18 : 48 }
 
     private var header: some View {
         VStack(alignment: .leading, spacing: px(8)) {
@@ -104,26 +136,36 @@ struct VoiceScreen: View {
     // MARK: Two games for the ears
 
     @ViewBuilder private func listener(_ round: VoiceGame.Round) -> some View {
-        Text(quoted(round.text)).font(.script(21)).fixedSize(horizontal: false, vertical: true)
-        if let modelTrace, isDone { VoiceBand(trace: modelTrace, strong: round.word, clock: clock(isTake: false)) }
-        QuietButton(title: listenings == 0 ? "Hear it" : "Hear it again", symbol: "speaker.wave.2.fill") { listen() }.disabled(playing != nil).opacity(playing == nil ? 1 : 0.5).accessibilityIdentifier("hear")
-        VStack(spacing: px(9)) {
-            ForEach(Array(round.options.enumerated()).filter { !isDone || $0.offset == round.answer || $0.offset == choice }, id: \.offset) { i, option in
-                Button { choose(i) } label: {
-                    HStack {
-                        Text(option.said).font(.label(17)).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-                        Spacer(minLength: 0)
-                        if isDone, i == round.answer { Image(systemName: "checkmark.circle.fill").font(.symbol(19)).foregroundStyle(Theme.good) } else if i == choice { Image(systemName: "xmark.circle.fill").font(.symbol(19)).foregroundStyle(Theme.record) }
-                    }
-                    .foregroundStyle(.white).padding(.horizontal, px(15)).padding(.vertical, px(8)).frame(maxWidth: .infinity, minHeight: px(48)).background(Theme.key, in: .rect(cornerRadius: px(7)))
-                    .overlay(RoundedRectangle(cornerRadius: px(7)).stroke(!isDone ? Theme.line : i == round.answer ? Theme.good : i == choice ? Theme.record : Theme.line, lineWidth: px(isDone && (i == round.answer || i == choice) ? 2.5 : 1)))
-                    .contentShape(.rect)
-                }
-                .buttonStyle(Press()).allowsHitTesting(!isDone && listenings > 0).accessibilityIdentifier("option.\(i)")
+        // The band has the words on it, so a phone needs them only once.
+        if !isPinned || modelTrace == nil { Text(quoted(round.text)).font(.script(21)).fixedSize(horizontal: false, vertical: true) }
+        if let modelTrace, isDone { VoiceBand(trace: modelTrace, strong: round.word, clock: clock(isTake: false), isLow: isPinned, hear: isPinned ? hear("Hear it again", "hear", isTake: false) : nil) }
+        if !isDone { again }
+        let shown = round.options.indices.filter { !isDone || $0 == round.answer || $0 == choice }, list = VStack(spacing: px(room.isShallow ? 7 : 9)) { ForEach(shown, id: \.self) { answer($0, round) } }
+        // Four short answers stand two by two on a phone, where four rows would run out under the edge.
+        if room.isShallow, shown.count == 4 {
+            ViewThatFits(in: .horizontal) {
+                Grid(horizontalSpacing: px(9), verticalSpacing: px(9)) { ForEach([0, 2], id: \.self) { i in GridRow { answer(i, round); answer(i + 1, round) } } }
+                list
             }
+        } else {
+            list
         }
         // What gave it away.
         if isDone, let intent = round.intent, quiz == .ear { Flow(spacing: px(8)) { ForEach(intent.cues, id: \.self) { cue in Text(cue.name.said).font(.label(14)).padding(.horizontal, px(11)).padding(.vertical, px(6)).background(Theme.key, in: .capsule) } } }
+    }
+
+    private func answer(_ i: Int, _ round: VoiceGame.Round) -> some View {
+        Button { choose(i) } label: {
+            HStack {
+                Text(round.options[i].said).font(.label(17)).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+                if isDone, i == round.answer { Image(systemName: "checkmark.circle.fill").font(.symbol(19)).foregroundStyle(Theme.good) } else if i == choice { Image(systemName: "xmark.circle.fill").font(.symbol(19)).foregroundStyle(Theme.record) }
+            }
+            .foregroundStyle(.white).padding(.horizontal, px(15)).padding(.vertical, px(room.isShallow ? 5 : 8)).frame(maxWidth: .infinity, minHeight: px(room.isShallow ? 44 : 48), maxHeight: .infinity).background(Theme.key, in: .rect(cornerRadius: px(7)))
+            .overlay(RoundedRectangle(cornerRadius: px(7)).stroke(!isDone ? Theme.line : i == round.answer ? Theme.good : i == choice ? Theme.record : Theme.line, lineWidth: px(isDone && (i == round.answer || i == choice) ? 2.5 : 1)))
+            .contentShape(.rect)
+        }
+        .buttonStyle(Press()).allowsHitTesting(!isDone && listenings > 0).accessibilityIdentifier("option.\(i)")
     }
 
     private func choose(_ i: Int) {
@@ -144,33 +186,54 @@ struct VoiceScreen: View {
             Text(say("Say it plainly first")).font(.label(18)).foregroundStyle(Theme.lamp)
             Text(say("Say it as you would read out an address. This is the take that the others are measured against.")).font(.label(15.5)).foregroundStyle(.white.opacity(0.85)).fixedSize(horizontal: false, vertical: true)
         } else if quiz == .play, let intent = round.intent {
-            Text(intent.name.said).font(.title(28)).foregroundStyle(Theme.lamp)
-            Text(intent.note.said).font(.label(17)).fixedSize(horizontal: false, vertical: true)
+            Text(intent.name.said).font(.title(isPinned ? 22 : 28)).foregroundStyle(Theme.lamp)
+            if !isPinned { Text(intent.note.said).font(.label(17)).fixedSize(horizontal: false, vertical: true) }
         } else if quiz == .lean {
-            Text(say("Say it so that it means:")).font(.label(14)).foregroundStyle(Theme.dim)
-            Text(round.right.said).font(.title(22)).foregroundStyle(Theme.lamp).fixedSize(horizontal: false, vertical: true)
+            if !isPinned { Text(say("Say it so that it means:")).font(.label(14)).foregroundStyle(Theme.dim) }
+            Text(round.right.said).font(.title(isPinned ? 18 : 22)).foregroundStyle(Theme.lamp).fixedSize(horizontal: false, vertical: true)
         }
-        if quiz != .dub { Text(quoted(round.text)).font(.script(21)).fixedSize(horizontal: false, vertical: true) }
-        if let modelTrace, quiz == .dub || (moment == .judged && !needsPlain) { VoiceBand(trace: modelTrace, strong: moment == .judged ? round.word : nil, length: length, clock: clock(isTake: false)) }
-        if let takeTrace, moment == .judged { VoiceBand(trace: takeTrace, colour: Theme.record, strong: verdict?.word, length: length, clock: clock(isTake: true)) }
+        // On a phone the bands may run out under the edge, but never what somebody thinks of the take.
+        if isPinned { opinion }
+        if quiz != .dub, !isPinned || needsPlain { Text(quoted(round.text)).font(.script(21)).fixedSize(horizontal: false, vertical: true) }
+        if let modelTrace, quiz == .dub || (moment == .judged && !needsPlain) {
+            VoiceBand(
+                trace: modelTrace, strong: moment == .judged ? round.word : nil, length: length, clock: clock(isTake: false), isLow: isPinned,
+                hear: isPinned ? hear(quiz == .dub ? "Hear it again" : "How the actor does it", quiz == .dub ? "hear" : "hearActor", isTake: false) : nil
+            )
+        }
+        if let takeTrace, moment == .judged {
+            VoiceBand(
+                trace: takeTrace, colour: Theme.record, strong: verdict?.word, length: length, clock: clock(isTake: true), isLow: isPinned, showsWords: !isPinned || needsPlain,
+                hear: isPinned && take != nil ? hear("Your take", "hearTake", isTake: true) : nil
+            )
+        }
+        if !isPinned { opinion }
+        if let hint { Text(hint).font(.label(15)).foregroundStyle(Theme.lamp).fixedSize(horizontal: false, vertical: true) }
+    }
+
+    /// How good the take was, and why.
+    @ViewBuilder private var opinion: some View {
         if let verdict, moment == .judged, !needsPlain {
             HStack(spacing: px(14)) {
-                Text(numeral(verdict.score)).font(.gear(44)).foregroundStyle(verdict.score >= Scoring.pass ? .white : Theme.record).accessibilityLabel(say("Score \(verdict.score) of 100")).accessibilityIdentifier("voiceScore")
-                VStack(alignment: .leading, spacing: px(4)) {
+                Text(numeral(verdict.score)).font(.gear(isPinned ? 36 : 44)).foregroundStyle(verdict.score >= Scoring.pass ? .white : Theme.record).accessibilityLabel(say("Score \(verdict.score) of 100")).accessibilityIdentifier("voiceScore")
+                VStack(alignment: .leading, spacing: px(isPinned ? 2 : 4)) {
                     ForEach(verdict.notes, id: \.self) { note in
-                        Label { Text(note.text).font(.label(15)).fixedSize(horizontal: false, vertical: true) } icon: { Image(systemName: note.isGood ? "checkmark.circle.fill" : "circle").foregroundStyle(note.isGood ? Theme.good : Theme.dim) }
+                        Label { Text(note.text).font(.label(isPinned ? 14 : 15)).fixedSize(horizontal: false, vertical: true) } icon: { Image(systemName: note.isGood ? "checkmark.circle.fill" : "circle").foregroundStyle(note.isGood ? Theme.good : Theme.dim) }
                     }
                 }
             }
         }
-        if let hint { Text(hint).font(.label(15)).foregroundStyle(Theme.lamp).fixedSize(horizontal: false, vertical: true) }
-        controls(round)
+    }
+
+    /// The button at the head of a band.
+    private func hear(_ label: String, _ id: String, isTake: Bool) -> VoiceBand.Hear {
+        .init(label: label, id: id, isPlaying: playing?.isTake == isTake) { if isTake { hearTake() } else { listen() } }
     }
 
     /// Both bands under each other show at once who was faster.
     private var length: Double? { quiz == .dub ? max(modelTrace?.duration ?? 0, moment == .judged ? takeTrace?.duration ?? 0 : 0) : nil }
 
-    private func controls(_: VoiceGame.Round) -> some View {
+    private var controls: some View {
         Flow(spacing: px(10)) {
             switch moment {
             case .counting:
@@ -187,11 +250,11 @@ struct VoiceScreen: View {
             case .judging, .listening:
                 ProgressView().tint(.white).frame(minHeight: px(54))
             case .ready, .judged:
-                if isDone { ActionButton(title: place + 1 < rounds.count ? say("Next one") : say("How did I do?"), symbol: "arrow.forward", action: goOn).accessibilityIdentifier("goOn") }
+                if isDone { onward }
                 ActionButton(title: moment == .judged ? say("Try again") : say("Record"), symbol: "mic.fill", tint: Theme.record, action: roll).accessibilityIdentifier("record")
-                if quiz == .dub { QuietButton(title: "Hear it again", symbol: "speaker.wave.2.fill") { listen() }.accessibilityIdentifier("hear") }
-                if moment == .judged, take != nil { QuietButton(title: "Your take", symbol: "play.fill", action: hearTake).accessibilityIdentifier("hearTake") }
-                if moment == .judged, !needsPlain, quiz != .dub { QuietButton(title: "How the actor does it", symbol: "person.wave.2.fill") { listen() }.accessibilityIdentifier("hearActor") }
+                if quiz == .dub, !isPinned { QuietButton(title: "Hear it again", symbol: "speaker.wave.2.fill") { listen() }.accessibilityIdentifier("hear") }
+                if moment == .judged, !isPinned, take != nil { QuietButton(title: "Your take", symbol: "play.fill", action: hearTake).accessibilityIdentifier("hearTake") }
+                if moment == .judged, !isPinned, !needsPlain, quiz != .dub { QuietButton(title: "How the actor does it", symbol: "person.wave.2.fill") { listen() }.accessibilityIdentifier("hearActor") }
             }
         }
     }

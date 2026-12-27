@@ -57,8 +57,8 @@ enum SourceReader {
 
     private static func isLetter(_ c: Unicode.Scalar) -> Bool { ("A" ... "Z").contains(c) || ("a" ... "z").contains(c) }
     private static func bare(_ key: String) -> String { key.replacing(/\{\d+\}/, with: "").trimmingCharacters(in: .whitespacesAndNewlines) }
-    /// The percent sign has a shape of its own in Persian, so it counts as a letter.
-    private static func hasLetter(_ key: String) -> Bool { key.contains("%") || key.unicodeScalars.contains(where: isLetter) }
+    /// The percent sign, the comma and the question mark have shapes of their own in Persian, so they count as letters.
+    private static func hasLetter(_ key: String) -> Bool { key.contains { "%,;?".contains($0) } || key.unicodeScalars.contains(where: isLetter) }
     private static func hasWord(_ key: String) -> Bool { bare(key).firstMatch(of: /[A-Za-z]{2}/) != nil }
     /// A sentence or a name has a space in it, if only behind a number, or begins with a capital. Everything else is an identifier.
     private static func isHuman(_ key: String) -> Bool { hasWord(key) && (key.contains(" ") || bare(key).firstMatch(of: /^[A-Z“(]/) != nil) }

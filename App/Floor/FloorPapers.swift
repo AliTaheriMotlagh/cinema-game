@@ -138,7 +138,7 @@ struct JobRow: View {
                 Image(systemName: symbol).font(.symbol(17, .semibold)).foregroundStyle(Theme.ink).frame(width: px(40), height: px(40)).background(colour, in: .rect(cornerRadius: px(5)))
                 VStack(alignment: .leading, spacing: 0) {
                     Text(title.said).font(.label(17)).lineLimit(1).minimumScaleFactor(0.8)
-                    Text(note.said).font(.label(12.5)).opacity(0.7).lineLimit(2).multilineTextAlignment(.leading).minimumScaleFactor(0.85)
+                    Text(note.said).font(.label(12.5)).opacity(0.7).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: px(6))
                 if let stars { Stars(count: stars) }
@@ -233,6 +233,7 @@ struct TakePaper: View {
     var name: String
     /// Larger where nothing else is on the glass.
     var scale: CGFloat = 1
+    static var width: CGFloat { px(290) }
 
     private func big(_ size: CGFloat) -> CGFloat { px(size * scale) }
 
@@ -245,10 +246,11 @@ struct TakePaper: View {
             }
             ForEach(verdict.parts) { part in
                 VStack(alignment: .leading, spacing: big(2)) {
-                    HStack {
-                        Text(part.name.said).font(.label(13.5 * scale))
-                        Spacer(minLength: big(8))
-                        Text(part.note.said).font(.script(11.5 * scale)).opacity(0.8).lineLimit(1).minimumScaleFactor(0.7)
+                    let name = Text(part.name.said).font(.label(13.5 * scale)), note = Text(part.note.said).font(.script(11.5 * scale))
+                    // A long remark gets a line of its own.
+                    ViewThatFits(in: .horizontal) {
+                        HStack { name; Spacer(minLength: big(8)); note.opacity(0.8) }.lineLimit(1)
+                        VStack(alignment: .leading, spacing: 0) { name; note.opacity(0.8) }.fixedSize(horizontal: false, vertical: true)
                     }
                     GeometryReader { g in
                         ZStack(alignment: .leading) {
@@ -262,7 +264,7 @@ struct TakePaper: View {
             Text(quoted(verdict.remark.said)).font(.script(13.5 * scale)).fixedSize(horizontal: false, vertical: true).padding(.top, big(2))
             Text(name).font(.label(11.5 * scale)).opacity(0.7)
         }
-        .foregroundStyle(Theme.ink).padding(big(14)).frame(width: big(290), alignment: .leading)
+        .foregroundStyle(Theme.ink).padding(big(14)).frame(width: Self.width * scale, alignment: .leading)
         .background(Theme.paper(.cast), in: .rect(cornerRadius: px(3))).shadow(color: .black.opacity(0.55), radius: 14, y: 6)
         .reads().accessibilityElement(children: .combine).accessibilityIdentifier("sheet")
     }

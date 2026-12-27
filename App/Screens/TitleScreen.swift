@@ -1,6 +1,4 @@
-import FilmScience
 import QuartzCore
-import simd
 import StageModel
 import StudioCore
 import SwiftUI
@@ -15,9 +13,6 @@ struct TitleScreen: View {
     @State private var name = ""
     @FocusState private var isTyping: Bool
 
-    /// Where the camera looks: left of the desk, so the title has the dark side of the room to itself.
-    private static let heart = SIMD3<Float>(-0.85, 1.25, -1.2)
-
     /// The words stand on the side where reading begins, and the picture makes room for them there.
     private var isMirrored: Bool { game.language.isRightToLeft }
 
@@ -29,13 +24,17 @@ struct TitleScreen: View {
                 VStack(alignment: .leading, spacing: px(4)) {
                     Text(say("Roll Credits")).font(.title(52)).kerning(Typeface.tracking(1)).accessibilityAddTraits(.isHeader)
                     Text(say("Learn every job on a film. Earn your name at the end of it.")).font(.label(18)).foregroundStyle(.white.opacity(0.85)).shadow(color: .black, radius: 5)
+                        // Two lines beside the picture, and not one that runs into it.
+                        .fixedSize(horizontal: false, vertical: true).frame(maxWidth: px(room.isShallow ? 360 : 460), alignment: .leading)
                 }
                 if game.progress.hasSeenWelcome { menu } else { welcome }
             }
             .padding(.horizontal, px(28)).padding(.bottom, px(24))
             LanguagePicker().padding(px(14)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
         }
-        .onAppear(perform: open)
+        .onAppear { open(); listen() }
+        // The camera changes sides with the words.
+        .onChange(of: isMirrored) { if game.path.isEmpty { open() } }
         .onChange(of: game.path.isEmpty) { if !game.path.isEmpty { game.sound.theme(isOn: false) } }
     }
 
@@ -88,29 +87,20 @@ struct TitleScreen: View {
     }
 
     private func open() {
-        let script = ScriptScene.named("reel1")
-        guard let manifest = try? game.content.manifest(script.set) else { return }
-        var state = StageState(set: script.set, camera: AutoCrew.stock(for: script), actors: script.actors(cast: ScriptScene.defaultCast[script.id]!, manifest: manifest), atmosphere: script.atmosphere())
-        state.camera.focalLength = 32
-        state.camera.position = SIMD3(-1.35, 1.35, 3.6)
-        state.camera.aim(at: Self.heart)
-        state.camera.focusDistance = 5
-        stage.open(Setup(state: state, grade: Grade(look: "ember", lookStrength: 1)))
+        let isMirrored = isMirrored
+        guard let manifest = try? game.content.manifest(ScriptScene.named("reel1").set) else { return }
+        stage.open(TitleShot.setup(manifest, isMirrored: isMirrored))
         AutoCrew.light(&stage.setup.state, people: stage.people, manifest: manifest, mood: .night)
         stage.hidesGear = true
         stage.allowsCamera = false
         // Fill the screen: this is a window on the set, not a film frame.
         stage.setup.camera.aspect = .wide
         stage.insets = EdgeInsets(top: -60, leading: -60, bottom: -60, trailing: -60)
-        let from = stage.setup.camera, still = reduceMotion
-        let started = CACurrentMediaTime()
-        stage.pilot = { _, _ in
-            var c = from
-            let t = still ? 0 : Float(sin((CACurrentMediaTime() - started) / 14))
-            c.position += SIMD3(t * 0.55, 0, -abs(t) * 0.35)
-            c.aim(at: Self.heart)
-            return (c, false)
-        }
+        let from = stage.setup.camera, still = reduceMotion, started = CACurrentMediaTime()
+        stage.pilot = { _, _ in (TitleShot.camera(from, isMirrored: isMirrored, drift: still ? 0 : Float(sin((CACurrentMediaTime() - started) / 14))), false) }
+    }
+
+    private func listen() {
         // Whoever comes in by another door, like a shortcut, has the title only behind them.
         guard game.path.isEmpty else { return }
         game.sound.ambience(set: "office", isNight: true, gain: 0.5)
@@ -131,18 +121,24 @@ private struct Way: View {
         Button { action(); Haptics.click() } label: {
             HStack(spacing: px(13)) {
                 Image(systemName: symbol).font(.symbol(17, .semibold)).frame(width: px(26))
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(kind).font(.label(12)).opacity(0.72)
-                    Text(title).font(.label(18)).lineLimit(1).minimumScaleFactor(0.75)
+                // Whose job it is stands there only where nothing has to be cut short for it.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: px(10)) { words; Spacer(minLength: 0); Text(detail).font(.label(13)).opacity(0.72).lineLimit(1) }
+                    HStack(spacing: 0) { words; Spacer(minLength: 0) }
                 }
-                Spacer(minLength: px(10))
-                Text(detail).font(.label(13)).opacity(0.72).lineLimit(1)
             }
             .foregroundStyle(isFirst ? Theme.black : .white).padding(.horizontal, px(15)).frame(height: px(52)).frame(maxWidth: px(430))
             .background(isFirst ? AnyShapeStyle(.white) : AnyShapeStyle(Theme.key), in: .rect(cornerRadius: px(7)))
             .overlay(RoundedRectangle(cornerRadius: px(7)).stroke(isFirst ? .clear : Theme.line)).contentShape(.rect)
         }
         .buttonStyle(Press()).accessibilityElement(children: .combine)
+    }
+
+    private var words: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(kind).font(.label(12)).opacity(0.72)
+            Text(title).font(.label(18)).lineLimit(1).minimumScaleFactor(0.75)
+        }
     }
 }
 

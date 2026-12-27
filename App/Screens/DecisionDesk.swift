@@ -173,7 +173,7 @@ struct CallWords<Clock: View>: View {
             }
             .onAppear { if !isReadAloud { game.voices.say(dilemma) } }
             .onDisappear { if game.voices.saying == dilemma.who { game.voices.hush() } }
-            Text(dilemma.text.said).font(.title(isWide ? 21 : 20)).lineSpacing(px(3)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader).accessibilityIdentifier("call")
+            Text(dilemma.text.said).font(.prose(isWide ? 21 : 20)).lineSpacing(px(4)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader).accessibilityIdentifier("call")
         }
     }
 }
@@ -209,7 +209,7 @@ struct AnswerWords: View {
         VStack(alignment: .leading, spacing: px(12)) {
             if let choice {
                 Text(dilemma.choices[choice].title.said).font(.label(16)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
-                Text(dilemma.choices[choice].after.said).font(.title(isWide ? 21 : 20)).lineSpacing(px(3)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+                Text(dilemma.choices[choice].after.said).font(.prose(isWide ? 21 : 20)).lineSpacing(px(4)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
             } else {
                 Text(say("Nobody decided. So the day decided for you.")).font(.title(21)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
             }

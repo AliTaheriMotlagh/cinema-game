@@ -6,7 +6,7 @@ import Wording
 /// scripts. Persian brings its own: Lalezar, drawn after the lettering of Iranian film posters, and Vazirmatn for
 /// everything that has to be read.
 nonisolated enum Typeface {
-    case title, titleBold, gear, label, script, scriptBold
+    case title, titleBold, prose, gear, label, script, scriptBold
 
     private static let futura = pick("Futura-Medium"), futuraBold = pick("Futura-Bold")
     private static let condensed = pick("DINCondensed-Bold"), alternate = pick("DINAlternate-Bold")
@@ -26,12 +26,12 @@ nonisolated enum Typeface {
             return switch self {
             case .title, .titleBold: "Lalezar-Regular"
             case .gear: "Vazirmatn-UI-Bold"
-            case .label, .scriptBold: "Vazirmatn-UI-SemiBold"
+            case .prose, .label, .scriptBold: "Vazirmatn-UI-SemiBold"
             case .script: "Vazirmatn-UI-Regular"
             }
         }
         return switch self {
-        case .title: Self.futura
+        case .title, .prose: Self.futura
         case .titleBold: Self.futuraBold
         case .gear: Self.condensed
         case .label: Self.alternate
@@ -46,6 +46,7 @@ nonisolated enum Typeface {
         return switch self {
         case .title, .titleBold: 1.06
         case .gear: 0.78
+        case .prose: 0.94
         case .label: 0.92
         case .script, .scriptBold: 0.94
         }
@@ -67,6 +68,10 @@ extension Font {
     static func title(_ size: CGFloat, heavy: Bool = false) -> Font {
         face(heavy ? .titleBold : .title, size, relativeTo: .title, or: .system(size: px(size), weight: heavy ? .bold : .medium))
     }
+
+    /// Whole sentences that have to be read, however large. Lalezar is for a few words on a poster, and tires the eye in
+    /// a paragraph.
+    static func prose(_ size: CGFloat) -> Font { face(.prose, size, relativeTo: .title, or: .system(size: px(size), weight: .medium)) }
 
     /// Anything a crew would read off equipment.
     static func gear(_ size: CGFloat) -> Font { face(.gear, size, relativeTo: .body, or: .system(size: px(size * 0.92), weight: .bold).width(.condensed)) }

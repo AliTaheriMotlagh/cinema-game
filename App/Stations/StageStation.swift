@@ -207,7 +207,7 @@ struct GoalList: View {
                     GoalMark(result: result)
                     VStack(alignment: .leading, spacing: px(1)) {
                         Text(goal.phrase.said).font(.label(15)).foregroundStyle(result.isMet ? .white.opacity(0.7) : .white)
-                        Text(result.reading).font(.gear(17)).foregroundStyle(result.isMet ? Theme.good : Theme.lamp)
+                        Text(result.isMet ? result.reading : say("now \(result.reading)")).font(.gear(17)).foregroundStyle(result.isMet ? Theme.good : Theme.lamp)
                     }
                 }
                 .modifier(GoalWords(goal: goal, result: result))
@@ -233,7 +233,8 @@ struct GoalStrip: View {
                 HStack(spacing: px(5)) {
                     GoalMark(result: result)
                     Text(goal.phrase.said).font(.label(isRoomy ? 13.5 : 12.5)).foregroundStyle(result.isMet ? .white.opacity(0.7) : .white)
-                    Text(result.reading).font(.gear(isRoomy ? 17 : 15.5)).foregroundStyle(result.isMet ? Theme.good : Theme.lamp)
+                    // What is done needs no number any more. What is not, says how things stand.
+                    if !result.isMet { Text(say("now \(result.reading)")).font(.gear(isRoomy ? 16 : 14.5)).foregroundStyle(Theme.lamp) }
                 }
                 .lineLimit(1).padding(.horizontal, px(9)).frame(height: px(isRoomy ? 32 : 26)).background(Theme.key, in: .rect(cornerRadius: px(6)))
                 .modifier(GoalWords(goal: goal, result: result))

@@ -7,6 +7,7 @@ import Wording
 struct FloorScreen: View {
     @Environment(Game.self) private var game
     @Environment(\.room) private var room
+    @Environment(\.wings) private var wings
     @State private var host: FloorHost
     @State private var isIn = false
 
@@ -25,6 +26,7 @@ struct FloorScreen: View {
         }
         .keepsItsSides()
         .cinema()
+        .onChange(of: wings, initial: true) { host.margin = wings > 0 ? wings + px(22) : 0 }
         .task {
             await host.open()
             if let guide = game.guide { await demonstrate(guide) } else if game.skipsBriefs, host.isReady { walkIn(with: LaunchPlan.current.bot.flatMap(FloorTask.named)) }
@@ -67,7 +69,7 @@ struct FloorScreen: View {
         VStack(spacing: px(8)) {
             top
             if room.isTall {
-                HStack(alignment: .top, spacing: px(8)) { sheet; Spacer(minLength: 0); instruments }.padding(.horizontal, px(14))
+                HStack(alignment: .top, spacing: px(8)) { sheet; Spacer(minLength: 0); FloorInstruments(host: host) }.padding(.horizontal, px(14))
             }
             Spacer(minLength: 0)
             if room.isTall {
@@ -75,7 +77,7 @@ struct FloorScreen: View {
                 FloorDesk(host: host).padding(.horizontal, px(10))
             } else {
                 HStack(alignment: .bottom, spacing: px(12)) {
-                    Color.clear.frame(width: px(side), height: 1)
+                    Color.clear.frame(width: host.sheet == nil ? px(side) : TakePaper.width, height: 1)
                     Spacer(minLength: 0)
                     FloorDesk(host: host)
                     Spacer(minLength: 0)
@@ -87,12 +89,23 @@ struct FloorScreen: View {
         .padding(.vertical, px(12))
         if !room.isTall {
             sheet.padding(px(14)).padding(.top, px(48)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            instruments.padding(.horizontal, px(14)).padding(.top, px(64)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+            FloorInstruments(host: host, showsNeedles: !hasNeedlesApart).padding(.horizontal, px(14)).padding(.top, px(64)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+            if hasNeedlesApart { FloorInstruments(host: host, showsPicture: false).padding(.horizontal, px(14)).padding(.top, px(64)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).allowsHitTesting(false) }
             heights.padding(.horizontal, px(14)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         }
     }
 
     private var side: CGFloat { room.isSnug ? 110 : 190 }
+
+    /// A phone on its side has no height for the needles between the little picture and the button under the thumb. They go to
+    /// the other edge, unless the finder's buttons or a sheet of paper stand there.
+    private var hasNeedlesApart: Bool { room.isShallow && !host.hasLens && host.sheet == nil }
+
+    /// The words at the top keep clear of what hangs on both sides of them.
+    private var middle: CGFloat {
+        guard !room.isTall, host.isFeedWanted || !host.needles.isEmpty else { return px(460) }
+        return min(px(460), max(px(250), room.width - 2 * (FloorInstruments.width(in: room) + px(26))))
+    }
 
     // MARK: Along the edges
 
@@ -108,15 +121,13 @@ struct FloorScreen: View {
                         .padding(.horizontal, px(12)).padding(.vertical, px(5)).background(.black.opacity(0.45), in: .rect(cornerRadius: px(8))).transition(.opacity).accessibilityIdentifier("floorHint")
                 }
             }
-            .frame(maxWidth: px(460)).reads()
+            .frame(maxWidth: middle).reads()
             Spacer(minLength: 0)
             if host.canLook { MonitorButton(symbol: "viewfinder", label: "What the film camera sees", isOn: host.isInFinder) { host.take(.finder) }.transition(.opacity).accessibilityIdentifier("finder") }
             MonitorButton(symbol: "figure.wave", label: "Do something with your hands", isOn: host.request == .gestures) { host.take(.gestures) }.accessibilityIdentifier("gestures")
         }
         .padding(.horizontal, px(14)).animation(.snappy(duration: 0.3), value: host.title).animation(.easeOut(duration: 0.25), value: host.hint)
     }
-
-    private var instruments: some View { FloorInstruments(host: host) }
 
     @ViewBuilder private var heights: some View { if host.hasLens { FinderHeights(host: host).transition(.opacity) } }
 

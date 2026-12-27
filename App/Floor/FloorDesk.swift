@@ -132,9 +132,10 @@ private struct Answers: View {
                     HStack(spacing: px(10)) {
                         KeyCap(i: i, host: host)
                         VStack(alignment: .leading, spacing: 0) {
-                            Text(choice.title.said).font(.label(16)).lineLimit(2).multilineTextAlignment(.leading).minimumScaleFactor(0.8)
-                            if let detail = choice.detail { Text(detail.said).font(.label(12)).foregroundStyle(Theme.dim).lineLimit(1).minimumScaleFactor(0.8) }
+                            Text(choice.title.said).font(.label(16)).fixedSize(horizontal: false, vertical: true)
+                            if let detail = choice.detail { Text(detail.said).font(.label(12)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true) }
                         }
+                        .multilineTextAlignment(.leading).padding(.vertical, px(5))
                         Spacer(minLength: 0)
                     }
                     .foregroundStyle(.white).padding(.horizontal, px(13)).frame(maxWidth: .infinity, minHeight: px(48)).background(Theme.key, in: .rect(cornerRadius: px(7))).overlay(RoundedRectangle(cornerRadius: px(7)).stroke(Theme.line)).contentShape(.rect)

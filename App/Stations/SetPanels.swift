@@ -12,7 +12,7 @@ struct SetPanel: View {
     var ordersLamps = false
 
     var body: some View {
-        ScrollView {
+        PanelScroll {
             Group {
                 switch tool {
                 case .lights: LampPanel(canOrder: ordersLamps)
@@ -29,11 +29,19 @@ struct SetPanel: View {
             }
             .padding(px(12))
         }
-        .scrollIndicators(.never).reads()
+        .reads()
         .background(.black.opacity(0.72), in: .rect(cornerRadius: px(10))).overlay(RoundedRectangle(cornerRadius: px(10)).stroke(Theme.line))
         .clipShape(.rect(cornerRadius: px(10)))
         .accessibilityElement(children: .contain).accessibilityIdentifier("panel.\(tool.rawValue)")
     }
+}
+
+/// On a phone the plan and what can be set on a thing take turns, so that neither hides under the other.
+private struct PanelPages: View {
+    var other: String
+    @Binding var isSetting: Bool
+
+    var body: some View { Choices(options: [(false, "Place|where a thing stands on the set"), (true, other)], selection: $isSetting) }
 }
 
 private struct PanelTitle: View {
@@ -44,9 +52,11 @@ private struct PanelTitle: View {
 /// Lamps: where they stand, how strong, how warm, how wide and how soft.
 struct LampPanel: View {
     @Environment(Stage.self) private var stage
+    @Environment(\.room) private var room
     var canOrder = false
     @State private var picked: String?
     @State private var isOrdering = false
+    @State private var isSetting = false
 
     private var index: Int? { stage.setup.state.lights.firstIndex { $0.id == picked } ?? stage.setup.state.lights.indices.first }
 
@@ -55,8 +65,9 @@ struct LampPanel: View {
             if !stage.setup.state.lights.isEmpty {
                 Choices(options: stage.setup.state.lights.map { ($0.id, $0.name) }, selection: Binding(get: { index.map { stage.setup.state.lights[$0].id } ?? "" }, set: { picked = $0 }))
             }
-            SetPlan(movesLamps: true, selection: $picked)
-            if let index { controls(index) }
+            if room.isShallow, index != nil { PanelPages(other: "Light|how a lamp is set", isSetting: $isSetting) }
+            if !room.isShallow || !isSetting { SetPlan(movesLamps: true, selection: $picked).frame(maxWidth: .infinity, maxHeight: room.isShallow ? px(158) : .infinity) }
+            if let index, !room.isShallow || isSetting { controls(index) }
             if canOrder { order }
         }
         .onAppear { picked = picked ?? stage.setup.state.lights.first?.id }
@@ -131,7 +142,9 @@ struct LampPanel: View {
 
 struct GripPanel: View {
     @Environment(Stage.self) private var stage
+    @Environment(\.room) private var room
     @State private var picked: String?
+    @State private var isSetting = false
 
     private var index: Int? { stage.setup.state.grip.firstIndex { $0.id == picked } ?? stage.setup.state.grip.indices.first }
 
@@ -140,8 +153,9 @@ struct GripPanel: View {
             if stage.setup.state.grip.count > 1 {
                 Choices(options: stage.setup.state.grip.map { ($0.id, $0.kind.name) }, selection: Binding(get: { index.map { stage.setup.state.grip[$0].id } ?? "" }, set: { picked = $0 }))
             }
-            SetPlan(movesGrip: true, selection: $picked)
-            if let index {
+            if room.isShallow, index != nil { PanelPages(other: "Size|and height of a flag", isSetting: $isSetting) }
+            if !room.isShallow || !isSetting { SetPlan(movesGrip: true, selection: $picked).frame(maxWidth: .infinity, maxHeight: room.isShallow ? px(210) : .infinity) }
+            if let index, !room.isShallow || isSetting {
                 let piece = stage.setup.state.grip[index]
                 Text(piece.kind.name.said).font(.label(16)).foregroundStyle(.white)
                 Text(piece.kind.note.said).font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)

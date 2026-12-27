@@ -8,6 +8,7 @@ import Wording
 struct TableScreen<Words: View, Desk: View>: View {
     @Environment(Stage.self) private var stage
     @Environment(\.room) private var room
+    @Environment(\.wings) private var wings
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var table: Turntable
     var parts: [PartName]
@@ -62,8 +63,11 @@ struct TableScreen<Words: View, Desk: View>: View {
         }
     }
 
+    /// The way out stands above the words, unless the corner of the glass has room for it beside them.
+    private var top: CGFloat { wings > 0 && room.isShallow ? 20 : 66 }
+
     private var panel: some View {
-        ScrollView { words.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, px(20)).padding(.top, px(room.isTall ? 14 : 66)).padding(.bottom, px(34)) }
+        ScrollView { words.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, px(20)).padding(.top, px(room.isTall ? 14 : top)).padding(.bottom, px(34)) }
             .scrollIndicators(.hidden).scrollClipDisabled(!room.isTall || !Device.canPoint).background {
                 Rectangle().fill(.black.opacity(0.62)).overlay(alignment: room.isTall ? .top : .trailing) { Rectangle().fill(Theme.line).frame(width: room.isTall ? nil : 1, height: room.isTall ? 1 : nil) }.ignoresSafeArea()
             }
@@ -71,8 +75,7 @@ struct TableScreen<Words: View, Desk: View>: View {
     }
 
     private var handles: some View {
-        ScrollView(.horizontal) { HStack(alignment: .bottom, spacing: px(14)) { desk }.padding(.horizontal, px(16)).frame(minWidth: strip) }
-            .scrollIndicators(.never).scrollBounceBehavior(.basedOnSize, axes: .horizontal).scrollClipDisabled(!Device.canPoint)
+        RowScroll { HStack(alignment: .bottom, spacing: px(14)) { desk }.padding(.horizontal, px(16)).frame(minWidth: strip) }
             .onGeometryChange(for: Double.self) { $0.size.width } action: { strip = $0 }.remoteRegion()
     }
 

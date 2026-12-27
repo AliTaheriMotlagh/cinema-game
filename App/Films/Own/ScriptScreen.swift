@@ -275,7 +275,7 @@ private struct FacePicker: View {
                         }
                     }
                 }
-                .monitorPanel(18).frame(maxWidth: px(560)).padding(px(14)).frame(maxWidth: .infinity, minHeight: room.height)
+                .monitorPanel(18, isOverPaper: true).frame(maxWidth: px(560)).padding(px(14)).frame(maxWidth: .infinity, minHeight: room.height)
             }
             .scrollBounceBehavior(.basedOnSize)
         }

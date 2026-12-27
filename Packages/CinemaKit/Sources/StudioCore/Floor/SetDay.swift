@@ -373,11 +373,19 @@ public struct SetDay: Sendable {
         return all.map { ($0, far($0)) }.filter { $0.1 < 2.1 }.min { $0.1 < $1.1 }?.0
     }
 
+    /// What people here call somebody: the crew by their names, and the actors by the names of their parts.
+    public func called(_ person: String) -> String {
+        if let crew = CrewMember.named(person) { return crew.name.said }
+        let parts = film.script.marks.keys.sorted(), mine = (game as? ActingGame)?.part
+        let part = person == ScenePlay.partner ? parts.first { $0 != mine } : parts.first { ScenePlay.actor($0) == person }
+        if let part { return story.character(part).said }
+        return world.floor[person].map { CastMember.named($0.cast).name } ?? person
+    }
+
     private func everyday() -> [FloorPrompt] {
         var out: [FloorPrompt] = []
         for person in world.floor.people where person.id != FloorWorld.player && world.distance(to: person.id) < 1.9 {
-            let name = CrewMember.named(person.id)?.name ?? CastMember.named(person.cast).name
-            out.append(FloorPrompt("talk.\(person.id)", "Talk to", name, at: world.over(person.place, 1.5)))
+            out.append(FloorPrompt("talk.\(person.id)", "Talk to", called(person.id), at: world.over(person.place, 1.5)))
         }
         for seat in world.plan.seats {
             let at = SIMD2(seat.place.x, seat.place.z)

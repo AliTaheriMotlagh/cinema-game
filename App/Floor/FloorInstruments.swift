@@ -6,13 +6,16 @@ import Wording
 struct FloorInstruments: View {
     @Environment(\.room) private var room
     var host: FloorHost
+    var showsPicture = true
+    var showsNeedles = true
 
-    private var width: CGFloat { room.isTall ? min(room.width * 0.56, px(240)) : min(room.width * 0.27, px(330)) }
+    static func width(in room: CGSize) -> CGFloat { room.isTall ? min(room.width * 0.56, px(240)) : min(room.width * 0.27, px(330)) }
 
     var body: some View {
+        let width = Self.width(in: room)
         VStack(alignment: .trailing, spacing: px(6)) {
-            if host.isFeedWanted { LivePicture(host: host).frame(width: width, height: width * 9 / 16) }
-            if !host.needles.isEmpty {
+            if showsPicture, host.isFeedWanted { LivePicture(host: host).frame(width: width, height: width * 9 / 16) }
+            if showsNeedles, !host.needles.isEmpty {
                 VStack(spacing: px(7)) { ForEach(host.needles) { NeedleScale(host: host, needle: $0) } }.monitorPanel(9).frame(width: min(width, px(250)))
             }
         }

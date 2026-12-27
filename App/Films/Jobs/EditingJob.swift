@@ -37,7 +37,7 @@ struct EditingJob: View {
     /// Every angle of the scene, as a bank of buttons.
     private var angles: some View {
         let now = player.flatMap { bench.work.cut(at: $0.time)?.shot }
-        return ScrollView(.horizontal) {
+        return RowScroll {
             HStack(spacing: px(6)) {
                 ForEach(bench.work.shots) { shot in
                     let isOn = shot.id == now
@@ -57,7 +57,6 @@ struct EditingJob: View {
             }
             .padding(px(3))
         }
-        .scrollIndicators(.never)
     }
 
     private var transport: some View {

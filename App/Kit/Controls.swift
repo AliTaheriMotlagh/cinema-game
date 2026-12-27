@@ -180,7 +180,7 @@ struct Choices<Value: Hashable>: View {
     }
 
     private var list: some View {
-        ScrollView(.horizontal) {
+        RowScroll {
             HStack(spacing: px(6)) {
                 ForEach(options, id: \.value) { option in
                     Button { selection = option.value; Haptics.click() } label: {
@@ -195,8 +195,6 @@ struct Choices<Value: Hashable>: View {
             }
             .padding(.horizontal, Device.canPoint ? 0 : px(6))
         }
-        .scrollIndicators(.never)
-        .scrollClipDisabled(!Device.canPoint)
     }
 }
 

@@ -31,7 +31,7 @@ struct SpotStation: View {
         VStack(spacing: px(10)) {
             HStack(spacing: px(10)) {
                 BackButton(symbol: "xmark").id([round, pictures[round]?.count ?? 0])
-                Text(now.question.said).font(.title(size.isShallow ? 18 : 24)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader).accessibilityIdentifier("question")
+                Text(now.question.said).font(.prose(size.isShallow ? 18 : 24)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader).accessibilityIdentifier("question")
                 Spacer(minLength: px(6))
                 Text(say("\(round + 1) of \(spot.rounds.count)")).font(.gear(20)).foregroundStyle(Theme.dim)
             }

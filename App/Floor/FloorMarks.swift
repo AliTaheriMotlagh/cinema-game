@@ -115,7 +115,7 @@ struct FloorPeople: View {
                 ForEach(all) { one in
                     let frame = one.frame.intersection(glass)
                     Color.clear.frame(width: max(1, frame.width), height: max(1, frame.height)).position(x: frame.midX, y: frame.midY)
-                        .accessibilityElement().accessibilityLabel([host.name(of: one.id), CrewMember.named(one.id)?.job.said].compactMap(\.self).joined(separator: ", ")).accessibilityAddTraits(.isButton)
+                        .accessibilityElement().accessibilityLabel([host.name(of: one.id), CrewMember.named(one.id)?.job.said].compactMap(\.self).joined(separator: say(", "))).accessibilityAddTraits(.isButton)
                         .accessibilityAction { host.approach(one.id) }.accessibilityIdentifier("person.\(one.id)")
                 }
             }
@@ -196,7 +196,7 @@ struct FloorMarks: View {
         }
         for one in all.sorted(by: { $0.depth < $1.depth }) {
             let name = context.resolve(Text(host.name(of: one.id)).font(.label(15)).foregroundStyle(.white)), high = name.measure(in: size)
-            let job = CrewMember.named(one.id).map { context.resolve(Text($0.job.said).font(.label(11)).foregroundStyle(.white.opacity(0.7))) }, low = job?.measure(in: size) ?? .zero
+            let job = context.resolve(Text(CrewMember.named(one.id)?.job.said ?? say("Actor")).font(.label(11)).foregroundStyle(.white.opacity(0.7))), low = job.measure(in: size)
             let width = max(high.width, low.width), box = CGRect(x: one.at.x - width / 2, y: one.at.y - high.height, width: width, height: high.height + low.height)
             guard !taken.contains(where: { $0.intersects(box) }) else { continue }
             taken.append(box)
@@ -204,7 +204,7 @@ struct FloorMarks: View {
             layer.opacity = min(1, max(0, (7 - one.depth) / 2.5))
             layer.addFilter(.shadow(color: .black, radius: px(3)))
             layer.draw(name, at: one.at, anchor: .bottom)
-            if let job { layer.draw(job, at: CGPoint(x: one.at.x, y: one.at.y + px(1)), anchor: .top) }
+            layer.draw(job, at: CGPoint(x: one.at.x, y: one.at.y + px(1)), anchor: .top)
         }
     }
 
@@ -221,7 +221,7 @@ struct FloorMarks: View {
         layer.addFilter(.shadow(color: .black.opacity(0.8), radius: px(3)))
         layer.fill(arrow, with: .color(Theme.lamp))
         // The words stay on the glass, even where the arrow is at its edge.
-        let words = context.resolve(Text(say("\(goal.label), \(Double(far), digits: 1) m")).font(.label(14)).foregroundStyle(Theme.lamp)), half = words.measure(in: size).width / 2 + px(12)
+        let words = context.resolve(Text(say("\(goal.label), \(Double(far), digits: 1) m")).font(.label(14)).foregroundStyle(Theme.lamp)), half = words.measure(in: size).width / 2 + max(px(12), host.margin + px(4))
         layer.draw(words, at: CGPoint(x: min(max(at.x, half), max(half, size.width - half)), y: at.y - r * 1.6), anchor: .bottom)
     }
 

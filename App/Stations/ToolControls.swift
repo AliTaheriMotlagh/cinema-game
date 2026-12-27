@@ -233,10 +233,7 @@ struct ToolRow: View {
         if isWhole {
             buttons.fixedSize()
         } else {
-            ScrollView(.horizontal) { buttons }
-                .scrollIndicators(.never)
-                .scrollClipDisabled(!Device.canPoint)
-                .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+            RowScroll { buttons }
         }
     }
 
