@@ -210,6 +210,8 @@ struct CuttingRoom: View {
         booth.stop(game)
         desk?.close()
         picked = nil
+        // An angle has the same name in every scene.
+        stills = [:]
         desk = SceneDesk(game: game, film: bench.film, scene: bench.scene, hearsMusic: page == .music)
         if page == .dub { picked = firstLine }
     }

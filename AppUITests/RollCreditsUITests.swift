@@ -545,16 +545,17 @@ final class RollCreditsUITests: XCTestCase {
     /// Every page of the cutting room: what is touched changes, and what was changed can be taken back.
     func testCuttingRoom() {
         launch("-openFilm", "reel", "-openJob", "editing")
-        tap("split", timeout: 300)
+        XCTAssertTrue(element("split").waitForExistence(timeout: 300), "The cutting room never opened")
+        // The timeline follows the finger, and the clock goes along.
+        let clock = element("clock"), before = clock.label
+        element("timeline").swipeLeft()
+        Thread.sleep(forTimeInterval: 1.5)
+        XCTAssertNotEqual(clock.label, before, "The timeline cannot be pulled")
+        tap("split")
         XCTAssertTrue(element("takeOut").waitForExistence(timeout: 10), "The scene was not split")
         keep("A piece of the picture")
         tap("takeOut")
         XCTAssertTrue(element("seam.0").waitForExistence(timeout: 10), "Nothing was taken out")
-        // The timeline follows the finger, and the clock goes along.
-        let clock = element("clock"), before = clock.label, line = element("timeline")
-        line.swipeLeft()
-        Thread.sleep(forTimeInterval: 1.5)
-        XCTAssertNotEqual(clock.label, before, "The timeline cannot be pulled")
         tap("undo")
         XCTAssertFalse(element("seam.0").waitForExistence(timeout: 2), "Undo has not brought the piece back")
         tap("redo")
@@ -569,7 +570,10 @@ final class RollCreditsUITests: XCTestCase {
         XCTAssertTrue(element("picked").waitForExistence(timeout: 10) && element("picked").label.contains("door"), "The door is not on the timeline: \(element("picked").label)")
         Thread.sleep(forTimeInterval: 2)
         keep("A door under the picture")
-        element("line.1").tap()
+        // The whole scene passes by until a line is under the finger.
+        let said = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'line.'"))
+        for _ in 0 ..< 6 where said.allElementsBoundByIndex.allSatisfy({ $0.frame.width < 60 }) { element("timeline").swipeRight() }
+        said.allElementsBoundByIndex.first { $0.frame.width >= 60 }?.coordinate(withNormalizedOffset: CGVector(dx: 0.7, dy: 0.5)).tap()
         XCTAssertTrue(element("shift.later").waitForExistence(timeout: 10), "A line cannot be touched")
         tap("shift.later")
         keep("A line")
@@ -604,7 +608,7 @@ final class RollCreditsUITests: XCTestCase {
         launch("-openVoices")
         reach("dub.reel")
         XCTAssertTrue(element("record").waitForExistence(timeout: 300), "The booth never opened")
-        tap("say.1")
+        app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'say.'")).element(boundBy: 1).tap()
         keep("The booth")
         tap("record")
         app.tap()

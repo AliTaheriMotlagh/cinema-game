@@ -64,9 +64,12 @@ struct EditPanel: View {
     @Environment(Bench.self) private var bench
     var desk: SceneDesk
     @Binding var picked: Pick?
+    /// The red line stood too close to a cut for another one.
+    @State private var isTooClose = false
 
     var body: some View {
         let work = bench.work, clips = work.clips
+        if isTooClose { Text(say("There is a cut here already. Move the red line a little.")).font(.label(13.5)).foregroundStyle(Theme.lamp).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("tooClose") }
         if case let .clip(i) = picked, clips.indices.contains(i) { clip(clips[i], of: clips) } else if case let .seam(i) = picked, let seam = work.seams.first(where: { $0.id == i }) { hole(seam) } else { idle }
         if let most = bench.film.rule?.cuts { RuleNote(text: say("\(max(work.visibleClips.count - 1, 0)) of \(most) cuts")) }
     }
@@ -88,7 +91,14 @@ struct EditPanel: View {
         let time = desk.player.time
         var isSplit = false
         bench.edit { isSplit = $0.split(at: $0.stageTime(at: time)) }
-        if isSplit { picked = bench.work.clip(at: time + 0.01).map { .clip($0.id) } } else { Haptics.failure() }
+        if isSplit { picked = bench.work.clip(at: time + 0.01).map { .clip($0.id) } } else {
+            Haptics.failure()
+            withAnimation { isTooClose = true }
+            Task {
+                try? await Task.sleep(for: .seconds(3))
+                withAnimation { isTooClose = false }
+            }
+        }
     }
 
     /// Clears the rest of the scene and plays it, so the player decides again in real time.
