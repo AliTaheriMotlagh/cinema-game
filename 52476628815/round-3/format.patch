@@ -1,0 +1,13 @@
+diff --git a/App/Films/Cutting/CuttingRoom.swift b/App/Films/Cutting/CuttingRoom.swift
+index 4595eb3..5813af1 100644
+--- a/App/Films/Cutting/CuttingRoom.swift
++++ b/App/Films/Cutting/CuttingRoom.swift
+@@ -162,7 +162,7 @@ struct CuttingRoom: View {
+         }
+     }
+ 
+-    @ViewBuilder private func panel(_ desk: SceneDesk) -> some View {
++    private func panel(_ desk: SceneDesk) -> some View {
+         SidePanel {
+             switch page {
+             case .edit: EditPanel(desk: desk, picked: $picked)
