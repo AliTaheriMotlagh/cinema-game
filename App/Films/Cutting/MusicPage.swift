@@ -83,7 +83,7 @@ struct MusicPanel: View {
             }
         })
         if work.cue?.isOff != true {
-            Fader(title: "Loudness", value: cue(\.gain, "cueGain"), range: SceneWork.gainReach, label: SoundPanel.decibels)
+            Fader(title: "Volume", value: cue(\.gain, "cueGain"), range: SceneWork.gainReach, label: SoundPanel.decibels)
             Fader(title: "It comes in over", value: cue(\.fadeIn, "fadeIn"), range: 0 ... 5, label: seconds)
             Fader(title: "It goes away over", value: cue(\.fadeOut, "fadeOut"), range: 0 ... 6, label: seconds)
             if !room.isShallow { Text(say("Pull the yellow ends on the timeline to say where the music begins and where it stops.")).font(.label(12.5)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true) }

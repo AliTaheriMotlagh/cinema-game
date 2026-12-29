@@ -11,6 +11,7 @@ struct VoicesScreen: View {
     @Environment(Game.self) private var game
     @Environment(Stage.self) private var stage
     @Environment(\.room) private var room
+    @Environment(\.wings) private var wings
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -23,7 +24,7 @@ struct VoicesScreen: View {
                         Text(say("The dubbing room")).font(.title(40)).accessibilityAddTraits(.isHeader)
                         Text(VoiceTape.isPossible ? say("The picture runs, and you speak. Give a film your own voice.") : say("Hear feelings, and change a meaning with one word.")).font(.label(17)).foregroundStyle(.white.opacity(0.85)).fixedSize(horizontal: false, vertical: true)
                     }
-                    .shadow(color: .black.opacity(0.8), radius: 6).frame(maxWidth: px(480), minHeight: room.height * (room.isShallow ? 0.34 : 0.45), alignment: .leading)
+                    .shadow(color: .black.opacity(0.8), radius: 6).frame(maxWidth: px(480), minHeight: room.height * (!room.isShallow ? 0.45 : wings > 0 ? 0.34 : 0.43), alignment: .leading)
                     if VoiceTape.isPossible { films }
                     Text(say("Practise the ear and the voice")).font(.label(18)).padding(.top, px(6)).accessibilityAddTraits(.isHeader)
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: px(250)), spacing: px(12), alignment: .top)], spacing: px(12)) {

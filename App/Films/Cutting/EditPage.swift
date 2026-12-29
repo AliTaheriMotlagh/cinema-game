@@ -121,7 +121,7 @@ struct EditPanel: View {
         let name = work.shot(clip.shot).map { work.title(of: $0, names: bench.names) } ?? ""
         PanelHead(title: say("\(name), \(clip.length, digits: 1) seconds"))
         HStack(spacing: px(6)) {
-            PanelButton(title: "Split", symbol: "scissors") { split() }.hotkey("b").accessibilityIdentifier("split")
+            PanelButton(title: "Split|the picture", symbol: "scissors") { split() }.hotkey("b").accessibilityIdentifier("split")
             PanelButton(title: "Take out", symbol: "trash") { takeOut(clip) }.hotkey("\u{8}").disabled(clips.count < 2).accessibilityIdentifier("takeOut")
         }
         Text(words(for: work.join(before: clip.id))).font(.label(13)).foregroundStyle(.white.opacity(0.72)).fixedSize(horizontal: false, vertical: true)

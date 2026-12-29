@@ -130,10 +130,10 @@ public struct SoundThing: Hashable, Identifiable, Sendable {
 
         public var title: String {
             switch self {
-            case .doors: "In the room"
+            case .doors: "In the room|noises"
             case .machines: "Machines"
-            case .outside: "Outside"
-            case .people: "People"
+            case .outside: "Outside|noises"
+            case .people: "People|noises"
             }
         }
     }

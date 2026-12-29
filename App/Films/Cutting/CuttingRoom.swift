@@ -119,7 +119,7 @@ struct CuttingRoom: View {
                 if !room.isSnug || room.isNarrow { Image(systemName: one.symbol).font(.symbol(14, .semibold)) }
                 if !room.isNarrow { Text(one.title.said).font(.label(14.5)).lineLimit(1).fixedSize() }
             }
-            .foregroundStyle(isOn ? Theme.black : .white).padding(.horizontal, px(room.isShallow ? 9 : 13)).frame(minWidth: px(40), minHeight: px(38))
+            .foregroundStyle(isOn ? Theme.black : .white).padding(.horizontal, px(isSlim ? 7 : room.isShallow ? 9 : 13)).frame(minWidth: px(38), minHeight: px(38)).fixedSize()
             .background(isOn ? Color.white : .clear, in: .rect(cornerRadius: px(6))).contentShape(.rect)
         }
         .buttonStyle(Press()).accessibilityLabel(one.title.said).accessibilityAddTraits(isOn ? .isSelected : []).accessibilityIdentifier("page.\(one.rawValue)")
@@ -362,7 +362,7 @@ struct PanelButton: View {
         Button { action(); Haptics.click() } label: {
             HStack(spacing: px(7)) {
                 Image(systemName: symbol).font(.symbol(14, .semibold)).frame(width: px(18))
-                Text(title.said).font(.label(14.5)).lineLimit(title.count < 12 ? 1 : 2).multilineTextAlignment(.leading).minimumScaleFactor(0.75)
+                Text(title.said).font(.label(14.5)).lineLimit(title.said.count < 12 ? 1 : 2).multilineTextAlignment(.leading).minimumScaleFactor(0.75)
                 Spacer(minLength: 0)
             }
             .foregroundStyle(isMain ? Theme.black : .white).padding(.horizontal, px(10)).padding(.vertical, px(4)).frame(maxWidth: .infinity, minHeight: px(44), alignment: .leading)

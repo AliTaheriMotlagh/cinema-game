@@ -465,13 +465,16 @@ struct Timeline: View {
         }
     }
 
-    private func write(_ text: String, in box: CGRect, _ context: GraphicsContext, tone: Color = .white, size: CGFloat = 11, from left: CGFloat = 5) {
+    private func write(_ text: String, in box: CGRect, _ plot: Plot, _ context: GraphicsContext, tone: Color = .white, size: CGFloat = 11, from left: CGFloat = 5) {
         // The words stay in sight for as long as any of their clip does.
-        let from = max(box.minX, px(Self.head)) + px(left)
-        guard box.maxX - from > px(20) else { return }
+        let from = max(box.minX, px(Self.head)) + px(left), to = min(box.maxX, plot.size.width) - px(5)
+        guard to - from > px(15) else { return }
+        let words = context.resolve(Text(text).font(.label(size)).foregroundStyle(tone)), y = box.minY + px(8)
+        // Persian begins on the right. Where there is no room for all of it, the beginning is what counts.
+        let isPersian = text.unicodeScalars.contains { (0x0600 ... 0x06FF).contains($0.value) }, isLong = words.measure(in: CGSize(width: 2000, height: 100)).width > to - from
         context.drawLayer { layer in
             layer.clip(to: Path(box))
-            layer.draw(Text(text).font(.label(size)).foregroundStyle(tone), at: CGPoint(x: from, y: box.minY + px(8)), anchor: .leading)
+            if isPersian, isLong { layer.draw(words, at: CGPoint(x: to, y: y), anchor: .trailing) } else { layer.draw(words, at: CGPoint(x: from, y: y), anchor: .leading) }
         }
     }
 
@@ -530,7 +533,7 @@ struct Timeline: View {
                 drawClip(box, tone, context, isPicked: isPicked, isHollow: edit.isOut)
                 // In a low row there is room for the words or for the waves.
                 if !edit.isOut, box.height > px(22) { drawWaves(.voices, box, from: plot.time(box.minX), plot, context, tone: tone) }
-                write((edit.take == nil ? "" : "● ") + work.spoken(line.text), in: box, context, tone: edit.isOut ? Theme.dim : .white, size: page == .dub ? 13 : 11)
+                write((edit.take == nil ? "" : "● ") + work.spoken(line.text), in: box, plot, context, tone: edit.isOut ? Theme.dim : .white, size: page == .dub ? 13 : 11)
             }
         }
     }
@@ -549,7 +552,7 @@ struct Timeline: View {
             for box in boxes(.noise(noise.id), plot) where box.maxX > 0 && box.minX < plot.size.width {
                 drawClip(box, Theme.good, context, isPicked: picked == .noise(noise.id))
                 drawWaves(.foley, box, from: plot.time(box.minX), plot, context, tone: Theme.good)
-                if lane.height > px(20) { write(SoundThing.named(noise.sound).name.said, in: box, context) }
+                if lane.height > px(20) { write(SoundThing.named(noise.sound).name.said, in: box, plot, context) }
             }
         }
     }
@@ -558,7 +561,7 @@ struct Timeline: View {
         guard let box = boxes(.music, plot).first else { return }
         let cue = plot.work.cueInHand, isPicked = picked == .music
         drawClip(box, Self.musicTone, context, isPicked: isPicked, isHollow: cue.isOff)
-        guard !cue.isOff else { return write(say("No music in this scene"), in: box, context, tone: Theme.dim) }
+        guard !cue.isOff else { return write(say("No music in this scene"), in: box, plot, context, tone: Theme.dim) }
         drawWaves(.music, box, from: plot.time(box.minX), plot, context, tone: Self.musicTone)
         if plot.work.cue != nil {
             // The music comes and goes along these lines.
@@ -572,7 +575,7 @@ struct Timeline: View {
             context.stroke(slope, with: .color(.white.opacity(0.7)), lineWidth: px(1.2))
         }
         let piece = cue.piece ?? bench.film.music
-        if box.height > px(20) { write(bench.film.words(for: piece).name.said, in: box, context, size: 12, from: 8) }
+        if box.height > px(20) { write(bench.film.words(for: piece).name.said, in: box, plot, context, size: 12, from: 8) }
         if isPicked, hasEnds(.music) { drawEnds(box, context) }
     }
 

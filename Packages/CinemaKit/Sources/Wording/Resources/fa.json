@@ -134,7 +134,6 @@
 "dB": "دسی‌بل",
 "Music": "موسیقی",
 "Sound": "صدا",
-"Loudness": "بلندی کلی صدا",
 "LUFS": "LUFS",
 "Loudest peak": "بلندترین لحظه (پیک)",
 "Pulse": "سرعت ضرب",
@@ -7315,7 +7314,7 @@
 "Is it right?": "الان چطور است؟",
 "The balance": "میزان صداها",
 "The faders below hold for the whole film. First the voices, then everything else as loud as it can be without covering a word.": "فیدرهای پایین برای کل فیلم‌اند. اول دیالوگ را تنظیم کن. بعد بقیه را تا جایی بلند کن که روی هیچ کلمه‌ای را نگیرند.",
-"Music steps back under voices": "کم شدن موسیقی زیر دیالوگ",
+"Music steps back under voices": "کم شدن موسیقی",
 "{0} dB": "{0} دسی‌بل",
 "As soon as somebody speaks, the music goes down by this much. Mixers call it ducking.": "همین که کسی حرف بزند، موسیقی این‌قدر پایین می‌آید. میکسرها به این می‌گویند داکینگ.",
 "The company's mix": "میکس آماده‌ی گروه فیلم",
@@ -7434,5 +7433,13 @@
 "First pull “{0}” down.": "اول «{0}» را پایین بیاور.",
 "This scene": "این سکانس",
 "Temporary music": "موسیقی موقت",
-"An editor lays it under the pictures until the composer comes, and calls it a temp track. Touch a mood on the left for music of your own.": "تدوینگر این را زیر تصویر می‌گذارد تا آهنگساز برسد، و به آن تمپ‌ترک می‌گوید. برای موسیقی خودت، یکی از حال‌ها را انتخاب کن."
+"An editor lays it under the pictures until the composer comes, and calls it a temp track. Touch a mood on the left for music of your own.": "تدوینگر این را زیر تصویر می‌گذارد تا آهنگساز برسد، و به آن تمپ‌ترک می‌گوید. برای موسیقی خودت، یکی از حال‌ها را انتخاب کن.",
+"In the room|noises": "داخل اتاق",
+"Outside|noises": "بیرون",
+"People|noises": "آدم‌ها",
+"Earlier|in time": "زودتر",
+"Later|in time": "دیرتر",
+"Volume": "بلندی صدا",
+"Split|the picture": "برش",
+"Which voice is in the film?": "کدام صدا در فیلم باشد؟"
 }

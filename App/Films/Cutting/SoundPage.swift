@@ -90,7 +90,7 @@ struct SoundPanel: View {
         Breaker(title: "In the film", isOn: Binding { !bench.work.lineWork(line.index).isOut } set: { isIn in bench.edit { $0.change(line: line.index) { $0.isOut = !isIn } } })
         if !edit.isOut {
             loudness("gain\(line.index)", Binding { bench.work.lineWork(line.index).gain } set: { new in bench.edit(as: "gain\(line.index)") { $0.change(line: line.index) { $0.gain = new } } })
-            Nudger(title: "Its place", reading: lateness(edit.shift), id: "shift", less: "Earlier", more: "Later") { way in
+            Nudger(title: "Its place", reading: lateness(edit.shift), id: "shift", less: "Earlier|in time", more: "Later|in time") { way in
                 bench.edit(as: "shift\(line.index)") { $0.change(line: line.index) { $0.shift = min(max(($0.shift * 20 + way).rounded() / 20, SceneWork.shiftReach.lowerBound), SceneWork.shiftReach.upperBound) } }
             }
             if VoiceTape.isPossible { PanelButton(title: edit.takes.isEmpty ? "Record this line again" : "Choose a take", symbol: "mic") { turn(.dub) }.accessibilityIdentifier("toDub") }
@@ -103,7 +103,7 @@ struct SoundPanel: View {
         PanelHead(title: SoundThing.named(noise.sound).name.said, note: room.isShallow ? nil : say("Push it along the timeline until it falls on the right moment."))
         PlayHere(desk: desk, from: bench.work.filmTime(of: noise.time), lasts: desk.lengths[noise.sound] ?? 1)
         loudness("gain\(noise.id)", Binding { bench.work.sound?.effects.first { $0.id == noise.id }?.gain ?? 0 } set: { new in change(noise, as: "gain\(noise.id)") { $0.gain = new } })
-        Nudger(title: "Its place", reading: say("\(bench.work.filmTime(of: noise.time), digits: 2) seconds"), id: "shift", less: "Earlier", more: "Later") { way in
+        Nudger(title: "Its place", reading: say("\(bench.work.filmTime(of: noise.time), digits: 2) seconds"), id: "shift", less: "Earlier|in time", more: "Later|in time") { way in
             let range = bench.work.range
             change(noise, as: "move\(noise.id)") { $0.time = min(max($0.time + way / 24, range.lowerBound), range.upperBound) }
         }
@@ -144,7 +144,7 @@ struct SoundPanel: View {
     }
 
     private func loudness(_ id: String, _ value: Binding<Double>) -> some View {
-        Fader(title: "Loudness", value: value, range: SceneWork.gainReach, label: Self.decibels).id(id)
+        Fader(title: "Volume", value: value, range: SceneWork.gainReach, label: Self.decibels).id(id)
     }
 
     static func decibels(_ value: Double) -> String { say("\(value, digits: 0, isSigned: true) dB") }

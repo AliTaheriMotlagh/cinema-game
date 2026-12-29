@@ -230,7 +230,7 @@ struct DubPanel: View {
 
     /// What there is of this line. A touch puts it into the film and plays it.
     @ViewBuilder private func takes(_ edit: SceneSound.LineWork, _ line: ActorTrack.Line) -> some View {
-        Text(say("In the film")).font(.label(13)).foregroundStyle(Theme.dim)
+        Text(say("Which voice is in the film?")).font(.label(13)).foregroundStyle(Theme.dim)
         choice(say("The voice from the set"), "take.set", isOn: edit.take == nil) { use(nil, line) }
         ForEach(Array(edit.takes.enumerated()), id: \.element) { i, key in
             HStack(spacing: px(5)) {
@@ -269,7 +269,7 @@ struct DubPanel: View {
     /// How the take sits on the lips, and what helps.
     @ViewBuilder private func place(_ edit: SceneSound.LineWork, _ line: ActorTrack.Line) -> some View {
         Text(verdict(edit, line)).font(.label(13.5)).foregroundStyle(abs(edit.shift) < 0.12 ? Theme.good : .white.opacity(0.85)).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("sync")
-        Nudger(title: "Its place", id: "shift", less: "Earlier", more: "Later") { way in
+        Nudger(title: "Its place", id: "shift", less: "Earlier|in time", more: "Later|in time") { way in
             bench.edit(as: "shift\(line.index)") { $0.change(line: line.index) { $0.shift = min(max($0.shift + way / 24, SceneWork.shiftReach.lowerBound), SceneWork.shiftReach.upperBound) } }
         }
         if abs(edit.shift) > 0.02 {
