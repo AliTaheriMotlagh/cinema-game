@@ -61,12 +61,25 @@ struct Timeline: View {
             }
             .frame(height: Self.height(page, room)).clipShape(.rect(cornerRadius: px(5)))
             .overlay(alignment: .topTrailing) { counter }
+            #if os(macOS)
+            .overlay(alignment: .topLeading) {
+                HStack(spacing: px(2)) { lens("minus.magnifyingglass", "See more of the scene", 1 / 1.4); lens("plus.magnifyingglass", "See it larger", 1.4) }.padding(.leading, px(1))
+            }
+            #endif
             .accessibilityElement(children: .contain).accessibilityLabel(say("Timeline")).accessibilityValue(say("\(bench.work.visibleClips.count) clips, \(bench.work.length, digits: 1) seconds")).accessibilityIdentifier("timeline")
             if !Device.canPoint { steps }
         }
         .keepsItsSides()
         .onDisappear { glide?.cancel() }
     }
+
+    #if os(macOS)
+    /// A mouse cannot pinch.
+    private func lens(_ symbol: String, _ label: String, _ by: Double) -> some View {
+        Button { zoom = min(max(zoom * by, Self.reach.lowerBound), Self.reach.upperBound) } label: { Image(systemName: symbol).font(.symbol(11, .semibold)).foregroundStyle(.white.opacity(0.8)).frame(width: px(20), height: px(Self.ruler)).background(Theme.slate).contentShape(.rect) }
+            .buttonStyle(Press()).accessibilityLabel(label.said).help(label.said)
+    }
+    #endif
 
     /// Minutes, seconds and pictures, as every editor reads them, and how long the scene is.
     private var counter: some View {
@@ -194,6 +207,8 @@ struct Timeline: View {
     }
 
     private func drag(_ touch: DragGesture.Value, _ plot: Plot) {
+        // Two fingers change the size of everything, and not the moment.
+        guard pinched == nil else { return }
         glide?.cancel()
         if hold == nil {
             let grip = grip(at: touch.startLocation, plot)

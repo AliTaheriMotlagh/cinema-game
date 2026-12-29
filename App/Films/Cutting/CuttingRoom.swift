@@ -99,13 +99,17 @@ struct CuttingRoom: View {
             if bench.film.scenes.count > 1 { scenes }
             Spacer(minLength: 0)
             if room.width > px(560) {
-                MonitorButton(symbol: "arrow.uturn.backward", label: "Undo") { bench.undo(); Haptics.click() }.disabled(bench.past.isEmpty).accessibilityIdentifier("undo")
-                MonitorButton(symbol: "arrow.uturn.forward", label: "Redo") { bench.redo(); Haptics.click() }.disabled(bench.future.isEmpty).accessibilityIdentifier("redo")
+                undo
+                MonitorButton(symbol: "arrow.uturn.forward", label: "Redo") { bench.redo(); Haptics.click() }.hotkey("z", isCommand: true, isShifted: true).disabled(bench.future.isEmpty).accessibilityIdentifier("redo")
             }
             if room.width > px(480) { ActionButton(title: "Done", symbol: "checkmark") { finish(true) }.accessibilityIdentifier("jobDone") } else {
                 MonitorButton(symbol: "checkmark", label: "Done", isOn: true) { finish(true) }.accessibilityIdentifier("jobDone")
             }
         }
+    }
+
+    private var undo: some View {
+        MonitorButton(symbol: "arrow.uturn.backward", label: "Undo") { bench.undo(); Haptics.click() }.hotkey("z", isCommand: true).disabled(bench.past.isEmpty).accessibilityIdentifier("undo")
     }
 
     private func tab(_ one: CuttingPage) -> some View {
@@ -193,11 +197,10 @@ struct CuttingRoom: View {
                 }
                 .frame(width: px(48), height: px(48)).contentShape(.circle)
             }
-            .buttonStyle(Press(shape: .circle)).disabled(booth.isBusy).accessibilityLabel(desk.isPlaying ? say("Pause") : say("Play")).accessibilityIdentifier("play")
-            #if !os(tvOS)
-            .keyboardShortcut(.space, modifiers: [])
-            #endif
+            .buttonStyle(Press(shape: .circle)).disabled(booth.isBusy).accessibilityLabel(desk.isPlaying ? say("Pause") : say("Play")).accessibilityIdentifier("play").hotkey(" ")
             MonitorButton(symbol: "backward.end.fill", label: "To the start") { desk.player.seek(0) }.disabled(booth.isBusy).accessibilityIdentifier("toStart")
+            // Standing up, a phone has no room for it along the top.
+            if room.width <= px(560) { undo }
         }
     }
 
@@ -396,4 +399,17 @@ struct Nudger: View {
         Button { move(way) } label: { Image(systemName: symbol).font(.symbol(14, .bold)).foregroundStyle(.white).frame(width: px(44), height: px(40)).background(.white.opacity(0.13), in: .rect(cornerRadius: px(6))).contentShape(.rect) }
             .buttonStyle(Press()).buttonRepeatBehavior(.enabled).accessibilityLabel(label.said).accessibilityIdentifier(id)
     }
+}
+
+extension View {
+    /// A key that does the same as a button, where there are keys.
+    #if os(tvOS)
+    func hotkey(_: Character, isCommand _: Bool = false, isShifted _: Bool = false) -> some View { self }
+    #else
+    func hotkey(_ key: Character, isCommand: Bool = false, isShifted: Bool = false) -> some View {
+        var keys: EventModifiers = isCommand ? .command : []
+        if isShifted { keys.insert(.shift) }
+        return keyboardShortcut(KeyEquivalent(key), modifiers: keys)
+    }
+    #endif
 }

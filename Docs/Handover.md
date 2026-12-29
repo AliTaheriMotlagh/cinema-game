@@ -39,7 +39,12 @@ room, a hospital corridor, a classroom, an old house with a courtyard, and a roo
 load the van, find what is missing, name them. **The menus of four cameras** can be switched on there, with eleven tasks from
 the set (`CameraMenu.swift`). **The dubbing room** (`App/Voice`) has five games for the ears and for the player's own voice:
 the game follows a spoken line word by word, hears which word carries it and how it was said (`Ear`, `Heard`,
-`VoiceRoom.swift`). It listens on the device and keeps nothing.
+`VoiceRoom.swift`). Above them stands the work itself: a line of a film, spoken again while its picture runs. The room listens on the
+device; what is said in a game is thrown away, and what is said for a film stays with the film.
+
+**The cutting room** (`App/Films/Cutting`, `Cutting.swift`, `SceneSound.swift`, `FilmSound.swift`) is new in 1.6. One scene, one timeline and five
+pages: Edit, Dub, Sound, Music, Mix. What can be added stands on the left, the picture in the middle, and what can be done with the
+touched thing on the right. Every change can be taken back.
 
 **A film of your own** goes from the first sentence to a plan for the real set: script and recorded lines, real places built
 to their measures and walked through at any hour, clothes, props, storyboard with lens and distance, light plan with watts,
@@ -139,7 +144,7 @@ The road map has the details and a design for each of these. In short:
   and whatever stands in «…» in a call is spoken by the caller. A situation ends with a question: «چه کار می‌کنی؟». English sayings
   are never put into Persian word by word. A trade word that comes for the first time is explained in brackets.
 - Persian film terms stay the same everywhere. scene of a script سکانس, set صحنه, shot نما, take برداشت, on the slate «سکانس ۵، پلان ۲، برداشت ۱»,
-  to print a take نگه داشتن, cut کات, script فیلمنامه, wide نمای باز, medium نمای متوسط, close-up نمای نزدیک, cowboy نمای آمریکایی, two shot نمای دونفره,
+  to print a take نگه داشتن, cut کات, timeline خط زمان, a clip تکه, split برش, a take of a line برداشت, fader فیدر, a mood of the music حال, the company گروه فیلم, preparation/shooting/finishing پیش‌تولید، فیلم‌برداری، پس‌تولید, script فیلمنامه, wide نمای باز, medium نمای متوسط, close-up نمای نزدیک, cowboy نمای آمریکایی, two shot نمای دونفره,
   over the shoulder نمای روی شانه, insert اینسرت (جزئیات), setup چیدمان, frame قاب (never کادر), a still فریم, the line خط فرضی, thirds یک‌سوم,
   eye line خط نگاه, blocking میزانسن, breakdown into shots دکوپاژ, continuity راکورد, iris دیافراگم, stop استاپ, key/fill/back/rim نور اصلی، پرکننده، پشت، لبه,
   flag فلگ (پارچه‌ی سیاه), silk سیلک (پارچه‌ی سفید نازک), diffusion دیفیوژن, gel ژلاتین, haze مه, sandbag کیسه‌ی شن, C-stand سی‌استند, ballast بالاست, false

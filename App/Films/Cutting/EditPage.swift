@@ -75,7 +75,7 @@ struct EditPanel: View {
 
     @ViewBuilder private var idle: some View {
         PanelHead(title: say("At the red line"), note: say("Touch an angle on the left to cut to it here. Touch a piece on the timeline to change it."))
-        PanelButton(title: "Split the picture", symbol: "scissors", isMain: true) { split() }.accessibilityIdentifier("split")
+        PanelButton(title: "Split the picture", symbol: "scissors", isMain: true) { split() }.hotkey("b").accessibilityIdentifier("split")
         PanelButton(title: "Cut it live from here", symbol: "record.circle") { live() }.accessibilityIdentifier("cutLive")
         Text(say("Live: the scene plays, and it cuts to every angle you touch.")).font(.label(12.5)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
         PanelButton(title: "The company's cut", symbol: "arrow.counterclockwise") {
@@ -111,8 +111,8 @@ struct EditPanel: View {
         let name = work.shot(clip.shot).map { work.title(of: $0, names: bench.names) } ?? ""
         PanelHead(title: say("\(name), \(clip.length, digits: 1) seconds"), note: words(for: work.join(before: clip.id)))
         HStack(spacing: px(6)) {
-            PanelButton(title: "Split", symbol: "scissors") { split() }.accessibilityIdentifier("split")
-            PanelButton(title: "Take out", symbol: "trash") { takeOut(clip) }.disabled(clips.count < 2).accessibilityIdentifier("takeOut")
+            PanelButton(title: "Split", symbol: "scissors") { split() }.hotkey("b").accessibilityIdentifier("split")
+            PanelButton(title: "Take out", symbol: "trash") { takeOut(clip) }.hotkey("\u{8}").disabled(clips.count < 2).accessibilityIdentifier("takeOut")
         }
         Nudger(title: "Begins", id: "begins", less: "It begins earlier", more: "It begins later") { way in
             bench.edit(as: "begins\(clip.id)") { if isFirst { $0.moveStart(by: way / 12) } else { $0.moveEdge(before: clip.id, to: clip.start + way / 12) } }
