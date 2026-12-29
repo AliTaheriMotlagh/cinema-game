@@ -27,3 +27,4 @@ voice: back on voice(StudioCore.VoiceGame.ear)
 voice: away with 98 MB, 63 MB left
 voice: back on voice(StudioCore.VoiceGame.ear)
 PASS away (782 s)
+try-testWheelLetsThePanelScroll on iPhone 17e, iOS-26-5
