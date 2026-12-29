@@ -5,3 +5,10 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testDubbingRoom]' passed (78.
 	 Executed 1 test, with 0 failures (0 unexpected) in 78.271 (78.277) seconds
 	 Executed 1 test, with 0 failures (0 unexpected) in 78.271 (78.279) seconds
 PASS try-testDubbingRoom (616 s)
+PASS package (368 s)
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 302 tests in 56 suites passed after 218.866 seconds.
