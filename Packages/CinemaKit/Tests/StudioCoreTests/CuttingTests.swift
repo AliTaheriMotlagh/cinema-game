@@ -158,7 +158,7 @@ import Testing
     @Test("Films from before the blade open as they were")
     func oldFiles() throws {
         let old = Self.scene(), data = try JSONEncoder().encode(old)
-        let words = String(decoding: data, as: UTF8.self)
+        let words = try #require(String(bytes: data, encoding: .utf8))
         #expect(!words.contains("outs") && !words.contains("isSplit") && !words.contains("\"cue\"") && !words.contains("\"sound\""))
         #expect(try JSONDecoder().decode(SceneWork.self, from: data) == old)
         #expect(try JSONDecoder().decode(MixSettings.self, from: Data(#"{"voices":0,"room":1,"foley":2,"music":-9,"duck":6}"#.utf8)) == MixSettings(room: 1, foley: 2))
@@ -313,5 +313,29 @@ import Testing
         audio.add(tone(0.5, 440, 0.5), at: 0.5)
         let levels = LevelMap(audio)
         #expect(levels.needle(at: 0.3) <= -99 && levels.needle(at: 0.6) > -7 && levels.needle(at: 1.1) < levels.needle(at: 0.95) && levels.needle(at: 1.1) > -40 && levels.needle(at: 1.9) <= -99)
+    }
+}
+
+@Suite("What a mixing lesson says to do next")
+struct NextFaderTests {
+    static let lessons: [(id: String, mix: MixLesson)] = Curriculum.all.compactMap { lesson in if case let .mix(mix) = lesson.activity { (lesson.id, mix) } else { nil } }
+
+    @Test("Whoever follows the advice gets everything right", arguments: lessons.map(\.id))
+    func leadsThere(id: String) throws {
+        let mix = try #require(Self.lessons.first { $0.id == id }?.mix)
+        var values = mix.controls.map(\.start), turns = 0
+        while let next = mix.next(for: values), turns < 400 {
+            turns += 1
+            let range = mix.controls[next.control].range, step = (range.upperBound - range.lowerBound) * 0.02
+            // A hand that tries both ways and keeps the better one, as far as it makes a difference.
+            func after(_ way: Double) -> (values: [Double], distance: Double) {
+                var tried = values
+                tried[next.control] = min(max(tried[next.control] + way, range.lowerBound), range.upperBound)
+                return (tried, mix.model(tried).first { $0.label == next.reading?.label }?.distance ?? 0)
+            }
+            let down = after(-step), up = after(step), goesUp = up.distance == down.distance ? next.isUp : up.distance < down.distance
+            values = goesUp ? up.values : down.values
+        }
+        #expect(mix.next(for: values) == nil, "\(id) after \(turns) turns: \(mix.model(values).filter { !$0.isMet }.map(\.label))")
     }
 }

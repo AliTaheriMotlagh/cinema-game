@@ -128,10 +128,40 @@ public extension MixLesson.Reading {
     /// The value the way a meter would print it.
     var text: String { MixLesson.format(value, unit: unit) }
     /// Where it stands against the window it should be in.
-    var place: String { isMet ? "in the window" : value < target.lowerBound ? "too low" : "too high" }
+    var place: String { isMet ? "just right" : value < target.lowerBound ? "too low" : "too high" }
+    /// How far it is from there, measured in windows.
+    var distance: Double { max(target.lowerBound - value, value - target.upperBound, 0) / max(target.upperBound - target.lowerBound, 1e-6) }
 }
 
 public extension MixLesson {
+    /// What to do next.
+    struct Step: Hashable, Sendable {
+        /// What is furthest from right. Nil when a fader has to go somewhere before any reading can gain from it.
+        public var reading: Reading?
+        /// The fader that has the longest way to go and helps, and which way it goes.
+        public var control: Int
+        public var isUp: Bool
+    }
+
+    /// Nil when everything is right.
+    func next(for values: [Double]) -> Step? {
+        let now = model(values), wrong = now.indices.filter { !now[$0].isMet }.sorted { now[$0].distance > now[$1].distance }
+        guard !wrong.isEmpty else { return nil }
+        // How far every fader is from where it could be, and what the readings say when it goes a little of that way.
+        let ways = controls.indices.map { abs(solution[$0] - values[$0]) / (controls[$0].range.upperBound - controls[$0].range.lowerBound) }
+        let after = controls.indices.map { i in
+            var tried = values
+            tried[i] += (solution[i] - values[i]) * min(0.05 / max(ways[i], 1e-9), 1)
+            return model(tried)
+        }
+        for reading in wrong {
+            let helpful = controls.indices.filter { now[reading].distance - after[$0][reading].distance > 1e-9 }
+            if let best = helpful.max(by: { ways[$0] < ways[$1] }) { return Step(reading: now[reading], control: best, isUp: solution[best] > values[best]) }
+        }
+        let furthest = controls.indices.max { ways[$0] < ways[$1] } ?? 0
+        return Step(control: furthest, isUp: solution[furthest] > values[furthest])
+    }
+
     static func format(_ value: Double, unit: String) -> String {
         let digits = abs(value) < 10 && value != value.rounded() ? 1 : 0
         if unit.isEmpty { return say("\(value * 100, digits: 0)%") }

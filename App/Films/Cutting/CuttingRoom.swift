@@ -162,7 +162,7 @@ struct CuttingRoom: View {
         }
     }
 
-    @ViewBuilder private func panel(_ desk: SceneDesk) -> some View {
+    private func panel(_ desk: SceneDesk) -> some View {
         SidePanel {
             switch page {
             case .edit: EditPanel(desk: desk, picked: $picked)

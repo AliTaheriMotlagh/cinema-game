@@ -571,7 +571,6 @@
 "Swipe to walk": "برای راه رفتن، انگشتت را بکش",
 "Swipe to lift": "برای بالا و پایین بردن، انگشتت را بکش",
 "Show me. Costs {0} points": "جواب را نشانم بده. {0} امتیاز کم می‌شود",
-"{0} of {1} in the window": "{0} مورد از {1} در محدوده‌ی درست",
 "{0}k": "{0} هزار",
 "whisper": "زمزمه",
 "shout": "فریاد",
@@ -2838,7 +2837,6 @@
 "Checked {0} times. Read the notes before you ask the room.": "{0} بار جوابت را بررسی کردی. قبل از بررسی، یادداشت‌ها را کامل بخوان.",
 "You asked to be shown once. That costs {0} points.": "یک بار خواستی جواب را نشانت بدهند. برای همین {0} امتیاز کم شد.",
 "You asked to be shown {0} times. That costs {1} points.": "{0} بار خواستی جواب را نشانت بدهند. برای همین {1} امتیاز کم شد.",
-"in the window": "در محدوده‌ی درست",
 "too low": "خیلی کم",
 "too high": "خیلی زیاد",
 "The size of the face tells us how much this matters.": "اندازه‌ی صورت در قاب درست است و نشان می‌دهد این لحظه چقدر مهم است.",
@@ -7429,5 +7427,11 @@
 "See more of the scene": "دیدن بخش بیشتری از سکانس",
 "See it larger": "بزرگ‌تر دیدن",
 "There is a cut here already. Move the red line a little.": "همین‌جا یک کات هست. خط قرمز را کمی جابه‌جا کن.",
-"Touch a job to learn it. Every little box is one lesson.": "روی هر شغل بزن تا یادش بگیری. هر خانه‌ی کوچک یک درس است."
+"Touch a job to learn it. Every little box is one lesson.": "روی هر شغل بزن تا یادش بگیری. هر خانه‌ی کوچک یک درس است.",
+"{0} of {1} are right": "{0} از {1} درست است",
+"{0}: {1}. Try the fader “{2}”.": "{0}: {1} است. فیدر «{2}» را امتحان کن.",
+"Everything is right. You can keep it.": "همه‌چیز درست است. می‌توانی نگهش داری.",
+"just right": "درست",
+"First push “{0}” up.": "اول «{0}» را بالا ببر.",
+"First pull “{0}” down.": "اول «{0}» را پایین بیاور."
 }
