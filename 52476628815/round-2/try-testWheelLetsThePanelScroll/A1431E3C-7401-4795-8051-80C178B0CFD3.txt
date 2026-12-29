@@ -1,0 +1,49 @@
+Application, 0x1080b0640, pid: 81035, label: 'Roll Credits' <App element pid: 81035>
+  Window (Main), 0x1080b0500, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 81035, elementOrHash.elementID: 4431579136.4>
+    Other, 0x1080b0780, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 81035, elementOrHash.elementID: 4502333952.5>
+      Other, 0x1080b08c0, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 81035, elementOrHash.elementID: 4501961728.6>
+        Other, 0x1080b0a00, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 81035, elementOrHash.elementID: 4431578112.7>
+          Other, 0x1080b0b40, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 81035, elementOrHash.elementID: 4502349440.8>
+            Other, 0x1080b0c80, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 81035, elementOrHash.elementID: 4431680512.16>
+            Other, 0x1080b0dc0, {{0.0, 0.0}, {844.0, 390.0}}, identifier: 'picture', label: 'The picture' <AX element pid: 81035, elementOrHash.elementID: 4501782528.17>
+            Other, 0x1080b0f00, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 81035, elementOrHash.elementID: 4501782976.18>
+            Button, 0x1080b1040, {{22.0, 11.0}, {44.0, 44.0}}, identifier: 'back', label: 'Leave Colour' <AX element pid: 81035, elementOrHash.elementID: 4501783424.19>
+            StaticText, 0x1080b1180, {{74.0, 15.0}, {66.7, 36.0}}, label: 'Colour' <AX element pid: 81035, elementOrHash.elementID: 4501784320.20>
+            Button, 0x1080b12c0, {{717.7, 10.0}, {104.3, 46.0}}, identifier: 'jobDone', label: 'Done', Selected <AX element pid: 81035, elementOrHash.elementID: 4501786112.21>
+              Image, 0x1080b1400, {{739.7, 25.7}, {15.3, 15.0}}, identifier: 'checkmark', label: 'Selected', Selected <AX element pid: 81035, elementOrHash.elementID: 4501785216.27>
+              StaticText, 0x1080b1540, {{765.0, 23.0}, {37.0, 20.0}}, label: 'Done' <AX element pid: 81035, elementOrHash.elementID: 4501785664.28>
+            ScrollView, 0x1080b1680, {{0.0, 62.0}, {297.0, 328.0}} <AX element pid: 81035, elementOrHash.elementID: 4432176128.22>
+              Other, 0x1080b17c0, {{0.0, 62.0}, {297.0, 977.7}} <AX element pid: 81035, elementOrHash.elementID: 4834970624.29>
+                StaticText, 0x1080b1900, {{59.0, 74.0}, {56.7, 15.3}}, label: 'Film stock' <AX element pid: 81035, elementOrHash.elementID: 4501786560.31>
+                ScrollView, 0x1080b1a40, {{59.0, 98.3}, {226.0, 44.0}} <AX element pid: 81035, elementOrHash.elementID: 4432173056.32>
+                  Other, 0x1080b1b80, {{21.3, 98.3}, {599.7, 44.0}} <AX element pid: 81035, elementOrHash.elementID: 4834969088.47>
+                    Button, 0x1080b1cc0, {{21.3, 98.3}, {68.0, 44.0}}, identifier: 'choice.Neutral', label: 'Neutral' <AX element pid: 81035, elementOrHash.elementID: 4501787456.53>
+                    Button, 0x1080b1e00, {{95.3, 98.3}, {87.0, 44.0}}, identifier: 'choice.Ember 500', label: 'Ember 500' <AX element pid: 81035, elementOrHash.elementID: 4501787904.54>
+                    Button, 0x1080b1f40, {{188.3, 98.3}, {96.7, 44.0}}, identifier: 'choice.Meadow 250', label: 'Meadow 250', Selected <AX element pid: 81035, elementOrHash.elementID: 4501788352.55>
+                    Button, 0x1080b2080, {{291.0, 98.3}, {73.0, 44.0}}, identifier: 'choice.Harbour', label: 'Harbour' <AX element pid: 81035, elementOrHash.elementID: 4501788800.56>
+                    Button, 0x1080b21c0, {{370.0, 98.3}, {79.3, 44.0}}, identifier: 'choice.Silverline', label: 'Silverline' <AX element pid: 81035, elementOrHash.elementID: 4501789248.57>
+                    Button, 0x1080b2300, {{455.3, 98.3}, {95.7, 44.0}}, identifier: 'choice.Postcard ’74', label: 'Postcard ’74' <AX element pid: 81035, elementOrHash.elementID: 4501789696.58>
+                    Button, 0x1080b2440, {{557.0, 98.3}, {64.0, 44.0}}, identifier: 'choice.Nitrate', label: 'Nitrate' <AX element pid: 81035, elementOrHash.elementID: 4501790592.59>
+                StaticText, 0x1080b2580, {{59.0, 151.3}, {209.7, 30.3}}, label: 'Fine-grained daylight film. Clean skin, gentle greens.' <AX element pid: 81035, elementOrHash.elementID: 4501792384.33>
+                Slider, 0x1080b26c0, {{59.0, 211.0}, {226.0, 31.3}}, identifier: 'fader.Look strength', label: 'Look strength', value: 85% <AX element pid: 81035, elementOrHash.elementID: 4701095424.34>
+                Slider, 0x1080b2800, {{59.0, 273.3}, {226.0, 31.0}}, identifier: 'fader.Exposure', label: 'Exposure', value: 0.0 stops <AX element pid: 81035, elementOrHash.elementID: 4701096960.35>
+                Slider, 0x1080b2940, {{59.0, 335.3}, {226.0, 31.0}}, identifier: 'fader.Contrast', label: 'Contrast', value: 100% <AX element pid: 81035, elementOrHash.elementID: 4701098496.36>
+                Slider, 0x1080b2a80, {{59.0, 397.3}, {226.0, 31.0}}, identifier: 'fader.Saturation', label: 'Saturation', value: 100% <AX element pid: 81035, elementOrHash.elementID: 4701100032.37>
+                Slider, 0x1080b2bc0, {{59.0, 459.3}, {226.0, 31.0}}, identifier: 'fader.Cool to warm', label: 'Cool to warm', value: 0 <AX element pid: 81035, elementOrHash.elementID: 4701101568.38>
+                Slider, 0x1080b2d00, {{59.0, 521.3}, {226.0, 31.0}}, identifier: 'fader.Green to magenta', label: 'Green to magenta', value: 0 <AX element pid: 81035, elementOrHash.elementID: 4701103104.39>
+                StaticText, 0x1080b2e40, {{59.0, 562.7}, {50.0, 15.3}}, label: 'Shadows' <AX element pid: 81035, elementOrHash.elementID: 4501803392.40>
+                Other, 0x1080b2f80, {{59.0, 581.5}, {226.0, 113.0}}, identifier: 'ball.Shadows', label: 'Shadows', value: Red 0, green 0, bl... <AX element pid: 81035, elementOrHash.elementID: 4501804736.41>
+                  Other, 0x1080b30c0, {{59.0, 582.0}, {226.0, 112.0}} <AX element pid: 81035, elementOrHash.elementID: 4701109248.48>
+                StaticText, 0x1080b3200, {{59.0, 703.0}, {36.3, 15.3}}, label: 'Middle' <AX element pid: 81035, elementOrHash.elementID: 4501805184.42>
+                Other, 0x1080b3340, {{59.0, 721.8}, {226.0, 113.0}}, identifier: 'ball.Middle', label: 'Middle', value: Red 0, green 0, bl... <AX element pid: 81035, elementOrHash.elementID: 4501806080.43>
+                  Other, 0x1080b3480, {{59.0, 722.3}, {226.0, 112.0}} <AX element pid: 81035, elementOrHash.elementID: 4701108224.49>
+                StaticText, 0x1080b35c0, {{59.0, 843.3}, {55.3, 15.3}}, label: 'Highlights' <AX element pid: 81035, elementOrHash.elementID: 4501806528.44>
+                Other, 0x1080b3700, {{59.0, 862.2}, {226.0, 113.0}}, identifier: 'ball.Highlights', label: 'Highlights', value: Red 0, green 0, bl... <AX element pid: 81035, elementOrHash.elementID: 4501807872.45>
+                  Other, 0x1080b3840, {{59.0, 862.7}, {226.0, 112.0}} <AX element pid: 81035, elementOrHash.elementID: 4701107200.50>
+                Button, 0x1080b3980, {{59.0, 983.7}, {129.3, 44.0}}, label: 'Start again' <AX element pid: 81035, elementOrHash.elementID: 4501809664.46>
+                  Image, 0x1080b3ac0, {{76.0, 998.0}, {15.3, 15.7}}, identifier: 'arrow.uturn.backward', label: 'Undo' <AX element pid: 81035, elementOrHash.elementID: 4501808320.51>
+                  StaticText, 0x1080b3c00, {{100.3, 996.3}, {73.0, 18.7}}, label: 'Start again' <AX element pid: 81035, elementOrHash.elementID: 4501808768.52>
+            StaticText, 0x1080b3d40, {{305.0, 317.8}, {44.7, 15.3}}, label: 'Moment' <AX element pid: 81035, elementOrHash.elementID: 4501810560.23>
+            StaticText, 0x1080b3e80, {{745.0, 317.0}, {25.0, 17.0}}, label: '4.6 s' <AX element pid: 81035, elementOrHash.elementID: 4501811456.24>
+            Slider, 0x1080348c0, {{305.0, 337.7}, {465.0, 31.0}}, identifier: 'fader.Moment', label: 'Moment', value: 4.6 s <AX element pid: 81035, elementOrHash.elementID: 4502338048.25>
+            Button, 0x1080e8000, {{778.0, 326.0}, {44.0, 44.0}}, identifier: 'compare', label: 'Show it ungraded' <AX element pid: 81035, elementOrHash.elementID: 4501812352.26>

@@ -28,3 +28,8 @@ voice: away with 98 MB, 63 MB left
 voice: back on voice(StudioCore.VoiceGame.ear)
 PASS away (782 s)
 try-testWheelLetsThePanelScroll on iPhone 17e, iOS-26-5
+AppUITests/RollCreditsUITests.swift:644: error: -[RollCreditsUITests.RollCreditsUITests testWheelLetsThePanelScroll] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"panel.grade" IN identifiers'`, given input App element pid: 81035
+Test Case '-[RollCreditsUITests.RollCreditsUITests testWheelLetsThePanelScroll]' failed (39.244 seconds).
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+FAIL try-testWheelLetsThePanelScroll (351 s)

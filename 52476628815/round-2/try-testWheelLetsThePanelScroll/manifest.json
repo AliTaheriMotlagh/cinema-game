@@ -1,0 +1,71 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "C4CB2911-0C5F-4717-9A53-0137449EF9F2.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.rollcredits_0_B2FCAB63-501B-480A-BB84-7D3F9A250F23.game",
+        "timestamp" : 1798533583.157
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "3357703F-FC01-44AB-AB38-AD2622F7588B",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-29 at 08.39.43 AM",
+        "timestamp" : 1798533583.158
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "88D382F3-7E70-4CE9-B173-1AC7E1062E4D.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"ball.Highlights\" Any`_0_76DEA4C9-C56E-4A99-AF25-99667A33F5AA.txt",
+        "timestamp" : 1798533578.236
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "BB7DBBF2-65AB-4BC6-9FF9-C1C238475ED9.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"ball.Highlights\" Any`_0_DEFD7158-3A8B-4E6D-940E-C0B9CFBE3354.txt",
+        "timestamp" : 1798533577.243
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "B86FD85C-52B8-4738-A77A-0280B04E1942.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-29 at 08.39.11 AM.mp4",
+        "timestamp" : 1798533551.819
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "A1431E3C-7401-4795-8051-80C178B0CFD3.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.rollcredits_0_CB715A24-CDFB-4331-A394-91CC138233A0.game",
+        "timestamp" : 1798533583.321
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "908D948D-3EC8-485F-9EAB-41F14363E4D2",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-29 at 08.39.43 AM",
+        "timestamp" : 1798533583.321
+      }
+    ],
+    "testIdentifier" : "RollCreditsUITests/testWheelLetsThePanelScroll()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/RollCreditsUITests/testWheelLetsThePanelScroll"
+  }
+]
