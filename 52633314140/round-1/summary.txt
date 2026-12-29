@@ -1,2 +1,3 @@
 a77613f A phone only ever lies, and the test of the turned picture knows it [skip ci]
 PASS ios (407 s)
+turn-small on iPhone 17e, iOS-26-5
