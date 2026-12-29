@@ -401,8 +401,7 @@ final class SoundStage {
     private nonisolated static func tape(_ node: AVAudioNode) {
         let format = node.outputFormat(forBus: 0), url = FileManager.default.temporaryDirectory.appending(path: "heard.wav")
         guard let file = try? AVAudioFile(forWriting: url, settings: format.settings, commonFormat: format.commonFormat, interleaved: format.isInterleaved) else { return }
-        nonisolated(unsafe) let sink = file
-        node.installTap(onBus: 0, bufferSize: 4096, format: format) { @Sendable buffer, _ in try? sink.write(from: buffer) }
+        node.installTap(onBus: 0, bufferSize: 4096, format: format) { @Sendable buffer, _ in try? file.write(from: buffer) }
         print("tape", url.path)
     }
 

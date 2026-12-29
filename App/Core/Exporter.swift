@@ -90,7 +90,8 @@ final class Exporter {
         try await untilDone(game) { try await SoundFeed.write(soundtrack, to: sound) }
         try await untilDone(game) {
             try? FileManager.default.removeItem(at: url)
-            try await Self.join(pieces.enumerated().map { (shelf.appending(path: "\($0).mov"), $1.count) }, sound: sound, to: url)
+            let made = try await Self.join(pieces.enumerated().map { (shelf.appending(path: "\($0).mov"), $1.count) }, sound: sound, to: url)
+            LaunchPlan.log(String(format: "exported %d pieces, %.2f s of pictures, %.2f s of sound", pieces.count, made.pictures, made.sound))
         }
     }
 
@@ -133,7 +134,7 @@ final class Exporter {
     }
 
     /// Lays the pieces end to end with the sound beside them. Nothing is pressed a second time, so nothing gets worse.
-    private nonisolated static func join(_ pieces: [(url: URL, frames: Int)], sound: URL, to url: URL) async throws {
+    private nonisolated static func join(_ pieces: [(url: URL, frames: Int)], sound: URL, to url: URL) async throws -> (pictures: Double, sound: Double) {
         let film = AVMutableComposition()
         guard let pictures = film.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid), let words = film.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) else { throw CocoaError(.fileWriteUnknown) }
         var place = CMTime.zero
@@ -152,7 +153,7 @@ final class Exporter {
         press.outputFileType = .mov
         await press.export()
         guard press.status == .completed else { throw press.error ?? CocoaError(.fileWriteUnknown) }
-        LaunchPlan.log(String(format: "exported %d pieces, %.2f s of pictures, %.2f s of sound", pieces.count, place.seconds, heard.duration.seconds))
+        return (place.seconds, heard.duration.seconds)
     }
 
     /// A television has no photo library to save to.
