@@ -5,3 +5,25 @@ PASS lint (18 s)
 PASS mac (279 s)
 PASS tv (273 s)
 PASS vision (279 s)
+away on iPhone 16 Pro, iOS-26-5
+editing: away with 230 MB, 110 MB left
+editing: back on job(9DB25D02-9861-4787-8F71-9042654010D0, StudioCore.FilmProject.Job.editing)
+editing: away with 156 MB, 154 MB left
+editing: back on job(9DB25D02-9861-4787-8F71-9042654010D0, StudioCore.FilmProject.Job.editing)
+set: away with 294 MB, 153 MB left
+set: back on floor("reel1")
+set: away with 245 MB, 147 MB left
+set: back on floor("reel1")
+lesson: away with 90 MB, 38 MB left
+lesson: back on lesson("op.closeup")
+lesson: away with 97 MB, 45 MB left
+lesson: back on lesson("op.closeup")
+mix: away with 84 MB, 33 MB left
+mix: back on lesson("sd.mix")
+mix: away with 33 MB, 33 MB left
+mix: back on lesson("sd.mix")
+voice: away with 99 MB, 62 MB left
+voice: back on voice(StudioCore.VoiceGame.ear)
+voice: away with 98 MB, 63 MB left
+voice: back on voice(StudioCore.VoiceGame.ear)
+PASS away (782 s)
