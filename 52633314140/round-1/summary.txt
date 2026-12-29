@@ -14,3 +14,5 @@ Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheTitle]' passed (3
 	 Executed 9 tests, with 0 failures (0 unexpected) in 372.091 (372.113) seconds
 	 Executed 9 tests, with 0 failures (0 unexpected) in 372.091 (372.114) seconds
 PASS turn-small (749 s)
+swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
+PASS lint (15 s)
