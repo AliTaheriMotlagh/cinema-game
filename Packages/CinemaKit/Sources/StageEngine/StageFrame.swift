@@ -130,11 +130,13 @@ final class FrameArena {
     }
 
     static let framesInFlight = 3
-    private let blocks: [MTLBuffer]
+    private var blocks: [MTLBuffer]
+    private let device: MTLDevice
     private var block = 0
     private var used = 0
 
     init(device: MTLDevice, size: Int = 3 << 20) throws {
+        self.device = device
         blocks = try (0 ..< Self.framesInFlight).map { i in
             guard let buffer = device.makeBuffer(length: size, options: .storageModeShared) else { throw StageError.allocationFailed("frame data") }
             buffer.label = "frame data \(i)"
@@ -148,8 +150,12 @@ final class FrameArena {
     }
 
     func reserve(_ length: Int) -> Slice {
-        let start = (used + 255) & ~255
-        precondition(start + length <= blocks[block].length, "Frame data is full")
+        var start = (used + 255) & ~255
+        if start + length > blocks[block].length, let larger = device.makeBuffer(length: max(blocks[block].length * 2, length * 2), options: .storageModeShared) {
+            // More on one set than anybody thought of. What was written so far stays with whoever holds a slice of it.
+            larger.label = blocks[block].label
+            (blocks[block], start) = (larger, 0)
+        }
         used = start + length
         return Slice(buffer: blocks[block], offset: start)
     }

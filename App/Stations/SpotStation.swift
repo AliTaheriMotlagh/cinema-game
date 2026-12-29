@@ -83,6 +83,7 @@ struct SpotStation: View {
         for still in now.stills.dropFirst(pictures[round]?.count ?? 0) {
             // One at a time, so the screen can breathe between them.
             try? await Task.sleep(for: .milliseconds(30))
+            await game.whenPresent()
             if Task.isCancelled { return }
             if let image = floor.photograph(still.setup, frame: still.frame, emotion: still.emotion, width: hasEvidence ? 1120 : 720) { pictures[round, default: []].append(image) }
         }

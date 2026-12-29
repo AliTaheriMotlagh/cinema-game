@@ -58,6 +58,9 @@ public actor VoiceBooth {
         return take
     }
 
+    /// Lets go of every take. Whoever asks for one again gets the same one, a moment later.
+    public func rest() { (ready, order) = ([:], []) }
+
     /// Lays somebody's take over the words they were given. Nothing of it is kept.
     public func follow(_ samples: [Float], rate: Double, saying text: String) -> Heard? { speaker.follow(Ear.listen(to: samples, rate: rate), saying: text) }
 

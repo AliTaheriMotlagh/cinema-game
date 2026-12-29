@@ -207,4 +207,39 @@ private struct Graphics {
         let apart = try distance(whole, mended)
         #expect(apart < 0.012, "The pictures are \(apart) apart")
     }
+
+    /// Whoever goes to another app and comes back finds the picture they left, and meanwhile the game holds next to nothing.
+    @Test("A renderer that has rested draws the same picture again")
+    func rests() throws {
+        let lesson = try #require(Curriculum.all.compactMap { lesson -> StageLesson? in
+            guard case let .stage(stage) = lesson.activity, stage.tools.contains(.lights) else { return nil }
+            return stage
+        }.first)
+        let bench = try StageBench(quality: .light), renderer = bench.renderer
+        func picture() throws -> CGImage {
+            let (setup, _, poses) = try bench.open(lesson, solved: true)
+            var frame = StageFrame(state: setup.state, poses: poses, time: 1)
+            frame.grade = setup.grade
+            return try renderer.still(frame, width: 320, height: 180, warmUp: 24)
+        }
+        let empty = renderer.device.currentAllocatedSize, first = try picture(), full = renderer.device.currentAllocatedSize
+        renderer.rest()
+        let left = renderer.device.currentAllocatedSize
+        #expect(renderer.isResting)
+        #expect(left - empty < (full - empty) / 4, "\(empty >> 20) MB at first, \(full >> 20) with a picture, \(left >> 20) at rest")
+        #expect(throws: StageError.self) { _ = try picture() }
+        renderer.wake()
+        let apart = try distance(first, picture())
+        #expect(apart < 0.012, "The pictures are \(apart) apart")
+    }
+
+    /// Two players can be called back at the same moment, and a phone may send the game away twice before it has drawn anything.
+    @Test("Resting twice is resting once")
+    func restsTwice() throws {
+        let renderer = try StageBench(quality: .light).renderer
+        renderer.rest()
+        renderer.rest()
+        renderer.wake()
+        #expect(!renderer.isResting)
+    }
 }

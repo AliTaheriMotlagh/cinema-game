@@ -5,6 +5,7 @@ import Wording
 /// What the command line asked for. Only tests and screenshots use this.
 ///
 ///     -freshStart          a new player, whose files are thrown away
+///     -vault NAME          a player of its own whose files stay, for tests that start the game twice
 ///     -openCareer          the crew list
 ///     -openRole ID         one job
 ///     -openLesson ID       a lesson, and -walkOn to skip its brief
@@ -51,6 +52,7 @@ struct LaunchPlan {
     var opensVoices = false
     var tour: Tour.Kind?
     var job: FilmProject.Job?
+    var vault: String?
     var language: Language?
 
     static let current = LaunchPlan(ProcessInfo.processInfo.arguments)
@@ -82,6 +84,7 @@ struct LaunchPlan {
         opensSets = arguments.contains("-openSets")
         opensVoices = arguments.contains("-openVoices")
         role = value("-openRole")
+        vault = value("-vault")
         lesson = value("-openLesson")
         shift = value("-openShift")
         film = value("-openFilm")

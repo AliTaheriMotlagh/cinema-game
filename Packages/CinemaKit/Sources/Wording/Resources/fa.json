@@ -440,7 +440,6 @@
 "Save to Photos": "ذخیره در Photos",
 "The film is in Photos.": "فیلم در Photos ذخیره شد.",
 "Photos did not take the film. Allow Roll Credits to add to your library in Settings.": "فیلم در Photos ذخیره نشد. در تنظیمات دستگاه به بازی اجازه بده که به عکس‌ها و ویدیوهایت اضافه کند.",
-"The lab prints every frame: {0}%. Keep the game open.": "فایل فیلم دارد ساخته می‌شود: {0}٪. تا پایان کار بازی را نبند.",
 "The lab stopped. {0}": "ساختن فایل فیلم متوقف شد. {0}",
 "The movie file is ready.": "فایل فیلم آماده است.",
 "{0}: {1} {2} of 5 stars": "{0}: {1} {2} ستاره از ۵",
@@ -7271,5 +7270,6 @@
 "Persimmon tree": "درخت خرمالو",
 "Courtyard pool": "حوض حیاط",
 "Clay pot": "گلدان سفالی",
-"{0} to choose from": "{0} فیلمنامه‌ی آماده داری"
+"{0} to choose from": "{0} فیلمنامه‌ی آماده داری",
+"The lab prints every frame: {0}%. Go to another app if you like: the work waits, and goes on when you are back.": "فایل فیلم دارد ساخته می‌شود: {0}٪. اگر به برنامه‌ی دیگری بروی، کار نگه داشته می‌شود و وقتی برگردی از همان‌جا ادامه پیدا می‌کند."
 }

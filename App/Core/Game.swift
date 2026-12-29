@@ -8,7 +8,7 @@ import StudioCore
 import SwiftUI
 import Wording
 
-enum Route: Hashable {
+nonisolated enum Route: Hashable, Codable {
     case career
     case role(String)
     case lesson(String)
@@ -44,7 +44,7 @@ enum Route: Hashable {
 /// The game's memory and its one set of heavy machinery: a renderer, a sound stage and the acting company.
 @Observable
 final class Game {
-    private let vault: Vault
+    let vault: Vault
     private(set) var progress: StudioCore.Progress
     private(set) var films: [FilmProject]
     var path: [Route] = []
@@ -70,11 +70,25 @@ final class Game {
     /// The scene that somebody wants to work on next. The first job that opens takes it.
     @ObservationIgnored var sceneInHand = 0
 
+    // While the player is in another app. See Away.
+    @ObservationIgnored var isAway = false
+    /// How often they have been away, so that whoever takes long knows whether something came between.
+    @ObservationIgnored var absences = 0
+    @ObservationIgnored var wasPlaying = false
+    /// The film that runs just now.
+    @ObservationIgnored weak var player: FilmPlayer?
+    /// What the screens in front do with their work when the player goes away.
+    @ObservationIgnored var keepers: [UUID: () -> Void] = [:]
+    /// The scene that is being worked on.
+    @ObservationIgnored var sceneAtHand = 0
+
     static func start() -> Game? {
         guard let device = MTLCreateSystemDefaultDevice() else { return nil }
         var vault = Vault.standard()
         if LaunchPlan.current.startsFresh {
             vault = Vault(folder: FileManager.default.temporaryDirectory.appending(path: "RollCredits-\(UUID().uuidString)"))
+        } else if let name = LaunchPlan.current.vault {
+            vault = Vault(folder: FileManager.default.temporaryDirectory.appending(path: "RollCredits-\(name)"))
         }
         return try? Game(device: device, vault: vault)
     }
@@ -94,6 +108,10 @@ final class Game {
         company = Company(content: content, booth: voices.booth)
         stage = Stage(content: content, renderer: renderer, company: company)
         for place in films.flatMap({ $0.own?.locations ?? [] }) { content.add(place) }
+        if let place = Self.placeLeft(in: vault, films: films), !LaunchPlan.current.goesSomewhere, LaunchPlan.current.tour == nil {
+            (path, sceneInHand) = (place.path, place.scene)
+        }
+        watchTheDoor()
     }
 
     // MARK: Progress

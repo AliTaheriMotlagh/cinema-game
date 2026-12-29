@@ -65,6 +65,7 @@ struct LocationScreen: View {
         }
         .onChange(of: tab) { if !owns(picked) { picked = nil } }
         .onDisappear { if saving != nil { keep() } }
+        .keepsWork { if saving != nil { keep() } }
         .animation(.easeInOut(duration: 0.3), value: isInside)
     }
 

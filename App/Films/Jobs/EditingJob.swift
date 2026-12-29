@@ -124,6 +124,7 @@ struct EditingJob: View {
     private func develop() async {
         for shot in bench.work.shots where stills[shot.id] == nil {
             try? await Task.sleep(for: .milliseconds(40))
+            await game.whenPresent()
             guard !Task.isCancelled else { return }
             stills[shot.id] = game.still(bench.work, shot: shot, at: min(3, bench.work.range.upperBound), grade: bench.film.grade, width: 280)
         }

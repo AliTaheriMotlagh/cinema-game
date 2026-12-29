@@ -80,6 +80,7 @@ extension Game {
         do {
             let call = try company.call(footage.take.work(from: base))
             var work = await Task.detached(priority: .userInitiated) { call.assemble(footage, into: base, isForFilm: isForFilm) }.value
+            await whenPresent()
             call.measure(&work, meter: stage.meter)
             film.insert(work, at: host.index, from: footage)
             return film

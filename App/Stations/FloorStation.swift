@@ -234,6 +234,7 @@ struct FloorStation: View {
             pictures[angle] = stage.photograph(setup, performance: play, time: 1, width: 260)
             // The room stays alive while the lab works.
             try? await Task.sleep(for: .milliseconds(60))
+            await game.whenPresent()
             if Task.isCancelled { return }
         }
     }

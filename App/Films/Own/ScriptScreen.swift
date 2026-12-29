@@ -46,6 +46,7 @@ struct ScriptScreen: View {
         .onChange(of: draft) { if draft != game.film(id)?.own { keepSoon() } }
         .onChange(of: game.film(id)?.own) { _, now in if saving == nil, let now { draft = now } }
         .onDisappear { if saving != nil { keep() } }
+        .keepsWork { if saving != nil { keep() } }
         .onAppear { game.sound.ambience(set: nil) }
         .onChange(of: game.sheet, initial: true) { casting = game.sheet == "faces" ? Letter(id: "a") : nil }
     }

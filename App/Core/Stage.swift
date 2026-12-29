@@ -317,6 +317,7 @@ final class Stage {
 
     /// Advances the set by one display frame and draws it.
     func draw(in view: MTKView) {
+        guard !renderer.isResting else { return }
         let now = CACurrentMediaTime(), dt = min(now - lastTick, 0.1)
         lastTick = now
         guard view.drawableSize.width > 8 else { return }
@@ -393,6 +394,8 @@ final class Stage {
             let start = CACurrentMediaTime()
             try renderer.draw(frame, to: drawable.texture) { $0.present(drawable) }
             pictures &+= 1
+            // Whatever it was, it is over.
+            if problem != nil { problem = nil }
             spent.drawing += CACurrentMediaTime() - start - renderer.waited
             spent.gpu += renderer.gpuTime
             return true
@@ -428,7 +431,7 @@ final class Stage {
 
     /// A finished picture of a setup, off screen.
     func photograph(_ setup: Setup, frame prepare: (@Sendable (inout Setup, People) -> Void)? = nil, emotion: Emotion = .neutral, performance: Performance? = nil, time: Double = 2, width: Int = 640, samples: Int = 1, cut shape: Double? = nil) -> CGImage? {
-        guard let troupe = try? company.troupe(setup.state.actors.map(\.cast)) else { return nil }
+        guard !renderer.isResting, let troupe = try? company.troupe(setup.state.actors.map(\.cast)) else { return nil }
         var setup = setup
         let play = performance ?? .waiting(setup.state.actors, isFemale: { CastMember.named($0).isFemale }, emotion: emotion)
         let poses = troupe.poses(setup.state.actors, performance: play, time: time)

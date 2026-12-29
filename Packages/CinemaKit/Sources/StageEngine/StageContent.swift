@@ -27,6 +27,9 @@ public final class StageContent {
         return URL(fileURLWithPath: #filePath).deletingLastPathComponent().appending(path: "../../../../Content").standardized
     }
 
+    /// Lets go of everything that was read from disk or built. It is all read again when somebody asks for it.
+    func rest() { (textures, sets, actors, built, hall) = ([:], [:], [:], nil, nil) }
+
     func texture(_ name: String) throws -> MTLTexture {
         if let texture = textures[name] { return texture }
         let url = folder.appending(path: "textures/\(name).ktx")

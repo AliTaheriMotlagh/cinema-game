@@ -71,7 +71,7 @@ public struct Assembly: Hashable, Sendable {
 }
 
 /// The quick games of the rental house. Every round is drawn from a seed.
-public enum RentalGame: String, CaseIterable, Identifiable, Sendable {
+public enum RentalGame: String, Codable, CaseIterable, Identifiable, Sendable {
     case truck, missing, name
 
     public var id: String { "house.\(rawValue)" }

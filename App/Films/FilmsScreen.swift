@@ -141,6 +141,7 @@ struct Poster: View {
     private func develop() async {
         if let ready = game.posters[key] { picture = ready; return }
         try? await Task.sleep(for: .milliseconds(120))
+        await game.whenPresent()
         guard !Task.isCancelled, let made = film.isShot ? game.frame(of: film, at: film.posterMoment, width: 1600, cut: 2.0 / 3) : game.cameraTest(for: film, width: 1600, cut: 2.0 / 3) else { return }
         game.posters = [key: made].merging(game.posters) { a, _ in a }
         picture = made

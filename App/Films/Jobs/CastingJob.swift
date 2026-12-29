@@ -110,6 +110,7 @@ struct CastingJob: View {
             do {
                 var film = bench.film
                 film.scenes[index].performance = try await game.company.rehearse(film.scenes[index])
+                await game.whenPresent()
                 let call = try game.company.call(film.scenes[index])
                 call.light(&film.scenes[index], meter: stage.meter)
                 let lines = film.scenes[index].performance?.lines.filter { $0.actor == part } ?? []

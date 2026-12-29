@@ -540,6 +540,122 @@ final class RollCreditsUITests: XCTestCase {
         keep("In the film")
     }
 
+    // MARK: Another app, and back
+
+    /// The number of the game's process. A game that was closed and opened again has a new one, however much it looks the same.
+    private var process: String { app.debugDescription.firstMatch(of: /pid: (\d+)/).map { String($0.1) } ?? "none" }
+
+    /// Goes to the settings of the phone for a while and comes back, as somebody does who answers a message.
+    private func lookAway(for seconds: TimeInterval = 4) {
+        let before = process
+        XCUIDevice.shared.press(.home)
+        XCUIApplication(bundleIdentifier: "com.apple.Preferences").launch()
+        Thread.sleep(forTimeInterval: seconds)
+        app.activate()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 20), "The game does not come back")
+        XCTAssertEqual(process, before, "The game was closed in the meantime")
+    }
+
+    /// In the middle of a cut that plays, and in the middle of filming.
+    func testAwayWhileEditingAndFilming() {
+        launch("-openFilm", "reel", "-openJob", "camera")
+        XCTAssertTrue(element("take").waitForExistence(timeout: 240), "The set was never ready")
+        tap("take")
+        Thread.sleep(forTimeInterval: 4)
+        lookAway()
+        XCTAssertTrue(element("take").waitForExistence(timeout: 20))
+        keep("Back in the middle of a take")
+        // The take goes on where it was, and can be cut and kept.
+        if element("take").label != "Roll" { tap("take") }
+        tap("jobDone", timeout: 60)
+        reach("job.editing")
+        tap("play", timeout: 240)
+        Thread.sleep(forTimeInterval: 2)
+        lookAway()
+        XCTAssertTrue(element("timeline").waitForExistence(timeout: 20), "The cutting room is gone")
+        keep("Back in the cutting room")
+        tap("play")
+        tap("jobDone")
+    }
+
+    /// In the middle of a recording. The microphone belongs to whoever is in front, so the take ends there.
+    func testAwayWhileRecording() {
+        addUIInterruptionMonitor(withDescription: "The microphone") { alert in
+            alert.buttons.element(boundBy: alert.buttons.count - 1).tap()
+            return true
+        }
+        launch("-openVoice", "play")
+        tap("record", timeout: 60)
+        app.tap()
+        Thread.sleep(forTimeInterval: 2)
+        lookAway()
+        XCTAssertTrue(element("back").waitForExistence(timeout: 20))
+        keep("Back in the voice room")
+    }
+
+    /// In the middle of the lab's work. It waits, and goes on.
+    func testAwayWhileExporting() {
+        launch("-openFilm", "reel", "-openPremiere", "-draftExport")
+        XCTAssertTrue(element("screen").waitForExistence(timeout: 300), "The film never started")
+        element("screen").tap()
+        tap("toReviews")
+        XCTAssertTrue(element("reviews").waitForExistence(timeout: 120), "No reviews")
+        reach("export")
+        XCTAssertTrue(element("exporting").waitForExistence(timeout: 30))
+        Thread.sleep(forTimeInterval: 2)
+        for _ in 0 ..< 2 { lookAway() }
+        XCTAssertTrue(element("exported").waitForExistence(timeout: 420), "The movie file was not finished")
+        keep("Exported after two breaks")
+    }
+
+    /// The phone closes the game while another app is in front, and says nothing. The next start opens the same screen with the
+    /// work on it, and the one after that begins on the title.
+    func testClosedWhileAway() {
+        let player = ["-hush", "YES", "-vault", "away-\(UUID().uuidString)"]
+        app.launchArguments = player + ["-openFilm", "inventory", "-openJob", "casting"]
+        app.launch()
+        tap("cast.ruth", timeout: 60)
+        XCUIDevice.shared.press(.home)
+        Thread.sleep(forTimeInterval: 3)
+        app.terminate()
+        app.launchArguments = player
+        app.launch()
+        XCTAssertTrue(element("cast.ruth").waitForExistence(timeout: 60), "The game begins somewhere else")
+        keep("The same screen after a new start")
+        tap("jobDone")
+        XCTAssertTrue(element("job.casting").waitForExistence(timeout: 20))
+        XCTAssertTrue(element("job.casting").label.contains("Ruth Amsel"), "The work is lost: \(element("job.casting").label)")
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(element("onSet").waitForExistence(timeout: 40), "It should begin on the title")
+    }
+
+    /// A finger on the colour wheel that wants to see the rest of the panel gets to see it, and no colour changes.
+    func testWheelLetsThePanelScroll() {
+        launch("-openFilm", "inventory", "-openJob", "colour")
+        let ball = element("ball.Highlights")
+        XCTAssertTrue(ball.waitForExistence(timeout: 240), "There is no ball")
+        for name in ["Shadows", "Middle", "Highlights"] {
+            let one = element("ball.\(name)"), before = one.value as? String
+            // Beside the ball in the middle, upwards.
+            for _ in 0 ..< 6 where one.frame.midY > app.frame.height * 0.45 {
+                let place = one.frame.midY < app.frame.maxY - 20 ? one : element("panel.grade")
+                let from = place.coordinate(withNormalizedOffset: CGVector(dx: 0.28, dy: 0.5))
+                from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: -70)), withVelocity: .default, thenHoldForDuration: 0.2)
+            }
+            XCTAssertEqual(one.value as? String, before, "\(name) changed")
+        }
+        XCTAssertLessThan(ball.frame.midY, app.frame.height * 0.75, "The panel does not scroll")
+        keep("The end of the colour panel")
+        // Taking hold of the ball moves the colour, and not the page.
+        let before = ball.value as? String, place = ball.frame
+        let middle = ball.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        middle.press(forDuration: 0.1, thenDragTo: middle.withOffset(CGVector(dx: 24, dy: -18)), withVelocity: .slow, thenHoldForDuration: 0.2)
+        XCTAssertNotEqual(ball.value as? String, before, "The ball cannot be moved")
+        XCTAssertEqual(ball.frame.minY, place.minY, accuracy: 2, "The page went along")
+        keep("The highlights are warmer")
+    }
+
     /// Recasts a film, leaves the rest to the company, and sits through the premiere.
     func testFilmBuilderToPremiere() {
         launch("-openFilm", "inventory", "-draftExport")

@@ -259,7 +259,7 @@ private struct Papers: View {
             case let .working(share):
                 VStack(alignment: .leading, spacing: px(5)) {
                     ProgressView(value: share).tint(Theme.lamp)
-                    Text(say("The lab prints every frame: \(Int(share * 100))%. Keep the game open.")).font(.label(14)).foregroundStyle(Theme.dim)
+                    Text(say("The lab prints every frame: \(Int(share * 100))%. Go to another app if you like: the work waits, and goes on when you are back.")).font(.label(14)).foregroundStyle(Theme.dim)
                 }
                 .accessibilityElement(children: .combine).accessibilityIdentifier("exporting")
             case let .failed(why): Text(say("The lab stopped. \(why)")).font(.label(15)).foregroundStyle(Theme.record).fixedSize(horizontal: false, vertical: true)

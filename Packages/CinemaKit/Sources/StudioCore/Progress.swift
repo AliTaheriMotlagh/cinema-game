@@ -111,6 +111,16 @@ public struct Vault: Sendable {
     public func save(_ film: FilmProject) throws { try write(film, to: films.appending(path: "\(film.id.uuidString).json")) }
     public func delete(_ film: FilmProject) throws { try FileManager.default.removeItem(at: films.appending(path: "\(film.id.uuidString).json")) }
 
+    /// A small thing of its own beside the films, such as the place where the player was when they left.
+    public func keep(_ value: some Encodable, as name: String) throws { try write(value, to: folder.appending(path: "\(name).json")) }
+
+    /// Takes a small thing out for good. Whatever goes wrong with it afterwards goes wrong only once.
+    public func take<T: Decodable>(_ type: T.Type, named name: String) -> T? {
+        let url = folder.appending(path: "\(name).json")
+        defer { try? FileManager.default.removeItem(at: url) }
+        return (try? Data(contentsOf: url)).flatMap { try? JSONDecoder().decode(type, from: $0) }
+    }
+
     private func write(_ value: some Encodable, to url: URL) throws {
         try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         try JSONEncoder().encode(value).write(to: url, options: .atomic)

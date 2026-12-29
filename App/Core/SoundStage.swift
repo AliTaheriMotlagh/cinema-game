@@ -1,22 +1,23 @@
 import AVFoundation
 import SoundLab
 import simd
+import SystemCalls
 
 /// Plays the sounds SoundLab makes or reads.
 final class SoundStage {
     private let kit = SoundKit.shared
-    private let engine = AVAudioEngine()
+    private var engine = AVAudioEngine()
     private var spots: [AVAudioPlayerNode] = []
     private var next = 0
-    private let bed = AVAudioPlayerNode()
-    private let programme = AVAudioPlayerNode()
-    private let band = AVAudioPlayerNode()
+    private var bed = AVAudioPlayerNode()
+    private var programme = AVAudioPlayerNode()
+    private var band = AVAudioPlayerNode()
     /// Whoever speaks to the player. Nobody talks over themselves.
-    private let mouth = AVAudioPlayerNode()
+    private var mouth = AVAudioPlayerNode()
     private var stems: [AVAudioPlayerNode] = []
     private let format = AVAudioFormat(standardFormatWithSampleRate: Audio.rate, channels: 2)!
     /// The set round somebody who walks about on it: every sound comes from where it is made.
-    private let space = AVAudioEnvironmentNode()
+    private var space = AVAudioEnvironmentNode()
     private let dry = AVAudioFormat(standardFormatWithSampleRate: Audio.rate, channels: 1)!
     private var noises: [AVAudioPlayerNode] = []
     private var nextNoise = 0
@@ -30,9 +31,20 @@ final class SoundStage {
     private var bandTask: Task<Void, Never>?
     private var isShowing: Bool?
     /// Everything meets here, and what is too loud together is turned down before it can crackle.
-    private let desk = AVAudioMixerNode()
-    private let limiter = AVAudioUnitEffect(audioComponentDescription: AudioComponentDescription(componentType: kAudioUnitType_Effect, componentSubType: kAudioUnitSubType_PeakLimiter, componentManufacturer: kAudioUnitManufacturer_Apple, componentFlags: 0, componentFlagsMask: 0))
+    private var desk = AVAudioMixerNode()
+    private var limiter = SoundStage.newLimiter()
     private var bedLevel: Float = 0.8
+    /// What goes round and round, so that it can begin again when the player is back.
+    private var bedPlace: (set: String, isNight: Bool, gain: Float)?
+    private var looped: (audios: [Audio], gains: [Float])?
+    private var isBandOn = false
+    /// The game lies behind another one, and the sound belongs to whoever is in front.
+    private var isResting = false
+    private var watchers: [any NSObjectProtocol] = []
+
+    private static func newLimiter() -> AVAudioUnitEffect {
+        AVAudioUnitEffect(audioComponentDescription: AudioComponentDescription(componentType: kAudioUnitType_Effect, componentSubType: kAudioUnitSubType_PeakLimiter, componentManufacturer: kAudioUnitManufacturer_Apple, componentFlags: 0, componentFlagsMask: 0))
+    }
 
     /// A film or a mix is heard whatever the switch on the side of the phone says, as in any player.
     /// The music and the room behind a menu are only manners: they keep quiet when the phone is, and leave other people's music alone.
@@ -66,29 +78,107 @@ final class SoundStage {
     }
 
     private func prepare(isShow: Bool? = nil) -> Bool {
+        guard !isResting else { return false }
         behave(isShow: isShow ?? isShowing ?? false)
-        if !isPrepared {
-            spots = (0 ..< 8).map { _ in AVAudioPlayerNode() }
-            stems = (0 ..< 4).map { _ in AVAudioPlayerNode() }
-            engine.attach(desk)
-            engine.attach(limiter)
-            engine.connect(desk, to: limiter, format: format)
-            engine.connect(limiter, to: engine.mainMixerNode, format: format)
-            for node in spots + stems + [bed, programme, band, mouth] {
-                engine.attach(node)
-                engine.connect(node, to: desk, format: format)
-            }
-            buildSpace()
-            isPrepared = true
-            if LaunchPlan.current.isHushed { engine.mainMixerNode.outputVolume = 0 }
-            if LaunchPlan.current.isTaped { Self.tape(limiter) }
-            // Headphones pulled out or a call taken: the engine stops, and whatever was playing carries on from there.
-            _ = NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { [weak self] _ in
-                MainActor.assumeIsolated { self?.resume() }
-            }
+        if !isPrepared, !withoutException({ self.build() }) {
+            // Half a desk is worse than none. The next sound tries again with a new one.
+            tearDown()
+            return false
         }
-        if !engine.isRunning { try? engine.start() }
+        if !engine.isRunning { _ = withoutException { try? self.engine.start() } }
         return engine.isRunning
+    }
+
+    /// Plugs everything together. The system answers a wrong plug with an exception, for instance while a telephone call has
+    /// the loudspeaker, and an exception that nobody catches ends the game.
+    private func build() {
+        spots = (0 ..< 8).map { _ in AVAudioPlayerNode() }
+        stems = (0 ..< Self.stemCount).map { _ in AVAudioPlayerNode() }
+        engine.attach(desk)
+        engine.attach(limiter)
+        engine.connect(desk, to: limiter, format: format)
+        engine.connect(limiter, to: engine.mainMixerNode, format: format)
+        for node in spots + stems + [bed, programme, band, mouth] {
+            engine.attach(node)
+            engine.connect(node, to: desk, format: format)
+        }
+        buildSpace()
+        isPrepared = true
+        if LaunchPlan.current.isHushed { engine.mainMixerNode.outputVolume = 0 }
+        if LaunchPlan.current.isTaped { Self.tape(limiter) }
+        listenToTheSystem()
+    }
+
+    private static let stemCount = 4
+
+    /// Headphones pulled out or a call taken: the engine stops, and whatever was playing carries on from there.
+    private func listenToTheSystem() {
+        func on(_ name: Notification.Name, of object: AnyObject?, _ work: @escaping @MainActor @Sendable (SoundStage, Bool) -> Void) {
+            watchers.append(NotificationCenter.default.addObserver(forName: name, object: object, queue: .main) { [weak self] note in
+                #if os(macOS)
+                let isOver = true
+                #else
+                let kind = (note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt).flatMap(AVAudioSession.InterruptionType.init)
+                let isOver = kind != .began
+                #endif
+                MainActor.assumeIsolated { if let self { work(self, isOver) } }
+            })
+        }
+        on(.AVAudioEngineConfigurationChange, of: engine) { stage, _ in stage.resume() }
+        #if !os(macOS)
+        on(AVAudioSession.interruptionNotification, of: AVAudioSession.sharedInstance()) { stage, isOver in if isOver { stage.resume() } }
+        // The system has started its sound again from nothing, and every node of ours is dead.
+        on(AVAudioSession.mediaServicesWereResetNotification, of: nil) { stage, _ in
+            stage.tearDown()
+            stage.resume()
+        }
+        #endif
+    }
+
+    /// Throws the whole desk away. The next sound builds a new one.
+    private func tearDown() {
+        for watcher in watchers { NotificationCenter.default.removeObserver(watcher) }
+        watchers = []
+        engine = AVAudioEngine()
+        (bed, programme, band, mouth) = (AVAudioPlayerNode(), AVAudioPlayerNode(), AVAudioPlayerNode(), AVAudioPlayerNode())
+        (space, desk, limiter) = (AVAudioEnvironmentNode(), AVAudioMixerNode(), Self.newLimiter())
+        (spots, stems, noises, mouths) = ([], [], [], [])
+        isPrepared = false
+        isShowing = nil
+    }
+
+    // MARK: Away and back
+
+    /// Another app is in front. The sound card is theirs now, and so is the memory.
+    func rest() {
+        guard !isResting else { return }
+        // A tune that has come to its end does not play again.
+        let (bedPlace, looped, isBandOn) = (bedPlace, looped, isBandOn && isPrepared && band.isPlaying)
+        silence()
+        (self.bedPlace, self.looped, self.isBandOn) = (bedPlace, looped, isBandOn)
+        isResting = true
+        beds = [:]
+        if isPrepared { engine.stop() }
+        #if !os(macOS)
+        isShowing = nil
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        #endif
+    }
+
+    func wake() {
+        guard isResting else { return }
+        isResting = false
+        beginAgain()
+        if isBandOn { theme(isOn: true) }
+    }
+
+    /// Whatever goes round and round begins again.
+    private func beginAgain() {
+        if let bedPlace { ambience(set: bedPlace.set, isNight: bedPlace.isNight, gain: bedPlace.gain) }
+        if let looped {
+            loop(looped.audios)
+            for (i, gain) in looped.gains.enumerated() { setStem(i, gain: gain) }
+        }
     }
 
     private func buffer(_ audio: Audio) -> AVAudioPCMBuffer? {
@@ -107,7 +197,7 @@ final class SoundStage {
         node.stop()
         node.volume = gain
         node.scheduleBuffer(b)
-        node.play()
+        startPlayer(node)
     }
 
     func play(_ effect: SoundKit.Effect, gain: Float = 1) { play(kit.effect(effect), gain: gain) }
@@ -118,7 +208,7 @@ final class SoundStage {
         guard prepare(isShow: isWished || isShowing == true), let b = buffer(audio) else { return }
         mouth.stop()
         mouth.scheduleBuffer(b)
-        mouth.play()
+        startPlayer(mouth)
         if band.isPlaying { band.volume = Self.bandLevel * 0.3 }
     }
 
@@ -130,6 +220,7 @@ final class SoundStage {
 
     /// The game's own tune, once, behind the first screen. Turned off, it takes its time to leave.
     func theme(isOn: Bool) {
+        isBandOn = isOn
         bandTask?.cancel()
         bandTask = Task {
             if isOn {
@@ -159,12 +250,13 @@ final class SoundStage {
         band.stop()
         band.volume = Self.bandLevel
         band.scheduleBuffer(tune)
-        band.play()
+        startPlayer(band)
     }
 
     /// The sound of a place, looping quietly.
     func ambience(set: String?, isNight: Bool = false, gain: Float = 0.8) {
         bedTask?.cancel()
+        bedPlace = set.map { ($0, isNight, gain) }
         guard let set else {
             if isPrepared { bed.stop() }
             return
@@ -185,7 +277,7 @@ final class SoundStage {
         bedLevel = gain
         node.volume = gain
         node.scheduleBuffer(buffer, at: nil, options: .loops)
-        node.play()
+        startPlayer(node)
     }
 
     // MARK: Programmes: a finished soundtrack that also keeps the time
@@ -201,7 +293,7 @@ final class SoundStage {
         part.frameLength = part.frameCapacity
         for c in 0 ..< 2 { part.floatChannelData![c].update(from: whole.floatChannelData![c] + Int(from), count: Int(part.frameLength)) }
         programme.scheduleBuffer(part)
-        programme.play()
+        startPlayer(programme)
     }
 
     /// Seconds into the programme as the player hears it, by the sound card's clock. Nil when nothing plays.
@@ -226,28 +318,38 @@ final class SoundStage {
     }
 
     private func resume() {
-        guard let audio = playing else { return }
-        start(audio, from: lastHeard)
+        guard !isResting else { return }
+        if let audio = playing { start(audio, from: lastHeard) }
+        beginAgain()
     }
 
     // MARK: Live mixing: four looping stems with faders
 
     func loop(_ audios: [Audio]) {
+        looped = (audios, audios.map { _ in 1 })
         guard prepare(isShow: true) else { return }
-        stopStems()
+        stems.forEach { $0.stop() }
         for (node, audio) in zip(stems, audios) {
             guard let b = buffer(audio) else { continue }
             node.scheduleBuffer(b, at: nil, options: .loops)
         }
-        for (node, _) in zip(stems, audios) { node.play() }
+        for (node, _) in zip(stems, audios) { startPlayer(node) }
     }
 
-    func setStem(_ index: Int, gain: Float) { if stems.indices.contains(index) { stems[index].volume = gain } }
-    func stopStems() { if isPrepared { stems.forEach { $0.stop() } } }
+    func setStem(_ index: Int, gain: Float) {
+        if stems.indices.contains(index) { stems[index].volume = gain }
+        if looped?.gains.indices.contains(index) == true { looped?.gains[index] = gain }
+    }
+
+    func stopStems() {
+        looped = nil
+        if isPrepared { stems.forEach { $0.stop() } }
+    }
 
     func silence() {
         bedTask?.cancel()
         bandTask?.cancel()
+        (bedPlace, looped, isBandOn) = (nil, nil, false)
         playing = nil
         guard isPrepared else { return }
         ([bed, programme, band, mouth] + stems + spots + noises + mouths.map(\.node)).forEach { $0.stop() }
@@ -330,7 +432,7 @@ final class SoundStage {
         let ears = space.listenerPosition, away = simd_distance(place, SIMD3(ears.x, ears.y, ears.z))
         node.obstruction = -min(14, max(0, (away - 4) * 1.4))
         node.scheduleBuffer(b)
-        node.play()
+        startPlayer(node)
     }
 
     /// Somebody on the set says something. Nobody talks over themselves.
@@ -344,7 +446,7 @@ final class SoundStage {
         node.stop()
         node.position = AVAudio3DPoint(x: place.x, y: place.y, z: place.z)
         node.scheduleBuffer(b)
-        node.play()
+        startPlayer(node)
     }
 
     /// The voice goes along with whoever speaks while they walk.

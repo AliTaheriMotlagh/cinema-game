@@ -62,6 +62,7 @@ final class FilmPlayer {
         let isShowing = isPlaying
         openScene = -1
         isPlaying = true
+        game.player = self
         // The set first, then the sound: a scene that takes a moment to come must not lose its first lines.
         show()
         head.start(soundtrack, from: time, isShowing: isShowing)
@@ -172,6 +173,7 @@ extension Game {
         guard let index = film.scenes.firstIndex(where: { $0.scene == scene }) else { throw CocoaError(.fileNoSuchFile) }
         film.scenes[index].reading = reading
         film.scenes[index].performance = try await company.rehearse(film.scenes[index])
+        await whenPresent()
         try company.call(film.scenes[index]).light(&film.scenes[index], meter: stage.meter)
         film.scenes[index].isLitByPlayer = true
         return (film, index)

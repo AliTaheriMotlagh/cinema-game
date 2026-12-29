@@ -22,6 +22,7 @@ final class CrewRoom {
             done += 1
             // Let the words reach the screen before the heavy part starts.
             try? await Task.sleep(for: .milliseconds(20))
+            await game.whenPresent()
         }
         for i in list {
             let names = film.scenes[i].state.actors.map { CastMember.named($0.cast).firstName }.joined(separator: say(" and "))

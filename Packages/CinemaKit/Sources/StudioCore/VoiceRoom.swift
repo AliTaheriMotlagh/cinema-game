@@ -3,7 +3,7 @@ import SoundLab
 import Wording
 
 /// The games of the dubbing room: two for the ears, and three for the player's own voice.
-public enum VoiceGame: String, CaseIterable, Identifiable, Sendable {
+public enum VoiceGame: String, Codable, CaseIterable, Identifiable, Sendable {
     case ear, word, lean, play, dub
 
     public var id: String { "voice.\(rawValue)" }

@@ -72,7 +72,7 @@ struct DesignJob: View {
         } bottom: {
             HStack { ToolRow(tools: [.paint, .wardrobe, .dressing], selection: $tool); AngleRow(angle: $angle) }
         }
-        .onAppear { open() }
+        .onAppear { open(); bench.collect = { collect(bench.scene) } }
         .onChange(of: bench.scene) { old, _ in collect(old); open() }
         .animation(.easeOut(duration: 0.2), value: tool)
     }
@@ -143,7 +143,7 @@ struct DirectionJob: View {
         .overlay { if isRehearsing { Working(text: "They run their lines") } }
         .disabled(isRehearsing)
         .animation(.easeOut(duration: 0.2), value: beat)
-        .onAppear { open() }
+        .onAppear { open(); bench.collect = { if player == nil, !isRehearsing { collect(bench.scene) } } }
         .onChange(of: bench.scene) { old, _ in beat = nil; stopWatching(); collect(old); open() }
         .onDisappear { job?.cancel(); player?.stop() }
     }
@@ -215,6 +215,7 @@ struct DirectionJob: View {
             defer { isRehearsing = false }
             do {
                 if bench.work.performance == nil { bench.work.performance = try await game.company.rehearse(bench.work) }
+                await game.whenPresent()
                 var film = bench.film
                 if film.scenes[bench.scene].needsLight { try game.company.call(film.scenes[bench.scene]).light(&film.scenes[bench.scene], meter: stage.meter) }
                 let watch = FilmPlayer(game: game, film: film, only: bench.scene), angle = angle, manifest = stage.manifest
@@ -287,7 +288,7 @@ struct LightingJob: View {
         } shutter: {
             EmptyView()
         }
-        .onAppear { open() }
+        .onAppear { open(); bench.collect = { collect(bench.scene) } }
         .onChange(of: bench.scene) { old, _ in collect(old); open() }
         .animation(.easeOut(duration: 0.2), value: tool)
     }
@@ -358,7 +359,7 @@ struct ColourJob: View {
         } bottom: {
             Fader(title: "Moment", value: $time, range: bench.work.range, label: { say("\($0, digits: 1) s") }).frame(maxWidth: px(620))
         }
-        .onAppear { open() }
+        .onAppear { open(); bench.collect = { collect() } }
         .onChange(of: bench.scene) { collect(); open() }
     }
 

@@ -51,6 +51,13 @@ public final class SoundKit: @unchecked Sendable {
         return players
     }
 
+    /// Lets go of every recording. Whoever asks for one again reads it again.
+    public func rest() {
+        lock.lock()
+        defer { lock.unlock() }
+        (sounds, players, hasLooked) = ([:], nil, false)
+    }
+
     public func effect(_ effect: Effect) -> Audio {
         recorded("effects/\(effect.rawValue).flac") ?? Foley.made(effect)
     }

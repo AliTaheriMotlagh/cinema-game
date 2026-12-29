@@ -7,6 +7,8 @@ public enum StageError: Error, CustomStringConvertible {
     case missingAsset(String)
     case damagedAsset(String)
     case allocationFailed(String)
+    /// Somebody wanted a picture while the game lay behind another one.
+    case resting
 
     public var description: String {
         switch self {
@@ -15,6 +17,7 @@ public enum StageError: Error, CustomStringConvertible {
         case let .missingAsset(name): "Asset not found: \(name)"
         case let .damagedAsset(name): "Asset cannot be read: \(name)"
         case let .allocationFailed(name): "Out of graphics memory for \(name)"
+        case .resting: "Nothing is drawn while the game is away"
         }
     }
 }

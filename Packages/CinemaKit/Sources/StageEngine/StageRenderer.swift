@@ -81,6 +81,8 @@ public final class StageRenderer {
     let arena: FrameArena
     let gear: GearRoom
     private let gate = DispatchSemaphore(value: FrameArena.framesInFlight)
+    /// The game lies behind another one. A phone takes the graphics away from it, so nothing is drawn until somebody is back.
+    public private(set) var isResting = false
     private let results = Mailbox<Results>()
 
     // Fixed resources.
@@ -95,7 +97,10 @@ public final class StageRenderer {
     let sky: MTLTexture
 
     // Shadows, bounce light and reflections.
-    private var shadowCache, shadowLive: MTLTexture
+    /// Nil while nobody plays. See `rest`.
+    private var shadows: (cache: MTLTexture, live: MTLTexture)?
+    /// A film that is printed as finely as possible keeps the shadows it was lit with.
+    private let shadowSize: Int
     private var shadowKeys: [Int: ShadowKey] = [:]
     private var shadowsWithMovers = Set<Int>()
     var probes: [MTLTexture] = []
@@ -267,10 +272,8 @@ public final class StageRenderer {
         depthWrite = try depthState(.greaterEqual, write: true)
         depthRead = try depthState(.greater, write: false)
         shadowDepth = try depthState(.lessEqual, write: true)
+        shadowSize = self.quality.shadowSize
 
-        let size = self.quality.shadowSize
-        shadowCache = try texture("shadow cache", .type2DArray, .depth32Float, size, size, slices: Int(STAGE_MAX_SHADOWS), usage: [.renderTarget, .shaderRead])
-        shadowLive = try texture("shadows", .type2DArray, .depth32Float, size, size, slices: Int(STAGE_MAX_SHADOWS), usage: [.renderTarget, .shaderRead])
         captured = try texture("reflection capture", .typeCube, .rgba16Float, 128, 128, mips: 8, usage: [.renderTarget, .shaderRead])
         captureDepth = try texture("capture depth", .type2D, .depth32Float, 128, 128, usage: .renderTarget)
         let filtered = try texture("reflections", .typeCube, .rgba16Float, 128, 128, mips: Int(STAGE_REFLECTION_MIPS), usage: [.shaderRead, .shaderWrite, .pixelFormatView])
@@ -366,7 +369,40 @@ public final class StageRenderer {
         collect()
     }
 
+    /// Lets go of everything that can be made again, and draws nothing until `wake`. A phone closes the games that hold the most
+    /// memory first when it needs some for whatever its owner does next, and without this the game held most of a gigabyte.
+    public func rest() {
+        guard !isResting else { return }
+        waitUntilIdle()
+        isResting = true
+        (shadows, scopeTarget, scope) = (nil, nil, nil)
+        (set, setDrawables, struckDrawables, setKey, setStamp) = (nil, [], [:], 0, 0)
+        (probes, surfelRadiance, bodies) = ([], nil, [:])
+        startOver()
+        content.rest()
+    }
+
+    public func wake() { isResting = false }
+
+    /// The maps that the shadows of the lamps are drawn into.
+    private func shadowMaps() throws -> (cache: MTLTexture, live: MTLTexture) {
+        if let shadows { return shadows }
+        func map(_ label: String) throws -> MTLTexture {
+            let d = MTLTextureDescriptor()
+            (d.textureType, d.pixelFormat, d.width, d.height, d.arrayLength) = (.type2DArray, .depth32Float, shadowSize, shadowSize, Int(STAGE_MAX_SHADOWS))
+            d.usage = [.renderTarget, .shaderRead]
+            d.storageMode = .private
+            guard let texture = device.makeTexture(descriptor: d) else { throw StageError.allocationFailed(label) }
+            texture.label = label
+            return texture
+        }
+        let made = try (map("shadow cache"), map("shadows"))
+        shadows = made
+        return made
+    }
+
     private func begin(label: String) throws -> MTLCommandBuffer? {
+        guard !isResting else { throw StageError.resting }
         let start = CACurrentMediaTime()
         gate.wait()
         waited = CACurrentMediaTime() - start
@@ -1070,6 +1106,7 @@ public final class StageRenderer {
     }
 
     private func encodeShadows(_ p: Prepared, commands: MTLCommandBuffer) throws {
+        let shadows = try shadowMaps()
         for (index, light) in p.plan.lights.enumerated() where light.shadow.x >= 0 {
             let slice = Int(light.shadow.x), id = p.plan.ids[index]
             let frustum = Frustum(light.shadowMatrix, isBounded: true)
@@ -1079,23 +1116,23 @@ public final class StageRenderer {
             if isStale {
                 shadowKeys[slice] = key
                 let still = p.solid.filter { $0.castsShadow && frustum.sees($0.low, $0.high) }
-                try encodeShadow(still, matrix: light.shadowMatrix, into: shadowCache, slice: slice, load: .clear, commands: commands)
+                try encodeShadow(still, matrix: light.shadowMatrix, into: shadows.cache, slice: slice, load: .clear, commands: commands)
             }
             if !isStale, movers.isEmpty, !shadowsWithMovers.contains(slice) { continue }
             // With a whole crew about, every lamp gets new shadows in every second picture. Nobody sees the difference.
             if !isStale, p.frame.isAtWork, !p.frame.isCut, (slice + frameIndex) % 2 == 1 { continue }
             if let blit = commands.makeBlitCommandEncoder() {
                 blit.label = "shadow copy"
-                let size = MTLSize(width: shadowCache.width, height: shadowCache.height, depth: 1)
-                blit.copy(from: shadowCache, sourceSlice: slice, sourceLevel: 0, sourceOrigin: MTLOrigin(), sourceSize: size,
-                          to: shadowLive, destinationSlice: slice, destinationLevel: 0, destinationOrigin: MTLOrigin())
+                let size = MTLSize(width: shadows.cache.width, height: shadows.cache.height, depth: 1)
+                blit.copy(from: shadows.cache, sourceSlice: slice, sourceLevel: 0, sourceOrigin: MTLOrigin(), sourceSize: size,
+                          to: shadows.live, destinationSlice: slice, destinationLevel: 0, destinationOrigin: MTLOrigin())
                 blit.endEncoding()
             }
             if movers.isEmpty {
                 shadowsWithMovers.remove(slice)
             } else {
                 shadowsWithMovers.insert(slice)
-                try encodeShadow(movers, matrix: light.shadowMatrix, into: shadowLive, slice: slice, load: .load, commands: commands)
+                try encodeShadow(movers, matrix: light.shadowMatrix, into: shadows.live, slice: slice, load: .load, commands: commands)
             }
         }
     }
@@ -1136,7 +1173,7 @@ public final class StageRenderer {
         encoder.setBuffer(p.uniformSlice.buffer, offset: p.uniformSlice.offset, index: 3)
         encoder.setBuffer(p.lights.buffer, offset: p.lights.offset, index: 4)
         encoder.setTexture(table2, index: 4)
-        encoder.setTexture(shadowLive, index: 5)
+        encoder.setTexture(shadows?.live, index: 5)
         for i in 0 ..< 3 { encoder.setTexture(probes.isEmpty ? emptyVolume : probes[i], index: 6 + i) }
     }
 
@@ -1335,7 +1372,7 @@ public final class StageRenderer {
         encoder.setFragmentBuffer(p.lights.buffer, offset: p.lights.offset, index: 4)
         encoder.setFragmentTexture(table1, index: 3)
         encoder.setFragmentTexture(table2, index: 4)
-        encoder.setFragmentTexture(shadowLive, index: 5)
+        encoder.setFragmentTexture(shadows?.live, index: 5)
         for i in 0 ..< 3 { encoder.setFragmentTexture(probes.isEmpty ? emptyVolume : probes[i], index: 6 + i) }
         encoder.setFragmentTexture(hasCapture ? filtered : emptyCube, index: 9)
         encoder.setFragmentTexture(mirror ?? emptyColor, index: 10)
@@ -1448,7 +1485,7 @@ public final class StageRenderer {
                 encoder.setFragmentBuffer(p.uniformSlice.buffer, offset: p.uniformSlice.offset, index: 3)
                 encoder.setFragmentBuffer(p.lights.buffer, offset: p.lights.offset, index: 4)
                 encoder.setFragmentTexture(t.depth, index: 1)
-                encoder.setFragmentTexture(shadowLive, index: 5)
+                encoder.setFragmentTexture(shadows?.live, index: 5)
                 for i in 0 ..< 3 { encoder.setFragmentTexture(probes.isEmpty ? emptyVolume : probes[i], index: 6 + i) }
             }
         }

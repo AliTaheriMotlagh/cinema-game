@@ -61,37 +61,13 @@ final class Exporter {
         }
     }
 
+    /// Every shot comes out of the lab as a piece of film of its own, and at the end they are joined. What is finished lies on
+    /// the disk: whoever goes to another app loses the piece in hand, which is made again, and not the film.
     private func render(_ film: FilmProject, game: Game, soundtrack: Audio, height: Int, samples: Int, to url: URL) async throws {
         try? FileManager.default.removeItem(at: url)
-        let aspect = film.scenes.first?.shots.first?.take.base.aspect.rawValue ?? 2.39
-        let width = Int((Double(height) * 16 / 9 / 2).rounded()) * 2, picture = Int((Double(width) / aspect / 2).rounded()) * 2
-        let writer = try AVAssetWriter(outputURL: url, fileType: .mov)
-        let colour = [AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2, AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2, AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2]
-        let picture709: [String: Any] = [
-            AVVideoCodecKey: Self.codec, AVVideoWidthKey: width, AVVideoHeightKey: height, AVVideoColorPropertiesKey: colour,
-            AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: (height >= 1080 ? 18_000_000 : 9_000_000) * (Self.codec == .hevc ? 1 : 3) / 2],
-        ]
-        let video = AVAssetWriterInput(mediaType: .video, outputSettings: picture709)
-        video.expectsMediaDataInRealTime = false
-        let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: video, sourcePixelBufferAttributes: [
-            kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA, kCVPixelBufferWidthKey as String: width, kCVPixelBufferHeightKey as String: height,
-            kCVPixelBufferMetalCompatibilityKey as String: true, kCVPixelBufferIOSurfacePropertiesKey as String: [:] as [String: Any],
-        ] as [String: Any])
-        let sound = AVAssetWriterInput(mediaType: .audio, outputSettings: [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: Audio.rate, AVNumberOfChannelsKey: 2, AVEncoderBitRateKey: 192_000] as [String: Any])
-        sound.expectsMediaDataInRealTime = false
-        writer.add(video)
-        writer.add(sound)
-        guard writer.startWriting() else { throw writer.error ?? CocoaError(.fileWriteUnknown) }
-        writer.startSession(atSourceTime: .zero)
-
-        var cache: CVMetalTextureCache?
-        CVMetalTextureCacheCreate(nil, nil, game.renderer.device, nil, &cache)
-        guard let cache, let pool = adaptor.pixelBufferPool else { throw CocoaError(.fileWriteUnknown) }
-        // The picture is drawn at its own shape, then laid into the 16:9 file with black above and below.
-        let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: width, height: picture, mipmapped: false)
-        descriptor.usage = [.renderTarget, .shaderRead]
-        descriptor.storageMode = .private
-        guard let target = game.renderer.device.makeTexture(descriptor: descriptor) else { throw CocoaError(.fileWriteUnknown) }
+        let shelf = URL.temporaryDirectory.appending(path: "Lab-\(UUID().uuidString)", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: shelf, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: shelf) }
 
         let oldQuality = game.renderer.quality, oldAdapts = game.renderer.adaptsResolution
         game.renderer.adaptsResolution = false
@@ -103,85 +79,80 @@ final class Exporter {
             game.stage.cut()
         }
 
-        let calls = try film.scenes.map { try game.company.call($0) }
-        let titles = TitleCards(film: film, credits: film.credits(player: game.playerName, earned: game.progress.earned), width: width, height: height)
-        let frames = Int((film.length * 24).rounded(.up))
-        let feed = SoundFeed(input: sound, audio: soundtrack)
-        var isCut = true, lastShot = ""
-
-        for n in 0 ..< frames {
-            try Task.checkCancellation()
-            // Sound and picture are fed side by side; the writer wants them interleaved, and holds one back for the other.
-            feed.give(upTo: Double(n) / 24 + 1)
-            while !video.isReadyForMoreMediaData {
-                guard writer.status == .writing else { throw writer.error ?? CocoaError(.fileWriteUnknown) }
-                feed.give()
-                try await Task.sleep(for: .milliseconds(4))
-                try Task.checkCancellation()
-            }
-            var pixels: CVPixelBuffer?
-            CVPixelBufferPoolCreatePixelBuffer(nil, pool, &pixels)
-            guard let pixels else { throw CocoaError(.fileWriteUnknown) }
-            let time = Double(n) / 24
-            switch film.moment(at: time) {
-            case let .scene(index, at, shotID, _):
-                let work = film.scenes[index]
-                guard let shot = work.shot(shotID), let play = work.performance else { break }
-                isCut = shotID != lastShot
-                lastShot = shotID
-                let first = shot.take.camera(at: at), open = first.exposure.exposureTime
-                let moments = (0 ..< samples).map { i -> StageFrame in
-                    let t = at + open * (Double(i) + 0.5) / Double(samples)
-                    var state = work.state
-                    state.camera = shot.take.camera(at: t)
-                    var frame = StageFrame(state: state, poses: calls[index].poses(work.state, play, at: t), time: t)
-                    frame.grade = film.grade
-                    frame.hidesGear = true
-                    frame.isCut = isCut && i == 0
-                    return frame
-                }
-                if isCut {
-                    // Let bounce light and reflections settle before the first frame of a shot.
-                    for i in 0 ..< 4 {
-                        var warm = moments[0]
-                        warm.isCut = i == 0
-                        try game.renderer.draw(warm, to: target)
-                        game.renderer.waitUntilIdle()
-                    }
-                }
-                try game.renderer.master(moments, to: target)
-                try Self.copy(target, into: pixels, cache: cache, device: game.renderer)
-                if film.showsSubtitles { titles.subtitle(film.subtitle(at: time), into: pixels) }
-            case let moment:
-                lastShot = ""
-                titles.draw(moment, into: pixels)
-            }
-            if !adaptor.append(pixels, withPresentationTime: CMTime(value: CMTimeValue(n), timescale: 24)) { throw writer.error ?? CocoaError(.fileWriteUnknown) }
-            if n.isMultiple(of: 6) {
-                state = .working(Double(n) / Double(frames))
-                await Task.yield()
+        let lab = try Lab(film: film, game: game, height: height, samples: samples, codec: Self.codec)
+        let pieces = Self.pieces(of: film), all = Double(max(pieces.last?.upperBound ?? 1, 1))
+        for (i, piece) in pieces.enumerated() {
+            try await untilDone(game) {
+                try await lab.develop(piece, to: shelf.appending(path: "\(i).mov")) { n in state = .working(Double(n) / all) }
             }
         }
-        video.markAsFinished()
-        while !feed.isDone {
-            try Task.checkCancellation()
-            guard writer.status == .writing else { throw writer.error ?? CocoaError(.fileWriteUnknown) }
-            feed.give()
-            try await Task.sleep(for: .milliseconds(4))
+        let sound = shelf.appending(path: "sound.m4a")
+        try await untilDone(game) { try await SoundFeed.write(soundtrack, to: sound) }
+        try await untilDone(game) {
+            try? FileManager.default.removeItem(at: url)
+            try await Self.join(pieces.enumerated().map { (shelf.appending(path: "\($0).mov"), $1.count) }, sound: sound, to: url)
         }
-        await writer.finishWriting()
-        if writer.status != .completed { throw writer.error ?? CocoaError(.fileWriteUnknown) }
     }
 
-    private static func copy(_ source: MTLTexture, into pixels: CVPixelBuffer, cache: CVMetalTextureCache, device renderer: StageRenderer) throws {
-        let width = CVPixelBufferGetWidth(pixels), height = CVPixelBufferGetHeight(pixels)
-        CVPixelBufferLockBaseAddress(pixels, [])
-        if let base = CVPixelBufferGetBaseAddress(pixels) { memset(base, 0, CVPixelBufferGetBytesPerRow(pixels) * height) }
-        CVPixelBufferUnlockBaseAddress(pixels, [])
-        var wrapped: CVMetalTexture?
-        CVMetalTextureCacheCreateTextureFromImage(nil, cache, pixels, nil, .bgra8Unorm, width, height, 0, &wrapped)
-        guard let wrapped, let texture = CVMetalTextureGetTexture(wrapped) else { throw CocoaError(.fileWriteUnknown) }
-        try renderer.lay(source, into: texture, at: MTLOrigin(x: 0, y: (height - source.height) / 2, z: 0))
+    /// Does a piece of work again for as long as the player was away while it went on.
+    private func untilDone(_ game: Game, _ work: () async throws -> Void) async throws {
+        while true {
+            await game.whenPresent()
+            try Task.checkCancellation()
+            let absences = game.absences
+            do {
+                try await work()
+                return
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch {
+                guard game.absences != absences else { throw error }
+                LaunchPlan.log("the lab begins a piece again")
+            }
+        }
+    }
+
+    /// The frames of a film, shot by shot.
+    private static func pieces(of film: FilmProject) -> [Range<Int>] {
+        func name(_ n: Int) -> String {
+            switch film.moment(at: Double(n) / 24) {
+            case .title: "title"
+            case let .scene(index, _, shot, _): "\(index) \(shot)"
+            case .black: "black"
+            case .credits, .end: "credits"
+            }
+        }
+        let frames = Int((film.length * 24).rounded(.up))
+        var out: [Range<Int>] = [], start = 0, last = name(0)
+        for n in 1 ..< max(frames, 1) {
+            let now = name(n)
+            if now != last { out.append(start ..< n); (start, last) = (n, now) }
+        }
+        out.append(start ..< max(frames, 1))
+        return out
+    }
+
+    /// Lays the pieces end to end with the sound beside them. Nothing is pressed a second time, so nothing gets worse.
+    private nonisolated static func join(_ pieces: [(url: URL, frames: Int)], sound: URL, to url: URL) async throws {
+        let film = AVMutableComposition()
+        guard let pictures = film.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid), let words = film.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) else { throw CocoaError(.fileWriteUnknown) }
+        var place = CMTime.zero
+        for piece in pieces {
+            let asset = AVURLAsset(url: piece.url), length = CMTime(value: CMTimeValue(piece.frames), timescale: 24)
+            guard let track = try await asset.loadTracks(withMediaType: .video).first else { throw CocoaError(.fileReadCorruptFile) }
+            try pictures.insertTimeRange(CMTimeRange(start: .zero, duration: length), of: track, at: place)
+            place = CMTimeAdd(place, length)
+        }
+        let tape = AVURLAsset(url: sound)
+        guard let track = try await tape.loadTracks(withMediaType: .audio).first else { throw CocoaError(.fileReadCorruptFile) }
+        let heard = try await track.load(.timeRange)
+        try words.insertTimeRange(CMTimeRange(start: heard.start, duration: CMTimeMinimum(heard.duration, place)), of: track, at: .zero)
+        guard let press = AVAssetExportSession(asset: film, presetName: AVAssetExportPresetPassthrough) else { throw CocoaError(.fileWriteUnknown) }
+        press.outputURL = url
+        press.outputFileType = .mov
+        await press.export()
+        guard press.status == .completed else { throw press.error ?? CocoaError(.fileWriteUnknown) }
+        LaunchPlan.log(String(format: "exported %d pieces, %.2f s of pictures, %.2f s of sound", pieces.count, place.seconds, heard.duration.seconds))
     }
 
     /// A television has no photo library to save to.
@@ -209,8 +180,124 @@ final class Exporter {
     }
 }
 
-/// Hands the soundtrack to the file a second at a time, and says at once when there is no more. The picture would
-/// otherwise wait for sound that never comes.
+/// Draws frames of a film and writes them into a file.
+private final class Lab {
+    private let film: FilmProject
+    private let game: Game
+    private let samples: Int
+    private let width: Int
+    private let height: Int
+    private let settings: [String: Any]
+    private let target: MTLTexture
+    private let cache: CVMetalTextureCache
+    private let calls: [CrewCall]
+    private let titles: TitleCards
+
+    init(film: FilmProject, game: Game, height: Int, samples: Int, codec: AVVideoCodecType) throws {
+        (self.film, self.game, self.height, self.samples) = (film, game, height, samples)
+        let aspect = film.scenes.first?.shots.first?.take.base.aspect.rawValue ?? 2.39
+        width = Int((Double(height) * 16 / 9 / 2).rounded()) * 2
+        let colour = [AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2, AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2, AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2]
+        let rate = (height >= 1080 ? 18_000_000 : 9_000_000) * (codec == .hevc ? 1 : 3) / 2
+        settings = [
+            AVVideoCodecKey: codec, AVVideoWidthKey: width, AVVideoHeightKey: height, AVVideoColorPropertiesKey: colour,
+            // Every frame in its own order: pieces that end in the middle of a group could not be joined without a gap.
+            AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: rate, AVVideoAllowFrameReorderingKey: false] as [String: Any],
+        ]
+        // The picture is drawn at its own shape, then laid into the 16:9 file with black above and below.
+        let picture = Int((Double(width) / aspect / 2).rounded()) * 2, device = game.renderer.device
+        let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: width, height: picture, mipmapped: false)
+        descriptor.usage = [.renderTarget, .shaderRead]
+        descriptor.storageMode = .private
+        var made: CVMetalTextureCache?
+        CVMetalTextureCacheCreate(nil, nil, device, nil, &made)
+        guard let made, let texture = device.makeTexture(descriptor: descriptor) else { throw CocoaError(.fileWriteUnknown) }
+        (cache, target) = (made, texture)
+        calls = try film.scenes.map { try game.company.call($0) }
+        titles = TitleCards(film: film, credits: film.credits(player: game.playerName, earned: game.progress.earned), width: width, height: height)
+    }
+
+    /// Writes some frames of the film into a file of their own, which begins at zero.
+    func develop(_ frames: Range<Int>, to url: URL, tell: (Int) -> Void) async throws {
+        try? FileManager.default.removeItem(at: url)
+        let writer = try AVAssetWriter(outputURL: url, fileType: .mov)
+        let video = AVAssetWriterInput(mediaType: .video, outputSettings: settings)
+        video.expectsMediaDataInRealTime = false
+        let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: video, sourcePixelBufferAttributes: [
+            kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA, kCVPixelBufferWidthKey as String: width, kCVPixelBufferHeightKey as String: height,
+            kCVPixelBufferMetalCompatibilityKey as String: true, kCVPixelBufferIOSurfacePropertiesKey as String: [:] as [String: Any],
+        ] as [String: Any])
+        writer.add(video)
+        guard writer.startWriting() else { throw writer.error ?? CocoaError(.fileWriteUnknown) }
+        writer.startSession(atSourceTime: .zero)
+        guard let pool = adaptor.pixelBufferPool else { throw CocoaError(.fileWriteUnknown) }
+        let absences = game.absences
+        for n in frames {
+            try Task.checkCancellation()
+            while !video.isReadyForMoreMediaData {
+                guard writer.status == .writing else { throw writer.error ?? CocoaError(.fileWriteUnknown) }
+                try await Task.sleep(for: .milliseconds(4))
+            }
+            // The system has taken the graphics and the encoder away in the meantime.
+            guard game.absences == absences else { throw CocoaError(.userCancelled) }
+            var pixels: CVPixelBuffer?
+            CVPixelBufferPoolCreatePixelBuffer(nil, pool, &pixels)
+            guard let pixels else { throw CocoaError(.fileWriteUnknown) }
+            try draw(film.moment(at: Double(n) / 24), at: Double(n) / 24, isFirst: n == frames.lowerBound, into: pixels)
+            let time = CMTime(value: CMTimeValue(n - frames.lowerBound), timescale: 24)
+            if !adaptor.append(pixels, withPresentationTime: time) { throw writer.error ?? CocoaError(.fileWriteUnknown) }
+            if n.isMultiple(of: 6) {
+                tell(n)
+                await Task.yield()
+            }
+        }
+        video.markAsFinished()
+        writer.endSession(atSourceTime: CMTime(value: CMTimeValue(frames.count), timescale: 24))
+        await writer.finishWriting()
+        if writer.status != .completed { throw writer.error ?? CocoaError(.fileWriteUnknown) }
+    }
+
+    private func draw(_ moment: FilmProject.Moment, at time: Double, isFirst: Bool, into pixels: CVPixelBuffer) throws {
+        guard case let .scene(index, at, shotID, _) = moment else { titles.draw(moment, into: pixels); return }
+        let work = film.scenes[index], renderer = game.renderer
+        guard let shot = work.shot(shotID), let play = work.performance else { return }
+        let first = shot.take.camera(at: at), open = first.exposure.exposureTime
+        let moments = (0 ..< samples).map { i -> StageFrame in
+            let t = at + open * (Double(i) + 0.5) / Double(samples)
+            var state = work.state
+            state.camera = shot.take.camera(at: t)
+            var frame = StageFrame(state: state, poses: calls[index].poses(work.state, play, at: t), time: t)
+            frame.grade = film.grade
+            frame.hidesGear = true
+            frame.isCut = isFirst && i == 0
+            return frame
+        }
+        if isFirst {
+            // Let bounce light and reflections settle before the first frame of a shot.
+            for i in 0 ..< 4 {
+                var warm = moments[0]
+                warm.isCut = i == 0
+                try renderer.draw(warm, to: target)
+                renderer.waitUntilIdle()
+            }
+        }
+        try renderer.master(moments, to: target)
+        try lay(into: pixels)
+        if film.showsSubtitles { titles.subtitle(film.subtitle(at: time), into: pixels) }
+    }
+
+    private func lay(into pixels: CVPixelBuffer) throws {
+        CVPixelBufferLockBaseAddress(pixels, [])
+        if let base = CVPixelBufferGetBaseAddress(pixels) { memset(base, 0, CVPixelBufferGetBytesPerRow(pixels) * height) }
+        CVPixelBufferUnlockBaseAddress(pixels, [])
+        var wrapped: CVMetalTexture?
+        CVMetalTextureCacheCreateTextureFromImage(nil, cache, pixels, nil, .bgra8Unorm, width, height, 0, &wrapped)
+        guard let wrapped, let texture = CVMetalTextureGetTexture(wrapped) else { throw CocoaError(.fileWriteUnknown) }
+        try game.renderer.lay(target, into: texture, at: MTLOrigin(x: 0, y: (height - target.height) / 2, z: 0))
+    }
+}
+
+/// Hands the soundtrack to a file a second at a time.
 private final class SoundFeed {
     private let input: AVAssetWriterInput
     private let audio: Audio
@@ -222,9 +309,28 @@ private final class SoundFeed {
         self.audio = audio
     }
 
-    /// Gives as much as the file takes, up to a moment of the film.
-    func give(upTo end: Double = .infinity) {
-        while !isDone, Double(place) / Audio.rate < end, input.isReadyForMoreMediaData {
+    static func write(_ audio: Audio, to url: URL) async throws {
+        try? FileManager.default.removeItem(at: url)
+        let writer = try AVAssetWriter(outputURL: url, fileType: .m4a)
+        let input = AVAssetWriterInput(mediaType: .audio, outputSettings: [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: Audio.rate, AVNumberOfChannelsKey: 2, AVEncoderBitRateKey: 192_000] as [String: Any])
+        input.expectsMediaDataInRealTime = false
+        writer.add(input)
+        guard writer.startWriting() else { throw writer.error ?? CocoaError(.fileWriteUnknown) }
+        writer.startSession(atSourceTime: .zero)
+        let feed = SoundFeed(input: input, audio: audio)
+        while !feed.isDone {
+            try Task.checkCancellation()
+            guard writer.status == .writing else { throw writer.error ?? CocoaError(.fileWriteUnknown) }
+            feed.give()
+            try await Task.sleep(for: .milliseconds(4))
+        }
+        await writer.finishWriting()
+        if writer.status != .completed { throw writer.error ?? CocoaError(.fileWriteUnknown) }
+    }
+
+    /// Gives as much as the file takes.
+    private func give() {
+        while !isDone, input.isReadyForMoreMediaData {
             let count = min(48000, audio.count - place)
             if count > 0, let buffer = Self.sampleBuffer(audio, from: place, count: count) { input.append(buffer) }
             place += count

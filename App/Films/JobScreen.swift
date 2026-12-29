@@ -32,6 +32,15 @@ struct JobScreen: View {
             }
         }
         .task { await prepare() }
+        .keepsWork {
+            guard isReady else { return }
+            bench.collect?()
+            game.sceneAtHand = bench.scene
+            guard bench.hasChanged else { return }
+            var film = bench.film
+            film.finish(job)
+            game.store(film)
+        }
         .onDisappear { game.sound.silence(); game.stage.pilot = nil; game.stage.clock = nil }
     }
 
@@ -92,6 +101,8 @@ final class Bench {
     var film: FilmProject
     var scene = 0
     @ObservationIgnored private var before: FilmProject
+    /// Brings in what a job keeps on the set while somebody works there.
+    @ObservationIgnored var collect: (() -> Void)?
 
     init(film: FilmProject) {
         self.film = film

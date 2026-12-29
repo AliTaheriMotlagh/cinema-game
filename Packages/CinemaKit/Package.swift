@@ -8,6 +8,7 @@ import PackageDescription
 ///     StageModel    what is on the set: camera, lights, actors, performances: pure data
 ///     StageEngine   Metal renderer that photographs a StageModel scene
 ///     SoundLab      synthesis, mixing, loudness and speech timing
+///     SystemCalls   what Swift cannot do itself: catch the exceptions of the sound system, and count the memory
 ///     StudioCore    the game: roles, lessons, scoring, film projects
 ///     StageBench    photographs lessons and scenes on a Mac, for tests and look development
 ///     stageshot     command-line tool that renders stills on a Mac, for look development and tests
@@ -20,6 +21,7 @@ let package = Package(
         .library(name: "StageModel", targets: ["StageModel"]),
         .library(name: "StageEngine", targets: ["StageEngine"]),
         .library(name: "SoundLab", targets: ["SoundLab"]),
+        .library(name: "SystemCalls", targets: ["SystemCalls"]),
         .library(name: "StudioCore", targets: ["StudioCore"]),
         .executable(name: "stageshot", targets: ["stageshot"]),
     ],
@@ -34,6 +36,7 @@ let package = Package(
             resources: [.copy("Shaders")]
         ),
         .target(name: "SoundLab", dependencies: ["FilmScience"]),
+        .target(name: "SystemCalls", linkerSettings: [.linkedFramework("AVFAudio")]),
         .target(name: "StudioCore", dependencies: ["FilmScience", "StageModel", "SoundLab", "Wording"]),
         .target(name: "StageBench", dependencies: ["SoundLab", "StageEngine", "StudioCore"]),
         .executableTarget(name: "stageshot", dependencies: ["SoundLab", "StageBench", "StageEngine", "StudioCore"]),

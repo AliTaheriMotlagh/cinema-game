@@ -27,6 +27,9 @@ final class Company {
         return made
     }
 
+    /// Everybody goes home. Whoever is needed again is called in again.
+    func rest() { troupes = [:] }
+
     /// A crowd takes a moment to read in, so it is done aside.
     func gathered(_ cast: [String]) async throws -> Troupe {
         let key = Set(cast)
