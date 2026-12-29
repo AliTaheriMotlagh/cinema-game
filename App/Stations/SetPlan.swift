@@ -12,6 +12,7 @@ struct SetPlan: View {
     var movesActors = false
     @Binding var selection: String?
     @State private var held: String?
+    @State private var start = CGPoint.zero
 
     /// Metres to points. The plan shows the part of the set where work happens.
     private func area() -> (low: SIMD2<Float>, high: SIMD2<Float>) {
@@ -63,15 +64,18 @@ struct SetPlan: View {
             let origin = CGPoint(x: (geometry.size.width - CGFloat(span.x) * scale) / 2, y: (geometry.size.height - CGFloat(span.y) * scale) / 2)
             let place: (SIMD3<Float>) -> CGPoint = { CGPoint(x: origin.x + CGFloat($0.x - low.x) * scale, y: origin.y + CGFloat($0.z - low.y) * scale) }
             Canvas { context, _ in draw(context, place: place, scale: scale, low: low, high: high) }
-                .contentShape(.rect)
-                #if !os(tvOS)
-                .gesture(DragGesture(minimumDistance: 0).onChanged { g in
-                    if held == nil { held = nearest(to: g.startLocation, place: place); if let held { selection = held; Haptics.click() } }
-                    guard let held, abs(g.translation.width) + abs(g.translation.height) > 3 else { return }
-                    let spot = SIMD2(Float((g.location.x - origin.x) / scale) + low.x, Float((g.location.y - origin.y) / scale) + low.y)
-                    move(held, to: simd_clamp(spot, low, high))
-                }.onEnded { _ in held = nil })
-                #endif
+                .handles(Handles(
+                    holds: { nearest(to: $0, place: place) != nil },
+                    begin: { p in
+                        (held, start) = (nearest(to: p, place: place), p)
+                        if let held { selection = held; Haptics.click() }
+                    },
+                    move: { p in
+                        guard let held, abs(p.x - start.x) + abs(p.y - start.y) > 3 else { return }
+                        let spot = SIMD2(Float((p.x - origin.x) / scale) + low.x, Float((p.y - origin.y) / scale) + low.y)
+                        move(held, to: simd_clamp(spot, low, high))
+                    }, end: { held = nil }
+                ))
         }
         .keepsItsSides()
         .aspectRatio(CGFloat(span.x / span.y), contentMode: .fit)
@@ -91,9 +95,9 @@ struct SetPlan: View {
     private func nearest(to p: CGPoint, place: (SIMD3<Float>) -> CGPoint) -> String? {
         let spots = things
         func distance(_ s: SIMD3<Float>) -> CGFloat { let q = place(s); return hypot(q.x - p.x, q.y - p.y) }
-        // Near enough for a thumb; otherwise the selected thing comes along.
+        // Near enough for a thumb. A mouse moves the selected thing from anywhere; a finger beside everything scrolls the page.
         if let best = spots.min(by: { distance($0.1) < distance($1.1) }), distance(best.1) < 34 { return best.0 }
-        return spots.contains { $0.0 == selection } ? selection : nil
+        return Device.hasMouse && spots.contains { $0.0 == selection } ? selection : nil
     }
 
     private func move(_ id: String, to spot: SIMD2<Float>) {

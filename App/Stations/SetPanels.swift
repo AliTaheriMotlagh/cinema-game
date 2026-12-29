@@ -314,6 +314,7 @@ struct GradePanel: View {
 struct GradeBall: View {
     var title: String
     @Binding var offset: RGB
+    @State private var grip = CGSize.zero
     private static let reach = 0.35
 
     var body: some View {
@@ -341,24 +342,35 @@ struct GradeBall: View {
                 Circle().fill(AngularGradient(colors: [.red, .yellow, .green, .cyan, .blue, .pink, .red], center: .center)).opacity(0.55)
                 Circle().fill(RadialGradient(colors: [Theme.slate, Theme.slate.opacity(0)], center: .center, startRadius: 0, endRadius: r))
                 Circle().stroke(Theme.line)
-                Circle().fill(.white).frame(width: px(18), height: px(18)).offset(x: p.x * r, y: p.y * r)
+                Circle().fill(.white).frame(width: px(24), height: px(24)).shadow(color: .black.opacity(0.5), radius: px(3)).offset(x: p.x * r, y: p.y * r)
             }
             .frame(width: r * 2, height: r * 2).frame(maxWidth: .infinity, maxHeight: .infinity)
-            #if !os(tvOS)
-            .contentShape(.rect)
-            .gesture(DragGesture(minimumDistance: 0).onChanged { touch in
-                var v = SIMD2((touch.location.x - g.size.width / 2) / r, (touch.location.y - g.size.height / 2) / r)
-                let length = simd_length(v)
-                if length > 1 { v /= length }
-                offset = RGB(simd_dot(v, Self.axes[0]), simd_dot(v, Self.axes[1]), simd_dot(v, Self.axes[2])) * Self.reach
-            })
-            #endif
+            .handles(handles(middle: CGPoint(x: g.size.width / 2, y: g.size.height / 2), r))
         }
         .keepsItsSides()
         .frame(height: px(112))
         .accessibilityElement().accessibilityLabel(title.said).accessibilityValue(say("Red \(number(offset.x)), green \(number(offset.y)), blue \(number(offset.z))"))
         .accessibilityAction(named: say("Centre")) { offset = .zero }
         .accessibilityIdentifier("ball.\(title)")
+    }
+}
+
+private extension GradeBall {
+    /// As on the colour wheel: the ball is dragged, and everything round it scrolls. A tap does nothing here, because a grade
+    /// that jumps is never what a colourist wants.
+    func handles(middle: CGPoint, _ r: CGFloat) -> Handles {
+        let ball = CGPoint(x: middle.x + place.x * r, y: middle.y + place.y * r)
+        func isOnBall(_ p: CGPoint) -> Bool { hypot(p.x - ball.x, p.y - ball.y) < px(26) }
+        return Handles(
+            holds: { Device.hasMouse || isOnBall($0) },
+            begin: { grip = isOnBall($0) ? CGSize(width: ball.x - $0.x, height: ball.y - $0.y) : .zero; Haptics.click() },
+            move: { p in
+                var v = SIMD2((p.x + grip.width - middle.x) / r, (p.y + grip.height - middle.y) / r)
+                let length = simd_length(v)
+                if length > 1 { v /= length }
+                offset = RGB(simd_dot(v, Self.axes[0]), simd_dot(v, Self.axes[1]), simd_dot(v, Self.axes[2])) * Self.reach
+            }
+        )
     }
 }
 

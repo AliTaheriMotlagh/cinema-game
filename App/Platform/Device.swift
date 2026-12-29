@@ -51,6 +51,13 @@ nonisolated enum Device {
     static let canPoint = true
     #endif
 
+    /// A mouse drags whatever it points at, and scrolls with its wheel. A finger has to do both with one move.
+    #if os(macOS)
+    static let hasMouse = true
+    #else
+    static let hasMouse = false
+    #endif
+
     /// Rings get a button on either side: for a remote, and for eyes, which hold still on a button and not on a moving ring.
     #if os(tvOS) || os(visionOS)
     static let hasSteps = true

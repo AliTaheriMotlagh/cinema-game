@@ -77,15 +77,10 @@ struct Dial: View {
             context.stroke(Path { $0.move(to: CGPoint(x: middle, y: px(8))); $0.addLine(to: CGPoint(x: middle, y: px(20))) }, with: .color(Theme.record), lineWidth: px(2))
         }
         .frame(height: px(36))
-        .contentShape(.rect)
-        #if !os(tvOS)
-        // A quick flick can end before its last step was reported, so the end counts as a step too.
-        .gesture(DragGesture(minimumDistance: 1).onChanged { pull($0.translation.width) }.onEnded {
-            pull($0.translation.width)
+        .pulledSideways(pull) {
             origin = nil
             withAnimation(.snappy(duration: 0.15)) { place = Double(spec.nearest(value)) }
-        })
-        #endif
+        }
         #if os(macOS)
         .onScroll { turn($0.height + $0.width > 0 ? 1 : -1) }
         #endif
