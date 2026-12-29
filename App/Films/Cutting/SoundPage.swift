@@ -84,8 +84,8 @@ struct SoundPanel: View {
     // MARK: A line
 
     @ViewBuilder private func voice(_ actor: String, _ line: ActorTrack.Line) -> some View {
-        let edit = bench.work.lineWork(line.index)
-        PanelHead(title: bench.names[actor] ?? "", note: "«\(bench.work.spoken(line.text))»")
+        let edit = bench.work.lineWork(line.index), words = bench.work.spoken(line.text)
+        PanelHead(title: bench.names[actor] ?? "", note: game.language == .persian ? "«\(words)»" : "“\(words)”")
         PlayHere(desk: desk, from: bench.work.filmTime(of: line.time + edit.shift), lasts: line.duration)
         Breaker(title: "In the film", isOn: Binding { !bench.work.lineWork(line.index).isOut } set: { isIn in bench.edit { $0.change(line: line.index) { $0.isOut = !isIn } } })
         if !edit.isOut {

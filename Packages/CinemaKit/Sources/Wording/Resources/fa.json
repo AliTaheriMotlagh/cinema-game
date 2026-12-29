@@ -7327,7 +7327,6 @@
 "You have turned it into something of your own.": "آن‌قدر تغییرش داده‌ای که دیگر آهنگ خودت است.",
 "This music is for": "این موسیقی برای",
 "The whole film": "کل فیلم",
-"Only this scene": "فقط این سکانس",
 "Music in this scene": "موسیقی در این سکانس",
 "It comes in over": "مدت بلند شدن در شروع",
 "It goes away over": "مدت آرام شدن در پایان",
@@ -7433,5 +7432,6 @@
 "Everything is right. You can keep it.": "همه‌چیز درست است. می‌توانی نگهش داری.",
 "just right": "درست",
 "First push “{0}” up.": "اول «{0}» را بالا ببر.",
-"First pull “{0}” down.": "اول «{0}» را پایین بیاور."
+"First pull “{0}” down.": "اول «{0}» را پایین بیاور.",
+"This scene": "این سکانس"
 }

@@ -527,7 +527,8 @@ struct Timeline: View {
             let edit = work.lineWork(line.index), tone = actor == "a" ? Theme.lamp : Theme.sky, isPicked = picked == .line(line.index)
             for box in boxes(.line(line.index), plot) where box.maxX > 0 && box.minX < plot.size.width {
                 drawClip(box, tone, context, isPicked: isPicked, isHollow: edit.isOut)
-                if !edit.isOut { drawWaves(.voices, box, from: plot.time(box.minX), plot, context, tone: tone) }
+                // In a low row there is room for the words or for the waves.
+                if !edit.isOut, box.height > px(22) { drawWaves(.voices, box, from: plot.time(box.minX), plot, context, tone: tone) }
                 write((edit.take == nil ? "" : "● ") + work.spoken(line.text), in: box, context, tone: edit.isOut ? Theme.dim : .white, size: page == .dub ? 13 : 11)
             }
         }

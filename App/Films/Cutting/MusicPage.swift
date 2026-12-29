@@ -66,7 +66,7 @@ struct MusicPanel: View {
         if bench.film.scenes.count > 1 {
             VStack(alignment: .leading, spacing: px(2)) {
                 Text(say("This music is for")).font(.label(13)).foregroundStyle(Theme.dim)
-                Choices(options: [(false, "The whole film"), (true, "Only this scene")], selection: Binding { work.cue?.piece != nil } set: { isOwn in
+                Choices(options: [(false, "The whole film"), (true, "This scene")], selection: Binding { work.cue?.piece != nil } set: { isOwn in
                     bench.edit { scene in
                         var cue = scene.cueInHand
                         cue.piece = isOwn ? piece : nil

@@ -362,7 +362,7 @@ struct PanelButton: View {
         Button { action(); Haptics.click() } label: {
             HStack(spacing: px(7)) {
                 Image(systemName: symbol).font(.symbol(14, .semibold)).frame(width: px(18))
-                Text(title.said).font(.label(14.5)).lineLimit(2).multilineTextAlignment(.leading).minimumScaleFactor(0.8)
+                Text(title.said).font(.label(14.5)).lineLimit(title.count < 12 ? 1 : 2).multilineTextAlignment(.leading).minimumScaleFactor(0.75)
                 Spacer(minLength: 0)
             }
             .foregroundStyle(isMain ? Theme.black : .white).padding(.horizontal, px(10)).padding(.vertical, px(4)).frame(maxWidth: .infinity, minHeight: px(44), alignment: .leading)
