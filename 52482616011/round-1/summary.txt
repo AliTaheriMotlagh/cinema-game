@@ -9,3 +9,4 @@ voices reel2: 3 lines, 1.4 4.4 1.3 seconds, 3 with lips
 frames: 20 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-cut-pro (501 s)
+try-testCuttingRoom on iPhone 17e, iOS-26-5
