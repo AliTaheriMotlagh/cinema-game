@@ -78,7 +78,7 @@ struct TitleScreen: View {
 
     @ViewBuilder private var places: some View {
         let day = game.progress.nextShift
-        Way(symbol: "mic.fill", title: say("The dubbing room"), detail: say("Give a film your own voice"), isFirst: true) { game.path = [.voices] }.accessibilityIdentifier("voices")
+        Way(symbol: "mic.fill", title: say("The dubbing room"), detail: VoiceTape.isPossible ? say("Give a film your own voice") : say("Hear feelings, and change a meaning with one word."), isFirst: true) { game.path = [.voices] }.accessibilityIdentifier("voices")
         Way(symbol: "camera.fill", title: say("The rental house"), detail: say("Cameras, lenses and lamps to pick up and take apart")) { game.path = [.house] }.accessibilityIdentifier("house")
         Way(symbol: "sun.horizon.fill", title: say("A day on the job"), detail: "\(Role.named(day.role).title.said): \(day.title.said)") { game.path = [.career, .role(day.role), .shift(day.role)] }.accessibilityIdentifier("shift")
         Way(symbol: "person.3.fill", title: say("The whole crew"), detail: say("Every job and every lesson")) { game.path = [.career] }.accessibilityIdentifier("career")

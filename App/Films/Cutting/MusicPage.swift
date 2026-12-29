@@ -93,6 +93,15 @@ struct MusicPanel: View {
             }
             .accessibilityIdentifier("theme")
             PanelButton(title: isFine ? "Less" : "Fine tuning", symbol: isFine ? "chevron.up" : "chevron.down") { withAnimation { isFine.toggle() } }.accessibilityIdentifier("fine")
+            // A remote cannot pull the ends of a clip, and neither can somebody who does not see the timeline.
+            if isFine || !Device.canPoint {
+                Nudger(title: "Begins", id: "cueBegins", less: "It begins earlier", more: "It begins later") { way in
+                    bench.edit(as: "cueBegins") { $0.moveCue(start: $0.stageTime(at: $0.filmTime(of: $0.cueInHand.start) + way / 4)) }
+                }
+                Nudger(title: "Ends", id: "cueEnds", less: "It ends earlier", more: "It ends later") { way in
+                    bench.edit(as: "cueEnds") { $0.moveCue(end: $0.stageTime(at: $0.filmTime(of: $0.cueInHand.end) + way / 4)) }
+                }
+            }
             if isFine {
                 Fader(title: "Pulse", value: note(\.tempo, "tempo"), range: 50 ... 140, label: { say("\(Int($0)) beats a minute") })
                 Fader(title: "Bright to dark", value: note(\.minor, "minor"))
