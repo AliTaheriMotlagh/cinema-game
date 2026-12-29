@@ -1,0 +1,8 @@
+8db0bc8 The game survives a visit to another app: it lets go of its memory, keeps the work and comes back to the same screen [skip ci] [again ios package lint away try-testWheelLetsThePanelScroll try-testClosedWhileAway try-testAwayWhileEditingAndFilming try-testAwayWhileRecording try-testAwayWhileExporting]
+FAIL ios (267 s)
+App/Core/Exporter.swift:155:20: error: main actor-isolated static method 'log' cannot be called from outside of the actor
+App/Core/SoundStage.swift:404:9: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'AVAudioFile', consider removing it
+error: The file “RollCredits.abi.json” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftdoc” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftmodule” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
