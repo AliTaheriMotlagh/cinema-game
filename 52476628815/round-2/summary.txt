@@ -4,3 +4,4 @@ swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
 PASS lint (18 s)
 PASS mac (279 s)
 PASS tv (273 s)
+PASS vision (279 s)
