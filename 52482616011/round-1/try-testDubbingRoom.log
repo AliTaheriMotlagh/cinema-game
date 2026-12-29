@@ -211,3 +211,117 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testDubbingRoom]' started.
     t =    44.10s     Wait for com.rollcredits.game to idle
     t =    44.12s     Find the Target Application 'com.rollcredits.game'
     t =    44.41s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    44.87s     Synthesize event
+    t =    45.52s     Wait for com.rollcredits.game to idle
+    t =    48.21s Added attachment named 'In the middle of a take'
+    t =    48.22s Checking existence of `"take.1" Any`
+    t =    49.29s Checking existence of `"dubProblem" Any`
+    t =    50.92s Checking existence of `"take.1" Any`
+    t =    51.89s Checking existence of `"dubProblem" Any`
+    t =    53.42s Checking existence of `"take.1" Any`
+    t =    54.34s Checking existence of `"dubProblem" Any`
+    t =    55.54s Checking existence of `"take.1" Any`
+    t =    56.16s Checking existence of `"dubProblem" Any`
+    t =    57.03s Checking existence of `"take.1" Any`
+    t =    57.53s Checking existence of `"dubProblem" Any`
+    t =    58.54s Checking existence of `"take.1" Any`
+    t =    59.35s Checking existence of `"dubProblem" Any`
+    t =    60.74s Checking existence of `"take.1" Any`
+    t =    61.59s Checking existence of `"dubProblem" Any`
+    t =    62.46s Checking existence of `"take.1" Any`
+    t =    62.95s Checking existence of `"dubProblem" Any`
+    t =    63.86s Checking existence of `"take.1" Any`
+    t =    64.28s Checking existence of `"dubProblem" Any`
+    t =    65.16s Checking existence of `"take.1" Any`
+    t =    66.05s Checking existence of `"dubProblem" Any`
+    t =    67.13s Checking existence of `"take.1" Any`
+    t =    67.99s Checking existence of `"dubProblem" Any`
+    t =    69.01s Checking existence of `"take.1" Any`
+    t =    69.68s Checking existence of `"dubProblem" Any`
+    t =    71.02s Checking existence of `"take.1" Any`
+    t =    71.80s Checking existence of `"dubProblem" Any`
+    t =    73.03s Checking existence of `"take.1" Any`
+    t =    73.76s Checking existence of `"dubProblem" Any`
+    t =    75.02s Checking existence of `"take.1" Any`
+    t =    75.55s Checking existence of `"dubProblem" Any`
+    t =    76.46s Checking existence of `"take.1" Any`
+    t =    76.90s Checking existence of `"dubProblem" Any`
+    t =    77.74s Checking existence of `"take.1" Any`
+    t =    78.20s Checking existence of `"dubProblem" Any`
+    t =    78.95s Checking existence of `"take.1" Any`
+    t =    79.40s Checking existence of `"dubProblem" Any`
+    t =    80.46s Checking existence of `"take.1" Any`
+    t =    81.02s Checking existence of `"dubProblem" Any`
+    t =    82.01s Checking existence of `"take.1" Any`
+    t =    82.57s Checking existence of `"dubProblem" Any`
+    t =    83.50s Checking existence of `"take.1" Any`
+    t =    83.95s Checking existence of `"dubProblem" Any`
+    t =    84.74s Checking existence of `"take.1" Any`
+    t =    85.36s Checking existence of `"dubProblem" Any`
+    t =    86.52s Checking existence of `"take.1" Any`
+    t =    87.29s Checking existence of `"dubProblem" Any`
+    t =    88.37s Checking existence of `"take.1" Any`
+    t =    89.08s Checking existence of `"dubProblem" Any`
+    t =    90.14s Checking existence of `"take.1" Any`
+    t =    90.74s Checking existence of `"dubProblem" Any`
+    t =    91.72s Checking existence of `"take.1" Any`
+    t =    92.86s Checking existence of `"dubProblem" Any`
+    t =    93.84s Checking existence of `"take.1" Any`
+    t =    94.29s Checking existence of `"dubProblem" Any`
+    t =    95.28s Checking existence of `"take.1" Any`
+    t =    95.69s Checking existence of `"dubProblem" Any`
+    t =    96.49s Checking existence of `"take.1" Any`
+    t =    97.19s Checking existence of `"dubProblem" Any`
+    t =    98.16s Checking existence of `"take.1" Any`
+    t =    98.67s Checking existence of `"dubProblem" Any`
+    t =    99.56s Checking existence of `"take.1" Any`
+    t =   100.00s Checking existence of `"dubProblem" Any`
+    t =   100.85s Checking existence of `"take.1" Any`
+    t =   101.33s Checking existence of `"dubProblem" Any`
+    t =   102.32s Checking existence of `"take.1" Any`
+    t =   103.06s Checking existence of `"dubProblem" Any`
+    t =   103.89s Checking existence of `"take.1" Any`
+    t =   104.36s Checking existence of `"dubProblem" Any`
+    t =   105.19s Checking existence of `"take.1" Any`
+    t =   107.20s Checking existence of `"dubProblem" Any`
+    t =   111.48s Checking existence of `"take.1" Any`
+    t =   112.97s Checking existence of `"dubProblem" Any`
+    t =   114.81s Checking existence of `"take.1" Any`
+    t =   115.81s Checking existence of `"dubProblem" Any`
+    t =   116.89s Checking existence of `"take.1" Any`
+    t =   117.83s Checking existence of `"dubProblem" Any`
+    t =   119.11s Checking existence of `"take.1" Any`
+    t =   119.75s Checking existence of `"dubProblem" Any`
+    t =   120.69s Checking existence of `"take.1" Any`
+    t =   121.23s Checking existence of `"dubProblem" Any`
+    t =   122.11s Checking existence of `"take.1" Any`
+    t =   122.82s Checking existence of `"dubProblem" Any`
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:619: error: -[RollCreditsUITests.RollCreditsUITests testDubbingRoom] : XCTAssertTrue failed - The take never ended
+    t =   126.33s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testDubbingRoom]' failed (129.786 seconds).
+2026-12-29 09:24:02.684332+0000 RollCreditsUITests-Runner[59380:165246] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-29 09:24:02.690416+0000 RollCreditsUITests-Runner[59380:167025] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-29 09:24:08.135673+0000 RollCreditsUITests-Runner[62576:174206] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-29 09:24:09.834.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-29 09:24:09.834.
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-29 09:24:09.835.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' passed at 2026-12-29 09:24:09.836.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+2026-12-29 09:24:10.337 xcodebuild[57383:159307] [MT] IDETestOperationsObserverDebug: 169.973 elapsed -- Testing started completed.
+2026-12-29 09:24:10.337 xcodebuild[57383:159307] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 09:24:10.337 xcodebuild[57383:159307] [MT] IDETestOperationsObserverDebug: 169.973 sec, +169.973 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-testDubbingRoom.xcresult
+
+Failing tests:
+	RollCreditsUITests.testDubbingRoom()
+
+** TEST FAILED **
+
+Testing started
