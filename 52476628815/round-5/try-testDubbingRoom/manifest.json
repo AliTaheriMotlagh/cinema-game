@@ -1,0 +1,35 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "A18C6059-BEC0-490A-AD02-82B6CE281ADA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "After the take_0_B0DEBEBE-42D5-4407-A76A-FD4E237961E8.png",
+        "timestamp" : 1798538487.264
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "A12B7847-DFA7-480A-8639-70A027FF24BB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "In the middle of a take_0_C64FAF55-7623-46B5-9AB4-EEFEA8D1667F.png",
+        "timestamp" : 1798538460.186
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "6705FC6A-9E58-4CDC-A8F5-B7E2A2C7E62A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The booth_0_7D1DB4BB-733F-4BDD-BB16-3AA17D8C2C72.png",
+        "timestamp" : 1798538444.505
+      }
+    ],
+    "testIdentifier" : "RollCreditsUITests/testDubbingRoom()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/RollCreditsUITests/testDubbingRoom"
+  }
+]
