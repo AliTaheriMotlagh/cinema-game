@@ -22,3 +22,8 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testCuttingRoom]' passed (134
 	 Executed 1 test, with 0 failures (0 unexpected) in 134.604 (134.611) seconds
 PASS try-testCuttingRoom (307 s)
 try-testDubbingRoom on iPhone 17e, iOS-26-5
+AppUITests/RollCreditsUITests.swift:619: error: -[RollCreditsUITests.RollCreditsUITests testDubbingRoom] : XCTAssertTrue failed - The take never ended
+Test Case '-[RollCreditsUITests.RollCreditsUITests testDubbingRoom]' failed (119.303 seconds).
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+FAIL try-testDubbingRoom (250 s)
