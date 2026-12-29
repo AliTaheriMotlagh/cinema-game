@@ -4,3 +4,4 @@ PASS lint (17 s)
 FAIL package (203 s)
 Packages/CinemaKit/Tests/StudioCoreTests/CuttingTests.swift:5:18: error: module 'StudioCore' was not compiled for testing [#ModuleNotTestable]
     |                  `- error: module 'StudioCore' was not compiled for testing [#ModuleNotTestable]
+PASS mac (353 s)
