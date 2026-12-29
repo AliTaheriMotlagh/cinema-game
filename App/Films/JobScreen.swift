@@ -7,14 +7,20 @@ import Wording
 struct JobScreen: View {
     @Environment(Game.self) private var game
     var job: FilmProject.Job
+    /// The page of the cutting room that comes first. Nil is the one that belongs to the job.
+    var page: CuttingPage?
     @State private var bench: Bench
     @State private var crew = CrewRoom()
     @State private var isReady = false
 
-    init(film: FilmProject, job: FilmProject.Job) {
+    init(film: FilmProject, job: FilmProject.Job, page: CuttingPage? = nil) {
         self.job = job
+        self.page = page
         _bench = State(initialValue: Bench(film: film))
     }
+
+    /// Editing, sound and music are pages of one room, and that room knows itself what somebody has done in it.
+    private var isCutting: Bool { [.editing, .sound, .music].contains(job) }
 
     var body: some View {
         ZStack {
@@ -38,7 +44,7 @@ struct JobScreen: View {
             game.sceneAtHand = bench.scene
             guard bench.hasChanged else { return }
             var film = bench.film
-            film.finish(job)
+            if isCutting { film.settle(against: bench.before) } else { film.finish(job) }
             game.store(film)
         }
         .onDisappear { game.sound.silence(); game.stage.pilot = nil; game.stage.clock = nil }
@@ -51,9 +57,7 @@ struct JobScreen: View {
         case .direction: DirectionJob(leave: leave)
         case .lighting: LightingJob(leave: leave)
         case .camera: CameraJob(leave: leave)
-        case .editing: EditingJob(leave: leave)
-        case .sound: SoundJob(leave: leave)
-        case .music: MusicJob(leave: leave)
+        case .editing, .sound, .music: CuttingRoom(page: page ?? CuttingPage(job), leave: leave)
         case .colour: ColourJob(leave: leave)
         case .release: ReleaseJob(leave: leave)
         }
@@ -90,7 +94,11 @@ struct JobScreen: View {
     /// Keeps the work. The job counts as the player's once something changed, or when they say it is finished.
     private func leave(isFinished: Bool) {
         var film = bench.film
-        if isFinished || bench.hasChanged { film.finish(job); game.store(film); Haptics.success() }
+        if isFinished || bench.hasChanged {
+            if !isCutting { film.finish(job) }
+            game.store(film)
+            Haptics.success()
+        }
         if !game.path.isEmpty { game.path.removeLast() }
     }
 }
@@ -100,7 +108,12 @@ struct JobScreen: View {
 final class Bench {
     var film: FilmProject
     var scene = 0
-    @ObservationIgnored private var before: FilmProject
+    @ObservationIgnored private(set) var before: FilmProject
+    /// What the film was before each change, and what it was before each of them was taken back.
+    private(set) var past: [FilmProject] = []
+    private(set) var future: [FilmProject] = []
+    /// The hand that made the last change. As long as the same hand goes on, it is one change.
+    @ObservationIgnored private var hand: String?
     /// Brings in what a job keeps on the set while somebody works there.
     @ObservationIgnored var collect: (() -> Void)?
 
@@ -121,6 +134,36 @@ final class Bench {
     func start(with film: FilmProject) {
         self.film = film
         before = film
+        (past, future, hand) = ([], [], nil)
+    }
+
+    /// Does something to the scene on the bench that can be taken back. A fader that is pulled, or an edge that is dragged,
+    /// says whose hand it is, and is taken back in one go.
+    func edit(as hand: String? = nil, _ change: (inout SceneWork) -> Void) { editFilm(as: hand) { change(&$0.scenes[scene]) } }
+
+    func editFilm(as hand: String? = nil, _ change: (inout FilmProject) -> Void) {
+        var new = film
+        change(&new)
+        guard new != film else { return }
+        if hand == nil || hand != self.hand {
+            past.append(film)
+            if past.count > 60 { past.removeFirst() }
+        }
+        future = []
+        self.hand = hand
+        film = new
+    }
+
+    func undo() {
+        guard let old = past.popLast() else { return }
+        future.append(film)
+        (film, hand) = (old, nil)
+    }
+
+    func redo() {
+        guard let new = future.popLast() else { return }
+        past.append(film)
+        (film, hand) = (new, nil)
     }
 }
 

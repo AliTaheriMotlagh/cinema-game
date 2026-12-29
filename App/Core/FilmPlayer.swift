@@ -13,6 +13,8 @@ final class FilmPlayer {
     private(set) var isPreparing = false
     private(set) var report: Reel.Report?
     private(set) var moment: FilmProject.Moment = .title(0)
+    /// The shot on the screen. It changes only at a cut, so whoever shows it is not asked again for every picture.
+    private(set) var shot = ""
 
     /// Holds the camera instead of the edit: a player operating a shot, or a lesson that wants its own angle.
     @ObservationIgnored var hand: ((Double, People) -> CameraState)?
@@ -23,23 +25,29 @@ final class FilmPlayer {
     @ObservationIgnored private let game: Game
     @ObservationIgnored private(set) var film: FilmProject
     @ObservationIgnored private let only: Int?
+    /// One scene as it was cut, and not the whole performance: what the editor took out is not there.
+    @ObservationIgnored private let isCut: Bool
+    /// Tracks with a fader each, for somebody who is still at work on them. They take the place of the finished soundtrack.
+    @ObservationIgnored var tracks: SoundStage.Programme?
     @ObservationIgnored private(set) var soundtrack: Audio?
     @ObservationIgnored private let head: Playhead
     @ObservationIgnored private var openScene = -1
     @ObservationIgnored private var lastShot = ""
+    @ObservationIgnored private var lastTime = 0.0
     @ObservationIgnored private var follow: Task<Void, Never>?
     @ObservationIgnored private var stageTime = 0.0
 
-    init(game: Game, film: FilmProject, only: Int? = nil) {
+    init(game: Game, film: FilmProject, only: Int? = nil, isCut: Bool = false) {
         self.game = game
         self.film = film
         self.only = only
+        self.isCut = isCut
         head = Playhead(sound: game.sound)
         // A clean picture. Whoever plays the film may switch measuring tools on again.
         game.stage.monitor = Monitor()
     }
 
-    var duration: Double { only.map { film.scenes[$0].performance?.duration ?? 1 } ?? film.length }
+    var duration: Double { only.map { isCut ? film.scenes[$0].length : film.scenes[$0].performance?.duration ?? 1 } ?? film.length }
 
     /// Takes in changes made while editing.
     func update(_ film: FilmProject) { self.film = film }
@@ -48,7 +56,7 @@ final class FilmPlayer {
     func prepare(hasMusic: Bool? = nil) async {
         isPreparing = true
         defer { isPreparing = false }
-        guard let plan = try? await Soundtrack.plan(film, company: game.company, only: only, hasMusic: hasMusic) else { return }
+        guard let plan = try? await Soundtrack.plan(film, company: game.company, only: only, isCut: isCut, hasMusic: hasMusic) else { return }
         let done = await Soundtrack.mix(plan)
         guard !Task.isCancelled else { return }
         soundtrack = done.audio
@@ -56,7 +64,8 @@ final class FilmPlayer {
         LaunchPlan.log(String(format: "mix %.0f s, %.1f LUFS, peak %.1f dB, voices over music %.1f dB", done.audio.duration, done.report.loudness, done.report.peak, done.report.voiceOverMusic ?? 0))
     }
 
-    func play(from: Double? = nil) {
+    /// - Parameter isSilent: The picture alone, for somebody who is speaking into a microphone.
+    func play(from: Double? = nil, isSilent: Bool = false) {
         if let from { time = from }
         if time >= duration - 0.05 { time = 0 }
         let isShowing = isPlaying
@@ -65,7 +74,7 @@ final class FilmPlayer {
         game.player = self
         // The set first, then the sound: a scene that takes a moment to come must not lose its first lines.
         show()
-        head.start(soundtrack, from: time, isShowing: isShowing)
+        head.start(isSilent ? nil : tracks ?? soundtrack.map(SoundStage.Programme.init), from: time, isShowing: isShowing)
         // The stage draws; this keeps the time and swaps sets.
         follow?.cancel()
         follow = Task { [weak self] in
@@ -97,6 +106,13 @@ final class FilmPlayer {
         show()
     }
 
+    /// Goes to a moment on a set that stands already. Fast enough for a hand that pulls a timeline along.
+    func glance(at t: Double) {
+        if isPlaying { pause() }
+        time = min(max(t, 0), duration)
+        show()
+    }
+
     func stop() {
         pause()
         game.stage.pilot = nil
@@ -118,9 +134,12 @@ final class FilmPlayer {
     /// Puts the moment on the stage.
     private func show() {
         if let only {
-            stageTime = time
+            stageTime = isCut ? film.scenes[only].stageTime(at: time) : time
             openIfNeeded(only)
-            if let cut = film.scenes[only].cut(at: time) { moment = .scene(index: only, time: time, shot: cut.shot, isCut: false) }
+            if let cut = film.scenes[only].cut(at: stageTime) {
+                moment = .scene(index: only, time: stageTime, shot: cut.shot, isCut: false)
+                if shot != cut.shot { shot = cut.shot }
+            }
         } else {
             moment = film.moment(at: time)
             if case let .scene(index, t, _, _) = moment { stageTime = t; openIfNeeded(index) }
@@ -131,10 +150,9 @@ final class FilmPlayer {
     private var liveStageTime: Double {
         guard isPlaying else { return stageTime }
         let now = head.picture()
-        if only != nil { return min(now, duration) }
+        if let only { return isCut ? film.scenes[only].stageTime(at: now) : min(now, duration) }
         guard case let .scene(index, _, _, _) = moment else { return stageTime }
-        let range = film.scenes[index].range
-        return min(max(now - film.start(ofScene: index) + range.lowerBound, range.lowerBound), range.upperBound)
+        return film.scenes[index].stageTime(at: now - film.start(ofScene: index))
     }
 
     private func openIfNeeded(_ index: Int) {
@@ -157,8 +175,9 @@ final class FilmPlayer {
             }
             let live = film.scenes[index]
             guard let cut = live.cut(at: t), let shot = live.shot(cut.shot) else { return (work.state.camera, false) }
-            let isCut = shot.id != lastShot
-            lastShot = shot.id
+            // Another shot, or the same one after a piece was taken out.
+            let isCut = shot.id != lastShot || t - lastTime > 0.25 || t < lastTime
+            (lastShot, lastTime) = (shot.id, t)
             let camera = shot.take.camera(at: t)
             return (touch?(camera, shot, t) ?? camera, isCut)
         }

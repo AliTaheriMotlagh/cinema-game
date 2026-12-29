@@ -10,14 +10,14 @@ final class Playhead {
 
     private let sound: SoundStage
     private var clock = FilmClock()
-    private var audio: Audio?
+    private var film: SoundStage.Programme?
     private var phase = Phase.still
 
     init(sound: SoundStage) { self.sound = sound }
 
     /// Gets ready to play from a moment. The first picture starts it, unless the scene is on the screen already.
-    func start(_ audio: Audio?, from time: Double, isShowing: Bool = false) {
-        self.audio = audio
+    func start(_ film: SoundStage.Programme?, from time: Double, isShowing: Bool = false) {
+        self.film = film
         clock.start(at: time, wall: CACurrentMediaTime())
         if isShowing { roll(); return }
         sound.stopProgramme()
@@ -57,7 +57,7 @@ final class Playhead {
 
     /// Sound and time set off together.
     private func roll() {
-        if let audio { sound.start(audio, from: clock.time) }
+        if let film { sound.start(film, from: clock.time) }
         clock.start(at: clock.time, wall: CACurrentMediaTime())
         phase = .running
     }

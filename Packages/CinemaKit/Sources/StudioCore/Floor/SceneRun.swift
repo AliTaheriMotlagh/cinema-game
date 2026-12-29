@@ -287,8 +287,14 @@ public struct SceneRun: Sendable {
     mutating func rollShort(_ world: inout FloorWorld) {
         moment = .rolling
         run(&world)
-        world.perform(word(.call, "quiet", "Quiet on set, please!", .determined) + [.bell(isLong: true), .work(false), .red(true), .wait(1)]
-            + word(.sound, "speed", "Speed.") + word(.camera, "rolling", "Rolling.") + [.wait(0.8)] + word(.direct, "action", "Action!", .warm) + [.signal("action")])
+        let hush: [FloorWorld.Step] = [.bell(isLong: true), .work(false), .red(true), .wait(1)]
+        world.perform(word(.call, "quiet", "Quiet on set, please!", .determined))
+        world.perform(hush)
+        world.perform(word(.sound, "speed", "Speed."))
+        world.perform(word(.camera, "rolling", "Rolling."))
+        world.perform([.wait(0.8)])
+        world.perform(word(.direct, "action", "Action!", .warm))
+        world.perform([.signal("action")])
     }
 
     /// The player has called the whole roll by themselves, and the last word is said. Now only the camera and the director are missing.

@@ -31,10 +31,13 @@ public struct Shot: Codable, Hashable, Identifiable, Sendable {
 public struct Cut: Codable, Hashable, Sendable {
     public var time: Double
     public var shot: String
+    /// The shot goes on, and somebody has cut it in two all the same.
+    public var isSplit: Bool?
 
-    public init(time: Double, shot: String) {
+    public init(time: Double, shot: String, isSplit: Bool? = nil) {
         self.time = time
         self.shot = shot
+        self.isSplit = isSplit
     }
 }
 
@@ -51,6 +54,12 @@ public struct SceneWork: Codable, Hashable, Identifiable, Sendable {
     /// Seconds of the performance that made it into the film.
     public var start = 0.4
     public var end: Double?
+    /// Pieces of the performance that the editor has taken out, in order. See Cutting.swift.
+    public var outs: [ClosedRange<Double>]?
+    /// What the sound editor has done with the lines, the noises and the room. See SceneSound.swift.
+    public var sound: SceneSound?
+    /// Where the music of this scene begins and ends. Nil lets the music of the film go on under it.
+    public var cue: MusicCue?
     /// The part through whom the scene is told. Nil leaves it to the script. See `eyes`.
     public var viewpoint: String?
     /// What the whole film has forbidden itself.
@@ -77,7 +86,6 @@ public struct SceneWork: Codable, Hashable, Identifiable, Sendable {
         return from ... max(from + 0.5, min(end ?? last, last))
     }
 
-    public var length: Double { range.upperBound - range.lowerBound }
     public func shot(_ id: String) -> Shot? { shots.first { $0.id == id } }
 
     /// The cut on screen at a scene time.
@@ -87,8 +95,9 @@ public struct SceneWork: Codable, Hashable, Identifiable, Sendable {
     public mutating func cut(to shot: String, at time: Double) {
         guard self.shot(shot) != nil else { return }
         let t = min(max(time, range.lowerBound), range.upperBound)
-        // A cut nearly on top of another replaces it.
-        cuts.removeAll { abs($0.time - t) < 0.2 }
+        // A cut nearly on top of another replaces it. The one at a seam holds two pieces together and stays where it is.
+        let kept = cuts.filter { abs($0.time - t) >= 0.2 || ($0.time != t && isSeam($0.time)) }
+        cuts = kept
         cuts.append(Cut(time: cuts.isEmpty ? range.lowerBound : t, shot: shot))
         tidy()
     }
@@ -114,10 +123,13 @@ public struct SceneWork: Codable, Hashable, Identifiable, Sendable {
         tidy()
     }
 
-    private mutating func tidy() {
+    /// Whether two pieces of the performance meet here because the one between them was taken out.
+    func isSeam(_ time: Double) -> Bool { outs?.contains { abs($0.upperBound - time) < 1e-4 } ?? false }
+
+    mutating func tidy() {
         cuts.sort { $0.time < $1.time }
         var kept: [Cut] = []
-        for c in cuts where kept.last?.shot != c.shot { kept.append(c) }
+        for c in cuts where kept.last?.shot != c.shot || c.isSplit == true || isSeam(c.time) { kept.append(c) }
         cuts = kept
     }
 }
@@ -295,9 +307,9 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
         var t = time - Self.titleLength
         for (i, scene) in scenes.enumerated() {
             if t < scene.length {
-                let at = scene.range.lowerBound + t
+                let at = scene.stageTime(at: t)
                 guard let cut = scene.cut(at: at) else { return .black }
-                return .scene(index: i, time: at, shot: cut.shot, isCut: at - max(cut.time, scene.range.lowerBound) < 1.0 / 24)
+                return .scene(index: i, time: at, shot: cut.shot, isCut: at - max(cut.isSplit == true ? 0 : cut.time, scene.pieceStart(at: at)) < 1.0 / 24)
             }
             t -= scene.length
             if t < Self.gapLength { return .black }

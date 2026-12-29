@@ -394,6 +394,8 @@ final class RollCreditsUITests: XCTestCase {
         XCTAssertTrue(element("verdict").waitForExistence(timeout: 20))
         tap("leave")
         wayOut().tap()
+        reach("moreFilm")
+        reach("cameraTest")
         XCTAssertTrue(element("cameraTest").waitForExistence(timeout: 20))
         keep("The board with a camera")
     }

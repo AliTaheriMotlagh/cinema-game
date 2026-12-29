@@ -35,7 +35,7 @@ struct RootView: View {
 
     private var isOnSet: Bool {
         switch game.path.last {
-        case .lesson, .shift, .job, .premiere, .voice, .menu, .floor, .cameras: true
+        case .lesson, .shift, .job, .dub, .premiere, .voice, .menu, .floor, .cameras: true
         default: false
         }
     }
@@ -50,6 +50,7 @@ struct RootView: View {
         case .films: FilmsScreen()
         case let .film(id): if game.film(id) != nil { FilmScreen(id: id) }
         case let .job(id, job): if let film = game.film(id) { JobScreen(film: film, job: job) }
+        case let .dub(id): if let film = game.film(id) { JobScreen(film: film, job: .sound, page: .dub) }
         case let .call(id, job): if game.film(id) != nil { CallScreen(film: id, job: job) }
         case let .premiere(id): if let film = game.film(id) { PremiereScreen(film: film) }
         case let .script(id): if let film = game.film(id), film.isOwn { ScriptScreen(film: film) }
@@ -88,7 +89,7 @@ struct RootView: View {
         } else if let story = plan.film {
             let film = game.newFilm(.named(story))
             game.path = [.films, .film(film.id)]
-            if let job = plan.job { game.path.append(.job(film.id, job)) } else if plan.opensCameras { game.path.append(.cameras(film.id)) } else if plan.opensPremiere { game.path.append(.premiere(film.id)) }
+            if plan.opensDub { game.path.append(.dub(film.id)) } else if let job = plan.job { game.path.append(.job(film.id, job)) } else if plan.opensCameras { game.path.append(.cameras(film.id)) } else if plan.opensPremiere { game.path.append(.premiere(film.id)) }
         } else if plan.opensOwnPlan {
             let id = game.newFilm(.blank(title: "")).id
             game.rewrite(id, as: .example())

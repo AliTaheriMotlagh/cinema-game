@@ -99,7 +99,7 @@ extension Route {
     /// The film a screen belongs to.
     nonisolated var film: UUID? {
         switch self {
-        case let .film(id), let .job(id, _), let .call(id, _), let .premiere(id), let .script(id), let .page(id, _), let .plan(id), let .cameras(id), let .location(id, _): id
+        case let .film(id), let .dub(id), let .job(id, _), let .call(id, _), let .premiere(id), let .script(id), let .page(id, _), let .plan(id), let .cameras(id), let .location(id, _): id
         default: nil
         }
     }

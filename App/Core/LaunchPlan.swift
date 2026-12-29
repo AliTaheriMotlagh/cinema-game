@@ -22,7 +22,7 @@ import Wording
 ///     -openItem ID         one thing in it, or -openBuild ID to put it together
 ///     -openRental GAME     a round of truck, missing or name
 ///     -openFilms           the list of films
-///     -openFilm STORY      a new film, with -openJob JOB or -openPremiere to go on from there
+///     -openFilm STORY      a new film, with -openJob JOB, -openDub or -openPremiere to go on from there
 ///     -openCameras         the camera test of that film
 ///     -ownPlan             the plan of the film that the game brings along as an example
 ///     -draftExport         exports small and fast
@@ -39,7 +39,7 @@ import Wording
 /// macOS reads the command line in pairs and takes what is left over for a file to open, and then no window comes. So on
 /// a Mac a switch in front of another one gets a value: -freshStart YES -openLesson op.closeup.
 struct LaunchPlan {
-    var startsFresh = false, opensCareer = false, opensHouse = false, opensFilms = false, opensPremiere = false, skipsBrief = false, exportsDraft = false, logs = false, opensOwnPlan = false, opensCameras = false, isHushed = false, isTaped = false
+    var startsFresh = false, opensCareer = false, opensHouse = false, opensFilms = false, opensPremiere = false, skipsBrief = false, exportsDraft = false, logs = false, opensOwnPlan = false, opensCameras = false, isHushed = false, isTaped = false, opensDub = false
     var role: String?, lesson: String?, shift: String?, film: String?, item: String?, assembly: String?
     var rental: RentalGame?
     var voice: VoiceGame?
@@ -63,6 +63,7 @@ struct LaunchPlan {
         opensCareer = arguments.contains("-openCareer")
         opensFilms = arguments.contains("-openFilms")
         opensPremiere = arguments.contains("-openPremiere")
+        opensDub = arguments.contains("-openDub")
         skipsBrief = arguments.contains("-walkOn")
         exportsDraft = arguments.contains("-draftExport")
         opensCameras = arguments.contains("-openCameras")

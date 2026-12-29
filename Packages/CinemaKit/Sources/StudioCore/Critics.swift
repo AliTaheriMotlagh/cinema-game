@@ -74,7 +74,7 @@ public enum Critics {
     static func watch(_ work: SceneWork, people: (Double) -> People) -> CameraMarks {
         var marks = CameraMarks()
         guard let play = work.performance else { return marks }
-        for t in stride(from: work.range.lowerBound + 0.1, to: work.range.upperBound, by: 0.5) {
+        for t in stride(from: work.range.lowerBound + 0.1, to: work.range.upperBound, by: 0.5) where !work.isOut(t) {
             guard let cut = work.cut(at: t), let shot = work.shot(cut.shot) else { continue }
             let camera = shot.take.camera(at: t), now = people(t)
             let speaker = play.speaker(around: t)
@@ -97,14 +97,21 @@ public enum Critics {
     /// Rhythm, variety and geography of a scene's cuts, 0 to 1, and the worst thing about it.
     static func judgeEdit(_ work: SceneWork, people: (Double) -> People) -> (score: Double, note: String) {
         guard let play = work.performance, !work.cuts.isEmpty else { return (0, "Nothing was cut together.") }
-        let count = Double(work.cuts.count), average = work.length / count
-        let rhythm = Composition.falloff(average, inside: 2.2 ... 5.5, softness: work.cuts.count == 1 ? 14 : 5)
-        let variety = min(1, Double(Set(work.cuts.map(\.shot)).count) / 3)
+        let cuts = work.visibleClips
+        let count = Double(cuts.count), average = work.length / count
+        let rhythm = Composition.falloff(average, inside: 2.2 ... 5.5, softness: cuts.count == 1 ? 14 : 5)
+        let variety = min(1, Double(Set(cuts.map(\.shot)).count) / 3)
         // Line jumps and jump cuts.
         var faults = 0, note = ""
-        for (one, two) in zip(work.cuts, work.cuts.dropFirst()) {
+        for (one, two) in zip(cuts, cuts.dropFirst()) {
             guard let a = work.shot(one.shot), let b = work.shot(two.shot) else { continue }
-            let c1 = a.take.camera(at: two.time), c2 = b.take.camera(at: two.time), now = people(two.time)
+            if one.shot == two.shot {
+                faults += 1
+                note = "A piece is missing in the middle of a shot, and everybody in it jumps. Show another angle there."
+                continue
+            }
+            let time = two.stage.lowerBound
+            let c1 = a.take.camera(at: time), c2 = b.take.camera(at: time), now = people(time)
             func flat(_ v: SIMD3<Float>) -> SIMD2<Double> { SIMD2(Double(v.x), Double(v.z)) }
             if let p = now["a"], let q = now["b"] {
                 let s1 = Coverage.side(ofLineFrom: flat(p.eyes), to: flat(q.eyes), camera: flat(c1.position)), s2 = Coverage.side(ofLineFrom: flat(p.eyes), to: flat(q.eyes), camera: flat(c2.position))
@@ -118,8 +125,8 @@ public enum Critics {
         }
         // Cuts that land just before or on a line feel motivated.
         let starts = play.lines.map(\.line.time)
-        let motivated = work.cuts.dropFirst().filter { c in starts.contains { (-0.9 ... 0.35).contains(c.time - $0) } }.count
-        let sense = work.cuts.count < 2 ? 0.4 : 0.55 + 0.45 * Double(motivated) / Double(work.cuts.count - 1)
+        let motivated = cuts.dropFirst().filter { c in starts.contains { (-0.9 ... 0.35).contains(c.stage.lowerBound - $0) } }.count
+        let sense = cuts.count < 2 ? 0.4 : 0.55 + 0.45 * Double(motivated) / Double(cuts.count - 1)
         let clean = max(0, 1 - Double(faults) / count * 1.5)
         if note.isEmpty { note = average > 9 ? "It holds its shots so long that the room goes cold." : average < 1.6 ? "It cuts as if afraid of the actors." : variety < 0.6 ? "It needs more angles to breathe." : "The cuts land on thoughts, not on words." }
         return (rhythm * 0.25 + variety * 0.2 + sense * 0.25 + clean * 0.3, note)

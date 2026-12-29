@@ -10,7 +10,8 @@ final class SoundStage {
     private var spots: [AVAudioPlayerNode] = []
     private var next = 0
     private var bed = AVAudioPlayerNode()
-    private var programme = AVAudioPlayerNode()
+    /// One for each track of a film.
+    private var programme: [AVAudioPlayerNode] = []
     private var band = AVAudioPlayerNode()
     /// Whoever speaks to the player. Nobody talks over themselves.
     private var mouth = AVAudioPlayerNode()
@@ -24,12 +25,14 @@ final class SoundStage {
     private var mouths: [(node: AVAudioPlayerNode, person: String)] = []
     private var beds: [String: AVAudioPCMBuffer] = [:]
     private var programmeStart = 0.0
-    private var playing: Audio?
+    private var playing: Programme?
     private var lastHeard = 0.0
     private var isPrepared = false
     private var bedTask: Task<Void, Never>?
     private var bandTask: Task<Void, Never>?
     private var isShowing: Bool?
+    /// The microphone is open. Whoever closes it opens the loudspeakers again.
+    private var isListening = false
     /// Everything meets here, and what is too loud together is turned down before it can crackle.
     private var desk = AVAudioMixerNode()
     private var limiter = SoundStage.newLimiter()
@@ -50,7 +53,7 @@ final class SoundStage {
     /// The music and the room behind a menu are only manners: they keep quiet when the phone is, and leave other people's music alone.
     private func behave(isShow: Bool) {
         #if !os(macOS)
-        guard isShowing != isShow else { return }
+        guard !isListening, isShowing != isShow else { return }
         isShowing = isShow
         let session = AVAudioSession.sharedInstance()
         if isShow { try? session.setCategory(.playback, mode: .moviePlayback) } else { try? session.setCategory(.ambient, mode: .default) }
@@ -65,6 +68,7 @@ final class SoundStage {
         // The engine was built for a session that only plays.
         engine.stop()
         isShowing = nil
+        isListening = isOn
         let session = AVAudioSession.sharedInstance()
         if isOn {
             #if os(iOS)
@@ -94,11 +98,12 @@ final class SoundStage {
     private func build() {
         spots = (0 ..< 8).map { _ in AVAudioPlayerNode() }
         stems = (0 ..< Self.stemCount).map { _ in AVAudioPlayerNode() }
+        programme = (0 ..< Self.stemCount).map { _ in AVAudioPlayerNode() }
         engine.attach(desk)
         engine.attach(limiter)
         engine.connect(desk, to: limiter, format: format)
         engine.connect(limiter, to: engine.mainMixerNode, format: format)
-        for node in spots + stems + [bed, programme, band, mouth] {
+        for node in spots + stems + programme + [bed, band, mouth] {
             engine.attach(node)
             engine.connect(node, to: desk, format: format)
         }
@@ -140,9 +145,9 @@ final class SoundStage {
         for watcher in watchers { NotificationCenter.default.removeObserver(watcher) }
         watchers = []
         engine = AVAudioEngine()
-        (bed, programme, band, mouth) = (AVAudioPlayerNode(), AVAudioPlayerNode(), AVAudioPlayerNode(), AVAudioPlayerNode())
+        (bed, band, mouth) = (AVAudioPlayerNode(), AVAudioPlayerNode(), AVAudioPlayerNode())
         (space, desk, limiter) = (AVAudioEnvironmentNode(), AVAudioMixerNode(), Self.newLimiter())
-        (spots, stems, noises, mouths) = ([], [], [], [])
+        (spots, stems, programme, noises, mouths) = ([], [], [], [], [])
         isPrepared = false
         isShowing = nil
     }
@@ -181,11 +186,12 @@ final class SoundStage {
         }
     }
 
-    private func buffer(_ audio: Audio) -> AVAudioPCMBuffer? {
-        guard !audio.left.isEmpty, let b = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(audio.count)), let channels = b.floatChannelData else { return nil }
-        b.frameLength = AVAudioFrameCount(audio.count)
-        audio.left.withUnsafeBufferPointer { channels[0].update(from: $0.baseAddress!, count: audio.count) }
-        audio.right.withUnsafeBufferPointer { channels[1].update(from: $0.baseAddress!, count: audio.count) }
+    private func buffer(_ audio: Audio, from: Int = 0) -> AVAudioPCMBuffer? {
+        let count = audio.count - from
+        guard count > 0, let b = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(count)), let channels = b.floatChannelData else { return nil }
+        b.frameLength = AVAudioFrameCount(count)
+        audio.left.withUnsafeBufferPointer { channels[0].update(from: $0.baseAddress! + from, count: count) }
+        audio.right.withUnsafeBufferPointer { channels[1].update(from: $0.baseAddress! + from, count: count) }
         return b
     }
 
@@ -280,25 +286,43 @@ final class SoundStage {
         startPlayer(node)
     }
 
-    // MARK: Programmes: a finished soundtrack that also keeps the time
+    // MARK: Programmes: the sound of a film, which also keeps the time
 
-    func start(_ audio: Audio, from time: Double = 0) {
+    /// One finished track, or several with a fader each.
+    struct Programme {
+        var tracks: [Audio]
+        var gains: [Float]
+
+        init(_ audio: Audio) { (tracks, gains) = ([audio], [1]) }
+        init(tracks: [Audio], gains: [Float]) { (self.tracks, self.gains) = (tracks, gains) }
+    }
+
+    func start(_ film: Programme, from time: Double = 0) {
         stopProgramme()
-        guard prepare(isShow: true), let whole = buffer(audio) else { return }
+        guard prepare(isShow: true) else { return }
         programmeStart = time
-        playing = audio
+        playing = film
         lastHeard = time
-        let from = AVAudioFramePosition(time * Audio.rate)
-        guard from < AVAudioFramePosition(whole.frameLength), let part = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: whole.frameLength - AVAudioFrameCount(from)) else { return }
-        part.frameLength = part.frameCapacity
-        for c in 0 ..< 2 { part.floatChannelData![c].update(from: whole.floatChannelData![c] + Int(from), count: Int(part.frameLength)) }
-        programme.scheduleBuffer(part)
-        startPlayer(programme)
+        let from = Int(time * Audio.rate)
+        var ready: [AVAudioPlayerNode] = []
+        for (i, node) in programme.enumerated() {
+            guard film.tracks.indices.contains(i), let part = buffer(film.tracks[i], from: from) else { continue }
+            node.volume = film.gains.indices.contains(i) ? film.gains[i] : 1
+            node.scheduleBuffer(part)
+            ready.append(node)
+        }
+        if ready.count == 1 { startPlayer(ready[0]) } else if !ready.isEmpty { startTogether(ready) }
+    }
+
+    /// Moves the fader of a track while the film runs.
+    func setTrack(_ index: Int, gain: Float) {
+        if programme.indices.contains(index) { programme[index].volume = gain }
+        if playing?.gains.indices.contains(index) == true { playing?.gains[index] = gain }
     }
 
     /// Seconds into the programme as the player hears it, by the sound card's clock. Nil when nothing plays.
     var programmeTime: Double? {
-        guard isPrepared, engine.isRunning, programme.isPlaying, let node = programme.lastRenderTime, node.isSampleTimeValid, let t = programme.playerTime(forNodeTime: node) else { return nil }
+        guard isPrepared, engine.isRunning, let first = programme.first(where: \.isPlaying), let node = first.lastRenderTime, node.isSampleTimeValid, let t = first.playerTime(forNodeTime: node) else { return nil }
         lastHeard = programmeStart + max(0, Double(t.sampleTime) / t.sampleRate - latency)
         return lastHeard
     }
@@ -314,12 +338,12 @@ final class SoundStage {
 
     func stopProgramme() {
         playing = nil
-        if isPrepared { programme.stop() }
+        if isPrepared { programme.forEach { $0.stop() } }
     }
 
     private func resume() {
         guard !isResting else { return }
-        if let audio = playing { start(audio, from: lastHeard) }
+        if let film = playing { start(film, from: lastHeard) }
         beginAgain()
     }
 
@@ -352,7 +376,7 @@ final class SoundStage {
         (bedPlace, looped, isBandOn) = (nil, nil, false)
         playing = nil
         guard isPrepared else { return }
-        ([bed, programme, band, mouth] + stems + spots + noises + mouths.map(\.node)).forEach { $0.stop() }
+        ([bed, band, mouth] + programme + stems + spots + noises + mouths.map(\.node)).forEach { $0.stop() }
     }
 
     // MARK: The set round somebody who walks about on it

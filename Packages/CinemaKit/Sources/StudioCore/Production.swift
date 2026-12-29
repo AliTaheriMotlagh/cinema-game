@@ -12,6 +12,10 @@ public extension SceneWork {
         cuts = []
         start = 0.4
         end = nil
+        // Everything that was placed by the clock of the old performance is out of place in the new one.
+        outs = nil
+        cue = nil
+        sound?.effects = []
     }
 
     /// Nobody has lit it yet. A day exterior may have no lamps at all, so shots in the can also count as lit.
@@ -50,6 +54,9 @@ public extension SceneWork {
         end = high
         guard let opening = cuts.last(where: { $0.time <= low + 1e-6 }) ?? cuts.first else { return }
         cuts = [Cut(time: low, shot: opening.shot)] + cuts.filter { $0.time > low + 0.2 && $0.time < high - 0.2 && $0 != opening }
+        // A hole at the very beginning or end is no hole any more.
+        outs = outs?.filter { $0.upperBound > low + 1e-4 && $0.lowerBound < high - 1e-4 }
+        if outs?.isEmpty == true { outs = nil }
     }
 
     /// Starts a live cut: everything after this moment is thrown away and chosen again as the scene plays.
@@ -122,9 +129,14 @@ public extension FilmProject {
                 scenes[i].cuts = []
                 scenes[i].start = 0.4
                 scenes[i].end = nil
+                scenes[i].outs = nil
             }
-        case .sound: mix = MixSettings()
-        case .music: music = script.music
+        case .sound:
+            mix = MixSettings()
+            for i in scenes.indices { scenes[i].sound = nil }
+        case .music:
+            music = script.music
+            for i in scenes.indices { scenes[i].cue = nil }
         case .colour: grade = Grade(look: script.look, lookStrength: 0.85)
         case .release: campaign = .festival
         }

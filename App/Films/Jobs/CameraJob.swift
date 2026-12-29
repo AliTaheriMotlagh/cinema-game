@@ -194,7 +194,7 @@ struct CameraJob: View {
     /// Plays the scene from a moment, in time with its sound.
     private func run(from time: Double) {
         let head = Playhead(sound: game.sound), duration = duration
-        head.start(sound, from: time)
+        head.start(sound.map(SoundStage.Programme.init), from: time)
         stage.clock = { min(head.picture(), duration) }
     }
 
