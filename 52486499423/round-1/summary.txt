@@ -1,3 +1,6 @@
 8ffb2b1 What can be done with a piece stands before what is said about it [skip ci]
 swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
 PASS lint (17 s)
+FAIL package (203 s)
+Packages/CinemaKit/Tests/StudioCoreTests/CuttingTests.swift:5:18: error: module 'StudioCore' was not compiled for testing [#ModuleNotTestable]
+    |                  `- error: module 'StudioCore' was not compiled for testing [#ModuleNotTestable]
