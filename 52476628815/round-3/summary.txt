@@ -2,3 +2,4 @@
 PASS ios (303 s)
 swiftlint: 1 warnings, 0 errors. swiftformat would change 1 files.
 FAIL lint (3 s)
+try-testWheelLetsThePanelScroll on iPhone 17e, iOS-26-5
