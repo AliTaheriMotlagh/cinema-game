@@ -20,3 +20,4 @@ voices reel2: 3 lines, 2.3 7.8 2.1 seconds, 3 with lips
 frames: 23 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-cut-small (258 s)
+try-testAwayWhileRecording on iPhone 17e, iOS-26-5
