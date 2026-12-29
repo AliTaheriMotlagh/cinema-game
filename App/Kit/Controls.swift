@@ -193,7 +193,7 @@ struct Choices<Value: Hashable>: View {
     }
 }
 
-/// A switch drawn like a breaker on a lighting board.
+/// Something that is on or off, with its name beside it.
 struct Breaker: View {
     var title: String
     @Binding var isOn: Bool
@@ -201,9 +201,10 @@ struct Breaker: View {
     var body: some View {
         Button { isOn.toggle(); Haptics.thump() } label: {
             HStack(spacing: px(9)) {
-                ZStack(alignment: isOn ? .top : .bottom) {
-                    RoundedRectangle(cornerRadius: px(3)).fill(.white.opacity(0.14)).frame(width: px(16), height: px(28))
-                    RoundedRectangle(cornerRadius: px(2.5)).fill(isOn ? Theme.lamp : .white.opacity(0.5)).frame(width: px(12), height: px(12)).padding(px(2))
+                // The switch everybody knows: the knob goes to the end of the line, and the track lights up.
+                ZStack(alignment: isOn ? .trailing : .leading) {
+                    Capsule().fill(isOn ? Theme.lamp : .white.opacity(0.2)).frame(width: px(40), height: px(24))
+                    Circle().fill(.white).frame(width: px(20), height: px(20)).padding(.horizontal, px(2))
                 }
                 Text(title.said).font(.label(15)).foregroundStyle(isOn ? .white : Theme.dim).lineLimit(1)
                 Spacer(minLength: 0)
