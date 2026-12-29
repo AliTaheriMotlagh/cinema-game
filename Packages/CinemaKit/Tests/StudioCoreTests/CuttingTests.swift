@@ -2,7 +2,7 @@ import FilmScience
 import Foundation
 import SoundLab
 import StageModel
-@testable import StudioCore
+import StudioCore
 import Testing
 
 @Suite("In the cutting room") struct CuttingTests {
