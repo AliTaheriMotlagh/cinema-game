@@ -119,11 +119,12 @@ struct EditPanel: View {
     @ViewBuilder private func clip(_ clip: CutClip, of clips: [CutClip]) -> some View {
         let work = bench.work, isFirst = clip.id == 0, isLast = clip.id == clips.count - 1
         let name = work.shot(clip.shot).map { work.title(of: $0, names: bench.names) } ?? ""
-        PanelHead(title: say("\(name), \(clip.length, digits: 1) seconds"), note: words(for: work.join(before: clip.id)))
+        PanelHead(title: say("\(name), \(clip.length, digits: 1) seconds"))
         HStack(spacing: px(6)) {
             PanelButton(title: "Split", symbol: "scissors") { split() }.hotkey("b").accessibilityIdentifier("split")
             PanelButton(title: "Take out", symbol: "trash") { takeOut(clip) }.hotkey("\u{8}").disabled(clips.count < 2).accessibilityIdentifier("takeOut")
         }
+        Text(words(for: work.join(before: clip.id))).font(.label(13)).foregroundStyle(.white.opacity(0.72)).fixedSize(horizontal: false, vertical: true)
         Nudger(title: "Begins", id: "begins", less: "It begins earlier", more: "It begins later") { way in
             bench.edit(as: "begins\(clip.id)") { if isFirst { $0.moveStart(by: way / 12) } else { $0.moveEdge(before: clip.id, to: clip.start + way / 12) } }
             look(at: isFirst ? 0 : bench.work.clips[min(clip.id, bench.work.clips.count - 1)].start)
