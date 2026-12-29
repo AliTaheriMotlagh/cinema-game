@@ -161,3 +161,540 @@ SwiftDriver\ Compilation RollCredits normal arm64 com.apple.xcode.tools.swift.co
 CompileAssetCatalogVariant thinned /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app /Users/runner/work/cinema-game/cinema-game/App/Assets.xcassets (in target 'RollCredits' from project 'RollCredits')
     cd /Users/runner/work/cinema-game/cinema-game
     /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/cinema-game/cinema-game/App/Assets.xcassets --compile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --filter-for-thinning-device-configuration iPhone18,5 --filter-for-device-os-version 26.5 --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/thinned/Assets.car
+
+
+LinkAssetCatalog /Users/runner/work/cinema-game/cinema-game/App/Assets.xcassets (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-linkAssetCatalog --thinned /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app --plist-output /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/AppIcon76x76@2x~ipad.png (in target 'RollCredits' from project 'RollCredits')
+note: Emplaced /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Assets.car (in target 'RollCredits' from project 'RollCredits')
+note: Emplaced /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/AppIcon60x60@2x.png (in target 'RollCredits' from project 'RollCredits')
+
+ProcessInfoPlistFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Info.plist /Users/runner/work/cinema-game/cinema-game/App/Info.plist (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-infoPlistUtility /Users/runner/work/cinema-game/cinema-game/App/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/CinemaKit_StageEngine.bundle -scanforprivacyfile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/CinemaKit_Wording.bundle -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Info.plist
+
+CopySwiftLibs /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/RollCredits --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Frameworks --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/PlugIns --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/SystemExtensions --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.5jRq4b/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.5jRq4b/Metal.xctoolchain --module-name RollCredits --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.rollcredits.game --output /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/RollCredits --dependency-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RollCredits_dependency_info.dat --stringsdata-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RollCredits.SwiftFileList --metadata-file-list /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/RollCredits.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/RollCredits.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/Objects-normal/arm64/RollCredits.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents
+2026-12-29 08:53:40.960 appintentsmetadataprocessor[11210:283151] Starting appintentsmetadataprocessor export
+2026-12-29 08:53:41.127 appintentsmetadataprocessor[11210:283151] Writing Metadata.appintents
+2026-12-29 08:53:41.128 appintentsmetadataprocessor[11210:283151] Metadata root: /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Metadata.appintents
+
+GenerateDSYMFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app.dSYM /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/RollCredits (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/RollCredits -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app.dSYM
+
+ProcessInfoPlistFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Info.plist /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/empty-RollCreditsUITests.plist (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-infoPlistUtility /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/empty-RollCreditsUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/ProductTypeInfoPlistAdditions.plist -scanforprivacyfile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/CinemaKit_Wording.bundle -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Info.plist
+
+CopySwiftLibs /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/RollCreditsUITests --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Frameworks --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/PlugIns --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.5jRq4b/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+2026-12-29 08:54:10.301985+0000 RollCreditsUITests-Runner[11917:285050] [Default] Running tests...
+objc[11917]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109c64310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x109d0c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-29 08:54:16.856.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-29 08:54:16.858.
+Test Suite 'RollCreditsUITests' started at 2026-12-29 08:54:16.858.
+Test Case '-[RollCreditsUITests.RollCreditsUITests testWheelLetsThePanelScroll]' started.
+    t =     0.00s Start Test at 2026-12-29 08:54:16.863
+    t =     1.04s Set Up
+    t =     1.06s Open com.rollcredits.game
+    t =     1.06s     Launch com.rollcredits.game
+2026-12-29 08:54:18.857 xcodebuild[98963:254612] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 08:54:18.857 xcodebuild[98963:254612] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     6.98s         Setting up automation session
+    t =     7.10s             Interface orientation changed to Landscape Right
+    t =     9.99s         Wait for com.rollcredits.game to idle
+    t =    16.08s Waiting 240.0s for "ball.Highlights" Any to exist
+    t =    17.16s     Checking `Expect predicate `existsNoRetry == 1` for object "ball.Highlights" Any`
+    t =    17.17s         Checking existence of `"ball.Highlights" Any`
+    t =    18.73s         Capturing element debug description
+    t =    19.15s     Checking `Expect predicate `existsNoRetry == 1` for object "ball.Highlights" Any`
+    t =    19.15s         Checking existence of `"ball.Highlights" Any`
+    t =    19.42s         Capturing element debug description
+    t =    20.09s     Checking `Expect predicate `existsNoRetry == 1` for object "ball.Highlights" Any`
+    t =    20.09s         Checking existence of `"ball.Highlights" Any`
+    t =    20.83s Find the "ball.Shadows" Any
+    t =    21.28s Find the "ball.Shadows" Other
+    t =    21.94s Find the Target Application 'com.rollcredits.game'
+    t =    22.07s Find the "ball.Shadows" Other
+    t =    22.38s Find the Target Application 'com.rollcredits.game'
+    t =    22.54s Find the "ball.Shadows" Other
+    t =    23.22s Find the Target Application 'com.rollcredits.game'
+    t =    23.32s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    23.32s     Wait for com.rollcredits.game to idle
+    t =    23.32s     Find the Target Application 'com.rollcredits.game'
+    t =    23.41s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    23.52s     Synthesize event
+    t =    23.53s         Find the Target Application 'com.rollcredits.game'
+    t =    23.60s         Find the Target Application 'com.rollcredits.game'
+    t =    23.69s         Find the Target Application 'com.rollcredits.game'
+    t =    23.75s         Find the Target Application 'com.rollcredits.game'
+    t =    23.86s         Find the Target Application 'com.rollcredits.game'
+    t =    24.74s     Wait for com.rollcredits.game to idle
+    t =    24.74s Find the "ball.Shadows" Other
+    t =    24.92s Find the Target Application 'com.rollcredits.game'
+    t =    24.97s Find the "ball.Shadows" Other
+    t =    25.15s Find the Target Application 'com.rollcredits.game'
+    t =    25.23s Find the "ball.Shadows" Other
+    t =    25.38s Find the Target Application 'com.rollcredits.game'
+    t =    25.46s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    25.46s     Wait for com.rollcredits.game to idle
+    t =    25.47s     Find the Target Application 'com.rollcredits.game'
+    t =    25.55s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    25.68s     Synthesize event
+    t =    25.70s         Find the Target Application 'com.rollcredits.game'
+    t =    25.75s         Find the Target Application 'com.rollcredits.game'
+    t =    25.82s         Find the Target Application 'com.rollcredits.game'
+    t =    25.87s         Find the Target Application 'com.rollcredits.game'
+    t =    25.95s         Find the Target Application 'com.rollcredits.game'
+    t =    26.70s     Wait for com.rollcredits.game to idle
+    t =    26.71s Find the "ball.Shadows" Other
+    t =    26.96s Find the Target Application 'com.rollcredits.game'
+    t =    27.05s Find the "ball.Shadows" Other
+    t =    27.30s Find the Target Application 'com.rollcredits.game'
+    t =    27.39s Find the "ball.Shadows" Other
+    t =    27.66s Find the Target Application 'com.rollcredits.game'
+    t =    27.75s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    27.75s     Wait for com.rollcredits.game to idle
+    t =    27.76s     Find the Target Application 'com.rollcredits.game'
+    t =    27.85s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    28.01s     Synthesize event
+    t =    28.02s         Find the Target Application 'com.rollcredits.game'
+    t =    28.18s         Find the Target Application 'com.rollcredits.game'
+    t =    28.36s         Find the Target Application 'com.rollcredits.game'
+    t =    28.44s         Find the Target Application 'com.rollcredits.game'
+    t =    28.60s         Find the Target Application 'com.rollcredits.game'
+    t =    29.44s     Wait for com.rollcredits.game to idle
+    t =    29.45s Find the "ball.Shadows" Other
+    t =    29.95s Find the Target Application 'com.rollcredits.game'
+    t =    30.12s Find the "ball.Shadows" Other
+    t =    30.30s Find the Target Application 'com.rollcredits.game'
+    t =    30.41s Find the "ball.Shadows" Other
+    t =    30.75s Find the Target Application 'com.rollcredits.game'
+    t =    30.90s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    30.90s     Wait for com.rollcredits.game to idle
+    t =    30.92s     Find the Target Application 'com.rollcredits.game'
+    t =    31.03s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    31.20s     Synthesize event
+    t =    31.22s         Find the Target Application 'com.rollcredits.game'
+    t =    31.37s         Find the Target Application 'com.rollcredits.game'
+    t =    31.49s         Find the Target Application 'com.rollcredits.game'
+    t =    31.54s         Find the Target Application 'com.rollcredits.game'
+    t =    31.63s         Find the Target Application 'com.rollcredits.game'
+    t =    32.46s     Wait for com.rollcredits.game to idle
+    t =    32.47s Find the "ball.Shadows" Other
+    t =    32.90s Find the Target Application 'com.rollcredits.game'
+    t =    33.00s Find the "ball.Shadows" Other
+    t =    33.61s Find the Target Application 'com.rollcredits.game'
+    t =    33.66s Find the "ball.Shadows" Other
+    t =    33.95s Find the Target Application 'com.rollcredits.game'
+    t =    34.07s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    34.07s     Wait for com.rollcredits.game to idle
+    t =    34.10s     Find the Target Application 'com.rollcredits.game'
+    t =    34.20s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    34.34s     Synthesize event
+    t =    34.34s         Find the Target Application 'com.rollcredits.game'
+    t =    34.40s         Find the Target Application 'com.rollcredits.game'
+    t =    34.47s         Find the Target Application 'com.rollcredits.game'
+    t =    34.56s         Find the Target Application 'com.rollcredits.game'
+    t =    34.64s         Find the Target Application 'com.rollcredits.game'
+    t =    35.37s     Wait for com.rollcredits.game to idle
+    t =    35.38s Find the "ball.Shadows" Other
+    t =    35.58s Find the Target Application 'com.rollcredits.game'
+    t =    35.63s Find the "ball.Shadows" Other
+    t =    35.80s Find the Target Application 'com.rollcredits.game'
+    t =    35.86s Find the "ball.Shadows" Other
+    t =    36.05s Find the Target Application 'com.rollcredits.game'
+    t =    36.14s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    36.14s     Wait for com.rollcredits.game to idle
+    t =    36.14s     Find the Target Application 'com.rollcredits.game'
+    t =    36.20s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    36.30s     Synthesize event
+    t =    36.31s         Find the Target Application 'com.rollcredits.game'
+    t =    36.37s         Find the Target Application 'com.rollcredits.game'
+    t =    36.45s         Find the Target Application 'com.rollcredits.game'
+    t =    36.54s         Find the Target Application 'com.rollcredits.game'
+    t =    36.61s         Find the Target Application 'com.rollcredits.game'
+    t =    37.35s     Wait for com.rollcredits.game to idle
+    t =    37.36s Find the "ball.Shadows" Other
+    t =    37.58s Find the Target Application 'com.rollcredits.game'
+    t =    37.64s Find the "ball.Shadows" Other
+    t =    37.81s Find the Target Application 'com.rollcredits.game'
+    t =    37.87s Find the "ball.Shadows" Other
+    t =    38.06s Find the Target Application 'com.rollcredits.game'
+    t =    38.15s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    38.15s     Wait for com.rollcredits.game to idle
+    t =    38.15s     Find the Target Application 'com.rollcredits.game'
+    t =    38.24s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    38.42s     Synthesize event
+    t =    38.43s         Find the Target Application 'com.rollcredits.game'
+    t =    38.48s         Find the Target Application 'com.rollcredits.game'
+    t =    38.54s         Find the Target Application 'com.rollcredits.game'
+    t =    38.60s         Find the Target Application 'com.rollcredits.game'
+    t =    38.71s         Find the Target Application 'com.rollcredits.game'
+    t =    39.45s     Wait for com.rollcredits.game to idle
+    t =    39.47s Find the "ball.Shadows" Other
+    t =    39.61s Find the Target Application 'com.rollcredits.game'
+    t =    39.74s Find the "ball.Shadows" Other
+    t =    39.99s Find the Target Application 'com.rollcredits.game'
+    t =    40.05s Find the "ball.Shadows" Other
+    t =    40.22s Find the Target Application 'com.rollcredits.game'
+    t =    40.28s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    40.28s     Wait for com.rollcredits.game to idle
+    t =    40.28s     Find the Target Application 'com.rollcredits.game'
+    t =    40.37s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    40.54s     Synthesize event
+    t =    40.55s         Find the Target Application 'com.rollcredits.game'
+    t =    40.64s         Find the Target Application 'com.rollcredits.game'
+    t =    40.74s         Find the Target Application 'com.rollcredits.game'
+    t =    40.78s         Find the Target Application 'com.rollcredits.game'
+    t =    40.88s         Find the Target Application 'com.rollcredits.game'
+    t =    41.65s     Wait for com.rollcredits.game to idle
+    t =    41.70s Find the "ball.Shadows" Other
+    t =    41.92s Find the Target Application 'com.rollcredits.game'
+    t =    41.98s Find the "ball.Shadows" Other
+    t =    42.11s Find the Target Application 'com.rollcredits.game'
+    t =    42.18s Find the "ball.Shadows" Other
+    t =    42.38s Find the Target Application 'com.rollcredits.game'
+    t =    42.61s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    42.61s     Wait for com.rollcredits.game to idle
+    t =    42.64s     Find the Target Application 'com.rollcredits.game'
+    t =    42.81s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    42.90s     Synthesize event
+    t =    42.91s         Find the Target Application 'com.rollcredits.game'
+    t =    42.99s         Find the Target Application 'com.rollcredits.game'
+    t =    43.09s         Find the Target Application 'com.rollcredits.game'
+    t =    43.18s         Find the Target Application 'com.rollcredits.game'
+    t =    43.28s         Find the Target Application 'com.rollcredits.game'
+    t =    44.01s     Wait for com.rollcredits.game to idle
+    t =    44.03s Find the "ball.Shadows" Other
+    t =    44.41s Find the Target Application 'com.rollcredits.game'
+    t =    44.47s Find the "ball.Shadows" Other
+    t =    44.61s Find the Target Application 'com.rollcredits.game'
+    t =    44.64s Find the "ball.Shadows" Other
+    t =    44.82s Find the Target Application 'com.rollcredits.game'
+    t =    44.89s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    44.89s     Wait for com.rollcredits.game to idle
+    t =    44.91s     Find the Target Application 'com.rollcredits.game'
+    t =    45.01s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    45.09s     Synthesize event
+    t =    45.10s         Find the Target Application 'com.rollcredits.game'
+    t =    45.16s         Find the Target Application 'com.rollcredits.game'
+    t =    45.24s         Find the Target Application 'com.rollcredits.game'
+    t =    45.32s         Find the Target Application 'com.rollcredits.game'
+    t =    45.39s         Find the Target Application 'com.rollcredits.game'
+    t =    46.21s     Wait for com.rollcredits.game to idle
+    t =    46.22s Find the "ball.Shadows" Other
+    t =    46.36s Find the Target Application 'com.rollcredits.game'
+    t =    46.42s Find the "ball.Shadows" Other
+    t =    46.85s Find the Target Application 'com.rollcredits.game'
+    t =    47.23s Find the "ball.Shadows" Other
+    t =    47.99s Find the Target Application 'com.rollcredits.game'
+    t =    48.06s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    48.06s     Wait for com.rollcredits.game to idle
+    t =    48.07s     Find the Target Application 'com.rollcredits.game'
+    t =    48.14s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    48.18s     Synthesize event
+    t =    48.18s         Find the Target Application 'com.rollcredits.game'
+    t =    48.21s         Find the Target Application 'com.rollcredits.game'
+    t =    48.25s         Find the Target Application 'com.rollcredits.game'
+    t =    48.38s         Find the Target Application 'com.rollcredits.game'
+    t =    48.46s         Find the Target Application 'com.rollcredits.game'
+    t =    49.18s     Wait for com.rollcredits.game to idle
+    t =    49.18s Find the "ball.Shadows" Other
+    t =    49.31s Find the Target Application 'com.rollcredits.game'
+    t =    49.35s Find the "ball.Shadows" Other
+    t =    49.47s Find the Target Application 'com.rollcredits.game'
+    t =    49.51s Find the "ball.Shadows" Other
+    t =    49.61s Find the Target Application 'com.rollcredits.game'
+    t =    49.64s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    49.64s     Wait for com.rollcredits.game to idle
+    t =    49.64s     Find the Target Application 'com.rollcredits.game'
+    t =    49.68s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    49.73s     Synthesize event
+    t =    49.73s         Find the Target Application 'com.rollcredits.game'
+    t =    49.77s         Find the Target Application 'com.rollcredits.game'
+    t =    49.82s         Find the Target Application 'com.rollcredits.game'
+    t =    49.88s         Find the Target Application 'com.rollcredits.game'
+    t =    49.94s         Find the Target Application 'com.rollcredits.game'
+    t =    50.64s     Wait for com.rollcredits.game to idle
+    t =    50.64s Find the "ball.Shadows" Other
+    t =    50.78s Find the "ball.Middle" Any
+    t =    50.94s Find the "ball.Middle" Other
+    t =    51.13s Find the Target Application 'com.rollcredits.game'
+    t =    51.19s Find the "ball.Middle" Other
+    t =    51.50s Find the Target Application 'com.rollcredits.game'
+    t =    51.57s Find the "ball.Middle" Other
+    t =    51.71s Find the Target Application 'com.rollcredits.game'
+    t =    51.74s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    51.74s     Wait for com.rollcredits.game to idle
+    t =    51.74s     Find the Target Application 'com.rollcredits.game'
+    t =    51.78s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    51.84s     Synthesize event
+    t =    51.86s         Find the Target Application 'com.rollcredits.game'
+    t =    51.92s         Find the Target Application 'com.rollcredits.game'
+    t =    52.04s         Find the Target Application 'com.rollcredits.game'
+    t =    52.07s         Find the Target Application 'com.rollcredits.game'
+    t =    52.11s         Find the Target Application 'com.rollcredits.game'
+    t =    52.82s     Wait for com.rollcredits.game to idle
+    t =    52.83s Find the "ball.Middle" Other
+    t =    53.12s Find the Target Application 'com.rollcredits.game'
+    t =    53.18s Find the "ball.Middle" Other
+    t =    53.55s Find the Target Application 'com.rollcredits.game'
+    t =    53.70s Find the "ball.Middle" Other
+    t =    54.08s Find the Target Application 'com.rollcredits.game'
+    t =    54.14s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    54.14s     Wait for com.rollcredits.game to idle
+    t =    54.15s     Find the Target Application 'com.rollcredits.game'
+    t =    54.33s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    54.62s     Synthesize event
+    t =    54.68s         Find the Target Application 'com.rollcredits.game'
+    t =    54.76s         Find the Target Application 'com.rollcredits.game'
+    t =    54.85s         Find the Target Application 'com.rollcredits.game'
+    t =    54.95s         Find the Target Application 'com.rollcredits.game'
+    t =    55.01s         Find the Target Application 'com.rollcredits.game'
+    t =    55.72s     Wait for com.rollcredits.game to idle
+    t =    55.73s Find the "ball.Middle" Other
+    t =    55.83s Find the Target Application 'com.rollcredits.game'
+    t =    55.87s Find the "ball.Middle" Other
+    t =    56.29s Find the Target Application 'com.rollcredits.game'
+    t =    56.37s Find the "ball.Middle" Other
+    t =    56.60s Find the Target Application 'com.rollcredits.game'
+    t =    56.70s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    56.70s     Wait for com.rollcredits.game to idle
+    t =    56.73s     Find the Target Application 'com.rollcredits.game'
+    t =    56.91s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    57.11s     Synthesize event
+    t =    57.12s         Find the Target Application 'com.rollcredits.game'
+    t =    57.20s         Find the Target Application 'com.rollcredits.game'
+    t =    57.25s         Find the Target Application 'com.rollcredits.game'
+    t =    57.32s         Find the Target Application 'com.rollcredits.game'
+    t =    57.48s         Find the Target Application 'com.rollcredits.game'
+    t =    58.16s     Wait for com.rollcredits.game to idle
+    t =    58.17s Find the "ball.Middle" Other
+    t =    58.32s Find the Target Application 'com.rollcredits.game'
+    t =    58.39s Find the "ball.Middle" Other
+    t =    58.56s Find the Target Application 'com.rollcredits.game'
+    t =    58.60s Find the "ball.Middle" Other
+    t =    58.72s Find the Target Application 'com.rollcredits.game'
+    t =    58.77s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    58.77s     Wait for com.rollcredits.game to idle
+    t =    58.77s     Find the Target Application 'com.rollcredits.game'
+    t =    58.83s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    58.89s     Synthesize event
+    t =    58.90s         Find the Target Application 'com.rollcredits.game'
+    t =    58.94s         Find the Target Application 'com.rollcredits.game'
+    t =    59.04s         Find the Target Application 'com.rollcredits.game'
+    t =    59.08s         Find the Target Application 'com.rollcredits.game'
+    t =    59.14s         Find the Target Application 'com.rollcredits.game'
+    t =    59.87s     Wait for com.rollcredits.game to idle
+    t =    59.87s Find the "ball.Middle" Other
+    t =    59.96s Find the Target Application 'com.rollcredits.game'
+    t =    60.02s Find the "ball.Middle" Other
+    t =    60.15s Find the Target Application 'com.rollcredits.game'
+    t =    60.18s Find the "ball.Middle" Other
+    t =    60.36s Find the Target Application 'com.rollcredits.game'
+    t =    60.42s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    60.42s     Wait for com.rollcredits.game to idle
+    t =    60.43s     Find the Target Application 'com.rollcredits.game'
+    t =    60.51s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    60.56s     Synthesize event
+    t =    60.57s         Find the Target Application 'com.rollcredits.game'
+    t =    60.67s         Find the Target Application 'com.rollcredits.game'
+    t =    60.71s         Find the Target Application 'com.rollcredits.game'
+    t =    60.77s         Find the Target Application 'com.rollcredits.game'
+    t =    60.83s         Find the Target Application 'com.rollcredits.game'
+    t =    61.59s     Wait for com.rollcredits.game to idle
+    t =    61.63s Find the "ball.Middle" Other
+    t =    63.30s Find the Target Application 'com.rollcredits.game'
+    t =    63.39s Find the "ball.Middle" Other
+    t =    63.62s Find the Target Application 'com.rollcredits.game'
+    t =    63.70s Find the "ball.Middle" Other
+    t =    63.78s Find the Target Application 'com.rollcredits.game'
+    t =    63.83s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    63.83s     Wait for com.rollcredits.game to idle
+    t =    63.84s     Find the Target Application 'com.rollcredits.game'
+    t =    63.88s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    63.93s     Synthesize event
+    t =    63.95s         Find the Target Application 'com.rollcredits.game'
+    t =    63.98s         Find the Target Application 'com.rollcredits.game'
+    t =    64.03s         Find the Target Application 'com.rollcredits.game'
+    t =    64.07s         Find the Target Application 'com.rollcredits.game'
+    t =    64.11s         Find the Target Application 'com.rollcredits.game'
+    t =    64.80s     Wait for com.rollcredits.game to idle
+    t =    64.81s Find the "ball.Middle" Other
+    t =    64.89s Find the Target Application 'com.rollcredits.game'
+    t =    64.93s Find the "ball.Middle" Other
+    t =    65.01s Find the Target Application 'com.rollcredits.game'
+    t =    65.04s Find the "ball.Middle" Other
+    t =    65.11s Find the Target Application 'com.rollcredits.game'
+    t =    65.14s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    65.14s     Wait for com.rollcredits.game to idle
+    t =    65.14s     Find the Target Application 'com.rollcredits.game'
+    t =    65.20s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    65.24s     Synthesize event
+    t =    65.24s         Find the Target Application 'com.rollcredits.game'
+    t =    65.28s         Find the Target Application 'com.rollcredits.game'
+    t =    65.31s         Find the Target Application 'com.rollcredits.game'
+    t =    65.34s         Find the Target Application 'com.rollcredits.game'
+    t =    65.40s         Find the Target Application 'com.rollcredits.game'
+    t =    66.09s     Wait for com.rollcredits.game to idle
+    t =    66.10s Find the "ball.Middle" Other
+    t =    66.23s Find the Target Application 'com.rollcredits.game'
+    t =    66.28s Find the "ball.Middle" Other
+    t =    66.45s Find the Target Application 'com.rollcredits.game'
+    t =    66.50s Find the "ball.Middle" Other
+    t =    66.65s Find the Target Application 'com.rollcredits.game'
+    t =    66.73s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    66.73s     Wait for com.rollcredits.game to idle
+    t =    66.73s     Find the Target Application 'com.rollcredits.game'
+    t =    66.80s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    66.87s     Synthesize event
+    t =    66.88s         Find the Target Application 'com.rollcredits.game'
+    t =    66.92s         Find the Target Application 'com.rollcredits.game'
+    t =    67.04s         Find the Target Application 'com.rollcredits.game'
+    t =    67.10s         Find the Target Application 'com.rollcredits.game'
+    t =    67.20s         Find the Target Application 'com.rollcredits.game'
+    t =    67.90s     Wait for com.rollcredits.game to idle
+    t =    67.91s Find the "ball.Middle" Other
+    t =    68.03s Find the Target Application 'com.rollcredits.game'
+    t =    68.08s Find the "ball.Middle" Other
+    t =    68.24s Find the Target Application 'com.rollcredits.game'
+    t =    68.28s Find the "ball.Middle" Other
+    t =    68.43s Find the Target Application 'com.rollcredits.game'
+    t =    68.49s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    68.49s     Wait for com.rollcredits.game to idle
+    t =    68.50s     Find the Target Application 'com.rollcredits.game'
+    t =    68.55s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    68.60s     Synthesize event
+    t =    68.61s         Find the Target Application 'com.rollcredits.game'
+    t =    68.65s         Find the Target Application 'com.rollcredits.game'
+    t =    68.73s         Find the Target Application 'com.rollcredits.game'
+    t =    68.78s         Find the Target Application 'com.rollcredits.game'
+    t =    68.83s         Find the Target Application 'com.rollcredits.game'
+    t =    69.55s     Wait for com.rollcredits.game to idle
+    t =    69.56s Find the "ball.Middle" Other
+    t =    69.69s Find the Target Application 'com.rollcredits.game'
+    t =    69.74s Find the "ball.Middle" Other
+    t =    69.89s Find the Target Application 'com.rollcredits.game'
+    t =    69.95s Find the "ball.Middle" Other
+    t =    70.10s Find the Target Application 'com.rollcredits.game'
+    t =    70.17s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    70.17s     Wait for com.rollcredits.game to idle
+    t =    70.17s     Find the Target Application 'com.rollcredits.game'
+    t =    70.21s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    70.30s     Synthesize event
+    t =    70.31s         Find the Target Application 'com.rollcredits.game'
+    t =    70.35s         Find the Target Application 'com.rollcredits.game'
+    t =    70.44s         Find the Target Application 'com.rollcredits.game'
+    t =    70.48s         Find the Target Application 'com.rollcredits.game'
+    t =    70.57s         Find the Target Application 'com.rollcredits.game'
+    t =    71.28s     Wait for com.rollcredits.game to idle
+    t =    71.30s Find the "ball.Middle" Other
+    t =    71.57s Find the Target Application 'com.rollcredits.game'
+    t =    71.63s Find the "ball.Middle" Other
+    t =    71.81s Find the Target Application 'com.rollcredits.game'
+    t =    71.86s Find the "ball.Middle" Other
+    t =    72.13s Find the Target Application 'com.rollcredits.game'
+    t =    72.20s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    72.20s     Wait for com.rollcredits.game to idle
+    t =    72.20s     Find the Target Application 'com.rollcredits.game'
+    t =    72.32s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    72.45s     Synthesize event
+    t =    72.50s         Find the Target Application 'com.rollcredits.game'
+    t =    72.60s         Find the Target Application 'com.rollcredits.game'
+    t =    72.68s         Find the Target Application 'com.rollcredits.game'
+    t =    72.76s         Find the Target Application 'com.rollcredits.game'
+    t =    72.84s         Find the Target Application 'com.rollcredits.game'
+    t =    73.57s     Wait for com.rollcredits.game to idle
+    t =    73.58s Find the "ball.Middle" Other
+    t =    73.89s Find the Target Application 'com.rollcredits.game'
+    t =    73.96s Find the "ball.Middle" Other
+    t =    74.53s Find the Target Application 'com.rollcredits.game'
+    t =    74.80s Find the "ball.Middle" Other
+    t =    75.05s Find the Target Application 'com.rollcredits.game'
+    t =    75.13s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    75.13s     Wait for com.rollcredits.game to idle
+    t =    75.13s     Find the Target Application 'com.rollcredits.game'
+    t =    75.20s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    75.31s     Synthesize event
+    t =    75.31s         Find the Target Application 'com.rollcredits.game'
+    t =    75.41s         Find the Target Application 'com.rollcredits.game'
+    t =    75.50s         Find the Target Application 'com.rollcredits.game'
+    t =    75.59s         Find the Target Application 'com.rollcredits.game'
+    t =    75.71s         Find the Target Application 'com.rollcredits.game'
+    t =    76.45s     Wait for com.rollcredits.game to idle
+    t =    76.47s Find the "ball.Middle" Other
+    t =    76.62s Find the "ball.Highlights" Any
+    t =    76.80s Find the "ball.Highlights" Other
+    t =    77.18s Find the Target Application 'com.rollcredits.game'
+    t =    77.29s Find the "ball.Highlights" Other
+    t =    77.73s Find the Target Application 'com.rollcredits.game'
+    t =    77.84s Find the "ball.Highlights" Other
+    t =    78.13s Find the Target Application 'com.rollcredits.game'
+    t =    78.21s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    78.21s     Wait for com.rollcredits.game to idle
+    t =    78.21s     Find the Target Application 'com.rollcredits.game'
+    t =    78.34s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    78.57s     Synthesize event
+    t =    78.63s         Find the Target Application 'com.rollcredits.game'
+    t =    78.73s         Find the Target Application 'com.rollcredits.game'
+    t =    78.82s         Find the Target Application 'com.rollcredits.game'
+    t =    78.92s         Find the Target Application 'com.rollcredits.game'
+    t =    79.05s         Find the Target Application 'com.rollcredits.game'
+    t =    79.82s     Wait for com.rollcredits.game to idle
+    t =    79.83s Find the "ball.Highlights" Other
+    t =    80.03s Find the Target Application 'com.rollcredits.game'
+    t =    80.10s Find the "ball.Highlights" Other
+    t =    80.40s Find the Target Application 'com.rollcredits.game'
+    t =    80.45s Find the "ball.Highlights" Other
+    t =    80.78s Find the Target Application 'com.rollcredits.game'
+    t =    80.86s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    80.87s     Wait for com.rollcredits.game to idle
+    t =    80.87s     Find the Target Application 'com.rollcredits.game'
+    t =    80.98s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    81.07s     Synthesize event
+    t =    81.10s         Find the Target Application 'com.rollcredits.game'
+    t =    81.17s         Find the Target Application 'com.rollcredits.game'
+    t =    81.27s         Find the Target Application 'com.rollcredits.game'
+    t =    81.32s         Find the Target Application 'com.rollcredits.game'
+    t =    81.51s         Find the Target Application 'com.rollcredits.game'
+    t =    82.29s     Wait for com.rollcredits.game to idle
+    t =    82.32s Find the "ball.Highlights" Other
+    t =    82.91s Find the Target Application 'com.rollcredits.game'
+    t =    82.98s Find the "ball.Highlights" Other
+    t =    83.25s Find the Target Application 'com.rollcredits.game'
+    t =    83.35s Find the "ball.Highlights" Other
+    t =    83.67s Find the Target Application 'com.rollcredits.game'
+    t =    83.77s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    83.77s     Wait for com.rollcredits.game to idle
+    t =    83.79s     Find the Target Application 'com.rollcredits.game'
+    t =    83.92s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    84.05s     Synthesize event
+    t =    84.09s         Find the Target Application 'com.rollcredits.game'
+    t =    84.17s         Find the Target Application 'com.rollcredits.game'
+    t =    84.28s         Find the Target Application 'com.rollcredits.game'
+    t =    84.36s         Find the Target Application 'com.rollcredits.game'
+    t =    84.53s         Find the Target Application 'com.rollcredits.game'
+    t =    85.36s     Wait for com.rollcredits.game to idle
+    t =    85.37s Find the "ball.Highlights" Other
+    t =    85.85s Find the Target Application 'com.rollcredits.game'
+    t =    85.93s Find the "ball.Highlights" Other
+    t =    86.11s Find the Target Application 'com.rollcredits.game'
+    t =    86.17s Find the "ball.Highlights" Other
