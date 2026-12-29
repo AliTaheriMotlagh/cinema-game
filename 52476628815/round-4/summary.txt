@@ -9,3 +9,8 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testWheelLetsThePanelScroll]'
 	 Executed 1 test, with 0 failures (0 unexpected) in 47.211 (47.225) seconds
 PASS try-testWheelLetsThePanelScroll (501 s)
 try-testDubbingRoom on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.RollCreditsUITests testDubbingRoom]' passed (86.576 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 86.576 (86.582) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 86.576 (86.584) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 86.576 (86.589) seconds
+PASS try-testDubbingRoom (233 s)

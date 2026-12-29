@@ -220,3 +220,106 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testDubbingRoom]' started.
     t =    50.57s Checking existence of `"take.1" Any`
     t =    51.02s Checking existence of `"dubProblem" Any`
     t =    51.82s Checking existence of `"take.1" Any`
+    t =    52.67s Checking existence of `"dubProblem" Any`
+    t =    53.41s Checking existence of `"take.1" Any`
+    t =    54.22s Checking existence of `"dubProblem" Any`
+    t =    54.60s Checking existence of `"take.1" Any`
+    t =    55.15s Checking existence of `"dubProblem" Any`
+    t =    55.53s Checking existence of `"take.1" Any`
+    t =    55.92s Checking existence of `"dubProblem" Any`
+    t =    56.30s Checking existence of `"take.1" Any`
+    t =    56.69s Checking existence of `"dubProblem" Any`
+    t =    57.03s Checking existence of `"take.1" Any`
+    t =    57.48s Checking existence of `"dubProblem" Any`
+    t =    57.84s Checking existence of `"take.1" Any`
+    t =    58.17s Checking existence of `"dubProblem" Any`
+    t =    58.48s Checking existence of `"take.1" Any`
+    t =    59.06s Checking existence of `"dubProblem" Any`
+    t =    59.50s Checking existence of `"take.1" Any`
+    t =    60.05s Checking existence of `"dubProblem" Any`
+    t =    60.47s Checking existence of `"take.1" Any`
+    t =    60.82s Checking existence of `"dubProblem" Any`
+    t =    61.16s Checking existence of `"take.1" Any`
+    t =    61.52s Checking existence of `"dubProblem" Any`
+    t =    61.77s Checking existence of `"take.1" Any`
+    t =    62.14s Checking existence of `"dubProblem" Any`
+    t =    62.50s Checking existence of `"take.1" Any`
+    t =    63.01s Checking existence of `"dubProblem" Any`
+    t =    63.51s Checking existence of `"take.1" Any`
+    t =    64.00s Checking existence of `"dubProblem" Any`
+    t =    64.54s Checking existence of `"take.1" Any`
+    t =    64.98s Checking existence of `"dubProblem" Any`
+    t =    65.37s Checking existence of `"take.1" Any`
+    t =    65.95s Checking existence of `"dubProblem" Any`
+    t =    66.43s Checking existence of `"take.1" Any`
+    t =    66.90s Checking existence of `"dubProblem" Any`
+    t =    67.39s Checking existence of `"take.1" Any`
+    t =    68.05s Checking existence of `"dubProblem" Any`
+    t =    68.59s Checking existence of `"take.1" Any`
+    t =    69.49s Checking existence of `"dubProblem" Any`
+    t =    69.96s Checking existence of `"take.1" Any`
+    t =    70.27s Checking existence of `"dubProblem" Any`
+    t =    70.60s Checking existence of `"take.1" Any`
+    t =    70.98s Checking existence of `"dubProblem" Any`
+    t =    71.31s Checking existence of `"take.1" Any`
+    t =    71.64s Checking existence of `"dubProblem" Any`
+    t =    72.03s Checking existence of `"take.1" Any`
+    t =    72.39s Checking existence of `"dubProblem" Any`
+    t =    72.72s Checking existence of `"take.1" Any`
+    t =    73.10s Checking existence of `"dubProblem" Any`
+    t =    73.42s Checking existence of `"take.1" Any`
+    t =    73.76s Checking existence of `"dubProblem" Any`
+    t =    73.95s Checking existence of `"take.1" Any`
+    t =    74.15s Checking existence of `"dubProblem" Any`
+    t =    74.39s Checking existence of `"take.1" Any`
+    t =    74.66s Checking existence of `"dubProblem" Any`
+    t =    75.00s Checking existence of `"take.1" Any`
+    t =    75.30s Checking existence of `"dubProblem" Any`
+    t =    75.59s Checking existence of `"take.1" Any`
+    t =    75.95s Checking existence of `"dubProblem" Any`
+    t =    76.19s Checking existence of `"take.1" Any`
+    t =    76.54s Checking existence of `"dubProblem" Any`
+    t =    76.81s Checking existence of `"take.1" Any`
+    t =    77.08s Checking existence of `"dubProblem" Any`
+    t =    77.32s Checking existence of `"take.1" Any`
+    t =    77.75s Checking existence of `"dubProblem" Any`
+    t =    78.28s Checking existence of `"take.1" Any`
+    t =    78.68s Checking existence of `"dubProblem" Any`
+    t =    78.99s Checking existence of `"take.1" Any`
+    t =    79.77s Checking existence of `"dubProblem" Any`
+    t =    80.38s Checking existence of `"take.1" Any`
+    t =    80.76s Checking existence of `"dubProblem" Any`
+    t =    81.10s Checking existence of `"take.1" Any`
+    t =    81.48s Checking existence of `"dubProblem" Any`
+    t =    82.08s Added attachment named 'After the take'
+    t =    82.09s Find the "record" Any
+    t =    82.41s Waiting 20.0s for "jobDone" Any to exist
+    t =    83.46s     Checking `Expect predicate `existsNoRetry == 1` for object "jobDone" Any`
+    t =    83.46s         Checking existence of `"jobDone" Any`
+    t =    83.58s Tap "jobDone" Any
+    t =    83.58s     Wait for com.rollcredits.game to idle
+    t =    83.59s     Find the "jobDone" Any
+    t =    83.72s     Check for interrupting elements affecting "jobDone" Button
+    t =    83.86s     Synthesize event
+    t =    84.21s     Wait for com.rollcredits.game to idle
+    t =    84.26s Waiting 20.0s for "voice.ear" Any to exist
+    t =    85.29s     Checking `Expect predicate `existsNoRetry == 1` for object "voice.ear" Any`
+    t =    85.30s         Checking existence of `"voice.ear" Any`
+    t =    85.62s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testDubbingRoom]' passed (86.576 seconds).
+Test Suite 'RollCreditsUITests' passed at 2026-12-29 09:29:58.866.
+	 Executed 1 test, with 0 failures (0 unexpected) in 86.576 (86.582) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-29 09:29:58.867.
+	 Executed 1 test, with 0 failures (0 unexpected) in 86.576 (86.584) seconds
+Test Suite 'Selected tests' passed at 2026-12-29 09:29:58.868.
+	 Executed 1 test, with 0 failures (0 unexpected) in 86.576 (86.589) seconds
+2026-12-29 09:30:01.377 xcodebuild[66154:430875] [MT] IDETestOperationsObserverDebug: 121.526 elapsed -- Testing started completed.
+2026-12-29 09:30:01.377 xcodebuild[66154:430875] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 09:30:01.377 xcodebuild[66154:430875] [MT] IDETestOperationsObserverDebug: 121.526 sec, +121.526 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/4-try-testDubbingRoom.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
