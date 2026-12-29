@@ -454,3 +454,221 @@ Test Case '-[RollCreditsUITests.TurningUITests testTurningAtAShift]' started.
     t =    23.80s     Device orientation changed to Landscape Left
     t =    23.96s     Interface orientation changed to Landscape Right
     t =    24.24s     Wait for com.rollcredits.game to idle
+    t =    27.11s Added attachment named 'shift 3 left'
+    t =    27.25s Pressing Home button
+    t =    29.85s Open com.rollcredits.game
+    t =    29.86s     Activate com.rollcredits.game
+    t =    29.86s         Interface orientation changed to Portrait
+    t =    29.92s         Wait for com.rollcredits.game to idle
+    t =    32.93s Interface orientation changed to Landscape Right
+    t =    33.16s Added attachment named 'shift 4 back from home'
+    t =    33.24s Tear Down
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtAShift]' passed (33.593 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheMenu]' started.
+    t =     0.00s Start Test at 2026-12-29 23:33:21.525
+    t =     0.05s Set Up
+    t =     0.05s Setting device orientation to Landscape Left
+    t =     0.06s     Wait for com.rollcredits.game to idle
+    t =     0.06s Open com.rollcredits.game
+    t =     0.06s     Launch com.rollcredits.game
+    t =     0.06s         Terminate com.rollcredits.game:24554
+    t =     0.34s             Interface orientation changed to Portrait
+2026-12-29 23:33:22.616 xcodebuild[18108:54821] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 23:33:22.616 xcodebuild[18108:54821] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.50s         Interface orientation changed to Landscape Right
+    t =     2.02s         Setting up automation session
+    t =     4.15s         Wait for com.rollcredits.game to idle
+    t =     6.35s Waiting 40.0s for "back" Any to exist
+    t =     7.37s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =     7.37s         Checking existence of `"back" Any`
+    t =    10.95s Added attachment named 'menu 0 before'
+    t =    11.13s Setting device orientation to Landscape Right
+    t =    11.15s     Device orientation changed to Landscape Right
+    t =    11.32s     Interface orientation changed to Landscape Left
+    t =    11.52s     Wait for com.rollcredits.game to idle
+    t =    14.32s Added attachment named 'menu 1 right'
+    t =    14.39s Setting device orientation to Portrait
+    t =    14.41s     Device orientation changed to Portrait
+    t =    14.42s     Wait for com.rollcredits.game to idle
+    t =    17.12s Added attachment named 'menu 2 standing'
+    t =    17.18s Setting device orientation to Landscape Left
+    t =    17.19s     Device orientation changed to Landscape Left
+    t =    17.27s     Interface orientation changed to Landscape Right
+    t =    17.28s     Wait for com.rollcredits.game to idle
+    t =    20.02s Added attachment named 'menu 3 left'
+    t =    20.11s Pressing Home button
+    t =    20.60s     Interface orientation changed to Portrait
+    t =    22.61s Open com.rollcredits.game
+    t =    22.62s     Activate com.rollcredits.game
+    t =    22.68s         Wait for com.rollcredits.game to idle
+    t =    25.70s Interface orientation changed to Landscape Right
+    t =    25.91s Added attachment named 'menu 4 back from home'
+    t =    26.00s Tear Down
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheMenu]' passed (26.367 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtThePremiere]' started.
+    t =     0.00s Start Test at 2026-12-29 23:33:47.895
+    t =     0.04s Set Up
+    t =     0.05s Setting device orientation to Landscape Left
+    t =     0.06s     Wait for com.rollcredits.game to idle
+    t =     0.06s Open com.rollcredits.game
+    t =     0.06s     Launch com.rollcredits.game
+    t =     0.06s         Terminate com.rollcredits.game:25488
+    t =     0.45s             Interface orientation changed to Portrait
+2026-12-29 23:33:48.978 xcodebuild[18108:54821] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 23:33:48.979 xcodebuild[18108:54821] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.36s         Interface orientation changed to Landscape Right
+    t =     1.66s         Setting up automation session
+    t =     3.60s         Wait for com.rollcredits.game to idle
+    t =     5.75s Waiting 200.0s for "screen" Any to exist
+    t =     6.77s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =     6.77s         Checking existence of `"screen" Any`
+    t =    11.47s         Capturing element debug description
+    t =    11.80s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    11.80s         Checking existence of `"screen" Any`
+    t =    12.94s         Capturing element debug description
+    t =    13.75s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    13.76s         Checking existence of `"screen" Any`
+    t =    13.96s         Capturing element debug description
+    t =    14.80s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    14.80s         Checking existence of `"screen" Any`
+    t =    14.97s         Capturing element debug description
+    t =    15.80s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    15.80s         Checking existence of `"screen" Any`
+    t =    16.05s         Capturing element debug description
+    t =    16.76s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    16.78s         Checking existence of `"screen" Any`
+    t =    17.24s         Capturing element debug description
+    t =    17.76s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    17.76s         Checking existence of `"screen" Any`
+    t =    21.97s Added attachment named 'premiere, the first shot'
+    t =    23.94s Added attachment named 'premiere, the first shot, look 2'
+    t =    26.16s Added attachment named 'premiere, the first shot, look 3'
+    t =    26.54s Tap "screen" Any
+    t =    26.54s     Wait for com.rollcredits.game to idle
+    t =    26.79s     Find the "screen" Any
+    t =    27.05s     Check for interrupting elements affecting "screen" Button
+    t =    27.33s     Synthesize event
+    t =    27.84s     Wait for com.rollcredits.game to idle
+    t =    27.88s Tap "play" Any
+    t =    27.88s     Wait for com.rollcredits.game to idle
+    t =    27.89s     Find the "play" Any
+    t =    28.42s     Check for interrupting elements affecting "play" Button
+    t =    28.80s     Synthesize event
+    t =    29.41s     Wait for com.rollcredits.game to idle
+    t =    30.08s Added attachment named 'premiere 0 before'
+    t =    30.21s Setting device orientation to Landscape Right
+    t =    30.22s     Device orientation changed to Landscape Right
+    t =    30.37s     Interface orientation changed to Landscape Left
+    t =    30.40s     Wait for com.rollcredits.game to idle
+    t =    33.32s Added attachment named 'premiere 1 right'
+    t =    33.65s Setting device orientation to Portrait
+    t =    33.69s     Device orientation changed to Portrait
+    t =    33.72s     Wait for com.rollcredits.game to idle
+    t =    36.74s Added attachment named 'premiere 2 standing'
+    t =    36.97s Setting device orientation to Landscape Left
+    t =    37.40s     Device orientation changed to Landscape Left
+    t =    37.40s     Interface orientation changed to Landscape Right
+    t =    37.41s     Wait for com.rollcredits.game to idle
+    t =    40.28s Added attachment named 'premiere 3 left'
+    t =    40.88s Pressing Home button
+    t =    41.43s     Interface orientation changed to Portrait
+    t =    43.45s Open com.rollcredits.game
+    t =    43.45s     Activate com.rollcredits.game
+    t =    43.51s         Wait for com.rollcredits.game to idle
+    t =    43.58s             Interface orientation changed to Landscape Right
+    t =    46.98s Added attachment named 'premiere 4 back from home'
+    t =    47.30s Tear Down
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtThePremiere]' passed (48.406 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheVoices]' started.
+    t =     0.00s Start Test at 2026-12-29 23:34:36.304
+    t =     0.05s Set Up
+    t =     0.05s Setting device orientation to Landscape Left
+    t =     0.08s     Wait for com.rollcredits.game to idle
+    t =     0.12s Open com.rollcredits.game
+    t =     0.12s     Launch com.rollcredits.game
+    t =     0.12s         Terminate com.rollcredits.game:26289
+    t =     1.38s             Interface orientation changed to Portrait
+2026-12-29 23:34:38.443 xcodebuild[18108:54821] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 23:34:38.444 xcodebuild[18108:54821] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.60s         Interface orientation changed to Landscape Right
+    t =     3.36s         Setting up automation session
+    t =     5.01s         Wait for com.rollcredits.game to idle
+    t =     7.08s Waiting 40.0s for "back" Any to exist
+    t =     8.14s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =     8.14s         Checking existence of `"back" Any`
+    t =    11.80s Added attachment named 'voice 0 before'
+    t =    11.88s Setting device orientation to Landscape Right
+    t =    11.97s     Device orientation changed to Landscape Right
+    t =    11.97s     Interface orientation changed to Landscape Left
+    t =    12.00s     Wait for com.rollcredits.game to idle
+    t =    14.80s Added attachment named 'voice 1 right'
+    t =    14.88s Setting device orientation to Portrait
+    t =    14.91s     Device orientation changed to Portrait
+    t =    14.91s     Wait for com.rollcredits.game to idle
+    t =    17.75s Added attachment named 'voice 2 standing'
+    t =    17.83s Setting device orientation to Landscape Left
+    t =    17.84s     Device orientation changed to Landscape Left
+    t =    17.85s     Wait for com.rollcredits.game to idle
+    t =    20.38s Interface orientation changed to Landscape Right
+    t =    20.65s Added attachment named 'voice 3 left'
+    t =    21.00s Pressing Home button
+    t =    21.42s     Interface orientation changed to Portrait
+    t =    23.55s Open com.rollcredits.game
+    t =    23.55s     Activate com.rollcredits.game
+    t =    23.62s         Wait for com.rollcredits.game to idle
+    t =    26.64s Interface orientation changed to Landscape Right
+    t =    27.01s Added attachment named 'voice 4 back from home'
+    t =    27.20s Tear Down
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheVoices]' passed (27.948 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInALesson]' started.
+    t =     0.00s Start Test at 2026-12-29 23:35:04.251
+    t =     0.08s Set Up
+    t =     0.09s Setting device orientation to Landscape Left
+    t =     0.10s     Wait for com.rollcredits.game to idle
+    t =     0.13s Open com.rollcredits.game
+    t =     0.13s     Launch com.rollcredits.game
+    t =     0.13s         Terminate com.rollcredits.game:27485
+    t =     0.90s             Interface orientation changed to Portrait
+2026-12-29 23:35:05.796 xcodebuild[18108:54821] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 23:35:05.796 xcodebuild[18108:54821] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.20s         Interface orientation changed to Landscape Right
+    t =     2.84s         Setting up automation session
+    t =     6.15s         Wait for com.rollcredits.game to idle
+    t =    11.00s Waiting 40.0s for "back" Any to exist
+    t =    12.04s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    12.04s         Checking existence of `"back" Any`
+    t =    16.17s Added attachment named 'lesson 0 before'
+    t =    16.38s Setting device orientation to Landscape Right
+    t =    16.39s     Device orientation changed to Landscape Right
+    t =    16.66s     Interface orientation changed to Landscape Left
+    t =    16.67s     Wait for com.rollcredits.game to idle
+    t =    19.73s Added attachment named 'lesson 1 right'
+    t =    20.04s Setting device orientation to Portrait
+    t =    20.06s     Device orientation changed to Portrait
+    t =    20.08s     Wait for com.rollcredits.game to idle
+    t =    22.96s Added attachment named 'lesson 2 standing'
+    t =    23.08s Setting device orientation to Landscape Left
+    t =    23.10s     Device orientation changed to Landscape Left
+    t =    23.25s     Interface orientation changed to Landscape Right
+    t =    23.28s     Wait for com.rollcredits.game to idle
+    t =    26.27s Added attachment named 'lesson 3 left'
+    t =    26.40s Pressing Home button
+    t =    26.90s     Interface orientation changed to Portrait
+    t =    29.02s Open com.rollcredits.game
+    t =    29.03s     Activate com.rollcredits.game
+    t =    29.10s         Wait for com.rollcredits.game to idle
+    t =    32.14s Interface orientation changed to Landscape Right
+    t =    32.48s Added attachment named 'lesson 4 back from home'
+    t =    32.60s Tear Down
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInALesson]' passed (33.117 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInTheHouse]' started.
+    t =     0.00s Start Test at 2026-12-29 23:35:37.368
+    t =     0.05s Set Up
+    t =     0.05s Setting device orientation to Landscape Left
+    t =     0.07s     Wait for com.rollcredits.game to idle
+    t =     0.07s Open com.rollcredits.game
+    t =     0.07s     Launch com.rollcredits.game
+    t =     0.07s         Terminate com.rollcredits.game:28062
+    t =     0.82s             Interface orientation changed to Portrait
+2026-12-29 23:35:38.533 xcodebuild[18108:54821] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 23:35:38.533 xcodebuild[18108:54821] [MT] IDELaunchParametersSnapshot: no debugger version
