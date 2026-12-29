@@ -28,6 +28,7 @@ import Wording
 ///     -draftExport         exports small and fast
 ///     -language fa         speaks Persian, or en for English, whatever the device and the player say
 ///     -tour                walks through every kind of screen, and -fullTour through every lesson too
+///     -cuttingTour         the title, the dubbing room, the board of a film and every page of the cutting room
 ///     -dayTour             plays the shooting days by itself
 ///     -ownTour             makes a film from an empty page to the plan for the real set
 ///     -houseTour           walks along the shelves of the rental house

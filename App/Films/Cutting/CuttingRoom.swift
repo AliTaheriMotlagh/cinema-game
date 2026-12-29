@@ -242,6 +242,73 @@ struct CuttingRoom: View {
     }
 }
 
+// MARK: The tour
+
+private extension CuttingRoom {
+    /// Works in the room by itself, one thing after the other, and waits at each of them for its picture.
+    func show(_ guide: (String) async -> Void) async {
+        func wait(_ seconds: Double) async { try? await Task.sleep(for: .seconds(seconds)) }
+        for _ in 0 ..< 600 where desk?.player.tracks == nil || stills.count < bench.work.shots.count { await wait(0.1) }
+        guard let desk, !Task.isCancelled else { return }
+        page = .edit
+        desk.player.glance(at: bench.work.length * 0.4)
+        await guide("edit")
+        bench.edit { $0.split(at: $0.stageTime(at: desk.player.time)) }
+        picked = bench.work.clip(at: desk.player.time + 0.01).map { .clip($0.id) }
+        await guide("edit-piece")
+        if case let .clip(i) = picked { bench.edit { $0.takeOut($0.clips[i]) } }
+        picked = bench.work.seams.first.map { .seam($0.id) }
+        await guide("edit-hole")
+        picked = nil
+        desk.play(from: 1)
+        await wait(2)
+        await guide("edit-playing")
+        desk.player.pause()
+        if let line = bench.work.performance?.lines.dropFirst().first, VoiceTape.isPossible {
+            page = .dub
+            await wait(0.3)
+            picked = .line(line.line.index)
+            desk.player.seek(bench.work.filmTime(of: line.line.time) - 0.8)
+            await guide("dub")
+            booth.pose(.counting(2), approach: 0.6)
+            await guide("dub-count")
+            booth.pose(.idle)
+            // Nobody speaks in a tour, so another voice of the game does it, a little too late.
+            let way = Delivery.feeling("neutral"), cast = bench.work.state.actor(line.actor)?.cast == "theo" ? "mara" : "theo"
+            if let made = await game.voices.booth.record(VoiceRequest(bench.work.spoken(line.line.text), as: .named(cast), way)) {
+                let lead = [Float](repeating: 0, count: Int(1.3 * Audio.rate))
+                await booth.keep(lead + made.audio.left + lead, rate: Audio.rate, cue: 1, line.line, desk, bench, game)
+            }
+            await wait(2)
+            await guide("dub-take")
+            desk.player.pause()
+        }
+        page = .sound
+        await wait(0.3)
+        await guide("sound")
+        let noise = SceneSound.Noise(sound: "telephone", time: bench.work.stageTime(at: bench.work.length * 0.3))
+        bench.edit { $0.lay(noise) }
+        picked = .noise(noise.id)
+        desk.player.glance(at: bench.work.length * 0.3)
+        await wait(2)
+        await guide("sound-noise")
+        picked = .room
+        await guide("sound-air")
+        page = .music
+        bench.writeMusic { $0 = ScoreMood.all[5].piece }
+        bench.edit { $0.moveCue(start: $0.stageTime(at: 2), end: $0.stageTime(at: $0.length * 0.7)) }
+        picked = .music
+        await wait(3)
+        await guide("music")
+        page = .mix
+        desk.play(from: 1)
+        await wait(3)
+        await guide("mix")
+        desk.player.pause()
+        await guide("over")
+    }
+}
+
 extension FilmProject {
     /// Marks every job in the cutting room that somebody has done something for since a film was as it was.
     mutating func settle(against before: FilmProject, finished: Job? = nil) {

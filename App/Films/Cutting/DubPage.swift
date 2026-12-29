@@ -49,6 +49,9 @@ final class DubBooth {
     /// The line is finished, so the take is too.
     func cut() { isStopped = true }
 
+    /// Looks as it does in the middle of a take, for the tour, which has no voice.
+    func pose(_ state: State, approach: Double = 0) { (self.state, self.approach) = (state, approach) }
+
     /// Somebody leaves in the middle. Nothing is kept.
     func stop(_ game: Game) {
         guard isBusy else { return }

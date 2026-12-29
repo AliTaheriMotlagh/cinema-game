@@ -60,11 +60,23 @@ struct Timeline: View {
                 #endif
             }
             .frame(height: Self.height(page, room)).clipShape(.rect(cornerRadius: px(5)))
+            .overlay(alignment: .topTrailing) { counter }
             .accessibilityElement(children: .contain).accessibilityLabel(say("Timeline")).accessibilityValue(say("\(bench.work.visibleClips.count) clips, \(bench.work.length, digits: 1) seconds")).accessibilityIdentifier("timeline")
             if !Device.canPoint { steps }
         }
         .keepsItsSides()
         .onDisappear { glide?.cancel() }
+    }
+
+    /// Minutes, seconds and pictures, as every editor reads them, and how long the scene is.
+    private var counter: some View {
+        Text("\(Self.code(desk.player.time)) / \(Self.code(bench.work.length))").font(.gear(12)).monospacedDigit().foregroundStyle(.white.opacity(0.85)).padding(.horizontal, px(5)).frame(height: px(Self.ruler - 1)).background(Theme.slate.opacity(0.95))
+            .allowsHitTesting(false).accessibilityLabel(say("\(desk.player.time, digits: 1) of \(bench.work.length, digits: 1) seconds")).accessibilityIdentifier("clock")
+    }
+
+    private static func code(_ time: Double) -> String {
+        let pictures = Int((time * 24).rounded(.down))
+        return numerals(String(format: "%d:%02d:%02d", pictures / 1440, pictures / 24 % 60, pictures % 24))
     }
 
     static let reach = 12.0 ... 260.0

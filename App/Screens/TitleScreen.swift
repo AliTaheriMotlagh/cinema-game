@@ -41,6 +41,7 @@ struct TitleScreen: View {
             .padding(px(14)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
         }
         .onAppear { open(); listen() }
+        .onChange(of: game.sheet) { if game.guide != nil || LaunchPlan.current.tour != nil { isExploring = game.sheet == "places" } }
         // The camera changes sides with the words.
         .onChange(of: isMirrored) { if game.path.isEmpty { open() } }
         .onChange(of: game.path.isEmpty) { if !game.path.isEmpty { game.sound.theme(isOn: false) } }

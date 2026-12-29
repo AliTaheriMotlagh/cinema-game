@@ -119,7 +119,7 @@ for phase in $left; do
     [ "$phase" = "$(echo $left | cut -d' ' -f1)" ] || publish "$out"
     began=$SECONDS
     # A request for a platform that another Mac builds is not for this one.
-    case $phase in tour-mac | tour-fa-mac | tour-own-mac) made=Release;; tour-tv | tour-fa-tv | tour-own-tv) made=Release-appletvsimulator;; tour-vision | tour-fa-vision | tour-own-vision) made=Release-xrsimulator;; tour-* | play-small | play-pad | turn-pad | away) made=Release-iphonesimulator;; play-mac) made=Release;; play-tv) made=Release-appletvsimulator;; play-vision) made=Release-xrsimulator;; *) made=;; esac
+    case $phase in tour-mac | tour-fa-mac | tour-own-mac | tour-cut-mac) made=Release;; tour-tv | tour-fa-tv | tour-own-tv | tour-cut-tv) made=Release-appletvsimulator;; tour-vision | tour-fa-vision | tour-own-vision | tour-cut-vision) made=Release-xrsimulator;; tour-* | play-small | play-pad | turn-pad | away) made=Release-iphonesimulator;; play-mac) made=Release;; play-tv) made=Release-appletvsimulator;; play-vision) made=Release-xrsimulator;; *) made=;; esac
     if [ -n "$made" ] && [ ! -d "build/Build/Products/$made/RollCredits.app" ]; then
         case "$made $PHASES " in Release-iphone*" ios "* | Release\ *" mac "* | Release-apple*" tv "* | Release-xr*" vision "*) failed "$phase";; *) say "SKIP $phase"; touch "$state/$phase";; esac
         continue
@@ -232,6 +232,13 @@ print(json.dumps({'version': plistlib.load(open('build/Build/Products/Release/Ro
         say "a build for a phone takes $(du -sm "$home/made" | cut -f1) MB, the game itself $(du -sm "$home/made/Build/Products/Release-iphoneos/RollCredits.app" | cut -f1) MB, the copy of the project $(du -sm "$home/.git" "$home/Content" | awk '{n += $1} END {print n}') MB"
         [ $good = yes ] && passed install || failed install;;
     vision) build "visionOS Simulator" "$out/vision.log" build && passed vision && git rev-parse HEAD > "$state/made-Release-xrsimulator" || failed vision; problems "$out/vision.log" 60 | tee -a "$out/summary.txt";;
+    # The way in, the board of a film and the cutting room, on the sizes that matter.
+    tour-cut-pro) make "iPhone 16 Pro"; tour tour-cut-pro Release-iphonesimulator cut "iPhone 16 Pro$" "iPhone 17 Pro$" && passed "$phase" || failed "$phase";;
+    tour-cut-small) make "iPhone SE (3rd generation)"; spoken=fa tour tour-cut-small Release-iphonesimulator cut "iPhone SE" "iPhone 1[6-9]e" && passed "$phase" || failed "$phase";;
+    tour-cut-pad) spoken=fa tour tour-cut-pad Release-iphonesimulator cut "iPad Pro 11" "iPad Pro" && passed "$phase" || failed "$phase";;
+    tour-cut-mac) tour tour-cut-mac Release cut mac && passed "$phase" || failed "$phase";;
+    tour-cut-tv) tour tour-cut-tv Release-appletvsimulator cut "Apple TV 4K" && passed "$phase" || failed "$phase";;
+    tour-cut-vision) tour tour-cut-vision Release-xrsimulator cut "Vision Pro" && passed "$phase" || failed "$phase";;
     tour-small) tour tour-small Release-iphonesimulator short "iPhone 1[6-9]e" "iPhone SE" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
     tour-pro) make "iPhone 16 Pro"; tour tour-pro Release-iphonesimulator short "iPhone 16 Pro$" "iPhone 17 Pro$" && passed "$phase" || failed "$phase";;
     tour-fa) make "iPhone 16 Pro"; spoken=fa tour tour-fa Release-iphonesimulator full "iPhone 16 Pro$" "iPhone 17 Pro$" && passed "$phase" || failed "$phase";;
