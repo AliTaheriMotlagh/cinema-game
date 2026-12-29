@@ -74,11 +74,17 @@ import Testing
         eye.position = frank.eyes + frank.facing * 1.6
         eye.aim(at: frank.eyes)
         var frame = bench.frame(of: day, from: eye)
+        // The player stands behind Frank here. To an eye that walks behind the player he is in the way, and dissolves.
+        let through = try Self.squares(bench.renderer.still(frame, width: 480, height: 270, warmUp: 20))
+        // An eye of its own follows nobody, and sees whoever stands before it.
+        frame.followed = nil
         let there = try Self.squares(bench.renderer.still(frame, width: 480, height: 270, warmUp: 20))
         frame.crew.removeAll { $0.id == "frank" }
         let gone = try Self.squares(bench.renderer.still(frame, width: 480, height: 270, warmUp: 20))
         let middle = there.indices.filter { (8 ..< 16).contains($0 % 24) }
-        #expect(middle.map { abs(there[$0] - gone[$0]) }.reduce(0, +) / Double(middle.count) > 0.04)
+        func change(_ picture: [Double]) -> Double { middle.map { abs(picture[$0] - gone[$0]) }.reduce(0, +) / Double(middle.count) }
+        #expect(change(there) > 0.04)
+        #expect(change(through) < 0.01, "He stands between the eye and the player")
     }
 
     @Test("Whoever stands right before the eye does not hide the room")
@@ -90,6 +96,8 @@ import Testing
             eye.position = frank.eyes + frank.facing * distance
             eye.aim(at: frank.eyes)
             var frame = bench.frame(of: day, from: eye)
+            // This eye follows nobody. It only comes too near.
+            frame.followed = nil
             let there = try Self.squares(bench.renderer.still(frame, width: 480, height: 270, warmUp: 20))
             frame.crew.removeAll { $0.id == "frank" }
             let gone = try Self.squares(bench.renderer.still(frame, width: 480, height: 270, warmUp: 20))
