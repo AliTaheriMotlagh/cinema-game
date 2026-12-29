@@ -15,3 +15,4 @@ macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'fl
 ✘ Suite "Pictures of the set" failed after 56.906 seconds with 3 issues.
 ↳ /// What somebody sees who stands on the set, and what the film camera beside them sees.
 ✘ Test run with 302 tests in 56 suites failed after 216.549 seconds with 3 issues.
+try-testDubbingRoom on iPhone 17e, iOS-26-5
