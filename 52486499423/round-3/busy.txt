@@ -1,0 +1,14 @@
+27666 998368  32.3    01:44 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+  126   8480   1.1 01:06:53 /usr/libexec/opendirectoryd
+  770   9216   0.8 01:06:10 /System/Library/CoreServices/WiFiAgent.app/Contents/MacOS/WiFiAgent
+  325  11856   0.6 01:06:46 /usr/libexec/secd
+  989  30464   0.4 01:05:57 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd1222227121
+  114  39312   0.3 01:06:53 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    29771.
+Pages active:                                 147978.
+Pages inactive:                               146127.
+Pages speculative:                              1576.
+Pages throttled:                                   0.
+Pages wired down:                             103949.
+Pages purgeable:                                2122.
