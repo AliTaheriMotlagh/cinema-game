@@ -17,3 +17,11 @@ PASS try-testDubbingRoom (233 s)
 FAIL package (198 s)
 Packages/CinemaKit/Tests/StudioCoreTests/CuttingTests.swift:5:18: error: module 'StudioCore' was not compiled for testing [#ModuleNotTestable]
     |                  `- error: module 'StudioCore' was not compiled for testing [#ModuleNotTestable]
+built for iOS Simulator (15 s)
+tour-cut-small on iPhone SE (3rd generation), iOS-26-5
+18 pictures
+voices reel1: 6 lines, 4.8 1.9 3.2 1.7 2.6 1.8 seconds, 6 with lips
+voices reel2: 3 lines, 2.3 7.8 2.1 seconds, 3 with lips
+frames: 26 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-cut-small (509 s)

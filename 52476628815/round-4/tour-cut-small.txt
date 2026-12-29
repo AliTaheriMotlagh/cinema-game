@@ -1,0 +1,5 @@
+18 pictures
+voices reel1: 6 lines, 4.8 1.9 3.2 1.7 2.6 1.8 seconds, 6 with lips
+voices reel2: 3 lines, 2.3 7.8 2.1 seconds, 3 with lips
+frames: 26 a second on average, 0 at worst
+graphics memory: 0 MB at most
