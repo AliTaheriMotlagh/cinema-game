@@ -36,8 +36,11 @@ it on a live set, then make a whole film with every job at once.
 
 - **The rental house:** 102 things that stand on a set. Walk round them, put them together, load the van, and switch on the
   menus of four cameras while the crew waits.
-- **The dubbing room:** hear what is played, find the word that changes a meaning, and give your own voice to an actor. The
-  game follows you word by word.
+- **The cutting room:** one timeline with picture, voices, noises and music, as in any real program. Split, take out, bring back,
+  pull the ends, undo. Lay a telephone under the picture, choose the music by its mood, and mix it all on four faders. The
+  game tells you in plain words what a cut is called and what is wrong with a mix.
+- **The dubbing room:** speak a line of your film again while its picture runs, three beeps before it, and choose the best take.
+  Five exercises for the ear and the voice stand beside it, and the game follows you word by word.
 
 The whole game is in English and in Persian, from right to left, with the words that are used on a Persian set. The actors
 and the crew speak both, with voices that are made on the device. Lines of your own film can be spoken in your voice.
