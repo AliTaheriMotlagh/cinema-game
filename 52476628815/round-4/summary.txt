@@ -3,3 +3,8 @@ swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
 PASS lint (2 s)
 PASS mac (251 s)
 try-testWheelLetsThePanelScroll on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.RollCreditsUITests testWheelLetsThePanelScroll]' passed (47.211 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 47.211 (47.219) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 47.211 (47.222) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 47.211 (47.225) seconds
+PASS try-testWheelLetsThePanelScroll (501 s)

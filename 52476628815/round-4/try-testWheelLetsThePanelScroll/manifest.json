@@ -1,0 +1,26 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "BE3FFBD1-C676-4043-AE68-E1903D96CA53.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The highlights are warmer_0_28EA0D67-102E-40DA-BB65-062B79614804.png",
+        "timestamp" : 1798536360.601
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "D9CF1E12-2777-4A6A-B3B1-51BC9134AC6A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The end of the colour panel_0_8635113B-0AAD-4A9B-857B-72122E951C29.png",
+        "timestamp" : 1798536355.54
+      }
+    ],
+    "testIdentifier" : "RollCreditsUITests/testWheelLetsThePanelScroll()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/RollCreditsUITests/testWheelLetsThePanelScroll"
+  }
+]
