@@ -111,6 +111,17 @@ desk with a limiter behind it. `-tape YES` writes what is heard to a file.
 (`SceneWork.package`), and the crew frames and exposes with it. `CameraTest` compares two of them and `BlindTest` asks for the
 difference; both are pure functions in `StudioCore`.
 
+**Whoever goes to another app finds everything again.** A phone closes a game that lies behind another app and holds much memory, and
+says nothing. So `Game.leave()` (`Core/Away.swift`) lets every screen put its work away (`.keepsWork`), gives back all memory that can
+be filled again (`StageRenderer.rest()`, `SoundStage.rest()`), draws nothing, and writes down the path of screens (`Place`). `comeBack()`
+wakes it, and a new start within three hours opens the same screen. Work that needs the GPU waits in `whenPresent()`; the exporter
+renders shot by shot and repeats the piece that an absence broke. `AVAudioPlayerNode.play()` raises an exception when the system has
+just stopped the engine, and nothing in Swift can catch it, so every player starts through `startPlayer` (`Sources/SystemCalls`).
+
+**A finger in a panel belongs to the panel.** Only the mark of a colour wheel, a lamp on the plan or the ring of a dial takes a touch
+(`Kit/Handles.swift`). Everything else scrolls. A `DragGesture(minimumDistance: 0)` over something large in a scrolling panel takes
+every touch, and the panel stands still.
+
 **A picture that nobody needs is only warmth.** `Pace` says how many pictures a second are wanted and how finely they are drawn, from
 what happens in the picture and from how warm the device is. `Fineness` then watches whether the device keeps up. The graphics of a
 phone choose their own speed and are about 70 % busy whatever they draw, so the time that a picture takes tells nothing: only

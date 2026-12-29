@@ -86,6 +86,8 @@ renderer does when one of them is not is in `Pace.swift` and `Fineness`.
 
 ## What nobody has checked yet
 
+- Going to another app and back on a real phone (new in 1.5.1). The simulator does it without fault, but it never runs out of memory and
+  has no telephone calls. What the player's phone wrote down when the game was closed was never seen.
 - A real iPhone for longer than a quarter of an hour, without a cable, and in the menus of the cameras and a premiere.
 - A real iPad for longer than five minutes, and a lesson there that is turned, with the repair of the lost picture in it.
 - A real Apple TV or Vision Pro at all, and on any device the gyroscope, haptics, the voices of the device, and lamps that go past white.
@@ -117,7 +119,7 @@ The road map has the details and a design for each of these. In short:
 7. **Voices:** a better Persian accent, real male voices, and more to do with the player's own voice.
 8. Menus for more equipment, a real room from the scanner of a phone, practice without an end.
 9. New heads with more expressions, a title in front of the picture house, a more artistic typeface.
-10. Apple TV and Vision Pro in Persian, `OtherDevicesUITests` on iPad and Mac, large text, saving a film while the game is away.
+10. Apple TV and Vision Pro in Persian, `OtherDevicesUITests` on iPad and Mac, large text.
 11. What needs a paid Apple Developer account: TestFlight (see below), iCloud, Game Center, SharePlay.
 
 ## Ways of working that kept it healthy
