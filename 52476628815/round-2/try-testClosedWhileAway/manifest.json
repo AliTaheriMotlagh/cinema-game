@@ -1,0 +1,17 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "28ACDB08-D6B0-48EB-8270-505D4B01B0FC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The same screen after a new start_0_7B3ED451-224D-4700-B1A2-87F7502577FC.png",
+        "timestamp" : 1798533777.556
+      }
+    ],
+    "testIdentifier" : "RollCreditsUITests/testClosedWhileAway()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/RollCreditsUITests/testClosedWhileAway"
+  }
+]

@@ -34,3 +34,8 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testWheelLetsThePanelScroll]'
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
 FAIL try-testWheelLetsThePanelScroll (351 s)
 try-testClosedWhileAway on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.RollCreditsUITests testClosedWhileAway]' passed (52.466 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 52.466 (52.473) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 52.466 (52.474) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 52.466 (52.475) seconds
+PASS try-testClosedWhileAway (198 s)

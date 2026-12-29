@@ -179,3 +179,50 @@ objc[85282]: Class UIAccessibilityLoaderWebShared is implemented in both /Librar
     t =    25.50s         Interface orientation changed to Landscape Right
     t =    26.67s         Setting up automation session
     t =    28.11s         Wait for com.rollcredits.game to idle
+    t =    33.36s Waiting 60.0s for "cast.ruth" Any to exist
+    t =    34.39s     Checking `Expect predicate `existsNoRetry == 1` for object "cast.ruth" Any`
+    t =    34.39s         Checking existence of `"cast.ruth" Any`
+    t =    35.62s Added attachment named 'The same screen after a new start'
+    t =    35.62s Waiting 20.0s for "jobDone" Any to exist
+    t =    36.67s     Checking `Expect predicate `existsNoRetry == 1` for object "jobDone" Any`
+    t =    36.68s         Checking existence of `"jobDone" Any`
+    t =    37.14s Tap "jobDone" Any
+    t =    37.14s     Wait for com.rollcredits.game to idle
+    t =    37.14s     Find the "jobDone" Any
+    t =    37.18s     Check for interrupting elements affecting "jobDone" Button
+    t =    37.26s     Synthesize event
+    t =    37.58s     Wait for com.rollcredits.game to idle
+    t =    38.29s Waiting 20.0s for "job.casting" Any to exist
+    t =    39.34s     Checking `Expect predicate `existsNoRetry == 1` for object "job.casting" Any`
+    t =    39.34s         Checking existence of `"job.casting" Any`
+    t =    40.95s Find the "job.casting" Any
+    t =    41.21s Terminate com.rollcredits.game:86313
+    t =    41.49s     Interface orientation changed to Portrait
+    t =    42.24s Open com.rollcredits.game
+    t =    42.24s     Launch com.rollcredits.game
+2026-12-29 08:43:04.198 xcodebuild[83214:214466] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-29 08:43:04.198 xcodebuild[83214:214466] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    42.67s         Interface orientation changed to Landscape Right
+    t =    43.27s         Setting up automation session
+    t =    45.33s         Wait for com.rollcredits.game to idle
+    t =    49.96s Waiting 40.0s for "onSet" Any to exist
+    t =    50.97s     Checking `Expect predicate `existsNoRetry == 1` for object "onSet" Any`
+    t =    50.98s         Checking existence of `"onSet" Any`
+    t =    52.06s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testClosedWhileAway]' passed (52.466 seconds).
+Test Suite 'RollCreditsUITests' passed at 2026-12-29 08:43:14.412.
+	 Executed 1 test, with 0 failures (0 unexpected) in 52.466 (52.473) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-29 08:43:14.412.
+	 Executed 1 test, with 0 failures (0 unexpected) in 52.466 (52.474) seconds
+Test Suite 'Selected tests' passed at 2026-12-29 08:43:14.413.
+	 Executed 1 test, with 0 failures (0 unexpected) in 52.466 (52.475) seconds
+2026-12-29 08:43:15.567 xcodebuild[83214:214466] [MT] IDETestOperationsObserverDebug: 79.437 elapsed -- Testing started completed.
+2026-12-29 08:43:15.567 xcodebuild[83214:214466] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 08:43:15.567 xcodebuild[83214:214466] [MT] IDETestOperationsObserverDebug: 79.437 sec, +79.437 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/2-try-testClosedWhileAway.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
