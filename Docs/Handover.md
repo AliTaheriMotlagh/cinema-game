@@ -93,6 +93,8 @@ renderer does when one of them is not is in `Pace.swift` and `Fineness`.
 
 - Going to another app and back on a real phone (new in 1.5.1). The simulator does it without fault, but it never runs out of memory and
   has no telephone calls. What the player's phone wrote down when the game was closed was never seen.
+- The cutting room (new in 1.6) on any real device: whether a finger finds the yellow ends of a clip on a small phone, and whether the count and
+  the picture stay together when a real microphone is open. The delay of a loudspeaker over Bluetooth is not taken into account.
 - A real iPhone for longer than a quarter of an hour, without a cable, and in the menus of the cameras and a premiere.
 - A real iPad for longer than five minutes, and a lesson there that is turned, with the repair of the lost picture in it.
 - A real Apple TV or Vision Pro at all, and on any device the gyroscope, haptics, the voices of the device, and lamps that go past white.
