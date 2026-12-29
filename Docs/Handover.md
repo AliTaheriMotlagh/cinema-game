@@ -178,6 +178,8 @@ On GitHub, the `Workshop` workflow runs any list of these phases on one Mac and 
 play-vision tour-small tour-pro tour-large tour-pad tour-mac tour-tv tour-vision tour-days tour-fa tour-fa-small tour-fa-pad
 tour-fa-mac tour-fa-days tour-fa-tv tour-fa-vision tour-own tour-fa-own tour-fa-own-pad tour-own-mac tour-own-tv tour-own-vision voices install pack`. It works on the branch it was started on. In a commit message `[again lint]` asks
 for a phase once more, `[follow next]` sends the Mac to another branch, and `[enough]` sends it home.
+Never merge into a branch while a Mac works on it. Its copy has no history, so it reads the messages of the whole other side, finds an old
+`[enough]` among them and goes home.
 The branch holds nothing but those logs and pictures, over a gigabyte by now. Nothing needs it, so delete it whenever you like.
 The same goes for the branches `own`, `next` and `probe`: `main` has everything that was in them and works.
 
