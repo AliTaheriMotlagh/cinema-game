@@ -1,0 +1,14 @@
+85901 647984 186.6   00:07 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+  126  18192  28.1   50:56 /usr/libexec/opendirectoryd
+85894  32176  22.9   00:08 /usr/libexec/triald
+  496  21088  20.0   50:33 /System/Library/PrivateFrameworks/AssistantServices.framework/Versions/A/Support/assistantd
+86063  26784  17.9   00:01 /System/Library/PrivateFrameworks/ContinuousDialogManagerService.framework/assistant_cdmd
+ 1027  30752   9.2   49:40 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd2346671446
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    38682.
+Pages active:                                 158538.
+Pages inactive:                               129880.
+Pages speculative:                             28461.
+Pages throttled:                                   0.
+Pages wired down:                              87704.
+Pages purgeable:                                 697.

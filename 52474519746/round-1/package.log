@@ -1,0 +1,424 @@
+Building for production...
+[0/24] Write sources
+[1/24] /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/arm64-apple-macosx/release/CinemaKitPackageTests.derived/runner.swift
+[2/24] Write sources
+[15/24] Copying fa.json
+[16/24] Copying Shaders
+[17/24] Write sources
+[18/24] Write swift-version-7974D3F7F03D5E95.txt
+[19/25] Compiling StageShared shared.c
+[21/25] Compiling Wording Language.swift
+[22/27] Compiling FilmScience ColorScience.swift
+[23/29] Compiling WordingTests CompletenessTests.swift
+[24/30] Compiling FilmScienceTests FilmScienceTests.swift
+[25/30] Compiling StageModel Bounce.swift
+[26/32] Compiling SoundLab Audio.swift
+[27/33] Compiling StageModelTests LocationTests.swift
+[28/34] Compiling SoundLabTests RecordingTests.swift
+[29/34] Compiling StageEngine CameraShelf.swift
+[30/34] Compiling StudioCore Breakdown.swift
+[31/35] Compiling StageBench StageBench.swift
+[32/38] Compiling StageEngineTests EquipmentTests.swift
+[33/38] Compiling stageshot Days.swift
+[33/38] Write Objects.LinkFileList
+[34/38] Linking stageshot
+[36/38] Compiling StudioCoreTests CameraMenuTests.swift
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+`- /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Tests/StudioCoreTests/OwnFilmTests.swift:62:125: note: expanded code originates here
+ 60 |                 }
+ 61 |                 // The evening sun comes in through the window.
+ 62 |                 #expect(try flat.sunlit(through: #require(flat.openings.first { !$0.isDoor })).contains { $0.contains(17) })
+    |                 `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkValue(try flat.sunlit(through: #require(flat.openings.first { !$0.isDoor })).contains { $0.contains(17) },expression: .__fromSyntaxNode("try flat.sunlit(through: #require(flat.openings.first { !$0.isDoor })).contains { $0.contains(17) }"),comments: [.__line("// The evening sun comes in through the window.")],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    +-------------------------------------------------------------------
+ 63 |                 #expect(story.isPersian == (language == .persian))
+ 64 |             }
+[37/39] Compiling CinemaKitPackageTests runner.swift
+[37/39] Write Objects.LinkFileList
+[38/39] Linking CinemaKitPackageTests
+Build complete! (225.64s)
+[0/1] Planning build
+Test Suite 'All tests' started at 2026-12-29 08:33:16.541.
+Test Suite 'All tests' passed at 2026-12-29 08:33:16.549.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.008) seconds
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Voices" started.
+◇ Suite "Score" started.
+◇ Suite "Foley and rooms" started.
+◇ Suite "Loudness" started.
+◇ Suite "Mixing" started.
+◇ Suite "Voices" started.
+◇ Suite WordingTests started.
+◇ Suite "Recorded sounds" started.
+◇ Suite CompletenessTests started.
+◇ Suite "Light and sun" started.
+◇ Suite "Optics" started.
+◇ Suite "Composition and coverage" started.
+◇ Suite "Colour" started.
+◇ Suite "Exposure" started.
+◇ Suite "Saving" started.
+◇ Suite "The dubbing room" started.
+◇ Suite "The clock of a film that plays" started.
+◇ Suite "Pictures of the set" started.
+◇ Suite "Changing your mind in production" started.
+◇ Suite "The equipment room" started.
+◇ Suite "Renderer" started.
+◇ Suite "On set" started.
+◇ Suite "Pace" started.
+◇ Suite FilmCallTests started.
+◇ Suite "Content" started.
+◇ Suite "Testing cameras for a film" started.
+◇ Suite "Lost pictures" started.
+◇ Suite "Point of view" started.
+◇ Suite "Reviews" started.
+◇ Suite "Fineness" started.
+◇ Suite "The crew makes a film" started.
+◇ Suite "Performance" started.
+◇ Suite "Curriculum" started.
+◇ Suite "Lamps" started.
+◇ Suite OwnFilmTests started.
+◇ Suite "The director's road" started.
+◇ Suite "Camera" started.
+◇ Suite LocationTests started.
+◇ Suite "Lessons that tell" started.
+◇ Suite "Speech" started.
+◇ Suite "Keeping something right" started.
+◇ Suite WalkerTests started.
+◇ Suite "Whose film is it" started.
+◇ Suite "Film project" started.
+◇ Suite "Lessons on the set" started.
+◇ Suite ShiftTests started.
+◇ Suite "Moments in a scene" started.
+◇ Suite "Watching an answer being built" started.
+◇ Suite "Scoring" started.
+◇ Suite "Camera menus" started.
+◇ Suite PlanTests started.
+◇ Suite TonguesTests started.
+◇ Suite "The shooting day" started.
+◇ Test "The same settings give the same piece; it fits its length and does not clip" started.
+◇ Test "Men speak lower than women, and no two actors have the same voice" started.
+◇ Test "A Persian word is strong where people make it strong" started.
+◇ Test "At studio quality a voice stays itself, and an s gets the air above it" started.
+◇ Test "Settings change the music the way they say" started.
+◇ Test "Text is read as people read it" started.
+◇ Test "A word that somebody leans on is higher, longer and louder than the same word without" started.
+◇ Test "Every word of a line is heard, one after another, and nothing is louder than the tape takes" started.
+◇ Test "A sound that English writes with two letters is one sound, and two sounds stay two" started.
+◇ Test "Both voices speak as they were taught, to the last digit that can be heard" started.
+◇ Test "Nothing to say is no recording, and a page without a full stop is still read to its end" started.
+◇ Test "A feeling is heard: fear is high, grief is slow and low, a whisper has no voice" started.
+◇ Test "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test "Every sound is audible, finite and does not clip" started.
+◇ Test "Reverberation dies away" started.
+◇ Test "A hammer behind the wall and the bars at the end of a job are audible and do not clip" started.
+◇ Test "Loops fill their length without a gap" started.
+◇ Test "A word changes its sound before another: his way and the face are written the same" started.
+◇ Test "No two steps are the same, and the same step always is" started.
+◇ Test "Every place has a room tone, quieter than speech" started.
+◇ Test "A 1 kHz tone at −23 dBFS in both channels reads −23 LUFS (EBU Tech 3341, case 1)" started.
+◇ Test "Normalising hits the target and never clips" started.
+◇ Test "Silence does not lower the reading" started.
+◇ Test "Faders are in decibels" started.
+◇ Test "Only the music under the words counts against them" started.
+◇ Test "A line is recorded once, with its words in order, and nobody else has to wait for it" started.
+◇ Test "Whoever shouts is louder than whoever whispers, and both can be understood" started.
+◇ Test "A line fits into the time it has, and its words move with it" started.
+◇ Test "Music ducks under a voice and comes back" started.
+◇ Test "A telephone takes the bottom and the top away, and neither it nor a radio changes how loud somebody is" started.
+◇ Test "Without recordings every sound is still there" started.
+◇ Test "A word that was forgotten is reported once, and still shown" started.
+◇ Test "A sentence can be put away and said later in another language" started.
+◇ Test "The game's own tune stays inside what the players can reach, and comes home" started.
+◇ Test "Half an orchestra is refused" started.
+◇ Test "The recordings open, and the orchestra plays them at the right loudness" started.
+◇ Test "A recorded note is played at the pitch that was asked for, and held as long as it was asked for" started.
+◇ Test "The device chooses the first language" started.
+◇ Test "Latin words stay in one piece on a Persian line" started.
+◇ Test "A recorded step sounds on every ground, and a wet one splashes" started.
+◇ Test "Persian has its own numerals" started.
+◇ Test "Every recording the game asks for is in the folder" started.
+◇ Test "No English is left standing in the Persian" started.
+◇ Test "Every sentence in the source has a Persian one" started.
+◇ Test "The dictionary holds nothing the game no longer says" started.
+◇ Test "Every blank is filled in both languages" started.
+◇ Test "English fills its blanks and hides its notes" started.
+◇ Test "Twice as far is a quarter as bright" started.
+◇ Test "A dolly zoom keeps the subject the same height" started.
+◇ Test "Depth of field widens when the iris closes and narrows on a longer lens" started.
+◇ Test "A 50 mm lens on Super 35 sees about 28 degrees across" started.
+◇ Test "The Persian is written with Persian letters" started.
+◇ Test "The sun rises in the east, stands south at noon, and warms as it sets" started.
+◇ Test "Crossing the line changes sides, and small moves are jump cuts" started.
+◇ Test "Looking room belongs in front of the eyes" started.
+◇ Test "Points at the focus distance are sharp; blur grows either side" started.
+◇ Test "Shot sizes cover every distance without gaps" started.
+◇ Test "A smooth push scores above a shaky one" started.
+◇ Test "White balance turns its own lamp neutral" started.
+◇ Test "Tungsten is redder than daylight" started.
+◇ Test "Hue, saturation and value survive a round trip" started.
+◇ Test "Log and display curves undo themselves" started.
+◇ Test "Each control moves exposure by the stops a camera team expects" started.
+◇ Test "A light meter and the picture agree on middle grey" started.
+◇ Test "A neutral grade changes nothing" started.
+◇ Test "A damaged file is set aside, not lost" started.
+◇ Test "A role is earned only when all its lessons are passed" started.
+◇ Test "Whoever keeps the time fits the lips, and whoever hurries does not" started.
+◇ Test "Progress keeps the best score and counts attempts" started.
+◇ Test "Every round can be asked, in both languages, and is drawn alike for the same seed" started.
+◇ Test "A good ear needs no third time" started.
+◇ Test "A feeling is told from a plain take, and from another feeling" started.
+◇ Test "Whoever leans on the right word is heard, and whoever leans on another one is not" started.
+◇ Test "172.8 degrees removes 50 Hz flicker at 24 frames a second; 144 also works" started.
+◇ Test "A line from the microphone gets lips" started.
+◇ Test "Another line is not this line" started.
+◇ Test "Follows a sound card that is a little slow, without a jump" started.
+◇ Test "A picture that hangs for ten seconds does not swallow the scene" started.
+◇ Test "A sound that comes late is waited for" started.
+◇ Test "A sound that starts ahead of the picture is sent back, and a confused sound card cannot hold the film" started.
+◇ Test "Even a picture every second brings the film to its end" started.
+◇ Test "The poster frame stays inside the picture" started.
+◇ Test "New blocking throws away everything that was shot" started.
+◇ Test "The stop is one decision for the whole scene" started.
+◇ Test "Everything on the shelves has words, and every word has something on the shelves" started.
+◇ Test "Trimming keeps the picture that was on screen, and the edit stays inside" started.
+◇ Test "Jobs can be taken and handed back" started.
+◇ Test "A quick right answer is worth more than a slow one, and a wrong one is worth nothing" started.
+◇ Test "Every model can be put together, and what comes too early says why" started.
+◇ Test "Every part and every handle has a name, in every model" started.
+◇ Test "Every round has one right answer among four" started.
+◇ Test "Clean work scores full marks, and guessing does not pass" started.
+◇ Test "A new take of an angle replaces the player's old one and keeps its cuts" started.
+◇ Test "The less there is to see, the fewer pictures there are, and none for nobody" started.
+◇ Test "The small picture on the glass is what the film camera sees" started.
+◇ Test "The warmer a device is, the less it has to do" started.
+◇ Test "A phone does at most half of what it did when it got hot, and walking about still looks alive" started.
+◇ Test "The picture keeps its lines when somebody takes hold of the camera, because new ones start without a memory" started.
+◇ Test "Every picture stands on the screen for the same time" started.
+◇ Test "Whoever breathes stands still, and whoever walks or looks round does not" started.
+◇ Test "The set obeys the inverse square law" started.
+◇ Test "Wise answers fill the house, and careless ones empty it" started.
+◇ Test "An old film without a telephone still opens" started.
+◇ Test "The telephone rings once for every job the player finishes, and for no other" started.
+◇ Test "The next day is in a job the player knows, until every day has been good" started.
+◇ Test "Every texture reads to its last byte, and a damaged one is an error" started.
+◇ Test "Every call is a decision: three answers, one of them wise, and the wise one seldom free" started.
+◇ Test "Textures hold what MetalKit reads from the same files" started.
+◇ Test "Every actor, texture and mark that data refers to exists" started.
+◇ Test "A machine that knows its lines plays every part of every scene" started.
+◇ Test "No light gets into a mouth from the inside" started.
+◇ Test "Whoever is in the picture cannot be off screen, and nobody at all is" started.
+◇ Test "A picture that the phone takes away does not spoil the ones after it" started.
+◇ Test "Standing beside somebody’s eyes is seeing with them" started.
+◇ Test "Where the crew gives as much light as a package needs, nothing but that package is different" started.
+◇ Test "Another package shows the same picture just as bright" started.
+◇ Test "Every part can be set and read again, and has a word for everything" started.
+◇ Test "The camera of a film is in every scene, and the crew shoots with it" started.
+◇ Test "In the blind test exactly one thing is different, and it is among the four" started.
+◇ Test "A larger sensor and an open iris leave less of it sharp, and little light asks for more ISO" started.
+◇ Test "Our own gear counts as soon as a corner of it is in the picture" started.
+◇ Test "Guessing is worth less each time" started.
+◇ Test "Meters print the way meters do" started.
+◇ Test "Every measured quality has something to say, both ways" started.
+◇ Test "Board notes name each demand and every extra check" started.
+◇ Test "A take is worth what it held on average, and the notes talk about its worst moment" started.
+◇ Test "A picture that nobody wanted for a while was not late" started.
+◇ Test "Early and late are told apart" started.
+◇ Test "When there is less to draw again, the lines come back" started.
+◇ Test "What was taken away for nothing comes back" started.
+◇ Test "A phone that has time to spare keeps all of its lines" started.
+◇ Test "A device that cannot keep up draws coarser until it does, and soon" started.
+◇ Test "Help costs points but never fails finished work" started.
+◇ Test "A lost stretch is named by where it happened" started.
+◇ Test "Lines follow each other, and recorded lines keep their length" started.
+◇ Test "Walking gets there and stops" started.
+◇ Test "Boards start unsolved and their answers satisfy every rule" started.
+◇ Test "Every role can be learned, and every lesson belongs to one" started.
+◇ Test "Every story can be finished without the player, and the critics watch it" started.
+◇ Test "Every lesson says why and how" started.
+◇ Test "Sliders start wrong and the known answer meets every reading" started.
+◇ Test "Questions have exactly one right answer, and say why" started.
+◇ Test "Diffusion costs light and makes the source bigger" started.
+◇ Test "The sun comes in where it can" started.
+◇ Test "A measured room is filmed by the light of its windows" started.
+◇ Test "Moving a mark on the floor plan moves the actor, and the lamps stay" started.
+◇ Test "Every fixture gives light, and dimming takes it away" started.
+◇ Test "The example can be filmed as it is, in both languages" started.
+◇ Test "A blank script can be staged at once" started.
+◇ Test "An own film survives a night on the shelf" started.
+◇ Test "People come and go without leaving loose ends" started.
+◇ Test "A lens that is not in the bag is replaced by the nearest one that is" started.
+◇ Test "Dropping a location sends its scenes to the stage" started.
+◇ Test "Rewriting a line keeps the light, and moving a scene starts it again" started.
+◇ Test "Few hands take longer" started.
+◇ Test "On the set everybody goes by the name they have in the story" started.
+◇ Test "The next lesson follows the job you are learning" started.
+◇ Test "Every stop on it exists, comes once, and all of the director's own lessons are there" started.
+◇ Test "What was learned for one job counts for the other" started.
+◇ Test "Aiming puts the target in the middle of the frame" started.
+◇ Test "Takes survive being saved" started.
+◇ Test "Panning past south takes the short way round" started.
+◇ Test "Every set that is built can be drawn" started.
+◇ Test "A take plays back what was recorded" started.
+◇ Test "A place sounds like what stands in it" started.
+◇ Test "A lamp stands on the table it was put on" started.
+◇ Test "A lamp that is carried out of the set takes its light along" started.
+◇ Test "A window is a hole of the size that was measured" started.
+◇ Test "Nothing can be put where it does not fit" started.
+◇ Test "Walls look into the room" started.
+◇ Test "Every lamp has a switch that turns off its own shade and no other" started.
+◇ Test "Every prop stands on the floor, on its table or on the wall, at its own size" started.
+◇ Test "The right answer is not always in the same place" started.
+◇ Test "Suspense is the time between our knowing and theirs" started.
+◇ Test "Nobody has to act to be read: small on a stage is large in a close-up" started.
+◇ Test "Longer lines take longer" started.
+◇ Test "Every second of a take counts, even when the pictures stutter or stop" started.
+◇ Test "Every answer that is a picture has its own" started.
+◇ Test "A rule reaches the camera team, the editor and the press" started.
+◇ Test "Staying on the wrong face, coming close too early and cutting into a silence all cost" started.
+◇ Test "Trimming keeps the opening and never repeats a shot" started.
+◇ Test "Mouth shapes stay inside the line and in order" started.
+◇ Test "A note for one line sends the scene back to rehearsal, and handing the job back takes it away" started.
+◇ Test "What the actors are given to do is noticed" started.
+◇ Test "The company cuts a scene from the side of the one it belongs to" started.
+◇ Test "The way leads round whatever stands there" started.
+◇ Test "Whoever is going to sit has their head where the camera looks for it" started.
+◇ Test "A performance from before opens, and one without new things looks like one from before" started.
+◇ Test "Whoever sits down sits on the chair and gets up again" started.
+◇ Test "Whoever walks into a wall goes along it" started.
+◇ Test "A way is as long as somebody walks it, and a place that nobody gets to has none" started.
+◇ Test "Films saved before there were rules still open" started.
+◇ Test "Whoever stands between the eye and the body it follows is in the way, and nobody else is" started.
+◇ Test "An editor who has cut the film keeps the cut when the rule or the side changes" started.
+◇ Test "Nobody’s scene is shared fairly" started.
+◇ Test "Cutting keeps the edit in order, without repeats" started.
+◇ Test "A piece of a day is the same as in the day" started.
+◇ Test "Somebody who stands on the goal does not close the way to it" started.
+◇ Test "Hands close round a pole and stay on it" started.
+◇ Test "The foot that carries somebody stays where it is" started.
+◇ Test "Exposure correction lands on target within the limits of the camera" started.
+◇ Test "A film is acted in one language, and in another only from the beginning" started.
+◇ Test "Every stage lesson starts unsolved and its reference solution wins" started.
+◇ Test "Every job has its day" started.
+◇ Test "A mishap changes a set that was right, and nothing else" started.
+◇ Test "Good judgement and good work earn three stars, and bad judgement does not pass" started.
+◇ Test "Everybody who says something has a voice" started.
+◇ Test "A day that runs out of something is lost" started.
+◇ Test "Good work that took all day is still good work, and it took all day" started.
+◇ Test "Hardly any choice is free" started.
+◇ Test "Words land on whoever did not say them" started.
+◇ Test "What somebody did comes back at night" started.
+◇ Test "A silence is a gap that somebody could fill" started.
+◇ Test "Each tap counts once and stray taps cost" started.
+◇ Test "Being close is worth more than being far" started.
+◇ Test "It starts at one setup and ends exactly at the other" started.
+◇ Test "Stars follow the score" started.
+◇ Test "Angles take the short way, glass moves in stops" started.
+◇ Test "Fifty hertz stand still at 172.8 degrees" started.
+◇ Test "Every task can be done with the lines this camera has, and is not done already" started.
+◇ Test "The camera gives way where it has to, and says so" started.
+◇ Test "A day has five tasks, and clean work counts" started.
+◇ Test "A film that was made in the game comes back as days, setups and lamps" started.
+◇ Test "Everything has its price on the card" started.
+◇ Test "What is missing on the shelf is missing in the plan" started.
+◇ Test "Stopping for a fault is praised, and stopping for nothing is not" started.
+◇ Test "Every scene knows who wears what, and what has to be in the room" started.
+◇ Test "A note after a print leaves that print behind" started.
+◇ Test "A day without a print is a day without a film" started.
+◇ Test "Turning in costs less than turning round" started.
+◇ Test "A good day ends well, whatever goes wrong" started.
+◇ Test "The actors arrive with something that is not the scene" started.
+◇ Test "More than two notes at once is worse than two" started.
+◇ Test "A reading changes the words, the silences and the voice, and nothing else" started.
+◇ Test "Printing everything without looking costs you" started.
+◇ Test "Some are best the first time, and some have to find it" started.
+◇ Test "Behind the first menu nobody stands under the words" started.
+◇ Test "The sky goes, and the wide shot goes with it" started.
+◇ Test "A scene that was directed line by line survives being saved" started.
+◇ Test "Filming what they brought is not enough" started.
+◇ Test "Lamps have a name in both languages, and keep the letter of the actor they stand for" started.
+◇ Test "Whatever a goal reads, it reads it in the language of the game" started.
+◇ Test case passing 1 argument language → "fa" to "Men speak lower than women, and no two actors have the same voice" started.
+◇ Test case passing 1 argument language → "en" to "Men speak lower than women, and no two actors have the same voice" started.
+◇ Test case passing 2 arguments text → "صورتش", wanted → "s u r ˈa t a ʃ" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "دسته", wanted → "d a s t ˈe" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "بدنش", wanted → "b a d ˈa n a ʃ" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "خوبیه", wanted → "x ˈu b i j e" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "قبلیه", wanted → "q a b l ˈi j e" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "چراغ‌هایش", wanted → "tʃ e r ɑ q h ˈɑ j a ʃ" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "پالتوت", wanted → "p ɑ l t ˈo t" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "همه‌شون", wanted → "h a m ˈa ʃ u n" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "نمی‌خوام", wanted → "n ˈe m i x ɑ m" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "بذار", wanted → "b ˈe z ɑ r" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "نکن", wanted → "n ˈa k o n" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "نشون", wanted → "n e ʃ ˈu n" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "گرفتمش", wanted → "ɡ e r ˈe f t a m" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "بودنش", wanted → "b u d ˈa n a ʃ" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "نوشته", wanted → "n e v e ʃ t ˈe" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "برمی‌گردم", wanted → "b ˈa r m i" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "برنمی‌گردم", wanted → "b a r n ˈe m i" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "بردار", wanted → "b ˈa r d ɑ r" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "ولی خیلی", wanted → "v ˈa l i <sp> x ˈe j l i" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "برداشت سوم", wanted → "b a r d ˈɑ ʃ t" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "حتما", wanted → "h ˈa t m a n" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 3 arguments text → "I read it yesterday. Read it to me.", first → "ɹ ˈɛ d", second → "ɹ ˈiː d" to "Text is read as people read it" started.
+◇ Test case passing 3 arguments text → "24 frames", first → "t w ˈɛ n t i <sp> f ˈoːɹ <sp> f ɹ ˈeɪ m z", second → "<eos>" to "Text is read as people read it" started.
+◇ Test case passing 3 arguments text → "INT. KITCHEN", first → "ɪ n t ˈiə ɹ ɪ ɚ", second → "k ˈɪ tʃ ə n" to "Text is read as people read it" started.
+◇ Test case passing 3 arguments text → "f/2.8", first → "ˈɛ f <sp> t ˈuː <sp> p ˈɔɪ n t <sp> ˈeɪ t", second → "<bos>" to "Text is read as people read it" started.
+◇ Test case passing 3 arguments text → "10 000 K", first → "t ˈɛ n <sp> θ ˈaʊ z ə n d <sp> k ˈɛ l v ɪ n", second → "<eos>" to "Text is read as people read it" started.
+◇ Test case passing 3 arguments text → "a ratio of 5:1", first → "f ˈaɪ v <sp> t ə <sp> w", second → "<eos>" to "Text is read as people read it" started.
+◇ Test case passing 3 arguments text → "−23 LUFS", first → "m ˈaɪ n ə s", second → "ˈɛ s" to "Text is read as people read it" started.
+◇ Test case passing 1 argument language → "en" to "Every word of a line is heard, one after another, and nothing is louder than the tape takes" started.
+◇ Test case passing 1 argument language → "fa" to "Every word of a line is heard, one after another, and nothing is louder than the tape takes" started.
+◇ Test case passing 2 arguments text → "اگه بشه می‌گم", wanted → "b ˈe ʃ e" to "A sound that English writes with two letters is one sound, and two sounds stay two" started.
+◇ Test case passing 2 arguments text → "اسهال", wanted → "e s h ˈɑ l" to "A sound that English writes with two letters is one sound, and two sounds stay two" started.
+◇ Test case passing 2 arguments text → "دروغه، بذار بگم", wanted → "d o r ˈu q e" to "A sound that English writes with two letters is one sound, and two sounds stay two" started.
+◇ Test case passing 2 arguments text → "ژاکت قشنگیه", wanted → "ʒ ɑ k ˈe t ˌe <sp> q a ʃ ˈa n ɡ i j e" to "A sound that English writes with two letters is one sound, and two sounds stay two" started.
+◇ Test case passing 1 argument language → "fa" to "Both voices speak as they were taught, to the last digit that can be heard" started.
+◇ Test case passing 1 argument language → "en" to "Both voices speak as they were taught, to the last digit that can be heard" started.
+◇ Test case passing 2 arguments text → "با ۲۴ فریم در ثانیه", wanted → "b ˈi s t <sp> ˈo <sp> tʃ ˈɑ r <sp> f e r ˈe j m" to "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test case passing 2 arguments text → "گفر و گفرهای دیگر", wanted → "ɡ a f ˈe r" to "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test case passing 2 arguments text → "دیافراگم ۲٫۸", wanted → "d ˈo <sp> m o m a j j ˈe z <sp> h ˈa ʃ t" to "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test case passing 2 arguments text → "این فریم‌ها", wanted → "f e r e j m h ˈɑ" to "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test case passing 2 arguments text → "صدای تو", wanted → "s e d ˈɑ j ˌe <sp> t ˈo" to "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test case passing 2 arguments text → "ساعت ۵:۳۰", wanted → "p ˈa n dʒ <sp> ˈo <sp> s ˈi <sp> d a q i q ˈe" to "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test case passing 2 arguments text → "نام او Mara است", wanted → "m ɑ r ˈe" to "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test case passing 1 argument language → "en" to "A feeling is heard: fear is high, grief is slow and low, a whisper has no voice" started.
+◇ Test case passing 1 argument language → "fa" to "A feeling is heard: fear is high, grief is slow and low, a whisper has no voice" started.
+◇ Test case passing 1 argument name → "clap" to "Every sound is audible, finite and does not clip" started.
+◇ Test case passing 1 argument name → "cut" to "Every sound is audible, finite and does not clip" started.
+◇ Test case passing 1 argument name → "gust" to "Every sound is audible, finite and does not clip" started.
+◇ Test case passing 1 argument name → "breath" to "Every sound is audible, finite and does not clip" started.
+◇ Test case passing 1 argument name → "track" to "Every sound is audible, finite and does not clip" started.
+◇ Test case passing 1 argument name → "step" to "Every sound is audible, finite and does not clip" started.
+◇ Test case passing 1 argument name → "thump" to "Every sound is audible, finite and does not clip" started.
+◇ Test case passing 2 arguments text → "پس کی روش رو پوشونده؟", wanted → "<sp> r ˈu ʃ <sp>" to "A word changes its sound before another: his way and the face are written the same" started.
+◇ Test case passing 2 arguments text → "این روش بهتر است", wanted → "r a v ˈe ʃ" to "A word changes its sound before another: his way and the face are written the same" started.
+◇ Test case passing 1 argument surface → .wood to "No two steps are the same, and the same step always is" started.
+◇ Test case passing 1 argument surface → .concrete to "No two steps are the same, and the same step always is" started.
+◇ Test case passing 1 argument surface → .wet to "No two steps are the same, and the same step always is" started.
+◇ Test case passing 1 argument surface → .sand to "No two steps are the same, and the same step always is" started.
+◇ Test case passing 1 argument set → "office" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument set → "living" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument set → "alley" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument line → .room to "A telephone takes the bottom and the top away, and neither it nor a radio changes how loud somebody is" started.
+◇ Test case passing 1 argument line → .telephone to "A telephone takes the bottom and the top away, and neither it nor a radio changes how loud somebody is" started.
+◇ Test case passing 1 argument line → .radio to "A telephone takes the bottom and the top away, and neither it nor a radio changes how loud somebody is" started.
+◇ Test case passing 1 argument line → .loudhailer to "A telephone takes the bottom and the top away, and neither it nor a radio changes how loud somebody is" started.
+◇ Test case passing 1 argument set → "desert" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument set → "stage" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument set → "cafe" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument set → "interview" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument set → "ward" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument set → "school" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument set → "yard" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument set → "roof" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument text → "Leave the light on. I will be back before it rains." to "A line fits into the time it has, and its words move with it" started.
+◇ Test case passing 1 argument text → "چراغ را روشن بگذار. قبل از باران برمی‌گردم." to "A line fits into the time it has, and its words move with it" started.
+◇ Test case passing 1 argument asked → 57.0 to "A recorded note is played at the pitch that was asked for, and held as long as it was asked for" started.
+◇ Test case passing 1 argument asked → 69.0 to "A recorded note is played at the pitch that was asked for, and held as long as it was asked for" started.
+◇ Test case passing 1 argument asked → 74.0 to "A recorded note is played at the pitch that was asked for, and held as long as it was asked for" started.
+◇ Test case passing 1 argument surface → .wood to "A recorded step sounds on every ground, and a wet one spla
