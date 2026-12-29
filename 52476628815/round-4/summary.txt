@@ -14,3 +14,6 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testDubbingRoom]' passed (86.
 	 Executed 1 test, with 0 failures (0 unexpected) in 86.576 (86.584) seconds
 	 Executed 1 test, with 0 failures (0 unexpected) in 86.576 (86.589) seconds
 PASS try-testDubbingRoom (233 s)
+FAIL package (198 s)
+Packages/CinemaKit/Tests/StudioCoreTests/CuttingTests.swift:5:18: error: module 'StudioCore' was not compiled for testing [#ModuleNotTestable]
+    |                  `- error: module 'StudioCore' was not compiled for testing [#ModuleNotTestable]
