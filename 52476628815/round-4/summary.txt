@@ -1,0 +1,3 @@
+9304b34 The words of a clip never hide behind the head of its row [skip ci]
+swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
+PASS lint (2 s)
