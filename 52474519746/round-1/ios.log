@@ -1,0 +1,4 @@
+/Users/runner/work/cinema-game/cinema-game/App/Core/SoundStage.swift:302:9: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'AVAudioFile', consider removing it
+        nonisolated(unsafe) let sink = file
+        ^~~~~~~~~~~~~~~~~~~~
+        
