@@ -431,7 +431,11 @@ struct MixPicture: View {
                 let level = Double(k) / Double(cells), h = tall / CGFloat(cells), tone = level > 0.92 ? Theme.record : level > 0.78 ? Theme.lamp : Theme.good
                 context.fill(Path(CGRect(x: middle - w / 2, y: tall - CGFloat(k + 1) * h, width: w, height: h - 2)), with: .color(level < share ? tone : .white.opacity(0.07)))
             }
-            context.draw(Text(controls[i].title.said).font(.label(12)).foregroundStyle(.white.opacity(0.75)), in: CGRect(x: middle - gap * 0.47, y: tall + px(1), width: gap * 0.94, height: foot))
+            // The name without what stands in brackets behind it, as small as it has to be.
+            let name = controls[i].title.said.components(separatedBy: " (")[0]
+            func words(_ size: CGFloat) -> GraphicsContext.ResolvedText { context.resolve(Text(name).font(.label(size)).foregroundStyle(.white.opacity(0.75))) }
+            let wide = words(12).measure(in: CGSize(width: 1000, height: 100)).width
+            context.draw(words(min(12, 12 * gap * 0.94 / max(wide, 1))), at: CGPoint(x: middle, y: tall + foot / 2 + px(1)))
         }
     }
 }
