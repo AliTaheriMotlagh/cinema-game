@@ -12,3 +12,11 @@ macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'fl
 ↳ Testing Library Version: 1902
 ↳ Target Platform: arm64e-apple-macos14.0
 ✔ Test run with 302 tests in 56 suites passed after 218.866 seconds.
+built for iOS Simulator (21 s)
+tour-cut-small on iPhone SE (3rd generation), iOS-26-5
+18 pictures
+voices reel1: 6 lines, 4.8 1.9 3.2 1.7 2.6 1.8 seconds, 6 with lips
+voices reel2: 3 lines, 2.3 7.8 2.1 seconds, 3 with lips
+frames: 23 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-cut-small (258 s)
