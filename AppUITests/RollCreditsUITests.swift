@@ -26,6 +26,12 @@ final class RollCreditsUITests: XCTestCase {
         target.tap()
     }
 
+    /// The first time, the phone asks for the microphone in a window of its own.
+    private func allowMicrophone() {
+        let alert = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
+        if alert.waitForExistence(timeout: 10) { alert.buttons.element(boundBy: alert.buttons.count - 1).tap() }
+    }
+
     /// Scrolls to something, and touches it.
     private func reach(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
         show(id, file: file, line: line)
@@ -601,17 +607,13 @@ final class RollCreditsUITests: XCTestCase {
 
     /// From the title to a line of a film, spoken into the microphone. A simulator hears nobody, and the room says so.
     func testDubbingRoom() {
-        addUIInterruptionMonitor(withDescription: "The microphone") { alert in
-            alert.buttons.element(boundBy: alert.buttons.count - 1).tap()
-            return true
-        }
         launch("-openVoices")
         reach("dub.reel")
         XCTAssertTrue(element("record").waitForExistence(timeout: 300), "The booth never opened")
         app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'say.'")).element(boundBy: 1).tap()
         keep("The booth")
         tap("record")
-        app.tap()
+        allowMicrophone()
         Thread.sleep(forTimeInterval: 2)
         keep("In the middle of a take")
         let heard = element("take.1"), silent = element("dubProblem")
@@ -663,14 +665,11 @@ final class RollCreditsUITests: XCTestCase {
 
     /// In the middle of a recording. The microphone belongs to whoever is in front, so the take ends there.
     func testAwayWhileRecording() {
-        addUIInterruptionMonitor(withDescription: "The microphone") { alert in
-            alert.buttons.element(boundBy: alert.buttons.count - 1).tap()
-            return true
-        }
         launch("-openVoice", "play")
         tap("record", timeout: 60)
-        app.tap()
+        allowMicrophone()
         Thread.sleep(forTimeInterval: 2)
+        keep("Recording")
         lookAway()
         XCTAssertTrue(element("back").waitForExistence(timeout: 20))
         keep("Back in the voice room")
