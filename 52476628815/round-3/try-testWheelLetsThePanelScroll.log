@@ -698,3 +698,183 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testWheelLetsThePanelScroll]'
     t =    85.93s Find the "ball.Highlights" Other
     t =    86.11s Find the Target Application 'com.rollcredits.game'
     t =    86.17s Find the "ball.Highlights" Other
+    t =    86.41s Find the Target Application 'com.rollcredits.game'
+    t =    86.47s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    86.47s     Wait for com.rollcredits.game to idle
+    t =    86.48s     Find the Target Application 'com.rollcredits.game'
+    t =    86.60s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    86.70s     Synthesize event
+    t =    86.70s         Find the Target Application 'com.rollcredits.game'
+    t =    86.76s         Find the Target Application 'com.rollcredits.game'
+    t =    86.81s         Find the Target Application 'com.rollcredits.game'
+    t =    86.90s         Find the Target Application 'com.rollcredits.game'
+    t =    87.04s         Find the Target Application 'com.rollcredits.game'
+    t =    87.85s     Wait for com.rollcredits.game to idle
+    t =    87.91s Find the "ball.Highlights" Other
+    t =    88.42s Find the Target Application 'com.rollcredits.game'
+    t =    88.52s Find the "ball.Highlights" Other
+    t =    88.98s Find the Target Application 'com.rollcredits.game'
+    t =    89.08s Find the "ball.Highlights" Other
+    t =    89.35s Find the Target Application 'com.rollcredits.game'
+    t =    89.48s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    89.48s     Wait for com.rollcredits.game to idle
+    t =    89.50s     Find the Target Application 'com.rollcredits.game'
+    t =    89.64s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    89.77s     Synthesize event
+    t =    89.78s         Find the Target Application 'com.rollcredits.game'
+    t =    89.90s         Find the Target Application 'com.rollcredits.game'
+    t =    90.04s         Find the Target Application 'com.rollcredits.game'
+    t =    90.12s         Find the Target Application 'com.rollcredits.game'
+    t =    90.25s         Find the Target Application 'com.rollcredits.game'
+    t =    91.03s     Wait for com.rollcredits.game to idle
+    t =    91.12s Find the "ball.Highlights" Other
+    t =    91.64s Find the Target Application 'com.rollcredits.game'
+    t =    91.74s Find the "ball.Highlights" Other
+    t =    92.00s Find the Target Application 'com.rollcredits.game'
+    t =    92.10s Find the "ball.Highlights" Other
+    t =    92.31s Find the Target Application 'com.rollcredits.game'
+    t =    92.48s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    92.48s     Wait for com.rollcredits.game to idle
+    t =    92.49s     Find the Target Application 'com.rollcredits.game'
+    t =    92.65s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    92.93s     Synthesize event
+    t =    92.95s         Find the Target Application 'com.rollcredits.game'
+    t =    93.19s         Find the Target Application 'com.rollcredits.game'
+    t =    93.34s         Find the Target Application 'com.rollcredits.game'
+    t =    93.50s         Find the Target Application 'com.rollcredits.game'
+    t =    93.65s         Find the Target Application 'com.rollcredits.game'
+    t =    94.59s     Wait for com.rollcredits.game to idle
+    t =    94.67s Find the "ball.Highlights" Other
+    t =    95.13s Find the Target Application 'com.rollcredits.game'
+    t =    95.22s Find the "ball.Highlights" Other
+    t =    95.52s Find the Target Application 'com.rollcredits.game'
+    t =    95.61s Find the "ball.Highlights" Other
+    t =    96.41s Find the Target Application 'com.rollcredits.game'
+    t =    96.53s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    96.54s     Wait for com.rollcredits.game to idle
+    t =    96.67s     Find the Target Application 'com.rollcredits.game'
+    t =    96.78s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    97.00s     Synthesize event
+    t =    97.01s         Find the Target Application 'com.rollcredits.game'
+    t =    97.13s         Find the Target Application 'com.rollcredits.game'
+    t =    97.31s         Find the Target Application 'com.rollcredits.game'
+    t =    97.47s         Find the Target Application 'com.rollcredits.game'
+    t =    97.70s         Find the Target Application 'com.rollcredits.game'
+    t =    98.59s     Wait for com.rollcredits.game to idle
+    t =    98.70s Find the "ball.Highlights" Other
+    t =    99.40s Find the Target Application 'com.rollcredits.game'
+    t =    99.50s Find the "ball.Highlights" Other
+    t =    99.95s Find the Target Application 'com.rollcredits.game'
+    t =   100.04s Find the "ball.Highlights" Other
+    t =   100.46s Find the Target Application 'com.rollcredits.game'
+    t =   100.55s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =   100.55s     Wait for com.rollcredits.game to idle
+    t =   100.56s     Find the Target Application 'com.rollcredits.game'
+    t =   100.66s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   100.82s     Synthesize event
+    t =   100.86s         Find the Target Application 'com.rollcredits.game'
+    t =   101.10s         Find the Target Application 'com.rollcredits.game'
+    t =   101.28s         Find the Target Application 'com.rollcredits.game'
+    t =   101.36s         Find the Target Application 'com.rollcredits.game'
+    t =   101.48s         Find the Target Application 'com.rollcredits.game'
+    t =   102.27s     Wait for com.rollcredits.game to idle
+    t =   102.28s Find the "ball.Highlights" Other
+    t =   102.91s Find the Target Application 'com.rollcredits.game'
+    t =   103.01s Find the "ball.Highlights" Other
+    t =   103.86s Find the Target Application 'com.rollcredits.game'
+    t =   103.95s Find the "ball.Highlights" Other
+    t =   104.39s Find the Target Application 'com.rollcredits.game'
+    t =   104.49s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =   104.49s     Wait for com.rollcredits.game to idle
+    t =   104.61s     Find the Target Application 'com.rollcredits.game'
+    t =   104.87s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   105.09s     Synthesize event
+    t =   105.11s         Find the Target Application 'com.rollcredits.game'
+    t =   105.22s         Find the Target Application 'com.rollcredits.game'
+    t =   105.31s         Find the Target Application 'com.rollcredits.game'
+    t =   105.43s         Find the Target Application 'com.rollcredits.game'
+    t =   105.54s         Find the Target Application 'com.rollcredits.game'
+    t =   106.35s     Wait for com.rollcredits.game to idle
+    t =   106.39s Find the "ball.Highlights" Other
+    t =   107.15s Find the Target Application 'com.rollcredits.game'
+    t =   107.25s Find the "ball.Highlights" Other
+    t =   107.67s Find the Target Application 'com.rollcredits.game'
+    t =   107.74s Find the "ball.Highlights" Other
+    t =   108.24s Find the Target Application 'com.rollcredits.game'
+    t =   108.47s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =   108.47s     Wait for com.rollcredits.game to idle
+    t =   108.56s     Find the Target Application 'com.rollcredits.game'
+    t =   108.70s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   108.95s     Synthesize event
+    t =   109.01s         Find the Target Application 'com.rollcredits.game'
+    t =   109.12s         Find the Target Application 'com.rollcredits.game'
+    t =   109.27s         Find the Target Application 'com.rollcredits.game'
+    t =   109.50s         Find the Target Application 'com.rollcredits.game'
+    t =   109.62s         Find the Target Application 'com.rollcredits.game'
+    t =   110.39s     Wait for com.rollcredits.game to idle
+    t =   110.41s Find the "ball.Highlights" Other
+    t =   110.94s Find the Target Application 'com.rollcredits.game'
+    t =   111.02s Find the "ball.Highlights" Other
+    t =   111.43s Find the Target Application 'com.rollcredits.game'
+    t =   111.59s Find the "ball.Highlights" Other
+    t =   112.03s Find the Target Application 'com.rollcredits.game'
+    t =   112.14s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =   112.14s     Wait for com.rollcredits.game to idle
+    t =   112.15s     Find the Target Application 'com.rollcredits.game'
+    t =   112.31s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   112.44s     Synthesize event
+    t =   112.46s         Find the Target Application 'com.rollcredits.game'
+    t =   112.58s         Find the Target Application 'com.rollcredits.game'
+    t =   112.84s         Find the Target Application 'com.rollcredits.game'
+    t =   113.09s         Find the Target Application 'com.rollcredits.game'
+    t =   113.32s         Find the Target Application 'com.rollcredits.game'
+    t =   114.15s     Wait for com.rollcredits.game to idle
+    t =   114.32s Find the "ball.Highlights" Other
+    t =   115.11s Find the Target Application 'com.rollcredits.game'
+    t =   115.26s Find the "ball.Highlights" Other
+    t =   115.70s Find the Target Application 'com.rollcredits.game'
+    t =   115.77s Find the "ball.Highlights" Other
+    t =   116.04s Find the Target Application 'com.rollcredits.game'
+    t =   116.12s Press Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.00, 0.00] -> (41.0, 292.5) -> (0.0, -70.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =   116.12s     Wait for com.rollcredits.game to idle
+    t =   116.13s     Find the Target Application 'com.rollcredits.game'
+    t =   116.20s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   116.37s     Synthesize event
+    t =   116.37s         Find the Target Application 'com.rollcredits.game'
+    t =   116.44s         Find the Target Application 'com.rollcredits.game'
+    t =   116.51s         Find the Target Application 'com.rollcredits.game'
+    t =   116.58s         Find the Target Application 'com.rollcredits.game'
+    t =   116.65s         Find the Target Application 'com.rollcredits.game'
+    t =   117.40s     Wait for com.rollcredits.game to idle
+    t =   117.53s Find the "ball.Highlights" Other
+    t =   117.96s Find the "ball.Highlights" Any
+    t =   118.31s Find the Target Application 'com.rollcredits.game'
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:732: error: -[RollCreditsUITests.RollCreditsUITests testWheelLetsThePanelScroll] : XCTAssertLessThan failed: ("918.6666870117188") is not less than ("292.5") - The panel does not scroll
+    t =   120.74s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testWheelLetsThePanelScroll]' failed (124.888 seconds).
+2026-12-29 08:56:21.755995+0000 RollCreditsUITests-Runner[11917:285050] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-29 08:56:21.758749+0000 RollCreditsUITests-Runner[11917:292297] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-29 08:56:31.283739+0000 RollCreditsUITests-Runner[16461:297006] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-29 08:56:32.630.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-29 08:56:32.630.
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-29 08:56:32.630.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-29 08:56:32.631.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+2026-12-29 08:56:33.104 xcodebuild[98963:254612] [MT] IDETestOperationsObserverDebug: 167.204 elapsed -- Testing started completed.
+2026-12-29 08:56:33.104 xcodebuild[98963:254612] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 08:56:33.104 xcodebuild[98963:254612] [MT] IDETestOperationsObserverDebug: 167.204 sec, +167.204 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/3-try-testWheelLetsThePanelScroll.xcresult
+
+Failing tests:
+	RollCreditsUITests.testWheelLetsThePanelScroll()
+
+** TEST FAILED **
+
+Testing started

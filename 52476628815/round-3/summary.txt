@@ -3,3 +3,8 @@ PASS ios (303 s)
 swiftlint: 1 warnings, 0 errors. swiftformat would change 1 files.
 FAIL lint (3 s)
 try-testWheelLetsThePanelScroll on iPhone 17e, iOS-26-5
+AppUITests/RollCreditsUITests.swift:732: error: -[RollCreditsUITests.RollCreditsUITests testWheelLetsThePanelScroll] : XCTAssertLessThan failed: ("918.6666870117188") is not less than ("292.5") - The panel does not scroll
+Test Case '-[RollCreditsUITests.RollCreditsUITests testWheelLetsThePanelScroll]' failed (124.888 seconds).
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+FAIL try-testWheelLetsThePanelScroll (482 s)
