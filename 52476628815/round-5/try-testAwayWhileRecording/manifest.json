@@ -1,0 +1,26 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "E43875DA-932F-4066-A59B-25A1904D8656.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Back in the voice room_0_63E2D609-215F-4B98-BD94-FAE54528D0C0.png",
+        "timestamp" : 1798539344.466
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "A9C757DE-CD46-4E04-9CCA-407C6B1641DF.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Recording_0_F1D40E7F-CDE3-4DF2-82FC-B3D3EA344960.png",
+        "timestamp" : 1798539323.638
+      }
+    ],
+    "testIdentifier" : "RollCreditsUITests/testAwayWhileRecording()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/RollCreditsUITests/testAwayWhileRecording"
+  }
+]
