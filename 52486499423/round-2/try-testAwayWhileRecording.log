@@ -196,3 +196,62 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileRecording]' star
     t =    19.08s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
     t =    19.09s         Checking existence of `Alert (First Match)`
     t =    19.14s         Capturing element debug description
+    t =    20.10s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    20.10s         Checking existence of `Alert (First Match)`
+    t =    20.17s         Capturing element debug description
+    t =    21.03s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    21.03s         Checking existence of `Alert (First Match)`
+    t =    21.06s         Capturing element debug description
+    t =    22.03s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    22.03s         Checking existence of `Alert (First Match)`
+    t =    22.06s         Capturing element debug description
+    t =    23.03s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    23.03s         Checking existence of `Alert (First Match)`
+    t =    23.08s         Capturing element debug description
+    t =    24.04s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    24.04s         Checking existence of `Alert (First Match)`
+    t =    24.13s         Capturing element debug description
+    t =    25.02s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    25.02s         Checking existence of `Alert (First Match)`
+    t =    25.05s         Capturing element debug description
+    t =    25.05s     Checking existence of `Alert (First Match)`
+    t =    25.07s Collecting debug information to assist test failure triage
+    t =    25.08s     Requesting snapshot of accessibility hierarchy for app with pid 99067
+    t =    27.46s Added attachment named 'Recording'
+    t =    27.46s Requesting snapshot of accessibility hierarchy for app with pid 2945
+    t =    27.52s Requesting snapshot of accessibility hierarchy for app with pid 2945
+    t =    27.54s Pressing Home button
+    t =    28.05s     Interface orientation changed to Portrait
+    t =    28.32s Open com.apple.Preferences
+    t =    28.32s     Launch com.apple.Preferences
+    t =    30.09s         Setting up automation session
+    t =    31.25s         Wait for com.apple.Preferences to idle
+    t =    38.90s Open com.rollcredits.game
+    t =    38.90s     Activate com.rollcredits.game
+    t =    39.08s         Interface orientation changed to Landscape Right
+    t =    40.54s         Wait for com.rollcredits.game to idle
+    t =    41.40s Wait for com.rollcredits.game to become Running Foreground
+    t =    41.40s Requesting snapshot of accessibility hierarchy for app with pid 2945
+    t =    41.62s Requesting snapshot of accessibility hierarchy for app with pid 2945
+    t =    41.79s Waiting 20.0s for "back" Any to exist
+    t =    42.81s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    42.81s         Checking existence of `"back" Any`
+    t =    43.19s Added attachment named 'Back in the voice room'
+    t =    43.20s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileRecording]' passed (43.810 seconds).
+Test Suite 'RollCreditsUITests' passed at 2026-12-29 09:56:36.306.
+	 Executed 1 test, with 0 failures (0 unexpected) in 43.810 (43.811) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-29 09:56:36.307.
+	 Executed 1 test, with 0 failures (0 unexpected) in 43.810 (43.813) seconds
+Test Suite 'Selected tests' passed at 2026-12-29 09:56:36.309.
+	 Executed 1 test, with 0 failures (0 unexpected) in 43.810 (43.815) seconds
+2026-12-29 09:56:37.345 xcodebuild[99198:244560] [MT] IDETestOperationsObserverDebug: 104.001 elapsed -- Testing started completed.
+2026-12-29 09:56:37.345 xcodebuild[99198:244560] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 09:56:37.345 xcodebuild[99198:244560] [MT] IDETestOperationsObserverDebug: 104.001 sec, +104.001 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/2-try-testAwayWhileRecording.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

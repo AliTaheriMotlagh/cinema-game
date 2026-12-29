@@ -22,3 +22,8 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testDubbingRoom]' passed (62.
 	 Executed 1 test, with 0 failures (0 unexpected) in 62.546 (62.558) seconds
 PASS try-testDubbingRoom (810 s)
 try-testAwayWhileRecording on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileRecording]' passed (43.810 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 43.810 (43.811) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 43.810 (43.813) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 43.810 (43.815) seconds
+PASS try-testAwayWhileRecording (186 s)
