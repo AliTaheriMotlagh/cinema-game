@@ -5,6 +5,7 @@ import Wording
 /// The end credits of a film nobody has made yet. Every vacant line is a job to learn.
 struct CareerScreen: View {
     @Environment(Game.self) private var game
+    @Environment(\.wings) private var wings
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -12,19 +13,21 @@ struct CareerScreen: View {
                 ScrollView {
                     LazyVStack(spacing: 0) {
                         VStack(spacing: px(6)) {
-                            Text(say("Crew")).font(.title(34)).accessibilityAddTraits(.isHeader)
-                            Text(say("\(game.progress.earned.count) of \(Role.all.count) credits earned")).font(.label(16)).foregroundStyle(Theme.dim)
+                            Text(say("The whole crew")).font(.title(34)).accessibilityAddTraits(.isHeader)
+                            Text(say("Touch a job to learn it. Every little box is one lesson.")).font(.label(16)).foregroundStyle(.white.opacity(0.85)).multilineTextAlignment(.center)
+                            Text(say("\(game.progress.earned.count) of \(Role.all.count) credits earned")).font(.label(14)).foregroundStyle(Theme.dim)
                         }
-                        .padding(.top, px(34)).padding(.bottom, px(26))
+                        .padding(.horizontal, px(20)).padding(.top, px(Device.canPoint ? 14 : 34)).padding(.bottom, px(20))
                         ForEach(Department.allCases) { department in
                             let roles = Role.all.filter { $0.department == department }
-                            Text(department.name.said).font(.title(19)).foregroundStyle(Theme.paper(department)).padding(.top, px(24)).padding(.bottom, px(6)).accessibilityAddTraits(.isHeader)
+                            Text(department.name.said).font(.title(19)).foregroundStyle(Theme.paper(department)).padding(.top, px(24)).padding(.bottom, px(6)).accessibilityAddTraits(.isHeader).id("department.\(department.id)")
                             ForEach(roles) { role in CreditLine(role: role).padding(.horizontal, Device.canPoint ? 0 : px(240)).id(role.id) }
                         }
                         Color.clear.frame(height: px(110))
                     }
                     .frame(maxWidth: .infinity)
                 }
+                .safeAreaInset(edge: .top, spacing: 0) { if Device.canPoint { departments(proxy) } }
                 .onAppear { if let next = game.progress.next, !game.progress.records.isEmpty { proxy.scrollTo(next.role, anchor: .center) } }
             }
             BackButton().inCorner()
@@ -42,6 +45,15 @@ struct CareerScreen: View {
         }
         .background(Theme.black)
         .onAppear { game.sound.ambience(set: nil) }
+    }
+
+    /// Forty jobs are a long list. A touch on a department goes straight to it.
+    private func departments(_ list: ScrollViewProxy) -> some View {
+        Choices<Department?>(options: Department.allCases.map { ($0, $0.name) }, selection: Binding { nil } set: { new in
+            if let new { withAnimation { list.scrollTo("department.\(new.id)", anchor: .top) } }
+        })
+        // The way out stands before it.
+        .padding(.leading, px(68) - min(wings, px(52))).padding(.trailing, px(14)).padding(.vertical, px(12)).background(Theme.black.opacity(0.92))
     }
 }
 

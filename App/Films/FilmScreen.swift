@@ -11,6 +11,7 @@ struct FilmScreen: View {
     var id: UUID
     @State private var title = ""
     @State private var isDeleting = false
+    @State private var isMore = false
     @FocusState private var isNaming: Bool
 
     private var isTight: Bool { room.isNarrow }
@@ -36,19 +37,19 @@ struct FilmScreen: View {
         }
     }
 
+    /// The film itself: its name, its poster, and the button that shows it.
     private func front(_ film: FilmProject) -> some View {
-        let wide = px(isTight ? 150 : 190)
-        return VStack(alignment: .leading, spacing: px(12)) {
+        let wide = px(room.isShallow ? 112 : isTight ? 130 : 190)
+        return VStack(alignment: .leading, spacing: px(room.isShallow ? 8 : 12)) {
             Poster(film: film).frame(width: wide, height: wide * 1.5)
             TextField(say("Title|of a film"), text: $title).font(.title(22)).fieldInABox().focused($isNaming).submitLabel(.done).autocorrectionDisabled()
                 .frame(width: px(230)).frame(minHeight: px(44)).inkWhenLit(isNaming).comesLast().accessibilityIdentifier("filmTitle")
                 .onSubmit { rename(film) }.onChange(of: isNaming) { if !isNaming { rename(film) } }
-            Text(film.script.logline.said).font(.script(14)).foregroundStyle(Theme.dim).frame(width: px(230), alignment: .leading).fixedSize(horizontal: false, vertical: true)
             ActionButton(title: film.premiere == nil ? say("Premiere") : say("Watch the film"), symbol: "play.fill") { game.path.append(.premiere(id)) }.accessibilityIdentifier("premiere")
             if film.done.count < FilmProject.Job.allCases.count {
                 Text(say("The company does every job you leave open.")).font(.label(13)).foregroundStyle(Theme.dim).frame(width: px(230), alignment: .leading).fixedSize(horizontal: false, vertical: true)
             }
-            QuietButton(title: "Delete", symbol: "trash") { isDeleting = true }.accessibilityIdentifier("deleteFilm")
+            Text(film.script.logline.said).font(.script(14)).foregroundStyle(Theme.dim).frame(width: px(230), alignment: .leading).fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -62,19 +63,64 @@ struct FilmScreen: View {
         game.store(new)
     }
 
+    /// What comes next stands on top. Below it are the jobs, in the order in which a film passes through them.
     private func board(_ film: FilmProject) -> some View {
-        VStack(spacing: px(5)) {
-            RuleStrip(film: film)
+        VStack(alignment: .leading, spacing: px(5)) {
             if film.premiere == nil, let job = film.ringing { Ringing(film: film, job: job) }
-            if film.isOwn { PaperStrip(title: "The script", detail: say("\(film.script.scenes.count) scenes, about \(clock(film.script.length))"), symbol: "pencil.line", paper: .story, to: .script(film.id)).accessibilityIdentifier("script") }
-            PaperStrip(title: "Camera test", detail: film.package.map { say("\(CameraPackage.values(.sensor)[$0[.sensor]]), \(CameraPackage.values(.family)[$0[.family]])") } ?? say("Try cameras on your scene, and choose one for the film"), symbol: "camera.metering.matrix", paper: .camera, to: .cameras(film.id)).accessibilityIdentifier("cameraTest")
-            ForEach(FilmProject.Job.allCases) { job in
-                Strip(film: film, job: job)
+            if film.premiere == nil, let next = film.nextJob { NextStep(film: film, job: next) }
+            ForEach(FilmProject.Phase.allCases, id: \.self) { phase in
+                HStack(spacing: px(8)) {
+                    Text(phase.title.said).font(.label(16)).accessibilityAddTraits(.isHeader)
+                    Text(phase.note.said).font(.label(13)).foregroundStyle(Theme.dim).lineLimit(1).minimumScaleFactor(0.8)
+                }
+                .padding(.top, px(12))
+                if phase == .prepare, film.isOwn { PaperStrip(title: "The script", detail: say("\(film.script.scenes.count) scenes, about \(clock(film.script.length))"), symbol: "pencil.line", paper: .story, to: .script(film.id)).accessibilityIdentifier("script") }
+                ForEach(phase.jobs) { Strip(film: film, job: $0) }
             }
-            PaperStrip(title: "The plan for the real set", detail: say("Storyboard, light and power, days, lists"), symbol: "calendar.day.timeline.left", paper: .production, to: .plan(film.id)).accessibilityIdentifier("plan")
-            if !film.decisions.isEmpty { Gauges(book: film.ledger, change: nil).padding(.top, px(8)).frame(maxWidth: .infinity, alignment: .leading) }
+            if film.isOwn { plan(film).padding(.top, px(12)) }
+            more(film).padding(.top, px(14))
         }
         .frame(maxWidth: px(620))
+    }
+
+    /// Whoever wrote the film may want to shoot it one day.
+    private func plan(_ film: FilmProject) -> some View {
+        PaperStrip(title: "The plan for the real set", detail: say("Storyboard, light and power, days, lists"), symbol: "calendar.day.timeline.left", paper: .production, to: .plan(film.id)).accessibilityIdentifier("plan")
+    }
+
+    /// What a film can do without. It opens where somebody asks for it.
+    @ViewBuilder private func more(_ film: FilmProject) -> some View {
+        QuietButton(title: isMore ? "Less" : "More for this film", symbol: isMore ? "chevron.up" : "chevron.down") { withAnimation(.easeOut(duration: 0.2)) { isMore.toggle() } }.accessibilityIdentifier("moreFilm")
+        if isMore {
+            PaperStrip(title: "Camera test", detail: film.package.map { say("\(CameraPackage.values(.sensor)[$0[.sensor]]), \(CameraPackage.values(.family)[$0[.family]])") } ?? say("Try cameras on your scene, and choose one for the film"), symbol: "camera.metering.matrix", paper: .camera, to: .cameras(film.id)).accessibilityIdentifier("cameraTest")
+            if !film.isOwn { plan(film) }
+            RuleStrip(film: film).padding(.top, px(8))
+            if !film.decisions.isEmpty { Gauges(book: film.ledger, change: nil).frame(maxWidth: .infinity, alignment: .leading) }
+            QuietButton(title: "Delete the film", symbol: "trash") { isDeleting = true }.accessibilityIdentifier("deleteFilm")
+        }
+    }
+}
+
+/// One big button for whoever does not know where to go on.
+private struct NextStep: View {
+    @Environment(Game.self) private var game
+    var film: FilmProject
+    var job: FilmProject.Job
+
+    var body: some View {
+        Button { game.path.append(.job(film.id, job)) } label: {
+            HStack(spacing: px(14)) {
+                Image(systemName: job.symbol).font(.symbol(22)).frame(width: px(32))
+                VStack(alignment: .leading, spacing: px(1)) {
+                    Text(film.done.isEmpty ? say("Begin with: \(job.title)") : say("Next: \(job.title)")).font(.label(19))
+                    Text(job.brief).font(.label(13.5)).opacity(0.75).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: px(8))
+                Image(systemName: "arrow.forward").font(.symbol(16, .semibold))
+            }
+            .foregroundStyle(Theme.black).padding(.horizontal, px(14)).padding(.vertical, px(9)).frame(maxWidth: .infinity, minHeight: px(60)).background(.white, in: .rect(cornerRadius: px(6))).contentShape(.rect)
+        }
+        .buttonStyle(Press()).accessibilityElement(children: .combine).accessibilityIdentifier("next")
     }
 }
 
@@ -227,9 +273,9 @@ extension FilmProject.Job {
         case .direction: say("Place the actors, set how big they play it, and rehearse.")
         case .lighting: say("Give each scene its light, and set the stop for it.")
         case .camera: say("Pick an angle, roll, and operate the take yourself.")
-        case .editing: say("Cut between the angles while the scene plays.")
-        case .sound: say("Balance the voices, the room, the steps and the music.")
-        case .music: say("Shape the score against the picture.")
+        case .editing: say("Choose which picture is seen, and for how long.")
+        case .sound: say("Set the voices and noises right, dub a line, and mix it all.")
+        case .music: say("Choose the music, and where it comes and goes.")
         case .colour: say("Give the whole film one look.")
         case .release: say("Choose the poster and how the film meets its audience.")
         }
@@ -257,10 +303,12 @@ extension FilmProject {
             let shots = scenes.flatMap(\.shots), mine = shots.count(where: \.isPlayers)
             return shots.isEmpty ? say("Nothing shot yet") : mine == 0 ? say("\(shots.count) angles") : say("\(shots.count) angles, \(mine) yours")
         case .editing:
-            let cuts = scenes.map(\.cuts.count).reduce(0, +)
+            let cuts = scenes.map { max($0.visibleClips.count - 1, 0) }.reduce(0, +)
             return cuts == 0 ? say("Nothing cut yet") : cuts == 1 ? say("1 cut") : say("\(cuts) cuts")
-        case .sound: return say("Music at \(mix.music, digits: 0, isSigned: true) dB")
-        case .music: return music.minor > 0.5 ? say("\(Int(music.tempo)) beats a minute, minor") : say("\(Int(music.tempo)) beats a minute, major")
+        case .sound:
+            let dubbed = scenes.flatMap { ($0.sound?.lines ?? [:]).values }.count { $0.take != nil }, noises = scenes.map { $0.sound?.effects.count ?? 0 }.reduce(0, +)
+            return dubbed + noises == 0 ? say("The voices from the set") : say("\(dubbed) lines dubbed, \(noises) noises added")
+        case .music: return words(for: music).name.said
         case .colour: return say("\(FilmLook.named(grade.look).name), \(Int(grade.lookStrength * 100))%")
         case .release: return campaign.name.said
         }

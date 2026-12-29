@@ -73,7 +73,7 @@ public actor VoiceBooth {
         return out
     }
 
-    private static let run = (before: 0.02, after: 0.12)
+    static let run = (before: 0.02, after: 0.12)
 
     /// From just before the first sound to just after the last one.
     private static func spoken(_ said: Utterance) -> ClosedRange<Double> {
@@ -112,13 +112,13 @@ public actor VoiceBooth {
         return Recording(audio: levelled(out))
     }
 
-    private static func levelled(_ samples: [Float], offset: Double = 0) -> Audio {
+    static func levelled(_ samples: [Float], offset: Double = 0) -> Audio {
         let audio = Audio(mono: samples), loud = Loudness.integrated(audio)
         return audio.scaled(loud > -60 ? Decibel.gain(min(max(-23 - loud, -24), 24) + offset) : 1)
     }
 
     /// Brings a take to 48 kHz.
-    private static func resampled(_ samples: [Float], from rate: Double) -> [Float] {
+    static func resampled(_ samples: [Float], from rate: Double) -> [Float] {
         guard rate != Audio.rate, !samples.isEmpty else { return samples }
         let step = rate / Audio.rate, count = Int(Double(samples.count - 1) / step)
         return (0 ..< count).map { i in

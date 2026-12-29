@@ -39,7 +39,12 @@ room, a hospital corridor, a classroom, an old house with a courtyard, and a roo
 load the van, find what is missing, name them. **The menus of four cameras** can be switched on there, with eleven tasks from
 the set (`CameraMenu.swift`). **The dubbing room** (`App/Voice`) has five games for the ears and for the player's own voice:
 the game follows a spoken line word by word, hears which word carries it and how it was said (`Ear`, `Heard`,
-`VoiceRoom.swift`). It listens on the device and keeps nothing.
+`VoiceRoom.swift`). Above them stands the work itself: a line of a film, spoken again while its picture runs. The room listens on the
+device; what is said in a game is thrown away, and what is said for a film stays with the film.
+
+**The cutting room** (`App/Films/Cutting`, `Cutting.swift`, `SceneSound.swift`, `FilmSound.swift`) is new in 1.6. One scene, one timeline and five
+pages: Edit, Dub, Sound, Music, Mix. What can be added stands on the left, the picture in the middle, and what can be done with the
+touched thing on the right. Every change can be taken back.
 
 **A film of your own** goes from the first sentence to a plan for the real set: script and recorded lines, real places built
 to their measures and walked through at any hour, clothes, props, storyboard with lens and distance, light plan with watts,
@@ -76,6 +81,8 @@ What was run, and where, is in the table below. Up to 1.1 GitHub's Macs did all 
 | A real iPad Pro 11 of 2018 (version 1.5) | about five minutes in all: the courtyard, the title, the board of sets, the scripts, a lesson in both languages and the camera test, standing and lying | 39 to 40 pictures a second while walking and 30 otherwise, 10 to 14 ms each, cool all the time. **In a lesson the picture was a stamp in a corner, or cut off, after a turn.** Repaired and looked at on the simulator; the repaired game is on the iPad, but nobody has turned it there yet |
 | iPad Pro 11, iPadOS 27 in the simulator (version 1.5) | the 9 tests that turn the device, one of them new: the picture has to be on the glass and large after every turn. A lesson, the rental house, an item, the dubbing room, the title, the set at work and the camera test looked at, standing and lying | all pass, all right |
 | iPhone 16 Pro, iOS 26.5 in the simulator (version 1.5.1) | `Tools/away.sh`: the cutting room, the walkable set, a lesson, a mix and the dubbing room, each left twice for another app; pictures before and after compared | the same game with the same number and the same screen every time. It holds 33 to 154 MB while it is away, out of 84 to 294 |
+| iPhone 17e, iOS 26.5 in the simulator (version 1.6) | by touch: every page of the cutting room, a line dubbed with the microphone allowed and with it refused, another app in the middle of a recording, a finger on the colour wheel | all pass. A simulator hears nothing, so every take ended with "Nobody was heard" |
+| iPhone 16 Pro in English, iPhone SE and iPad Pro 11 in Persian, Mac in English, all but the Mac in the simulator (version 1.6) | the title, the dubbing room, the board of a film, the colour desk and every page of the cutting room photographed with `Tools/tour.sh … cut` | looked at, one by one. Repaired: Persian lines that showed their end and not their beginning on a clip, names that meant something else in Persian, a heading under the way out on the smallest phone |
 | Mac | 5 runs with a mouse and the menu bar, the own film among them. The Persian game and the English own film photographed | all pass, 50 frames a second |
 | iPad Pro 11 | the same 8 runs by touch as on the iPhone, and the Persian own film photographed, standing up | 7 passed, and the one through both languages failed as on the iPhone |
 | Apple TV 4K, tvOS 27.2 | 5 runs with the remote alone, the own film among them, and every kind of screen photographed in English | all pass, looked at, 18 frames a second. **Nobody has looked at Persian or at the own film there** |
@@ -89,6 +96,8 @@ renderer does when one of them is not is in `Pace.swift` and `Fineness`.
 
 - Going to another app and back on a real phone (new in 1.5.1). The simulator does it without fault, but it never runs out of memory and
   has no telephone calls. What the player's phone wrote down when the game was closed was never seen.
+- The cutting room (new in 1.6) on any real device: whether a finger finds the yellow ends of a clip on a small phone, and whether the count and
+  the picture stay together when a real microphone is open. The delay of a loudspeaker over Bluetooth is not taken into account.
 - A real iPhone for longer than a quarter of an hour, without a cable, and in the menus of the cameras and a premiere.
 - A real iPad for longer than five minutes, and a lesson there that is turned, with the repair of the lost picture in it.
 - A real Apple TV or Vision Pro at all, and on any device the gyroscope, haptics, the voices of the device, and lamps that go past white.
@@ -140,7 +149,7 @@ The road map has the details and a design for each of these. In short:
   and whatever stands in «…» in a call is spoken by the caller. A situation ends with a question: «چه کار می‌کنی؟». English sayings
   are never put into Persian word by word. A trade word that comes for the first time is explained in brackets.
 - Persian film terms stay the same everywhere. scene of a script سکانس, set صحنه, shot نما, take برداشت, on the slate «سکانس ۵، پلان ۲، برداشت ۱»,
-  to print a take نگه داشتن, cut کات, script فیلمنامه, wide نمای باز, medium نمای متوسط, close-up نمای نزدیک, cowboy نمای آمریکایی, two shot نمای دونفره,
+  to print a take نگه داشتن, cut کات, timeline خط زمان, a clip تکه, split برش, a take of a line برداشت, fader فیدر, a mood of the music حال, the company گروه فیلم, preparation/shooting/finishing پیش‌تولید، فیلم‌برداری، پس‌تولید, script فیلمنامه, wide نمای باز, medium نمای متوسط, close-up نمای نزدیک, cowboy نمای آمریکایی, two shot نمای دونفره,
   over the shoulder نمای روی شانه, insert اینسرت (جزئیات), setup چیدمان, frame قاب (never کادر), a still فریم, the line خط فرضی, thirds یک‌سوم,
   eye line خط نگاه, blocking میزانسن, breakdown into shots دکوپاژ, continuity راکورد, iris دیافراگم, stop استاپ, key/fill/back/rim نور اصلی، پرکننده، پشت، لبه,
   flag فلگ (پارچه‌ی سیاه), silk سیلک (پارچه‌ی سفید نازک), diffusion دیفیوژن, gel ژلاتین, haze مه, sandbag کیسه‌ی شن, C-stand سی‌استند, ballast بالاست, false

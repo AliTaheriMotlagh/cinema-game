@@ -172,12 +172,10 @@ public struct ProductionPlan: Sendable {
 
         // What is in the film, and what the player went out to get.
         var setups: [Setup] = work.shots.compactMap { shot in
-            let uses = work.cuts.indices.filter { work.cuts[$0].shot == shot.id }
+            let uses = work.visibleClips.filter { $0.shot == shot.id }
             guard !uses.isEmpty || shot.isPlayers else { return nil }
-            func end(_ k: Int) -> Double { k + 1 < work.cuts.count ? work.cuts[k + 1].time : work.range.upperBound }
-            let seconds = uses.reduce(0) { $0 + end($1) - work.cuts[$1].time }
-            let longest = uses.max { end($0) - work.cuts[$0].time < end($1) - work.cuts[$1].time }
-            let time = longest.map { (work.cuts[$0].time + end($0)) / 2 } ?? min(1.5, (work.performance?.duration ?? 3) / 2)
+            let seconds = uses.reduce(0) { $0 + $1.length }, longest = uses.max { $0.length < $1.length }
+            let time = longest.map { ($0.stage.lowerBound + $0.stage.upperBound) / 2 } ?? min(1.5, (work.performance?.duration ?? 3) / 2)
             let camera = shot.take.camera(at: time), now = people(time), who = shot.angle?.favours ?? now.min { simd_distance($0.value.eyes, camera.position) < simd_distance($1.value.eyes, camera.position) }?.key
             let subject = who.flatMap { now[$0] }, move = shot.take.move, sharp = camera.depthOfField
             return Setup(
@@ -351,12 +349,12 @@ public struct ProductionPlan: Sendable {
 
     /// Whether any cut of a scene jumps to the other side of the two people in it.
     static func crosses(_ work: SceneWork, people: (Double) -> People) -> Bool {
-        zip(work.cuts, work.cuts.dropFirst()).contains { one, two in
+        zip(work.visibleClips, work.visibleClips.dropFirst()).contains { one, two in
             guard let a = work.shot(one.shot), let b = work.shot(two.shot) else { return false }
-            let now = people(two.time)
+            let time = two.stage.lowerBound, now = people(time)
             guard let p = now["a"], let q = now["b"] else { return false }
             func flat(_ v: SIMD3<Float>) -> SIMD2<Double> { SIMD2(Double(v.x), Double(v.z)) }
-            func side(_ shot: Shot) -> Int { Coverage.side(ofLineFrom: flat(p.eyes), to: flat(q.eyes), camera: flat(shot.take.camera(at: two.time).position)) }
+            func side(_ shot: Shot) -> Int { Coverage.side(ofLineFrom: flat(p.eyes), to: flat(q.eyes), camera: flat(shot.take.camera(at: time).position)) }
             return side(a) * side(b) < 0
         }
     }

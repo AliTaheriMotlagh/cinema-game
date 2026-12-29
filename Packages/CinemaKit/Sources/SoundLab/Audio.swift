@@ -210,3 +210,28 @@ public struct Room: Hashable, Sendable {
         return out
     }
 }
+
+public extension Audio {
+    /// A part of a sound, with edges too short to be heard as a fade and long enough not to click.
+    func part(_ seconds: ClosedRange<Double>, edge: Double = 0.006) -> Audio {
+        let from = min(max(Int(seconds.lowerBound * Self.rate), 0), count), to = min(max(Int(seconds.upperBound * Self.rate), from), count)
+        var out = Audio(left: Array(left[from ..< to]), right: Array(right[from ..< to]))
+        out.fade(in: from > 0 ? edge : 0, out: to < count ? edge : 0)
+        return out
+    }
+
+    /// Lets a sound come up out of silence and go back into it.
+    mutating func fade(in opening: Double, out closing: Double) {
+        let first = min(Int(opening * Self.rate), count), last = min(Int(closing * Self.rate), count)
+        for i in 0 ..< first {
+            let g = Float(i) / Float(first)
+            left[i] *= g
+            right[i] *= g
+        }
+        for i in 0 ..< last {
+            let g = Float(i) / Float(last), k = count - 1 - i
+            left[k] *= g
+            right[k] *= g
+        }
+    }
+}

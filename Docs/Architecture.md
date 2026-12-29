@@ -9,7 +9,8 @@ App            SwiftUI screens, one target for every platform
   Films        the film builder: ten jobs and the premiere
   House        the rental house: equipment to walk round, put together and switch on
   Floor        the walkable set: a body of one's own, the crew, and their jobs
-  Voice        the dubbing room: games for the ears and for the player's own voice
+  Films/Cutting  the cutting room: one timeline with a page each for picture, dubbing, sound, music and mix
+  Voice        the dubbing room: the way to a film's lines, and games for the ears and for the player's own voice
   Core         the game's memory, the live stage, sound, playback, export
   Kit          controls and the look
   Platform     the few places where platforms differ
@@ -110,6 +111,20 @@ desk with a limiter behind it. `-tape YES` writes what is heard to a file.
 **A camera belongs to a film.** `CameraPackage` is a sensor, lenses, exposure, filter, shape and look. A film keeps one
 (`SceneWork.package`), and the crew frames and exposes with it. `CameraTest` compares two of them and `BlindTest` asks for the
 difference; both are pure functions in `StudioCore`.
+
+**A scene has two clocks.** The performance has one: shots, lines, steps and noises are written down in it. The film has the other, in
+which the pieces that an editor took out are missing (`SceneWork.outs`). `Cutting.swift` turns one into the other (`stageTime(at:)`,
+`filmTime(of:)`) and holds everything an editor does: `split`, `show`, `takeOut`, `bringBack`, `moveEdge`, `moveStart`, `moveEnd`. `join(before:)`
+knows what a cut is called. So a noise stays with its moment when the picture is cut again.
+
+**The sound of a film is a list of decisions too.** `SceneSound` says what happened to each line, which noises lie where and which place is
+heard; `MusicCue` where the music comes and goes. `FilmSound` makes the four tracks (`Reel.Stem`) out of it and `Reel.mix` the finished
+film. In the cutting room `SceneDesk` keeps the four tracks apart, plays them together (`SoundStage.Programme`) and makes only the track
+again whose decisions changed. A fader is only the volume of a player, so it is heard at once.
+
+**A dubbed line keeps its place.** `DubBooth` rolls the tape before the picture runs and asks the recorder where it stands when the actor
+begins. `DubTake` finds the voice in what was heard, cuts it out and says how late it came; that becomes `LineWork.shift`. The files lie in
+the folder of the voices, their names begin with the film, and they go when the film goes.
 
 **Whoever goes to another app finds everything again.** A phone closes a game that lies behind another app and holds much memory, and
 says nothing. So `Game.leave()` (`Core/Away.swift`) lets every screen put its work away (`.keepsWork`), gives back all memory that can

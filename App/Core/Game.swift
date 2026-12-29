@@ -16,6 +16,8 @@ nonisolated enum Route: Hashable, Codable {
     case films
     case film(UUID)
     case job(UUID, FilmProject.Job)
+    /// The lines of a film, to be spoken again.
+    case dub(UUID)
     case call(UUID, FilmProject.Job)
     case premiere(UUID)
     /// The script of a player's own film, one page of it, and the plan for shooting it.
@@ -185,7 +187,7 @@ final class Game {
 
     func delete(_ film: FilmProject) {
         films.removeAll { $0.id == film.id }
-        if let story = film.own { company.tape.erase(scenes: story.scenes.map(\.id)) }
+        company.tape.erase(scenes: (film.own?.scenes.map(\.id) ?? []) + [DubBooth.shelf(film.id)])
         do { try vault.delete(film) } catch { problem = say("The film could not be deleted. \(error.localizedDescription)") }
     }
 }

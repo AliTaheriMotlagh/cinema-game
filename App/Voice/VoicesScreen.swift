@@ -5,11 +5,13 @@ import StudioCore
 import SwiftUI
 import Wording
 
-/// The dubbing room: a dark room, a face on the screen, and five games with voices.
+/// The dubbing room: a dark room and a face on the screen. First the work itself, a line of a film spoken again, and below it
+/// five short exercises for the ear and the voice.
 struct VoicesScreen: View {
     @Environment(Game.self) private var game
     @Environment(Stage.self) private var stage
     @Environment(\.room) private var room
+    @Environment(\.wings) private var wings
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -20,14 +22,16 @@ struct VoicesScreen: View {
                     VStack(alignment: .leading, spacing: px(8)) {
                         Spacer(minLength: 0)
                         Text(say("The dubbing room")).font(.title(40)).accessibilityAddTraits(.isHeader)
-                        Text(say("Hear feelings, change a meaning with one word, and give your own voice to a film.")).font(.label(17)).foregroundStyle(.white.opacity(0.85)).fixedSize(horizontal: false, vertical: true)
+                        Text(VoiceTape.isPossible ? say("The picture runs, and you speak. Give a film your own voice.") : say("Hear feelings, and change a meaning with one word.")).font(.label(17)).foregroundStyle(.white.opacity(0.85)).fixedSize(horizontal: false, vertical: true)
                     }
-                    .shadow(color: .black.opacity(0.8), radius: 6).frame(maxWidth: px(480), minHeight: room.height * (room.isShallow ? 0.42 : 0.58), alignment: .leading)
+                    .shadow(color: .black.opacity(0.8), radius: 6).frame(maxWidth: px(480), minHeight: room.height * (!room.isShallow ? 0.45 : wings > 0 ? 0.34 : 0.43), alignment: .leading)
+                    if VoiceTape.isPossible { films }
+                    Text(say("Practise the ear and the voice")).font(.label(18)).padding(.top, px(6)).accessibilityAddTraits(.isHeader)
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: px(250)), spacing: px(12), alignment: .top)], spacing: px(12)) {
                         ForEach(VoiceGame.allCases.filter { VoiceTape.isPossible || !$0.speaks }) { card($0) }
                     }
                     .remoteRegion()
-                    Text(say("Every line in this room is said by a voice that was made for the game, or by you. What you record is listened to on this device and then forgotten.")).font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true).frame(maxWidth: px(620), alignment: .leading)
+                    Text(VoiceTape.isPossible ? say("Every line in this room is said by a voice that was made for the game, or by you. What you record in an exercise is forgotten afterwards, and what you record for a film stays on this device.") : say("Every line in this room is said by a voice that was made for the game.")).font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true).frame(maxWidth: px(620), alignment: .leading)
                 }
                 .padding(.horizontal, px(26)).padding(.bottom, px(40)).frame(maxWidth: px(1180)).frame(maxWidth: .infinity)
             }
@@ -40,6 +44,47 @@ struct VoicesScreen: View {
             game.sound.ambience(set: "office", isNight: true, gain: 0.25)
         }
         .onChange(of: room) { VoiceSet.frame(stage, isMirrored: game.language.isRightToLeft, room: room) }
+    }
+
+    /// The films that somebody can lend their voice to. One of them is always there.
+    private var films: some View {
+        let mine = game.films.filter { film in film.script.scenes.contains { $0.beats.contains { if case .line = $0.kind { true } else { false } } } }, ready = Story.all[0]
+        return VStack(alignment: .leading, spacing: px(10)) {
+            Text(say("Dub a scene. Which film?")).font(.label(18)).accessibilityAddTraits(.isHeader)
+            ScrollView(.horizontal) {
+                HStack(alignment: .top, spacing: px(12)) {
+                    ForEach(mine.prefix(8)) { film in
+                        Button { dub(film) } label: { reel(film.title.said, say("Your film")) { Poster(film: film) } }.buttonStyle(Press()).accessibilityIdentifier("dub.\(film.story)")
+                    }
+                    if !mine.contains(where: { $0.story == ready.id }) {
+                        Button { dub(game.newFilm(ready)) } label: {
+                            reel(ready.title.said, say("The company shoots it for you")) { ZStack { Theme.key; Image(systemName: "film").font(.symbol(30)).foregroundStyle(Theme.lamp) } }
+                        }
+                        .buttonStyle(Press()).accessibilityIdentifier("dub.\(ready.id)")
+                    }
+                }
+            }
+            .scrollIndicators(.never).scrollClipDisabled()
+        }
+        .remoteRegion()
+    }
+
+    private func reel(_ title: String, _ note: String, @ViewBuilder picture: () -> some View) -> some View {
+        HStack(spacing: px(12)) {
+            picture().frame(width: px(58), height: px(84)).clipShape(.rect(cornerRadius: px(4)))
+            VStack(alignment: .leading, spacing: px(3)) {
+                Text(title).font(.title(18)).lineLimit(2).multilineTextAlignment(.leading)
+                Text(note).font(.label(13)).foregroundStyle(Theme.dim).lineLimit(2).multilineTextAlignment(.leading)
+                Label(say("Speak"), systemImage: "mic.fill").font(.label(14)).foregroundStyle(Theme.lamp)
+            }
+            Spacer(minLength: 0)
+        }
+        .foregroundStyle(.white).padding(px(10)).frame(width: px(250), alignment: .leading).background(Theme.slate.opacity(0.94), in: .rect(cornerRadius: px(8))).overlay(RoundedRectangle(cornerRadius: px(8)).stroke(Theme.line)).contentShape(.rect).accessibilityElement(children: .combine)
+    }
+
+    private func dub(_ film: FilmProject) {
+        Haptics.click()
+        game.path.append(.dub(film.id))
     }
 
     private func card(_ quiz: VoiceGame) -> some View {

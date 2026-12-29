@@ -1,5 +1,6 @@
 #import "SystemCalls.h"
 #import <mach/mach.h>
+#import <mach/mach_time.h>
 
 BOOL SystemStartPlayer(AVAudioPlayerNode *node) {
     @try {
@@ -8,6 +9,18 @@ BOOL SystemStartPlayer(AVAudioPlayerNode *node) {
         return YES;
     } @catch (NSException *problem) {
         NSLog(@"A player did not start: %@", problem.reason);
+        return NO;
+    }
+}
+
+BOOL SystemStartTogether(NSArray<AVAudioPlayerNode *> *nodes) {
+    @try {
+        for (AVAudioPlayerNode *node in nodes) if (node.engine == nil || !node.engine.isRunning) return NO;
+        AVAudioTime *soon = [AVAudioTime timeWithHostTime:mach_absolute_time() + [AVAudioTime hostTimeForSeconds:0.025]];
+        for (AVAudioPlayerNode *node in nodes) [node playAtTime:soon];
+        return YES;
+    } @catch (NSException *problem) {
+        NSLog(@"The tracks did not start: %@", problem.reason);
         return NO;
     }
 }

@@ -10,13 +10,26 @@ enum Tour {
     private static let samples = ["op.closeup", "dp.nd", "gf.three", "pd.palette", "vx.key", "cl.balance", "di.block", "op.pan", "fp.rack", "so.boom", "op.zolly", "gr.dolly", "ac.clap", "fo.steps", "ad.day", "pr.budget", "sd.mix", "cm.score", "st.fall", "wr.subtext", "sc.continuity", "ca.read", "di.eyes", "di.rhyme", "ed.join", "ar.caption", "wr.secret", "ac.small", "id.pitch", "op.moment", "ed.hold"]
 
     /// Named like the switch on the command line that asks for it.
-    enum Kind: String, CaseIterable { case short = "tour", full = "fullTour", days = "dayTour", own = "ownTour", house = "houseTour", voices = "voiceTour", menus = "menuTour", floor = "floorTour" }
+    enum Kind: String, CaseIterable { case short = "tour", cutting = "cuttingTour", full = "fullTour", days = "dayTour", own = "ownTour", house = "houseTour", voices = "voiceTour", menus = "menuTour", floor = "floorTour" }
 
     static func run(_ game: Game, _ kind: Kind) async {
         try? await Task.sleep(for: .seconds(3))
         if kind != .short, kind != .full { game.setName("Ada Reel") }
         switch kind {
         case .short, .full: await everything(game, isFull: kind == .full)
+        case .cutting:
+            await visit(game, "01-title", [], seconds: 2)
+            game.sheet = "places"
+            await stop("02-more-places", seconds: 1)
+            game.sheet = nil
+            await visit(game, "03-voices", [.voices], seconds: 3)
+            let film = game.newFilm(.named("reel"))
+            await visit(game, "04-board", [.films, .film(film.id)], seconds: 3)
+            await cutting(game, film.id)
+            await visit(game, "05-colour", [.films, .film(film.id), .job(film.id, .colour)], seconds: 5)
+            await visit(game, "06-crew", [.career])
+            game.skipsBriefs = true
+            for id in ["sd.mix", "cm.score"] { await visit(game, "07-\(id)", [.career, .lesson(id)], seconds: 6) }
         case .days: await days(game)
         case .own: await own(game)
         case .house: await house(game)
@@ -46,6 +59,9 @@ enum Tour {
         game.setName("Ada Reel")
         for id in ["dp.nd", "dp.exposure", "op.closeup", "ac.slate", "ac.clap"] { if let lesson = Lesson.named(id) { game.finish(lesson, score: 94) } }
         await visit(game, "01-title", [], seconds: 2)
+        game.sheet = "places"
+        await stop("01-more-places", seconds: 1)
+        game.sheet = nil
         await visit(game, "02-crew", [.career])
         await visit(game, "03-role", [.career, .role("dp")])
         await visit(game, "04-brief", [.career, .lesson("op.closeup")], seconds: 3)
@@ -69,6 +85,7 @@ enum Tour {
         game.store(film)
         await visit(game, "10-films", [.films])
         await visit(game, "11-board", [.films, .film(id)])
+        await cutting(game, id)
         for job in FilmProject.Job.allCases {
             game.path = [.films, .film(id), .job(id, job)]
             // The crew may have to finish something first.
@@ -93,6 +110,15 @@ enum Tour {
         await visit(game, "23-notices", [.notices])
         await house(game, isShort: true)
         await export(game, id)
+    }
+
+    /// Every page of the cutting room, with something to do on each.
+    private static func cutting(_ game: Game, _ id: UUID) async {
+        var isOver = false
+        game.guide = { await stop("cutting-\($0)", seconds: 0.5); isOver = $0 == "over" }
+        game.path = [.films, .film(id), .job(id, .editing)]
+        await until(360) { isOver }
+        game.guide = nil
     }
 
     /// Two cameras on one scene, one of them for the whole film, and the game with two pictures.

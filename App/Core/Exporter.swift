@@ -118,7 +118,8 @@ final class Exporter {
         func name(_ n: Int) -> String {
             switch film.moment(at: Double(n) / 24) {
             case .title: "title"
-            case let .scene(index, _, shot, _): "\(index) \(shot)"
+            // Where a piece was taken out, the picture jumps, and nothing may be smeared across the jump.
+            case let .scene(index, time, shot, _): "\(index) \(shot) \(film.scenes[index].pieceStart(at: time))"
             case .black: "black"
             case .credits, .end: "credits"
             }

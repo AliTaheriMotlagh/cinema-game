@@ -26,6 +26,15 @@ final class RollCreditsUITests: XCTestCase {
         target.tap()
     }
 
+    /// The first time, the phone asks for the microphone in a window of its own.
+    private func allowMicrophone() {
+        let alert = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
+        guard alert.waitForExistence(timeout: 10) else { return }
+        // Which of the two comes first is different from one iOS to the next.
+        let yes = alert.buttons["Allow"]
+        if yes.exists { yes.tap() } else { alert.buttons.element(boundBy: alert.buttons.count - 1).tap() }
+    }
+
     /// Scrolls to something, and touches it.
     private func reach(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
         show(id, file: file, line: line)
@@ -394,6 +403,8 @@ final class RollCreditsUITests: XCTestCase {
         XCTAssertTrue(element("verdict").waitForExistence(timeout: 20))
         tap("leave")
         wayOut().tap()
+        reach("moreFilm")
+        reach("cameraTest")
         XCTAssertTrue(element("cameraTest").waitForExistence(timeout: 20))
         keep("The board with a camera")
     }
@@ -540,6 +551,83 @@ final class RollCreditsUITests: XCTestCase {
         keep("In the film")
     }
 
+    /// Every page of the cutting room: what is touched changes, and what was changed can be taken back.
+    func testCuttingRoom() {
+        launch("-openFilm", "reel", "-openJob", "editing")
+        XCTAssertTrue(element("split").waitForExistence(timeout: 300), "The cutting room never opened")
+        // The timeline follows the finger, and the clock goes along.
+        let clock = element("clock"), before = clock.label
+        element("timeline").swipeLeft()
+        Thread.sleep(forTimeInterval: 1.5)
+        XCTAssertNotEqual(clock.label, before, "The timeline cannot be pulled")
+        tap("split")
+        XCTAssertTrue(element("takeOut").waitForExistence(timeout: 10), "The scene was not split")
+        keep("A piece of the picture")
+        tap("takeOut")
+        XCTAssertTrue(element("seam.0").waitForExistence(timeout: 10), "Nothing was taken out")
+        tap("undo")
+        XCTAssertFalse(element("seam.0").waitForExistence(timeout: 2), "Undo has not brought the piece back")
+        tap("redo")
+        tap("angle.closeA")
+        tap("play")
+        Thread.sleep(forTimeInterval: 3)
+        keep("The scene plays")
+        tap("play")
+
+        tap("page.sound")
+        tap("add.door")
+        XCTAssertTrue(element("picked").waitForExistence(timeout: 10) && element("picked").label.contains("door"), "The door is not on the timeline: \(element("picked").label)")
+        Thread.sleep(forTimeInterval: 2)
+        keep("A door under the picture")
+        // The whole scene passes by until a line is under the finger.
+        let said = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'line.'"))
+        for _ in 0 ..< 6 where said.allElementsBoundByIndex.allSatisfy({ $0.frame.width < 60 }) { element("timeline").swipeRight() }
+        said.allElementsBoundByIndex.first { $0.frame.width >= 60 }?.coordinate(withNormalizedOffset: CGVector(dx: 0.7, dy: 0.5)).tap()
+        XCTAssertTrue(element("shift.later").waitForExistence(timeout: 10), "A line cannot be touched")
+        tap("shift.later")
+        keep("A line")
+
+        tap("page.music")
+        tap("mood.tender")
+        XCTAssertEqual(element("picked").label, "Tender")
+        tap("mood.tense")
+        Thread.sleep(forTimeInterval: 4)
+        XCTAssertEqual(element("picked").label, "Tense")
+        keep("Tense music")
+
+        tap("page.mix")
+        tap("mute.voices")
+        XCTAssertTrue(element("advice.voices.bad").waitForExistence(timeout: 20), "Nobody notices that the voices are gone")
+        keep("Without voices")
+        tap("mute.voices")
+        XCTAssertFalse(element("advice.voices.bad").waitForExistence(timeout: 4))
+        tap("jobDone")
+        for job in ["editing", "sound", "music"] {
+            show("job.\(job)")
+            XCTAssertTrue(element("job.\(job)").label.contains("done by you"), "The board does not know of it: \(element("job.\(job)").label)")
+        }
+    }
+
+    /// From the title to a line of a film, spoken into the microphone. A simulator hears nobody, and the room says so.
+    func testDubbingRoom() {
+        launch("-openVoices")
+        reach("dub.reel")
+        XCTAssertTrue(element("record").waitForExistence(timeout: 300), "The booth never opened")
+        app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'say.'")).element(boundBy: 1).tap()
+        keep("The booth")
+        tap("record")
+        allowMicrophone()
+        Thread.sleep(forTimeInterval: 2)
+        keep("In the middle of a take")
+        let heard = element("take.1"), silent = element("dubProblem")
+        for _ in 0 ..< 40 where !heard.exists && !silent.exists { Thread.sleep(forTimeInterval: 0.5) }
+        XCTAssertTrue(heard.exists || silent.exists, "The take never ended")
+        keep("After the take")
+        XCTAssertTrue(element("record").isEnabled)
+        tap("jobDone")
+        XCTAssertTrue(element("voice.ear").waitForExistence(timeout: 20), "The way back does not lead to the dubbing room")
+    }
+
     // MARK: Another app, and back
 
     /// The number of the game's process. A game that was closed and opened again has a new one, however much it looks the same.
@@ -580,14 +668,11 @@ final class RollCreditsUITests: XCTestCase {
 
     /// In the middle of a recording. The microphone belongs to whoever is in front, so the take ends there.
     func testAwayWhileRecording() {
-        addUIInterruptionMonitor(withDescription: "The microphone") { alert in
-            alert.buttons.element(boundBy: alert.buttons.count - 1).tap()
-            return true
-        }
         launch("-openVoice", "play")
         tap("record", timeout: 60)
-        app.tap()
+        allowMicrophone()
         Thread.sleep(forTimeInterval: 2)
+        keep("Recording")
         lookAway()
         XCTAssertTrue(element("back").waitForExistence(timeout: 20))
         keep("Back in the voice room")

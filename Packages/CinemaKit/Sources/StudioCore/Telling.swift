@@ -73,7 +73,7 @@ public extension FilmProject {
             let lenses = scenes.flatMap { work in work.cuts.compactMap { cut in work.shot(cut.shot)?.take.camera(at: cut.time).focalLength } }
             return (lenses.max() ?? 0) - (lenses.min() ?? 0) < 0.5
         case .noMusic: return true
-        case .threeCuts: return scenes.allSatisfy { $0.cuts.count <= 4 }
+        case .threeCuts: return scenes.allSatisfy { $0.visibleClips.count <= 4 }
         }
     }
 }
@@ -107,11 +107,10 @@ public extension Critics {
     /// How a scene is told, 0 to 1: whose side we are on, when we come close, what is done with silence, and how it ends.
     static func judgeTelling(_ work: SceneWork) -> (score: Double, note: String) {
         guard let play = work.performance, !work.cuts.isEmpty else { return (0, "Nobody has told it yet.") }
-        let end = work.range.upperBound
-        func length(_ i: Int) -> Double { (i + 1 < work.cuts.count ? work.cuts[i + 1].time : end) - work.cuts[i].time }
-        func angle(_ i: Int) -> AutoCrew.Angle? { work.shot(work.cuts[i].shot)?.angle }
+        let end = work.range.upperBound, clips = work.visibleClips
+        func angle(_ i: Int) -> AutoCrew.Angle? { work.shot(clips[i].shot)?.angle }
         var faces: [String: Double] = [:]
-        for i in work.cuts.indices { if let part = angle(i)?.favours { faces[part, default: 0] += length(i) } }
+        for i in clips.indices { if let part = angle(i)?.favours { faces[part, default: 0] += clips[i].length } }
         let total = faces.values.reduce(0, +)
 
         var marks: [(score: Double, weight: Double, good: String, poor: String)] = []
@@ -121,12 +120,12 @@ public extension Critics {
             let held = total == 0 ? 0.35 : Composition.falloff(share, inside: work.eyes == nil ? 0.36 ... 0.64 : 0.5 ... 0.84, softness: 0.4)
             marks.append((held, 0.4, work.eyes == nil ? "It takes nobody’s side, and lets us choose." : "We know whose story this is, and we never leave them.", total == 0 ? "It never comes near enough to be on anybody’s side." : work.eyes == nil ? "It says it takes no side, and then it does." : "It forgets whose story this is."))
         }
-        let firstClose = work.cuts.indices.first { angle($0) == .closeA || angle($0) == .closeB }
-        let earned = firstClose.map { Composition.falloff((work.cuts[$0].time - work.range.lowerBound) / work.length, inside: 0.3 ... 1, softness: 0.35) } ?? 0.5
+        let firstClose = clips.indices.first { angle($0) == .closeA || angle($0) == .closeB }
+        let earned = firstClose.map { Composition.falloff(clips[$0].start / work.length, inside: 0.3 ... 1, softness: 0.35) } ?? 0.5
         marks.append((earned, 0.2, "It waits before it comes close, and then it means it.", firstClose == nil ? "It never dares a close-up." : "It spends its close-ups before we know these people."))
         // A cut may end a silence, but not break it.
         let silences = play.silences.filter { $0.upperBound < play.duration && work.range.contains($0.lowerBound) }
-        let kept = silences.count { gap in !work.cuts.dropFirst().contains { $0.time > gap.lowerBound + 0.1 && $0.time < gap.upperBound - 0.45 } }
+        let kept = silences.count { gap in !clips.dropFirst().contains { $0.stage.lowerBound > gap.lowerBound + 0.1 && $0.stage.lowerBound < gap.upperBound - 0.45 } }
         if !silences.isEmpty { marks.append((Double(kept) / Double(silences.count), 0.2, "It is not afraid of silence.", "It cuts into its silences, as if they were mistakes.")) }
         if let last = play.lines.last?.line {
             let rest = end - (last.time + last.duration)

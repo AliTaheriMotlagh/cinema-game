@@ -58,7 +58,9 @@ final class VoiceTape {
         if let done = ready[key] { return done }
         guard let file = try? AVAudioFile(forReading: Self.file(key)), let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length)),
               (try? file.read(into: buffer)) != nil, let channels = buffer.floatChannelData else { return nil }
-        let take = VoiceBooth.cleaned(Array(UnsafeBufferPointer(start: channels[0], count: Int(buffer.frameLength))), rate: file.processingFormat.sampleRate)
+        let samples = Array(UnsafeBufferPointer(start: channels[0], count: Int(buffer.frameLength)))
+        // A dubbed line was cleaned before it was put on the shelf, and it sits on the lips to a hundredth of a second.
+        let take = key.hasPrefix(DubBooth.name) ? VoiceBooth.Recording(finished: samples) : VoiceBooth.cleaned(samples, rate: file.processingFormat.sampleRate)
         ready[key] = take
         return take
     }
@@ -75,6 +77,31 @@ final class VoiceTape {
         try? FileManager.default.removeItem(at: Self.file(key))
         ready[key] = nil
         edition += 1
+    }
+
+    /// Puts a finished recording on the shelf.
+    func store(_ audio: Audio, as key: String) -> Bool {
+        let settings: [String: Any] = [AVFormatIDKey: kAudioFormatAppleLossless, AVSampleRateKey: Audio.rate, AVNumberOfChannelsKey: 1, AVEncoderBitDepthHintKey: 24]
+        guard let format = AVAudioFormat(standardFormatWithSampleRate: Audio.rate, channels: 1), let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(max(audio.count, 1))), let channels = buffer.floatChannelData else { return false }
+        buffer.frameLength = AVAudioFrameCount(audio.count)
+        for i in 0 ..< audio.count { channels[0][i] = (audio.left[i] + audio.right[i]) / 2 }
+        do {
+            try FileManager.default.createDirectory(at: Self.folder, withIntermediateDirectories: true)
+            // The file is whole only once its writer is gone.
+            do { try AVAudioFile(forWriting: Self.file(key), settings: settings, commonFormat: .pcmFormatFloat32, interleaved: false).write(from: buffer) }
+        } catch { return false }
+        ready[key] = nil
+        edition += 1
+        return true
+    }
+
+    /// Seconds that the tape has been rolling.
+    var position: Double {
+        #if os(tvOS)
+        0
+        #else
+        recorder?.currentTime ?? 0
+        #endif
     }
 
     /// Every line of some scenes, when their film is thrown away.

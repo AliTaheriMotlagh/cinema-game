@@ -99,11 +99,14 @@ private struct ScriptCover: View {
 
 private struct FilmCard: View {
     @Environment(Game.self) private var game
+    @Environment(\.room) private var room
     var film: FilmProject
 
     var body: some View {
+        // On a phone the ways to a new film have to be in sight below the old ones.
+        let wide = px(room.isShallow ? 84 : 132)
         VStack(alignment: .leading, spacing: px(6)) {
-            Poster(film: film).frame(width: px(132), height: px(198))
+            Poster(film: film).frame(width: wide, height: wide * 1.5)
             Text(film.title.said).font(.label(15)).lineLimit(1).frame(width: px(132), alignment: .leading)
             if let report = film.premiere { Stars(count: min(3, (report.stars + 1) / 2)) } else { Text(say("\(film.done.count) of \(FilmProject.Job.allCases.count) jobs yours")).font(.label(12)).foregroundStyle(Theme.dim) }
         }
