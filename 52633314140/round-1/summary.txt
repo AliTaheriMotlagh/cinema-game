@@ -1,3 +1,16 @@
 a77613f A phone only ever lies, and the test of the turned picture knows it [skip ci]
 PASS ios (407 s)
 turn-small on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.TurningUITests testThePictureKeepsItsPlace]' passed (104.007 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtAShift]' passed (33.593 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheMenu]' passed (26.367 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtThePremiere]' passed (48.406 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheVoices]' passed (27.948 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInALesson]' passed (33.117 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInTheHouse]' passed (30.655 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheSet]' passed (37.803 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheTitle]' passed (30.195 seconds).
+	 Executed 9 tests, with 0 failures (0 unexpected) in 372.091 (372.110) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 372.091 (372.113) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 372.091 (372.114) seconds
+PASS turn-small (749 s)
