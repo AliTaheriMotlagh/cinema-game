@@ -223,3 +223,326 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testCuttingRoom]' started.
     t =    14.83s         Interface orientation changed to Landscape Right
     t =    15.71s         Setting up automation session
     t =    18.22s         Wait for com.rollcredits.game to idle
+    t =    27.09s Waiting 300.0s for "split" Any to exist
+    t =    28.13s     Checking `Expect predicate `existsNoRetry == 1` for object "split" Any`
+    t =    28.13s         Checking existence of `"split" Any`
+    t =    28.28s         Capturing element debug description
+    t =    29.15s     Checking `Expect predicate `existsNoRetry == 1` for object "split" Any`
+    t =    29.15s         Checking existence of `"split" Any`
+    t =    30.37s         Capturing element debug description
+    t =    31.09s     Checking `Expect predicate `existsNoRetry == 1` for object "split" Any`
+    t =    31.09s         Checking existence of `"split" Any`
+    t =    31.18s         Capturing element debug description
+    t =    32.10s     Checking `Expect predicate `existsNoRetry == 1` for object "split" Any`
+    t =    32.10s         Checking existence of `"split" Any`
+    t =    32.71s Find the "clock" Any
+    t =    34.67s Swipe left "timeline" Any
+    t =    34.67s     Wait for com.rollcredits.game to idle
+    t =    36.04s     Find the "timeline" Any
+    t =    36.34s     Check for interrupting elements affecting "timeline" Other
+    t =    37.33s     Synthesize event
+    t =    38.38s     Wait for com.rollcredits.game to idle
+    t =    40.12s Find the "clock" StaticText
+    t =    41.44s Waiting 20.0s for "split" Any to exist
+    t =    42.48s     Checking `Expect predicate `existsNoRetry == 1` for object "split" Any`
+    t =    42.48s         Checking existence of `"split" Any`
+    t =    43.13s Tap "split" Any
+    t =    43.13s     Wait for com.rollcredits.game to idle
+    t =    43.17s     Find the "split" Any
+    t =    43.73s     Check for interrupting elements affecting "split" Button
+    t =    44.05s     Synthesize event
+    t =    44.51s     Wait for com.rollcredits.game to idle
+    t =    44.56s Waiting 10.0s for "takeOut" Any to exist
+    t =    45.61s     Checking `Expect predicate `existsNoRetry == 1` for object "takeOut" Any`
+    t =    45.62s         Checking existence of `"takeOut" Any`
+    t =    46.53s Added attachment named 'A piece of the picture'
+    t =    46.54s Waiting 20.0s for "takeOut" Any to exist
+    t =    47.55s     Checking `Expect predicate `existsNoRetry == 1` for object "takeOut" Any`
+    t =    47.55s         Checking existence of `"takeOut" Any`
+    t =    48.11s Tap "takeOut" Any
+    t =    48.11s     Wait for com.rollcredits.game to idle
+    t =    48.12s     Find the "takeOut" Any
+    t =    48.36s     Check for interrupting elements affecting "takeOut" Button
+    t =    48.73s     Synthesize event
+    t =    49.32s     Wait for com.rollcredits.game to idle
+    t =    49.33s Waiting 10.0s for "seam.0" Any to exist
+    t =    50.41s     Checking `Expect predicate `existsNoRetry == 1` for object "seam.0" Any`
+    t =    50.42s         Checking existence of `"seam.0" Any`
+    t =    50.94s Waiting 20.0s for "undo" Any to exist
+    t =    51.95s     Checking `Expect predicate `existsNoRetry == 1` for object "undo" Any`
+    t =    51.95s         Checking existence of `"undo" Any`
+    t =    52.06s Tap "undo" Any
+    t =    52.06s     Wait for com.rollcredits.game to idle
+    t =    52.06s     Find the "undo" Any
+    t =    52.22s     Check for interrupting elements affecting "undo" Button
+    t =    52.39s     Synthesize event
+    t =    52.72s     Wait for com.rollcredits.game to idle
+    t =    52.81s Waiting 2.0s for "seam.0" Any to exist
+    t =    53.88s     Checking `Expect predicate `existsNoRetry == 1` for object "seam.0" Any`
+    t =    53.89s         Checking existence of `"seam.0" Any`
+    t =    54.58s         Capturing element debug description
+    t =    54.81s     Checking `Expect predicate `existsNoRetry == 1` for object "seam.0" Any`
+    t =    54.81s         Checking existence of `"seam.0" Any`
+    t =    55.13s         Capturing element debug description
+    t =    55.13s     Checking existence of `"seam.0" Any`
+    t =    55.96s Collecting debug information to assist test failure triage
+    t =    55.96s     Requesting snapshot of accessibility hierarchy for app with pid 52576
+    t =    56.14s Waiting 20.0s for "redo" Any to exist
+    t =    57.15s     Checking `Expect predicate `existsNoRetry == 1` for object "redo" Any`
+    t =    57.15s         Checking existence of `"redo" Any`
+    t =    57.38s Tap "redo" Any
+    t =    57.38s     Wait for com.rollcredits.game to idle
+    t =    57.38s     Find the "redo" Any
+    t =    57.49s     Check for interrupting elements affecting "redo" Button
+    t =    57.62s     Synthesize event
+    t =    58.28s     Wait for com.rollcredits.game to idle
+    t =    58.31s Waiting 20.0s for "angle.closeA" Any to exist
+    t =    59.33s     Checking `Expect predicate `existsNoRetry == 1` for object "angle.closeA" Any`
+    t =    59.33s         Checking existence of `"angle.closeA" Any`
+    t =    59.90s Tap "angle.closeA" Any
+    t =    59.90s     Wait for com.rollcredits.game to idle
+    t =    59.94s     Find the "angle.closeA" Any
+    t =    60.38s     Check for interrupting elements affecting "angle.closeA" Button
+    t =    60.55s     Synthesize event
+    t =    61.08s     Wait for com.rollcredits.game to idle
+    t =    61.10s Waiting 20.0s for "play" Any to exist
+    t =    62.15s     Checking `Expect predicate `existsNoRetry == 1` for object "play" Any`
+    t =    62.16s         Checking existence of `"play" Any`
+    t =    62.95s Tap "play" Any
+    t =    62.95s     Wait for com.rollcredits.game to idle
+    t =    62.96s     Find the "play" Any
+    t =    63.15s     Check for interrupting elements affecting "play" Button
+    t =    63.37s     Synthesize event
+    t =    63.90s     Wait for com.rollcredits.game to idle
+    t =    67.68s Added attachment named 'The scene plays'
+    t =    67.69s Waiting 20.0s for "play" Any to exist
+    t =    68.75s     Checking `Expect predicate `existsNoRetry == 1` for object "play" Any`
+    t =    68.75s         Checking existence of `"play" Any`
+    t =    69.46s Tap "play" Any
+    t =    69.46s     Wait for com.rollcredits.game to idle
+    t =    69.55s     Find the "play" Any
+    t =    70.07s     Check for interrupting elements affecting "play" Button
+    t =    70.56s     Synthesize event
+    t =    71.18s     Wait for com.rollcredits.game to idle
+    t =    71.29s Waiting 20.0s for "page.sound" Any to exist
+    t =    72.37s     Checking `Expect predicate `existsNoRetry == 1` for object "page.sound" Any`
+    t =    72.37s         Checking existence of `"page.sound" Any`
+    t =    72.85s Tap "page.sound" Any
+    t =    72.85s     Wait for com.rollcredits.game to idle
+    t =    72.86s     Find the "page.sound" Any
+    t =    73.08s     Check for interrupting elements affecting "page.sound" Button
+    t =    73.70s     Synthesize event
+    t =    74.31s     Wait for com.rollcredits.game to idle
+    t =    74.60s Waiting 20.0s for "add.door" Any to exist
+    t =    75.65s     Checking `Expect predicate `existsNoRetry == 1` for object "add.door" Any`
+    t =    75.65s         Checking existence of `"add.door" Any`
+    t =    76.83s Tap "add.door" Any
+    t =    76.83s     Wait for com.rollcredits.game to idle
+    t =    76.84s     Find the "add.door" Any
+    t =    77.59s     Check for interrupting elements affecting "add.door" Button
+    t =    77.88s     Synthesize event
+    t =    78.50s     Wait for com.rollcredits.game to idle
+    t =    78.60s Waiting 10.0s for "picked" Any to exist
+    t =    79.65s     Checking `Expect predicate `existsNoRetry == 1` for object "picked" Any`
+    t =    79.65s         Checking existence of `"picked" Any`
+    t =    82.38s Find the "picked" Any
+    t =    88.10s Added attachment named 'A door under the picture'
+    t =    88.10s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "line."'
+    t =    88.30s Find the Any (Element at index 0)
+    t =    88.50s Find the Any (Element at index 1)
+    t =    88.78s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "line."'
+    t =    89.05s Find the Any (Element at index 0)
+    t =    89.32s Find the Any (Element at index 1)
+    t =    89.63s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "line."'
+    t =    89.89s Find the Any (Element at index 0)
+    t =    90.12s Find the Any (Element at index 1)
+    t =    90.27s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "line."'
+    t =    90.38s Find the Any (Element at index 0)
+    t =    90.54s Find the Any (Element at index 1)
+    t =    90.66s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "line."'
+    t =    90.76s Find the Any (Element at index 0)
+    t =    90.88s Find the Any (Element at index 1)
+    t =    91.01s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "line."'
+    t =    91.17s Find the Any (Element at index 0)
+    t =    91.26s Find the Any (Element at index 1)
+    t =    91.37s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "line."'
+    t =    91.47s Find the Any (Element at index 0)
+    t =    91.58s Find the Any (Element at index 1)
+    t =    91.77s Tap "line.4" Button[0.70, 0.50]
+    t =    91.77s     Wait for com.rollcredits.game to idle
+    t =    91.78s     Find the "line.4" Button
+    t =    91.93s     Check for interrupting elements affecting "line.4" Button
+    t =    92.11s     Synthesize event
+    t =    92.13s         Find the "line.4" Button
+    t =    92.32s         Find the "line.4" Button
+    t =    92.64s         Find the "line.4" Button
+    t =    93.13s     Wait for com.rollcredits.game to idle
+    t =    93.24s Waiting 10.0s for "shift.later" Any to exist
+    t =    94.27s     Checking `Expect predicate `existsNoRetry == 1` for object "shift.later" Any`
+    t =    94.28s         Checking existence of `"shift.later" Any`
+    t =    94.90s Waiting 20.0s for "shift.later" Any to exist
+    t =    95.96s     Checking `Expect predicate `existsNoRetry == 1` for object "shift.later" Any`
+    t =    95.96s         Checking existence of `"shift.later" Any`
+    t =    96.87s Tap "shift.later" Any
+    t =    96.88s     Wait for com.rollcredits.game to idle
+    t =    96.88s     Find the "shift.later" Any
+    t =    97.66s     Check for interrupting elements affecting "shift.later" Button
+    t =    98.01s     Synthesize event
+    t =    98.08s         Scroll element to visible
+    t =    98.13s         Find the "shift.later" Button
+    t =    99.08s         Computed hit point {241, 765} after scrolling to visible
+    t =    99.45s     Wait for com.rollcredits.game to idle
+    t =    99.90s Added attachment named 'A line'
+    t =    99.91s Waiting 20.0s for "page.music" Any to exist
+    t =   100.96s     Checking `Expect predicate `existsNoRetry == 1` for object "page.music" Any`
+    t =   100.97s         Checking existence of `"page.music" Any`
+    t =   101.17s Tap "page.music" Any
+    t =   101.17s     Wait for com.rollcredits.game to idle
+    t =   101.17s     Find the "page.music" Any
+    t =   101.33s     Check for interrupting elements affecting "page.music" Button
+    t =   101.71s     Synthesize event
+    t =   102.15s     Wait for com.rollcredits.game to idle
+    t =   102.31s Waiting 20.0s for "mood.tender" Any to exist
+    t =   103.40s     Checking `Expect predicate `existsNoRetry == 1` for object "mood.tender" Any`
+    t =   103.40s         Checking existence of `"mood.tender" Any`
+    t =   103.77s Tap "mood.tender" Any
+    t =   103.77s     Wait for com.rollcredits.game to idle
+    t =   103.77s     Find the "mood.tender" Any
+    t =   104.11s     Check for interrupting elements affecting "mood.tender" Button
+    t =   104.40s     Synthesize event
+    t =   104.83s     Wait for com.rollcredits.game to idle
+    t =   104.85s Find the "picked" Any
+    t =   106.06s Waiting 20.0s for "mood.tense" Any to exist
+    t =   107.15s     Checking `Expect predicate `existsNoRetry == 1` for object "mood.tense" Any`
+    t =   107.15s         Checking existence of `"mood.tense" Any`
+    t =   107.88s Tap "mood.tense" Any
+    t =   107.88s     Wait for com.rollcredits.game to idle
+    t =   107.92s     Find the "mood.tense" Any
+    t =   108.62s     Check for interrupting elements affecting "mood.tense" Button
+    t =   109.49s     Synthesize event
+    t =   109.60s         Scroll element to visible
+    t =   109.65s         Find the "mood.tense" Button
+    t =   110.50s         Computed hit point {266, 142} after scrolling to visible
+    t =   110.89s     Wait for com.rollcredits.game to idle
+    t =   114.91s Find the "picked" Any
+    t =   115.92s Added attachment named 'Tense music'
+    t =   115.92s Waiting 20.0s for "page.mix" Any to exist
+    t =   116.98s     Checking `Expect predicate `existsNoRetry == 1` for object "page.mix" Any`
+    t =   116.98s         Checking existence of `"page.mix" Any`
+    t =   117.18s Tap "page.mix" Any
+    t =   117.18s     Wait for com.rollcredits.game to idle
+    t =   117.49s     Find the "page.mix" Any
+    t =   118.06s     Check for interrupting elements affecting "page.mix" Button
+    t =   118.52s     Synthesize event
+    t =   119.02s     Wait for com.rollcredits.game to idle
+    t =   119.17s Waiting 20.0s for "mute.voices" Any to exist
+    t =   120.24s     Checking `Expect predicate `existsNoRetry == 1` for object "mute.voices" Any`
+    t =   120.24s         Checking existence of `"mute.voices" Any`
+    t =   120.44s Tap "mute.voices" Any
+    t =   120.44s     Wait for com.rollcredits.game to idle
+    t =   120.45s     Find the "mute.voices" Any
+    t =   120.65s     Check for interrupting elements affecting "mute.voices" Button
+    t =   120.83s     Synthesize event
+    t =   121.21s     Wait for com.rollcredits.game to idle
+    t =   121.22s Waiting 20.0s for "advice.voices.bad" Any to exist
+    t =   122.25s     Checking `Expect predicate `existsNoRetry == 1` for object "advice.voices.bad" Any`
+    t =   122.25s         Checking existence of `"advice.voices.bad" Any`
+    t =   122.89s Added attachment named 'Without voices'
+    t =   122.90s Waiting 20.0s for "mute.voices" Any to exist
+    t =   123.98s     Checking `Expect predicate `existsNoRetry == 1` for object "mute.voices" Any`
+    t =   123.98s         Checking existence of `"mute.voices" Any`
+    t =   124.20s Tap "mute.voices" Any
+    t =   124.20s     Wait for com.rollcredits.game to idle
+    t =   124.21s     Find the "mute.voices" Any
+    t =   124.37s     Check for interrupting elements affecting "mute.voices" Button
+    t =   124.50s     Synthesize event
+    t =   124.87s     Wait for com.rollcredits.game to idle
+    t =   124.91s Waiting 4.0s for "advice.voices.bad" Any to exist
+    t =   125.92s     Checking `Expect predicate `existsNoRetry == 1` for object "advice.voices.bad" Any`
+    t =   125.92s         Checking existence of `"advice.voices.bad" Any`
+    t =   126.57s         Capturing element debug description
+    t =   126.99s     Checking `Expect predicate `existsNoRetry == 1` for object "advice.voices.bad" Any`
+    t =   126.99s         Checking existence of `"advice.voices.bad" Any`
+    t =   127.43s         Capturing element debug description
+    t =   127.95s     Checking `Expect predicate `existsNoRetry == 1` for object "advice.voices.bad" Any`
+    t =   127.95s         Checking existence of `"advice.voices.bad" Any`
+    t =   128.34s         Capturing element debug description
+    t =   128.92s     Checking `Expect predicate `existsNoRetry == 1` for object "advice.voices.bad" Any`
+    t =   128.92s         Checking existence of `"advice.voices.bad" Any`
+    t =   129.23s         Capturing element debug description
+    t =   129.23s     Checking existence of `"advice.voices.bad" Any`
+    t =   129.64s Collecting debug information to assist test failure triage
+    t =   129.64s     Requesting snapshot of accessibility hierarchy for app with pid 52576
+    t =   129.76s Waiting 20.0s for "jobDone" Any to exist
+    t =   130.82s     Checking `Expect predicate `existsNoRetry == 1` for object "jobDone" Any`
+    t =   130.82s         Checking existence of `"jobDone" Any`
+    t =   130.93s Tap "jobDone" Any
+    t =   130.93s     Wait for com.rollcredits.game to idle
+    t =   130.93s     Find the "jobDone" Any
+    t =   131.29s     Check for interrupting elements affecting "jobDone" Button
+    t =   131.58s     Synthesize event
+    t =   132.00s     Wait for com.rollcredits.game to idle
+    t =   132.63s Find the Target Application 'com.rollcredits.game'
+    t =   132.83s Checking existence of `"job.editing" Any`
+    t =   133.13s Find the "job.editing" Any
+    t =   133.37s Press Target Application 'com.rollcredits.game'[0.66, 0.75] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.66, 0.25] with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   133.38s     Wait for com.rollcredits.game to idle
+    t =   133.38s     Find the Target Application 'com.rollcredits.game'
+    t =   133.53s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   133.69s     Synthesize event
+    t =   133.70s         Find the Target Application 'com.rollcredits.game'
+    t =   133.80s         Find the Target Application 'com.rollcredits.game'
+    t =   133.88s         Find the Target Application 'com.rollcredits.game'
+    t =   133.94s         Find the Target Application 'com.rollcredits.game'
+    t =   134.06s         Find the Target Application 'com.rollcredits.game'
+    t =   135.15s     Wait for com.rollcredits.game to idle
+    t =   137.74s Checking existence of `"job.editing" Button`
+    t =   138.09s Find the "job.editing" Button
+    t =   138.30s Find the "job.editing" Button
+    t =   138.55s Waiting 20.0s for "job.editing" Button to exist
+    t =   139.57s     Checking `Expect predicate `existsNoRetry == 1` for object "job.editing" Button`
+    t =   139.58s         Checking existence of `"job.editing" Button`
+    t =   140.21s Find the "job.editing" Button
+    t =   140.76s Find the "job.editing" Button
+    t =   141.90s Find the "job.editing" Button
+    t =   142.19s Find the "job.editing" Any
+    t =   142.40s Find the Target Application 'com.rollcredits.game'
+    t =   142.56s Checking existence of `"job.sound" Any`
+    t =   142.81s Find the "job.sound" Any
+    t =   142.97s Find the "job.sound" Button
+    t =   143.38s Waiting 20.0s for "job.sound" Button to exist
+    t =   144.45s     Checking `Expect predicate `existsNoRetry == 1` for object "job.sound" Button`
+    t =   144.45s         Checking existence of `"job.sound" Button`
+    t =   144.62s Find the "job.sound" Button
+    t =   145.04s Find the "job.sound" Button
+    t =   145.26s Find the "job.sound" Button
+    t =   145.52s Find the "job.sound" Any
+    t =   145.74s Find the Target Application 'com.rollcredits.game'
+    t =   145.83s Checking existence of `"job.music" Any`
+    t =   146.04s Find the "job.music" Any
+    t =   146.31s Find the "job.music" Button
+    t =   146.61s Waiting 20.0s for "job.music" Button to exist
+    t =   147.68s     Checking `Expect predicate `existsNoRetry == 1` for object "job.music" Button`
+    t =   147.68s         Checking existence of `"job.music" Button`
+    t =   147.92s Find the "job.music" Button
+    t =   148.35s Find the "job.music" Button
+    t =   148.57s Find the "job.music" Button
+    t =   148.68s Find the "job.music" Any
+    t =   148.80s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testCuttingRoom]' passed (150.024 seconds).
+Test Suite 'RollCreditsUITests' passed at 2026-12-29 09:18:39.562.
+	 Executed 1 test, with 0 failures (0 unexpected) in 150.024 (150.033) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-29 09:18:39.564.
+	 Executed 1 test, with 0 failures (0 unexpected) in 150.024 (150.036) seconds
+Test Suite 'Selected tests' passed at 2026-12-29 09:18:39.565.
+	 Executed 1 test, with 0 failures (0 unexpected) in 150.024 (150.039) seconds
+2026-12-29 09:18:41.269 xcodebuild[30461:88475] [MT] IDETestOperationsObserverDebug: 195.296 elapsed -- Testing started completed.
+2026-12-29 09:18:41.269 xcodebuild[30461:88475] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 09:18:41.270 xcodebuild[30461:88475] [MT] IDETestOperationsObserverDebug: 195.296 sec, +195.296 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-testCuttingRoom.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
