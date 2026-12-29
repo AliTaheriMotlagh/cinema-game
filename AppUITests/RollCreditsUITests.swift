@@ -638,9 +638,10 @@ final class RollCreditsUITests: XCTestCase {
         for name in ["Shadows", "Middle", "Highlights"] {
             let one = element("ball.\(name)"), before = one.value as? String
             // Beside the ball in the middle, upwards.
-            for _ in 0 ..< 6 where one.frame.midY > app.frame.height * 0.45 {
-                let place = one.frame.midY < app.frame.maxY - 20 ? one : element("panel.grade")
-                let from = place.coordinate(withNormalizedOffset: CGVector(dx: 0.28, dy: 0.5))
+            for _ in 0 ..< 12 where one.frame.midY > app.frame.height * 0.45 {
+                // While it is still below the screen, down the edge of the panel.
+                let from = one.frame.midY < app.frame.maxY - 20 ? one.coordinate(withNormalizedOffset: CGVector(dx: 0.28, dy: 0.5))
+                    : app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: one.frame.minX - 18, dy: app.frame.height * 0.75))
                 from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: -70)), withVelocity: .default, thenHoldForDuration: 0.2)
             }
             XCTAssertEqual(one.value as? String, before, "\(name) changed")
