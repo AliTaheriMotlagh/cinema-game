@@ -7303,7 +7303,6 @@
 "Set the voices and noises right, dub a line, and mix it all.": "دیالوگ‌ها و صداها را مرتب کن، هر جا لازم بود دوبله کن و همه را با هم میکس کن.",
 "The voices from the set": "صدای خود بازیگرها",
 "{0} lines dubbed, {1} noises added": "{0} دیالوگ دوبله شده، {1} صدا اضافه شده",
-"A tune of its own": "یک آهنگ ساخته‌ی خودت",
 "The music covers the words. Turn it down, or let it step back further.": "موسیقی روی حرف‌ها را گرفته است. کمش کن، یا بگذار زیر دیالوگ بیشتر پایین برود.",
 "The words stand clear of the music.": "دیالوگ‌ها از موسیقی بلندترند و واضح شنیده می‌شوند.",
 "The words are clear. The music is so soft that hardly anybody will notice it.": "دیالوگ‌ها واضح‌اند، ولی موسیقی آن‌قدر آهسته است که کمتر کسی متوجهش می‌شود.",
@@ -7433,5 +7432,7 @@
 "just right": "درست",
 "First push “{0}” up.": "اول «{0}» را بالا ببر.",
 "First pull “{0}” down.": "اول «{0}» را پایین بیاور.",
-"This scene": "این سکانس"
+"This scene": "این سکانس",
+"Temporary music": "موسیقی موقت",
+"An editor lays it under the pictures until the composer comes, and calls it a temp track. Touch a mood on the left for music of your own.": "تدوینگر این را زیر تصویر می‌گذارد تا آهنگساز برسد، و به آن تمپ‌ترک می‌گوید. برای موسیقی خودت، یکی از حال‌ها را انتخاب کن."
 }

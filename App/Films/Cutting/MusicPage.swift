@@ -60,8 +60,8 @@ struct MusicPanel: View {
     @State private var isFine = false
 
     var body: some View {
-        let work = bench.work, piece = work.cue?.piece ?? bench.film.music, mood = ScoreMood.of(piece)
-        PanelHead(title: mood?.name.said ?? say("Your own tune"), note: mood?.note.said ?? say("You have turned it into something of your own."))
+        let work = bench.work, piece = work.cue?.piece ?? bench.film.music, words = bench.film.words(for: piece)
+        PanelHead(title: words.name.said, note: words.note.said)
         if bench.film.rule == .noMusic { RuleNote(text: "This film does without music. What you write here waits for the credits.") }
         if bench.film.scenes.count > 1 {
             VStack(alignment: .leading, spacing: px(2)) {

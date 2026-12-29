@@ -215,3 +215,12 @@ public struct ScoreMood: Hashable, Identifiable, Sendable {
         all.first { $0.piece.tempo == piece.tempo && $0.piece.minor == piece.minor && $0.piece.tension == piece.tension && $0.piece.density == piece.density }
     }
 }
+
+public extension FilmProject {
+    /// What a piece of music is called, and a sentence about it.
+    func words(for piece: ScoreSettings) -> (name: String, note: String) {
+        if let mood = ScoreMood.of(piece) { return (mood.name, mood.note) }
+        if piece == script.music { return ("Temporary music", "An editor lays it under the pictures until the composer comes, and calls it a temp track. Touch a mood on the left for music of your own.") }
+        return ("Your own tune", "You have turned it into something of your own.")
+    }
+}

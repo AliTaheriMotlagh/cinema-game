@@ -308,7 +308,7 @@ extension FilmProject {
         case .sound:
             let dubbed = scenes.flatMap { ($0.sound?.lines ?? [:]).values }.count { $0.take != nil }, noises = scenes.map { $0.sound?.effects.count ?? 0 }.reduce(0, +)
             return dubbed + noises == 0 ? say("The voices from the set") : say("\(dubbed) lines dubbed, \(noises) noises added")
-        case .music: return ScoreMood.of(music)?.name.said ?? say("A tune of its own")
+        case .music: return words(for: music).name.said
         case .colour: return say("\(FilmLook.named(grade.look).name), \(Int(grade.lookStrength * 100))%")
         case .release: return campaign.name.said
         }

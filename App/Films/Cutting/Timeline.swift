@@ -572,7 +572,7 @@ struct Timeline: View {
             context.stroke(slope, with: .color(.white.opacity(0.7)), lineWidth: px(1.2))
         }
         let piece = cue.piece ?? bench.film.music
-        if box.height > px(20) { write(ScoreMood.of(piece)?.name.said ?? say("Your own tune"), in: box, context, size: 12, from: 8) }
+        if box.height > px(20) { write(bench.film.words(for: piece).name.said, in: box, context, size: 12, from: 8) }
         if isPicked, hasEnds(.music) { drawEnds(box, context) }
     }
 

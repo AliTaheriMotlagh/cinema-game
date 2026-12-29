@@ -193,7 +193,7 @@ struct CuttingRoom: View {
             Button { desk.toggle(); Haptics.click() } label: {
                 ZStack {
                     Circle().fill(.white)
-                    if desk.isPlaying || desk.player.tracks != nil { Image(systemName: desk.isPlaying ? "pause.fill" : "play.fill").font(.symbol(21, .semibold)).foregroundStyle(Theme.black) } else { ProgressView().tint(.black) }
+                    if desk.isPlaying || desk.player.tracks != nil { Image(systemName: desk.isPlaying ? "pause.fill" : "play.fill").font(.symbol(21, .semibold)).foregroundStyle(Theme.black) } else { ProgressView().tint(.black).environment(\.colorScheme, .light) }
                 }
                 .frame(width: px(48), height: px(48)).contentShape(.circle)
             }
