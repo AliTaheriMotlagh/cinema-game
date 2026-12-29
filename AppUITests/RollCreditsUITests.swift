@@ -29,7 +29,10 @@ final class RollCreditsUITests: XCTestCase {
     /// The first time, the phone asks for the microphone in a window of its own.
     private func allowMicrophone() {
         let alert = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
-        if alert.waitForExistence(timeout: 10) { alert.buttons.element(boundBy: alert.buttons.count - 1).tap() }
+        guard alert.waitForExistence(timeout: 10) else { return }
+        // Which of the two comes first is different from one iOS to the next.
+        let yes = alert.buttons["Allow"]
+        if yes.exists { yes.tap() } else { alert.buttons.element(boundBy: alert.buttons.count - 1).tap() }
     }
 
     /// Scrolls to something, and touches it.
