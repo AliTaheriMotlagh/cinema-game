@@ -117,7 +117,8 @@ struct Timeline: View {
         }
     }
 
-    private static let ruler = 15.0, gap = 3.0
+    /// The words of a clip begin beside the signs that say what each row holds.
+    private static let ruler = 15.0, gap = 3.0, head = 22.0
 
     static func height(_ page: CuttingPage, _ room: CGSize) -> CGFloat {
         px(rows(page, room).reduce(ruler) { $0 + $1.height + gap })
@@ -466,7 +467,7 @@ struct Timeline: View {
 
     private func write(_ text: String, in box: CGRect, _ context: GraphicsContext, tone: Color = .white, size: CGFloat = 11, from left: CGFloat = 5) {
         // The words stay in sight for as long as any of their clip does.
-        let from = max(box.minX, 0) + px(left)
+        let from = max(box.minX, px(Self.head)) + px(left)
         guard box.maxX - from > px(20) else { return }
         context.drawLayer { layer in
             layer.clip(to: Path(box))
@@ -497,7 +498,7 @@ struct Timeline: View {
                 let name = work.title(of: shot, names: bench.names), size = context.resolve(Text(name).font(.label(11))).measure(in: box.size)
                 context.drawLayer { layer in
                     layer.clip(to: Path(inner))
-                    let from = max(box.minX, 0) + px(3)
+                    let from = max(box.minX, px(Self.head)) + px(3)
                     layer.fill(Path(roundedRect: CGRect(x: from, y: box.minY + px(2), width: size.width + px(8), height: px(15)), cornerRadius: px(3)), with: .color(.black.opacity(0.65)))
                     layer.draw(Text(name).font(.label(11)).foregroundStyle(.white), at: CGPoint(x: from + px(4), y: box.minY + px(9.5)), anchor: .leading)
                 }
@@ -600,7 +601,7 @@ struct Timeline: View {
             case .sound(.room): "wind"
             case .sound(.music): "music.note"
             }
-            let box = CGRect(x: 0, y: lane.minY, width: px(22), height: lane.height)
+            let box = CGRect(x: 0, y: lane.minY, width: px(Self.head), height: lane.height)
             context.fill(Path(box), with: .color(Theme.slate.opacity(0.94)))
             context.draw(Text(Image(systemName: symbol)).font(.symbol(10, .semibold)).foregroundStyle(.white.opacity(0.75)), at: CGPoint(x: box.midX, y: box.midY))
         }
