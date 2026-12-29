@@ -27,6 +27,9 @@ enum Tour {
             await visit(game, "04-board", [.films, .film(film.id)], seconds: 3)
             await cutting(game, film.id)
             await visit(game, "05-colour", [.films, .film(film.id), .job(film.id, .colour)], seconds: 5)
+            await visit(game, "06-crew", [.career])
+            game.skipsBriefs = true
+            for id in ["sd.mix", "cm.score"] { await visit(game, "07-\(id)", [.career, .lesson(id)], seconds: 6) }
         case .days: await days(game)
         case .own: await own(game)
         case .house: await house(game)
