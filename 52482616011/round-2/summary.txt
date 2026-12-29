@@ -1,0 +1,3 @@
+a104100 The cutting tests need nothing that is hidden [skip ci]
+swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
+PASS lint (2 s)
