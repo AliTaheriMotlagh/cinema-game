@@ -30,8 +30,9 @@ final class TurningUITests: XCTestCase {
     func testTurningAtAShift() { turn("shift", waitingFor: "back", ["-openShift", "dp"]) }
 
     /// A picture can be there and still be lost: as a stamp in a corner, or half off the glass. That was so on every iPad that
-    /// was turned in a lesson, until version 1.5.
+    /// was turned in a lesson, until version 1.5. On a phone the game always lies (Info.plist): there the glass has to stay as it is.
     func testThePictureKeepsItsPlace() {
+        let turns = UIDevice.current.userInterfaceIdiom == .pad
         for lesson in ["op.closeup", "dp.balance"] {
             XCUIDevice.shared.orientation = .landscapeLeft
             app.launchArguments = ["-hush", "YES", "-freshStart", "-log", "-openLesson", lesson, "-walkOn"]
@@ -40,15 +41,15 @@ final class TurningUITests: XCTestCase {
             XCTAssertTrue(picture.waitForExistence(timeout: 60), "\(lesson): no picture")
             for way in [UIDeviceOrientation.portrait, .landscapeRight, .portrait, .landscapeLeft] {
                 XCUIDevice.shared.orientation = way
-                let name = "\(lesson), \(way.isLandscape ? "lying" : "standing")"
-                for _ in 1 ... 10 where (app.frame.width > app.frame.height) != way.isLandscape { Thread.sleep(forTimeInterval: 1) }
+                let name = "\(lesson), \(way.isLandscape ? "lying" : "standing")", isWide = way.isLandscape || !turns
+                for _ in 1 ... 10 where (app.frame.width > app.frame.height) != isWide { Thread.sleep(forTimeInterval: 1) }
                 Thread.sleep(forTimeInterval: 3)
                 var place = picture.frame, glass = app.frame
                 for _ in 1 ... 4 where !isOnTheGlass(place, glass) || share(place, glass) <= 0.4 {
                     Thread.sleep(forTimeInterval: 1.5)
                     (place, glass) = (picture.frame, app.frame)
                 }
-                XCTAssertEqual(glass.width > glass.height, way.isLandscape, "\(name): the glass did not turn: \(glass)")
+                XCTAssertEqual(glass.width > glass.height, isWide, "\(name): the glass is not the way it should be: \(glass)")
                 XCTAssertTrue(isOnTheGlass(place, glass), "\(name): the picture reaches past the glass: \(place) on \(glass)")
                 XCTAssertGreaterThan(share(place, glass), 0.4, "\(name): the picture is only a stamp: \(place) on \(glass)")
                 _ = look("\(name), its place")

@@ -40,6 +40,7 @@ struct MixStation: View {
 
     private var readings: [MixLesson.Reading] { mix.model(values) }
     private var isTight: Bool { size.isShallow }
+    private var handles: CGFloat { Device.canPoint ? 0 : 84 }
 
     var body: some View {
         let readings = readings, met = readings.count { $0.isMet }
@@ -59,15 +60,15 @@ struct MixStation: View {
             let layout = size.width > size.height * 1.05 ? AnyLayout(HStackLayout(spacing: px(14))) : AnyLayout(VStackLayout(spacing: px(14)))
             layout {
                 picture(readings).frame(maxWidth: .infinity, maxHeight: size.isTall ? size.height * 0.34 : .infinity)
-                VStack(spacing: px(isTight ? 5 : 12)) { ForEach(readings, id: \.label) { ReadingBar(reading: $0) } }.frame(maxWidth: size.isTall ? .infinity : px(isTight ? 330 : 420))
+                VStack(spacing: px(isTight ? 4 : 12)) { ForEach(readings, id: \.label) { ReadingBar(reading: $0) } }.frame(maxWidth: size.isTall ? .infinity : px(isTight ? 330 : 420))
             }
             HStack(spacing: px(10)) {
                 ForEach(mix.controls.indices, id: \.self) { i in
                     ChannelFader(control: mix.controls[i], value: $values[i])
                 }
             }
-            // The buttons of a remote stand above and below each fader.
-            .frame(height: px((isTight ? 156 : 250) + (Device.canPoint ? 0 : 84))).remoteRegion()
+            // The buttons of a remote stand above and below each fader. On a phone the faders give way, so that the top stays on the glass.
+            .frame(minHeight: px(isTight ? 112 : 250 + handles), maxHeight: px((isTight ? 156 : 250) + handles)).remoteRegion()
             if size.isTall { Spacer(minLength: 0) }
         }
         .padding(.horizontal, px(14)).padding(.vertical, px(8))
@@ -84,7 +85,7 @@ struct MixStation: View {
     private var advice: some View {
         let next = mix.next(for: values)
         return Label {
-            Text(words(next)).font(.label(isTight ? 14.5 : 17)).lineLimit(2).minimumScaleFactor(0.8)
+            Text(words(next)).font(.label(isTight ? 14.5 : 17)).lineLimit(isTight ? 1 : 2).minimumScaleFactor(0.75)
         } icon: { Image(systemName: next == nil ? "checkmark.circle.fill" : "ear").font(.symbol(isTight ? 14 : 16)) }
             .foregroundStyle(next == nil ? Theme.good : Theme.lamp).frame(maxWidth: .infinity, alignment: .leading).accessibilityElement(children: .combine).accessibilityIdentifier("advice")
     }
@@ -226,6 +227,7 @@ struct ReadingBar: View {
 
 /// A long fader from a mixing console.
 struct ChannelFader: View {
+    @Environment(\.room) private var room
     var control: MixLesson.Control
     @Binding var value: Double
     @State private var origin: Double?
@@ -265,7 +267,7 @@ struct ChannelFader: View {
                 #endif
             }
             if !Device.canPoint { HoldStep(symbol: "minus") { set(share - 0.025) } }
-            Text(control.title.said).font(.label(13)).foregroundStyle(Theme.dim).lineLimit(2).multilineTextAlignment(.center).minimumScaleFactor(0.7).frame(height: px(32))
+            Text(control.title.said).font(.label(13)).foregroundStyle(Theme.dim).lineLimit(room.isShallow ? 1 : 2).multilineTextAlignment(.center).minimumScaleFactor(0.65).frame(height: px(room.isShallow ? 18 : 32))
         }
         .padding(px(6)).frame(maxWidth: px(150)).background(.black.opacity(0.28), in: .rect(cornerRadius: px(6)))
         .accessibilityElement(children: Device.canPoint ? .ignore : .contain).accessibilityLabel(control.title.said).accessibilityValue(MixLesson.format(value, unit: control.unit))
@@ -275,6 +277,7 @@ struct ChannelFader: View {
 
 /// What the numbers mean, drawn: a jump, a purse, a level, a score or a row of meters.
 struct MixPicture: View {
+    @Environment(\.layoutDirection) private var direction
     var lesson: String
     var controls: [MixLesson.Control]
     var values: [Double]
@@ -424,7 +427,9 @@ struct MixPicture: View {
     private func meters(_ context: GraphicsContext, _ size: CGSize) {
         let gap = size.width / CGFloat(max(values.count, 1)), foot = px(17), tall = size.height - foot
         for (i, v) in values.enumerated() {
-            let range = controls[i].range, cells = 22, w = min(gap * 0.42, px(44)), middle = gap * (CGFloat(i) + 0.5)
+            let range = controls[i].range, cells = 22, w = min(gap * 0.42, px(44))
+            // In the order of the faders below, which begin on the right in Persian.
+            let middle = gap * (CGFloat(direction == .rightToLeft ? values.count - 1 - i : i) + 0.5)
             // From -60 dB at the foot to 0 at the top.
             let share = needles.map { ($0[i] + 60) / 60 } ?? (v - range.lowerBound) / (range.upperBound - range.lowerBound)
             for k in 0 ..< cells {

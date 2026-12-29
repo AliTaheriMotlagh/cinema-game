@@ -11,7 +11,7 @@ public enum Department: String, Codable, CaseIterable, Sendable, Identifiable {
         case .story: "Story"
         case .production: "Production"
         case .direction: "Direction"
-        case .cast: "Cast"
+        case .cast: "Cast|a department"
         case .camera: "Camera"
         case .light: "Lighting & Grip"
         case .sound: "Sound & Music"

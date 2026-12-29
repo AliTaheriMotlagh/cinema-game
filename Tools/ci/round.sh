@@ -275,6 +275,7 @@ print(json.dumps({'version': plistlib.load(open('build/Build/Products/Release/Ro
     play-pad) play play-pad "iPad Pro 11" "iPad Pro" && passed "$phase" || failed "$phase";;
     # A phone only ever lies. An iPad turns, and the picture has to turn with it.
     turn-pad) play turn-pad "iPad Pro 11" "iPad Pro" && passed "$phase" || failed "$phase";;
+    turn-small) play turn-small "iPhone 1[6-9]e" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
     play-mac) play play-mac mac && passed "$phase" || failed "$phase";;
     play-tv) play play-tv "Apple TV 4K" && passed "$phase" || failed "$phase";;
     play-vision) play play-vision "Vision Pro" && passed "$phase" || failed "$phase";;
