@@ -100,17 +100,18 @@ struct LessonScreen: View {
                                 }
                             }
                         }
-                        // A remote walks down the paper to its end, so there the button stands on the paper.
-                        if !Device.canPoint { start }
+                        if !isLow { start }
                     }
                 }
-                .frame(maxWidth: px(620)).padding(.top, px(24)).padding(.bottom, px(Device.canPoint ? 86 : 24)).padding(.horizontal, px(74)).frame(maxWidth: .infinity, minHeight: room.height)
+                .frame(maxWidth: px(620)).padding(.top, px(24)).padding(.bottom, px(isLow ? 84 : 24)).padding(.horizontal, px(74)).frame(maxWidth: .infinity, minHeight: room.height)
             }
-            // Always in sight, however long the paper is.
-            if Device.canPoint { start.atTheFoot() }
+            if isLow { start.atTheFoot() }
             BackButton(symbol: "xmark").inCorner()
         }
     }
+
+    /// On a phone that lies down the paper is longer than the glass, and what to do next has to be in sight all the same.
+    private var isLow: Bool { room.isShallow && Device.canPoint }
 
     private var start: some View {
         ActionButton(title: "Walk on set", symbol: "play.fill") { isBriefed = true; Haptics.click() }.accessibilityIdentifier("start")
@@ -147,12 +148,11 @@ struct LessonScreen: View {
                         .padding(.vertical, 6)
                     }
                     if let homage = Homage.of(.lesson(lesson.id)) { HomageCard(homage: homage, tells: false) }
-                    if !Device.canPoint { ways(isPassed) }
+                    if !isLow { ways(isPassed) }
                 }
-                .frame(maxWidth: px(640)).padding(px(28)).padding(.bottom, px(Device.canPoint ? 58 : 0)).frame(maxWidth: .infinity, minHeight: room.height)
+                .frame(maxWidth: px(640)).padding(px(28)).padding(.bottom, px(isLow ? 58 : 0)).frame(maxWidth: .infinity, minHeight: room.height)
             }
-            // What to do next is in sight, however much there is to read.
-            if Device.canPoint { ways(isPassed).atTheFoot() }
+            if isLow { ways(isPassed).atTheFoot() }
         }
     }
 

@@ -6,10 +6,10 @@ except where it says otherwise.
 ## The films that the game speaks about
 
 The game names 151 famous films, who directed them and in which year they were first shown, and tells in its own words what
-can be learnt from them (`Classic*.swift`). It holds none of their pictures, sounds, lines, music, posters or titles in
+can be learnt from them. It holds none of their pictures, sounds, lines, music, posters or titles in
 their own lettering, and no scene of the game retells one of theirs. The films belong to the people and companies who made
-them. None of them has anything to do with this game or has approved of it. Where the facts were read is in
-[Docs/Films.md](Docs/Films.md).
+them. None of them has anything to do with this game or has approved of it. Where the facts were read is
+written in the file Docs/Films.md of the project.
 
 ## Models and textures: Poly Haven
 

@@ -190,10 +190,11 @@ extension BackButton {
 }
 
 extension View {
-    /// Stands at the foot of a long page and stays in sight. The page goes out in the dark behind it.
+    /// Stands at the foot of a long page and stays in sight. The page goes out in the dark before it gets there, so that
+    /// nothing has to be read round a button.
     func atTheFoot() -> some View {
-        padding(.top, px(26)).padding(.bottom, px(14)).padding(.horizontal, px(20)).frame(maxWidth: .infinity)
-            .background { LinearGradient(colors: [.clear, .black.opacity(0.88)], startPoint: .top, endPoint: .bottom).ignoresSafeArea().allowsHitTesting(false) }
+        padding(.top, px(22)).padding(.bottom, px(12)).padding(.horizontal, px(20)).frame(maxWidth: .infinity)
+            .background { LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black.opacity(0.95), location: 0.24)], startPoint: .top, endPoint: .bottom).ignoresSafeArea().allowsHitTesting(false) }
             .frame(maxHeight: .infinity, alignment: .bottom)
     }
 }

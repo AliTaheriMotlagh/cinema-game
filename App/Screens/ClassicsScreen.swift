@@ -195,9 +195,11 @@ struct ClassicScreen: View {
     var body: some View {
         ZStack(alignment: .topLeading) {
             ScrollView {
-                let layout = room.width < px(820) ? AnyLayout(VStackLayout(alignment: .leading, spacing: px(18))) : AnyLayout(HStackLayout(alignment: .top, spacing: px(26)))
+                // A phone that lies down is not high, so there as well the film stands beside what it teaches.
+                let isBeside = room.isShallow || room.width >= px(820)
+                let layout = isBeside ? AnyLayout(HStackLayout(alignment: .top, spacing: px(24))) : AnyLayout(VStackLayout(alignment: .leading, spacing: px(18)))
                 layout {
-                    front.frame(maxWidth: room.width < px(820) ? .infinity : px(330), alignment: .leading)
+                    front.frame(maxWidth: isBeside ? px(room.isShallow ? 230 : 330) : .infinity, alignment: .leading)
                     VStack(alignment: .leading, spacing: px(12)) {
                         Text(say("What to learn from it")).font(.label(16)).foregroundStyle(Theme.dim).accessibilityAddTraits(.isHeader)
                         ForEach(film.places, id: \.self) { place in if let homage = Homage.of(place) { PlaceCard(place: place, homage: homage) } }
@@ -214,8 +216,8 @@ struct ClassicScreen: View {
 
     private var front: some View {
         VStack(alignment: .leading, spacing: px(9)) {
-            Text(numeral(film.year)).font(.gear(room.isShallow ? 44 : 64)).foregroundStyle(.white.opacity(0.4))
-            Text(film.title.said).font(.title(36)).fixedSize(horizontal: false, vertical: true).minimumScaleFactor(0.6).accessibilityAddTraits(.isHeader).accessibilityIdentifier("classicTitle")
+            Text(numeral(film.year)).font(.gear(room.isShallow ? 34 : 64)).foregroundStyle(.white.opacity(0.4))
+            Text(film.title.said).font(.title(room.isShallow ? 28 : 36)).fixedSize(horizontal: false, vertical: true).minimumScaleFactor(0.6).accessibilityAddTraits(.isHeader).accessibilityIdentifier("classicTitle")
             if film.otherTitle != film.title.said { Text(verbatim: film.otherTitle).font(.label(15)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true) }
             Text(say("Directed by \(film.director)")).font(.label(17)).fixedSize(horizontal: false, vertical: true)
             Text(film.fame.said).font(.script(16)).lineSpacing(px(3)).foregroundStyle(.white.opacity(0.88)).fixedSize(horizontal: false, vertical: true).padding(.top, px(4))
@@ -355,6 +357,8 @@ struct HomageCard: View {
             }
             .padding(.horizontal, px(14)).padding(.vertical, px(11)).frame(maxWidth: .infinity, alignment: .leading)
         }
+        // The strip of holes at the side would like to be as high as the screen.
+        .fixedSize(horizontal: false, vertical: true)
         .foregroundStyle(.white).background(LinearGradient(colors: [homage.film.tint.0, homage.film.tint.1], startPoint: .leading, endPoint: .trailing)).clipShape(.rect(cornerRadius: px(6)))
         .accessibilityElement(children: .combine).accessibilityIdentifier("homageCard")
     }

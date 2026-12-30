@@ -74,7 +74,7 @@ private struct OwnCover: View {
             Spacer(minLength: 0)
             Image(systemName: "arrow.forward").font(.symbol(18, .semibold)).foregroundStyle(Theme.lamp)
         }
-        .multilineTextAlignment(.leading).foregroundStyle(.white).padding(px(18)).frame(maxWidth: .infinity, alignment: .leading)
+        .multilineTextAlignment(.leading).foregroundStyle(.white).padding(px(room.isShallow ? 12 : 18)).frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.slate, in: .rect(cornerRadius: px(5))).overlay(RoundedRectangle(cornerRadius: px(5)).stroke(Theme.lamp.opacity(0.7), lineWidth: px(1.5))).contentShape(.rect)
         .accessibilityElement(children: .combine).accessibilityAddTraits(.isButton)
     }
@@ -133,14 +133,17 @@ private struct FilmCard: View {
     var film: FilmProject
 
     var body: some View {
-        // On a phone the ways to a new film have to be in sight below the old ones.
-        let wide = px(room.isShallow ? 84 : 132)
-        VStack(alignment: .leading, spacing: px(6)) {
+        // Low, so that the ways to a new film are in sight below the old ones.
+        let wide = px(room.isShallow ? 52 : 72)
+        HStack(spacing: px(12)) {
             Poster(film: film).frame(width: wide, height: wide * 1.5)
-            Text(film.title.said).font(.label(15)).lineLimit(1).frame(width: px(132), alignment: .leading)
-            if let report = film.premiere { Stars(count: min(3, (report.stars + 1) / 2)) } else { Text(say("\(film.done.count) of \(FilmProject.Job.allCases.count) jobs yours")).font(.label(12)).foregroundStyle(Theme.dim) }
+            VStack(alignment: .leading, spacing: px(4)) {
+                Text(film.title.said).font(.label(17)).lineLimit(2).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                if let report = film.premiere { Stars(count: min(3, (report.stars + 1) / 2)) } else { Text(say("\(film.done.count) of \(FilmProject.Job.allCases.count) jobs yours")).font(.label(13)).foregroundStyle(Theme.dim).lineLimit(1) }
+            }
+            .frame(width: px(150), alignment: .leading)
         }
-        .foregroundStyle(.white).contentShape(.rect).accessibilityElement(children: .combine)
+        .foregroundStyle(.white).padding(px(9)).background(Theme.slate, in: .rect(cornerRadius: px(6))).contentShape(.rect).accessibilityElement(children: .combine)
     }
 }
 
