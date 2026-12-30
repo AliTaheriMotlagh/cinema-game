@@ -6834,3 +6834,83 @@ Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheSet]' started.
     t =    27.88s Added attachment named 'set 3 left'
     t =    27.97s Pressing Home button
     t =    28.40s     Interface orientation changed to Portrait
+    t =    30.57s Open com.rollcredits.game
+    t =    30.58s     Activate com.rollcredits.game
+    t =    30.64s         Wait for com.rollcredits.game to idle
+    t =    33.65s Interface orientation changed to Landscape Right
+    t =    34.13s Added attachment named 'set 4 back from home'
+    t =    34.30s Tear Down
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheSet]' passed (38.779 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheTitle]' started.
+    t =     0.00s Start Test at 2026-12-30 22:54:10.094
+    t =     0.05s Set Up
+    t =     0.06s Setting device orientation to Landscape Left
+    t =     0.07s     Wait for com.rollcredits.game to idle
+    t =     0.10s Open com.rollcredits.game
+    t =     0.10s     Launch com.rollcredits.game
+    t =     0.10s         Terminate com.rollcredits.game:23204
+    t =     0.66s             Interface orientation changed to Portrait
+2026-12-30 22:54:11.022 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:54:11.023 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:54:11.027 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:54:11.279 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-30 22:54:11.279 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-30 22:54:11.333 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.38s         Interface orientation changed to Landscape Right
+    t =     1.52s         Setting up automation session
+    t =     7.99s         Wait for com.rollcredits.game to idle
+<unknown>:0: warning: -[RollCreditsUITests.TurningUITests testTurningOnTheTitle] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    12.02s Waiting 40.0s for "name" Any to exist
+    t =    13.09s     Checking `Expect predicate `existsNoRetry == 1` for object "name" Any`
+    t =    13.09s         Checking existence of `"name" Any`
+    t =    16.86s Added attachment named 'title 0 before'
+    t =    16.94s Setting device orientation to Landscape Right
+    t =    16.95s     Device orientation changed to Landscape Right
+    t =    17.05s     Interface orientation changed to Landscape Left
+    t =    17.06s     Wait for com.rollcredits.game to idle
+    t =    19.95s Added attachment named 'title 1 right'
+    t =    20.05s Setting device orientation to Portrait
+    t =    20.06s     Device orientation changed to Portrait
+    t =    20.08s     Wait for com.rollcredits.game to idle
+    t =    22.92s Added attachment named 'title 2 standing'
+    t =    23.01s Setting device orientation to Landscape Left
+    t =    23.02s     Device orientation changed to Landscape Left
+    t =    23.13s     Interface orientation changed to Landscape Right
+    t =    23.13s     Wait for com.rollcredits.game to idle
+    t =    25.97s Added attachment named 'title 3 left'
+    t =    26.05s Pressing Home button
+    t =    26.44s     Interface orientation changed to Portrait
+    t =    28.54s Open com.rollcredits.game
+    t =    28.54s     Activate com.rollcredits.game
+    t =    28.59s         Wait for com.rollcredits.game to idle
+    t =    31.61s Interface orientation changed to Landscape Right
+    t =    31.83s Added attachment named 'title 4 back from home'
+    t =    31.92s Tear Down
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheTitle]' passed (32.303 seconds).
+Test Suite 'TurningUITests' passed at 2026-12-30 22:54:42.400.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 375.733 (375.746) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-30 22:54:42.411.
+	 Executed 20 tests, with 0 failures (0 unexpected) in 1410.156 (1410.224) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 22:54:42.414.
+	 Executed 20 tests, with 0 failures (0 unexpected) in 1410.156 (1410.234) seconds
+2026-12-30 22:54:42.818 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:54:42.820 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:54:42.824 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:54:42.970 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:54:42.970 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:54:43.005 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:54:43.533 xcodebuild[34219:98584] [MT] IDETestOperationsObserverDebug: 2767.759 elapsed -- Testing started completed.
+2026-12-30 22:54:43.533 xcodebuild[34219:98584] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-30 22:54:43.533 xcodebuild[34219:98584] [MT] IDETestOperationsObserverDebug: 2767.759 sec, +2767.759 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-play-small.xcresult
+
+Failing tests:
+	RollCreditsUITests.testAwayWhileExporting()
+	RollCreditsUITests.testAwayWhileRecording()
+	RollCreditsUITests.testEveryPlaceIsInReach()
+
+** TEST FAILED **
+
+Testing started

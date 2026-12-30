@@ -1,0 +1,67 @@
+Application, 0x1148e9040, pid: 63668, label: 'Roll Credits' <App element pid: 63668>
+  Window (Main), 0x1148e8f00, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 63668, elementOrHash.elementID: 4373135360.4>
+    Other, 0x1148e9e00, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 63668, elementOrHash.elementID: 4444312576.5>
+      Other, 0x1148eb840, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 63668, elementOrHash.elementID: 4444313216.6>
+        Other, 0x1148ea440, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 63668, elementOrHash.elementID: 4373025792.7>
+          Other, 0x1148e9b80, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 63668, elementOrHash.elementID: 4578406912.8>
+            ScrollView, 0x1148ebac0, {{0.0, 0.0}, {844.3, 390.0}} <AX element pid: 63668, elementOrHash.elementID: 4373338112.9>
+              Other, 0x1148ea6c0, {{0.0, -3416.3}, {797.2, 3786.3}} <AX element pid: 63668, elementOrHash.elementID: 4444320256.11>
+                StaticText, 0x1148eb700, {{125.0, -3396.3}, {183.3, 44.3}}, label: 'Make a film' <AX element pid: 63668, elementOrHash.elementID: 4578401152.13>
+                Button, 0x1148e8780, {{67.2, -3330.0}, {710.3, 107.0}}, identifier: 'ownFilm', label: 'Your own film, Write your scenes, build your real locations to their measures, light and shoot them here, and watch the film. Then take the plan to the real set: storyboard, light, power, days and money.' <AX element pid: 63668, elementOrHash.elementID: 4578401952.14>
+                  StaticText, 0x1148ea580, {{155.2, -3318.0}, {147.7, 31.3}}, label: 'Your own film' <AX element pid: 63668, elementOrHash.elementID: 4578400352.22>
+                  Image, 0x1148ea300, {{90.2, -3295.0}, {35.7, 37.3}}, identifier: 'pencil.and.outline', label: 'Annotate' <AX element pid: 63668, elementOrHash.elementID: 4578399872.23>
+                  StaticText, 0x1148ebe80, {{155.2, -3282.7}, {548.7, 47.7}}, label: 'Write your scenes, build your real locations to their measures, light and shoot them here, and watch the film. Then take the plan to the real set: storyboard, light, power, days and money.' <AX element pid: 63668, elementOrHash.elementID: 4578401632.24>
+                  Image, 0x1148eb980, {{746.2, -3283.3}, {17.0, 14.0}}, identifier: 'arrow.forward', label: 'Forward-Pointing Arrow' <AX element pid: 63668, elementOrHash.elementID: 4578401792.25>
+                StaticText, 0x1148ea1c0, {{67.0, -3201.0}, {314.0, 31.3}}, label: 'Or take a script that is ready' <AX element pid: 63668, elementOrHash.elementID: 4578402112.15>
+                StaticText, 0x1148ebc00, {{67.0, -3166.7}, {529.3, 17.7}}, label: 'Each of them does what a famous scene has done, with people and words of its own.' <AX element pid: 63668, elementOrHash.elementID: 4578402272.16>
+                StaticText, 0x1148eb480, {{67.0, -3127.0}, {129.0, 20.0}}, label: 'After Iranian films' <AX element pid: 63668, elementOrHash.elementID: 4578402432.17>
+                Other, 0x1148e8280, {{67.2, -1859.7}, {348.0, 295.0}} <AX element pid: 63668, elementOrHash.elementID: 4578406112.18>
+                  Button, 0x1148e9900, {{67.2, -1859.7}, {348.0, 295.0}}, identifier: 'story.drip', label: 'Comedy, Whose Ceiling, It drips. Two neighbours settle who owns the water, and nobody looks for the hole., After “The Tenants”, 1987' <AX element pid: 63668, elementOrHash.elementID: 4374640864.74>
+                    Image, 0x1148ebd40, {{67.2, -1859.7}, {262.0, 147.3}} <AX element pid: 63668, elementOrHash.elementID: 4374635584.75>
+                    StaticText, 0x1148e8640, {{77.2, -1849.7}, {44.0, 15.3}}, label: 'Comedy' <AX element pid: 63668, elementOrHash.elementID: 4374640224.76>
+                    StaticText, 0x1148ea800, {{78.2, -1750.6}, {139.3, 27.3}}, label: 'Whose Ceiling' <AX element pid: 63668, elementOrHash.elementID: 4374639904.77>
+                    StaticText, 0x1148ea940, {{79.2, -1700.2}, {311.0, 47.7}}, label: 'It drips. Two neighbours settle who owns the water, and nobody looks for the hole.' <AX element pid: 63668, elementOrHash.elementID: 4374635744.78>
+                    StaticText, 0x1148eaa80, {{79.2, -1592.2}, {134.7, 15.3}}, label: 'After “The Tenants”, 1987' <AX element pid: 63668, elementOrHash.elementID: 4374640704.79>
+                StaticText, 0x1148eabc0, {{67.0, -1542.0}, {163.3, 20.0}}, label: 'After films of the world' <AX element pid: 63668, elementOrHash.elementID: 4578406272.19>
+                Other, 0x1148eb0c0, {{66.8, -583.3}, {710.7, 912.3}} <AX element pid: 63668, elementOrHash.elementID: 4578406432.20>
+                  Button, 0x1148eb200, {{67.2, -583.3}, {348.0, 294.7}}, identifier: 'story.visit', label: 'Drama, Visiting Hours, A man comes to the hospital every night, because somebody there has his wife’s heart., After “All About My Mother”, 1999' <AX element pid: 63668, elementOrHash.elementID: 4578407712.116>
+                    Image, 0x1148eb340, {{67.2, -583.3}, {262.0, 147.3}} <AX element pid: 63668, elementOrHash.elementID: 4578404352.118>
+                    StaticText, 0x1148ead00, {{77.2, -573.3}, {37.3, 15.3}}, label: 'Drama' <AX element pid: 63668, elementOrHash.elementID: 4578410272.119>
+                    StaticText, 0x1148eae40, {{78.2, -474.2}, {131.0, 27.3}}, label: 'Visiting Hours' <AX element pid: 63668, elementOrHash.elementID: 4578409792.120>
+                    StaticText, 0x1148eaf80, {{79.2, -423.9}, {319.3, 47.7}}, label: 'A man comes to the hospital every night, because somebody there has his wife’s heart.' <AX element pid: 63668, elementOrHash.elementID: 4578409952.121>
+                    StaticText, 0x1148e8a00, {{79.2, -315.8}, {179.0, 15.3}}, label: 'After “All About My Mother”, 1999' <AX element pid: 63668, elementOrHash.elementID: 4578409632.122>
+                  Button, 0x1148e8b40, {{429.2, -583.3}, {348.3, 294.7}}, identifier: 'story.parents', label: 'Comedy, Parents’ Evening, A boy has written about what his mother does. His teacher has read it twice., After “The 400 Blows”, 1959' <AX element pid: 63668, elementOrHash.elementID: 4578403712.117>
+                    Image, 0x1148e8140, {{429.2, -583.3}, {262.0, 147.3}} <AX element pid: 63668, elementOrHash.elementID: 4578403872.123>
+                    StaticText, 0x1148e9540, {{439.2, -573.3}, {44.0, 15.3}}, label: 'Comedy' <AX element pid: 63668, elementOrHash.elementID: 4578410112.124>
+                    StaticText, 0x1148e97c0, {{440.2, -474.2}, {156.3, 27.3}}, label: 'Parents’ Evening' <AX element pid: 63668, elementOrHash.elementID: 4578405792.125>
+                    StaticText, 0x1148e8500, {{441.2, -423.9}, {311.0, 47.7}}, label: 'A boy has written about what his mother does. His teacher has read it twice.' <AX element pid: 63668, elementOrHash.elementID: 4578404192.126>
+                    StaticText, 0x1148e8c80, {{441.2, -315.8}, {148.0, 15.3}}, label: 'After “The 400 Blows”, 1959' <AX element pid: 63668, elementOrHash.elementID: 4578403552.127>
+                  Button, 0x1148e9400, {{66.8, -274.7}, {348.3, 295.0}}, identifier: 'story.eleven', label: 'Thriller, Eleven Storeys, Two people on the roof of a hotel, and a door that only opens from the inside., After “To Catch a Thief”, 1955' <AX element pid: 63668, elementOrHash.elementID: 4578403392.128>
+                    Image, 0x1148e92c0, {{66.8, -274.7}, {262.0, 147.3}} <AX element pid: 63668, elementOrHash.elementID: 4374627104.130>
+                    StaticText, 0x1148e8000, {{76.8, -264.7}, {40.0, 15.3}}, label: 'Thriller' <AX element pid: 63668, elementOrHash.elementID: 4578402592.131>
+                    StaticText, 0x1148e9f40, {{77.8, -165.6}, {138.3, 27.3}}, label: 'Eleven Storeys' <AX element pid: 63668, elementOrHash.elementID: 4578403072.132>
+                    StaticText, 0x1148ea080, {{78.8, -115.2}, {324.3, 47.7}}, label: 'Two people on the roof of a hotel, and a door that only opens from the inside.' <AX element pid: 63668, elementOrHash.elementID: 4578402752.133>
+                    StaticText, 0x10a07b840, {{78.8, -7.2}, {154.0, 15.3}}, label: 'After “To Catch a Thief”, 1955' <AX element pid: 63668, elementOrHash.elementID: 4578402912.134>
+                  Button, 0x10a07b700, {{429.2, -274.7}, {348.3, 295.0}}, identifier: 'story.linen', label: 'Crime, The Linen Room, A famous surgeon needs a bed. The woman who can find one runs the laundry., After “The Godfather”, 1972' <AX element pid: 63668, elementOrHash.elementID: 4374635424.129>
+                    Image, 0x10a07b200, {{429.2, -274.7}, {262.0, 147.3}} <AX element pid: 63668, elementOrHash.elementID: 4374636224.135>
+                    StaticText, 0x10a07b480, {{439.2, -264.7}, {33.0, 15.3}}, label: 'Crime' <AX element pid: 63668, elementOrHash.elementID: 4374641504.136>
+                    StaticText, 0x10a07b5c0, {{440.2, -165.6}, {149.7, 27.3}}, label: 'The Linen Room' <AX element pid: 63668, elementOrHash.elementID: 4374636704.137>
+                    StaticText, 0x10a078640, {{441.2, -115.2}, {285.7, 47.7}}, label: 'A famous surgeon needs a bed. The woman who can find one runs the laundry.' <AX element pid: 63668, elementOrHash.elementID: 4374639424.138>
+                    StaticText, 0x10a07bc00, {{441.2, -7.2}, {146.0, 15.3}}, label: 'After “The Godfather”, 1972' <AX element pid: 63668, elementOrHash.elementID: 4374631264.139>
+                  Button, 0x10a07ae40, {{67.2, 34.3}, {348.0, 294.7}}, identifier: 'story.first', label: 'Romance, Say It to Me First, Tomorrow she has to tell her father. Tonight a friend plays the father., After “In the Mood for Love”, 2000' <AX element pid: 63668, elementOrHash.elementID: 4576275552.140>
+                    Image, 0x10a07b340, {{67.2, 34.3}, {262.0, 147.3}} <AX element pid: 63668, elementOrHash.elementID: 4576265792.142>
+                    StaticText, 0x10a078b40, {{77.2, 44.3}, {51.3, 15.3}}, label: 'Romance' <AX element pid: 63668, elementOrHash.elementID: 4576271712.143>
+                    StaticText, 0x10a07bd40, {{78.2, 143.4}, {163.0, 27.3}}, label: 'Say It to Me First' <AX element pid: 63668, elementOrHash.elementID: 4576266752.144>
+                    StaticText, 0x10a07be80, {{79.2, 193.8}, {311.0, 32.0}}, label: 'Tomorrow she has to tell her father. Tonight a friend plays the father.' <AX element pid: 63668, elementOrHash.elementID: 4576264832.145>
+                    StaticText, 0x10a07b0c0, {{79.2, 301.8}, {180.3, 15.3}}, label: 'After “In the Mood for Love”, 2000' <AX element pid: 63668, elementOrHash.elementID: 4576264672.146>
+                  Button, 0x10a07b980, {{429.2, 34.3}, {348.3, 294.7}}, identifier: 'story.window', label: 'Thriller, Third Floor, Left, The flat across the street burnt out in spring. Tonight there is a light in it., After “Rear Window”, 1954' <AX element pid: 63668, elementOrHash.elementID: 4576264512.141>
+                    Image, 0x107273200, {{429.2, 34.3}, {262.0, 147.3}} <AX element pid: 63668, elementOrHash.elementID: 4576265632.147>
+                    StaticText, 0x107272f80, {{439.2, 44.3}, {40.0, 15.3}}, label: 'Thriller' <AX element pid: 63668, elementOrHash.elementID: 4576275072.148>
+                    StaticText, 0x1072730c0, {{440.2, 143.4}, {148.7, 27.3}}, label: 'Third Floor, Left' <AX element pid: 63668, elementOrHash.elementID: 4576275392.149>
+                    StaticText, 0x1144f5b80, {{441.2, 193.8}, {324.3, 47.7}}, label: 'The flat across the street burnt out in spring. Tonight there is a light in it.' <AX element pid: 63668, elementOrHash.elementID: 4576274912.150>
+                    StaticText, 0x1144f4f00, {{441.2, 301.8}, {142.7, 15.3}}, label: 'After “Rear Window”, 1954' <AX element pid: 63668, elementOrHash.elementID: 4576264192.151>
+              Other, 0x1144f5040, {{764.5, 47.3}, {30.0, 295.3}}, label: 'Vertical scroll bar, 11 pages', value: 100% <AX element pid: 63668, elementOrHash.elementID: 4442138624.12>
+                Other, 0x1144f4780, {{791.5, 303.7}, {3.0, 36.0}} <AX element pid: 63668, elementOrHash.elementID: 4374271680.21>
+              Other, 0x1144f5900, {{764.5, 47.3}, {30.0, 295.3}}, label: 'Vertical scroll bar, 11 pages', value: 100% <AX element pid: 63668, elementOrHash.elementID: 4442138624.12>
+                Other, 0x1144f5180, {{791.5, 303.7}, {3.0, 36.0}} <AX element pid: 63668, elementOrHash.elementID: 4374271680.21>
+            Button, 0x1144f5e00, {{22.0, 12.0}, {44.0, 44.0}}, identifier: 'back', label: 'Back' <AX element pid: 63668, elementOrHash.elementID: 4578406752.10>

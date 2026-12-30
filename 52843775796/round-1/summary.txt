@@ -7,3 +7,42 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testFamousFilms]' passed (421
 	 Executed 1 test, with 0 failures (0 unexpected) in 421.770 (421.845) seconds
 PASS try-testFamousFilms (893 s)
 play-small on iPhone 17e, iOS-27-2
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAPlaceOfOnesOwnGetsNewThings]' passed (74.035 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileEditingAndFilming]' passed (115.048 seconds).
+AppUITests/RollCreditsUITests.swift:743: error: -[RollCreditsUITests.RollCreditsUITests testAwayWhileExporting] : Failed to get matching snapshots: Timed out while evaluating UI query.
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileExporting]' failed (225.583 seconds).
+AppUITests/RollCreditsUITests.swift:35: error: -[RollCreditsUITests.RollCreditsUITests testAwayWhileRecording] : Failed to tap "Allow" Button: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x1075f8a50>.
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileRecording]' failed (24.359 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testBothLanguages]' passed (45.134 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testCameraTest]' passed (99.200 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testClosedWhileAway]' passed (64.373 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testCuttingRoom]' passed (128.588 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testDayOnTheJob]' passed (58.294 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testDubbingRoom]' passed (97.463 seconds).
+AppUITests/RollCreditsUITests.swift:260: error: -[RollCreditsUITests.RollCreditsUITests testEveryPlaceIsInReach] : XCTAssertTrue failed - story.salt never appeared
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryPlaceIsInReach]' failed (307.987 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryStationFitsBothWays]' passed (149.367 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFamousFilms]' passed (92.738 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFilmBuilderToPremiere]' passed (105.637 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstDayOnTheSet]' passed (152.245 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstLaunchToFinishedLesson]' passed (74.294 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testOwnFilm]' passed (82.491 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testRoundsOfTheQuickGames]' passed (119.468 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testSceneOnTheSet]' passed (110.078 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testShootingDay]' passed (79.880 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testSolvedBoard]' passed (36.918 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testWheelLetsThePanelScroll]' passed (31.308 seconds).
+	 Executed 11 tests, with 0 failures (0 unexpected) in 1034.424 (1034.465) seconds
+Test Case '-[RollCreditsUITests.TurningUITests testThePictureKeepsItsPlace]' passed (79.278 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtAShift]' passed (33.620 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheMenu]' passed (33.240 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtThePremiere]' passed (51.434 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheVoices]' passed (31.886 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInALesson]' passed (36.080 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInTheHouse]' passed (39.112 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheSet]' passed (38.779 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheTitle]' passed (32.303 seconds).
+	 Executed 9 tests, with 0 failures (0 unexpected) in 375.733 (375.746) seconds
+	 Executed 20 tests, with 0 failures (0 unexpected) in 1410.156 (1410.224) seconds
+	 Executed 20 tests, with 0 failures (0 unexpected) in 1410.156 (1410.234) seconds
+FAIL play-small (2930 s)

@@ -1,0 +1,22 @@
+Failed to tap "Allow" Button: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x1075f8a50>.
+Sparse tree of matches:
+→App element pid: 33927
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceMicrophone-allow-button', label: 'Allow'
+                      ↳Button, identifier: 'kTCCServiceMicrophone-allow-button', label: 'Allow'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
