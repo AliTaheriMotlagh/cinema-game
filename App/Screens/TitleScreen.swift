@@ -33,6 +33,7 @@ struct TitleScreen: View {
             .padding(.horizontal, px(28)).padding(.bottom, px(room.isShallow ? 16 : 24))
             HStack(spacing: px(8)) {
                 if game.progress.hasSeenWelcome {
+                    MonitorButton(symbol: "info", label: "About the game") { game.path = [.notices] }.accessibilityIdentifier("notices").comesLast()
                     MonitorButton(symbol: game.isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill", label: game.isMuted ? "Music on" : "Music off") { game.isMuted.toggle(); game.sound.theme(isOn: !game.isMuted) }.accessibilityIdentifier("music").comesLast()
                 }
                 LanguagePicker()
@@ -73,7 +74,6 @@ struct TitleScreen: View {
         Door(symbol: "sun.horizon.fill", title: "A day on the job") { game.path = [.career, .role(day.role), .shift(day.role)] }.accessibilityIdentifier("shift")
         Door(symbol: "mic.fill", title: "The dubbing room") { game.path = [.voices] }.accessibilityIdentifier("voices")
         Door(symbol: "camera.fill", title: "The rental house") { game.path = [.house] }.accessibilityIdentifier("house")
-        Door(symbol: "info.circle", title: "About the game") { game.path = [.notices] }.accessibilityIdentifier("notices")
     }
 
     private var welcome: some View {
@@ -155,11 +155,11 @@ private struct Door: View {
 
     var body: some View {
         Button { action(); Haptics.click() } label: {
-            HStack(spacing: px(7)) {
+            HStack(spacing: px(6)) {
                 Image(systemName: symbol).font(.symbol(13, .semibold)).foregroundStyle(Theme.lamp)
-                Text(title.said).font(.label(14.5)).lineLimit(1).fixedSize()
+                Text(title.said).font(.label(14)).lineLimit(1).fixedSize()
             }
-            .foregroundStyle(.white).padding(.horizontal, px(12)).frame(height: px(40)).background(Theme.key, in: .rect(cornerRadius: px(7))).overlay(RoundedRectangle(cornerRadius: px(7)).stroke(Theme.line)).frame(minHeight: px(44)).contentShape(.rect)
+            .foregroundStyle(.white).padding(.horizontal, px(10)).frame(height: px(40)).background(Theme.key, in: .rect(cornerRadius: px(7))).overlay(RoundedRectangle(cornerRadius: px(7)).stroke(Theme.line)).frame(minHeight: px(44)).contentShape(.rect)
         }
         .buttonStyle(Press()).accessibilityElement(children: .combine)
     }
