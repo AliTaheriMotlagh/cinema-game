@@ -11,7 +11,9 @@ import Wording
 final class Doors {
     enum Wish: Hashable {
         case next, crew, films, title, back
-        case role(String), lesson(String)
+        case role(String), lesson(String), classic(String)
+        /// Any other room of the studio.
+        case room(Route)
     }
 
     static let shared = Doors()
@@ -27,6 +29,8 @@ final class Doors {
         case .back: game.path.isEmpty ? nil : Array(game.path.dropLast())
         case let .role(id): Role.all.contains { $0.id == id } ? [.career, .role(id)] : nil
         case let .lesson(id): Lesson.named(id).map { [.career, .role($0.role), .lesson(id)] }
+        case let .classic(id): Classic.named(id).map { [.classics, .classic($0.id)] }
+        case let .room(route): [route]
         }
     }
 }
@@ -51,15 +55,19 @@ extension View {
 }
 
 #if !os(tvOS)
-/// Every job and lesson can be found from the system's own search. The index stays on the device.
+/// Every job, lesson and famous film can be found from the system's own search. The index stays on the device.
 enum SearchIndex {
     /// Goes up whenever the lessons change.
-    private static var edition: String { "3-\(Curriculum.all.count)-\(Wording.language.rawValue)" }
+    private static var edition: String { "4-\(Curriculum.all.count)-\(Classic.all.count)-\(Wording.language.rawValue)" }
 
     static func wish(_ id: String) -> Doors.Wish? {
         let parts = id.split(separator: "/", maxSplits: 1).map(String.init)
         guard parts.count == 2 else { return nil }
-        return parts[0] == "role" ? .role(parts[1]) : .lesson(parts[1])
+        return switch parts[0] {
+        case "role": .role(parts[1])
+        case "classic": .classic(parts[1])
+        default: .lesson(parts[1])
+        }
     }
 
     static func fill() async {
@@ -76,9 +84,11 @@ enum SearchIndex {
         }
         let roles = Role.all.map { item("role/\($0.id)", $0.title.said, $0.pitch.said, ["film", $0.title, $0.department.name.said]) }
         let lessons = Curriculum.all.map { item("lesson/\($0.id)", $0.title.said, $0.principle.said, ["film", "lesson", $0.title, Role.named($0.role).title.said]) }
+        // A film is looked for by the name that somebody has heard, in either language.
+        let films = Classic.all.map { film in item("classic/\(film.id)", "\(film.title.said) (\(film.year))", film.fame.said, ["film"] + Language.allCases.flatMap { [film.title.said(in: $0), film.director.said(in: $0)] }) }
         do {
             try await CSSearchableIndex.default().deleteSearchableItems(withDomainIdentifiers: ["career"])
-            try await CSSearchableIndex.default().indexSearchableItems(roles + lessons)
+            try await CSSearchableIndex.default().indexSearchableItems(roles + lessons + films)
             return true
         } catch {
             return false
@@ -101,6 +111,10 @@ struct GoMenu: Commands {
             Button(say("Title")) { Doors.shared.wish = .title }.keyboardShortcut("0")
             Button(say("The Crew")) { Doors.shared.wish = .crew }.keyboardShortcut("1")
             Button(say("Films")) { Doors.shared.wish = .films }.keyboardShortcut("2")
+            Button(say("On set|the walkable set")) { Doors.shared.wish = .room(.sets) }.keyboardShortcut("3")
+            Button(say("Famous films")) { Doors.shared.wish = .room(.classics) }.keyboardShortcut("4")
+            Button(say("The dubbing room")) { Doors.shared.wish = .room(.voices) }.keyboardShortcut("5")
+            Button(say("The rental house")) { Doors.shared.wish = .room(.house) }.keyboardShortcut("6")
             Divider()
             Picker(say("Language"), selection: Binding(get: { game?.language ?? .english }, set: { game?.speak($0) })) {
                 ForEach(Language.allCases, id: \.self) { Text($0.name) }

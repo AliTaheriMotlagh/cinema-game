@@ -174,7 +174,10 @@ final class OtherDevicesUITests: XCTestCase {
         launch("-openCareer", "YES")
         XCTAssertTrue(element("back").waitForExistence(timeout: 40), "The crew list never appeared")
         app.typeKey("2", modifierFlags: .command)
-        XCTAssertTrue(element("story.inventory").waitForExistence(timeout: 20), "Command 2 does not open the films")
+        XCTAssertTrue(element("ownFilm").waitForExistence(timeout: 20), "Command 2 does not open the films")
+        app.typeKey("4", modifierFlags: .command)
+        XCTAssertTrue(element("tonight").waitForExistence(timeout: 20), "Command 4 does not open the famous films")
+        keep("Famous films")
         app.menuBars.menuBarItems["Go"].click()
         app.menuBars.menuItems["Title"].click()
         XCTAssertTrue(element("continue").waitForExistence(timeout: 20), "The menu does not go to the title")
@@ -225,6 +228,7 @@ final class OtherDevicesUITests: XCTestCase {
     func testEveryButtonIsInReach() {
         let places: [(open: [String], buttons: [String])] = [
             (["-openCareer"], ["next"]),
+            (["-openClassics"], ["choice.Iranian", "classic.cow", "back"]),
             (["-openLesson", "op.closeup", "-walkOn"], ["showMe", "steps", "back"]),
             (["-openLesson", "dp.nd", "-walkOn"], ["dial.Iris.up", "take", "dial.Iris.down", "tool.sensitivity", "showMe", "back"]),
             (["-openLesson", "sd.mix", "-walkOn"], ["showMe", "print", "back"]),
