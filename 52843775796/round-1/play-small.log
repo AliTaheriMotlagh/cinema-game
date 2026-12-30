@@ -6619,3 +6619,218 @@ Test Case '-[RollCreditsUITests.TurningUITests testTurningAtThePremiere]' starte
     t =    24.64s         Checking existence of `"screen" Any`
 <unknown>:0: warning: -[RollCreditsUITests.TurningUITests testTurningAtThePremiere] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
     t =    28.66s Added attachment named 'premiere, the first shot'
+    t =    30.40s Added attachment named 'premiere, the first shot, look 2'
+    t =    32.40s Added attachment named 'premiere, the first shot, look 3'
+    t =    32.61s Tap "screen" Any
+    t =    32.61s     Wait for com.rollcredits.game to idle
+    t =    32.65s     Find the "screen" Any
+    t =    32.76s     Check for interrupting elements affecting "screen" Button
+    t =    32.92s     Synthesize event
+    t =    33.29s     Wait for com.rollcredits.game to idle
+    t =    33.37s Tap "play" Any
+    t =    33.37s     Wait for com.rollcredits.game to idle
+    t =    33.37s     Find the "play" Any
+    t =    33.56s     Check for interrupting elements affecting "play" Button
+    t =    33.71s     Synthesize event
+    t =    34.04s     Wait for com.rollcredits.game to idle
+    t =    34.49s Added attachment named 'premiere 0 before'
+    t =    34.69s Setting device orientation to Landscape Right
+    t =    34.80s     Device orientation changed to Landscape Right
+    t =    35.10s     Wait for com.rollcredits.game to idle
+    t =    37.66s Interface orientation changed to Landscape Left
+    t =    37.96s Added attachment named 'premiere 1 right'
+    t =    38.13s Setting device orientation to Portrait
+    t =    38.16s     Device orientation changed to Portrait
+    t =    38.18s     Wait for com.rollcredits.game to idle
+    t =    41.05s Added attachment named 'premiere 2 standing'
+    t =    41.16s Setting device orientation to Landscape Left
+    t =    41.38s     Device orientation changed to Landscape Left
+    t =    41.47s     Interface orientation changed to Landscape Right
+    t =    41.49s     Wait for com.rollcredits.game to idle
+    t =    44.39s Added attachment named 'premiere 3 left'
+    t =    44.53s Pressing Home button
+    t =    44.97s     Interface orientation changed to Portrait
+    t =    47.03s Open com.rollcredits.game
+    t =    47.03s     Activate com.rollcredits.game
+    t =    47.07s         Wait for com.rollcredits.game to idle
+    t =    50.09s Interface orientation changed to Landscape Right
+    t =    50.41s Added attachment named 'premiere 4 back from home'
+    t =    50.52s Tear Down
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtThePremiere]' passed (51.434 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheVoices]' started.
+    t =     0.00s Start Test at 2026-12-30 22:51:44.231
+    t =     0.08s Set Up
+    t =     0.09s Setting device orientation to Landscape Left
+    t =     0.10s     Wait for com.rollcredits.game to idle
+    t =     0.12s Open com.rollcredits.game
+    t =     0.12s     Launch com.rollcredits.game
+    t =     0.12s         Terminate com.rollcredits.game:18150
+    t =     0.38s             Interface orientation changed to Portrait
+2026-12-30 22:51:44.774 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:51:44.776 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:51:44.856 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:51:45.446 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-30 22:51:45.446 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-30 22:51:45.533 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.56s         Interface orientation changed to Landscape Right
+    t =     2.00s         Setting up automation session
+    t =     8.25s         Wait for com.rollcredits.game to idle
+    t =    11.70s Waiting 40.0s for "back" Any to exist
+<unknown>:0: warning: -[RollCreditsUITests.TurningUITests testTurningAtTheVoices] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    12.74s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    12.74s         Checking existence of `"back" Any`
+    t =    16.55s Added attachment named 'voice 0 before'
+    t =    16.64s Setting device orientation to Landscape Right
+    t =    16.70s     Device orientation changed to Landscape Right
+    t =    16.82s     Interface orientation changed to Landscape Left
+    t =    16.88s     Wait for com.rollcredits.game to idle
+    t =    19.62s Added attachment named 'voice 1 right'
+    t =    19.67s Setting device orientation to Portrait
+    t =    19.68s     Device orientation changed to Portrait
+    t =    19.69s     Wait for com.rollcredits.game to idle
+    t =    22.43s Added attachment named 'voice 2 standing'
+    t =    22.50s Setting device orientation to Landscape Left
+    t =    22.66s     Wait for com.rollcredits.game to idle
+    t =    25.17s Device orientation changed to Landscape Left
+    t =    25.17s Interface orientation changed to Landscape Right
+    t =    25.44s Added attachment named 'voice 3 left'
+    t =    25.49s Pressing Home button
+    t =    25.94s     Interface orientation changed to Portrait
+    t =    27.99s Open com.rollcredits.game
+    t =    27.99s     Activate com.rollcredits.game
+    t =    28.04s         Wait for com.rollcredits.game to idle
+    t =    31.07s Interface orientation changed to Landscape Right
+    t =    31.29s Added attachment named 'voice 4 back from home'
+    t =    31.36s Tear Down
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheVoices]' passed (31.886 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInALesson]' started.
+    t =     0.00s Start Test at 2026-12-30 22:52:16.118
+    t =     0.05s Set Up
+    t =     0.05s Setting device orientation to Landscape Left
+    t =     0.06s     Wait for com.rollcredits.game to idle
+    t =     0.07s Open com.rollcredits.game
+    t =     0.07s     Launch com.rollcredits.game
+    t =     0.07s         Terminate com.rollcredits.game:19732
+    t =     0.35s             Interface orientation changed to Portrait
+2026-12-30 22:52:16.635 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:52:16.643 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:52:16.645 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:52:17.224 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-30 22:52:17.224 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-30 22:52:17.277 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.30s         Interface orientation changed to Landscape Right
+    t =     1.47s         Setting up automation session
+    t =     8.51s         Wait for com.rollcredits.game to idle
+<unknown>:0: warning: -[RollCreditsUITests.TurningUITests testTurningInALesson] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    14.19s Waiting 40.0s for "back" Any to exist
+    t =    15.26s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    15.26s         Checking existence of `"back" Any`
+    t =    18.83s Added attachment named 'lesson 0 before'
+    t =    18.99s Setting device orientation to Landscape Right
+    t =    19.01s     Device orientation changed to Landscape Right
+    t =    19.37s     Interface orientation changed to Landscape Left
+    t =    19.44s     Wait for com.rollcredits.game to idle
+    t =    22.30s Added attachment named 'lesson 1 right'
+    t =    22.41s Setting device orientation to Portrait
+    t =    22.43s     Device orientation changed to Portrait
+    t =    22.44s     Wait for com.rollcredits.game to idle
+    t =    25.34s Added attachment named 'lesson 2 standing'
+    t =    25.49s Setting device orientation to Landscape Left
+    t =    25.50s     Device orientation changed to Landscape Left
+    t =    25.73s     Interface orientation changed to Landscape Right
+    t =    25.74s     Wait for com.rollcredits.game to idle
+    t =    28.74s Added attachment named 'lesson 3 left'
+    t =    28.86s Pressing Home button
+    t =    29.55s     Interface orientation changed to Portrait
+    t =    31.65s Open com.rollcredits.game
+    t =    31.66s     Activate com.rollcredits.game
+    t =    31.74s         Wait for com.rollcredits.game to idle
+    t =    34.81s Interface orientation changed to Landscape Right
+    t =    35.13s Added attachment named 'lesson 4 back from home'
+    t =    35.28s Tear Down
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInALesson]' passed (36.080 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInTheHouse]' started.
+    t =     0.00s Start Test at 2026-12-30 22:52:52.199
+    t =     0.07s Set Up
+    t =     0.07s Setting device orientation to Landscape Left
+    t =     0.08s     Wait for com.rollcredits.game to idle
+    t =     0.09s Open com.rollcredits.game
+    t =     0.09s     Launch com.rollcredits.game
+    t =     0.09s         Terminate com.rollcredits.game:20671
+2026-12-30 22:52:52.664 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:52:52.666 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:52:52.670 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     5.67s             Interface orientation changed to Portrait
+2026-12-30 22:52:58.376 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-30 22:52:58.376 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-30 22:52:58.435 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     6.44s         Interface orientation changed to Landscape Right
+    t =     6.54s         Setting up automation session
+    t =    14.46s         Wait for com.rollcredits.game to idle
+    t =    18.59s Waiting 40.0s for "back" Any to exist
+    t =    19.65s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    19.65s         Checking existence of `"back" Any`
+    t =    23.38s Added attachment named 'house 0 before'
+    t =    23.50s Setting device orientation to Landscape Right
+    t =    23.52s     Device orientation changed to Landscape Right
+    t =    23.70s     Interface orientation changed to Landscape Left
+    t =    23.71s     Wait for com.rollcredits.game to idle
+    t =    26.61s Added attachment named 'house 1 right'
+    t =    26.74s Setting device orientation to Portrait
+    t =    26.75s     Device orientation changed to Portrait
+    t =    26.77s     Wait for com.rollcredits.game to idle
+    t =    29.54s Added attachment named 'house 2 standing'
+    t =    29.61s Setting device orientation to Landscape Left
+    t =    29.62s     Device orientation changed to Landscape Left
+    t =    29.68s     Interface orientation changed to Landscape Right
+    t =    29.68s     Wait for com.rollcredits.game to idle
+    t =    32.49s Added attachment named 'house 3 left'
+    t =    32.58s Pressing Home button
+    t =    32.94s     Interface orientation changed to Portrait
+    t =    35.06s Open com.rollcredits.game
+    t =    35.07s     Activate com.rollcredits.game
+<unknown>:0: warning: -[RollCreditsUITests.TurningUITests testTurningInTheHouse] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    35.12s         Wait for com.rollcredits.game to idle
+    t =    38.14s Interface orientation changed to Landscape Right
+    t =    38.42s Added attachment named 'house 4 back from home'
+    t =    38.51s Tear Down
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInTheHouse]' passed (39.112 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheSet]' started.
+    t =     0.00s Start Test at 2026-12-30 22:53:31.312
+    t =     0.05s Set Up
+    t =     0.05s Setting device orientation to Landscape Left
+    t =     0.06s     Wait for com.rollcredits.game to idle
+    t =     0.07s Open com.rollcredits.game
+    t =     0.07s     Launch com.rollcredits.game
+    t =     0.07s         Terminate com.rollcredits.game:21939
+    t =     0.22s             Interface orientation changed to Portrait
+2026-12-30 22:53:31.709 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:53:31.709 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:53:31.712 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:53:32.408 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-30 22:53:32.408 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-30 22:53:32.477 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.30s         Interface orientation changed to Landscape Right
+    t =     1.54s         Setting up automation session
+    t =     7.22s         Wait for com.rollcredits.game to idle
+    t =    11.15s Waiting 90.0s for "gestures" Any to exist
+<unknown>:0: warning: -[RollCreditsUITests.TurningUITests testTurningOnTheSet] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    12.21s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    12.21s         Checking existence of `"gestures" Any`
+    t =    17.59s Added attachment named 'set 0 before'
+    t =    17.79s Setting device orientation to Landscape Right
+    t =    17.99s     Device orientation changed to Landscape Right
+    t =    17.99s     Interface orientation changed to Landscape Left
+    t =    18.06s     Wait for com.rollcredits.game to idle
+    t =    21.16s Added attachment named 'set 1 right'
+    t =    21.51s Setting device orientation to Portrait
+    t =    21.51s     Device orientation changed to Portrait
+    t =    21.56s     Wait for com.rollcredits.game to idle
+    t =    24.57s Added attachment named 'set 2 standing'
+    t =    24.76s Setting device orientation to Landscape Left
+    t =    24.78s     Device orientation changed to Landscape Left
+    t =    24.91s     Interface orientation changed to Landscape Right
+    t =    24.91s     Wait for com.rollcredits.game to idle
+    t =    27.88s Added attachment named 'set 3 left'
+    t =    27.97s Pressing Home button
+    t =    28.40s     Interface orientation changed to Portrait
