@@ -29,7 +29,7 @@ struct ItemScreen: View {
             } desk: {
                 desk
             }
-            BackButton().inCorner()
+            BackButton().inCorner(isOverWords: true)
         }
         .onAppear {
             table.open(item.id, model, on: stage)

@@ -35,7 +35,7 @@ struct AssemblyScreen: View {
             } desk: {
                 TableSteps(table: table)
             }
-            BackButton().inCorner()
+            BackButton().inCorner(isOverWords: true)
         }
         .onAppear(perform: lay)
         .task(id: score == nil) { await runClock() }

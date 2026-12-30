@@ -171,15 +171,18 @@ extension View {
 }
 
 extension BackButton {
-    func inCorner() -> some View { InCorner(back: self) }
+    /// - Parameter isOverWords: The page begins right below the way back, so the way home stands beside it.
+    func inCorner(isOverWords: Bool = false) -> some View { InCorner(back: self, isOverWords: isOverWords) }
 
     private struct InCorner: View {
         @Environment(\.room) private var room
         var back: BackButton
+        var isOverWords: Bool
 
         var body: some View {
-            // Beside a page there is room below the way back. On a narrow screen the page begins below both of them.
-            let layout = room.isNarrow ? AnyLayout(HStackLayout(spacing: px(8))) : AnyLayout(VStackLayout(spacing: px(8)))
+            // Beside a page there is room below the way back. On a narrow screen the page begins below both of them, and a
+            // phone that lies down has them in its margin.
+            let layout = room.isNarrow || isOverWords && !room.isShallow ? AnyLayout(HStackLayout(spacing: px(8))) : AnyLayout(VStackLayout(spacing: px(8)))
             layout {
                 back
                 if back.symbol == "chevron.backward" { HomeButton() }
