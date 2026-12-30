@@ -588,3 +588,252 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileExporting]' star
     t =   129.67s Waiting 420.0s for "exported" Any to exist
     t =   130.75s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
     t =   130.75s         Checking existence of `"exported" Any`
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:743: error: -[RollCreditsUITests.RollCreditsUITests testAwayWhileExporting] : Failed to get matching snapshots: Timed out while evaluating UI query.
+    t =   225.13s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileExporting]' failed (225.583 seconds).
+2026-12-30 22:16:06.629019+0000 RollCreditsUITests-Runner[35773:103493] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-30 22:16:06.638911+0000 RollCreditsUITests-Runner[35773:120927] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-30 22:16:09.176 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:16:09.225 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:16:09.335 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:16:14.985 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:16:15.356 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:16:15.358 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:16:21.868 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:16:31.220902+0000 RollCreditsUITests-Runner[41790:123720] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-30 22:16:51.997.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-30 22:16:51.998.
+Test Suite 'RollCreditsUITests' started at 2026-12-30 22:16:51.999.
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileRecording]' started.
+    t =     0.01s Start Test at 2026-12-30 22:16:52.009
+    t =     0.22s Set Up
+    t =     0.28s Open com.rollcredits.game
+    t =     0.28s     Launch com.rollcredits.game
+2026-12-30 22:16:52.380 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-30 22:16:52.381 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-30 22:16:52.532 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.15s         Interface orientation changed to Landscape Right
+objc[41790]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.YQkG6r/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x102e84310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.YQkG6r/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x102eb8398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     2.41s         Setting up automation session
+    t =     9.57s         Wait for com.rollcredits.game to idle
+    t =    15.53s Waiting 60.0s for "record" Any to exist
+    t =    16.57s     Checking `Expect predicate `existsNoRetry == 1` for object "record" Any`
+    t =    16.57s         Checking existence of `"record" Any`
+    t =    17.39s Tap "record" Any
+    t =    17.39s     Wait for com.rollcredits.game to idle
+    t =    17.40s     Find the "record" Any
+    t =    17.91s     Check for interrupting elements affecting "record" Button
+    t =    18.44s     Synthesize event
+    t =    18.88s     Wait for com.rollcredits.game to idle
+    t =    18.91s Waiting 10.0s for Alert (First Match) to exist
+    t =    19.93s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    19.93s         Checking existence of `Alert (First Match)`
+    t =    22.11s         Capturing element debug description
+    t =    22.92s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    22.92s         Checking existence of `Alert (First Match)`
+    t =    22.97s Checking existence of `"Allow" Button`
+    t =    23.13s Tap "Allow" Button
+    t =    23.13s     Wait for com.apple.springboard to idle
+    t =    23.29s     Find the "Allow" Button
+    t =    23.34s Requesting snapshot of accessibility hierarchy for app with pid 33927
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:35: error: -[RollCreditsUITests.RollCreditsUITests testAwayWhileRecording] : Failed to tap "Allow" Button: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x1075f8a50>.
+Sparse tree of matches:
+→App element pid: 33927
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceMicrophone-allow-button', label: 'Allow'
+                      ↳Button, identifier: 'kTCCServiceMicrophone-allow-button', label: 'Allow'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =    23.70s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileRecording]' failed (24.359 seconds).
+2026-12-30 22:17:16.369381+0000 RollCreditsUITests-Runner[41790:123720] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-30 22:17:16.442711+0000 RollCreditsUITests-Runner[41790:124138] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-30 22:17:17.232 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:17:17.244 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:17:17.367 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:17:19.063 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:17:19.063 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:17:19.065 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:17:19.168 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:17:23.406613+0000 RollCreditsUITests-Runner[42218:125689] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-30 22:17:34.812.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-30 22:17:34.814.
+Test Suite 'RollCreditsUITests' started at 2026-12-30 22:17:34.815.
+Test Case '-[RollCreditsUITests.RollCreditsUITests testBothLanguages]' started.
+    t =     0.02s Start Test at 2026-12-30 22:17:34.834
+    t =     0.06s Set Up
+    t =     0.08s Open com.rollcredits.game
+    t =     0.09s     Launch com.rollcredits.game
+2026-12-30 22:17:35.064 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-30 22:17:35.064 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-30 22:17:35.257 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     0.71s         Interface orientation changed to Landscape Right
+objc[42218]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.YQkG6r/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109f88310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.YQkG6r/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x109f3c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.87s         Setting up automation session
+    t =    10.05s         Wait for com.rollcredits.game to idle
+<unknown>:0: warning: -[RollCreditsUITests.RollCreditsUITests testBothLanguages] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    15.50s Waiting 40.0s for "name" Any to exist
+    t =    16.57s     Checking `Expect predicate `existsNoRetry == 1` for object "name" Any`
+    t =    16.57s         Checking existence of `"name" Any`
+    t =    17.25s Find the "language.en" Any
+    t =    18.38s Checking existence of `"Roll Credits" StaticText`
+    t =    18.64s Tap "language.fa" Any
+    t =    18.64s     Wait for com.rollcredits.game to idle
+    t =    18.65s     Find the "language.fa" Any
+    t =    19.39s     Check for interrupting elements affecting "language.fa" Button
+    t =    19.48s         Wait for com.apple.springboard to idle
+    t =    19.65s     Found 1 interrupting element:
+    t =    19.65s         Find the "kTCCServiceMicrophone-alert" Alert
+    t =    19.72s "kTCCServiceMicrophone-alert" Alert from Application 'com.apple.springboard'
+    t =    19.72s     Invoking UI interruption monitors for "kTCCServiceMicrophone-alert" Alert from Application 'com.apple.springboard'
+    t =    19.72s         Find the "kTCCServiceMicrophone-alert" Alert
+    t =    19.77s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    19.82s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
+    t =    19.91s         Checking existence of `"kTCCServiceMicrophone-allow-button" Button`
+    t =    19.96s Default interruption handler attempting to dismiss alert by tapping "kTCCServiceMicrophone-allow-button" Button.
+    t =    19.97s         Tap "kTCCServiceMicrophone-allow-button" Button
+    t =    19.97s             Wait for com.apple.springboard to idle
+    t =    19.98s             Find the "kTCCServiceMicrophone-allow-button" Button
+    t =    20.02s             Check for interrupting elements affecting "kTCCServiceMicrophone-allow-button" Button
+    t =    20.12s             Synthesize event
+    t =    20.44s             Wait for com.apple.springboard to idle
+    t =    20.80s         Waiting 1.0s for "kTCCServiceMicrophone-alert" Alert to not exist
+    t =    21.80s             Checking `Expect predicate `existsNoRetry == 0` for object "kTCCServiceMicrophone-alert" Alert`
+    t =    21.81s                 Checking existence of `"kTCCServiceMicrophone-alert" Alert`
+    t =    21.83s             Checking existence of `"kTCCServiceMicrophone-alert" Alert`
+    t =    22.08s         Verifying handling...
+    t =    22.20s Confirmed successful handling of interrupting element
+    t =    22.21s     Synthesize event
+    t =    22.58s     Wait for com.rollcredits.game to idle
+    t =    22.58s Waiting 10.0s for "تیتراژ" StaticText to exist
+    t =    23.65s     Checking `Expect predicate `existsNoRetry == 1` for object "تیتراژ" StaticText`
+    t =    23.66s         Checking existence of `"تیتراژ" StaticText`
+    t =    24.10s Added attachment named 'Persian'
+    t =    24.10s Tap "name" Any
+    t =    24.10s     Wait for com.rollcredits.game to idle
+    t =    24.11s     Find the "name" Any
+    t =    24.44s     Check for interrupting elements affecting "name" TextField
+    t =    24.80s     Synthesize event
+    t =    25.25s     Wait for com.rollcredits.game to idle
+    t =    31.13s Type 'Ada
+' into "name" TextField
+    t =    31.13s     Wait for com.rollcredits.game to idle
+    t =    31.22s     Find the "name" TextField
+    t =    31.72s     Check for interrupting elements affecting "name" TextField
+    t =    32.37s     Synthesize event
+    t =    32.82s     Wait for com.rollcredits.game to idle
+    t =    33.39s Waiting 20.0s for "start" Any to exist
+    t =    34.42s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    34.42s         Checking existence of `"start" Any`
+    t =    34.57s Get all elements bound by index for: Elements matching predicate '"back" IN identifiers'
+    t =    34.73s Find the "back" Any
+    t =    34.91s Find the "back" Button
+    t =    35.15s Find the "back" Button
+    t =    35.31s Find the Window (First Match)
+    t =    35.60s Added attachment named 'A Persian lesson'
+    t =    35.60s Get all elements bound by index for: Elements matching predicate '"back" IN identifiers'
+    t =    35.76s Find the "back" Any
+    t =    35.91s Find the "back" Button
+    t =    36.07s Tap "back" Button
+    t =    36.07s     Wait for com.rollcredits.game to idle
+    t =    36.08s     Find the "back" Button
+    t =    36.21s     Check for interrupting elements affecting "back" Button
+    t =    36.33s     Synthesize event
+    t =    36.65s     Wait for com.rollcredits.game to idle
+    t =    36.67s Waiting 10.0s for "start" Any to not exist
+    t =    37.74s     Checking `Expect predicate `existsNoRetry == 0` for object "start" Any`
+    t =    37.74s         Checking existence of `"start" Any`
+    t =    38.84s Get all elements bound by index for: Elements matching predicate '"back" IN identifiers'
+    t =    39.00s Find the "back" Any
+    t =    39.17s Find the "back" Button
+    t =    39.37s Tap "back" Button
+    t =    39.37s     Wait for com.rollcredits.game to idle
+    t =    39.38s     Find the "back" Button
+    t =    39.57s     Check for interrupting elements affecting "back" Button
+    t =    39.78s     Synthesize event
+    t =    40.17s     Wait for com.rollcredits.game to idle
+    t =    40.50s Waiting 20.0s for "language.en" Any to exist
+    t =    41.57s     Checking `Expect predicate `existsNoRetry == 1` for object "language.en" Any`
+    t =    41.57s         Checking existence of `"language.en" Any`
+    t =    42.17s Tap "language.en" Any
+    t =    42.17s     Wait for com.rollcredits.game to idle
+    t =    42.17s     Find the "language.en" Any
+    t =    42.46s     Check for interrupting elements affecting "language.en" Button
+    t =    42.68s     Synthesize event
+    t =    43.04s     Wait for com.rollcredits.game to idle
+    t =    43.13s Waiting 10.0s for "Roll Credits" StaticText to exist
+    t =    44.14s     Checking `Expect predicate `existsNoRetry == 1` for object "Roll Credits" StaticText`
+    t =    44.14s         Checking existence of `"Roll Credits" StaticText`
+    t =    44.27s Find the "language.en" Any
+    t =    44.48s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testBothLanguages]' passed (45.134 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testCameraTest]' started.
+    t =     0.00s Start Test at 2026-12-30 22:18:19.970
+    t =     0.05s Set Up
+    t =     0.05s Open com.rollcredits.game
+    t =     0.05s     Launch com.rollcredits.game
+    t =     0.05s         Terminate com.rollcredits.game:42660
+2026-12-30 22:18:21.127 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:18:21.128 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:18:21.359 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     0.60s             Interface orientation changed to Portrait
+2026-12-30 22:18:21.429 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-30 22:18:21.429 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-30 22:18:21.511 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.80s         Interface orientation changed to Landscape Right
+    t =     2.69s         Setting up automation session
+    t =     9.75s         Wait for com.rollcredits.game to idle
+    t =    15.32s Waiting 60.0s for "camera.b" Any to exist
+    t =    16.33s     Checking `Expect predicate `existsNoRetry == 1` for object "camera.b" Any`
+    t =    16.34s         Checking existence of `"camera.b" Any`
+    t =    18.59s Tap "camera.b" Any
+    t =    18.59s     Wait for com.rollcredits.game to idle
+    t =    18.78s     Find the "camera.b" Any
+    t =    20.82s     Check for interrupting elements affecting "camera.b" Button
+    t =    21.72s     Synthesize event
+    t =    22.15s     Wait for com.rollcredits.game to idle
+    t =    22.20s Waiting 20.0s for "part.stop" Any to exist
+    t =    23.23s     Checking `Expect predicate `existsNoRetry == 1` for object "part.stop" Any`
+    t =    23.24s         Checking existence of `"part.stop" Any`
+    t =    23.75s Tap "part.stop" Any
+    t =    23.75s     Wait for com.rollcredits.game to idle
+    t =    23.76s     Find the "part.stop" Any
+    t =    24.39s     Check for interrupting elements affecting "part.stop" Button
+    t =    24.65s     Synthesize event
+    t =    25.07s     Wait for com.rollcredits.game to idle
+    t =    25.09s Waiting 20.0s for "more.stop" Any to exist
+    t =    26.14s     Checking `Expect predicate `existsNoRetry == 1` for object "more.stop" Any`
+    t =    26.14s         Checking existence of `"more.stop" Any`
+    t =    27.44s Tap "more.stop" Any
+    t =    27.44s     Wait for com.rollcredits.game to idle
+    t =    27.45s     Find the "more.stop" Any
+    t =    28.05s     Check for interrupting elements affecting "more.stop" Button
+    t =    28.29s     Synthesize event
+<unknown>:0: warning: -[RollCreditsUITests.RollCreditsUITests testCameraTest] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    28.67s     Wait for com.rollcredits.game to idle
+    t =    29.15s Added attachment named 'Camera B'
+    t =    29.15s Waiting 20.0s for "camera.both" Any to exist
+    t =    30.18s     Checking `Expect predicate `existsNoRetry == 1` for object "camera.both" Any`
+    t =    30.18s         Checking existence of `"camera.both" Any`
