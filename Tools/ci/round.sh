@@ -165,6 +165,18 @@ for phase in $left; do
         ( cd Packages/CinemaKit && swift build -c release --product stageshot && .build/release/stageshot lessons "$OLDPWD/$out/stills" && .build/release/stageshot stills "$OLDPWD/$out/stills" ) > "$out/stills.log" 2>&1 && ! grep -q "^FAIL" "$out/stills.log" && passed stills || failed stills
         grep -E "error:|^FAIL|^ok " "$out/stills.log" >> "$out/summary.txt"
         for f in "$out"/stills/*.png; do sips -s format jpeg -s formatOptions 82 "$f" --out "${f%.png}.jpg" > /dev/null 2>&1 && rm "$f"; done;;
+    films)
+        # Every cut of every film as the company makes it, large enough for a cover, and those with a rule once more by their rule.
+        mkdir -p "$out/films" "$out/rules"
+        ( cd Packages/CinemaKit && swift build -c release --product stageshot && .build/release/stageshot film "$OLDPWD/$out/films" --width 1280 && for one in salt:apart inventory:still calls:still sides:threeCuts; do .build/release/stageshot film "$OLDPWD/$out/rules" ${one%:*} --rule ${one#*:} --width 960 || exit 1; done ) > "$out/films.log" 2>&1 && passed films || failed films
+        grep "error:" "$out/films.log" | tee -a "$out/summary.txt"
+        for f in "$out"/films/*.png "$out"/rules/*.png; do sips -s format jpeg -s formatOptions 84 "$f" --out "${f%.png}.jpg" > /dev/null 2>&1 && rm "$f"; done;;
+    scenes)
+        # The sets at work, for the board: only those that have no photograph yet.
+        mkdir -p "$out/scenes"
+        ( cd Packages/CinemaKit && swift build -c release --product stageshot && for scene in $(sed -n 's/.*id: "\([a-z]*[0-9]\)", set:.*/\1/p' Sources/StudioCore/Stories*.swift); do [ -f "../../Content/scenes/$scene.jpg" ] || .build/release/stageshot scenes "$OLDPWD/$out/scenes" --only $scene || exit 1; done ) > "$out/scenes.log" 2>&1 && passed scenes || failed scenes
+        grep "error:" "$out/scenes.log" | tee -a "$out/summary.txt"
+        for f in "$out"/scenes/*.png; do sips -s format jpeg -s formatOptions 84 "$f" --out "${f%.png}.jpg" > /dev/null 2>&1 && rm "$f"; done;;
     pictures)
         # The sets, and faces up close, as large as a poster: to judge the picture, and for the page.
         mkdir -p "$out/pictures"

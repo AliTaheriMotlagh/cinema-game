@@ -83,6 +83,10 @@ enum Tour {
         game.store(film)
         await visit(game, "10-films", [.films])
         await visit(game, "11-board", [.films, .film(id)])
+        await visit(game, "12-call", [.films, .film(id), .call(id, .casting)], seconds: 2)
+        await visit(game, "13-sets", [.sets], seconds: 3)
+        await visit(game, "14-day", [.career, .role("gaffer"), .shift("gaffer")], seconds: 4)
+        await visit(game, "15-voices", [.voices], seconds: 3)
         await cutting(game, id)
         for job in FilmProject.Job.allCases {
             game.path = [.films, .film(id), .job(id, job)]

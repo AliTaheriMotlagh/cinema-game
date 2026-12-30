@@ -228,8 +228,9 @@ public final class StageBench {
     }
 
     /// A film made entirely by the crew.
-    public func film(_ story: Story) throws -> FilmProject {
+    public func film(_ story: Story, rule: Rule? = nil) throws -> FilmProject {
         var film = FilmProject(story: story) { try? self.content.manifest($0) }
+        film.obey(rule)
         for i in film.scenes.indices {
             let crew = try call(film.scenes[i])
             crew.complete(&film.scenes[i], meter: { self.meter($0, $1, $2) })

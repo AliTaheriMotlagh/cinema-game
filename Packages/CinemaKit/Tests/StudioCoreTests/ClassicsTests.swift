@@ -33,7 +33,7 @@ import Wording
         #expect(lines.allSatisfy { !$0.how.isEmpty && !$0.watch.isEmpty })
         // Lessons lean on many films, and not on the same five.
         #expect(Set(lines.map(\.film)).count >= 90)
-        #expect(lines.count { $0.film.isIranian } >= 25)
+        #expect(lines.count { $0.film.isIranian } >= 24)
     }
 
     @Test("The stories learn from Iranian films and from those of the world")

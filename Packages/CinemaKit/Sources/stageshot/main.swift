@@ -124,10 +124,10 @@ if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "takes" {
 
 // stageshot film FOLDER [STORY...]: lets the crew make each film and photographs every cut.
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "film" {
-    let folder = CommandLine.arguments[2], wanted = Set(CommandLine.arguments.dropFirst(3))
-    let bench = try StageBench(quality: .fine)
+    let folder = CommandLine.arguments[2], wanted = Set(CommandLine.arguments.dropFirst(3).prefix { !$0.hasPrefix("--") })
+    let bench = try StageBench(quality: .fine), rule = option("rule").flatMap(Rule.init)
     for story in Story.all where wanted.isEmpty || wanted.contains(story.id) {
-        let film = try bench.film(story)
+        let film = try bench.film(story, rule: rule)
         for (i, scene) in film.scenes.enumerated() {
             let e = scene.state.camera.exposure
             print(scene.scene, String(format: "%.1f s, T%.1f EI%.0f ND%.0f", scene.length, e.tStop, e.exposureIndex, e.neutralDensity))
@@ -135,7 +135,7 @@ if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "film" {
                 let shot = scene.shot(cut.shot)!
                 print(String(format: "  %5.1f %@ face %.1f ratio %.1f", cut.time, shot.name, shot.faceStops ?? .nan, shot.contrast ?? .nan))
                 let time = film.start(ofScene: i) + cut.time - scene.range.lowerBound + 0.9
-                if let image = try bench.frame(film, at: time, width: 720) { try write(image, to: "\(folder)/film_\(scene.scene)_\(String(format: "%02d", k)).png") }
+                if let image = try bench.frame(film, at: time, width: Int(option("width") ?? "") ?? 720) { try write(image, to: "\(folder)/film_\(scene.scene)_\(String(format: "%02d", k)).png") }
             }
         }
         let report = try bench.judge(film)
