@@ -10,12 +10,12 @@ Wikipedia and in the articles named there. Whoever changes a fact should read it
 
 | Film | Year | Director | In the game |
 |---|---|---|---|
+| The House Is Black (خانه سیاه است) | 1963 | Forugh Farrokhzad | working day of the Archive Researcher |
+| Brick and Mirror (خشت و آینه) | 1966 | Ebrahim Golestan | working day of the Production Sound Mixer |
 | The Cow (گاو) | 1969 | Dariush Mehrjui | film “The Lamp Is On”; lesson “Who knows it first?” (Screenwriter) |
 | Qeysar (قیصر) | 1969 | Masoud Kimiai | lesson “A promise in one picture” (Director) |
 | Downpour (رگبار) | 1972 | Bahram Beyzai | lesson “Three, two, one” (Digital Imaging Technician) |
 | Still Life (طبیعت بی‌جان) | 1974 | Sohrab Shahid-Saless | film “The Switchboard”; lesson “Hold it” (Editor); rule for a film: A still camera |
-| Brick and Mirror (خشت و آینه) | 1966 | Ebrahim Golestan | working day of the Production Sound Mixer |
-| The House Is Black (خانه سیاه است) | 1963 | Forugh Farrokhzad | working day of the Archive Researcher |
 | The Runner (دونده) | 1984 | Amir Naderi | lesson “Lead the walk” (Camera Operator) |
 | Kamalolmolk (کمال‌الملک) | 1984 | Ali Hatami | job on the set: Set the key |
 | Bashu, the Little Stranger (باشو، غریبه‌ی کوچک) | 1986 | Bahram Beyzai | lesson “Come in on the breath” (Actor) |
