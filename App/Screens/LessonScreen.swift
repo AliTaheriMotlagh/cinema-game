@@ -107,10 +107,7 @@ struct LessonScreen: View {
                 .frame(maxWidth: px(620)).padding(.top, px(24)).padding(.bottom, px(Device.canPoint ? 86 : 24)).padding(.horizontal, px(74)).frame(maxWidth: .infinity, minHeight: room.height)
             }
             // Always in sight, however long the paper is.
-            if Device.canPoint {
-                start.padding(.top, px(26)).padding(.bottom, px(14)).frame(maxWidth: .infinity).background { LinearGradient(colors: [.clear, .black.opacity(0.88)], startPoint: .top, endPoint: .bottom).ignoresSafeArea().allowsHitTesting(false) }
-                    .frame(maxHeight: .infinity, alignment: .bottom)
-            }
+            if Device.canPoint { start.atTheFoot() }
             BackButton(symbol: "xmark").inCorner()
         }
     }
@@ -128,7 +125,6 @@ struct LessonScreen: View {
     /// After every take the camera assistant looks for hairs in the gate. Here it is the marks.
     private func gate(_ take: Take) -> some View {
         let stars = Scoring.stars(take.score), isPassed = take.score >= Scoring.pass
-        let next = next
         return ZStack {
             Color.black.opacity(isOnSet ? 0.8 : 0.95).ignoresSafeArea()
             ScrollView {
@@ -151,18 +147,24 @@ struct LessonScreen: View {
                         .padding(.vertical, 6)
                     }
                     if let homage = Homage.of(.lesson(lesson.id)) { HomageCard(homage: homage, tells: false) }
-                    HStack(spacing: px(12)) {
-                        if isPassed, let next {
-                            ActionButton(title: say("Next: \(next.title)"), symbol: "play.fill") { game.path[game.path.count - 1] = .lesson(next.id) }.accessibilityIdentifier("nextLesson")
-                            QuietButton(title: "Go again", symbol: "arrow.counterclockwise", action: again)
-                        } else {
-                            ActionButton(title: "Go again", symbol: "arrow.counterclockwise", action: again).accessibilityIdentifier("again")
-                        }
-                        QuietButton(title: "Leave set") { game.path.removeLast() }.accessibilityIdentifier("leave")
-                    }
+                    if !Device.canPoint { ways(isPassed) }
                 }
-                .frame(maxWidth: px(640)).padding(px(28)).frame(maxWidth: .infinity, minHeight: room.height)
+                .frame(maxWidth: px(640)).padding(px(28)).padding(.bottom, px(Device.canPoint ? 58 : 0)).frame(maxWidth: .infinity, minHeight: room.height)
             }
+            // What to do next is in sight, however much there is to read.
+            if Device.canPoint { ways(isPassed).atTheFoot() }
+        }
+    }
+
+    private func ways(_ isPassed: Bool) -> some View {
+        HStack(spacing: px(12)) {
+            if isPassed, let next {
+                ActionButton(title: say("Next: \(next.title)"), symbol: "play.fill") { game.path[game.path.count - 1] = .lesson(next.id) }.accessibilityIdentifier("nextLesson")
+                QuietButton(title: "Go again", symbol: "arrow.counterclockwise", action: again)
+            } else {
+                ActionButton(title: "Go again", symbol: "arrow.counterclockwise", action: again).accessibilityIdentifier("again")
+            }
+            QuietButton(title: "Leave set") { game.path.removeLast() }.accessibilityIdentifier("leave")
         }
     }
 

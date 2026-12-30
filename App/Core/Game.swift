@@ -124,7 +124,7 @@ final class Game {
     }
 
     private func mark(_ past: [Route]) {
-        if path.isEmpty { marks = [:]; look = ClassicsLook() } else if path.count > past.count, path.starts(with: past) { marks[past] = path[past.count] }
+        if path.isEmpty { marks = [:]; look = ClassicsLook() } else if path.count > past.count, path.starts(with: past) { marks[past] = path[past.count] } else if path.count == past.count, let now = path.last { marks[Array(path.dropLast())] = now }
     }
 
     // MARK: Progress

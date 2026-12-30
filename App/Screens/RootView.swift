@@ -189,6 +189,15 @@ extension BackButton {
     }
 }
 
+extension View {
+    /// Stands at the foot of a long page and stays in sight. The page goes out in the dark behind it.
+    func atTheFoot() -> some View {
+        padding(.top, px(26)).padding(.bottom, px(14)).padding(.horizontal, px(20)).frame(maxWidth: .infinity)
+            .background { LinearGradient(colors: [.clear, .black.opacity(0.88)], startPoint: .top, endPoint: .bottom).ignoresSafeArea().allowsHitTesting(false) }
+            .frame(maxHeight: .infinity, alignment: .bottom)
+    }
+}
+
 private struct Corner: ViewModifier {
     @Environment(\.wings) private var wings
     func body(content: Content) -> some View { content.padding(.top, px(12)).padding(.leading, wings > 0 ? -wings : px(16)) }
