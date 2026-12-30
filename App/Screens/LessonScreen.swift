@@ -114,7 +114,7 @@ struct LessonScreen: View {
     private var isLow: Bool { room.isShallow && Device.canPoint }
 
     private var start: some View {
-        ActionButton(title: "Walk on set", symbol: "play.fill") { isBriefed = true; Haptics.click() }.accessibilityIdentifier("start").comesFirst()
+        ActionButton(title: "Walk on set", symbol: "play.fill", isOnPaper: !isLow) { isBriefed = true; Haptics.click() }.accessibilityIdentifier("start").comesFirst()
     }
 
     /// What to learn next: the job the player came from decides, and after its last lesson the whole crew list does.

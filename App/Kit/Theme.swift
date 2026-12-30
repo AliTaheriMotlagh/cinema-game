@@ -47,6 +47,8 @@ struct ActionButton: View {
     var title: String
     var symbol: String?
     var tint = Color.white
+    /// On coloured paper a white button would be the palest thing there; ink is what stands out.
+    var isOnPaper = false
     var action: () -> Void
 
     var body: some View {
@@ -55,8 +57,8 @@ struct ActionButton: View {
                 if let symbol { Image(systemName: symbol) }
                 Text(title.said).lineLimit(1).minimumScaleFactor(0.7)
             }
-            .font(.label(17)).foregroundStyle(Theme.black).padding(.horizontal, px(20)).frame(minHeight: px(46))
-            .background(tint, in: .rect(cornerRadius: px(5)))
+            .font(.label(17)).foregroundStyle(isOnPaper ? .white : Theme.black).padding(.horizontal, px(20)).frame(minHeight: px(46))
+            .background(isOnPaper ? Theme.ink : tint, in: .rect(cornerRadius: px(5)))
         }
         .buttonStyle(Press())
     }

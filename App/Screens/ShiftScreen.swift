@@ -84,10 +84,7 @@ struct ShiftScreen: View {
                         HStack(spacing: px(18)) { ForEach(DayBook.Gauge.allCases, id: \.self) { gauge in Label(gauge.name.said, systemImage: gauge.symbol).font(.label(15)) } }
                         if let homage = Homage.of(.day(shift.role)) { HomageNote(homage: homage) }
                         if !isLow {
-                            Button { start() } label: {
-                                Text(say("Start the day")).font(.label(18)).foregroundStyle(.white).padding(.horizontal, px(24)).frame(height: px(48)).background(Theme.ink, in: .rect(cornerRadius: 4))
-                            }
-                            .buttonStyle(Press()).padding(.top, 4).accessibilityIdentifier("startShift").comesFirst()
+                            ActionButton(title: "Start the day", symbol: "play.fill", isOnPaper: true, action: start).padding(.top, 4).accessibilityIdentifier("startShift").comesFirst()
                         }
                     }
                 }
