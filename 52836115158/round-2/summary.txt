@@ -1,2 +1,3 @@
 0146415 A script's picture always reaches the edge of its card
 PASS mac (198 s)
+PASS tv (230 s)
