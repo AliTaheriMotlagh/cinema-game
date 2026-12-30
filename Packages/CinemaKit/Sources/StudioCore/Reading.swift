@@ -106,7 +106,8 @@ public extension ScriptScene {
     /// The script as the actors were told to play it. A cue keeps its place in the list whatever happens to it, so
     /// recorded lines stay with their words.
     func cues(manifest: SetManifest, reading: Reading) -> [SceneCue] {
-        beats.enumerated().compactMap { i, beat in
+        var stands = marks.compactMapValues(manifest.mark)
+        return beats.enumerated().compactMap { i, beat in
             let note = reading[i], verb = note.verb ?? beat.emotion
             var cue: SceneCue
             switch beat.kind {
@@ -114,7 +115,9 @@ public extension ScriptScene {
             case let .line(text): cue = SceneCue(beat.part, note.isCut || text.allSatisfy(\.isWhitespace) ? .pause(Reading.look) : .speak(text), verb)
             case let .pause(seconds): cue = SceneCue(beat.part, .pause(note.isCut ? 0 : seconds), verb)
             case let .walk(name):
-                guard let mark = manifest.mark(name) else { return nil }
+                guard var mark = manifest.mark(name) else { return nil }
+                if let other = stands.first(where: { $0.key != beat.part })?.value { mark.turnRound(to: other) }
+                stands[beat.part] = mark
                 cue = SceneCue(beat.part, .walk(to: mark, gait: .normal, overlaps: false), verb)
             case .lookAway: cue = SceneCue(beat.part, .look(.away), verb)
             }
@@ -127,4 +130,14 @@ public extension ScriptScene {
 public extension SceneWork {
     /// What the actors play in this scene.
     func cues(manifest: SetManifest) -> [SceneCue] { script.cues(manifest: manifest, reading: reading ?? Reading()) }
+}
+
+extension Mark {
+    /// Nobody walks up to somebody to turn their back on them. Where a mark looks the other way, the last step goes round
+    /// until the face is in the scene again.
+    mutating func turnRound(to other: Mark) {
+        let gap = other.position - position, wish = atan2(gap.x, gap.z), most: Float = 1.75
+        let off = atan2(sin(facing - wish), cos(facing - wish))
+        if posture == .stand, abs(off) > most, abs(gap.x) + abs(gap.z) > 0.2 { facing = wish + (off < 0 ? -0.35 : 0.35) }
+    }
 }
