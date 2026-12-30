@@ -20,3 +20,4 @@ voices reel2: 3 lines, 1.4 4.4 1.3 seconds, 3 with lips
 frames: 21 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-cut-pro (350 s)
+PASS tv (330 s)
