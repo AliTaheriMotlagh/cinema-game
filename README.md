@@ -17,13 +17,17 @@ it on a live set, then make a whole film with every job at once.
 - **Learn:** 31 jobs and 113 lessons, from the first idea to letting the film go: story, writing, directing, camera, focus,
   light, grip, sound, editing, archive pictures, design, colour and more. Pass every lesson of a job and your name appears
   in the credits.
+- **From famous films:** every lesson, scene, working day and job names the film that did it first, how it was done there, and what
+  to look out for when you watch it: 151 films from 1902 to 2019, 32 of them Iranian, from Close-Up and The Cow to Citizen Kane
+  and Parasite. The game holds none of their pictures, lines or music ([the list](Docs/Films.md)).
 - **Work a day:** every job has a day of its own. Three people want something from you while the clock runs, and once you
   have to mend a set that somebody has spoilt. There is seldom one right answer: everything costs time, money, the crew or
   the film, and what came of it is told after the wrap.
 - **Direct:** the director's road runs through twelve chapters and ends on the floor: five shooting days with a scene, two
   actors, a clock and things that go wrong. Give every line a verb, choose the angle, watch the take, print it or go again.
-- **Make a film:** eleven scripts and ten jobs, from casting to release. The company does every job you leave open. Decide
-  whose scene it is, and give the film a rule of its own: one lens, no music, or three cuts a scene. After every job of
+- **Make a film:** 21 scripts, each after a famous scene and with words of its own, and ten jobs, from casting to release. The
+  company does every job you leave open. Decide whose scene it is, and give the film a rule of its own: one lens, a camera that
+  never moves, two people who never share a picture, no music, or three cuts a scene. After every job of
   yours somebody telephones, and wants a decision. Before you shoot, put two cameras in front of your own scene: change the
   sensor, the lenses, the iris, the filter or the look, see at once what becomes of the picture, and take the better one.
 - **Make your own film, before you make it:** write your scenes, build the real flat or street to its measures and walk

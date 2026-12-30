@@ -21,14 +21,27 @@ one thing at a time: package tests, or one simulator, or one build.
 ## What works
 
 **On set** (`App/Floor`, `StudioCore/Floor`) is a studio to walk about in with a body of one's own, on glass, with keys, a mouse or
-a controller. Eight jobs can be done there in 17 scenes on eleven sets: acting, fetching, slate, boom, key light, camera, getting the set ready
+a controller. Eight jobs can be done there in 27 scenes on eleven sets: acting, fetching, slate, boom, key light, camera, getting the set ready
 and calling the roll, and directing. Each has its steps, somebody who shows it, a verdict by the crew, dailies on the monitor, and a
 way into the film builder.
 
 Seven kinds of lesson, 113 lessons for 31 jobs, the director's road with five shooting days, a working day for each of the
-31 jobs, eleven stories, ten jobs in the film builder with a call to answer after each, premiere, reviews, credits, export and
+31 jobs, 21 stories, ten jobs in the film builder with a call to answer after each, premiere, reviews, credits, export and
 sharing. All of it in English and in Persian, with one switch on the first screen. The actors and the crew speak both
 languages, with voices that the game brings along and makes on the device (`SoundLab/Speech`, `Content/voices`).
+
+**The famous films** (`Classics.swift`, `ClassicFilms.swift`, `ClassicLessons.swift`, `ClassicScenes.swift`, `App/Screens/ClassicsScreen.swift`) are
+new in 2.0. A `Classic` is a film with its title, year, director and a sentence on why people still talk about it. A `Homage` ties one
+place in the game to one film: what the film does there, and what to look out for. Every scene, lesson, working day, decision,
+job on the set and rule has one, and a test says so. Whoever adds a scene or a lesson adds its homage, with facts read at a source
+([Films.md](Films.md)). The game never holds a picture, a line, music or a poster of a film, and no scene of it retells one of theirs:
+it takes the situation and the way it was told, with other people and other words. `Classic.ofTheDay` picks the film on the first
+screen. The ten scripts of `StoriesAfter.swift` were written from their films in this way.
+
+**Two rules** came with them. `.still` locks every camera where it holds its people for the longest (`AutoCrew.locked`), and `.apart` never
+lets two people share a picture (`CrewApart.swift`): the crew tries places round the partner until nobody walks into the frame,
+and otherwise stands where the partner stands. Some stories have a rule of their teacher (`Story.theirRule`), offered as a switch on
+the page of the film.
 
 **Eleven places.** Office, living room, alley, desert and studio were there from the beginning. Since 1.5 there are a café, an interview
 room, a hospital corridor, a classroom, an old house with a courtyard, and a roof over the city, and a film for each of them

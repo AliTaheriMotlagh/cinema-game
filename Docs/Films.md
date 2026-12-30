@@ -1,0 +1,168 @@
+# The famous films in the game
+
+151 films, 32 of them Iranian. For every one: the title, the Persian title, the year of its first showing, the director, and where in the
+game somebody learns from it. The game holds none of their pictures, sounds, lines or music.
+
+Titles, years, directors and what is told about how a film was made were read on 30 December 2026, mostly on the page of each film in the English
+Wikipedia and in the articles named there. Whoever changes a fact should read it again at a source, and never from memory.
+
+## Iranian films
+
+| Film | Year | Director | In the game |
+|---|---|---|---|
+| The Cow (گاو) | 1969 | Dariush Mehrjui | film “The Lamp Is On”; lesson “Who knows it first?” (Screenwriter) |
+| Qeysar (قیصر) | 1969 | Masoud Kimiai | lesson “A promise in one picture” (Director) |
+| Downpour (رگبار) | 1972 | Bahram Beyzai | lesson “Three, two, one” (Digital Imaging Technician) |
+| Still Life (طبیعت بی‌جان) | 1974 | Sohrab Shahid-Saless | film “The Switchboard”; lesson “Hold it” (Editor); rule for a film: A still camera |
+| Brick and Mirror (خشت و آینه) | 1966 | Ebrahim Golestan | working day of the Production Sound Mixer |
+| The House Is Black (خانه سیاه است) | 1963 | Forugh Farrokhzad | working day of the Archive Researcher |
+| The Runner (دونده) | 1984 | Amir Naderi | lesson “Lead the walk” (Camera Operator) |
+| Kamalolmolk (کمال‌الملک) | 1984 | Ali Hatami | job on the set: Set the key |
+| Bashu, the Little Stranger (باشو، غریبه‌ی کوچک) | 1986 | Bahram Beyzai | lesson “Come in on the breath” (Actor) |
+| Where Is the Friend’s House? (خانه‌ی دوست کجاست؟) | 1987 | Abbas Kiarostami | film “Somebody Else’s Key”; lesson “Small in the world” (Camera Operator); lesson “The line you love” (Screenwriter) |
+| Captain Khorshid (ناخدا خورشید) | 1987 | Nasser Taghvai | lesson “What would kill it?” (Story) |
+| The Tenants (اجاره‌نشین‌ها) | 1987 | Dariush Mehrjui | film “Whose Ceiling”; lesson “Nobody told them it is funny” (Director) |
+| Mother (مادر) | 1989 | Ali Hatami | film “The Longest Night”, scene 1 |
+| Close-Up (کلوزآپ، نمای نزدیک) | 1990 | Abbas Kiarostami | film “Three Weeks of Somebody Else”; lesson “What do we need to see?” (Director) |
+| Life, and Nothing More… (زندگی و دیگر هیچ) | 1992 | Abbas Kiarostami | lesson “What do you actually have?” (Story) |
+| Once Upon a Time, Cinema (ناصرالدین‌شاه آکتور سینما) | 1992 | Mohsen Makhmalbaf | job on the set: Direct the scene |
+| The Actor (هنرپیشه) | 1993 | Mohsen Makhmalbaf | job on the set: Play the scene |
+| Through the Olive Trees (زیر درختان زیتون) | 1994 | Abbas Kiarostami | working day of the Actor |
+| The White Balloon (بادکنک سفید) | 1995 | Jafar Panahi | working day of the 1st Assistant Director |
+| Salaam Cinema (سلام سینما) | 1995 | Mohsen Makhmalbaf | working day of the Casting Director |
+| Gabbeh (گبه) | 1996 | Mohsen Makhmalbaf | lesson “Paint the feeling” (Production Designer) |
+| Taste of Cherry (طعم گیلاس) | 1997 | Abbas Kiarostami | film “Salt Road”, scene 1; lesson “Find the room it belongs in” (Marketing & Distribution); lesson “Forty minutes of gold” (Location Manager); rule for a film: Never both in one picture |
+| Children of Heaven (بچه‌های آسمان) | 1997 | Majid Majidi | film “Pass the Sugar”; lesson “Thirty seconds in a lift” (Story) |
+| Leila (لیلا) | 1997 | Dariush Mehrjui | lesson “Smaller, and mean it” (Actor) |
+| The Wind Will Carry Us (باد ما را خواهد برد) | 1999 | Abbas Kiarostami | lesson “Outside the frame” (Director) |
+| The Color of Paradise (رنگ خدا) | 1999 | Majid Majidi | working day of the Sound Designer |
+| Under the Skin of the City (زیر پوست شهر) | 2001 | Rakhshan Bani-Etemad | lesson “First and last” (Director) |
+| Ten (ده) | 2002 | Abbas Kiarostami | lesson “Where the money shows” (Producer) |
+| Shirin (شیرین) | 2008 | Abbas Kiarostami | lesson “The next picture decides” (Editor) |
+| About Elly (درباره‌ی الی) | 2009 | Asghar Farhadi | lesson “The place joins the scene” (Location Manager) |
+| A Separation (جدایی نادر از سیمین) | 2011 | Asghar Farhadi | film “Half Each”; lesson “Because of that” (Screenwriter) |
+| The Salesman (فروشنده) | 2016 | Asghar Farhadi | lesson “What they do when it costs” (Screenwriter) |
+
+## Films of the world
+
+| Film | Year | Director | In the game |
+|---|---|---|---|
+| A Trip to the Moon (سفر به ماه) | 1902 | Georges Méliès | lesson “A smaller sky” (Key Grip) |
+| The Cheat (فریب) | 1915 | Cecil B. DeMille | lesson “Rembrandt’s triangle” (Gaffer) |
+| The Cabinet of Dr. Caligari (مطب دکتر کالیگاری) | 1920 | Robert Wiene | working day of the Production Designer |
+| Nosferatu (نوسفراتو) | 1922 | F. W. Murnau | lesson “Taking light away” (Key Grip) |
+| Nanook of the North (نانوک شمال) | 1922 | Robert J. Flaherty | lesson “Evidence, or raw material?” (Archive Researcher) |
+| Safety Last! (ایمنی آخر از همه) | 1923 | Fred C. Newmeyer and Sam Taylor | working day of the Stunt Coordinator |
+| Metropolis (متروپولیس) | 1927 | Fritz Lang | working day of the Digital Imaging Technician |
+| The Passion of Joan of Arc (مصائب ژاندارک) | 1928 | Carl Theodor Dreyer | lesson “The close-up” (Camera Operator) |
+| Steamboat Bill, Jr. (کشتی بخار بیل جونیور) | 1928 | Charles Reisner | lesson “Do the sum first” (Stunt Coordinator) |
+| The Cameraman (فیلم‌بردار) | 1928 | Edward Sedgwick | job on the set: Hold the frame |
+| M (ام) | 1931 | Fritz Lang | lesson “Heard, not seen” (Sound Designer) |
+| The Thief of Bagdad (دزد بغداد) | 1940 | Ludwig Berger, Michael Powell and Tim Whelan | lesson “Pull the green” (VFX Compositor) |
+| Citizen Kane (همشهری کین) | 1941 | Orson Welles | lesson “Everything at once” (Cinematographer); lesson “Below the eyes” (Camera Operator); lesson “Distance is dialogue” (Director); working day of the Set Decorator & Props |
+| Cat People (آدم‌های گربه‌نما) | 1942 | Jacques Tourneur | lesson “What we do not show” (Director) |
+| To Be or Not to Be (بودن یا نبودن) | 1942 | Ernst Lubitsch | film “Dead Man, With Notes” |
+| Casablanca (کازابلانکا) | 1942 | Michael Curtiz | lesson “Three lamps” (Gaffer); working day of the Screenwriter; decision in every film: Music |
+| Double Indemnity (غرامت مضاعف) | 1944 | Billy Wilder | film “The Last Reel”, scene 1 |
+| Brief Encounter (برخورد کوتاه) | 1945 | David Lean | lesson “Nobody admits it” (Director) |
+| The Ghost and Mrs. Muir (روح و خانم مویر) | 1947 | Joseph L. Mankiewicz | film “The Reading Chair”, scene 1; film “The Reading Chair”, scene 2 |
+| Bicycle Thieves (دزد دوچرخه) | 1948 | Vittorio De Sica | decision in every film: Casting |
+| Rope (طناب) | 1948 | Alfred Hitchcock | working day of the Clapper Loader; rule for a film: Three cuts a scene |
+| The Third Man (مرد سوم) | 1949 | Carol Reed | film “The Last Reel”, scene 2; lesson “A crooked floor” (Camera Operator) |
+| Late Spring (اواخر بهار) | 1949 | Yasujirō Ozu | film “The Longest Night”, scene 2 |
+| Sunset Boulevard (سانست بلوار) | 1950 | Billy Wilder | lesson “Find your light” (Actor); lesson “The night they watch it” (Editor) |
+| Rashomon (راشومون) | 1950 | Akira Kurosawa | lesson “Protect the highlights” (Digital Imaging Technician) |
+| Singin’ in the Rain (آواز در باران) | 1952 | Gene Kelly and Stanley Donen | lesson “Close, but never in shot” (Production Sound Mixer); job on the set: Hold the boom; the dubbing room |
+| Tokyo Story (داستان توکیو) | 1953 | Yasujirō Ozu | film “Inventory”; lesson “The line” (Camera Operator) |
+| On the Waterfront (در بارانداز) | 1954 | Elia Kazan | lesson “Give them a verb” (Director) |
+| Rear Window (پنجره‌ی عقبی) | 1954 | Alfred Hitchcock | film “Third Floor, Left”; lesson “Every object testifies” (Set Decorator & Props); working day of the Gaffer |
+| Pather Panchali (پاتر پانچالی) | 1955 | Satyajit Ray | working day of the Producer |
+| To Catch a Thief (دستگیری یک دزد) | 1955 | Alfred Hitchcock | film “Eleven Storeys” |
+| The Searchers (جویندگان) | 1956 | John Ford | lesson “Hold the window” (Gaffer) |
+| Aparajito (آپاراجیتو) | 1956 | Satyajit Ray | lesson “Light for nothing” (Key Grip) |
+| 12 Angry Men (دوازده مرد خشمگین) | 1957 | Sidney Lumet | lesson “Distance is the lens” (Cinematographer) |
+| Letter from Siberia (نامه‌ای از سیبری) | 1957 | Chris Marker | lesson “Same picture, other sentence” (Archive Researcher) |
+| Vertigo (سرگیجه) | 1958 | Alfred Hitchcock | lesson “The dolly zoom” (Camera Operator) |
+| Touch of Evil (نشانی از شر) | 1958 | Orson Welles | working day of the Key Grip |
+| North by Northwest (شمال از شمال غربی) | 1959 | Alfred Hitchcock | lesson “Above the eyes” (Camera Operator); lesson “The first thought is everybody’s” (Story) |
+| The 400 Blows (چهارصد ضربه) | 1959 | François Truffaut | film “Parents’ Evening”; lesson “Who is already there?” (Casting Director) |
+| Breathless (از نفس افتاده) | 1960 | Jean-Luc Godard | lesson “The thirty-degree rule” (Camera Operator) |
+| The Apartment (آپارتمان) | 1960 | Billy Wilder | lesson “Nobody says it” (Screenwriter) |
+| Psycho (روانی) | 1960 | Alfred Hitchcock | decision in every film: Release |
+| The Little Shop of Horrors (مغازه‌ی کوچک وحشت) | 1960 | Roger Corman | lesson “Ten hours, no more” (1st Assistant Director) |
+| Lawrence of Arabia (لورنس عربستان) | 1962 | David Lean | lesson “Hold the walk” (Focus Puller) |
+| La Jetée (اسکله) | 1962 | Chris Marker | lesson “A film without a camera” (Archive Researcher) |
+| The Exterminating Angel (ملک‌الموت) | 1962 | Luis Buñuel | decision in every film: Direction |
+| High and Low (بهشت و دوزخ) | 1963 | Akira Kurosawa | lesson “Two faces, one wide frame” (Cinematographer) |
+| Winter Light (نور زمستانی) | 1963 | Ingmar Bergman | lesson “Big is soft” (Gaffer) |
+| 8½ (هشت و نیم) | 1963 | Federico Fellini | working day of the Director |
+| Dr. Strangelove (دکتر استرنج‌لاو) | 1964 | Stanley Kubrick | lesson “Against the picture” (Composer) |
+| Blow-Up (آگراندیسمان) | 1966 | Michelangelo Antonioni | lesson “One frame, one story” (Camera Operator) |
+| The Good, the Bad and the Ugly (خوب، بد، زشت) | 1966 | Sergio Leone | lesson “Wide, close, closer” (Editor) |
+| The Graduate (فارغ‌التحصیل) | 1967 | Mike Nichols | lesson “Rack with the line” (Focus Puller) |
+| Playtime (پلی‌تایم) | 1967 | Jacques Tati | lesson “Walk for him” (Foley Artist) |
+| 2001: A Space Odyssey (۲۰۰۱: ادیسه‌ی فضایی) | 1968 | Stanley Kubrick | lesson “Leave it out” (Editor); working day of the Composer |
+| Once Upon a Time in the West (روزی روزگاری در غرب) | 1968 | Sergio Leone | lesson “Against the face” (Casting Director) |
+| The Godfather (پدرخوانده) | 1972 | Francis Ford Coppola | film “The Linen Room”; lesson “How much to hide” (Cinematographer); decision in every film: Colour |
+| Day for Night (شب آمریکایی) | 1973 | François Truffaut | lesson “Roll call” (Clapper Loader); working day of the Script Supervisor; job on the set: Mark the take |
+| Scenes from a Marriage (صحنه‌هایی از یک ازدواج) | 1973 | Ingmar Bergman | lesson “First day: the turn” (Director) |
+| The Conversation (مکالمه) | 1974 | Francis Ford Coppola | lesson “Cut on the thought” (Editor) |
+| A Woman Under the Influence (زنی تحت تأثیر) | 1974 | John Cassavetes | working day of the Focus Puller |
+| Nashville (نشویل) | 1975 | Robert Altman | lesson “Leave room for the shout” (Production Sound Mixer) |
+| Jaws (آرواره‌ها) | 1975 | Steven Spielberg | lesson “Say what they will not” (Composer); lesson “The lamp has died” (Director); working day of the Marketing & Distribution |
+| Mirror (آینه) | 1975 | Andrei Tarkovsky | lesson “On the word” (Special Effects Supervisor) |
+| Barry Lyndon (بری لیندون) | 1975 | Stanley Kubrick | lesson “Eyes, not noses” (Focus Puller); decision in every film: Lighting |
+| Monty Python and the Holy Grail (مونتی پایتن و جام مقدس) | 1975 | Terry Gilliam and Terry Jones | lesson “You cannot have it all” (Producer) |
+| Taxi Driver (راننده تاکسی) | 1976 | Martin Scorsese | lesson “Why does it move?” (Camera Operator) |
+| Eraserhead (کله‌پاک‌کن) | 1977 | David Lynch | decision in every film: Sound |
+| Days of Heaven (روزهای بهشت) | 1978 | Terrence Malick | working day of the Cinematographer |
+| Apocalypse Now (اینک آخرالزمان) | 1979 | Francis Ford Coppola | working day of the Editor |
+| Stalker (استاکر) | 1979 | Andrei Tarkovsky | lesson “The invisible push” (Key Grip); decision in every film: Camera |
+| The Shining (درخشش) | 1980 | Stanley Kubrick | lesson “Spot the lie” (Script Supervisor) |
+| Raging Bull (گاو خشمگین) | 1980 | Martin Scorsese | working day of the Foley Artist |
+| The Elephant Man (مرد فیل‌نما) | 1980 | David Lynch | working day of the Hair & Make-up |
+| Blow Out (انفجار) | 1981 | Brian De Palma | lesson “One clean clap” (Clapper Loader) |
+| Blade Runner (بلید رانر) | 1982 | Ridley Scott | lesson “Black is a colour” (Gaffer); decision in every film: Editing |
+| E.T. the Extra-Terrestrial (ای‌تی) | 1982 | Steven Spielberg | lesson “Say what, not how” (Director) |
+| Fitzcarraldo (فیتزکارالدو) | 1982 | Werner Herzog | lesson “What is wrong with it?” (Location Manager) |
+| The Sacrifice (ایثار) | 1986 | Andrei Tarkovsky | working day of the Special Effects Supervisor |
+| Wings of Desire (بال‌های اشتیاق) | 1987 | Wim Wenders | lesson “In whose memory?” (Colorist) |
+| Cinema Paradiso (سینما پارادیزو) | 1988 | Giuseppe Tornatore | lesson “It is not yours any more” (Marketing & Distribution) |
+| Die Hard (جان‌سخت) | 1988 | John McTiernan | working day of the Costume Designer |
+| Do the Right Thing (کار درست را انجام بده) | 1989 | Spike Lee | lesson “Kill the shine” (Hair & Make-up); working day of the Location Manager |
+| The Silence of the Lambs (سکوت بره‌ها) | 1991 | Jonathan Demme | lesson “Whose eyes are these?” (Director) |
+| The Player (بازیگر) | 1992 | Robert Altman | working day of the Story |
+| Jurassic Park (پارک ژوراسیک) | 1993 | Steven Spielberg | working day of the VFX Compositor |
+| Schindler’s List (فهرست شیندلر) | 1993 | Steven Spielberg | lesson “Dressed against the room” (Costume Designer) |
+| Pulp Fiction (داستان عامه‌پسند) | 1994 | Quentin Tarantino | lesson “Tell it out of order” (Screenwriter) |
+| Forrest Gump (فارست گامپ) | 1994 | Robert Zemeckis | lesson “Belong to the plate” (VFX Compositor) |
+| Chungking Express (چانگ‌کینگ اکسپرس) | 1994 | Wong Kar-wai | film “Table Nine”, scene 1; film “Table Nine”, scene 2 |
+| Heat (مخمصه) | 1995 | Michael Mann | lesson “Over the shoulder” (Camera Operator) |
+| Living in Oblivion (زندگی در فراموشی) | 1995 | Tom DiCillo | job on the set: Get the set ready |
+| Fargo (فارگو) | 1996 | Joel and Ethan Coen | lesson “Middle grey” (Cinematographer) |
+| Saving Private Ryan (نجات سرباز رایان) | 1998 | Steven Spielberg | lesson “Lamps that pulse” (Cinematographer) |
+| The Celebration (جشن) | 1998 | Thomas Vinterberg | lesson “A rule makes room” (Screenwriter) |
+| All About My Mother (همه‌چیز درباره‌ی مادرم) | 1999 | Pedro Almodóvar | film “Visiting Hours” |
+| The Blair Witch Project (پروژه‌ی جادوگر بلر) | 1999 | Daniel Myrick and Eduardo Sánchez | lesson “Ask, do not answer” (Marketing & Distribution) |
+| Eyes Wide Shut (چشمان کاملاً بسته) | 1999 | Stanley Kubrick | lesson “Blame the lamp” (Gaffer) |
+| Traffic (قاچاق) | 2000 | Steven Soderbergh | lesson “What white means” (Cinematographer) |
+| In the Mood for Love (در حال و هوای عشق) | 2000 | Wong Kar-wai | film “Say It to Me First”; lesson “Story days” (Costume Designer) |
+| O Brother, Where Art Thou? (ای برادر، کجایی؟) | 2000 | Joel and Ethan Coen | working day of the Colorist |
+| Amélie (آملی) | 2001 | Jean-Pierre Jeunet | lesson “One mood” (Colorist) |
+| Russian Ark (کشتی روسی) | 2002 | Alexander Sokurov | lesson “Who comes when” (1st Assistant Director) |
+| Road to Perdition (جاده‌ای به سوی تباهی) | 2002 | Sam Mendes | lesson “Rain needs a back light” (Special Effects Supervisor) |
+| Collateral (وثیقه) | 2004 | Michael Mann | lesson “The price of darkness” (Cinematographer) |
+| Children of Men (فرزندان بشر) | 2006 | Alfonso Cuarón | working day of the Camera Operator |
+| No Country for Old Men (جایی برای پیرمردها نیست) | 2007 | Joel and Ethan Coen | rule for a film: No music |
+| The Dark Knight (شوالیه‌ی تاریکی) | 2008 | Christopher Nolan | film “Ten Past Ten”, scene 1; film “Ten Past Ten”, scene 2 |
+| The Social Network (شبکه‌ی اجتماعی) | 2010 | David Fincher | lesson “The voice is king” (Sound Designer) |
+| Once Upon a Time in Anatolia (روزی روزگاری در آناتولی) | 2011 | Nuri Bilge Ceylan | film “Salt Road”, scene 2 |
+| Ida (آیدا) | 2013 | Paweł Pawlikowski | lesson “Room to look” (Camera Operator) |
+| Boyhood (پسرانگی) | 2014 | Richard Linklater | lesson “Neutral first” (Colorist) |
+| The Grand Budapest Hotel (هتل بزرگ بوداپست) | 2014 | Wes Anderson | lesson “Dead centre” (Camera Operator) |
+| Son of Saul (پسر شائول) | 2015 | László Nemes | lesson “Choose who matters” (Cinematographer); rule for a film: One lens |
+| Mad Max: Fury Road (مکس دیوانه: جاده‌ی خشم) | 2015 | George Miller | lesson “Sunglasses for the lens” (Cinematographer) |
+| The Revenant (از گور برگشته) | 2015 | Alejandro G. Iñárritu | lesson “The sun does not wait” (Director) |
+| One Cut of the Dead (یک برش از مردگان) | 2017 | Shin’ichirō Ueda | job on the set: Fetch and carry |
+| First Man (نخستین انسان) | 2018 | Damien Chazelle | lesson “Twice as far, a quarter as bright” (Gaffer) |
+| Parasite (انگل) | 2019 | Bong Joon Ho | lesson “Break the scene into shots” (Director); decision in every film: Design |
