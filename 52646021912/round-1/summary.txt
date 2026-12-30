@@ -25,3 +25,8 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileEditingAndFilmin
 	 Executed 1 test, with 0 failures (0 unexpected) in 99.610 (99.631) seconds
 PASS try-testAwayWhileEditingAndFilming (229 s)
 try-testAwayWhileRecording on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileRecording]' passed (46.028 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 46.028 (46.033) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 46.028 (46.037) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 46.028 (46.040) seconds
+PASS try-testAwayWhileRecording (181 s)
