@@ -28,3 +28,4 @@ frames: 22 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-fa-tv (819 s)
 SKIP tour-fa-small
+SKIP tour-cut-pro
