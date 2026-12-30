@@ -43,7 +43,7 @@ struct ClassicsScreen: View {
                     filters
                     let films = found
                     if game.look == ClassicsLook() {
-                        Button { open(.ofTheDay()) } label: { Tonight(film: .ofTheDay()) }.buttonStyle(Press()).accessibilityIdentifier("tonight")
+                        Button { open(.ofTheDay()) } label: { Tonight(film: .ofTheDay()) }.buttonStyle(Press()).accessibilityIdentifier("tonight").comesFirst(game.marks[game.path] == nil)
                         row("Iranian films", Classic.iranian)
                         row("Films of the world", Classic.world)
                     } else if films.isEmpty {
@@ -91,7 +91,7 @@ struct ClassicsScreen: View {
     private func grid(_ films: [Classic]) -> some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: px(room.isShallow ? 170 : 200)), spacing: px(12), alignment: .top)], spacing: px(12)) {
             ForEach(films) { film in
-                Button { open(film) } label: { ClassicCard(film: film, isSeen: game.progress.hasSeen(film)) }.buttonStyle(Press()).accessibilityIdentifier("classic.\(film.id)")
+                Button { open(film) } label: { ClassicCard(film: film, isSeen: game.progress.hasSeen(film)) }.buttonStyle(Press()).accessibilityIdentifier("classic.\(film.id)").comesFirst(game.marks[game.path] == .classic(film.id))
             }
         }
         .remoteRegion()

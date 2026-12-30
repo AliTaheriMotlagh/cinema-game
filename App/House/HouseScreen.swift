@@ -68,7 +68,7 @@ struct HouseScreen: View {
                 }
                 .padding(.horizontal, px(15)).frame(minHeight: px(54)).background(Theme.key, in: .rect(cornerRadius: px(7))).overlay(RoundedRectangle(cornerRadius: px(7)).stroke(Theme.line)).contentShape(.rect)
             }
-            .buttonStyle(Press()).accessibilityIdentifier("today").padding(.top, px(4))
+            .buttonStyle(Press()).accessibilityIdentifier("today").comesFirst(game.marks[game.path] == nil).padding(.top, px(4))
         }
         .shadow(color: .black.opacity(0.8), radius: 6).frame(maxWidth: px(isWide ? 380 : 520), minHeight: room.height * (isWide ? 0.72 : 0.62), alignment: .leading).padding(.horizontal, px(26))
     }

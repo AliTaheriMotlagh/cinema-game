@@ -40,7 +40,7 @@ struct CareerScreen: View {
                     Spacer()
                     VStack {
                         Spacer()
-                        ActionButton(title: say("Next: \(next.title)"), symbol: "play.fill") { game.path.append(.lesson(next.id)) }.accessibilityIdentifier("next")
+                        ActionButton(title: say("Next: \(next.title)"), symbol: "play.fill") { game.path.append(.lesson(next.id)) }.accessibilityIdentifier("next").comesFirst(game.marks[game.path] == nil)
                     }
                     .remoteRegion(fills: false)
                 }

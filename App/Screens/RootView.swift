@@ -232,7 +232,26 @@ struct LastChoice: ViewModifier {
     #endif
 }
 
+/// Where a remote begins. What matters most may lie in the middle of a screen, and the highlight would start at an edge.
+private struct FirstChoice: ViewModifier {
+    var isOn: Bool
+    #if os(tvOS)
+    @FocusState private var isLit: Bool
+
+    func body(content: Content) -> some View {
+        content.focused($isLit).task {
+            // The screen before this one is still fading, and holds on to the highlight for a moment.
+            for _ in 0 ..< 8 where isOn && !isLit { try? await Task.sleep(for: .milliseconds(80)); isLit = true }
+        }
+    }
+    #else
+    func body(content: Content) -> some View { content }
+    #endif
+}
+
 extension View {
     /// Keeps a remote from starting on something the player seldom wants first.
     func comesLast() -> some View { modifier(LastChoice()) }
+    /// Lets a remote start here.
+    func comesFirst(_ isOn: Bool = true) -> some View { modifier(FirstChoice(isOn: isOn)) }
 }

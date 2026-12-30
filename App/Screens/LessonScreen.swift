@@ -114,7 +114,7 @@ struct LessonScreen: View {
     private var isLow: Bool { room.isShallow && Device.canPoint }
 
     private var start: some View {
-        ActionButton(title: "Walk on set", symbol: "play.fill") { isBriefed = true; Haptics.click() }.accessibilityIdentifier("start")
+        ActionButton(title: "Walk on set", symbol: "play.fill") { isBriefed = true; Haptics.click() }.accessibilityIdentifier("start").comesFirst()
     }
 
     /// What to learn next: the job the player came from decides, and after its last lesson the whole crew list does.
@@ -159,10 +159,10 @@ struct LessonScreen: View {
     private func ways(_ isPassed: Bool) -> some View {
         HStack(spacing: px(12)) {
             if isPassed, let next {
-                ActionButton(title: say("Next: \(next.title)"), symbol: "play.fill") { game.path[game.path.count - 1] = .lesson(next.id) }.accessibilityIdentifier("nextLesson")
+                ActionButton(title: say("Next: \(next.title)"), symbol: "play.fill") { game.path[game.path.count - 1] = .lesson(next.id) }.accessibilityIdentifier("nextLesson").comesFirst()
                 QuietButton(title: "Go again", symbol: "arrow.counterclockwise", action: again)
             } else {
-                ActionButton(title: "Go again", symbol: "arrow.counterclockwise", action: again).accessibilityIdentifier("again")
+                ActionButton(title: "Go again", symbol: "arrow.counterclockwise", action: again).accessibilityIdentifier("again").comesFirst()
             }
             QuietButton(title: "Leave set") { game.path.removeLast() }.accessibilityIdentifier("leave")
         }

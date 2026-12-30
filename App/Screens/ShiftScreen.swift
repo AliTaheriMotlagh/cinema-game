@@ -87,7 +87,7 @@ struct ShiftScreen: View {
                             Button { start() } label: {
                                 Text(say("Start the day")).font(.label(18)).foregroundStyle(.white).padding(.horizontal, px(24)).frame(height: px(48)).background(Theme.ink, in: .rect(cornerRadius: 4))
                             }
-                            .buttonStyle(Press()).padding(.top, 4).accessibilityIdentifier("startShift")
+                            .buttonStyle(Press()).padding(.top, 4).accessibilityIdentifier("startShift").comesFirst()
                         }
                     }
                 }
@@ -142,7 +142,7 @@ struct ShiftScreen: View {
                     Stars(count: Scoring.stars(score), size: 22)
                 }
                 HStack(spacing: px(10)) {
-                    ActionButton(title: "Leave set", symbol: "door.left.hand.open") { game.path.removeLast() }.accessibilityIdentifier("leave")
+                    ActionButton(title: "Leave set", symbol: "door.left.hand.open") { game.path.removeLast() }.accessibilityIdentifier("leave").comesFirst()
                     QuietButton(title: "Another day", symbol: "arrow.counterclockwise", action: again).accessibilityIdentifier("again")
                 }
             }

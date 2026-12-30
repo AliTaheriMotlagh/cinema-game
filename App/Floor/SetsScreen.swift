@@ -20,7 +20,7 @@ struct SetsScreen: View {
                     .padding(.leading, px(54))
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: px(room.isNarrow ? 300 : 330)), spacing: px(16), alignment: .top)], spacing: px(16)) {
                         ForEach(Array(ScriptScene.onSet.enumerated()), id: \.element.id) { i, scene in
-                            Button { game.path.append(.floor(scene.id)); Haptics.click() } label: { SceneStrip(scene: scene, number: i + 1) }.buttonStyle(Press()).accessibilityIdentifier("set.\(scene.id)")
+                            Button { game.path.append(.floor(scene.id)); Haptics.click() } label: { SceneStrip(scene: scene, number: i + 1) }.buttonStyle(Press()).accessibilityIdentifier("set.\(scene.id)").comesFirst(game.marks[game.path].map { $0 == .floor(scene.id) } ?? (i == 0))
                         }
                     }
                 }
