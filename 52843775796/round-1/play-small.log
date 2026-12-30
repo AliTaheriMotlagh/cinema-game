@@ -3075,3 +3075,422 @@ objc[70079]: Class UIAccessibilityLoaderWebShared is implemented in both /privat
     t =    89.32s         Checking existence of `"back" Any`
     t =    89.39s Find the "back" Any
     t =    89.42s Waiting 10.0s for "print" Any to exist
+    t =    90.46s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    90.46s         Checking existence of `"print" Any`
+    t =    90.60s Find the "print" Any
+    t =    90.71s Waiting 10.0s for "reading.Voices" Any to exist
+    t =    91.75s     Checking `Expect predicate `existsNoRetry == 1` for object "reading.Voices" Any`
+    t =    91.75s         Checking existence of `"reading.Voices" Any`
+    t =    91.83s Find the "reading.Voices" Any
+    t =    91.95s Waiting 10.0s for "channel.voice" Any to exist
+    t =    92.98s     Checking `Expect predicate `existsNoRetry == 1` for object "channel.voice" Any`
+    t =    92.98s         Checking existence of `"channel.voice" Any`
+    t =    93.06s Find the "channel.voice" Any
+    t =    93.26s Added attachment named 'sd.mix lying'
+    t =    93.26s Setting device orientation to Landscape Left
+    t =    93.27s     Device orientation changed to Landscape Left
+    t =    93.35s     Interface orientation changed to Landscape Right
+    t =    93.36s     Wait for com.rollcredits.game to idle
+    t =    95.39s Find the Window (First Match)
+    t =    95.41s Waiting 10.0s for "back" Any to exist
+    t =    96.45s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    96.45s         Checking existence of `"back" Any`
+    t =    96.51s Find the "back" Any
+    t =    96.55s Waiting 10.0s for "print" Any to exist
+    t =    97.58s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    97.58s         Checking existence of `"print" Any`
+    t =    97.63s Find the "print" Any
+    t =    97.66s Waiting 10.0s for "reading.Voices" Any to exist
+    t =    98.71s     Checking `Expect predicate `existsNoRetry == 1` for object "reading.Voices" Any`
+    t =    98.71s         Checking existence of `"reading.Voices" Any`
+    t =    98.78s Find the "reading.Voices" Any
+    t =    98.88s Waiting 10.0s for "channel.voice" Any to exist
+    t =    99.95s     Checking `Expect predicate `existsNoRetry == 1` for object "channel.voice" Any`
+    t =    99.95s         Checking existence of `"channel.voice" Any`
+    t =   100.00s Find the "channel.voice" Any
+    t =   100.24s Added attachment named 'sd.mix lying'
+    t =   100.24s Open com.rollcredits.game
+    t =   100.24s     Launch com.rollcredits.game
+    t =   100.25s         Terminate com.rollcredits.game:73318
+2026-12-30 22:32:52.508 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:32:52.526 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:32:52.550 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =   100.75s             Interface orientation changed to Portrait
+2026-12-30 22:32:53.515 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-30 22:32:53.515 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-30 22:32:53.612 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =   101.58s         Interface orientation changed to Landscape Right
+    t =   101.97s         Setting up automation session
+    t =   108.75s         Wait for com.rollcredits.game to idle
+    t =   112.63s Waiting 30.0s for "back" Any to exist
+    t =   113.66s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =   113.67s         Checking existence of `"back" Any`
+    t =   113.77s Setting device orientation to Landscape Right
+    t =   113.78s     Device orientation changed to Landscape Right
+    t =   113.85s     Interface orientation changed to Landscape Left
+    t =   113.85s     Wait for com.rollcredits.game to idle
+    t =   115.87s Find the Window (First Match)
+    t =   115.88s Waiting 10.0s for "back" Any to exist
+    t =   116.91s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =   116.91s         Checking existence of `"back" Any`
+    t =   116.93s Find the "back" Any
+    t =   116.96s Waiting 10.0s for "check" Any to exist
+    t =   118.04s     Checking `Expect predicate `existsNoRetry == 1` for object "check" Any`
+    t =   118.04s         Checking existence of `"check" Any`
+    t =   118.07s Find the "check" Any
+    t =   118.11s Waiting 10.0s for "slot.d1" Any to exist
+    t =   119.18s     Checking `Expect predicate `existsNoRetry == 1` for object "slot.d1" Any`
+    t =   119.18s         Checking existence of `"slot.d1" Any`
+    t =   119.22s Find the "slot.d1" Any
+    t =   119.39s Added attachment named 'ad.day lying'
+    t =   119.39s Setting device orientation to Landscape Left
+    t =   119.39s     Device orientation changed to Landscape Left
+    t =   119.44s     Interface orientation changed to Landscape Right
+    t =   119.44s     Wait for com.rollcredits.game to idle
+    t =   121.46s Find the Window (First Match)
+    t =   121.49s Waiting 10.0s for "back" Any to exist
+    t =   122.51s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =   122.51s         Checking existence of `"back" Any`
+    t =   122.55s Find the "back" Any
+    t =   122.58s Waiting 10.0s for "check" Any to exist
+    t =   123.60s     Checking `Expect predicate `existsNoRetry == 1` for object "check" Any`
+    t =   123.60s         Checking existence of `"check" Any`
+    t =   123.63s Find the "check" Any
+    t =   123.68s Waiting 10.0s for "slot.d1" Any to exist
+    t =   124.71s     Checking `Expect predicate `existsNoRetry == 1` for object "slot.d1" Any`
+    t =   124.71s         Checking existence of `"slot.d1" Any`
+    t =   124.78s Find the "slot.d1" Any
+    t =   124.97s Added attachment named 'ad.day lying'
+    t =   124.97s Open com.rollcredits.game
+    t =   124.97s     Launch com.rollcredits.game
+    t =   124.97s         Terminate com.rollcredits.game:74980
+2026-12-30 22:33:17.230 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:33:17.377 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:33:17.389 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =   125.16s             Interface orientation changed to Portrait
+2026-12-30 22:33:18.176 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-30 22:33:18.176 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-30 22:33:18.221 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =   126.20s         Interface orientation changed to Landscape Right
+    t =   126.48s         Setting up automation session
+    t =   130.68s         Wait for com.rollcredits.game to idle
+    t =   134.91s Waiting 30.0s for "back" Any to exist
+    t =   135.91s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =   135.92s         Checking existence of `"back" Any`
+    t =   136.46s Setting device orientation to Landscape Right
+    t =   136.50s     Device orientation changed to Landscape Right
+    t =   136.57s     Interface orientation changed to Landscape Left
+    t =   136.57s     Wait for com.rollcredits.game to idle
+    t =   138.95s Find the Window (First Match)
+    t =   139.00s Waiting 10.0s for "back" Any to exist
+    t =   140.08s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =   140.08s         Checking existence of `"back" Any`
+    t =   140.47s Find the "back" Any
+    t =   140.54s Waiting 10.0s for "cue" Any to exist
+    t =   141.58s     Checking `Expect predicate `existsNoRetry == 1` for object "cue" Any`
+    t =   141.58s         Checking existence of `"cue" Any`
+    t =   141.72s Find the "cue" Any
+    t =   142.23s Added attachment named 'ac.clap lying'
+    t =   142.23s Setting device orientation to Landscape Left
+    t =   142.28s     Device orientation changed to Landscape Left
+    t =   142.44s     Interface orientation changed to Landscape Right
+    t =   142.44s     Wait for com.rollcredits.game to idle
+    t =   144.48s Find the Window (First Match)
+    t =   144.52s Waiting 10.0s for "back" Any to exist
+    t =   145.58s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =   145.58s         Checking existence of `"back" Any`
+    t =   145.70s Find the "back" Any
+    t =   145.81s Waiting 10.0s for "cue" Any to exist
+    t =   146.85s     Checking `Expect predicate `existsNoRetry == 1` for object "cue" Any`
+    t =   146.85s         Checking existence of `"cue" Any`
+    t =   147.18s Find the "cue" Any
+    t =   147.68s Added attachment named 'ac.clap lying'
+    t =   147.68s Setting device orientation to Landscape Left
+    t =   147.69s     Wait for com.rollcredits.game to idle
+    t =   147.73s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryStationFitsBothWays]' passed (149.367 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFamousFilms]' started.
+    t =     0.00s Start Test at 2026-12-30 22:33:41.579
+    t =     0.07s Set Up
+    t =     0.07s Open com.rollcredits.game
+    t =     0.08s     Launch com.rollcredits.game
+    t =     0.08s         Terminate com.rollcredits.game:76332
+    t =     0.69s             Interface orientation changed to Portrait
+2026-12-30 22:33:42.394 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:33:42.395 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:33:42.396 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:33:42.709 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-30 22:33:42.709 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-30 22:33:42.768 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.29s         Interface orientation changed to Landscape Right
+    t =     1.56s         Setting up automation session
+    t =     6.30s         Wait for com.rollcredits.game to idle
+<unknown>:0: warning: -[RollCreditsUITests.RollCreditsUITests testFamousFilms] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =     9.74s Waiting 30.0s for "name" Any to exist
+    t =    10.81s     Checking `Expect predicate `existsNoRetry == 1` for object "name" Any`
+    t =    10.81s         Checking existence of `"name" Any`
+    t =    10.98s Tap "name" Any
+    t =    10.98s     Wait for com.rollcredits.game to idle
+    t =    11.02s     Find the "name" Any
+    t =    11.07s     Check for interrupting elements affecting "name" TextField
+    t =    11.15s     Synthesize event
+    t =    11.51s     Wait for com.rollcredits.game to idle
+    t =    13.03s Type 'Mara Lind
+' into "name" TextField
+    t =    13.03s     Wait for com.rollcredits.game to idle
+    t =    13.42s     Find the "name" TextField
+    t =    13.62s     Check for interrupting elements affecting "name" TextField
+    t =    13.81s     Synthesize event
+    t =    14.23s     Wait for com.rollcredits.game to idle
+    t =    14.73s Waiting 20.0s for "start" Any to exist
+    t =    15.77s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    15.77s         Checking existence of `"start" Any`
+    t =    15.88s Get all elements bound by index for: Elements matching predicate '"back" IN identifiers'
+    t =    15.99s Find the "back" Any
+    t =    16.15s Find the "back" Button
+    t =    16.33s Tap "back" Button
+    t =    16.33s     Wait for com.rollcredits.game to idle
+    t =    16.34s     Find the "back" Button
+    t =    16.49s     Check for interrupting elements affecting "back" Button
+    t =    16.80s     Synthesize event
+    t =    17.12s     Wait for com.rollcredits.game to idle
+    t =    17.12s Waiting 10.0s for "start" Any to not exist
+    t =    18.16s     Checking `Expect predicate `existsNoRetry == 0` for object "start" Any`
+    t =    18.16s         Checking existence of `"start" Any`
+    t =    18.33s Get all elements bound by index for: Elements matching predicate '"back" IN identifiers'
+    t =    18.37s Find the "back" Any
+    t =    18.45s Find the "back" Button
+    t =    18.58s Tap "back" Button
+    t =    18.58s     Wait for com.rollcredits.game to idle
+    t =    18.60s     Find the "back" Button
+    t =    18.70s     Check for interrupting elements affecting "back" Button
+    t =    18.77s     Synthesize event
+    t =    19.07s     Wait for com.rollcredits.game to idle
+    t =    19.33s Waiting 20.0s for "films" Any to exist
+    t =    20.36s     Checking `Expect predicate `existsNoRetry == 1` for object "films" Any`
+    t =    20.36s         Checking existence of `"films" Any`
+    t =    20.49s Find the Target Application 'com.rollcredits.game'
+    t =    20.52s Find the "films" Any
+    t =    20.68s Waiting 20.0s for "continue" Any to exist
+    t =    21.70s     Checking `Expect predicate `existsNoRetry == 1` for object "continue" Any`
+    t =    21.70s         Checking existence of `"continue" Any`
+    t =    21.85s Find the Target Application 'com.rollcredits.game'
+    t =    21.89s Find the "continue" Any
+    t =    22.05s Waiting 20.0s for "onSet" Any to exist
+    t =    23.08s     Checking `Expect predicate `existsNoRetry == 1` for object "onSet" Any`
+    t =    23.08s         Checking existence of `"onSet" Any`
+    t =    23.16s Find the Target Application 'com.rollcredits.game'
+    t =    23.20s Find the "onSet" Any
+    t =    23.30s Waiting 20.0s for "classics" Any to exist
+    t =    24.34s     Checking `Expect predicate `existsNoRetry == 1` for object "classics" Any`
+    t =    24.34s         Checking existence of `"classics" Any`
+    t =    24.43s Find the Target Application 'com.rollcredits.game'
+    t =    24.46s Find the "classics" Any
+    t =    24.54s Waiting 20.0s for "career" Any to exist
+    t =    25.59s     Checking `Expect predicate `existsNoRetry == 1` for object "career" Any`
+    t =    25.59s         Checking existence of `"career" Any`
+    t =    25.65s Find the Target Application 'com.rollcredits.game'
+    t =    25.68s Find the "career" Any
+    t =    25.74s Waiting 20.0s for "shift" Any to exist
+    t =    26.80s     Checking `Expect predicate `existsNoRetry == 1` for object "shift" Any`
+    t =    26.80s         Checking existence of `"shift" Any`
+    t =    26.85s Find the Target Application 'com.rollcredits.game'
+    t =    26.89s Find the "shift" Any
+    t =    26.94s Waiting 20.0s for "voices" Any to exist
+    t =    27.98s     Checking `Expect predicate `existsNoRetry == 1` for object "voices" Any`
+    t =    27.98s         Checking existence of `"voices" Any`
+    t =    28.03s Find the Target Application 'com.rollcredits.game'
+    t =    28.06s Find the "voices" Any
+    t =    28.12s Waiting 20.0s for "house" Any to exist
+    t =    29.18s     Checking `Expect predicate `existsNoRetry == 1` for object "house" Any`
+    t =    29.18s         Checking existence of `"house" Any`
+    t =    29.23s Find the Target Application 'com.rollcredits.game'
+    t =    29.26s Find the "house" Any
+    t =    29.33s Waiting 20.0s for "notices" Any to exist
+    t =    30.36s     Checking `Expect predicate `existsNoRetry == 1` for object "notices" Any`
+    t =    30.36s         Checking existence of `"notices" Any`
+    t =    30.41s Find the Target Application 'com.rollcredits.game'
+    t =    30.46s Find the "notices" Any
+    t =    30.75s Added attachment named 'The title with every place'
+    t =    30.76s Waiting 20.0s for "classics" Any to exist
+    t =    31.81s     Checking `Expect predicate `existsNoRetry == 1` for object "classics" Any`
+    t =    31.81s         Checking existence of `"classics" Any`
+    t =    31.91s Tap "classics" Any
+    t =    31.91s     Wait for com.rollcredits.game to idle
+    t =    31.92s     Find the "classics" Any
+    t =    32.03s     Check for interrupting elements affecting "classics" Button
+    t =    32.15s     Synthesize event
+    t =    32.52s     Wait for com.rollcredits.game to idle
+    t =    32.53s Waiting 20.0s for "tonight" Any to exist
+    t =    33.58s     Checking `Expect predicate `existsNoRetry == 1` for object "tonight" Any`
+    t =    33.58s         Checking existence of `"tonight" Any`
+    t =    33.85s Added attachment named 'The shelf'
+    t =    33.86s Waiting 20.0s for "choice.Iranian" Any to exist
+    t =    34.90s     Checking `Expect predicate `existsNoRetry == 1` for object "choice.Iranian" Any`
+    t =    34.90s         Checking existence of `"choice.Iranian" Any`
+    t =    35.19s Tap "choice.Iranian" Any
+    t =    35.19s     Wait for com.rollcredits.game to idle
+    t =    35.19s     Find the "choice.Iranian" Any
+    t =    35.35s     Check for interrupting elements affecting "choice.Iranian" Button
+    t =    35.53s     Synthesize event
+    t =    35.88s     Wait for com.rollcredits.game to idle
+    t =    35.89s Find the Target Application 'com.rollcredits.game'
+    t =    36.04s Checking existence of `"classic.stilllife" Any`
+    t =    36.23s Find the "classic.stilllife" Any
+    t =    36.41s Press Target Application 'com.rollcredits.game'[0.79, 0.75] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.79, 0.25] with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =    36.41s     Wait for com.rollcredits.game to idle
+    t =    36.42s     Find the Target Application 'com.rollcredits.game'
+    t =    36.51s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    36.63s     Synthesize event
+    t =    36.63s         Find the Target Application 'com.rollcredits.game'
+    t =    36.70s         Find the Target Application 'com.rollcredits.game'
+    t =    36.80s         Find the Target Application 'com.rollcredits.game'
+    t =    36.87s         Find the Target Application 'com.rollcredits.game'
+    t =    36.96s         Find the Target Application 'com.rollcredits.game'
+    t =    38.03s     Wait for com.rollcredits.game to idle
+    t =    39.63s Checking existence of `"classic.stilllife" Button`
+    t =    39.87s Find the "classic.stilllife" Button
+    t =    40.00s Find the "classic.stilllife" Button
+    t =    40.21s Waiting 20.0s for "classic.stilllife" Button to exist
+    t =    41.24s     Checking `Expect predicate `existsNoRetry == 1` for object "classic.stilllife" Button`
+    t =    41.24s         Checking existence of `"classic.stilllife" Button`
+    t =    41.35s Find the "classic.stilllife" Button
+    t =    41.72s Find the "classic.stilllife" Button
+    t =    41.85s Find the "classic.stilllife" Button
+    t =    41.97s Tap "classic.stilllife" Any
+    t =    41.97s     Wait for com.rollcredits.game to idle
+    t =    41.98s     Find the "classic.stilllife" Any
+    t =    42.11s     Check for interrupting elements affecting "classic.stilllife" Button
+    t =    42.29s     Synthesize event
+    t =    42.60s     Wait for com.rollcredits.game to idle
+    t =    42.61s Waiting 20.0s for "classicTitle" Any to exist
+    t =    43.66s     Checking `Expect predicate `existsNoRetry == 1` for object "classicTitle" Any`
+    t =    43.66s         Checking existence of `"classicTitle" Any`
+    t =    43.93s Added attachment named 'One film'
+    t =    43.93s Get all elements bound by index for: Elements matching predicate '"back" IN identifiers'
+    t =    44.02s Find the "back" Any
+    t =    44.09s Find the "back" Button
+    t =    44.16s Tap "back" Button
+    t =    44.16s     Wait for com.rollcredits.game to idle
+    t =    44.17s     Find the "back" Button
+    t =    44.25s     Check for interrupting elements affecting "back" Button
+    t =    44.31s     Synthesize event
+    t =    44.61s     Wait for com.rollcredits.game to idle
+    t =    44.62s Waiting 20.0s for "classic.stilllife" Any to exist
+    t =    45.69s     Checking `Expect predicate `existsNoRetry == 1` for object "classic.stilllife" Any`
+    t =    45.69s         Checking existence of `"classic.stilllife" Any`
+    t =    45.83s Find the Target Application 'com.rollcredits.game'
+    t =    45.95s Find the "classic.stilllife" Any
+    t =    46.07s Checking existence of `"tonight" Any`
+    t =    46.71s Find the Target Application 'com.rollcredits.game'
+    t =    46.81s Checking existence of `"classic.stilllife" Any`
+    t =    46.94s Find the "classic.stilllife" Any
+    t =    47.08s Find the "classic.stilllife" Button
+    t =    47.24s Waiting 20.0s for "classic.stilllife" Button to exist
+    t =    48.28s     Checking `Expect predicate `existsNoRetry == 1` for object "classic.stilllife" Button`
+    t =    48.29s         Checking existence of `"classic.stilllife" Button`
+    t =    48.43s Find the "classic.stilllife" Button
+    t =    48.88s Find the "classic.stilllife" Button
+    t =    48.98s Find the "classic.stilllife" Button
+    t =    49.11s Tap "classic.stilllife" Any
+    t =    49.11s     Wait for com.rollcredits.game to idle
+    t =    49.12s     Find the "classic.stilllife" Any
+    t =    49.24s     Check for interrupting elements affecting "classic.stilllife" Button
+    t =    49.43s     Synthesize event
+    t =    49.77s     Wait for com.rollcredits.game to idle
+    t =    49.78s Find the Target Application 'com.rollcredits.game'
+    t =    49.86s Checking existence of `"seen" Any`
+    t =    49.99s Find the "seen" Any
+    t =    50.12s Find the "seen" Button
+    t =    50.26s Waiting 20.0s for "seen" Button to exist
+    t =    51.28s     Checking `Expect predicate `existsNoRetry == 1` for object "seen" Button`
+    t =    51.28s         Checking existence of `"seen" Button`
+    t =    51.35s Find the "seen" Button
+    t =    51.72s Find the "seen" Button
+    t =    51.87s Find the "seen" Button
+    t =    51.99s Tap "seen" Any
+    t =    51.99s     Wait for com.rollcredits.game to idle
+    t =    52.00s     Find the "seen" Any
+    t =    52.09s     Check for interrupting elements affecting "seen" Button
+    t =    52.19s     Synthesize event
+    t =    52.52s     Wait for com.rollcredits.game to idle
+    t =    52.62s Find the Target Application 'com.rollcredits.game'
+    t =    52.69s Checking existence of `"go.lesson.ed.hold" Any`
+    t =    52.91s Find the "go.lesson.ed.hold" Any
+    t =    53.14s Press Target Application 'com.rollcredits.game'[0.53, 0.75] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.53, 0.25] with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =    53.14s     Wait for com.rollcredits.game to idle
+    t =    53.15s     Find the Target Application 'com.rollcredits.game'
+    t =    53.21s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    53.32s     Synthesize event
+    t =    53.33s         Find the Target Application 'com.rollcredits.game'
+    t =    53.37s         Find the Target Application 'com.rollcredits.game'
+    t =    53.43s         Find the Target Application 'com.rollcredits.game'
+    t =    53.48s         Find the Target Application 'com.rollcredits.game'
+    t =    53.54s         Find the Target Application 'com.rollcredits.game'
+    t =    54.58s     Wait for com.rollcredits.game to idle
+    t =    56.15s Checking existence of `"go.lesson.ed.hold" Button`
+    t =    56.53s Find the "go.lesson.ed.hold" Button
+    t =    56.79s Find the "go.lesson.ed.hold" Button
+    t =    57.08s Waiting 20.0s for "go.lesson.ed.hold" Button to exist
+    t =    58.11s     Checking `Expect predicate `existsNoRetry == 1` for object "go.lesson.ed.hold" Button`
+    t =    58.11s         Checking existence of `"go.lesson.ed.hold" Button`
+    t =    58.28s Find the "go.lesson.ed.hold" Button
+    t =    58.72s Find the "go.lesson.ed.hold" Button
+    t =    58.89s Find the "go.lesson.ed.hold" Button
+    t =    59.06s Tap "go.lesson.ed.hold" Any
+    t =    59.06s     Wait for com.rollcredits.game to idle
+    t =    59.06s     Find the "go.lesson.ed.hold" Any
+    t =    59.24s     Check for interrupting elements affecting "go.lesson.ed.hold" Button
+    t =    59.33s     Synthesize event
+    t =    59.65s     Wait for com.rollcredits.game to idle
+    t =    59.65s Waiting 20.0s for "start" Any to exist
+    t =    60.66s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    60.66s         Checking existence of `"start" Any`
+    t =    61.30s Added attachment named 'The lesson that it teaches'
+    t =    61.31s Get all elements bound by index for: Elements matching predicate '"back" IN identifiers'
+    t =    65.32s Find the "back" Any
+    t =    65.78s Find the "back" Button
+    t =    66.02s Tap "back" Button
+    t =    66.02s     Wait for com.rollcredits.game to idle
+    t =    66.03s     Find the "back" Button
+    t =    66.18s     Check for interrupting elements affecting "back" Button
+    t =    66.36s     Synthesize event
+    t =    66.80s     Wait for com.rollcredits.game to idle
+    t =    67.36s Waiting 20.0s for "classicTitle" Any to exist
+    t =    68.39s     Checking `Expect predicate `existsNoRetry == 1` for object "classicTitle" Any`
+    t =    68.40s         Checking existence of `"classicTitle" Any`
+    t =    68.44s Waiting 20.0s for "home" Any to exist
+    t =    69.50s     Checking `Expect predicate `existsNoRetry == 1` for object "home" Any`
+    t =    69.50s         Checking existence of `"home" Any`
+    t =    69.53s Tap "home" Any
+    t =    69.53s     Wait for com.rollcredits.game to idle
+    t =    69.53s     Find the "home" Any
+    t =    69.56s     Check for interrupting elements affecting "home" Button
+    t =    69.63s     Synthesize event
+    t =    69.95s     Wait for com.rollcredits.game to idle
+    t =    70.35s Waiting 20.0s for "classics" Any to exist
+    t =    71.44s     Checking `Expect predicate `existsNoRetry == 1` for object "classics" Any`
+    t =    71.45s         Checking existence of `"classics" Any`
+    t =    71.79s Waiting 20.0s for "classics" Any to exist
+    t =    72.81s     Checking `Expect predicate `existsNoRetry == 1` for object "classics" Any`
+    t =    72.81s         Checking existence of `"classics" Any`
+    t =    72.92s Tap "classics" Any
+    t =    72.92s     Wait for com.rollcredits.game to idle
+    t =    72.93s     Find the "classics" Any
+    t =    73.05s     Check for interrupting elements affecting "classics" Button
+    t =    73.16s     Synthesize event
+    t =    73.55s     Wait for com.rollcredits.game to idle
+    t =    73.56s Find the Target Application 'com.rollcredits.game'
+    t =    73.82s Checking existence of `"classic.stilllife" Any`
+    t =    74.43s Find the "classic.stilllife" Any
+    t =    74.67s Press Target Application 'com.rollcredits.game'[0.79, 0.75] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.79, 0.25] with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =    74.67s     Wait for com.rollcredits.game to idle
+    t =    74.67s     Find the Target Application 'com.rollcredits.game'
+    t =    74.78s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    74.90s     Synthesize event
+    t =    74.91s         Find the Target Application 'com.rollcredits.game'
+    t =    75.02s         Find the Target Application 'com.rollcredits.game'
+    t =    75.12s         Find the Target Application 'com.rollcredits.game'
+    t =    75.23s         Find the Target Application 'com.rollcredits.game'
+    t =    75.35s         Find the Target Application 'com.rollcredits.game'
+    t =    76.46s     Wait for com.rollcredits.game to idle
