@@ -40,6 +40,9 @@ nonisolated enum Route: Hashable, Codable {
     /// The dubbing room, and one of its games.
     case voices
     case voice(VoiceGame)
+    /// The shelf of famous films, and one of them.
+    case classics
+    case classic(String)
     case notices
 }
 
@@ -177,6 +180,9 @@ final class Game {
         store(film)
         return film
     }
+
+    /// The film of a script that nobody has touched yet, or a new one. Whoever only looks into scripts leaves no films behind.
+    func begin(_ story: Story) -> FilmProject { films.first { $0.story == story.id && !$0.isOwn && $0.isUntouched } ?? newFilm(story) }
 
     func film(_ id: UUID) -> FilmProject? { films.first { $0.id == id } }
 

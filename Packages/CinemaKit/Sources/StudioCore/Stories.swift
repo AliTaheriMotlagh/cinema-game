@@ -136,7 +136,7 @@ public struct Story: Codable, Hashable, Identifiable, Sendable {
               parts: ["a": "Pip, plays the corpse", "b": "Baum, directs"], scenes: [notesStage], look: "meadow"),
         Story(id: "chair", title: "The Reading Chair", logline: "She moved in in September. He died in March. They cannot agree about a chair.", genre: "Ghost story",
               parts: ["a": "Ada, the new tenant", "b": "Mister Linden, the old one"], scenes: [chairNight, chairMorning], look: "harbour"),
-    ] + away
+    ] + away + after
 
     public static func named(_ id: String) -> Story { all.first { $0.id == id } ?? all[0] }
 
@@ -235,5 +235,7 @@ public extension ScriptScene {
         "salt1": ["a": "ruth", "b": "otis"], "salt2": ["a": "ruth", "b": "otis"], "notes1": ["a": "sam", "b": "otis"], "chair1": ["a": "mara", "b": "walter"], "chair2": ["a": "mara", "b": "walter"],
         "cafe1": ["a": "ruth", "b": "theo"], "cafe2": ["a": "ruth", "b": "theo"], "inter1": ["a": "ines", "b": "julian"], "inter2": ["a": "ines", "b": "julian"], "ward1": ["a": "walter", "b": "mara"],
         "yard1": ["a": "walter", "b": "ruth"], "yard2": ["a": "walter", "b": "ruth"], "school1": ["a": "sam", "b": "ines"], "roof1": ["a": "sam", "b": "mara"],
+        "sides1": ["a": "otis", "b": "walter"], "key1": ["a": "sam", "b": "walter"], "lamp1": ["a": "walter", "b": "mara"], "other1": ["a": "otis", "b": "ines"], "calls1": ["a": "walter", "b": "ines"],
+        "sugar1": ["a": "ruth", "b": "sam"], "drip1": ["a": "ines", "b": "walter"], "linen1": ["a": "mara", "b": "julian"], "first1": ["a": "ruth", "b": "theo"], "window1": ["a": "sam", "b": "mara"],
     ]
 }

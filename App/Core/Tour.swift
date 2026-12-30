@@ -19,9 +19,8 @@ enum Tour {
         case .short, .full: await everything(game, isFull: kind == .full)
         case .cutting:
             await visit(game, "01-title", [], seconds: 2)
-            game.sheet = "places"
-            await stop("02-more-places", seconds: 1)
-            game.sheet = nil
+            await visit(game, "02-classics", [.classics], seconds: 2)
+            await visit(game, "02-classic", [.classics, .classic("closeup")], seconds: 2)
             await visit(game, "03-voices", [.voices], seconds: 3)
             let film = game.newFilm(.named("reel"))
             await visit(game, "04-board", [.films, .film(film.id)], seconds: 3)
@@ -59,9 +58,8 @@ enum Tour {
         game.setName("Ada Reel")
         for id in ["dp.nd", "dp.exposure", "op.closeup", "ac.slate", "ac.clap"] { if let lesson = Lesson.named(id) { game.finish(lesson, score: 94) } }
         await visit(game, "01-title", [], seconds: 2)
-        game.sheet = "places"
-        await stop("01-more-places", seconds: 1)
-        game.sheet = nil
+        await visit(game, "01-classics", [.classics], seconds: 2)
+        await visit(game, "01-classic", [.classics, .classic("kane")], seconds: 2)
         await visit(game, "02-crew", [.career])
         await visit(game, "03-role", [.career, .role("dp")])
         await visit(game, "04-brief", [.career, .lesson("op.closeup")], seconds: 3)

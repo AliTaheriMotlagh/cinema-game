@@ -94,5 +94,45 @@ public struct Staging: Hashable, Sendable {
             "a": "You are Max. You want to get off this roof alive, and you have one thing to sell: the truth.",
             "b": "You are Cleo. You want to know who has the necklace, and he has to be a little afraid.",
         ]),
+        "sides1": Staging(moves: [Move(after: 6, "a", "window")], wants: [
+            "a": "You are Parviz. You want to win this with a joke. You are the only one who does not think that it is funny.",
+            "b": "You are Mansour. For thirty-one years you have waited behind him. Today you want one thing with your name on it.",
+        ]),
+        "key1": Staging(moves: [Move(after: 7, "a", "beside")], wants: [
+            "a": "You are Nima. You want to be rid of this key before it is dark, and you may not be rude to an old man.",
+            "b": "You are the old man. Nobody has sat with you all day. You know at once whose key that is, and you say it as late as you can.",
+        ]),
+        "lamp1": Staging(moves: [Move(after: 7, "b", "front")], wants: [
+            "a": "You are Yunes. You want her to be quiet, and you want to be forgiven, in that order.",
+            "b": "You are Parvaneh. You want to be angry with somebody, and one after the other they turn out to be kind.",
+        ]),
+        "other1": Staging(moves: [Move(after: 6, "a", "deep")], wants: [
+            "a": "You are Omid. You want to go before she throws you out. You would give anything to stay.",
+            "b": "You are Dina. You want to know whether you have been cheated, or whether he is simply good.",
+        ]),
+        "calls1": Staging(moves: [Move(after: 6, "b", "chairs")], wants: [
+            "a": "You are Mister Sabet. You have understood long ago. You want to do your work until the end of the shift.",
+            "b": "You are Mina. You want to hand over a letter and go home. He makes it difficult, because he is not angry.",
+        ]),
+        "sugar1": Staging(moves: [Move(after: 6, "a", "table")], wants: [
+            "a": "You are Leili. You want to know how bad it is, and no word may sound like it.",
+            "b": "You are Kian. You want your sister to pay the man at the garage, and you may not ask.",
+        ]),
+        "drip1": Staging(moves: [Move(after: 6, "b", "cabinet")], wants: [
+            "a": "You are Mrs. Farahani. You want money for this ceiling, and you will not raise your voice once.",
+            "b": "You are Mister Shams. It is your water. You want to leave this flat without having said so.",
+        ]),
+        "linen1": Staging(moves: [Move(after: 6, "b", "centre")], wants: [
+            "a": "You are Aghdas. You will help him, that was never the question. First you want him to see you.",
+            "b": "You are Doctor Rastin. You want a bed for your mother. You have not had to ask for anything in twenty years.",
+        ]),
+        "first1": Staging(moves: [], wants: [
+            "a": "You are Sara. You want to get through this sentence without crying, so that you can say it tomorrow.",
+            "b": "You are Milad. You want her to stay. Tonight you play somebody who may say so.",
+        ]),
+        "window1": Staging(moves: [], wants: [
+            "a": "You are Pouya. You want her to see it too, because then you are not mad.",
+            "b": "You are Hana. You want to go back to bed. Then you want him to come away from that window.",
+        ]),
     ]
 }

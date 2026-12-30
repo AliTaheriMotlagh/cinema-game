@@ -13,7 +13,7 @@ extension Stage {
     }
 
     /// Stands the camera where the crew would for an angle, and leaves the exposure alone.
-    func look(from angle: AutoCrew.Angle, lens: Double? = nil) { setup.camera = AutoCrew.camera(angle, base: setup.camera, people: people, manifest: manifest, lens: lens) }
+    func look(from angle: AutoCrew.Angle, rule: Rule? = nil) { setup.camera = AutoCrew.camera(angle, base: setup.camera, people: people, manifest: manifest, rule: rule) }
 }
 
 /// Angles to look at the set from.
@@ -22,13 +22,14 @@ struct AngleRow: View {
     @Environment(Bench.self) private var bench
     @Binding var angle: AutoCrew.Angle
     var angles: [AutoCrew.Angle] = [.master, .closeA, .closeB]
-    var lens: Double?
+    var rule: Rule?
 
     var body: some View {
-        Choices(options: angles.map { ($0, name($0)) }, selection: Binding(get: { angle }, set: { angle = $0; stage.look(from: $0, lens: lens) }))
+        Choices(options: angles.map { ($0, name($0)) }, selection: Binding(get: { angle }, set: { angle = $0; stage.look(from: $0, rule: rule) }))
     }
 
     private func name(_ angle: AutoCrew.Angle) -> String {
+        if rule == .apart, let first = bench.names[AutoCrew.alone(angle)] { return angle == .master || angle == .insert ? say("Wide, on \(first)") : angle.favours == nil || angle == .overA || angle == .overB ? say("Medium, on \(first)") : first }
         guard let part = angle.favours, let first = bench.names[part] else { return angle == .master ? say("Wide") : say("Profile") }
         return angle == .overA || angle == .overB ? say("Over, on \(first)") : first
     }

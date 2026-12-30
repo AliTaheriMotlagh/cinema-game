@@ -6,21 +6,22 @@ import Wording
 struct CareerScreen: View {
     @Environment(Game.self) private var game
     @Environment(\.wings) private var wings
+    @Environment(\.room) private var room
 
     var body: some View {
         ZStack(alignment: .topLeading) {
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(spacing: 0) {
-                        VStack(spacing: px(6)) {
-                            Text(say("The whole crew")).font(.title(34)).accessibilityAddTraits(.isHeader)
+                        VStack(spacing: px(room.isShallow ? 1 : 6)) {
+                            Text(say("The whole crew")).font(.title(room.isShallow ? 26 : 34)).accessibilityAddTraits(.isHeader)
                             Text(say("Touch a job to learn it. Every little box is one lesson.")).font(.label(16)).foregroundStyle(.white.opacity(0.85)).multilineTextAlignment(.center)
                             Text(say("\(game.progress.earned.count) of \(Role.all.count) credits earned")).font(.label(14)).foregroundStyle(Theme.dim)
                         }
-                        .padding(.horizontal, px(20)).padding(.top, px(Device.canPoint ? 14 : 34)).padding(.bottom, px(20))
+                        .padding(.horizontal, px(20)).padding(.top, px(!Device.canPoint ? 34 : room.isShallow ? 0 : 14)).padding(.bottom, px(room.isShallow ? 0 : 20))
                         ForEach(Department.allCases) { department in
                             let roles = Role.all.filter { $0.department == department }
-                            Text(department.name.said).font(.title(19)).foregroundStyle(Theme.paper(department)).padding(.top, px(24)).padding(.bottom, px(6)).accessibilityAddTraits(.isHeader).id("department.\(department.id)")
+                            Text(department.name.said).font(.title(19)).foregroundStyle(Theme.paper(department)).padding(.top, px(room.isShallow ? 14 : 24)).padding(.bottom, px(room.isShallow ? 0 : 6)).accessibilityAddTraits(.isHeader).id("department.\(department.id)")
                             ForEach(roles) { role in CreditLine(role: role).padding(.horizontal, Device.canPoint ? 0 : px(240)).id(role.id) }
                         }
                         Color.clear.frame(height: px(110))
@@ -40,7 +41,9 @@ struct CareerScreen: View {
                     }
                     .remoteRegion(fills: false)
                 }
-                .padding(px(20))
+                .padding(.horizontal, px(20)).padding(.bottom, px(room.isShallow ? 12 : 20))
+                // The list goes out under the button, and does not run into it.
+                .background(alignment: .bottom) { LinearGradient(colors: [.clear, .black.opacity(0.92)], startPoint: .top, endPoint: .bottom).frame(height: px(96)).ignoresSafeArea().allowsHitTesting(false) }
             }
         }
         .background(Theme.black)

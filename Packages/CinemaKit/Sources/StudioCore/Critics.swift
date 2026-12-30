@@ -60,6 +60,26 @@ public enum Critics {
         case ("parents", _): (34, 0.4, 0.75, 0.75)
         case ("eleven", "a"): (28, 0.6, 0.35, 0.25)
         case ("eleven", _): (34, 0.4, 0.75, 0.9)
+        case ("sides", "a"): (46, 0.75, 0.45, 0.5)
+        case ("sides", _): (58, 0.5, 0.65, 0.85)
+        case ("key", "a"): (25, 0.7, 0.3, 0.3)
+        case ("key", _): (66, 0.55, 0.6, 0.9)
+        case ("lamp", "a"): (58, 0.55, 0.6, 0.85)
+        case ("lamp", _): (34, 0.45, 0.55, 0.9)
+        case ("other", "a"): (40, 0.75, 0.45, 0.6)
+        case ("other", _): (36, 0.35, 0.75, 0.75)
+        case ("calls", "a"): (66, 0.55, 0.6, 0.95)
+        case ("calls", _): (32, 0.4, 0.65, 0.75)
+        case ("sugar", "a"): (27, 0.8, 0.2, 0.5)
+        case ("sugar", _): (24, 0.7, 0.25, 0.25)
+        case ("drip", "a"): (36, 0.4, 0.7, 0.75)
+        case ("drip", _): (56, 0.5, 0.65, 0.85)
+        case ("linen", "a"): (39, 0.45, 0.65, 0.95)
+        case ("linen", _): (42, 0.4, 0.8, 0.8)
+        case ("first", "a"): (27, 0.85, 0.15, 0.5)
+        case ("first", _): (31, 0.8, 0.25, 0.45)
+        case ("window", "a"): (27, 0.65, 0.3, 0.25)
+        case ("window", _): (32, 0.45, 0.55, 0.9)
         default: (40, 0.7, 0.55, 0.55)
         }
         let years = Double(max(member.playingAge.lowerBound - age, age - member.playingAge.upperBound, 0))
@@ -196,7 +216,7 @@ public enum Critics {
         let prizes: [String: Phrase] = ["Story": "Best Storytelling", "Direction": "Best Direction", "Camera": "Best Cinematography", "Light": "The Golden Gel for Lighting", "Editing": "Best Editing", "Sound": "Best Sound", "Colour": "Best Colour"]
         report.awards = crafts.filter { $0.score >= 88 }.compactMap { prizes[$0.name] }
         if let rule = film.rule {
-            let promise = judge(rule, in: film)
+            let promise = judge(rule, in: film, people: people)
             report.promise = promise
             if promise.isKept, report.score >= 70 { report.awards.append("Prize for Courage: \(rule.name)") }
         }

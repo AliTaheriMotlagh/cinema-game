@@ -248,6 +248,8 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
     public var showsSubtitles: Bool { hasSubtitles ?? (tongue.map { $0 != Wording.language } ?? (Wording.language != .english || own?.isPersian == true)) }
 
     public var script: Story { own ?? .named(story) }
+    /// Whether it still is what the script was: nobody has worked on it, decided anything or given it another name.
+    public var isUntouched: Bool { !isOwn && done.isEmpty && decisions.isEmpty && premiere == nil && rule == nil && title == script.title && !scenes.contains { $0.shots.contains(where: \.isPlayers) } }
 
     /// Gives a part to someone else, everywhere. Performances must be rehearsed again.
     public mutating func recast(_ part: String, as member: String) {
@@ -426,43 +428,87 @@ public extension AutoCrew {
     }
 
     /// Shoots an angle for the whole scene: stands the camera, then follows the actors with a calm hand.
-    static func shoot(_ angle: Angle, state: StageState, performance: Performance, manifest: SetManifest, lens: Double? = nil, people: (Double) -> People) -> Shot {
-        let first = people(0)
+    static func shoot(_ angle: Angle, state: StageState, performance: Performance, manifest: SetManifest, rule: Rule? = nil, people: (Double) -> People) -> Shot {
+        let first = people(0), lens = rule?.lens
         // Choose the side of the line once, and stay there.
         let side: Float? = if let a = first["a"], let b = first["b"] { self.side(a, b, manifest) } else { nil }
-        var c = camera(angle, base: state.camera, people: first, manifest: manifest, side: side, lens: lens)
+        func moments() -> [People] { stride(from: 0.0, through: performance.duration, by: 0.5).map(people) }
+        func stand(_ now: People) -> CameraState { camera(angle, base: state.camera, people: now, manifest: manifest, side: side, lens: lens) }
+        let take: CameraTake
+        switch rule {
+        case .still:
+            var c = locked(angle, moments: moments(), manifest: manifest, stand: stand)
+            take = CameraTake(base: c, recording: performance.duration) { t, _ in
+                // The last thing that a camera assistant is still allowed to do.
+                if let id = angle.favours, let person = people(t)[id] { c.focusDistance += (Operator.focusDistance(c, to: person.eyes) - c.focusDistance) * 0.14 }
+                return c
+            }
+        case .apart where first.count > 1:
+            let watched = moments(), partner = alone(angle) == "a" ? "b" : "a"
+            // People walk faster than a camera follows. So every place is tried out, and the first in which nobody walks into the picture is taken.
+            var best: (take: CameraTake, seen: Int)?
+            for turn in turns where best?.seen != 0 {
+                let take = follow(angle, performance: performance, hand: turn == nil ? 0.5 : nil, people: people) { single(angle, base: state.camera, people: $0, manifest: manifest, side: side, turn: turn) }
+                let seen = watched.indices.count { i in
+                    let c = take.camera(at: Double(i) * 0.5)
+                    guard let other = watched[i][partner], let face = watched[i][alone(angle)] else { return false }
+                    return shows(c, other) || isBlocked(from: c.position, to: face.eyes, manifest)
+                }
+                if seen < best?.seen ?? .max { best = (take, seen) }
+            }
+            take = best?.take ?? follow(angle, performance: performance, people: people, stand: stand)
+        default: take = follow(angle, performance: performance, people: people, stand: stand)
+        }
+        return Shot(id: "auto.\(angle.rawValue)", name: name(angle, under: rule), angle: angle, take: take, isPlayers: false)
+    }
+
+    /// A camera that goes with the actors. `stand` says where it would like to be, `hand` how quickly it gets there.
+    private static func follow(_ angle: Angle, performance: Performance, hand: Float? = nil, people: (Double) -> People, stand: (People) -> CameraState) -> CameraTake {
         let isStill = performance.tracks.values.allSatisfy(\.moves.isEmpty)
         // Whoever was filmed on a set to walk about on goes where they like. The legs stay where they are, and the head follows.
         let isOnLegs = isStill && performance.tracks.values.contains { $0.path != nil }
-        var take = CameraTake(base: c)
-        let step = 1 / CameraTake.sampleRate, count = Int((performance.duration * CameraTake.sampleRate).rounded(.up))
-        for i in 0 ... count {
-            let t = Double(i) * step
+        let hand = hand ?? (isStill && !isOnLegs ? 0.035 : 0.14)
+        var c = stand(people(0))
+        return CameraTake(base: c, recording: performance.duration) { t, i in
             // Follow at ten readings a second; the smoothing hides the steps.
-            if i.isMultiple(of: 3) {
-                let now = people(t)
-                let wanted = camera(angle, base: state.camera, people: now, manifest: manifest, side: side, lens: lens)
-                let hand: Float = isStill && !isOnLegs ? 0.035 : 0.14
-                var turn = (wanted.yaw - c.yaw).remainder(dividingBy: 2 * .pi)
-                if !turn.isFinite { turn = 0 }
-                if isStill {
-                    // Locked legs, and just enough pan to keep the eyes placed.
-                    c.yaw += turn * hand
-                    c.pitch += (wanted.pitch - c.pitch) * hand
-                } else {
-                    c.position += (wanted.position - c.position) * hand
-                    c.yaw += turn * hand
-                    c.pitch += (wanted.pitch - c.pitch) * hand
-                    c.focalLength += (wanted.focalLength - c.focalLength) * Double(hand)
-                }
-                if let id = angle.favours ?? (now["a"] == nil ? now.keys.first : "a"), let p = now[id] {
-                    let sharp = angle == .master || angle == .insert ? wanted.focusDistance : Operator.focusDistance(c, to: p.eyes)
-                    c.focusDistance += (sharp - c.focusDistance) * 0.4
-                }
+            guard i.isMultiple(of: 3) else { return c }
+            let now = people(t), wanted = stand(now)
+            var turn = (wanted.yaw - c.yaw).remainder(dividingBy: 2 * .pi)
+            if !turn.isFinite { turn = 0 }
+            c.yaw += turn * hand
+            c.pitch += (wanted.pitch - c.pitch) * hand
+            // Locked legs, and just enough pan to keep the eyes placed.
+            if !isStill {
+                c.position += (wanted.position - c.position) * hand
+                c.focalLength += (wanted.focalLength - c.focalLength) * Double(hand)
             }
-            take.record(c)
+            if let id = angle.favours ?? (now["a"] == nil ? now.keys.first : "a"), let p = now[id] {
+                let sharp = angle == .master || angle == .insert ? wanted.focusDistance : Operator.focusDistance(c, to: p.eyes)
+                c.focusDistance += (sharp - c.focusDistance) * 0.4
+            }
+            return c
         }
-        return Shot(id: "auto.\(angle.rawValue)", name: angle.name, angle: angle, take: take, isPlayers: false)
+    }
+
+    /// The one place for a camera that may not follow: the frame that holds whoever it is for the longest.
+    private static func locked(_ angle: Angle, moments: [People], manifest: SetManifest, stand: (People) -> CameraState) -> CameraState {
+        let steps = max(1, moments.count / 16)
+        var best = stand(moments.first ?? [:]), most = -1.0
+        for i in Swift.stride(from: 0, to: moments.count, by: steps) {
+            let view = stand(moments[i])
+            var held = 0.0
+            for now in moments {
+                let wanted = angle.favours.map { [$0] } ?? now.keys.sorted()
+                let isGood = wanted.allSatisfy { name in
+                    guard let face = now[name], let seen = face.framed(by: view), seen.isInFront else { return false }
+                    return (0.08 ... 0.92).contains(seen.eyes.x) && (0.1 ... 0.7).contains(seen.eyes.y) && !isBlocked(from: view.position, to: face.eyes, manifest)
+                }
+                if isGood { held += 1 }
+            }
+            // Of two frames that hold as long, the later one has everybody where they stay.
+            if held >= most { (best, most) = (view, held) }
+        }
+        return best
     }
 
     /// A plain, honest edit: establish, then favour whoever carries the moment. The one whose scene it is also has the

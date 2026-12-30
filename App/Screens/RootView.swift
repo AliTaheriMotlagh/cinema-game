@@ -67,6 +67,8 @@ struct RootView: View {
         case let .floor(scene): FloorScreen(scene: .named(scene), game: game)
         case .voices: VoicesScreen()
         case let .voice(quiz): VoiceScreen(quiz: quiz)
+        case .classics: ClassicsScreen()
+        case let .classic(id): if let film = Classic.named(id) { ClassicScreen(film: film) }
         case .notices: NoticesScreen()
         }
     }
@@ -112,6 +114,8 @@ struct RootView: View {
             game.path = [.voices]
         } else if plan.opensHouse {
             game.path = [.house]
+        } else if plan.opensClassics {
+            game.path = [.classics]
         } else if plan.opensCareer {
             game.path = [.career]
         } else if plan.opensFilms {

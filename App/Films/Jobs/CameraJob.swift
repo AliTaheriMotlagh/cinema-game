@@ -57,13 +57,15 @@ struct CameraJob: View {
     private var duration: Double { bench.work.performance?.duration ?? 1 }
 
     private var isTight: Bool { room.isShallow }
+    /// A still camera is framed, and then nobody touches it until the cut.
+    private var isLocked: Bool { bench.film.rule == .still }
     /// A film with one lens leaves nothing to choose.
     private var tools: [Tool] { (bench.film.rule?.lens == nil ? [.lens] : []) + (hasPuller ? [] : [.focus]) + [.height, .roll, .support] }
 
     var body: some View {
-        SetScreen(canLook: phase == .framing || phase == .rolling, showsThirds: phase == .framing, isRolling: phase == .rolling) { _ in EmptyView() } top: {
+        SetScreen(canLook: phase == .framing || phase == .rolling && !isLocked, showsThirds: phase == .framing, isRolling: phase == .rolling) { _ in EmptyView() } top: {
             JobBar(title: "Camera") { leave($0) } middle: {
-                if !isTight { if phase != .rolling { TakeInfo() } } else if phase == .framing { AngleRow(angle: $angle, angles: AutoCrew.Angle.allCases, lens: bench.film.rule?.lens) }
+                if !isTight { if phase != .rolling { TakeInfo() } } else if phase == .framing { AngleRow(angle: $angle, angles: AutoCrew.Angle.allCases, rule: bench.film.rule) }
             }
             .disabled(phase == .slate || phase == .rolling)
         } leading: { EmptyView() } trailing: {
@@ -76,13 +78,13 @@ struct CameraJob: View {
                 if phase == .rolling || phase == .watching {
                     ProgressView(value: recorder.progress).tint(Theme.record).frame(maxWidth: px(520)).opacity(phase == .rolling ? 1 : 0)
                 } else {
-                    if !isTight { AngleRow(angle: $angle, angles: AutoCrew.Angle.allCases, lens: bench.film.rule?.lens) }
+                    if !isTight { AngleRow(angle: $angle, angles: AutoCrew.Angle.allCases, rule: bench.film.rule) }
                     ToolDesk(tools: tools, selection: $tool)
                 }
             }
             .frame(maxWidth: .infinity)
         } stick: {
-            if phase != .watching { WalkControl() }
+            if phase == .framing || phase == .slate || phase == .rolling && !isLocked { WalkControl() }
         } shutter: { roll }
             .overlay { if phase == .slate { Slate(scene: bench.work.script.title, take: takes) } }
             .onAppear { open() }
@@ -99,6 +101,8 @@ struct CameraJob: View {
             }
             .buttonStyle(Press()).accessibilityIdentifier("puller")
             if let lens = bench.film.rule?.lens { RuleNote(text: say("One lens: \(Int(lens)) mm. Walk instead.")) }
+            if isLocked { RuleNote(text: "Frame it, let go, and roll. It stays like that until the cut.") }
+            if bench.film.rule == .apart { RuleNote(text: "Only one of the two in each picture.") }
             if mine.isEmpty {
                 Text(say("The company films every angle you leave.")).font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
             } else {
@@ -144,7 +148,7 @@ struct CameraJob: View {
         stage.open(Setup(state: work.state, grade: bench.film.grade), performance: work.performance)
         stage.hidesGear = true
         stage.seek(0.2)
-        stage.look(from: angle, lens: bench.film.rule?.lens)
+        stage.look(from: angle, rule: bench.film.rule)
         if !tools.contains(tool) { tool = tools[0] }
         shown = nil
         phase = .framing

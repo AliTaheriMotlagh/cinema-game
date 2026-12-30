@@ -12,8 +12,6 @@ struct TitleScreen: View {
     @Environment(\.room) private var room
     @State private var name = ""
     @FocusState private var isTyping: Bool
-    /// The second page of the menu.
-    @State private var isExploring = false
 
     /// The words stand on the side where reading begins, and the picture makes room for them there.
     private var isMirrored: Bool { game.language.isRightToLeft }
@@ -22,16 +20,17 @@ struct TitleScreen: View {
         ZStack(alignment: .bottomLeading) {
             StageView().ignoresSafeArea().accessibilityHidden(true)
             LinearGradient(stops: [.init(color: .black.opacity(0.9), location: 0), .init(color: .black.opacity(0.62), location: 0.4), .init(color: .clear, location: 0.78)], startPoint: isMirrored ? .bottomTrailing : .bottomLeading, endPoint: isMirrored ? .topLeading : .topTrailing).keepsItsSides().ignoresSafeArea().allowsHitTesting(false)
-            VStack(alignment: .leading, spacing: px(18)) {
-                if !isExploring || !room.isShallow { VStack(alignment: .leading, spacing: px(4)) {
-                    Text(say("Roll Credits")).font(.title(52)).kerning(Typeface.tracking(1)).accessibilityAddTraits(.isHeader)
-                    Text(say("Learn every job on a film. Earn your name at the end of it.")).font(.label(18)).foregroundStyle(.white.opacity(0.85)).shadow(color: .black, radius: 5)
+            VStack(alignment: .leading, spacing: px(room.isShallow ? 12 : 18)) {
+                let isLow = room.isShallow && game.progress.hasSeenWelcome
+                VStack(alignment: .leading, spacing: px(isLow ? 0 : 4)) {
+                    Text(say("Roll Credits")).font(.title(isLow ? 42 : 52)).kerning(Typeface.tracking(1)).accessibilityAddTraits(.isHeader)
+                    Text(say("Learn every job on a film. Earn your name at the end of it.")).font(.label(isLow ? 15 : 18)).foregroundStyle(.white.opacity(0.85)).shadow(color: .black, radius: 5)
                         // Two lines beside the picture, and not one that runs into it.
-                        .fixedSize(horizontal: false, vertical: true).frame(maxWidth: px(room.isShallow ? 360 : 460), alignment: .leading)
-                } }
+                        .fixedSize(horizontal: false, vertical: true).frame(maxWidth: px(isLow ? 440 : room.isShallow ? 360 : 460), alignment: .leading)
+                }
                 if game.progress.hasSeenWelcome { menu } else { welcome }
             }
-            .padding(.horizontal, px(28)).padding(.bottom, px(24))
+            .padding(.horizontal, px(28)).padding(.bottom, px(room.isShallow ? 16 : 24))
             HStack(spacing: px(8)) {
                 if game.progress.hasSeenWelcome {
                     MonitorButton(symbol: game.isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill", label: game.isMuted ? "Music on" : "Music off") { game.isMuted.toggle(); game.sound.theme(isOn: !game.isMuted) }.accessibilityIdentifier("music").comesLast()
@@ -41,30 +40,22 @@ struct TitleScreen: View {
             .padding(px(14)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
         }
         .onAppear { open(); listen() }
-        .onChange(of: game.sheet) { if game.guide != nil || LaunchPlan.current.tour != nil { isExploring = game.sheet == "places" } }
         // The camera changes sides with the words.
         .onChange(of: isMirrored) { if game.path.isEmpty { open() } }
         .onChange(of: game.path.isEmpty) { if !game.path.isEmpty { game.sound.theme(isOn: false) } }
     }
 
-    /// Three things to do and a door to everything else. A phone on its side has width and no height.
+    /// Four things to do, and below them the rest of the studio by name. Everything is one touch away, and nothing is behind anything.
     private var menu: some View {
-        VStack(alignment: .leading, spacing: px(8)) {
-            if isExploring {
-                HStack(spacing: px(10)) {
-                    MonitorButton(symbol: "chevron.backward", label: "Back") { withAnimation(.easeOut(duration: 0.2)) { isExploring = false } }.accessibilityIdentifier("lessPlaces")
-                    Text(say("More places")).font(.title(24)).accessibilityAddTraits(.isHeader)
-                }
-            }
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(maximum: px(430)), spacing: px(8)), count: room.isShallow && room.width > px(620) ? 2 : 1), alignment: .leading, spacing: px(8)) {
-                if isExploring { places } else { ways }
-            }
+        VStack(alignment: .leading, spacing: px(9)) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(maximum: px(430)), spacing: px(8)), count: room.isShallow && room.width > px(620) ? 2 : 1), alignment: .leading, spacing: px(8)) { ways }.remoteRegion()
+            Flow(spacing: px(7)) { places }.frame(maxWidth: px(room.isShallow ? 868 : 430), alignment: .leading).remoteRegion()
         }
     }
 
     @ViewBuilder private var ways: some View {
         // Straight back to the film on the desk, if there is one.
-        let film = game.films.first { $0.premiere == nil }
+        let film = game.films.first { $0.premiere == nil && !$0.isUntouched }
         Way(symbol: "film", title: say("Make a film"), detail: film.map { say("Go on with “\($0.title)”") } ?? say("Pick a script or write your own"), isFirst: true) { game.path = film.map { [.films, .film($0.id)] } ?? [.films] }.accessibilityIdentifier("films")
         if let next = game.progress.next {
             Way(symbol: "graduationcap.fill", title: say("Learn"), detail: say("Next: \(next.title)")) { game.path = [.career, .lesson(next.id)] }.accessibilityIdentifier("continue")
@@ -73,16 +64,16 @@ struct TitleScreen: View {
         }
         let work = game.progress.nextOnSet
         Way(symbol: "figure.walk", title: say("Go on set"), detail: game.progress.knowsTheSet ? work.task.title.said : say("Walk in and look round")) { game.path = [.sets, .floor(work.scene.id)] }.accessibilityIdentifier("onSet")
-        Way(symbol: "square.grid.2x2.fill", title: say("More places"), detail: say("Dubbing room, rental house, the whole crew")) { withAnimation(.easeOut(duration: 0.2)) { isExploring = true } }.accessibilityIdentifier("morePlaces")
+        Way(symbol: "star.fill", title: say("Famous films"), detail: say("Film of the day: \(Classic.ofTheDay().title)")) { game.path = [.classics] }.accessibilityIdentifier("classics")
     }
 
     @ViewBuilder private var places: some View {
         let day = game.progress.nextShift
-        Way(symbol: "mic.fill", title: say("The dubbing room"), detail: VoiceTape.isPossible ? say("Give a film your own voice") : say("Hear feelings, and change a meaning with one word."), isFirst: true) { game.path = [.voices] }.accessibilityIdentifier("voices")
-        Way(symbol: "camera.fill", title: say("The rental house"), detail: say("Cameras, lenses and lamps to pick up and take apart")) { game.path = [.house] }.accessibilityIdentifier("house")
-        Way(symbol: "sun.horizon.fill", title: say("A day on the job"), detail: "\(Role.named(day.role).title.said): \(day.title.said)") { game.path = [.career, .role(day.role), .shift(day.role)] }.accessibilityIdentifier("shift")
-        Way(symbol: "person.3.fill", title: say("The whole crew"), detail: say("Every job and every lesson")) { game.path = [.career] }.accessibilityIdentifier("career")
-        Way(symbol: "info.circle", title: say("About the game"), detail: say("Whose work this stands on")) { game.path = [.notices] }.accessibilityIdentifier("notices")
+        Place(symbol: "person.3.fill", title: "The whole crew") { game.path = [.career] }.accessibilityIdentifier("career")
+        Place(symbol: "sun.horizon.fill", title: "A day on the job") { game.path = [.career, .role(day.role), .shift(day.role)] }.accessibilityIdentifier("shift")
+        Place(symbol: "mic.fill", title: "The dubbing room") { game.path = [.voices] }.accessibilityIdentifier("voices")
+        Place(symbol: "camera.fill", title: "The rental house") { game.path = [.house] }.accessibilityIdentifier("house")
+        Place(symbol: "info.circle", title: "About the game") { game.path = [.notices] }.accessibilityIdentifier("notices")
     }
 
     private var welcome: some View {
@@ -151,6 +142,24 @@ private struct Way: View {
             .foregroundStyle(isFirst ? Theme.black : .white).padding(.horizontal, px(15)).frame(height: px(58)).frame(maxWidth: px(430))
             .background(isFirst ? AnyShapeStyle(.white) : AnyShapeStyle(Theme.key), in: .rect(cornerRadius: px(8)))
             .overlay(RoundedRectangle(cornerRadius: px(8)).stroke(isFirst ? .clear : Theme.line)).contentShape(.rect)
+        }
+        .buttonStyle(Press()).accessibilityElement(children: .combine)
+    }
+}
+
+/// A room of the studio, by its name alone.
+private struct Place: View {
+    var symbol: String
+    var title: String
+    var action: () -> Void
+
+    var body: some View {
+        Button { action(); Haptics.click() } label: {
+            HStack(spacing: px(7)) {
+                Image(systemName: symbol).font(.symbol(13, .semibold)).foregroundStyle(Theme.lamp)
+                Text(title.said).font(.label(14.5)).lineLimit(1).fixedSize()
+            }
+            .foregroundStyle(.white).padding(.horizontal, px(12)).frame(height: px(40)).background(Theme.key, in: .rect(cornerRadius: px(7))).overlay(RoundedRectangle(cornerRadius: px(7)).stroke(Theme.line)).frame(minHeight: px(44)).contentShape(.rect)
         }
         .buttonStyle(Press()).accessibilityElement(children: .combine)
     }

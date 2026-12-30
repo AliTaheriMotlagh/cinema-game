@@ -82,6 +82,7 @@ struct ShiftScreen: View {
                         Rectangle().fill(Theme.ink.opacity(0.3)).frame(height: 1)
                         Text(say("Somebody will want something from you \(shift.calls.count) times today, and once you have to roll up your sleeves. There is seldom one right answer. Everything has a price: time, money, the crew, or the film.")).font(.script(15)).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
                         HStack(spacing: px(18)) { ForEach(DayBook.Gauge.allCases, id: \.self) { gauge in Label(gauge.name.said, systemImage: gauge.symbol).font(.label(15)) } }
+                        if let homage = Homage.of(.day(shift.role)) { HomageNote(homage: homage) }
                         Button { start() } label: {
                             Text(say("Start the day")).font(.label(18)).foregroundStyle(.white).padding(.horizontal, px(24)).frame(height: px(48)).background(Theme.ink, in: .rect(cornerRadius: 4))
                         }
@@ -143,11 +144,14 @@ struct ShiftScreen: View {
                 }
             }
         } answers: {
-            VStack(alignment: .leading, spacing: px(10)) {
-                Text(echoes.isEmpty ? say("Nothing followed you home. That is rarer than an award.") : say("What came of it, later")).font(.label(15)).foregroundStyle(Theme.lamp).fixedSize(horizontal: false, vertical: true)
-                Notes(notes: echoes)
+            VStack(alignment: .leading, spacing: px(12)) {
+                VStack(alignment: .leading, spacing: px(10)) {
+                    Text(echoes.isEmpty ? say("Nothing followed you home. That is rarer than an award.") : say("What came of it, later")).font(.label(15)).foregroundStyle(Theme.lamp).fixedSize(horizontal: false, vertical: true)
+                    Notes(notes: echoes)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading).padding(px(14)).background(Theme.key, in: .rect(cornerRadius: px(7)))
+                if let homage = Homage.of(.day(shift.role)) { HomageCard(homage: homage, tells: false) }
             }
-            .frame(maxWidth: .infinity, alignment: .leading).padding(px(14)).background(Theme.key, in: .rect(cornerRadius: px(7)))
         }
     }
 

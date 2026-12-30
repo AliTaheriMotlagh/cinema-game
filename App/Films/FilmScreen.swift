@@ -68,6 +68,7 @@ struct FilmScreen: View {
         VStack(alignment: .leading, spacing: px(5)) {
             if film.premiere == nil, let job = film.ringing { Ringing(film: film, job: job) }
             if film.premiere == nil, let next = film.nextJob { NextStep(film: film, job: next) }
+            if !film.isOwn, let homage = film.script.homage { Teacher(film: film, homage: homage).padding(.top, px(4)) }
             ForEach(FilmProject.Phase.allCases, id: \.self) { phase in
                 HStack(spacing: px(8)) {
                     Text(phase.title.said).font(.label(16)).accessibilityAddTraits(.isHeader)
@@ -121,6 +122,39 @@ private struct NextStep: View {
             .foregroundStyle(Theme.black).padding(.horizontal, px(14)).padding(.vertical, px(9)).frame(maxWidth: .infinity, minHeight: px(60)).background(.white, in: .rect(cornerRadius: px(6))).contentShape(.rect)
         }
         .buttonStyle(Press()).accessibilityElement(children: .combine).accessibilityIdentifier("next")
+    }
+}
+
+/// The famous scene that this script has learnt from, and the offer to work the way it was made.
+private struct Teacher: View {
+    @Environment(Game.self) private var game
+    var film: FilmProject
+    var homage: Homage
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: px(8)) {
+            Button { game.path.append(.classic(homage.film.id)); Haptics.click() } label: {
+                HStack(spacing: px(10)) {
+                    VStack(alignment: .leading, spacing: px(3)) {
+                        Text(say("After “\(homage.film.title)”, \(homage.film.year)")).font(.label(16)).fixedSize(horizontal: false, vertical: true)
+                        Text(homage.how.said).font(.script(13.5)).opacity(0.85).fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer(minLength: px(6))
+                    Image(systemName: "chevron.forward").font(.symbol(13, .semibold)).opacity(0.6)
+                }
+                .multilineTextAlignment(.leading).contentShape(.rect)
+            }
+            .buttonStyle(Press()).accessibilityElement(children: .combine).accessibilityIdentifier("teacher")
+            if let rule = film.script.theirRule {
+                Breaker(title: say("Shoot it their way: \(rule.name)"), isOn: Binding(get: { film.rule == rule }, set: { isOn in
+                    var new = film
+                    new.obey(isOn ? rule : nil)
+                    game.store(new)
+                })).accessibilityIdentifier("theirWay")
+            }
+        }
+        .foregroundStyle(.white).padding(.horizontal, px(14)).padding(.vertical, px(11)).frame(maxWidth: .infinity, alignment: .leading)
+        .background(LinearGradient(colors: [homage.film.tint.0, homage.film.tint.1], startPoint: .leading, endPoint: .trailing), in: .rect(cornerRadius: px(6)))
     }
 }
 
@@ -198,6 +232,7 @@ private struct RuleStrip: View {
                 game.store(new)
             }))
             Text(film.rule?.note.said ?? say("Everything is allowed. That is not always a help.")).font(.script(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("rule")
+            if let homage = film.rule.flatMap({ Homage.of(.rule($0.rawValue)) }) { HomageCard(homage: homage).padding(.top, px(4)) }
         }
         .frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, px(8))
     }

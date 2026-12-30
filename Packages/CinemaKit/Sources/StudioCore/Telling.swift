@@ -5,12 +5,14 @@ import simd
 
 /// Something the filmmakers forbid themselves before the first day. What is left has to work harder.
 public enum Rule: String, Codable, CaseIterable, Identifiable, Sendable {
-    case oneLens, noMusic, threeCuts
+    case oneLens, still, apart, threeCuts, noMusic
 
     public var id: String { rawValue }
     public var name: String {
         switch self {
         case .oneLens: "One lens"
+        case .still: "A still camera"
+        case .apart: "Never both in one picture"
         case .noMusic: "No music"
         case .threeCuts: "Three cuts a scene"
         }
@@ -19,6 +21,8 @@ public enum Rule: String, Codable, CaseIterable, Identifiable, Sendable {
     public var note: String {
         switch self {
         case .oneLens: "Every shot on the same 40. To see more, walk back."
+        case .still: "The camera stays where you put it. People come and go, and it does not follow them."
+        case .apart: "Whoever speaks and whoever listens never share a picture. The space between them is up to us."
         case .noMusic: "Nothing tells us what to feel until the credits roll."
         case .threeCuts: "Four shots a scene at most. Each has to earn its place."
         }
@@ -26,6 +30,8 @@ public enum Rule: String, Codable, CaseIterable, Identifiable, Sendable {
 
     /// The only lens on the truck.
     public var lens: Double? { self == .oneLens ? 40 : nil }
+    /// Whether the crew has to stand its cameras in another way than usual.
+    var changesPictures: Bool { self == .oneLens || self == .still || self == .apart }
     /// The most cuts a scene may have.
     public var cuts: Int? { self == .threeCuts ? 3 : nil }
 }
@@ -49,10 +55,10 @@ public extension FilmProject {
     /// Takes on a rule, or gives it up. The company shoots and cuts its own part of the work again.
     mutating func obey(_ rule: Rule?) {
         guard rule != self.rule else { return }
-        let hasNewLens = rule?.lens != self.rule?.lens
+        let hasNewPictures = rule?.changesPictures == true || self.rule?.changesPictures == true
         for i in scenes.indices {
             scenes[i].rule = rule
-            if hasNewLens { scenes[i].shots.removeAll { !$0.isPlayers } }
+            if hasNewPictures { scenes[i].shots.removeAll { !$0.isPlayers } }
             if !isPlayers(.editing) { scenes[i].cuts = [] }
         }
         premiere = nil
@@ -66,15 +72,41 @@ public extension FilmProject {
         premiere = nil
     }
 
-    /// Whether the finished film did what it promised.
-    func keeps(_ rule: Rule) -> Bool {
+    /// Whether the finished film did what it promised. `people` returns where everybody is in a scene at a time.
+    func keeps(_ rule: Rule, people: (Int, Double) -> People = { _, _ in [:] }) -> Bool {
         switch rule {
+        case .still:
+            return scenes.allSatisfy { work in
+                work.visibleClips.allSatisfy { clip in
+                    guard let take = work.shot(clip.shot)?.take else { return true }
+                    let first = take.camera(at: clip.stage.lowerBound)
+                    return stride(from: clip.stage.lowerBound, through: clip.stage.upperBound, by: 0.25).allSatisfy { first.isWhere(take.camera(at: $0)) }
+                }
+            }
+        case .apart:
+            var seen = 0, both = 0
+            for (i, work) in scenes.enumerated() where work.state.actors.count > 1 {
+                for t in stride(from: work.range.lowerBound + 0.1, to: work.range.upperBound, by: 0.25) where !work.isOut(t) {
+                    guard let cut = work.cut(at: t), let camera = work.shot(cut.shot)?.take.camera(at: t) else { continue }
+                    seen += 1
+                    if people(i, t).values.count(where: { AutoCrew.shows(camera, $0) }) > 1 { both += 1 }
+                }
+            }
+            // An elbow for a moment is no broken promise.
+            return Double(both) <= Double(seen) * 0.03
         case .oneLens:
             let lenses = scenes.flatMap { work in work.cuts.compactMap { cut in work.shot(cut.shot)?.take.camera(at: cut.time).focalLength } }
             return (lenses.max() ?? 0) - (lenses.min() ?? 0) < 0.5
         case .noMusic: return true
         case .threeCuts: return scenes.allSatisfy { $0.visibleClips.count <= 4 }
         }
+    }
+}
+
+extension CameraState {
+    /// Whether another picture is taken from the same place, in the same direction and with the same lens. Focus may wander.
+    func isWhere(_ other: CameraState) -> Bool {
+        simd_distance(position, other.position) < 0.02 && acos(min(1, simd_dot(forward, other.forward))) < 0.009 && abs(focalLength - other.focalLength) < 0.5
     }
 }
 
@@ -160,10 +192,12 @@ public extension Critics {
     }
 
     /// What the press says about a promise.
-    static func judge(_ rule: Rule, in film: FilmProject) -> FilmReport.Promise {
-        let isKept = film.keeps(rule)
+    static func judge(_ rule: Rule, in film: FilmProject, people: (Int, Double) -> People = { _, _ in [:] }) -> FilmReport.Promise {
+        let isKept = film.keeps(rule, people: people)
         let note = switch rule {
         case .oneLens: isKept ? "One lens from first to last. After a while it feels like one pair of eyes." : "It promised one lens, and could not resist the others."
+        case .still: isKept ? "The camera does not move once. Everybody has to come to it, and we begin to look." : "It wanted to stand still, and could not."
+        case .apart: isKept ? "They are never in one picture. One could cut the silence between them with a knife." : "They were not to share a picture, and there they are, side by side."
         case .noMusic: isKept ? "No music tells us what to feel. We have to find out for ourselves." : "There is music in it after all."
         case .threeCuts: isKept ? "So few cuts that every one of them is news." : "It promised few cuts, and lost its nerve."
         }

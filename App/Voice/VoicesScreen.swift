@@ -31,6 +31,7 @@ struct VoicesScreen: View {
                         ForEach(VoiceGame.allCases.filter { VoiceTape.isPossible || !$0.speaks }) { card($0) }
                     }
                     .remoteRegion()
+                    if let homage = Homage.of(.dubbing) { HomageCard(homage: homage).frame(maxWidth: px(620)) }
                     Text(VoiceTape.isPossible ? say("Every line in this room is said by a voice that was made for the game, or by you. What you record in an exercise is forgotten afterwards, and what you record for a film stays on this device.") : say("Every line in this room is said by a voice that was made for the game.")).font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true).frame(maxWidth: px(620), alignment: .leading)
                 }
                 .padding(.horizontal, px(26)).padding(.bottom, px(40)).frame(maxWidth: px(1180)).frame(maxWidth: .infinity)

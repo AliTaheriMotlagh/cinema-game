@@ -18,8 +18,13 @@ public struct Progress: Codable, Hashable, Sendable {
     public var isMuted: Bool?
     /// Whose body the player has on the set.
     public var body: String?
+    /// The famous films that the player has seen.
+    public var seen: Set<String>?
 
     public init() {}
+
+    public func hasSeen(_ film: Classic) -> Bool { seen?.contains(film.id) == true }
+    public mutating func see(_ film: Classic, _ hasSeen: Bool) { if hasSeen { seen = (seen ?? []).union([film.id]) } else { seen?.remove(film.id) } }
 
     public func best(_ lesson: String) -> Int { records[lesson]?.best ?? 0 }
     public func attempts(_ lesson: String) -> Int { records[lesson]?.attempts ?? 0 }

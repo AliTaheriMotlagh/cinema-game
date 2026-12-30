@@ -136,6 +136,7 @@ struct FloorWrap: View {
             VStack(alignment: .leading, spacing: px(14)) {
                 Text(wrap.isShown ? say("That is how it is done.") : say("That is a wrap for you.")).font(.title(26 * scale)).accessibilityAddTraits(.isHeader)
                 TakePaper(verdict: wrap.verdict, name: host.name(of: wrap.verdict.by), scale: scale).readByRemote()
+                if let homage = Homage.of(.floor(wrap.task.id)) { HomageCard(homage: homage).readByRemote() }
                 if !room.isShallow { ways }
             }
             .frame(maxWidth: px(440 * scale), alignment: .leading)

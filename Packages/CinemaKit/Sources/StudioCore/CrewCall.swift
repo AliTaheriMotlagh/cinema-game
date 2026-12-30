@@ -83,7 +83,7 @@ public struct CrewCall: Sendable {
         work.performance = play
         if work.needsLight { light(&work, meter: meter) }
         cover(&work)
-        if work.cuts.isEmpty { work.cuts = AutoCrew.edit(work) }
+        if work.cuts.isEmpty { work.cuts = cut(work) }
         measure(&work, meter: meter)
     }
 
@@ -95,8 +95,14 @@ public struct CrewCall: Sendable {
         let step = 0.1, count = Int((play.duration / step).rounded(.up)) + 1
         let all = (0 ... count).map { people(state, play, at: Double($0) * step) }
         for angle in AutoCrew.Angle.allCases where !work.shots.contains(where: { $0.angle == angle && !$0.isPlayers }) {
-            work.shots.append(AutoCrew.shoot(angle, state: state, performance: play, manifest: manifest, lens: work.rule?.lens) { all[min(count, Int(($0 / step).rounded()))] })
+            work.shots.append(AutoCrew.shoot(angle, state: state, performance: play, manifest: manifest, rule: work.rule) { all[min(count, Int(($0 / step).rounded()))] })
         }
+    }
+
+    /// The crew's own edit. A camera that cannot follow anybody may lose them, so then somebody looks at every picture first.
+    public func cut(_ work: SceneWork) -> [Cut] {
+        guard work.rule == .still, let play = work.performance else { return AutoCrew.edit(work) }
+        return AutoCrew.edit(work) { people(work.state, play, at: $0) }
     }
 
     /// Reads the light on the faces each used shot favours.

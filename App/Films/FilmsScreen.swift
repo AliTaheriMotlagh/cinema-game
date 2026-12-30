@@ -25,12 +25,12 @@ struct FilmsScreen: View {
                         .scrollIndicators(.never).scrollClipDisabled()
                     }
                     Button { beginOwn() } label: { OwnCover() }.buttonStyle(Press()).accessibilityIdentifier("ownFilm")
-                    Text(say("Or take a script that is ready")).font(.label(16)).foregroundStyle(Theme.dim)
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: px(230)), spacing: px(14), alignment: .top)], spacing: px(14)) {
-                        ForEach(Story.all) { story in
-                            Button { begin(story) } label: { ScriptCover(story: story) }.buttonStyle(Press()).accessibilityIdentifier("story.\(story.id)")
-                        }
+                    VStack(alignment: .leading, spacing: px(3)) {
+                        Text(say("Or take a script that is ready")).font(.title(24)).accessibilityAddTraits(.isHeader)
+                        Text(say("Each of them does what a famous scene has done, with people and words of its own.")).font(.label(15)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
                     }
+                    scripts("After Iranian films", Story.all.filter { $0.homage?.film.isIranian == true })
+                    scripts("After films of the world", Story.all.filter { $0.homage?.film.isIranian != true })
                 }
                 .padding(.horizontal, px(20)).padding(.top, px(20)).padding(.bottom, px(40))
             }
@@ -40,10 +40,17 @@ struct FilmsScreen: View {
         .onAppear { game.sound.ambience(set: nil) }
     }
 
-    private func begin(_ story: Story) {
-        let film = game.newFilm(story)
-        game.path.append(.film(film.id))
+    @ViewBuilder private func scripts(_ title: String, _ stories: [Story]) -> some View {
+        Text(title.said).font(.label(17)).foregroundStyle(Theme.lamp).padding(.bottom, -px(10)).accessibilityAddTraits(.isHeader)
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: px(230)), spacing: px(14), alignment: .top)], spacing: px(14)) {
+            ForEach(stories) { story in
+                Button { begin(story) } label: { ScriptCover(story: story) }.buttonStyle(Press()).accessibilityIdentifier("story.\(story.id)")
+            }
+        }
+        .remoteRegion()
     }
+
+    private func begin(_ story: Story) { game.path.append(.film(game.begin(story).id)) }
 
     /// An empty page. The film's own board is right behind it.
     private func beginOwn() {
@@ -73,26 +80,30 @@ private struct OwnCover: View {
     }
 }
 
-/// The front page of a script.
+/// A script with a picture of its first scene, and the famous film that it has learnt from.
 private struct ScriptCover: View {
     var story: Story
 
     private var names: String { story.parts.keys.sorted().map(story.character).joined(separator: say(" and ")) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: px(9)) {
-            Text(story.genre.said).font(.label(13)).opacity(0.6)
-            Text(story.title.said).font(.script(23, bold: true))
-            Text(story.logline.said).font(.script(14)).fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: px(6))
-            Text(story.scenes.count == 1 ? say("1 scene. \(names).") : say("\(story.scenes.count) scenes. \(names).")).font(.script(12)).opacity(0.7)
+        VStack(alignment: .leading, spacing: 0) {
+            ScenePhoto(id: story.scenes[0].id).overlay(alignment: .topLeading) {
+                Text(story.genre.said).font(.label(12.5)).foregroundStyle(.white).padding(.horizontal, px(8)).frame(height: px(24)).background(.black.opacity(0.62), in: .rect(cornerRadius: px(4))).padding(px(8))
+            }
+            VStack(alignment: .leading, spacing: px(6)) {
+                Text(story.title.said).font(.title(20)).fixedSize(horizontal: false, vertical: true)
+                Text(story.logline.said).font(.script(13.5)).fixedSize(horizontal: false, vertical: true)
+                Text(story.scenes.count == 1 ? say("1 scene. \(names).") : say("\(story.scenes.count) scenes. \(names).")).font(.script(12)).opacity(0.7)
+                Spacer(minLength: px(4))
+                if let film = story.homage?.film {
+                    Rectangle().fill(Theme.ink.opacity(0.2)).frame(height: 1)
+                    Text(say("After “\(film.title)”, \(film.year)")).font(.label(13)).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .padding(px(14)).frame(maxWidth: .infinity, minHeight: px(168), alignment: .topLeading)
         }
-        .multilineTextAlignment(.leading).foregroundStyle(Theme.ink).padding(px(18)).frame(maxWidth: .infinity, minHeight: px(190), alignment: .topLeading)
-        .background(Theme.paper(.story), in: .rect(cornerRadius: px(3)))
-        .overlay(alignment: .leading) {
-            // Three brass fasteners.
-            VStack { ForEach(0 ..< 3, id: \.self) { _ in Circle().fill(Color(red: 0.72, green: 0.58, blue: 0.3)).frame(width: px(6), height: px(6)); Spacer() } }.padding(.vertical, px(22)).padding(.leading, px(5))
-        }
+        .multilineTextAlignment(.leading).foregroundStyle(Theme.ink).background(Theme.paper(.story)).clipShape(.rect(cornerRadius: px(5))).contentShape(.rect)
         .accessibilityElement(children: .combine)
     }
 }

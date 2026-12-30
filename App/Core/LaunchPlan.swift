@@ -7,6 +7,7 @@ import Wording
 ///     -freshStart          a new player, whose files are thrown away
 ///     -vault NAME          a player of its own whose files stay, for tests that start the game twice
 ///     -openCareer          the crew list
+///     -openClassics        the shelf of famous films
 ///     -openRole ID         one job
 ///     -openLesson ID       a lesson, and -walkOn to skip its brief
 ///     -openShift ROLE      a day in one job
@@ -40,7 +41,7 @@ import Wording
 /// macOS reads the command line in pairs and takes what is left over for a file to open, and then no window comes. So on
 /// a Mac a switch in front of another one gets a value: -freshStart YES -openLesson op.closeup.
 struct LaunchPlan {
-    var startsFresh = false, opensCareer = false, opensHouse = false, opensFilms = false, opensPremiere = false, skipsBrief = false, exportsDraft = false, logs = false, opensOwnPlan = false, opensCameras = false, isHushed = false, isTaped = false, opensDub = false
+    var startsFresh = false, opensCareer = false, opensHouse = false, opensFilms = false, opensPremiere = false, skipsBrief = false, exportsDraft = false, logs = false, opensOwnPlan = false, opensCameras = false, isHushed = false, isTaped = false, opensDub = false, opensClassics = false
     var role: String?, lesson: String?, shift: String?, film: String?, item: String?, assembly: String?
     var rental: RentalGame?
     var voice: VoiceGame?
@@ -62,6 +63,7 @@ struct LaunchPlan {
         func value(_ flag: String) -> String? { arguments.firstIndex(of: flag).flatMap { arguments.indices.contains($0 + 1) ? arguments[$0 + 1] : nil } }
         startsFresh = arguments.contains("-freshStart")
         opensCareer = arguments.contains("-openCareer")
+        opensClassics = arguments.contains("-openClassics")
         opensFilms = arguments.contains("-openFilms")
         opensPremiere = arguments.contains("-openPremiere")
         opensDub = arguments.contains("-openDub")
@@ -100,5 +102,5 @@ struct LaunchPlan {
     /// Prints every English word that a player of the Persian game gets to see.
     static func watchWords() { if current.logs { Wording.whenMissing { FileHandle.standardOutput.write(Data("unsaid \($0)\n".utf8)) } } }
 
-    var goesSomewhere: Bool { opensOwnPlan || opensCareer || opensFilms || opensHouse || item != nil || assembly != nil || rental != nil || voice != nil || menu != nil || floor != nil || opensSets || opensVoices || role != nil || lesson != nil || shift != nil || film != nil }
+    var goesSomewhere: Bool { opensOwnPlan || opensCareer || opensClassics || opensFilms || opensHouse || item != nil || assembly != nil || rental != nil || voice != nil || menu != nil || floor != nil || opensSets || opensVoices || role != nil || lesson != nil || shift != nil || film != nil }
 }

@@ -155,6 +155,16 @@ public extension FilmProject {
         case "longest": ScoreSettings(tempo: 58, minor: 0.6, tension: 0.1, density: 0.3, seed: 43)
         case "parents": ScoreSettings(tempo: 108, minor: 0.35, tension: 0.2, density: 0.45, seed: 47)
         case "eleven": ScoreSettings(tempo: 80, minor: 0.95, tension: 0.75, density: 0.25, seed: 53)
+        case "sides": ScoreSettings(tempo: 96, minor: 0.2, tension: 0.05, density: 0.4, seed: 59)
+        case "key": ScoreSettings(tempo: 76, minor: 0.35, tension: 0.15, density: 0.3, seed: 61)
+        case "lamp": ScoreSettings(tempo: 54, minor: 0.6, tension: 0.1, density: 0.25, seed: 67)
+        case "other": ScoreSettings(tempo: 60, minor: 0.45, tension: 0.15, density: 0.25, seed: 71)
+        case "calls": ScoreSettings(tempo: 48, minor: 0.55, tension: 0.05, density: 0.15, seed: 73)
+        case "sugar": ScoreSettings(tempo: 112, minor: 0.15, tension: 0.15, density: 0.45, seed: 79)
+        case "drip": ScoreSettings(tempo: 100, minor: 0.25, tension: 0.1, density: 0.35, seed: 83)
+        case "linen": ScoreSettings(tempo: 58, minor: 0.9, tension: 0.45, density: 0.25, seed: 89)
+        case "first": ScoreSettings(tempo: 66, minor: 0.5, tension: 0.05, density: 0.35, seed: 97)
+        case "window": ScoreSettings(tempo: 70, minor: 0.95, tension: 0.8, density: 0.15, seed: 101)
         default: ScoreSettings(tempo: 64, minor: 0.9, tension: 0.4, density: 0.3, seed: 2)
         }
     }

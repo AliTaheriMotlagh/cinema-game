@@ -240,6 +240,9 @@ public enum AutoCrew {
         }
     }
 
+    /// Nearest place a camera fits, for whoever stands one from another file.
+    static func fitted(_ place: SIMD3<Float>, _ manifest: SetManifest?) -> SIMD3<Float> { inside(place, manifest) }
+
     /// Nearest place a camera fits, clear of the walls.
     private static func inside(_ place: SIMD3<Float>, _ manifest: SetManifest?) -> SIMD3<Float> {
         guard let m = manifest else { return place }
