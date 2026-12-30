@@ -466,3 +466,78 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testFamousFilms]' started.
     t =   373.97s         Find the Target Application 'com.rollcredits.game'
     t =   374.08s         Find the Target Application 'com.rollcredits.game'
     t =   375.16s     Wait for com.rollcredits.game to idle
+    t =   376.76s Checking existence of `"classic.stilllife" Button`
+    t =   377.17s Find the "classic.stilllife" Button
+    t =   377.53s Find the "classic.stilllife" Button
+    t =   377.75s Waiting 20.0s for "classic.stilllife" Button to exist
+    t =   378.77s     Checking `Expect predicate `existsNoRetry == 1` for object "classic.stilllife" Button`
+    t =   378.79s         Checking existence of `"classic.stilllife" Button`
+    t =   387.77s Find the "classic.stilllife" Button
+    t =   389.99s Find the "classic.stilllife" Button
+    t =   390.62s Find the "classic.stilllife" Button
+    t =   391.25s Tap "classic.stilllife" Any
+    t =   391.25s     Wait for com.rollcredits.game to idle
+    t =   391.26s     Find the "classic.stilllife" Any
+    t =   391.91s     Check for interrupting elements affecting "classic.stilllife" Button
+    t =   394.08s     Synthesize event
+    t =   395.28s     Wait for com.rollcredits.game to idle
+    t =   395.31s Find the Target Application 'com.rollcredits.game'
+    t =   395.71s Checking existence of `"go.film.calls" Any`
+    t =   399.70s Find the "go.film.calls" Any
+    t =   400.44s Find the "go.film.calls" Button
+    t =   403.07s Waiting 20.0s for "go.film.calls" Button to exist
+    t =   404.13s     Checking `Expect predicate `existsNoRetry == 1` for object "go.film.calls" Button`
+    t =   404.14s         Checking existence of `"go.film.calls" Button`
+    t =   405.17s Find the "go.film.calls" Button
+    t =   406.92s Find the "go.film.calls" Button
+    t =   407.43s Find the "go.film.calls" Button
+    t =   408.00s Tap "go.film.calls" Any
+    t =   408.00s     Wait for com.rollcredits.game to idle
+    t =   408.01s     Find the "go.film.calls" Any
+    t =   408.50s     Check for interrupting elements affecting "go.film.calls" Button
+    t =   408.60s     Synthesize event
+    t =   408.93s     Wait for com.rollcredits.game to idle
+    t =   409.10s Waiting 30.0s for "teacher" Any to exist
+    t =   410.13s     Checking `Expect predicate `existsNoRetry == 1` for object "teacher" Any`
+    t =   410.14s         Checking existence of `"teacher" Any`
+    t =   411.35s Find the Target Application 'com.rollcredits.game'
+    t =   411.58s Checking existence of `"theirWay" Any`
+    t =   411.69s Find the "theirWay" Any
+    t =   412.03s Find the "theirWay" Switch
+    t =   412.66s Waiting 20.0s for "theirWay" Switch to exist
+    t =   413.71s     Checking `Expect predicate `existsNoRetry == 1` for object "theirWay" Switch`
+    t =   413.71s         Checking existence of `"theirWay" Switch`
+    t =   414.20s Find the "theirWay" Switch
+    t =   415.36s Find the "theirWay" Switch
+    t =   416.47s Find the "theirWay" Switch
+    t =   417.04s Tap "theirWay" Any
+    t =   417.04s     Wait for com.rollcredits.game to idle
+    t =   417.06s     Find the "theirWay" Any
+    t =   417.79s     Check for interrupting elements affecting "theirWay" Switch
+    t =   418.24s     Synthesize event
+    t =   418.60s     Wait for com.rollcredits.game to idle
+    t =   418.83s Added attachment named 'Shot their way'
+    t =   418.85s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFamousFilms]' passed (421.770 seconds).
+Test Suite 'RollCreditsUITests' passed at 2026-12-30 22:05:33.373.
+	 Executed 1 test, with 0 failures (0 unexpected) in 421.770 (421.838) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-30 22:05:33.376.
+	 Executed 1 test, with 0 failures (0 unexpected) in 421.770 (421.842) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 22:05:33.377.
+	 Executed 1 test, with 0 failures (0 unexpected) in 421.770 (421.845) seconds
+2026-12-30 22:05:36.357 xcodebuild[24560:68420] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:05:36.392 xcodebuild[24560:68420] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:05:36.679 xcodebuild[24560:68420] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:05:36.953 xcodebuild[24560:68420] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:05:36.954 xcodebuild[24560:68420] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:05:36.960 xcodebuild[24560:68420] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:05:37.986 xcodebuild[24560:68420] [MT] IDETestOperationsObserverDebug: 465.046 elapsed -- Testing started completed.
+2026-12-30 22:05:37.986 xcodebuild[24560:68420] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-30 22:05:37.986 xcodebuild[24560:68420] [MT] IDETestOperationsObserverDebug: 465.046 sec, +465.046 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-testFamousFilms.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

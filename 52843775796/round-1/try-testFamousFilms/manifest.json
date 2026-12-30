@@ -1,0 +1,53 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E0512A00-C77B-4564-9BF2-EE24E6EBFC23",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "1B72AD42-B256-4365-9487-772E8C4B0CA4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Shot their way_0_83C927E6-1992-4886-82BC-D56A5ED402D0.png",
+        "timestamp" : 1798668330.361
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E0512A00-C77B-4564-9BF2-EE24E6EBFC23",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "58B9DCF5-2315-42E7-8A7E-FA7FDAE9AE1A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The lesson that it teaches_0_7B02185D-D50B-46D3-BA72-FF5F91ED40C3.png",
+        "timestamp" : 1798668046.837
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E0512A00-C77B-4564-9BF2-EE24E6EBFC23",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "55F9033A-6156-4A02-B787-94A95E4065D0.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "One film_0_8ED2687B-90C6-465E-B5AB-D97C52A8FA52.png",
+        "timestamp" : 1798668029.07
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E0512A00-C77B-4564-9BF2-EE24E6EBFC23",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "0D93EDE0-0A95-4D37-A5F2-ECFDECB4FA36.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The shelf_0_A18EC12D-C772-4B8E-AB47-FE4E689746B0.png",
+        "timestamp" : 1798668013.189
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E0512A00-C77B-4564-9BF2-EE24E6EBFC23",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "6F57DC15-7E03-4594-9043-CA6B1A69D1FE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The title with every place_0_C4318006-81C5-4B8C-A58C-1962AD1DFB75.png",
+        "timestamp" : 1798668004.885
+      }
+    ],
+    "testIdentifier" : "RollCreditsUITests/testFamousFilms()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/RollCreditsUITests/testFamousFilms"
+  }
+]
