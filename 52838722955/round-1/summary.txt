@@ -27,3 +27,4 @@ macro expansion #expect:1:56: [1;33mwarning: [1;39m'#require(_:_:)' is redunda
 ↳ Target Platform: arm64e-apple-macos14.0
 ✔ Test run with 18 tests in 5 suites passed after 0.002 seconds.
 PASS films (59 s)
+PASS scenes (120 s)
