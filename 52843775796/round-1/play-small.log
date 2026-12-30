@@ -2759,3 +2759,319 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryPlaceIsInReach]' sta
     t =   269.93s         Find the Target Application 'com.rollcredits.game'
     t =   270.01s         Find the Target Application 'com.rollcredits.game'
     t =   270.19s         Find the Target Application 'com.rollcredits.game'
+    t =   270.31s         Find the Target Application 'com.rollcredits.game'
+    t =   271.40s     Wait for com.rollcredits.game to idle
+    t =   271.82s Checking existence of `"story.salt" Any`
+    t =   272.55s Press Target Application 'com.rollcredits.game'[0.50, 0.75] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.50, 0.25] with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   272.55s     Wait for com.rollcredits.game to idle
+    t =   272.57s     Find the Target Application 'com.rollcredits.game'
+    t =   272.66s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   272.78s     Synthesize event
+    t =   272.79s         Find the Target Application 'com.rollcredits.game'
+    t =   272.88s         Find the Target Application 'com.rollcredits.game'
+    t =   272.99s         Find the Target Application 'com.rollcredits.game'
+    t =   273.07s         Find the Target Application 'com.rollcredits.game'
+    t =   273.17s         Find the Target Application 'com.rollcredits.game'
+    t =   274.28s     Wait for com.rollcredits.game to idle
+    t =   274.70s Checking existence of `"story.salt" Any`
+    t =   275.33s Press Target Application 'com.rollcredits.game'[0.50, 0.75] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.50, 0.25] with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   275.33s     Wait for com.rollcredits.game to idle
+    t =   275.35s     Find the Target Application 'com.rollcredits.game'
+    t =   275.46s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   275.55s     Synthesize event
+    t =   275.56s         Find the Target Application 'com.rollcredits.game'
+    t =   275.66s         Find the Target Application 'com.rollcredits.game'
+    t =   275.78s         Find the Target Application 'com.rollcredits.game'
+    t =   275.86s         Find the Target Application 'com.rollcredits.game'
+    t =   275.98s         Find the Target Application 'com.rollcredits.game'
+    t =   277.06s     Wait for com.rollcredits.game to idle
+    t =   277.49s Checking existence of `"story.salt" Any`
+    t =   278.08s Press Target Application 'com.rollcredits.game'[0.50, 0.75] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.50, 0.25] with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   278.08s     Wait for com.rollcredits.game to idle
+    t =   278.09s     Find the Target Application 'com.rollcredits.game'
+    t =   278.19s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   278.32s     Synthesize event
+    t =   278.33s         Find the Target Application 'com.rollcredits.game'
+    t =   278.43s         Find the Target Application 'com.rollcredits.game'
+    t =   278.51s         Find the Target Application 'com.rollcredits.game'
+    t =   278.61s         Find the Target Application 'com.rollcredits.game'
+    t =   278.74s         Find the Target Application 'com.rollcredits.game'
+    t =   279.86s     Wait for com.rollcredits.game to idle
+    t =   280.26s Checking existence of `"story.salt" Any`
+    t =   280.91s Press Target Application 'com.rollcredits.game'[0.50, 0.75] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.50, 0.25] with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   280.91s     Wait for com.rollcredits.game to idle
+    t =   280.91s     Find the Target Application 'com.rollcredits.game'
+    t =   280.98s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   281.08s     Synthesize event
+    t =   281.09s         Find the Target Application 'com.rollcredits.game'
+    t =   281.19s         Find the Target Application 'com.rollcredits.game'
+    t =   281.30s         Find the Target Application 'com.rollcredits.game'
+    t =   281.41s         Find the Target Application 'com.rollcredits.game'
+    t =   281.51s         Find the Target Application 'com.rollcredits.game'
+    t =   282.62s     Wait for com.rollcredits.game to idle
+    t =   283.05s Checking existence of `"story.salt" Any`
+    t =   283.76s Press Target Application 'com.rollcredits.game'[0.50, 0.75] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.50, 0.25] with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   283.76s     Wait for com.rollcredits.game to idle
+    t =   283.76s     Find the Target Application 'com.rollcredits.game'
+    t =   283.87s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   284.00s     Synthesize event
+    t =   284.00s         Find the Target Application 'com.rollcredits.game'
+    t =   284.13s         Find the Target Application 'com.rollcredits.game'
+    t =   284.27s         Find the Target Application 'com.rollcredits.game'
+    t =   284.39s         Find the Target Application 'com.rollcredits.game'
+    t =   284.56s         Find the Target Application 'com.rollcredits.game'
+    t =   285.71s     Wait for com.rollcredits.game to idle
+    t =   286.13s Waiting 20.0s for "story.salt" Any to exist
+    t =   287.14s     Checking `Expect predicate `existsNoRetry == 1` for object "story.salt" Any`
+    t =   287.15s         Checking existence of `"story.salt" Any`
+    t =   287.97s         Capturing element debug description
+    t =   288.16s     Checking `Expect predicate `existsNoRetry == 1` for object "story.salt" Any`
+    t =   288.16s         Checking existence of `"story.salt" Any`
+    t =   288.68s         Capturing element debug description
+    t =   289.14s     Checking `Expect predicate `existsNoRetry == 1` for object "story.salt" Any`
+    t =   289.14s         Checking existence of `"story.salt" Any`
+    t =   289.66s         Capturing element debug description
+    t =   290.17s     Checking `Expect predicate `existsNoRetry == 1` for object "story.salt" Any`
+    t =   290.17s         Checking existence of `"story.salt" Any`
+    t =   290.64s         Capturing element debug description
+    t =   291.14s     Checking `Expect predicate `existsNoRetry == 1` for object "story.salt" Any`
+    t =   291.14s         Checking existence of `"story.salt" Any`
+    t =   291.64s         Capturing element debug description
+    t =   292.17s     Checking `Expect predicate `existsNoRetry == 1` for object "story.salt" Any`
+    t =   292.17s         Checking existence of `"story.salt" Any`
+    t =   292.67s         Capturing element debug description
+    t =   293.14s     Checking `Expect predicate `existsNoRetry == 1` for object "story.salt" Any`
+    t =   293.14s         Checking existence of `"story.salt" Any`
+    t =   293.57s         Capturing element debug description
+    t =   294.14s     Checking `Expect predicate `existsNoRetry == 1` for object "story.salt" Any`
+    t =   294.14s         Checking existence of `"story.salt" Any`
+    t =   294.62s         Capturing element debug description
+    t =   295.14s     Checking `Expect predicate `existsNoRetry == 1` for object "story.salt" Any`
+    t =   295.14s         Checking existence of `"story.salt" Any`
+    t =   295.55s         Capturing element debug description
+    t =   296.14s     Checking `Expect predicate `existsNoRetry == 1` for object "story.salt" Any`
+    t =   296.14s         Checking existence of `"story.salt" Any`
+    t =   296.50s         Capturing element debug description
+    t =   297.15s     Checking `Expect predicate `existsNoRetry == 1` for object "story.salt" Any`
+    t =   297.15s         Checking existence of `"story.salt" Any`
+    t =   297.48s         Capturing element debug description
+    t =   298.14s     Checking `Expect predicate `existsNoRetry == 1` for object "story.salt" Any`
+    t =   298.14s         Checking existence of `"story.salt" Any`
+    t =   298.43s         Capturing element debug description
+    t =   299.16s     Checking `Expect predicate `existsNoRetry == 1` for object "story.salt" Any`
+    t =   299.16s         Checking existence of `"story.salt" Any`
+    t =   299.44s         Capturing element debug description
+    t =   300.17s     Checking `Expect predicate `existsNoRetry == 1` for object "story.salt" Any`
+    t =   300.17s         Checking existence of `"story.salt" Any`
+    t =   300.47s         Capturing element debug description
+    t =   301.14s     Checking `Expect predicate `existsNoRetry == 1` for object "story.salt" Any`
+    t =   301.14s         Checking existence of `"story.salt" Any`
+    t =   301.62s         Capturing element debug description
+    t =   302.14s     Checking `Expect predicate `existsNoRetry == 1` for object "story.salt" Any`
+    t =   302.14s         Checking existence of `"story.salt" Any`
+    t =   302.47s         Capturing element debug description
+    t =   303.21s     Checking `Expect predicate `existsNoRetry == 1` for object "story.salt" Any`
+    t =   303.21s         Checking existence of `"story.salt" Any`
+    t =   303.53s         Capturing element debug description
+    t =   304.16s     Checking `Expect predicate `existsNoRetry == 1` for object "story.salt" Any`
+    t =   304.16s         Checking existence of `"story.salt" Any`
+    t =   304.45s         Capturing element debug description
+    t =   305.17s     Checking `Expect predicate `existsNoRetry == 1` for object "story.salt" Any`
+    t =   305.18s         Checking existence of `"story.salt" Any`
+    t =   305.49s         Capturing element debug description
+    t =   306.13s     Checking `Expect predicate `existsNoRetry == 1` for object "story.salt" Any`
+    t =   306.14s         Checking existence of `"story.salt" Any`
+    t =   306.41s         Capturing element debug description
+    t =   306.41s     Checking existence of `"story.salt" Any`
+    t =   306.94s Collecting debug information to assist test failure triage
+    t =   306.94s     Requesting snapshot of accessibility hierarchy for app with pid 63668
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:260: error: -[RollCreditsUITests.RollCreditsUITests testEveryPlaceIsInReach] : XCTAssertTrue failed - story.salt never appeared
+    t =   307.17s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryPlaceIsInReach]' failed (307.987 seconds).
+2026-12-30 22:30:55.882683+0000 RollCreditsUITests-Runner[42218:125689] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-30 22:30:55.886959+0000 RollCreditsUITests-Runner[42218:163497] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-30 22:30:56.177 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:30:56.178 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:30:56.182 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:30:56.690 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:30:56.717 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:30:56.749 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:30:57.037 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:31:00.400835+0000 RollCreditsUITests-Runner[70079:194682] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-30 22:31:12.179.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-30 22:31:12.187.
+Test Suite 'RollCreditsUITests' started at 2026-12-30 22:31:12.188.
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryStationFitsBothWays]' started.
+    t =     0.02s Start Test at 2026-12-30 22:31:12.208
+    t =     0.08s Set Up
+    t =     0.09s Open com.rollcredits.game
+    t =     0.10s     Launch com.rollcredits.game
+2026-12-30 22:31:12.294 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-30 22:31:12.294 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-30 22:31:12.498 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     0.67s         Interface orientation changed to Landscape Right
+    t =     1.22s         Setting up automation session
+objc[70079]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.YQkG6r/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x107248310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.YQkG6r/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10727c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     8.48s         Wait for com.rollcredits.game to idle
+<unknown>:0: warning: -[RollCreditsUITests.RollCreditsUITests testEveryStationFitsBothWays] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    13.90s Waiting 30.0s for "back" Any to exist
+    t =    14.95s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    14.95s         Checking existence of `"back" Any`
+    t =    15.05s Setting device orientation to Landscape Right
+    t =    15.07s     Device orientation changed to Landscape Right
+    t =    15.26s     Interface orientation changed to Landscape Left
+    t =    15.29s     Wait for com.rollcredits.game to idle
+    t =    17.35s Find the Window (First Match)
+    t =    17.39s Waiting 10.0s for "back" Any to exist
+    t =    18.43s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    18.43s         Checking existence of `"back" Any`
+    t =    18.47s Find the "back" Any
+    t =    18.53s Waiting 10.0s for "steps" Any to exist
+    t =    19.58s     Checking `Expect predicate `existsNoRetry == 1` for object "steps" Any`
+    t =    19.58s         Checking existence of `"steps" Any`
+    t =    19.66s Find the "steps" Any
+    t =    19.73s Waiting 10.0s for "stick" Any to exist
+    t =    20.80s     Checking `Expect predicate `existsNoRetry == 1` for object "stick" Any`
+    t =    20.80s         Checking existence of `"stick" Any`
+    t =    20.87s Find the "stick" Any
+    t =    20.92s Waiting 10.0s for "tool.lens" Any to exist
+    t =    21.98s     Checking `Expect predicate `existsNoRetry == 1` for object "tool.lens" Any`
+    t =    21.98s         Checking existence of `"tool.lens" Any`
+    t =    22.09s Find the "tool.lens" Any
+    t =    22.20s Waiting 10.0s for "dial.Focal length" Any to exist
+    t =    23.26s     Checking `Expect predicate `existsNoRetry == 1` for object "dial.Focal length" Any`
+    t =    23.26s         Checking existence of `"dial.Focal length" Any`
+    t =    23.37s Find the "dial.Focal length" Any
+    t =    23.51s Waiting 10.0s for "showMe" Any to exist
+    t =    24.54s     Checking `Expect predicate `existsNoRetry == 1` for object "showMe" Any`
+    t =    24.55s         Checking existence of `"showMe" Any`
+    t =    24.65s Find the "showMe" Any
+    t =    24.73s Waiting 10.0s for "take" Any to exist
+    t =    25.78s     Checking `Expect predicate `existsNoRetry == 1` for object "take" Any`
+    t =    25.78s         Checking existence of `"take" Any`
+    t =    25.87s Find the "take" Any
+    t =    26.33s Added attachment named 'op.closeup lying'
+    t =    26.33s Setting device orientation to Landscape Left
+    t =    26.34s     Device orientation changed to Landscape Left
+    t =    26.42s     Interface orientation changed to Landscape Right
+    t =    26.42s     Wait for com.rollcredits.game to idle
+    t =    28.44s Find the Window (First Match)
+    t =    28.48s Waiting 10.0s for "back" Any to exist
+    t =    29.52s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    29.52s         Checking existence of `"back" Any`
+    t =    29.59s Find the "back" Any
+    t =    29.66s Waiting 10.0s for "steps" Any to exist
+    t =    30.71s     Checking `Expect predicate `existsNoRetry == 1` for object "steps" Any`
+    t =    30.71s         Checking existence of `"steps" Any`
+    t =    30.81s Find the "steps" Any
+    t =    30.87s Waiting 10.0s for "stick" Any to exist
+    t =    31.91s     Checking `Expect predicate `existsNoRetry == 1` for object "stick" Any`
+    t =    31.91s         Checking existence of `"stick" Any`
+    t =    31.99s Find the "stick" Any
+    t =    32.08s Waiting 10.0s for "tool.lens" Any to exist
+    t =    33.14s     Checking `Expect predicate `existsNoRetry == 1` for object "tool.lens" Any`
+    t =    33.14s         Checking existence of `"tool.lens" Any`
+    t =    33.29s Find the "tool.lens" Any
+    t =    33.38s Waiting 10.0s for "dial.Focal length" Any to exist
+    t =    34.43s     Checking `Expect predicate `existsNoRetry == 1` for object "dial.Focal length" Any`
+    t =    34.43s         Checking existence of `"dial.Focal length" Any`
+    t =    34.64s Find the "dial.Focal length" Any
+    t =    34.88s Waiting 10.0s for "showMe" Any to exist
+    t =    35.95s     Checking `Expect predicate `existsNoRetry == 1` for object "showMe" Any`
+    t =    35.95s         Checking existence of `"showMe" Any`
+    t =    36.03s Find the "showMe" Any
+    t =    36.14s Waiting 10.0s for "take" Any to exist
+    t =    37.18s     Checking `Expect predicate `existsNoRetry == 1` for object "take" Any`
+    t =    37.18s         Checking existence of `"take" Any`
+    t =    37.33s Find the "take" Any
+    t =    37.91s Added attachment named 'op.closeup lying'
+    t =    37.92s Open com.rollcredits.game
+    t =    37.93s     Launch com.rollcredits.game
+    t =    37.93s         Terminate com.rollcredits.game:70450
+2026-12-30 22:31:50.318 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:31:50.564 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    38.23s             Interface orientation changed to Portrait
+2026-12-30 22:31:50.596 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:31:51.178 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-30 22:31:51.178 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-30 22:31:51.245 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    39.21s         Interface orientation changed to Landscape Right
+    t =    39.47s         Setting up automation session
+    t =    48.90s         Wait for com.rollcredits.game to idle
+    t =    54.78s Waiting 30.0s for "back" Any to exist
+    t =    55.83s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    55.83s         Checking existence of `"back" Any`
+    t =    56.26s Setting device orientation to Landscape Right
+    t =    56.32s     Device orientation changed to Landscape Right
+    t =    56.41s     Interface orientation changed to Landscape Left
+    t =    56.45s     Wait for com.rollcredits.game to idle
+    t =    58.52s Find the Window (First Match)
+    t =    58.56s Waiting 10.0s for "back" Any to exist
+    t =    59.62s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    59.62s         Checking existence of `"back" Any`
+    t =    59.71s Find the "back" Any
+    t =    59.81s Waiting 10.0s for "plan" Any to exist
+    t =    60.85s     Checking `Expect predicate `existsNoRetry == 1` for object "plan" Any`
+    t =    60.85s         Checking existence of `"plan" Any`
+    t =    61.17s Find the "plan" Any
+    t =    61.44s Waiting 10.0s for "showMe" Any to exist
+    t =    62.50s     Checking `Expect predicate `existsNoRetry == 1` for object "showMe" Any`
+    t =    62.50s         Checking existence of `"showMe" Any`
+    t =    62.59s Find the "showMe" Any
+    t =    62.73s Waiting 10.0s for "take" Any to exist
+    t =    63.76s     Checking `Expect predicate `existsNoRetry == 1` for object "take" Any`
+    t =    63.76s         Checking existence of `"take" Any`
+    t =    63.90s Find the "take" Any
+    t =    64.49s Added attachment named 'gf.three lying'
+    t =    64.51s Setting device orientation to Landscape Left
+    t =    64.57s     Device orientation changed to Landscape Left
+    t =    64.74s     Interface orientation changed to Landscape Right
+    t =    64.75s     Wait for com.rollcredits.game to idle
+    t =    66.77s Find the Window (First Match)
+    t =    66.79s Waiting 10.0s for "back" Any to exist
+    t =    67.81s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    67.81s         Checking existence of `"back" Any`
+    t =    67.92s Find the "back" Any
+    t =    68.02s Waiting 10.0s for "plan" Any to exist
+    t =    69.07s     Checking `Expect predicate `existsNoRetry == 1` for object "plan" Any`
+    t =    69.07s         Checking existence of `"plan" Any`
+    t =    69.33s Find the "plan" Any
+    t =    69.59s Waiting 10.0s for "showMe" Any to exist
+    t =    70.64s     Checking `Expect predicate `existsNoRetry == 1` for object "showMe" Any`
+    t =    70.65s         Checking existence of `"showMe" Any`
+    t =    70.75s Find the "showMe" Any
+    t =    70.88s Waiting 10.0s for "take" Any to exist
+    t =    71.91s     Checking `Expect predicate `existsNoRetry == 1` for object "take" Any`
+    t =    71.91s         Checking existence of `"take" Any`
+    t =    72.06s Find the "take" Any
+    t =    72.64s Added attachment named 'gf.three lying'
+    t =    72.64s Open com.rollcredits.game
+    t =    72.65s     Launch com.rollcredits.game
+    t =    72.65s         Terminate com.rollcredits.game:72316
+2026-12-30 22:32:25.432 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:32:25.432 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:32:25.436 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    72.94s             Interface orientation changed to Portrait
+2026-12-30 22:32:25.876 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-30 22:32:25.876 xcodebuild[34219:98584] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-30 22:32:25.966 xcodebuild[34219:98584] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    74.07s         Interface orientation changed to Landscape Right
+    t =    74.26s         Setting up automation session
+    t =    80.64s         Wait for com.rollcredits.game to idle
+    t =    85.01s Waiting 30.0s for "back" Any to exist
+    t =    86.06s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    86.06s         Checking existence of `"back" Any`
+    t =    86.16s Setting device orientation to Landscape Right
+    t =    86.17s     Device orientation changed to Landscape Right
+    t =    86.25s     Interface orientation changed to Landscape Left
+    t =    86.25s     Wait for com.rollcredits.game to idle
+    t =    88.27s Find the Window (First Match)
+    t =    88.29s Waiting 10.0s for "back" Any to exist
+    t =    89.31s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    89.32s         Checking existence of `"back" Any`
+    t =    89.39s Find the "back" Any
+    t =    89.42s Waiting 10.0s for "print" Any to exist
