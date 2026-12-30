@@ -1,14 +1,14 @@
- 8268 207504  70.5   00:06 /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
- 8269 276960  68.2   00:06 /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
- 8285 151408  62.7   00:02 /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
-  428  60704  54.4   05:48 /System/Library/CoreServices/iconservicesagent
-  353 191616  23.5   05:52 /usr/libexec/secinitd
-    1  21104  12.3   06:02 /sbin/launchd
+10583 379632  85.4   06:27 /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+    1  20640   1.5   13:32 /sbin/launchd
+ 1904   2208   0.4   11:33 /bin/bash
+ 1064  56032   0.2   12:19 /Users/runner/actions-runner/cached/bin/Runner.Worker
+ 1051  61760   0.2   12:22 /Users/runner/actions-runner/cached/bin/Runner.Listener
+  188  27376   0.1   13:28 /usr/libexec/airportd
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                    54978.
-Pages active:                                 124961.
-Pages inactive:                               141941.
-Pages speculative:                              5196.
+Pages free:                                    21394.
+Pages active:                                 142682.
+Pages inactive:                               142160.
+Pages speculative:                               384.
 Pages throttled:                                   0.
-Pages wired down:                              85109.
-Pages purgeable:                                2013.
+Pages wired down:                              93757.
+Pages purgeable:                                 614.

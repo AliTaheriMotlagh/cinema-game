@@ -932,4 +932,111 @@ Test Suite 'All tests' passed at 2026-12-30 21:04:47.927.
 ◇ Test case passing 1 argument one → (task: "set.boom", scene: "key1") to "A machine that knows the trade finishes every job" started.
 ◇ Test case passing 1 argument one → (task: "set.boom", scene: "sugar1") to "A machine that knows the trade finishes every job" started.
 ◇ Test case passing 1 argument one → (task: "set.boom", scene: "window1") to "A machine that knows the trade finishes every job" started.
-◇ Test case passing 1 argument one → (task: "set.l
+◇ Test case passing 1 argument one → (task: "set.lamp", scene: "salt1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.lamp", scene: "chair2") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.lamp", scene: "inter2") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.lamp", scene: "school1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.lamp", scene: "lamp1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.lamp", scene: "drip1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.frame", scene: "reel1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.frame", scene: "salt2") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.frame", scene: "cafe1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.frame", scene: "ward1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.frame", scene: "roof1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.frame", scene: "other1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.frame", scene: "linen1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.call", scene: "reel2") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.call", scene: "notes1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.call", scene: "cafe2") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.call", scene: "yard1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.call", scene: "sides1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.call", scene: "calls1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.call", scene: "first1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.direct", scene: "inventory1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.direct", scene: "chair1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.direct", scene: "inter1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.direct", scene: "yard2") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.direct", scene: "key1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.direct", scene: "sugar1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.direct", scene: "window1") to "A machine that knows the trade finishes every job" started.
+✔ Test "A machine that knows the trade finishes every job" with 48 test cases passed after 180.848 seconds.
+◇ Test "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "reel1" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "reel2" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "inventory1" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "salt1" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "salt2" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "notes1" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "chair1" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "chair2" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "cafe1" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "cafe2" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "inter1" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "inter2" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "ward1" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "yard1" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "yard2" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "school1" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "roof1" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "sides1" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "key1" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "lamp1" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "other1" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "calls1" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "sugar1" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "drip1" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "linen1" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "first1" to "A set can be made ready on any day" started.
+◇ Test case passing 1 argument scene → "window1" to "A set can be made ready on any day" started.
+✔ Test "A set can be made ready on any day" with 27 test cases passed after 54.365 seconds.
+◇ Test "Nobody is shut in by the camera, and nobody walks through it" started.
+◇ Test case passing 1 argument isLed → false to "Nobody is shut in by the camera, and nobody walks through it" started.
+◇ Test case passing 1 argument isLed → true to "Nobody is shut in by the camera, and nobody walks through it" started.
+✔ Test "Nobody is shut in by the camera, and nobody walks through it" with 2 test cases passed after 0.245 seconds.
+◇ Test "Nobody swings to and fro at a narrow corner" started.
+◇ Test case passing 1 argument lampAt → 0.42 to "Nobody swings to and fro at a narrow corner" started.
+◇ Test case passing 1 argument lampAt → 0.45 to "Nobody swings to and fro at a narrow corner" started.
+✔ Test "Nobody swings to and fro at a narrow corner" with 2 test cases passed after 0.216 seconds.
+◇ Test "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.act" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.run" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.slate" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.boom" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.lamp" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.frame" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.call" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.direct" to "Care is worth something, and whoever has none gets home as well" started.
+✔ Test "Care is worth something, and whoever has none gets home as well" with 8 test cases passed after 35.685 seconds.
+◇ Test "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "alley" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "cafe" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "desert" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "interview" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "living" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "office" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "roof" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "school" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "stage" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "ward" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "yard" to "Everybody has a place on the set, and there is a way to it" started.
+✔ Test "Everybody has a place on the set, and there is a way to it" with 11 test cases passed after 1.810 seconds.
+◇ Test "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "reel1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "reel2" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "inventory1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "salt1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "salt2" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "notes1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "chair1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "chair2" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "cafe1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "cafe2" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "inter1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "inter2" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "ward1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "yard1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "yard2" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "school1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "roof1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "sides1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "key1" to "No lamp shuts in w
