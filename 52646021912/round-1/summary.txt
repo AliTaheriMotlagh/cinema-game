@@ -18,3 +18,4 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testBothLanguages]' passed (4
 	 Executed 1 test, with 0 failures (0 unexpected) in 43.261 (43.266) seconds
 	 Executed 1 test, with 0 failures (0 unexpected) in 43.261 (43.270) seconds
 PASS try-testBothLanguages (176 s)
+try-testAwayWhileEditingAndFilming on iPhone 17e, iOS-26-5
