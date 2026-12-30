@@ -1,0 +1,2 @@
+ad84a57 The camera test is looked at on the board, not opened again
+PASS mac (447 s)
