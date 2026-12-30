@@ -141,9 +141,38 @@ struct BackButton: View {
     }
 }
 
+/// From deep inside the studio straight back to the title. At one's work there is only the way out of it.
+private struct HomeButton: View {
+    @Environment(Game.self) private var game
+    @Environment(\.isCovered) private var isCovered
+
+    var body: some View {
+        if game.path.count > 1, !isCovered { MonitorButton(symbol: "house.fill", label: "Back to the title") { game.path = [] }.accessibilityIdentifier("home").comesLast() }
+    }
+}
+
 extension View {
     /// The way out stands in the corner of the glass, not in the corner of the safe area.
     func inCorner() -> some View { modifier(Corner()) }
+}
+
+extension BackButton {
+    func inCorner() -> some View { InCorner(back: self) }
+
+    private struct InCorner: View {
+        @Environment(\.room) private var room
+        var back: BackButton
+
+        var body: some View {
+            // Beside a page there is room below the way back. On a narrow screen the page begins below both of them.
+            let layout = room.isNarrow ? AnyLayout(HStackLayout(spacing: px(8))) : AnyLayout(VStackLayout(spacing: px(8)))
+            layout {
+                back
+                if back.symbol == "chevron.backward" { HomeButton() }
+            }
+            .modifier(Corner())
+        }
+    }
 }
 
 private struct Corner: ViewModifier {

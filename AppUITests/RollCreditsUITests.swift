@@ -292,6 +292,11 @@ final class RollCreditsUITests: XCTestCase {
         keep("The lesson that it teaches")
         wayOut().tap()
         XCTAssertTrue(element("classicTitle").waitForExistence(timeout: 20), "The way back does not lead to the film")
+        // From anywhere inside the studio one touch leads to the title, and the shelf keeps what was seen.
+        tap("home")
+        XCTAssertTrue(element("classics").waitForExistence(timeout: 20), "There is no short way to the title")
+        tap("classics")
+        reach("classic.stilllife")
         // And from there straight into the script that was written after it.
         reach("go.film.calls")
         XCTAssertTrue(element("teacher").waitForExistence(timeout: 30), "The film does not say whom it has learnt from")
