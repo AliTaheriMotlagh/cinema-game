@@ -1,3 +1,8 @@
 0f24036 The camera test is looked at on the board, not opened again [skip ci]
 PASS ios (373 s)
 try-testCameraTest on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.RollCreditsUITests testCameraTest]' passed (107.495 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 107.495 (107.500) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 107.495 (107.501) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 107.495 (107.503) seconds
+PASS try-testCameraTest (449 s)

@@ -1,0 +1,89 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "D38DFD39-529D-4B73-9DD4-9A6A383147A2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The board with a camera_0_5F04D594-22AC-4C91-A061-C2D769E21DD1.png",
+        "timestamp" : 1798591516.84
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "6FD72D54-4A37-40FF-A4A6-DD2405CB3E87.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Guess the difference 5_0_C1D73993-B788-4EBC-A40C-D5684AAD3228.png",
+        "timestamp" : 1798591485.334
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "1C9A0DAF-E14B-4B3C-B7BE-5EA80A2B52C1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Guess the difference 4_0_25DD57F7-6422-46D5-BD7B-C5A7B3E28807.png",
+        "timestamp" : 1798591476.908
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "4B47D59B-A2EB-4EFD-8DE0-69F7BE833DAA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Guess the difference 3_0_E4CD29C0-E963-4B1E-AC09-96EC6DEEC30E.png",
+        "timestamp" : 1798591472.766
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "321B0EC2-E024-4C78-9BED-D94D217F7439.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Guess the difference 2_0_BD7721B2-3D84-49DE-8EF3-95B91AC4C14E.png",
+        "timestamp" : 1798591467.894
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "EBC02B38-B8EC-4EBF-9E01-FF6B262AE904.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Guess the difference 1_0_52811CB5-3594-4031-A1A4-4BE222ECAA6D.png",
+        "timestamp" : 1798591464.158
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "FAB930DE-03DD-41DA-A120-6ED2EC33AE0F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "One of them large_0_2DDE0AD5-1A38-4933-8F1C-2C8BC8A52C81.png",
+        "timestamp" : 1798591454.074
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "9EB87410-1AAF-4B69-8FD0-1769EB61B12A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Both cameras_0_46F7DEC3-6638-49A0-AA14-5A23293B44AC.png",
+        "timestamp" : 1798591451.585
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "704C8428-5ABC-4C28-8D35-470415FA2008.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Camera B_0_E783219A-4805-4D08-AABE-5AFF73338CD3.png",
+        "timestamp" : 1798591448.343
+      }
+    ],
+    "testIdentifier" : "RollCreditsUITests/testCameraTest()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/RollCreditsUITests/testCameraTest"
+  }
+]
