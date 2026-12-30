@@ -14,3 +14,4 @@ graphics memory: 301 MB at most
 Tools/tour.sh: line 89: 34888 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" > "$log" 2> "$log.err"
 PASS tour-mac (706 s)
 SKIP tour-fa-small
+SKIP tour-cut-pro
