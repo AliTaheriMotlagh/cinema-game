@@ -1039,4 +1039,616 @@ Test Suite 'All tests' passed at 2026-12-30 21:04:47.927.
 ◇ Test case passing 1 argument id → "school1" to "No lamp shuts in whoever has to walk" started.
 ◇ Test case passing 1 argument id → "roof1" to "No lamp shuts in whoever has to walk" started.
 ◇ Test case passing 1 argument id → "sides1" to "No lamp shuts in whoever has to walk" started.
-◇ Test case passing 1 argument id → "key1" to "No lamp shuts in w
+◇ Test case passing 1 argument id → "key1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "lamp1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "other1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "calls1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "sugar1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "drip1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "linen1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "first1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "window1" to "No lamp shuts in whoever has to walk" started.
+✔ Test "No lamp shuts in whoever has to walk" with 27 test cases passed after 4.009 seconds.
+◇ Test "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("reel1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("reel1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("reel2", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("reel2", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("inventory1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("inventory1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("salt1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("salt1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("salt2", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("salt2", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("notes1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("notes1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("chair1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("chair1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("chair2", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("cafe1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("cafe1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("cafe2", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("cafe2", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("inter1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("inter1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("inter2", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("inter2", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("ward1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("ward1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("yard1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("yard1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("yard2", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("yard2", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("school1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("school1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("roof1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("roof1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("sides1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("sides1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("key1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("key1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("lamp1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("lamp1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("other1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("other1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("calls1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("calls1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("sugar1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("sugar1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("drip1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("drip1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("linen1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("linen1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("first1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("first1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("window1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("window1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+✔ Test "Whoever plays somebody on a chair sits on it when the camera runs" with 53 test cases passed after 5.158 seconds.
+◇ Test "What was shot on the set becomes a scene of a film" started.
+✔ Test "What was shot on the set becomes a scene of a film" passed after 6.367 seconds.
+◇ Test "Films and players from before the set opened are still there" started.
+✔ Test "Films and players from before the set opened are still there" passed after 0.014 seconds.
+◇ Test "The next job is always one that is still open" started.
+✔ Test "The next job is always one that is still open" passed after 0.026 seconds.
+◇ Test "Every job says who gives it, what it is for and how it is done" started.
+✔ Test "Every job says who gives it, what it is for and how it is done" passed after 0.001 seconds.
+◇ Test "A newcomer learns to walk, to look round and to talk, each of them once" started.
+✔ Test "A newcomer learns to walk, to look round and to talk, each of them once" passed after 0.001 seconds.
+◇ Test "A lamp without a sandbag falls sooner or later, and Viktor says so" started.
+✔ Test "A lamp without a sandbag falls sooner or later, and Viktor says so" passed after 5.116 seconds.
+◇ Test "The lamp that somebody has set burns in the film as well" started.
+✔ Test "The lamp that somebody has set burns in the film as well" passed after 2.710 seconds.
+◇ Test "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .bell to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .bells to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .breaker to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .clap to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .radio to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .tape to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .lift to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .put to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .powder to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .shutter to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .thunder to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .plane to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .rustle to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .fridge to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .hammer to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .trolley to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .creak to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .crash to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .ring to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .tune to "Whatever happens on the set can be heard" started.
+✔ Test "Whatever happens on the set can be heard" with 20 test cases passed after 0.096 seconds.
+◇ Test "The studio lives between two takes, and holds its breath under the red lamp" started.
+✔ Test "The studio lives between two takes, and holds its breath under the red lamp" passed after 0.139 seconds.
+◇ Test "Nobody plays against their own face" started.
+✔ Test "Nobody plays against their own face" passed after 0.001 seconds.
+✔ Suite "On set" passed after 405.223 seconds.
+✔ Test run with 175 tests in 31 suites passed after 405.225 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Lamps" started.
+◇ Suite LocationTests started.
+◇ Suite WalkerTests started.
+◇ Suite "Performance" started.
+◇ Suite "Camera" started.
+◇ Suite "Speech" started.
+◇ Test "Every fixture gives light, and dimming takes it away" started.
+◇ Test "Diffusion costs light and makes the source bigger" started.
+◇ Test "A window is a hole of the size that was measured" started.
+◇ Test "A lamp stands on the table it was put on" started.
+◇ Test "Every prop stands on the floor, on its table or on the wall, at its own size" started.
+◇ Test "Walls look into the room" started.
+◇ Test "Nothing can be put where it does not fit" started.
+◇ Test "A lamp that is carried out of the set takes its light along" started.
+◇ Test "Every set that is built can be drawn" started.
+◇ Test "A place sounds like what stands in it" started.
+◇ Test "Every lamp has a switch that turns off its own shade and no other" started.
+◇ Test "A piece of a day is the same as in the day" started.
+◇ Test "A way is as long as somebody walks it, and a place that nobody gets to has none" started.
+◇ Test "Whoever is going to sit has their head where the camera looks for it" started.
+◇ Test "Whoever stands between the eye and the body it follows is in the way, and nobody else is" started.
+◇ Test "Whoever sits down sits on the chair and gets up again" started.
+◇ Test "The way leads round whatever stands there" started.
+◇ Test "The foot that carries somebody stays where it is" started.
+◇ Test "Whoever walks into a wall goes along it" started.
+◇ Test "A performance from before opens, and one without new things looks like one from before" started.
+◇ Test "Hands close round a pole and stay on it" started.
+◇ Test "Walking gets there and stops" started.
+◇ Test "Takes survive being saved" started.
+◇ Test "Somebody who stands on the goal does not close the way to it" started.
+◇ Test "Lines follow each other, and recorded lines keep their length" started.
+◇ Test "Aiming puts the target in the middle of the frame" started.
+◇ Test "A take plays back what was recorded" started.
+◇ Test "Panning past south takes the short way round" started.
+◇ Test case passing 1 argument id → "fresnel650" to "Every fixture gives light, and dimming takes it away" started.
+◇ Test case passing 1 argument id → "fresnel2k" to "Every fixture gives light, and dimming takes it away" started.
+◇ Test case passing 1 argument id → "pocket" to "Every fixture gives light, and dimming takes it away" started.
+◇ Test case passing 1 argument id → "daylight1200" to "Every fixture gives light, and dimming takes it away" started.
+◇ Test case passing 1 argument id → "panel" to "Every fixture gives light, and dimming takes it away" started.
+◇ Test case passing 1 argument id → "daylight4k" to "Every fixture gives light, and dimming takes it away" started.
+◇ Test case passing 1 argument id → "softbox" to "Every fixture gives light, and dimming takes it away" started.
+◇ Test "Longer lines take longer" started.
+◇ Test case passing 1 argument id → "book" to "Every fixture gives light, and dimming takes it away" started.
+◇ Test case passing 1 argument id → "tube" to "Every fixture gives light, and dimming takes it away" started.
+◇ Test case passing 1 argument id → "lantern" to "Every fixture gives light, and dimming takes it away" started.
+◇ Test "Mouth shapes stay inside the line and in order" started.
+◇ Test case passing 1 argument place → Location(key: "BB519011-3326-4B69-8241-65C2689FC26F", name: "A flat", isOutside: false, width: 4.2, height: 2.7, depth: 3.6, ground: StageModel.Location.Ground.parquet, surface: StageModel.Location.Surface.paint, paint: SIMD3<Double>(1.0, 1.0, 1.0), walls: Set([StageModel.Location.Wall.front, StageModel.Location.Wall.left, StageModel.Location.Wall.right, StageModel.Location.Wall.back]), opensUp: false, openings: [StageModel.Location.Opening(id: "B5CA141E-C399-4264-842D-4C2C92715121", isDoor: false, wall: StageModel.Location.Wall.left, offset: 0.0, width: 1.6, height: 1.4, sill: 0.9, cover: StageModel.Location.Cover.bare), StageModel.Location.Opening(id: "97114CDB-245B-4C94-9B3D-5919EF3ECE81", isDoor: true, wall: StageModel.Location.Wall.right, offset: 0.9, width: 0.9, height: 2.05, sill: 0.0, cover: StageModel.Location.Cover.bare)], pieces: [StageModel.Location.Piece(id: "EC524E65-A5EF-4EC1-A84D-601BF11A70A0", prop: "sofa", x: 0.0, z: -1.3, turn: 0.0), StageModel.Location.Piece(id: "A4D704F5-2332-46E5-850C-E5BFAC24898E", prop: "coffeeTable", x: 0.0, z: -0.2, turn: 0.0)], marks: [StageModel.Mark(id: "centre", label: "Centre of the room", position: SIMD3<Float>(0.5, 0.0, 0.8), facing: 3.1415925, posture: StageModel.Mark.Posture.stand), StageModel.Mark(id: "sofa", label: "In front of the sofa", position: SIMD3<Float>(-0.6, 0.0, -0.75), facing: 0.0, posture: StageModel.Mark.Posture.stand), StageModel.Mark(id: "window", label: "At the window", position: SIMD3<Float>(-1.55, 0.0, 0.1), facing: 1.2, posture: StageModel.Mark.Posture.stand), StageModel.Mark(id: "door", label: "At the door", position: SIMD3<Float>(1.55, 0.0, -0.9), facing: -1.2, posture: StageModel.Mark.Posture.stand)], view: StageModel.Location.View.street, facing: 0.0, latitude: 35.7, day: 100, amperes: 16.0) to "Every set that is built can be drawn" started.
+◇ Test case passing 1 argument cast → "theo" to "Whoever is going to sit has their head where the camera looks for it" started.
+◇ Test case passing 1 argument cast → "mara" to "Whoever is going to sit has their head where the camera looks for it" started.
+◇ Test case passing 1 argument place → Location(key: "8D39DE42-8C92-41E7-A406-305FA1CAF8EE", name: "A yard", isOutside: true, width: 10.0, height: 5.0, depth: 10.0, ground: StageModel.Location.Ground.asphalt, surface: StageModel.Location.Surface.brick, paint: SIMD3<Double>(1.0, 1.0, 1.0), walls: Set([StageModel.Location.Wall.back]), opensUp: true, openings: [StageModel.Location.Opening(id: "1A3FFE11-705D-4EE3-9E69-033C82BDDD89", isDoor: false, wall: StageModel.Location.Wall.back, offset: -2.0, width: 1.6, height: 1.4, sill: 0.9, cover: StageModel.Location.Cover.bare), StageModel.Location.Opening(id: "1FD1F9FF-AC49-44A3-8D47-893481F73A66", isDoor: true, wall: StageModel.Location.Wall.back, offset: 1.5, width: 0.9, height: 2.05, sill: 0.0, cover: StageModel.Location.Cover.bare)], pieces: [StageModel.Location.Piece(id: "F14F9E34-6282-4455-AC6F-72B5F4A4270A", prop: "crate", x: -3.6, z: -4.4, turn: 0.0)], marks: [StageModel.Mark(id: "centre", label: "In the middle", position: SIMD3<Float>(0.6, 0.0, 0.0), facing: 3.1415925, posture: StageModel.Mark.Posture.stand), StageModel.Mark(id: "wall", label: "At the wall", position: SIMD3<Float>(-0.6, 0.0, -4.2), facing: 0.0, posture: StageModel.Mark.Posture.stand), StageModel.Mark(id: "door", label: "At the door", position: SIMD3<Float>(1.5, 0.0, -4.1), facing: 0.0, posture: StageModel.Mark.Posture.stand), StageModel.Mark(id: "far", label: "Far away", position: SIMD3<Float>(-3.5, 0.0, 3.5), facing: 2.2, posture: StageModel.Mark.Posture.stand)], view: StageModel.Location.View.nothing, facing: 0.0, latitude: 35.7, day: 100, amperes: 0.0) to "Every set that is built can be drawn" started.
+◇ Test case passing 1 argument female → false to "Whoever sits down sits on the chair and gets up again" started.
+◇ Test case passing 1 argument female → true to "Whoever sits down sits on the chair and gets up again" started.
+◇ Test case passing 2 arguments female → false, push → 0.5 to "The foot that carries somebody stays where it is" started.
+◇ Test case passing 2 arguments female → false, push → 1.0 to "The foot that carries somebody stays where it is" started.
+◇ Test case passing 2 arguments female → true, push → 0.5 to "The foot that carries somebody stays where it is" started.
+◇ Test case passing 2 arguments female → true, push → 1.0 to "The foot that carries somebody stays where it is" started.
+◇ Test case passing 1 argument female → false to "Hands close round a pole and stay on it" started.
+◇ Test case passing 1 argument female → true to "Hands close round a pole and stay on it" started.
+◇ Test case passing 1 argument place → Location(key: "09D59F4B-8B35-4DE3-9813-495C30D0359C", name: "Everything", isOutside: false, width: 20.0, height: 6.0, depth: 20.0, ground: StageModel.Location.Ground.parquet, surface: StageModel.Location.Surface.paint, paint: SIMD3<Double>(1.0, 1.0, 1.0), walls: Set([StageModel.Location.Wall.front, StageModel.Location.Wall.left, StageModel.Location.Wall.right, StageModel.Location.Wall.back]), opensUp: true, openings: [StageModel.Location.Opening(id: "67355B80-D1F8-43BB-87AF-CF34133CD06D", isDoor: false, wall: StageModel.Location.Wall.back, offset: -4.0, width: 1.6, height: 1.4, sill: 0.9, cover: StageModel.Location.Cover.curtains), StageModel.Location.Opening(id: "547B6B66-727E-477E-A327-437D1E8A068B", isDoor: false, wall: StageModel.Location.Wall.back, offset: 4.0, width: 3.0, height: 1.4, sill: 0.9, cover: StageModel.Location.Cover.blinds), StageModel.Location.Opening(id: "586320BB-40C1-49A6-B5E9-4CA7EAD72766", isDoor: true, wall: StageModel.Location.Wall.front, offset: 0.0, width: 0.9, height: 2.05, sill: 0.0, cover: StageModel.Location.Cover.bare)], pieces: [StageModel.Location.Piece(id: "sofa", prop: "sofa", x: -8.7, z: -8.7, turn: 0.0), StageModel.Location.Piece(id: "leatherSofa", prop: "leatherSofa", x: -5.7999997, z: -8.7, turn: 1.0), StageModel.Location.Piece(id: "armchair", prop: "armchair", x: -2.8999996, z: -8.7, turn: 2.0), StageModel.Location.Piece(id: "loungeChair", prop: "loungeChair", x: 9.536743e-07, z: -8.7, turn: 3.0), StageModel.Location.Piece(id: "officeChair", prop: "officeChair", x: 2.9000006, z: -8.7, turn: 4.0), StageModel.Location.Piece(id: "chair", prop: "chair", x: 5.8, z: -8.7, turn: 5.0), StageModel.Location.Piece(id: "cafeChair", prop: "cafeChair", x: 8.700002, z: -8.7, turn: 6.0), StageModel.Location.Piece(id: "stool", prop: "stool", x: -8.7, z: -5.7999997, turn: 7.0), StageModel.Location.Piece(id: "schoolChair", prop: "schoolChair", x: -5.7999997, z: -5.7999997, turn: 8.0), StageModel.Location.Piece(id: "plasticChair", prop: "plasticChair", x: -2.8999996, z: -5.7999997, turn: 9.0), StageModel.Location.Piece(id: "woodenBed", prop: "woodenBed", x: 9.536743e-07, z: -5.7999997, turn: 10.0), StageModel.Location.Piece(id: "coffeeTable", prop: "coffeeTable", x: 2.9000006, z: -5.7999997, turn: 11.0), StageModel.Location.Piece(id: "table", prop: "table", x: 5.8, z: -5.7999997, turn: 12.0), StageModel.Location.Piece(id: "desk", prop: "desk", x: 8.700002, z: -5.7999997, turn: 13.0), StageModel.Location.Piece(id: "sideTable", prop: "sideTable", x: -8.7, z: -2.8999996, turn: 14.0), StageModel.Location.Piece(id: "tallTable", prop: "tallTable", x: -5.7999997, z: -2.8999996, turn: 15.0), StageModel.Location.Piece(id: "cafeTable", prop: "cafeTable", x: -2.8999996, z: -2.8999996, turn: 16.0), StageModel.Location.Piece(id: "steelTable", prop: "steelTable", x: 9.536743e-07, z: -2.8999996, turn: 17.0), StageModel.Location.Piece(id: "schoolDesk", prop: "schoolDesk", x: 2.9000006, z: -2.8999996, turn: 18.0), StageModel.Location.Piece(id: "teachersDesk", prop: "teachersDesk", x: 5.8, z: -2.8999996, turn: 19.0), StageModel.Location.Piece(id: "counter", prop: "counter", x: 8.700002, z: -2.8999996, turn: 20.0), StageModel.Location.Piece(id: "cabinet", prop: "cabinet", x: -8.7, z: 9.536743e-07, turn: 21.0), StageModel.Location.Piece(id: "bookshelf", prop: "bookshelf", x: -5.7999997, z: 9.536743e-07, turn: 22.0), StageModel.Location.Piece(id: "drawers", prop: "drawers", x: -2.8999996, z: 9.536743e-07, turn: 23.0), StageModel.Location.Piece(id: "box", prop: "box", x: 9.536743e-07, z: 9.536743e-07, turn: 24.0), StageModel.Location.Piece(id: "suitcases", prop: "suitcases", x: 2.9000006, z: 9.536743e-07, turn: 25.0), StageModel.Location.Piece(id: "lamp", prop: "lamp", x: 5.8, z: 9.536743e-07, turn: 26.0), StageModel.Location.Piece(id: "pendant", prop: "pendant", x: 8.700002, z: 9.536743e-07, turn: 27.0), StageModel.Location.Piece(id: "wallLamp", prop: "wallLamp", x: -8.7, z: 2.9000006, turn: 28.0), StageModel.Location.Piece(id: "fire", prop: "fire", x: -5.7999997, z: 2.9000006, turn: 29.0), StageModel.Location.Piece(id: "tinLamp", prop: "tinLamp", x: -2.8999996, z: 2.9000006, turn: 30.0), StageModel.Location.Piece(id: "tube", prop: "tube", x: 9.536743e-07, z: 2.9000006, turn: 31.0), StageModel.Location.Piece(id: "neon", prop: "neon", x: 2.9000006, z: 2.9000006, turn: 32.0), StageModel.Location.Piece(id: "oilLamp", prop: "oilLamp", x: 5.8, z: 2.9000006, turn: 33.0), StageModel.Location.Piece(id: "lantern", prop: "lantern", x: 8.700002, z: 2.9000006, turn: 34.0), StageModel.Location.Piece(id: "candles", prop: "candles", x: -8.7, z: 5.8, turn: 35.0), StageModel.Location.Piece(id: "exitSign", prop: "exitSign", x: -5.7999997, z: 5.8, turn: 36.0), StageModel.Location.Piece(id: "clock", prop: "clock", x: -2.8999996, z: 5.8, turn: 37.0), StageModel.Location.Piece(id: "television", prop: "television", x: 9.536743e-07, z: 5.8, turn: 38.0), StageModel.Location.Piece(id: "teaSet", prop: "teaSet", x: 2.9000006, z: 5.8, turn: 39.0), StageModel.Location.Piece(id: "vase", prop: "vase", x: 5.8, z: 5.8, turn: 40.0), StageModel.Location.Piece(id: "bottles", prop: "bottles", x: 8.700002, z: 5.8, turn: 41.0), StageModel.Location.Piece(id: "radio", prop: "radio", x: -8.7, z: 8.700002, turn: 42.0), StageModel.Location.Piece(id: "projector", prop: "projector", x: -5.7999997, z: 8.700002, turn: 43.0), StageModel.Location.Piece(id: "bust", prop: "bust", x: -2.8999996, z: 8.700002, turn: 44.0), StageModel.Location.Piece(id: "plant", prop: "plant", x: 9.536743e-07, z: 8.700002, turn: 45.0), StageModel.Location.Piece(id: "smallPlant", prop: "smallPlant", x: 2.9000006, z: 8.700002, turn: 46.0), StageModel.Location.Piece(id: "rug", prop: "rug", x: 5.8, z: 8.700002, turn: 47.0), StageModel.Location.Piece(id: "samovar", prop: "samovar", x: 8.700002, z: 8.700002, turn: 48.0), StageModel.Location.Piece(id: "pomegranates", prop: "pomegranates", x: -8.7, z: 11.600001, turn: 49.0), StageModel.Location.Piece(id: "cake", prop: "cake", x: -5.7999997, z: 11.600001, turn: 50.0), StageModel.Location.Piece(id: "globe", prop: "globe", x: -2.8999996, z: 11.600001, turn: 51.0), StageModel.Location.Piece(id: "microscope", prop: "microscope", x: 9.536743e-07, z: 11.600001, turn: 52.0), StageModel.Location.Piece(id: "tapeRecorder", prop: "tapeRecorder", x: 2.9000006, z: 11.600001, turn: 53.0), StageModel.Location.Piece(id: "wateringCan", prop: "wateringCan", x: 5.8, z: 11.600001, turn: 54.0), StageModel.Location.Piece(id: "coffeeMachine", prop: "coffeeMachine", x: 8.700002, z: 11.600001, turn: 55.0), StageModel.Location.Piece(id: "cashRegister", prop: "cashRegister", x: -8.7, z: 14.500001, turn: 56.0), StageModel.Location.Piece(id: "chalkboard", prop: "chalkboard", x: -5.7999997, z: 14.500001, turn: 57.0), StageModel.Location.Piece(id: "menuBoard", prop: "menuBoard", x: -2.8999996, z: 14.500001, turn: 58.0), StageModel.Location.Piece(id: "blackboard", prop: "blackboard", x: 9.536743e-07, z: 14.500001, turn: 59.0), StageModel.Location.Piece(id: "hospitalBed", prop: "hospitalBed", x: 2.9000006, z: 14.500001, turn: 60.0), StageModel.Location.Piece(id: "wheelchair", prop: "wheelchair", x: 5.8, z: 14.500001, turn: 61.0), StageModel.Location.Piece(id: "crutches", prop: "crutches", x: 8.700002, z: 14.500001, turn: 62.0), StageModel.Location.Piece(id: "mop", prop: "mop", x: -8.7, z: 17.400002, turn: 63.0), StageModel.Location.Piece(id: "wetFloor", prop: "wetFloor", x: -5.7999997, z: 17.400002, turn: 64.0), StageModel.Location.Piece(id: "extinguisher", prop: "extinguisher", x: -2.8999996, z: 17.400002, turn: 65.0), StageModel.Location.Piece(id: "mirror", prop: "mirror", x: 9.536743e-07, z: 17.400002, turn: 66.0), StageModel.Location.Piece(id: "picture", prop: "picture", x: 2.9000006, z: 17.400002, turn: 67.0), StageModel.Location.Piece(id: "portrait", prop: "portrait", x: 5.8, z: 17.400002, turn: 68.0), StageModel.Location.Piece(id: "wallClock", prop: "wallClock", x: 8.700002, z: 17.400002, turn: 69.0), StageModel.Location.Piece(id: "payphone", prop: "payphone", x: -8.7, z: 20.3, turn: 70.0), StageModel.Location.Piece(id: "firstAid", prop: "firstAid", x: -5.7999997, z: 20.3, turn: 71.0), StageModel.Location.Piece(id: "car", prop: "car", x: -2.8999996, z: 20.3, turn: 72.0), StageModel.Location.Piece(id: "bins", prop: "bins", x: 9.536743e-07, z: 20.3, turn: 73.0), StageModel.Location.Piece(id: "rubbish", prop: "rubbish", x: 2.9000006, z: 20.3, turn: 74.0), StageModel.Location.Piece(id: "crate", prop: "crate", x: 5.8, z: 20.3, turn: 75.0), StageModel.Location.Piece(id: "barrel", prop: "barrel", x: 8.700002, z: 20.3, turn: 76.0), StageModel.Location.Piece(id: "ladder", prop: "ladder", x: -8.7, z: 23.2, turn: 77.0), StageModel.Location.Piece(id: "airConditioner", prop: "airConditioner", x: -5.7999997, z: 23.2, turn: 78.0), StageModel.Location.Piece(id: "waterTank", prop: "waterTank", x: -2.8999996, z: 23.2, turn: 79.0), StageModel.Location.Piece(id: "rock", prop: "rock", x: 9.536743e-07, z: 23.2, turn: 80.0), StageModel.Location.Piece(id: "smallRock", prop: "smallRock", x: 2.9000006, z: 23.2, turn: 81.0), StageModel.Location.Piece(id: "tree", prop: "tree", x: 5.8, z: 23.2, turn: 82.0), StageModel.Location.Piece(id: "bush", prop: "bush", x: 8.700002, z: 23.2, turn: 83.0), StageModel.Location.Piece(id: "trunk", prop: "trunk", x: -8.7, z: 26.100002, turn: 84.0), StageModel.Location.Piece(id: "persimmonTree", prop: "persimmonTree", x: -5.7999997, z: 26.100002, turn: 85.0), StageModel.Location.Piece(id: "pool", prop: "pool", x: -2.8999996, z: 26.100002, turn: 86.0), StageModel.Location.Piece(id: "clayPot", prop: "clayPot", x: 9.536743e-07, z: 26.100002, turn: 87.0)], marks: [StageModel.Mark(id: "centre", label: "Centre of the room", position: SIMD3<Float>(0.5, 0.0, 0.8), facing: 3.1415925, posture: StageModel.Mark.Posture.stand), StageModel.Mark(id: "sofa", label: "In front of the sofa", position: SIMD3<Float>(-0.6, 0.0, -0.75), facing: 0.0, posture: StageModel.Mark.Posture.stand), StageModel.Mark(id: "window", label: "At the window", position: SIMD3<Float>(-1.55, 0.0, 0.1), facing: 1.2, posture: StageModel.Mark.Posture.stand), StageModel.Mark(id: "door", label: "At the door", position: SIMD3<Float>(1.55, 0.0, -0.9), facing: -1.2, posture: StageModel.Mark.Posture.stand)], view: StageModel.Location.View.street, facing: 0.0, latitude: 35.7, day: 100, amperes: 16.0) to "Every set that is built can be drawn" started.
+✔ Test "Every fixture gives light, and dimming takes it away" with 10 test cases passed after 0.105 seconds.
+✔ Test "Diffusion costs light and makes the source bigger" passed after 0.105 seconds.
+✔ Test "A lamp stands on the table it was put on" passed after 0.105 seconds.
+✔ Test "Walls look into the room" passed after 0.105 seconds.
+✔ Test "Nothing can be put where it does not fit" passed after 0.105 seconds.
+✔ Test "A window is a hole of the size that was measured" passed after 0.105 seconds.
+✔ Test "A place sounds like what stands in it" passed after 0.105 seconds.
+✔ Test "Every lamp has a switch that turns off its own shade and no other" passed after 0.105 seconds.
+✔ Test "A piece of a day is the same as in the day" passed after 0.105 seconds.
+✔ Test "A lamp that is carried out of the set takes its light along" passed after 0.105 seconds.
+✔ Test "A way is as long as somebody walks it, and a place that nobody gets to has none" passed after 0.105 seconds.
+✔ Test "Whoever stands between the eye and the body it follows is in the way, and nobody else is" passed after 0.105 seconds.
+✔ Test "Whoever is going to sit has their head where the camera looks for it" with 2 test cases passed after 0.105 seconds.
+✔ Test "Whoever sits down sits on the chair and gets up again" with 2 test cases passed after 0.105 seconds.
+✔ Test "The way leads round whatever stands there" passed after 0.105 seconds.
+✔ Test "The foot that carries somebody stays where it is" with 4 test cases passed after 0.105 seconds.
+✔ Test "Whoever walks into a wall goes along it" passed after 0.105 seconds.
+✔ Test "A performance from before opens, and one without new things looks like one from before" passed after 0.105 seconds.
+✔ Test "Hands close round a pole and stay on it" with 2 test cases passed after 0.105 seconds.
+✔ Test "Walking gets there and stops" passed after 0.105 seconds.
+✔ Test "Takes survive being saved" passed after 0.105 seconds.
+✔ Test "Somebody who stands on the goal does not close the way to it" passed after 0.105 seconds.
+✔ Test "Aiming puts the target in the middle of the frame" passed after 0.105 seconds.
+✔ Test "Lines follow each other, and recorded lines keep their length" passed after 0.105 seconds.
+✔ Test "Panning past south takes the short way round" passed after 0.105 seconds.
+✔ Test "A take plays back what was recorded" passed after 0.105 seconds.
+✔ Test "Longer lines take longer" passed after 0.104 seconds.
+✔ Test "Mouth shapes stay inside the line and in order" passed after 0.104 seconds.
+✔ Suite "Lamps" passed after 0.106 seconds.
+✔ Suite WalkerTests passed after 0.106 seconds.
+✔ Suite "Performance" passed after 0.106 seconds.
+✔ Suite "Camera" passed after 0.106 seconds.
+✔ Suite "Speech" passed after 0.106 seconds.
+✔ Test "Every set that is built can be drawn" with 3 test cases passed after 0.235 seconds.
+✔ Test "Every prop stands on the floor, on its table or on the wall, at its own size" passed after 2.436 seconds.
+✔ Suite LocationTests passed after 2.437 seconds.
+✔ Test run with 30 tests in 6 suites passed after 2.437 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Lost pictures" started.
+◇ Suite "The equipment room" started.
+◇ Suite "Renderer" started.
+◇ Suite "Fineness" started.
+◇ Suite "Pictures of the set" started.
+◇ Suite "Pace" started.
+◇ Suite "Content" started.
+◇ Test "The set obeys the inverse square law" started.
+◇ Test "Clean work scores full marks, and guessing does not pass" started.
+◇ Test "A picture that the phone takes away does not spoil the ones after it" started.
+◇ Test "Everything on the shelves has words, and every word has something on the shelves" started.
+◇ Test "A quick right answer is worth more than a slow one, and a wrong one is worth nothing" started.
+◇ Test "Every model can be put together, and what comes too early says why" started.
+◇ Test "What was taken away for nothing comes back" started.
+◇ Test "Every round has one right answer among four" started.
+◇ Test "A picture that nobody wanted for a while was not late" started.
+◇ Test "Every part and every handle has a name, in every model" started.
+◇ Test "A device that cannot keep up draws coarser until it does, and soon" started.
+◇ Test "When there is less to draw again, the lines come back" started.
+◇ Test "The small picture on the glass is what the film camera sees" started.
+◇ Test "A phone that has time to spare keeps all of its lines" started.
+◇ Test "Whoever breathes stands still, and whoever walks or looks round does not" started.
+◇ Test "The picture keeps its lines when somebody takes hold of the camera, because new ones start without a memory" started.
+◇ Test "The less there is to see, the fewer pictures there are, and none for nobody" started.
+◇ Test "Every picture stands on the screen for the same time" started.
+◇ Test "A phone does at most half of what it did when it got hot, and walking about still looks alive" started.
+◇ Test "The warmer a device is, the less it has to do" started.
+◇ Test "Every actor, texture and mark that data refers to exists" started.
+◇ Test "Every texture reads to its last byte, and a damaged one is an error" started.
+◇ Test "Textures hold what MetalKit reads from the same files" started.
+◇ Test "No light gets into a mouth from the inside" started.
+◇ Test case passing 1 argument set → "alley" to "A picture that the phone takes away does not spoil the ones after it" started.
+◇ Test case passing 1 argument game → .truck to "Every round has one right answer among four" started.
+◇ Test case passing 1 argument game → .missing to "Every round has one right answer among four" started.
+◇ Test case passing 1 argument game → .name to "Every round has one right answer among four" started.
+◇ Test case passing 2 arguments work → 0.045, rate → 30 to "A device that cannot keep up draws coarser until it does, and soon" started.
+◇ Test case passing 2 arguments work → 0.036, rate → 40 to "A device that cannot keep up draws coarser until it does, and soon" started.
+◇ Test case passing 1 argument scene → "reel1" to "The small picture on the glass is what the film camera sees" started.
+◇ Test case passing 2 arguments work → 0.06, rate → 40 to "A device that cannot keep up draws coarser until it does, and soon" started.
+◇ Test case passing 2 arguments work → 0.2, rate → 30 to "A device that cannot keep up draws coarser until it does, and soon" started.
+◇ Test case passing 2 arguments work → 0.005, seconds → 4.0 to "A phone that has time to spare keeps all of its lines" started.
+◇ Test case passing 2 arguments work → 0.005, seconds → 12.0 to "A phone that has time to spare keeps all of its lines" started.
+◇ Test case passing 2 arguments work → 0.005, seconds → 40.0 to "A phone that has time to spare keeps all of its lines" started.
+◇ Test case passing 1 argument second → 0.05 to "Whoever breathes stands still, and whoever walks or looks round does not" started.
+◇ Test case passing 2 arguments work → 0.008, seconds → 4.0 to "A phone that has time to spare keeps all of its lines" started.
+◇ Test case passing 2 arguments work → 0.008, seconds → 12.0 to "A phone that has time to spare keeps all of its lines" started.
+◇ Test case passing 2 arguments work → 0.008, seconds → 40.0 to "A phone that has time to spare keeps all of its lines" started.
+◇ Test case passing 2 arguments work → 0.012, seconds → 4.0 to "A phone that has time to spare keeps all of its lines" started.
+◇ Test case passing 1 argument second → 0.03333333333333333 to "Whoever breathes stands still, and whoever walks or looks round does not" started.
+◇ Test case passing 2 arguments work → 0.012, seconds → 12.0 to "A phone that has time to spare keeps all of its lines" started.
+◇ Test case passing 1 argument second → 0.016666666666666666 to "Whoever breathes stands still, and whoever walks or looks round does not" started.
+◇ Test case passing 2 arguments work → 0.012, seconds → 40.0 to "A phone that has time to spare keeps all of its lines" started.
+◇ Test case passing 2 arguments work → 0.016, seconds → 4.0 to "A phone that has time to spare keeps all of its lines" started.
+◇ Test case passing 2 arguments work → 0.016, seconds → 12.0 to "A phone that has time to spare keeps all of its lines" started.
+◇ Test case passing 2 arguments work → 0.016, seconds → 40.0 to "A phone that has time to spare keeps all of its lines" started.
+◇ Test case passing 2 arguments work → 0.02, seconds → 4.0 to "A phone that has time to spare keeps all of its lines" started.
+◇ Test case passing 2 arguments work → 0.02, seconds → 12.0 to "A phone that has time to spare keeps all of its lines" started.
+◇ Test case passing 2 arguments work → 0.02, seconds → 40.0 to "A phone that has time to spare keeps all of its lines" started.
+✔ Test "Everything on the shelves has words, and every word has something on the shelves" passed after 2.260 seconds.
+◇ Test case passing 1 argument bustle → .hidden to "The warmer a device is, the less it has to do" started.
+◇ Test case passing 1 argument bustle → .behind to "The warmer a device is, the less it has to do" started.
+◇ Test case passing 1 argument bustle → .calm to "The warmer a device is, the less it has to do" started.
+◇ Test case passing 1 argument bustle → .lively to "The warmer a device is, the less it has to do" started.
+✔ Test "A quick right answer is worth more than a slow one, and a wrong one is worth nothing" passed after 2.260 seconds.
+✔ Test "Clean work scores full marks, and guessing does not pass" passed after 2.260 seconds.
+◇ Test case passing 1 argument cast → "anna" to "No light gets into a mouth from the inside" started.
+◇ Test case passing 1 argument cast → "bruno" to "No light gets into a mouth from the inside" started.
+◇ Test case passing 1 argument cast → "frank" to "No light gets into a mouth from the inside" started.
+◇ Test case passing 1 argument cast → "helen" to "No light gets into a mouth from the inside" started.
+◇ Test case passing 1 argument cast → "ines" to "No light gets into a mouth from the inside" started.
+◇ Test case passing 1 argument cast → "julian" to "No light gets into a mouth from the inside" started.
+◇ Test case passing 1 argument cast → "leo" to "No light gets into a mouth from the inside" started.
+◇ Test case passing 1 argument cast → "mara" to "No light gets into a mouth from the inside" started.
+◇ Test case passing 1 argument cast → "mina" to "No light gets into a mouth from the inside" started.
+◇ Test case passing 1 argument cast → "nora" to "No light gets into a mouth from the inside" started.
+◇ Test case passing 1 argument cast → "otis" to "No light gets into a mouth from the inside" started.
+◇ Test case passing 1 argument cast → "ruth" to "No light gets into a mouth from the inside" started.
+◇ Test case passing 1 argument cast → "sam" to "No light gets into a mouth from the inside" started.
+◇ Test case passing 1 argument cast → "theo" to "No light gets into a mouth from the inside" started.
+◇ Test case passing 1 argument cast → "viktor" to "No light gets into a mouth from the inside" started.
+◇ Test case passing 1 argument cast → "walter" to "No light gets into a mouth from the inside" started.
+✔ Test "Every model can be put together, and what comes too early says why" passed after 2.986 seconds.
+✔ Test "What was taken away for nothing comes back" passed after 2.986 seconds.
+✔ Test "Every round has one right answer among four" with 3 test cases passed after 2.986 seconds.
+✔ Test "A picture that nobody wanted for a while was not late" passed after 2.986 seconds.
+✔ Test "Every part and every handle has a name, in every model" passed after 2.986 seconds.
+✔ Test "A device that cannot keep up draws coarser until it does, and soon" with 4 test cases passed after 2.986 seconds.
+✔ Test "When there is less to draw again, the lines come back" passed after 2.986 seconds.
+✔ Test "The set obeys the inverse square law" passed after 2.987 seconds.
+✔ Test "A phone that has time to spare keeps all of its lines" with 15 test cases passed after 2.987 seconds.
+✔ Test "Whoever breathes stands still, and whoever walks or looks round does not" with 3 test cases passed after 2.987 seconds.
+✔ Test "The picture keeps its lines when somebody takes hold of the camera, because new ones start without a memory" passed after 2.986 seconds.
+✔ Test "The less there is to see, the fewer pictures there are, and none for nobody" passed after 2.986 seconds.
+✔ Test "Every picture stands on the screen for the same time" passed after 2.986 seconds.
+✔ Test "A phone does at most half of what it did when it got hot, and walking about still looks alive" passed after 2.983 seconds.
+✔ Test "The warmer a device is, the less it has to do" with 4 test cases passed after 2.983 seconds.
+✔ Test "Every actor, texture and mark that data refers to exists" passed after 2.975 seconds.
+✔ Test "Every texture reads to its last byte, and a damaged one is an error" passed after 2.975 seconds.
+✔ Test "No light gets into a mouth from the inside" with 16 test cases passed after 2.975 seconds.
+✔ Suite "The equipment room" passed after 2.988 seconds.
+✔ Suite "Fineness" passed after 2.988 seconds.
+✔ Suite "Pace" passed after 2.988 seconds.
+◇ Test "The meter agrees with the lamp's own data sheet" started.
+◇ Test case passing 1 argument fixture → "daylight1200" to "The meter agrees with the lamp's own data sheet" started.
+◇ Test case passing 1 argument fixture → "fresnel650" to "The meter agrees with the lamp's own data sheet" started.
+◇ Test case passing 1 argument set → "office" to "A picture that the phone takes away does not spoil the ones after it" started.
+◇ Test case passing 1 argument fixture → "panel" to "The meter agrees with the lamp's own data sheet" started.
+◇ Test case passing 1 argument fixture → "softbox" to "The meter agrees with the lamp's own data sheet" started.
+✔ Test "The meter agrees with the lamp's own data sheet" with 4 test cases passed after 4.548 seconds.
+◇ Test "Two lamps add up, and a lamp that is off gives nothing" started.
+✔ Test "A picture that the phone takes away does not spoil the ones after it" with 2 test cases passed after 7.600 seconds.
+◇ Test "A renderer that has rested draws the same picture again" started.
+◇ Test case passing 1 argument scene → "reel2" to "The small picture on the glass is what the film camera sees" started.
+✔ Test "Two lamps add up, and a lamp that is off gives nothing" passed after 1.582 seconds.
+◇ Test "One stop of iris is one stop of picture" started.
+✔ Test "A renderer that has rested draws the same picture again" passed after 2.506 seconds.
+◇ Test "Resting twice is resting once" started.
+✔ Test "One stop of iris is one stop of picture" passed after 1.010 seconds.
+◇ Test "Every set renders a picture with something in it" started.
+◇ Test case passing 1 argument id → "office" to "Every set renders a picture with something in it" started.
+✔ Test "Resting twice is resting once" passed after 0.027 seconds.
+✔ Suite "Lost pictures" passed after 10.136 seconds.
+✔ Test "Textures hold what MetalKit reads from the same files" passed after 10.181 seconds.
+✔ Suite "Content" passed after 10.194 seconds.
+◇ Test case passing 1 argument id → "living" to "Every set renders a picture with something in it" started.
+◇ Test case passing 1 argument id → "alley" to "Every set renders a picture with something in it" started.
+◇ Test case passing 1 argument id → "desert" to "Every set renders a picture with something in it" started.
+✔ Test "The small picture on the glass is what the film camera sees" with 2 test cases passed after 12.396 seconds.
+◇ Test "Whatever stands about on a set can be drawn" started.
+◇ Test case passing 1 argument set → "alley" to "Whatever stands about on a set can be drawn" started.
+◇ Test case passing 1 argument id → "stage" to "Every set renders a picture with something in it" started.
+◇ Test case passing 1 argument id → "cafe" to "Every set renders a picture with something in it" started.
+◇ Test case passing 1 argument set → "cafe" to "Whatever stands about on a set can be drawn" started.
+◇ Test case passing 1 argument id → "interview" to "Every set renders a picture with something in it" started.
+◇ Test case passing 1 argument set → "desert" to "Whatever stands about on a set can be drawn" started.
+◇ Test case passing 1 argument id → "ward" to "Every set renders a picture with something in it" started.
+◇ Test case passing 1 argument set → "interview" to "Whatever stands about on a set can be drawn" started.
+◇ Test case passing 1 argument id → "school" to "Every set renders a picture with something in it" started.
+◇ Test case passing 1 argument set → "living" to "Whatever stands about on a set can be drawn" started.
+◇ Test case passing 1 argument id → "yard" to "Every set renders a picture with something in it" started.
+◇ Test case passing 1 argument set → "office" to "Whatever stands about on a set can be drawn" started.
+◇ Test case passing 1 argument id → "roof" to "Every set renders a picture with something in it" started.
+◇ Test case passing 1 argument set → "roof" to "Whatever stands about on a set can be drawn" started.
+✔ Test "Every set renders a picture with something in it" with 11 test cases passed after 9.202 seconds.
+◇ Test "Whoever strikes the neon sign takes its light along" started.
+◇ Test case passing 1 argument set → "school" to "Whatever stands about on a set can be drawn" started.
+✔ Test "Whoever strikes the neon sign takes its light along" passed after 1.141 seconds.
+◇ Test "A lamp that stands for many flames leaves no highlight of its own" started.
+◇ Test case passing 1 argument set → "stage" to "Whatever stands about on a set can be drawn" started.
+✔ Test "A lamp that stands for many flames leaves no highlight of its own" passed after 0.737 seconds.
+◇ Test "A bright screen shows lamps brighter than white, and everything else as before" started.
+◇ Test case passing 1 argument set → "ward" to "Whatever stands about on a set can be drawn" started.
+✔ Test "A bright screen shows lamps brighter than white, and everything else as before" passed after 0.896 seconds.
+◇ Test "The mirror shows somebody who stands behind the camera" started.
+◇ Test case passing 1 argument set → "yard" to "Whatever stands about on a set can be drawn" started.
+✔ Test "The mirror shows somebody who stands behind the camera" passed after 1.264 seconds.
+◇ Test "A picture that cannot be made is an error, and the next ones still come" started.
+✔ Test "Whatever stands about on a set can be drawn" with 11 test cases passed after 11.050 seconds.
+◇ Test "Nobody on the floor is invisible" started.
+✔ Test "A picture that cannot be made is an error, and the next ones still come" passed after 0.869 seconds.
+◇ Test "The same frame renders the same way twice" started.
+✔ Test "The same frame renders the same way twice" passed after 0.786 seconds.
+✔ Suite "Renderer" passed after 25.029 seconds.
+✔ Test "Nobody on the floor is invisible" passed after 1.814 seconds.
+◇ Test "Whoever stands right before the eye does not hide the room" started.
+✔ Test "Whoever stands right before the eye does not hide the room" passed after 1.576 seconds.
+✔ Suite "Pictures of the set" passed after 26.839 seconds.
+✔ Test run with 39 tests in 7 suites passed after 26.840 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Loudness" started.
+◇ Suite "Voices" started.
+◇ Suite "Foley and rooms" started.
+◇ Suite "Recorded sounds" started.
+◇ Suite "Voices" started.
+◇ Suite "Score" started.
+◇ Suite "Mixing" started.
+◇ Test "Normalising hits the target and never clips" started.
+◇ Test "A 1 kHz tone at −23 dBFS in both channels reads −23 LUFS (EBU Tech 3341, case 1)" started.
+◇ Test "A sound that English writes with two letters is one sound, and two sounds stay two" started.
+◇ Test "Silence does not lower the reading" started.
+◇ Test "A Persian word is strong where people make it strong" started.
+◇ Test "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test "Every word of a line is heard, one after another, and nothing is louder than the tape takes" started.
+◇ Test "Men speak lower than women, and no two actors have the same voice" started.
+◇ Test "A word changes its sound before another: his way and the face are written the same" started.
+◇ Test "A word that somebody leans on is higher, longer and louder than the same word without" started.
+◇ Test "Both voices speak as they were taught, to the last digit that can be heard" started.
+◇ Test "A feeling is heard: fear is high, grief is slow and low, a whisper has no voice" started.
+◇ Test "Text is read as people read it" started.
+◇ Test "At studio quality a voice stays itself, and an s gets the air above it" started.
+◇ Test "Nothing to say is no recording, and a page without a full stop is still read to its end" started.
+◇ Test "No two steps are the same, and the same step always is" started.
+◇ Test "A hammer behind the wall and the bars at the end of a job are audible and do not clip" started.
+◇ Test "Loops fill their length without a gap" started.
+◇ Test "Every sound is audible, finite and does not clip" started.
+◇ Test "Every place has a room tone, quieter than speech" started.
+◇ Test "Reverberation dies away" started.
+◇ Test "Every recording the game asks for is in the folder" started.
+◇ Test "Without recordings every sound is still there" started.
+◇ Test "The recordings open, and the orchestra plays them at the right loudness" started.
+◇ Test "The game's own tune stays inside what the players can reach, and comes home" started.
+◇ Test "A recorded note is played at the pitch that was asked for, and held as long as it was asked for" started.
+◇ Test "Settings change the music the way they say" started.
+◇ Test "Half an orchestra is refused" started.
+◇ Test "A recorded step sounds on every ground, and a wet one splashes" started.
+◇ Test "The same settings give the same piece; it fits its length and does not clip" started.
+◇ Test "A telephone takes the bottom and the top away, and neither it nor a radio changes how loud somebody is" started.
+◇ Test "Whoever shouts is louder than whoever whispers, and both can be understood" started.
+◇ Test "A line is recorded once, with its words in order, and nobody else has to wait for it" started.
+◇ Test "A line fits into the time it has, and its words move with it" started.
+◇ Test case passing 2 arguments text → "اگه بشه می‌گم", wanted → "b ˈe ʃ e" to "A sound that English writes with two letters is one sound, and two sounds stay two" started.
+◇ Test case passing 2 arguments text → "اسهال", wanted → "e s h ˈɑ l" to "A sound that English writes with two letters is one sound, and two sounds stay two" started.
+◇ Test case passing 2 arguments text → "دروغه، بذار بگم", wanted → "d o r ˈu q e" to "A sound that English writes with two letters is one sound, and two sounds stay two" started.
+◇ Test case passing 2 arguments text → "ژاکت قشنگیه", wanted → "ʒ ɑ k ˈe t ˌe <sp> q a ʃ ˈa n ɡ i j e" to "A sound that English writes with two letters is one sound, and two sounds stay two" started.
+◇ Test case passing 2 arguments text → "صورتش", wanted → "s u r ˈa t a ʃ" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "دسته", wanted → "d a s t ˈe" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "بدنش", wanted → "b a d ˈa n a ʃ" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "با ۲۴ فریم در ثانیه", wanted → "b ˈi s t <sp> ˈo <sp> tʃ ˈɑ r <sp> f e r ˈe j m" to "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test case passing 2 arguments text → "خوبیه", wanted → "x ˈu b i j e" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "گفر و گفرهای دیگر", wanted → "ɡ a f ˈe r" to "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test case passing 2 arguments text → "قبلیه", wanted → "q a b l ˈi j e" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "دیافراگم ۲٫۸", wanted → "d ˈo <sp> m o m a j j ˈe z <sp> h ˈa ʃ t" to "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test case passing 2 arguments text → "چراغ‌هایش", wanted → "tʃ e r ɑ q h ˈɑ j a ʃ" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "این فریم‌ها", wanted → "f e r e j m h ˈɑ" to "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test case passing 2 arguments text → "پالتوت", wanted → "p ɑ l t ˈo t" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "صدای تو", wanted → "s e d ˈɑ j ˌe <sp> t ˈo" to "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test case passing 1 argument language → "en" to "Every word of a line is heard, one after another, and nothing is louder than the tape takes" started.
+◇ Test case passing 2 arguments text → "همه‌شون", wanted → "h a m ˈa ʃ u n" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "ساعت ۵:۳۰", wanted → "p ˈa n dʒ <sp> ˈo <sp> s ˈi <sp> d a q i q ˈe" to "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test case passing 2 arguments text → "نمی‌خوام", wanted → "n ˈe m i x ɑ m" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 1 argument language → "fa" to "Every word of a line is heard, one after another, and nothing is louder than the tape takes" started.
+◇ Test case passing 2 arguments text → "نام او Mara است", wanted → "m ɑ r ˈe" to "Persian numbers, signs and foreign names are said in Persian" started.
+◇ Test case passing 2 arguments text → "بذار", wanted → "b ˈe z ɑ r" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "نکن", wanted → "n ˈa k o n" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "نشون", wanted → "n e ʃ ˈu n" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "گرفتمش", wanted → "ɡ e r ˈe f t a m" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 1 argument language → "en" to "Men speak lower than women, and no two actors have the same voice" started.
+◇ Test case passing 1 argument language → "fa" to "Men speak lower than women, and no two actors have the same voice" started.
+◇ Test case passing 2 arguments text → "بودنش", wanted → "b u d ˈa n a ʃ" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "نوشته", wanted → "n e v e ʃ t ˈe" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "برمی‌گردم", wanted → "b ˈa r m i" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "برنمی‌گردم", wanted → "b a r n ˈe m i" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "بردار", wanted → "b ˈa r d ɑ r" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "برداشت سوم", wanted → "b a r d ˈɑ ʃ t" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "ولی خیلی", wanted → "v ˈa l i <sp> x ˈe j l i" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 2 arguments text → "پس کی روش رو پوشونده؟", wanted → "<sp> r ˈu ʃ <sp>" to "A word changes its sound before another: his way and the face are written the same" started.
+◇ Test case passing 2 arguments text → "حتما", wanted → "h ˈa t m a n" to "A Persian word is strong where people make it strong" started.
+◇ Test case passing 1 argument language → "fa" to "Both voices speak as they were taught, to the last digit that can be heard" started.
+◇ Test case passing 1 argument language → "en" to "Both voices speak as they were taught, to the last digit that can be heard" started.
+◇ Test "Faders are in decibels" started.
+◇ Test case passing 1 argument language → "en" to "A feeling is heard: fear is high, grief is slow and low, a whisper has no voice" started.
+◇ Test case passing 2 arguments text → "این روش بهتر است", wanted → "r a v ˈe ʃ" to "A word changes its sound before another: his way and the face are written the same" started.
+◇ Test case passing 1 argument language → "fa" to "A feeling is heard: fear is high, grief is slow and low, a whisper has no voice" started.
+◇ Test "Only the music under the words counts against them" started.
+◇ Test case passing 3 arguments text → "I read it yesterday. Read it to me.", first → "ɹ ˈɛ d", second → "ɹ ˈiː d" to "Text is read as people read it" started.
+◇ Test "Music ducks under a voice and comes back" started.
+◇ Test case passing 3 arguments text → "24 frames", first → "t w ˈɛ n t i <sp> f ˈoːɹ <sp> f ɹ ˈeɪ m z", second → "<eos>" to "Text is read as people read it" started.
+◇ Test case passing 3 arguments text → "INT. KITCHEN", first → "ɪ n t ˈiə ɹ ɪ ɚ", second → "k ˈɪ tʃ ə n" to "Text is read as people read it" started.
+◇ Test case passing 3 arguments text → "f/2.8", first → "ˈɛ f <sp> t ˈuː <sp> p ˈɔɪ n t <sp> ˈeɪ t", second → "<bos>" to "Text is read as people read it" started.
+◇ Test case passing 3 arguments text → "10 000 K", first → "t ˈɛ n <sp> θ ˈaʊ z ə n d <sp> k ˈɛ l v ɪ n", second → "<eos>" to "Text is read as people read it" started.
+◇ Test case passing 3 arguments text → "a ratio of 5:1", first → "f ˈaɪ v <sp> t ə <sp> w", second → "<eos>" to "Text is read as people read it" started.
+◇ Test case passing 3 arguments text → "−23 LUFS", first → "m ˈaɪ n ə s", second → "ˈɛ s" to "Text is read as people read it" started.
+◇ Test case passing 1 argument surface → .wood to "No two steps are the same, and the same step always is" started.
+◇ Test case passing 1 argument surface → .concrete to "No two steps are the same, and the same step always is" started.
+◇ Test case passing 1 argument name → "clap" to "Every sound is audible, finite and does not clip" started.
+◇ Test case passing 1 argument set → "office" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument name → "cut" to "Every sound is audible, finite and does not clip" started.
+◇ Test case passing 1 argument set → "living" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument name → "gust" to "Every sound is audible, finite and does not clip" started.
+◇ Test case passing 1 argument set → "alley" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument name → "breath" to "Every sound is audible, finite and does not clip" started.
+◇ Test case passing 1 argument set → "desert" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument surface → .wet to "No two steps are the same, and the same step always is" started.
+◇ Test case passing 1 argument name → "track" to "Every sound is audible, finite and does not clip" started.
+◇ Test case passing 1 argument set → "stage" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument name → "step" to "Every sound is audible, finite and does not clip" started.
+◇ Test case passing 1 argument set → "cafe" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument name → "thump" to "Every sound is audible, finite and does not clip" started.
+◇ Test case passing 1 argument set → "interview" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument surface → .sand to "No two steps are the same, and the same step always is" started.
+◇ Test case passing 1 argument set → "ward" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument set → "school" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument set → "yard" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument set → "roof" to "Every place has a room tone, quieter than speech" started.
+◇ Test case passing 1 argument asked → 57.0 to "A recorded note is played at the pitch that was asked for, and held as long as it was asked for" started.
+◇ Test case passing 1 argument asked → 69.0 to "A recorded note is played at the pitch that was asked for, and held as long as it was asked for" started.
+◇ Test case passing 1 argument asked → 74.0 to "A recorded note is played at the pitch that was asked for, and held as long as it was asked for" started.
+◇ Test case passing 1 argument surface → .wood to "A recorded step sounds on every ground, and a wet one splashes" started.
+◇ Test case passing 1 argument surface → .concrete to "A recorded step sounds on every ground, and a wet one splashes" started.
+◇ Test case passing 1 argument surface → .wet to "A recorded step sounds on every ground, and a wet one splashes" started.
+◇ Test case passing 1 argument surface → .sand to "A recorded step sounds on every ground, and a wet one splashes" started.
+◇ Test case passing 1 argument line → .room to "A telephone takes the bottom and the top away, and neither it nor a radio changes how loud somebody is" started.
+◇ Test case passing 1 argument line → .telephone to "A telephone takes the bottom and the top away, and neither it nor a radio changes how loud somebody is" started.
+◇ Test case passing 1 argument text → "Leave the light on. I will be back before it rains." to "A line fits into the time it has, and its words move with it" started.
+◇ Test case passing 1 argument text → "چراغ را روشن بگذار. قبل از باران برمی‌گردم." to "A line fits into the time it has, and its words move with it" started.
+◇ Test case passing 1 argument line → .radio to "A telephone takes the bottom and the top away, and neither it nor a radio changes how loud somebody is" started.
+◇ Test case passing 1 argument line → .loudhailer to "A telephone takes the bottom and the top away, and neither it nor a radio changes how loud somebody is" started.
+✔ Test "Normalising hits the target and never clips" passed after 2.725 seconds.
+✔ Test "A 1 kHz tone at −23 dBFS in both channels reads −23 LUFS (EBU Tech 3341, case 1)" passed after 2.725 seconds.
+✔ Test "Silence does not lower the reading" passed after 2.725 seconds.
+✔ Test "A sound that English writes with two letters is one sound, and two sounds stay two" with 4 test cases passed after 2.725 seconds.
+✔ Test "A Persian word is strong where people make it strong" with 21 test cases passed after 2.725 seconds.
+✔ Test "Persian numbers, signs and foreign names are said in Persian" with 7 test cases passed after 2.725 seconds.
+✔ Test "Men speak lower than women, and no two actors have the same voice" with 2 test cases passed after 2.725 seconds.
+✔ Test "Every word of a line is heard, one after another, and nothing is louder than the tape takes" with 2 test cases passed after 2.725 seconds.
+✔ Test "A word that somebody leans on is higher, longer and louder than the same word without" passed after 2.725 seconds.
+✔ Test "A word changes its sound before another: his way and the face are written the same" with 2 test cases passed after 2.725 seconds.
+✔ Test "Both voices speak as they were taught, to the last digit that can be heard" with 2 test cases passed after 2.725 seconds.
+✔ Test "A feeling is heard: fear is high, grief is slow and low, a whisper has no voice" with 2 test cases passed after 2.884 seconds.
+✔ Test "At studio quality a voice stays itself, and an s gets the air above it" passed after 3.261 seconds.
+✔ Test "Text is read as people read it" with 7 test cases passed after 3.261 seconds.
+✔ Test "No two steps are the same, and the same step always is" with 4 test cases passed after 3.463 seconds.
+✔ Test "Loops fill their length without a gap" passed after 3.463 seconds.
+✔ Test "Every sound is audible, finite and does not clip" with 7 test cases passed after 3.463 seconds.
+✔ Test "Every place has a room tone, quieter than speech" with 11 test cases passed after 3.463 seconds.
+✔ Test "A hammer behind the wall and the bars at the end of a job are audible and do not clip" passed after 3.463 seconds.
+✔ Test "Reverberation dies away" passed after 3.463 seconds.
+✔ Test "Every recording the game asks for is in the folder" passed after 3.463 seconds.
+✔ Test "Without recordings every sound is still there" passed after 3.464 seconds.
+✔ Test "The game's own tune stays inside what the players can reach, and comes home" passed after 3.464 seconds.
+✔ Test "A recorded note is played at the pitch that was asked for, and held as long as it was asked for" with 3 test cases passed after 3.464 seconds.
+✔ Test "Settings change the music the way they say" passed after 3.464 seconds.
+✔ Test "Half an orchestra is refused" passed after 3.464 seconds.
+✔ Test "A recorded step sounds on every ground, and a wet one splashes" with 4 test cases passed after 3.464 seconds.
+✔ Test "Nothing to say is no recording, and a page without a full stop is still read to its end" passed after 3.464 seconds.
+✔ Test "Faders are in decibels" passed after 2.208 seconds.
+✔ Test "Only the music under the words counts against them" passed after 2.048 seconds.
+✔ Test "Music ducks under a voice and comes back" passed after 2.002 seconds.
+✔ Suite "Loudness" passed after 3.510 seconds.
+✔ Suite "Voices" passed after 3.510 seconds.
+✔ Test "A telephone takes the bottom and the top away, and neither it nor a radio changes how loud somebody is" with 4 test cases passed after 3.509 seconds.
+✔ Suite "Foley and rooms" passed after 3.511 seconds.
+✔ Suite "Mixing" passed after 3.511 seconds.
+✔ Test "Whoever shouts is louder than whoever whispers, and both can be understood" passed after 3.510 seconds.
+✔ Test "A line is recorded once, with its words in order, and nobody else has to wait for it" passed after 3.537 seconds.
+✔ Test "The same settings give the same piece; it fits its length and does not clip" passed after 3.976 seconds.
+✔ Suite "Score" passed after 3.978 seconds.
+✔ Test "A line fits into the time it has, and its words move with it" with 2 test cases passed after 4.192 seconds.
+✔ Suite "Voices" passed after 4.194 seconds.
+✔ Test "The recordings open, and the orchestra plays them at the right loudness" passed after 5.588 seconds.
+✔ Suite "Recorded sounds" passed after 5.590 seconds.
+✔ Test run with 37 tests in 7 suites passed after 5.590 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Colour" started.
+◇ Suite "Composition and coverage" started.
+◇ Suite "Optics" started.
+◇ Suite "Light and sun" started.
+◇ Test "White balance turns its own lamp neutral" started.
+◇ Test "Shot sizes cover every distance without gaps" started.
+◇ Suite "Exposure" started.
+◇ Test "Looking room belongs in front of the eyes" started.
+◇ Test "Crossing the line changes sides, and small moves are jump cuts" started.
+◇ Test "Tungsten is redder than daylight" started.
+◇ Test "Hue, saturation and value survive a round trip" started.
+◇ Test "A neutral grade changes nothing" started.
+◇ Test "A smooth push scores above a shaky one" started.
+◇ Test "Points at the focus distance are sharp; blur grows either side" started.
+◇ Test "A dolly zoom keeps the subject the same height" started.
+◇ Test "Log and display curves undo themselves" started.
+◇ Test "Depth of field widens when the iris closes and narrows on a longer lens" started.
+◇ Test "A 50 mm lens on Super 35 sees about 28 degrees across" started.
+◇ Test "The sun rises in the east, stands south at noon, and warms as it sets" started.
+◇ Test "Twice as far is a quarter as bright" started.
+◇ Test case passing 1 argument kelvin → 2700.0 to "White balance turns its own lamp neutral" started.
+◇ Test case passing 1 argument kelvin → 3200.0 to "White balance turns its own lamp neutral" started.
+◇ Test case passing 1 argument kelvin → 4300.0 to "White balance turns its own lamp neutral" started.
+◇ Test case passing 1 argument kelvin → 5600.0 to "White balance turns its own lamp neutral" started.
+◇ Test case passing 1 argument kelvin → 6500.0 to "White balance turns its own lamp neutral" started.
+◇ Test case passing 1 argument x → 0.001 to "Log and display curves undo themselves" started.
+◇ Test case passing 1 argument x → 0.18 to "Log and display curves undo themselves" started.
+◇ Test case passing 1 argument x → 0.02 to "Log and display curves undo themselves" started.
+◇ Test case passing 1 argument x → 1.0 to "Log and display curves undo themselves" started.
+◇ Test case passing 1 argument x → 8.0 to "Log and display curves undo themselves" started.
+◇ Test "A light meter and the picture agree on middle grey" started.
+◇ Test "172.8 degrees removes 50 Hz flicker at 24 frames a second; 144 also works" started.
+✔ Test "White balance turns its own lamp neutral" with 5 test cases passed after 0.001 seconds.
+✔ Test "Shot sizes cover every distance without gaps" passed after 0.001 seconds.
+◇ Test "Each control moves exposure by the stops a camera team expects" started.
+✔ Test "Tungsten is redder than daylight" passed after 0.001 seconds.
+✔ Test "Crossing the line changes sides, and small moves are jump cuts" passed after 0.001 seconds.
+✔ Test "A neutral grade changes nothing" passed after 0.001 seconds.
+✔ Test "Hue, saturation and value survive a round trip" passed after 0.001 seconds.
+✔ Test "A dolly zoom keeps the subject the same height" passed after 0.001 seconds.
+✔ Test "Points at the focus distance are sharp; blur grows either side" passed after 0.001 seconds.
+✔ Test "Looking room belongs in front of the eyes" passed after 0.001 seconds.
+✔ Test "Log and display curves undo themselves" with 5 test cases passed after 0.001 seconds.
+✔ Test "A smooth push scores above a shaky one" passed after 0.001 seconds.
+✔ Test "Depth of field widens when the iris closes and narrows on a longer lens" passed after 0.001 seconds.
+✔ Test "A 50 mm lens on Super 35 sees about 28 degrees across" passed after 0.001 seconds.
+✔ Test "The sun rises in the east, stands south at noon, and warms as it sets" passed after 0.001 seconds.
+✔ Test "Twice as far is a quarter as bright" passed after 0.001 seconds.
+✔ Test "A light meter and the picture agree on middle grey" passed after 0.001 seconds.
+✔ Test "172.8 degrees removes 50 Hz flicker at 24 frames a second; 144 also works" passed after 0.001 seconds.
+✔ Suite "Composition and coverage" passed after 0.001 seconds.
+✔ Suite "Optics" passed after 0.001 seconds.
+✔ Test "Each control moves exposure by the stops a camera team expects" passed after 0.001 seconds.
+✔ Suite "Light and sun" passed after 0.001 seconds.
+✔ Suite "Exposure" passed after 0.001 seconds.
+✔ Suite "Colour" passed after 0.001 seconds.
+✔ Test run with 18 tests in 5 suites passed after 0.002 seconds.
