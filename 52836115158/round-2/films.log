@@ -1,0 +1,420 @@
+Building for production...
+[Computing dependencies]
+[Pre-planning 1 / 327]
+[Planning deferred tasks]
+[74 / 137]
+[80 / 137]
+[82 / 138] StageShared
+[85 / 149]
+[88 / 149]
+[89 / 149]
+[92 / 149]
+[93 / 149]
+[95 / 149] StageShared
+[95 / 149] Wording
+[100 / 184]
+[105 / 184]
+[108 / 184]
+[111 / 184]
+[113 / 184]
+[115 / 184]
+[119 / 184]
+[121 / 184]
+[124 / 184]
+[127 / 184]
+[128 / 184]
+[129 / 184]
+[130 / 184]
+[131 / 184] Wording
+[138 / 185] FilmScience
+[141 / 189]
+[142 / 189]
+[143 / 189] FilmScience
+[151 / 191] StageModel
+[153 / 192] SoundLab
+[157 / 201]
+[159 / 201]
+[160 / 201]
+[161 / 201]
+[162 / 201]
+[163 / 201] StageModel
+[170 / 202]
+[170 / 202] StageEngine
+[174 / 207]
+[175 / 207]
+[176 / 207] SoundLab
+[183 / 208]
+[183 / 208] StudioCore
+[185 / 209] StageEngine
+[191 / 209] StageEngine
+[191 / 209] StudioCore
+[198 / 210] StudioCore
+[198 / 210] StageBench
+[200 / 211] StageBench
+[207 / 212] stageshot-product
+[212 / 226]
+[214 / 226]
+[216 / 226]
+[217 / 226]
+[218 / 226]
+[220 / 226]
+[221 / 226]
+[222 / 226] stageshot-product
+[224 / 226] stageshot-product
+[225 / 226] stageshot-product
+Build complete! (180.32 sec)
+reel1 20.5 s, T3.6 EI800 ND0
+    0.4 Wide master face 0.0 ratio 8.8
+    4.0 Over the shoulder, on A face 0.1 ratio 8.6
+    5.9 Close-up on A face 0.1 ratio 9.2
+    8.1 Over the shoulder, on B face -0.3 ratio 5.2
+   11.5 Over the shoulder, on A face 0.1 ratio 8.6
+   14.4 Close-up on A face 0.1 ratio 9.2
+   16.9 Over the shoulder, on A face 0.1 ratio 8.6
+reel2 17.7 s, T2.3 EI800 ND1
+    0.4 Wide master face 0.0 ratio 24.3
+    5.8 Over the shoulder, on B face 0.2 ratio 5.7
+    8.6 Over the shoulder, on A face -0.0 ratio 12.8
+   14.7 Close-up on A face -0.0 ratio 12.3
+The Last Reel 86 4 Story 100, Direction 89, Camera 91, Light 100, Editing 78, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("The last word is given time to land."), Wording.Phrase.Part.text("The Last Reel")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   4 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+inventory1 20.8 s, T4.4 EI800 ND4
+    0.4 Wide master face -0.6 ratio 1.5
+    4.2 Over the shoulder, on B face -0.9 ratio 1.3
+    7.0 Over the shoulder, on A face -0.6 ratio 1.4
+    9.6 Over the shoulder, on B face -0.9 ratio 1.3
+   14.8 Close-up on B face -0.8 ratio 1.3
+   18.2 Over the shoulder, on B face -0.9 ratio 1.3
+Inventory 87 4 Story 100, Direction 86, Camera 94, Light 100, Editing 85, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("It is not afraid of silence."), Wording.Phrase.Part.text("Inventory")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   4 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+salt1 17.2 s, T4.0 EI400 ND7
+    0.4 Wide master face -0.2 ratio 4.4
+    3.9 Over the shoulder, on A face -0.2 ratio 4.4
+    5.8 Over the shoulder, on B face -1.1 ratio 2.7
+    8.5 Close-up on A face -0.2 ratio 4.4
+salt2 14.1 s, T4.5 EI400 ND3
+    0.4 Wide master face -0.6 ratio 1.2
+    3.2 Over the shoulder, on B face -0.7 ratio 1.3
+    7.7 Over the shoulder, on A face -0.6 ratio 1.2
+   10.9 Close-up on A face -0.6 ratio 1.2
+Salt Road 88 4 Story 100, Direction 89, Camera 91, Light 100, Editing 94, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("It waits before it comes close, and then it means it."), Wording.Phrase.Part.text("Salt Road")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   5 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+notes1 20.0 s, T3.1 EI800 ND1
+    0.4 Wide master face 0.2 ratio 1.1
+    3.0 Over the shoulder, on A face 0.2 ratio 1.0
+    7.8 Over the shoulder, on B face -0.2 ratio 1.1
+    9.9 Over the shoulder, on A face 0.2 ratio 1.0
+   14.0 Close-up on A face 0.2 ratio 1.0
+   16.6 Over the shoulder, on A face 0.2 ratio 1.0
+Dead Man, With Notes 88 4 Story 99, Direction 100, Camera 91, Light 100, Editing 83, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("Nobody plays the same thing twice."), Wording.Phrase.Part.text("Dead Man, With Notes")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   4 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+chair1 19.4 s, T4.0 EI800 ND2
+    0.4 Wide master face -0.8 ratio 2.7
+    2.2 Over the shoulder, on B face -0.9 ratio 3.1
+    4.8 Over the shoulder, on A face -0.9 ratio 2.6
+    8.2 Over the shoulder, on B face -0.9 ratio 3.1
+   11.4 Over the shoulder, on A face -0.9 ratio 2.6
+   14.4 Close-up on A face -0.8 ratio 2.7
+chair2 12.0 s, T4.2 EI800 ND3
+    0.4 Wide master face -0.2 ratio 1.2
+    4.2 Over the shoulder, on A face -0.1 ratio 1.3
+    8.0 Close-up on A face -0.2 ratio 1.3
+The Reading Chair 89 4 Story 100, Direction 93, Camera 93, Light 99, Editing 95, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("It is not afraid of silence."), Wording.Phrase.Part.text("The Reading Chair")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   5 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+cafe1 26.8 s, T2.8 EI800 ND0
+    0.4 Wide master face -1.5 ratio 3.9
+    3.3 Over the shoulder, on B face 0.9 ratio 1.9
+   10.2 Over the shoulder, on A face -0.2 ratio 2.5
+   15.6 Over the shoulder, on B face 0.9 ratio 1.9
+   18.1 Over the shoulder, on A face -0.2 ratio 2.5
+   19.4 Close-up on A face -0.2 ratio 2.3
+   24.3 Over the shoulder, on A face -0.2 ratio 2.5
+cafe2 17.2 s, T4.7 EI800 ND4
+    0.4 Wide master face 0.2 ratio 1.0
+    2.4 Over the shoulder, on B face -0.7 ratio 1.6
+    6.1 Close-up on B face -1.3 ratio 1.0
+    8.9 Close-up on A face 0.1 ratio 1.1
+   11.8 Close-up on B face -1.3 ratio 1.0
+Table Nine 88 4 Story 100, Direction 92, Camera 91, Light 98, Editing 91, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("The last word is given time to land."), Wording.Phrase.Part.text("Table Nine")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   5 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+inter1 24.9 s, T2.8 EI800 ND0
+    0.4 Wide master face 0.3 ratio 1.2
+    3.6 Over the shoulder, on B face -0.1 ratio 1.3
+    6.3 Over the shoulder, on A face 0.2 ratio 1.3
+   10.4 Over the shoulder, on B face -0.1 ratio 1.3
+   12.6 Over the shoulder, on A face 0.2 ratio 1.3
+   14.7 Close-up on B face 0.0 ratio 1.3
+   18.6 Close-up on A face 0.3 ratio 1.3
+inter2 17.6 s, T3.4 EI800 ND0
+    0.4 Wide master face 0.1 ratio 2.0
+    2.3 Over the shoulder, on B face -0.1 ratio 1.1
+    3.9 Over the shoulder, on A face 0.1 ratio 2.1
+    6.9 Over the shoulder, on B face -0.1 ratio 1.1
+    9.4 Over the shoulder, on A face 0.1 ratio 2.1
+   11.9 Close-up on A face 0.1 ratio 2.1
+Ten Past Ten 86 4 Story 100, Direction 89, Camera 94, Light 83, Editing 95, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("We know whose story this is, and we never leave them."), Wording.Phrase.Part.text("Ten Past Ten")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   5 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+ward1 27.7 s, T3.3 EI800 ND0
+    0.4 Wide master face -0.0 ratio 7.2
+    3.2 Over the shoulder, on A face -0.1 ratio 7.0
+    7.9 Over the shoulder, on B face 0.7 ratio 7.2
+   10.7 Over the shoulder, on A face -0.1 ratio 7.0
+   14.4 Close-up on B face 0.7 ratio 7.2
+   17.2 Close-up on A face 0.0 ratio 7.3
+Visiting Hours 89 4 Story 100, Direction 91, Camera 89, Light 100, Editing 100, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("The last word is given time to land."), Wording.Phrase.Part.text("Visiting Hours")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   5 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+yard1 24.1 s, T2.1 EI800 ND0
+    0.4 Wide master face -0.8 ratio 2.3
+    3.7 Over the shoulder, on B face -0.4 ratio 2.4
+    5.3 Over the shoulder, on A face -0.3 ratio 2.4
+    7.7 Over the shoulder, on B face -0.4 ratio 2.4
+   11.3 Close-up on B face -0.4 ratio 2.4
+   13.7 Over the shoulder, on A face -0.3 ratio 2.4
+   16.2 Over the shoulder, on B face -0.4 ratio 2.4
+   17.5 Close-up on B face -0.4 ratio 2.4
+yard2 21.5 s, T3.4 EI800 ND4
+    0.4 Wide master face -0.3 ratio 1.9
+    2.4 Over the shoulder, on A face -0.3 ratio 1.9
+    4.4 Over the shoulder, on B face -0.4 ratio 1.6
+    7.8 Over the shoulder, on A face -0.3 ratio 1.9
+   10.2 Over the shoulder, on B face -0.4 ratio 1.6
+   12.9 Close-up on A face -0.3 ratio 1.9
+   17.1 Close-up on B face -0.4 ratio 1.6
+The Longest Night 87 4 Story 100, Direction 86, Camera 87, Light 100, Editing 92, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("It is not afraid of silence."), Wording.Phrase.Part.text("The Longest Night")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   5 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+school1 25.9 s, T3.2 EI800 ND1
+    0.4 Wide master face 0.0 ratio 2.0
+    4.0 Over the shoulder, on B face -0.0 ratio 2.3
+    6.4 Over the shoulder, on A face 0.0 ratio 2.1
+   10.5 Over the shoulder, on B face -0.0 ratio 2.3
+   12.2 Over the shoulder, on A face 0.0 ratio 2.1
+   15.9 Close-up on B face 0.0 ratio 2.3
+   18.2 Close-up on A face 0.0 ratio 2.0
+Parents’ Evening 89 4 Story 100, Direction 90, Camera 93, Light 100, Editing 98, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("We know whose story this is, and we never leave them."), Wording.Phrase.Part.text("Parents’ Evening")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   5 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+roof1 26.1 s, T2.0 EI800 ND1
+    0.4 Wide master face 0.1 ratio 25.6
+    3.7 Over the shoulder, on A face -0.1 ratio 21.1
+    6.6 Over the shoulder, on B face -0.1 ratio 17.2
+    9.5 Over the shoulder, on A face -0.1 ratio 21.1
+   11.0 Close-up on A face -0.1 ratio 22.3
+   12.8 Close-up on B face -0.0 ratio 17.9
+   17.0 Close-up on A face -0.1 ratio 22.3
+Eleven Storeys 88 4 Story 100, Direction 88, Camera 93, Light 100, Editing 92, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("The last word is given time to land."), Wording.Phrase.Part.text("Eleven Storeys")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   5 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+sides1 32.5 s, T3.7 EI800 ND3
+    0.4 Wide master face -0.1 ratio 1.4
+    4.0 Over the shoulder, on A face 0.0 ratio 1.6
+    5.9 Close-up on A face -0.1 ratio 1.5
+    8.4 Over the shoulder, on B face 0.6 ratio 3.1
+    9.8 Close-up on B face 0.6 ratio 2.9
+   12.6 Over the shoulder, on A face 0.0 ratio 1.6
+   15.3 Close-up on A face -0.1 ratio 1.5
+   17.9 Close-up on B face 0.6 ratio 2.9
+   20.9 Close-up on A face -0.1 ratio 1.5
+   24.7 Close-up on B face 0.6 ratio 2.9
+   27.9 Over the shoulder, on B face 0.6 ratio 3.1
+   30.3 Close-up on A face -0.1 ratio 1.5
+Half Each 85 4 Story 94, Direction 90, Camera 88, Light 100, Editing 80, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("The light has an opinion."), Wording.Phrase.Part.text("Half Each")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   4 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+key1 38.9 s, T2.8 EI800 ND0
+    0.4 Wide master face -1.4 ratio 1.1
+    6.8 Over the shoulder, on B face 0.5 ratio 1.5
+    9.7 Over the shoulder, on A face -0.6 ratio 1.5
+   14.5 Over the shoulder, on B face 0.5 ratio 1.5
+   17.0 Over the shoulder, on A face -0.6 ratio 1.5
+   19.1 Close-up on A face -0.6 ratio 1.6
+   23.0 Close-up on B face 0.4 ratio 1.6
+   26.0 Close-up on A face -0.6 ratio 1.6
+   27.7 Over the shoulder, on A face -0.6 ratio 1.5
+   32.7 Close-up on A face -0.6 ratio 1.6
+Somebody Else’s Key 86 4 Story 100, Direction 91, Camera 92, Light 99, Editing 80, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("We know whose story this is, and we never leave them."), Wording.Phrase.Part.text("Somebody Else’s Key")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   4 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+lamp1 39.2 s, T2.1 EI800 ND1
+    0.4 Wide master face -0.0 ratio 10.6
+    6.4 Over the shoulder, on A face -0.1 ratio 8.4
+    9.6 Over the shoulder, on B face -0.1 ratio 14.3
+   11.4 Close-up on B face -0.0 ratio 15.0
+   15.5 Over the shoulder, on A face -0.1 ratio 8.4
+   18.1 Over the shoulder, on B face -0.1 ratio 14.3
+   19.5 Close-up on B face -0.0 ratio 15.0
+   22.0 Close-up on A face -0.0 ratio 13.8
+   26.3 Close-up on B face -0.0 ratio 15.0
+   34.3 Over the shoulder, on B face -0.1 ratio 14.3
+The Lamp Is On 88 4 Story 100, Direction 96, Camera 93, Light 100, Editing 84, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("It waits before it comes close, and then it means it."), Wording.Phrase.Part.text("The Lamp Is On")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   4 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+other1 37.9 s, T2.8 EI800 ND0
+    0.4 Wide master face -0.5 ratio 1.0
+    3.3 Over the shoulder, on A face -0.5 ratio 1.1
+    4.6 Close-up on A face -0.4 ratio 1.1
+    6.1 Over the shoulder, on B face 0.1 ratio 1.0
+    9.5 Over the shoulder, on A face -0.5 ratio 1.1
+   11.4 Close-up on A face -0.4 ratio 1.1
+   14.7 Over the shoulder, on B face 0.1 ratio 1.0
+   17.7 Close-up on A face -0.4 ratio 1.1
+   25.4 Close-up on B face 0.1 ratio 1.0
+   28.5 Close-up on A face -0.4 ratio 1.1
+   30.2 Over the shoulder, on A face -0.5 ratio 1.1
+   33.3 Close-up on A face -0.4 ratio 1.1
+Three Weeks of Somebody Else 79 4 Story 89, Direction 84, Camera 83, Light 75, Editing 82, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("One mood from first frame to last."), Wording.Phrase.Part.text("Three Weeks of Somebody Else")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   4 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+calls1 29.9 s, T2.8 EI800 ND0
+    0.4 Wide master face 0.0 ratio 1.7
+    2.6 Over the shoulder, on A face -0.1 ratio 1.7
+    5.0 Over the shoulder, on B face 0.3 ratio 3.4
+    7.8 Over the shoulder, on A face -0.1 ratio 1.7
+   10.7 Close-up on A face 0.1 ratio 1.6
+   16.1 Over the shoulder, on B face 0.3 ratio 3.4
+   19.1 Close-up on A face 0.1 ratio 1.6
+   26.3 Over the shoulder, on A face -0.1 ratio 1.7
+The Switchboard 85 4 Story 100, Direction 89, Camera 86, Light 89, Editing 87, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("We know whose story this is, and we never leave them."), Wording.Phrase.Part.text("The Switchboard")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   4 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+sugar1 28.0 s, T4.0 EI800 ND2
+    0.4 Wide master face -0.8 ratio 1.7
+    3.7 Over the shoulder, on B face -1.4 ratio 2.3
+    6.0 Over the shoulder, on A face -0.8 ratio 1.7
+    8.4 Over the shoulder, on B face -1.4 ratio 2.3
+   11.2 Over the shoulder, on A face -0.8 ratio 1.7
+   14.2 Close-up on B face -1.3 ratio 1.9
+   16.6 Close-up on A face -0.8 ratio 1.9
+   18.8 Over the shoulder, on A face -0.8 ratio 1.7
+   23.1 Close-up on A face -0.8 ratio 1.9
+Pass the Sugar 87 4 Story 100, Direction 82, Camera 96, Light 98, Editing 89, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("We know whose story this is, and we never leave them."), Wording.Phrase.Part.text("Pass the Sugar")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   4 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+drip1 31.2 s, T4.5 EI800 ND4
+    0.4 Wide master face -0.6 ratio 1.7
+    2.8 Over the shoulder, on A face -0.6 ratio 1.7
+    5.1 Over the shoulder, on B face -0.9 ratio 1.5
+    9.8 Over the shoulder, on A face -0.6 ratio 1.7
+   11.8 Close-up on A face -0.7 ratio 1.6
+   14.9 Over the shoulder, on B face -0.9 ratio 1.5
+   17.7 Close-up on B face -0.9 ratio 1.5
+   20.4 Close-up on A face -0.7 ratio 1.6
+   24.3 Close-up on B face -0.9 ratio 1.5
+   27.8 Close-up on A face -0.7 ratio 1.6
+Whose Ceiling 87 4 Story 100, Direction 90, Camera 92, Light 100, Editing 87, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("It takes nobody’s side, and lets us choose."), Wording.Phrase.Part.text("Whose Ceiling")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   4 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+linen1 29.8 s, T3.3 EI800 ND0
+    0.4 Wide master face -0.0 ratio 10.2
+    7.5 Over the shoulder, on B face -0.4 ratio 6.0
+    9.3 Over the shoulder, on A face -0.0 ratio 10.6
+   12.0 Over the shoulder, on B face -0.4 ratio 6.0
+   13.4 Close-up on B face -0.4 ratio 6.2
+   15.9 Close-up on A face -0.1 ratio 10.3
+   18.2 Close-up on B face -0.4 ratio 6.2
+   20.5 Over the shoulder, on B face -0.4 ratio 6.0
+   22.8 Close-up on B face -0.4 ratio 6.2
+The Linen Room 88 4 Story 100, Direction 86, Camera 93, Light 100, Editing 97, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("The last word is given time to land."), Wording.Phrase.Part.text("The Linen Room")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   5 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+first1 31.6 s, T3.8 EI800 ND1
+    0.4 Wide master face -0.0 ratio 1.3
+    5.9 Over the shoulder, on B face -1.3 ratio 2.1
+    8.5 Over the shoulder, on A face 0.0 ratio 1.4
+   11.1 Over the shoulder, on B face -1.3 ratio 2.1
+   13.2 Over the shoulder, on A face 0.0 ratio 1.4
+   14.9 Over the shoulder, on B face -1.3 ratio 2.1
+   19.2 Close-up on A face -0.1 ratio 1.4
+   28.4 Over the shoulder, on A face 0.0 ratio 1.4
+Say It to Me First 90 5 Story 100, Direction 97, Camera 96, Light 99, Editing 98, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("We know whose story this is, and we never leave them."), Wording.Phrase.Part.text("Say It to Me First")])
+   4 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   5 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+window1 28.5 s, T4.0 EI800 ND2
+    0.4 Wide master face 0.1 ratio 2.6
+    4.6 Over the shoulder, on B face -0.8 ratio 3.6
+    8.1 Over the shoulder, on A face -0.8 ratio 3.6
+   13.2 Over the shoulder, on B face -0.8 ratio 3.6
+   15.7 Over the shoulder, on A face -0.8 ratio 3.6
+   18.6 Close-up on B face -0.8 ratio 3.3
+   21.5 Close-up on A face -0.3 ratio 2.5
+   23.1 Close-up on B face -0.8 ratio 3.3
+   25.9 Close-up on A face -0.3 ratio 2.5
+Third Floor, Left 89 4 Story 100, Direction 95, Camera 91, Light 99, Editing 95, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("It waits before it comes close, and then it means it."), Wording.Phrase.Part.text("Third Floor, Left")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   5 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+salt1 17.2 s, T4.0 EI400 ND7
+    0.4 Wide on A face -0.2 ratio 4.4
+    3.9 Medium on A face -0.2 ratio 4.4
+    5.8 Medium on B face -1.1 ratio 2.7
+    8.5 Close-up on A face -0.2 ratio 4.4
+salt2 14.1 s, T4.5 EI400 ND3
+    0.4 Wide on A face -0.6 ratio 1.2
+    3.2 Medium on B face -0.7 ratio 1.3
+    7.7 Medium on A face -0.6 ratio 1.2
+   10.9 Close-up on A face -0.6 ratio 1.2
+Salt Road 88 4 Story 100, Direction 89, Camera 88, Light 100, Editing 100, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("It waits before it comes close, and then it means it."), Wording.Phrase.Part.text("Salt Road")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   5 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+inventory1 20.8 s, T4.4 EI800 ND4
+    0.4 Wide master face -0.6 ratio 1.5
+    4.2 Over the shoulder, on B face -0.9 ratio 1.3
+    7.0 Over the shoulder, on A face -0.6 ratio 1.4
+    9.6 Over the shoulder, on B face -0.9 ratio 1.3
+   14.8 Close-up on B face -0.8 ratio 1.3
+   18.2 Over the shoulder, on B face -0.9 ratio 1.3
+Inventory 87 4 Story 100, Direction 86, Camera 97, Light 100, Editing 85, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("It is not afraid of silence."), Wording.Phrase.Part.text("Inventory")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   4 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+calls1 29.9 s, T2.8 EI800 ND0
+    0.4 Wide master face 0.0 ratio 1.7
+    2.6 Over the shoulder, on A face -0.1 ratio 1.7
+    5.0 Over the shoulder, on B face 0.3 ratio 3.4
+    7.8 Over the shoulder, on A face -0.1 ratio 1.7
+   10.7 Close-up on A face 0.1 ratio 1.6
+   16.1 Over the shoulder, on B face 0.3 ratio 3.4
+   19.1 Close-up on A face 0.1 ratio 1.6
+   26.3 Over the shoulder, on A face -0.1 ratio 1.7
+The Switchboard 86 4 Story 100, Direction 89, Camera 97, Light 89, Editing 87, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("We know whose story this is, and we never leave them."), Wording.Phrase.Part.text("The Switchboard")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   4 Row F Phrase(key: "I forgot to look at my watch.", parts: [])
+sides1 32.5 s, T3.7 EI800 ND3
+    0.4 Wide master face -0.1 ratio 1.4
+    5.9 Close-up on A face -0.3 ratio 1.3
+   12.6 Over the shoulder, on A face 0.0 ratio 1.6
+   24.7 Close-up on B face 0.6 ratio 2.9
+Half Each 83 4 Story 91, Direction 90, Camera 92, Light 100, Editing 68, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("The light has an opinion."), Wording.Phrase.Part.text("Half Each")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   3 Row F Phrase(key: "Good scenes. I could feel the scissors.", parts: [])
