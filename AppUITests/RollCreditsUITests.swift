@@ -261,6 +261,45 @@ final class RollCreditsUITests: XCTestCase {
         keep("The last scripts")
     }
 
+    /// From the title to the shelf of famous films, to one of them, and from there into the lesson that it teaches.
+    func testFamousFilms() throws {
+        launch()
+        let name = element("name")
+        XCTAssertTrue(name.waitForExistence(timeout: 30))
+        name.tap()
+        name.typeText("Mara Lind\n")
+        XCTAssertTrue(element("start").waitForExistence(timeout: 20), "The first lesson did not open")
+        wayOut().tap()
+        XCTAssertTrue(element("start").waitForNonExistence(timeout: 10))
+        wayOut().tap()
+        // Every place has its name on the first screen.
+        for place in ["films", "continue", "onSet", "classics", "career", "shift", "voices", "house", "notices"] {
+            XCTAssertTrue(element(place).waitForExistence(timeout: 20), "\(place) is not on the title")
+            XCTAssertTrue(app.frame.insetBy(dx: -1, dy: -1).contains(element(place).frame), "\(place) leaves the screen: \(element(place).frame)")
+        }
+        keep("The title with every place")
+        tap("classics")
+        XCTAssertTrue(element("tonight").waitForExistence(timeout: 20), "There is no film of the day")
+        keep("The shelf")
+        tap("choice.Iranian")
+        reach("classic.stilllife")
+        XCTAssertTrue(element("classicTitle").waitForExistence(timeout: 20), "The film did not open")
+        keep("One film")
+        reach("seen")
+        let lesson = try XCTUnwrap(Curriculum.all.first { Homage.of(.lesson($0.id))?.film.id == "stilllife" })
+        reach("go.lesson.\(lesson.id)")
+        XCTAssertTrue(element("start").waitForExistence(timeout: 20), "The film does not lead to its lesson")
+        keep("The lesson that it teaches")
+        wayOut().tap()
+        XCTAssertTrue(element("classicTitle").waitForExistence(timeout: 20), "The way back does not lead to the film")
+        // And from there straight into the script that was written after it.
+        reach("go.film.calls")
+        XCTAssertTrue(element("teacher").waitForExistence(timeout: 30), "The film does not say whom it has learnt from")
+        show("theirWay")
+        element("theirWay").tap()
+        keep("Shot their way")
+    }
+
     /// What stands in the places of the game can stand in a place of one's own as well.
     func testAPlaceOfOnesOwnGetsNewThings() {
         launch("-openFilms")

@@ -80,32 +80,51 @@ private struct OwnCover: View {
     }
 }
 
-/// A script with a picture of its first scene, and the famous film that it has learnt from.
+/// A script: a picture from its film with the title on it, what it is about, and the famous film that it has learnt from.
 private struct ScriptCover: View {
+    @Environment(\.room) private var room
     var story: Story
 
     private var names: String { story.parts.keys.sorted().map(story.character).joined(separator: say(" and ")) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            ScenePhoto(id: story.scenes[0].id).overlay(alignment: .topLeading) {
-                Text(story.genre.said).font(.label(12.5)).foregroundStyle(.white).padding(.horizontal, px(8)).frame(height: px(24)).background(.black.opacity(0.62), in: .rect(cornerRadius: px(4))).padding(px(8))
-            }
+            StoryPicture(id: story.id, scene: story.scenes[0].id)
+                .overlay { LinearGradient(colors: [.black.opacity(0.35), .clear, .black.opacity(0.85)], startPoint: .top, endPoint: .bottom) }
+                .overlay(alignment: .topLeading) { Text(story.genre.said).font(.label(12.5)).foregroundStyle(.white.opacity(0.9)).padding(px(10)) }
+                .overlay(alignment: .bottomLeading) { Text(story.title.said).font(.title(21)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.7).padding(px(11)) }
             VStack(alignment: .leading, spacing: px(6)) {
-                Text(story.title.said).font(.title(20)).fixedSize(horizontal: false, vertical: true)
                 Text(story.logline.said).font(.script(13.5)).fixedSize(horizontal: false, vertical: true)
-                Text(story.scenes.count == 1 ? say("1 scene. \(names).") : say("\(story.scenes.count) scenes. \(names).")).font(.script(12)).opacity(0.7)
-                Spacer(minLength: px(4))
-                if let film = story.homage?.film {
-                    Rectangle().fill(Theme.ink.opacity(0.2)).frame(height: 1)
-                    Text(say("After “\(film.title)”, \(film.year)")).font(.label(13)).fixedSize(horizontal: false, vertical: true)
-                }
+                if !room.isShallow { Text(story.scenes.count == 1 ? say("1 scene. \(names).") : say("\(story.scenes.count) scenes. \(names).")).font(.script(12)).opacity(0.7) }
+                Spacer(minLength: 0)
+                if let film = story.homage?.film { Text(say("After “\(film.title)”, \(film.year)")).font(.label(13)).opacity(0.8).fixedSize(horizontal: false, vertical: true) }
             }
-            .padding(px(14)).frame(maxWidth: .infinity, minHeight: px(168), alignment: .topLeading)
+            .padding(px(12)).frame(maxWidth: .infinity, minHeight: px(room.isShallow ? 96 : 138), alignment: .topLeading)
         }
         .multilineTextAlignment(.leading).foregroundStyle(Theme.ink).background(Theme.paper(.story)).clipShape(.rect(cornerRadius: px(5))).contentShape(.rect)
         .accessibilityElement(children: .combine)
     }
+}
+
+/// One frame of a film as the company makes it. All of them travel with the game.
+struct StoryPicture: View {
+    var id: String
+    /// The set at work, for a film that has no frame yet.
+    var scene: String
+    @State private var picture: CGImage?
+
+    var body: some View {
+        Color.clear.aspectRatio(16 / 9, contentMode: .fit)
+            .overlay { if let picture { Image(decorative: picture, scale: 1).resizable().scaledToFill().transition(.opacity) } }
+            .background(Color(white: 0.055)).clipped()
+            .task(id: id) {
+                var new = await Self.album.photo(id)
+                if new == nil { new = await ScenePhoto.album.photo(scene) }
+                withAnimation(.easeOut(duration: 0.18)) { picture = new }
+            }
+    }
+
+    private static let album = PhotoAlbum("stories")
 }
 
 private struct FilmCard: View {

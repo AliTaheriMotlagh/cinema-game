@@ -91,5 +91,5 @@ struct ScenePhoto: View {
             }
     }
 
-    private static let album = PhotoAlbum("scenes")
+    static let album = PhotoAlbum("scenes")
 }
