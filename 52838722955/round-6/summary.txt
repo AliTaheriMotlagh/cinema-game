@@ -1,3 +1,8 @@
 7cc4541 Words keep their distance from the way out, and a television shows them to the end [again ios try-testEveryPlaceIsInReach try-testAwayWhileRecording try-testAwayWhileExporting try-testFamousFilms]
 PASS ios (351 s)
 try-testEveryPlaceIsInReach on iPhone 17e, iOS-27-2
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryPlaceIsInReach]' passed (463.653 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 463.653 (463.695) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 463.653 (463.700) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 463.653 (463.706) seconds
+PASS try-testEveryPlaceIsInReach (1009 s)

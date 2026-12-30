@@ -1057,3 +1057,168 @@ objc[38137]: Class UIAccessibilityLoaderWebShared is implemented in both /privat
     t =   411.34s     Checking `Expect predicate `existsNoRetry == 1` for object "story.notes" Button`
     t =   411.36s         Checking existence of `"story.notes" Button`
     t =   411.80s Find the "story.notes" Button
+    t =   412.53s Find the "story.notes" Button
+    t =   412.91s Find the "story.notes" Button
+    t =   413.32s Find the Target Application 'com.rollcredits.game'
+    t =   413.45s Checking existence of `"story.chair" Any`
+    t =   413.81s Find the "story.chair" Any
+    t =   414.41s Find the "story.chair" Button
+    t =   414.87s Waiting 20.0s for "story.chair" Button to exist
+    t =   415.89s     Checking `Expect predicate `existsNoRetry == 1` for object "story.chair" Button`
+    t =   415.89s         Checking existence of `"story.chair" Button`
+    t =   416.11s Find the "story.chair" Button
+    t =   416.54s Find the "story.chair" Button
+    t =   416.80s Find the "story.chair" Button
+    t =   417.08s Find the Target Application 'com.rollcredits.game'
+    t =   417.20s Checking existence of `"story.nine" Any`
+    t =   417.56s Find the "story.nine" Any
+    t =   418.03s Press Target Application 'com.rollcredits.game'[0.29, 0.75] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.29, 0.25] with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   418.03s     Wait for com.rollcredits.game to idle
+    t =   418.04s     Find the Target Application 'com.rollcredits.game'
+    t =   418.16s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   418.30s     Synthesize event
+    t =   418.31s         Find the Target Application 'com.rollcredits.game'
+    t =   418.41s         Find the Target Application 'com.rollcredits.game'
+    t =   418.57s         Find the Target Application 'com.rollcredits.game'
+    t =   418.66s         Find the Target Application 'com.rollcredits.game'
+    t =   418.75s         Find the Target Application 'com.rollcredits.game'
+    t =   419.86s     Wait for com.rollcredits.game to idle
+    t =   421.45s Checking existence of `"story.nine" Button`
+    t =   421.69s Find the "story.nine" Button
+    t =   421.89s Find the "story.nine" Button
+    t =   422.08s Waiting 20.0s for "story.nine" Button to exist
+    t =   423.13s     Checking `Expect predicate `existsNoRetry == 1` for object "story.nine" Button`
+    t =   423.13s         Checking existence of `"story.nine" Button`
+    t =   423.31s Find the "story.nine" Button
+    t =   423.74s Find the "story.nine" Button
+    t =   424.33s Find the "story.nine" Button
+    t =   424.70s Find the Target Application 'com.rollcredits.game'
+    t =   424.85s Checking existence of `"story.ten" Any`
+    t =   425.18s Find the "story.ten" Any
+    t =   425.39s Find the "story.ten" Button
+    t =   425.93s Waiting 20.0s for "story.ten" Button to exist
+    t =   426.96s     Checking `Expect predicate `existsNoRetry == 1` for object "story.ten" Button`
+    t =   426.96s         Checking existence of `"story.ten" Button`
+    t =   427.26s Find the "story.ten" Button
+    t =   427.94s Find the "story.ten" Button
+    t =   428.33s Find the "story.ten" Button
+    t =   428.67s Find the Target Application 'com.rollcredits.game'
+    t =   428.84s Checking existence of `"story.visit" Any`
+    t =   429.22s Find the "story.visit" Any
+    t =   429.54s Press Target Application 'com.rollcredits.game'[0.29, 0.75] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.29, 0.25] with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   429.54s     Wait for com.rollcredits.game to idle
+    t =   429.55s     Find the Target Application 'com.rollcredits.game'
+    t =   429.75s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   429.95s     Synthesize event
+    t =   429.96s         Find the Target Application 'com.rollcredits.game'
+    t =   430.11s         Find the Target Application 'com.rollcredits.game'
+    t =   430.24s         Find the Target Application 'com.rollcredits.game'
+    t =   430.35s         Find the Target Application 'com.rollcredits.game'
+    t =   430.51s         Find the Target Application 'com.rollcredits.game'
+    t =   431.67s     Wait for com.rollcredits.game to idle
+    t =   433.25s Checking existence of `"story.visit" Button`
+    t =   433.62s Find the "story.visit" Button
+    t =   434.03s Waiting 20.0s for "story.visit" Button to exist
+    t =   435.04s     Checking `Expect predicate `existsNoRetry == 1` for object "story.visit" Button`
+    t =   435.04s         Checking existence of `"story.visit" Button`
+    t =   435.36s Find the "story.visit" Button
+    t =   435.93s Find the "story.visit" Button
+    t =   436.61s Find the "story.visit" Button
+    t =   437.23s Find the Target Application 'com.rollcredits.game'
+    t =   437.37s Checking existence of `"story.parents" Any`
+    t =   438.39s Find the "story.parents" Any
+    t =   439.44s Waiting 20.0s for "story.parents" Button to exist
+    t =   440.49s     Checking `Expect predicate `existsNoRetry == 1` for object "story.parents" Button`
+    t =   440.49s         Checking existence of `"story.parents" Button`
+    t =   441.40s Find the "story.parents" Button
+    t =   442.50s Find the "story.parents" Button
+    t =   442.95s Find the "story.parents" Button
+    t =   443.23s Find the Target Application 'com.rollcredits.game'
+    t =   443.42s Checking existence of `"story.eleven" Any`
+    t =   443.64s Find the "story.eleven" Any
+    t =   443.83s Press Target Application 'com.rollcredits.game'[0.29, 0.75] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.29, 0.25] with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   443.83s     Wait for com.rollcredits.game to idle
+    t =   443.84s     Find the Target Application 'com.rollcredits.game'
+    t =   443.99s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   444.17s     Synthesize event
+    t =   444.18s         Find the Target Application 'com.rollcredits.game'
+    t =   444.37s         Find the Target Application 'com.rollcredits.game'
+    t =   444.51s         Find the Target Application 'com.rollcredits.game'
+    t =   444.63s         Find the Target Application 'com.rollcredits.game'
+    t =   444.79s         Find the Target Application 'com.rollcredits.game'
+    t =   445.97s     Wait for com.rollcredits.game to idle
+    t =   447.62s Checking existence of `"story.eleven" Button`
+    t =   448.28s Find the "story.eleven" Button
+    t =   448.78s Waiting 20.0s for "story.eleven" Button to exist
+    t =   449.82s     Checking `Expect predicate `existsNoRetry == 1` for object "story.eleven" Button`
+    t =   449.83s         Checking existence of `"story.eleven" Button`
+    t =   449.94s Find the "story.eleven" Button
+    t =   450.32s Find the "story.eleven" Button
+    t =   450.46s Find the "story.eleven" Button
+    t =   450.61s Find the Target Application 'com.rollcredits.game'
+    t =   450.70s Checking existence of `"story.linen" Any`
+    t =   450.79s Find the "story.linen" Any
+    t =   450.93s Waiting 20.0s for "story.linen" Button to exist
+    t =   451.94s     Checking `Expect predicate `existsNoRetry == 1` for object "story.linen" Button`
+    t =   451.94s         Checking existence of `"story.linen" Button`
+    t =   452.10s Find the "story.linen" Button
+    t =   452.48s Find the "story.linen" Button
+    t =   452.62s Find the "story.linen" Button
+    t =   452.75s Find the Target Application 'com.rollcredits.game'
+    t =   452.81s Checking existence of `"story.first" Any`
+    t =   452.93s Find the "story.first" Any
+    t =   453.05s Press Target Application 'com.rollcredits.game'[0.29, 0.75] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.29, 0.25] with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   453.05s     Wait for com.rollcredits.game to idle
+    t =   453.06s     Find the Target Application 'com.rollcredits.game'
+    t =   453.14s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   453.22s     Synthesize event
+    t =   453.22s         Find the Target Application 'com.rollcredits.game'
+    t =   453.29s         Find the Target Application 'com.rollcredits.game'
+    t =   453.39s         Find the Target Application 'com.rollcredits.game'
+    t =   453.45s         Find the Target Application 'com.rollcredits.game'
+    t =   453.54s         Find the Target Application 'com.rollcredits.game'
+    t =   454.61s     Wait for com.rollcredits.game to idle
+    t =   455.04s Checking existence of `"story.first" Button`
+    t =   455.35s Find the "story.first" Button
+    t =   455.78s Find the "story.first" Button
+    t =   456.02s Waiting 20.0s for "story.first" Button to exist
+    t =   457.07s     Checking `Expect predicate `existsNoRetry == 1` for object "story.first" Button`
+    t =   457.07s         Checking existence of `"story.first" Button`
+    t =   457.26s Find the "story.first" Button
+    t =   457.72s Find the "story.first" Button
+    t =   457.96s Find the "story.first" Button
+    t =   458.21s Find the Target Application 'com.rollcredits.game'
+    t =   458.30s Checking existence of `"story.window" Any`
+    t =   458.51s Find the "story.window" Any
+    t =   458.83s Find the "story.window" Button
+    t =   459.34s Waiting 20.0s for "story.window" Button to exist
+    t =   460.37s     Checking `Expect predicate `existsNoRetry == 1` for object "story.window" Button`
+    t =   460.37s         Checking existence of `"story.window" Button`
+    t =   460.80s Find the "story.window" Button
+    t =   461.31s Find the "story.window" Button
+    t =   461.52s Find the "story.window" Button
+    t =   462.12s Added attachment named 'The last scripts'
+    t =   462.15s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryPlaceIsInReach]' passed (463.653 seconds).
+Test Suite 'RollCreditsUITests' passed at 2026-12-30 22:56:25.814.
+	 Executed 1 test, with 0 failures (0 unexpected) in 463.653 (463.695) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-30 22:56:25.819.
+	 Executed 1 test, with 0 failures (0 unexpected) in 463.653 (463.700) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 22:56:25.820.
+	 Executed 1 test, with 0 failures (0 unexpected) in 463.653 (463.706) seconds
+2026-12-30 22:56:26.634 xcodebuild[34764:536424] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:56:26.650 xcodebuild[34764:536424] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:56:26.729 xcodebuild[34764:536424] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:56:26.982 xcodebuild[34764:536424] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:56:26.983 xcodebuild[34764:536424] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:56:26.992 xcodebuild[34764:536424] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 22:56:28.502 xcodebuild[34764:536424] [MT] IDETestOperationsObserverDebug: 514.889 elapsed -- Testing started completed.
+2026-12-30 22:56:28.502 xcodebuild[34764:536424] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-30 22:56:28.502 xcodebuild[34764:536424] [MT] IDETestOperationsObserverDebug: 514.889 sec, +514.889 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/6-try-testEveryPlaceIsInReach.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
