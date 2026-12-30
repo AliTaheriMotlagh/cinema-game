@@ -33,13 +33,15 @@ public struct Classic: Identifiable, Hashable, Sendable {
     public func matches(_ search: String) -> Bool {
         let wanted = Self.plain(search)
         guard !wanted.isEmpty else { return true }
-        let words = [title, director].flatMap { word in Language.allCases.map { word.said(in: $0) } } + [String(year), numerals(String(year))]
+        let words = [title, director].flatMap { word in Language.allCases.map { word.said(in: $0) } } + [String(year)]
         return words.contains { Self.plain($0).contains(wanted) }
     }
 
-    /// Letters that look different and mean the same: accents, half spaces, and a keyboard that writes Arabic letters.
+    /// Letters that look different and mean the same: accents, half spaces, a keyboard that writes Arabic letters, and the
+    /// figures of either script.
     private static func plain(_ text: String) -> String {
-        text.replacing("\u{200C}", with: " ").replacing("ي", with: "ی").replacing("ك", with: "ک").replacing("ۀ", with: "ه‌ی").folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil).trimmingCharacters(in: .whitespacesAndNewlines)
+        let figures = String(text.map { letter in letter.wholeNumberValue.flatMap { $0 < 10 ? Character(String($0)) : nil } ?? letter })
+        return figures.replacing("\u{200C}", with: " ").replacing("ي", with: "ی").replacing("ك", with: "ک").replacing("ۀ", with: "ه‌ی").folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil).trimmingCharacters(in: .whitespacesAndNewlines)
     }
 }
 
