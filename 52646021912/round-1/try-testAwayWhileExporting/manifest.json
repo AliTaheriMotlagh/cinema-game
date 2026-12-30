@@ -1,0 +1,17 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "473B303E-8B06-41E3-87D4-7B5DCBF14427.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Exported after two breaks_0_F2B8D0D0-E702-4D1C-9BE4-526310DEDD1E.png",
+        "timestamp" : 1798592631.388
+      }
+    ],
+    "testIdentifier" : "RollCreditsUITests/testAwayWhileExporting()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/RollCreditsUITests/testAwayWhileExporting"
+  }
+]

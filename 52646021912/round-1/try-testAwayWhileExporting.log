@@ -235,3 +235,148 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileExporting]' star
     t =    45.75s Find the "export" Button
     t =    46.01s Find the "export" Button
     t =    46.22s Waiting 20.0s for "export" Button to exist
+    t =    47.31s     Checking `Expect predicate `existsNoRetry == 1` for object "export" Button`
+    t =    47.31s         Checking existence of `"export" Button`
+    t =    47.65s Find the "export" Button
+    t =    48.51s Find the "export" Button
+    t =    48.81s Find the "export" Button
+    t =    49.18s Tap "export" Any
+    t =    49.18s     Wait for com.rollcredits.game to idle
+    t =    49.18s     Find the "export" Any
+    t =    49.40s     Check for interrupting elements affecting "export" Button
+    t =    49.52s     Synthesize event
+    t =    49.86s     Wait for com.rollcredits.game to idle
+    t =    50.14s Waiting 30.0s for "exporting" Any to exist
+    t =    51.21s     Checking `Expect predicate `existsNoRetry == 1` for object "exporting" Any`
+    t =    51.24s         Checking existence of `"exporting" Any`
+    t =    56.70s Requesting snapshot of accessibility hierarchy for app with pid 47051
+    t =    58.11s Requesting snapshot of accessibility hierarchy for app with pid 47051
+    t =    58.67s Pressing Home button
+    t =    59.14s     Interface orientation changed to Portrait
+    t =    59.42s Open com.apple.Preferences
+    t =    59.42s     Launch com.apple.Preferences
+    t =    61.29s         Setting up automation session
+    t =    63.92s         Wait for com.apple.Preferences to idle
+    t =    72.42s Open com.rollcredits.game
+    t =    72.42s     Activate com.rollcredits.game
+    t =    72.57s         Interface orientation changed to Landscape Right
+    t =    73.72s         Wait for com.rollcredits.game to idle
+    t =    76.06s Wait for com.rollcredits.game to become Running Foreground
+    t =    76.06s Requesting snapshot of accessibility hierarchy for app with pid 47051
+    t =    76.32s Requesting snapshot of accessibility hierarchy for app with pid 47051
+    t =    76.84s Requesting snapshot of accessibility hierarchy for app with pid 47051
+    t =    78.59s Requesting snapshot of accessibility hierarchy for app with pid 47051
+    t =    78.78s Pressing Home button
+    t =    79.22s     Interface orientation changed to Portrait
+    t =    79.29s Open com.apple.Preferences
+    t =    79.29s     Launch com.apple.Preferences
+    t =    79.29s         Terminate com.apple.Preferences:48023
+    t =    82.10s         Setting up automation session
+    t =    83.13s         Wait for com.apple.Preferences to idle
+    t =    90.99s Open com.rollcredits.game
+    t =    90.99s     Activate com.rollcredits.game
+    t =    91.17s         Interface orientation changed to Landscape Right
+    t =    93.73s         Wait for com.rollcredits.game to idle
+    t =    93.74s Wait for com.rollcredits.game to become Running Foreground
+    t =    93.74s Requesting snapshot of accessibility hierarchy for app with pid 47051
+    t =    93.96s Requesting snapshot of accessibility hierarchy for app with pid 47051
+    t =    94.09s Waiting 420.0s for "exported" Any to exist
+    t =    95.12s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    95.13s         Checking existence of `"exported" Any`
+    t =    95.53s         Capturing element debug description
+    t =    96.15s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    96.15s         Checking existence of `"exported" Any`
+    t =    96.53s         Capturing element debug description
+    t =    97.12s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    97.13s         Checking existence of `"exported" Any`
+    t =    97.91s         Capturing element debug description
+    t =    98.11s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =    98.11s         Checking existence of `"exported" Any`
+    t =    99.15s         Capturing element debug description
+    t =   100.09s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   100.09s         Checking existence of `"exported" Any`
+    t =   100.76s         Capturing element debug description
+    t =   101.17s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   101.17s         Checking existence of `"exported" Any`
+    t =   101.80s         Capturing element debug description
+    t =   102.11s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   102.11s         Checking existence of `"exported" Any`
+    t =   102.43s         Capturing element debug description
+    t =   103.15s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   103.15s         Checking existence of `"exported" Any`
+    t =   104.70s         Capturing element debug description
+    t =   105.11s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   105.11s         Checking existence of `"exported" Any`
+    t =   105.50s         Capturing element debug description
+    t =   106.12s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   106.13s         Checking existence of `"exported" Any`
+    t =   106.60s         Capturing element debug description
+    t =   107.11s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   107.11s         Checking existence of `"exported" Any`
+    t =   107.56s         Capturing element debug description
+    t =   108.18s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   108.18s         Checking existence of `"exported" Any`
+    t =   108.79s         Capturing element debug description
+    t =   109.10s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   109.11s         Checking existence of `"exported" Any`
+    t =   109.53s         Capturing element debug description
+    t =   110.17s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   110.17s         Checking existence of `"exported" Any`
+    t =   110.58s         Capturing element debug description
+    t =   111.11s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   111.11s         Checking existence of `"exported" Any`
+    t =   111.48s         Capturing element debug description
+    t =   112.11s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   112.11s         Checking existence of `"exported" Any`
+    t =   112.85s         Capturing element debug description
+    t =   113.17s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   113.17s         Checking existence of `"exported" Any`
+    t =   113.73s         Capturing element debug description
+    t =   114.12s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   114.12s         Checking existence of `"exported" Any`
+    t =   114.54s         Capturing element debug description
+    t =   115.16s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   115.17s         Checking existence of `"exported" Any`
+    t =   115.61s         Capturing element debug description
+    t =   116.12s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   116.12s         Checking existence of `"exported" Any`
+    t =   116.58s         Capturing element debug description
+    t =   117.10s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   117.10s         Checking existence of `"exported" Any`
+    t =   117.49s         Capturing element debug description
+    t =   118.12s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   118.12s         Checking existence of `"exported" Any`
+    t =   118.38s         Capturing element debug description
+    t =   119.11s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   119.11s         Checking existence of `"exported" Any`
+    t =   119.55s         Capturing element debug description
+    t =   120.17s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   120.17s         Checking existence of `"exported" Any`
+    t =   120.44s         Capturing element debug description
+    t =   121.17s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   121.17s         Checking existence of `"exported" Any`
+    t =   121.52s         Capturing element debug description
+    t =   122.13s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   122.13s         Checking existence of `"exported" Any`
+    t =   122.59s         Capturing element debug description
+    t =   123.11s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   123.11s         Checking existence of `"exported" Any`
+    t =   123.59s Added attachment named 'Exported after two breaks'
+    t =   123.59s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileExporting]' passed (124.082 seconds).
+Test Suite 'RollCreditsUITests' passed at 2026-12-30 01:03:51.887.
+	 Executed 1 test, with 0 failures (0 unexpected) in 124.082 (124.085) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-30 01:03:51.887.
+	 Executed 1 test, with 0 failures (0 unexpected) in 124.082 (124.086) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 01:03:51.888.
+	 Executed 1 test, with 0 failures (0 unexpected) in 124.082 (124.089) seconds
+2026-12-30 01:03:53.633 xcodebuild[44844:138292] [MT] IDETestOperationsObserverDebug: 172.816 elapsed -- Testing started completed.
+2026-12-30 01:03:53.634 xcodebuild[44844:138292] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-30 01:03:53.634 xcodebuild[44844:138292] [MT] IDETestOperationsObserverDebug: 172.816 sec, +172.816 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-testAwayWhileExporting.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
