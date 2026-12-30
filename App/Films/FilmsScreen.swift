@@ -89,7 +89,8 @@ private struct ScriptCover: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            StoryPicture(id: story.id, scene: story.scenes[0].id)
+            // Beside a card with more words a card is offered less height, and the picture would shrink away from its edge.
+            StoryPicture(id: story.id, scene: story.scenes[0].id).fixedSize(horizontal: false, vertical: true)
                 .overlay { LinearGradient(colors: [.black.opacity(0.35), .clear, .black.opacity(0.85)], startPoint: .top, endPoint: .bottom) }
                 .overlay(alignment: .topLeading) { Text(story.genre.said).font(.label(12.5)).foregroundStyle(.white.opacity(0.9)).padding(px(10)) }
                 .overlay(alignment: .bottomLeading) { Text(story.title.said).font(.title(21)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.7).padding(px(11)) }
