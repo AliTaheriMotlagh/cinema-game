@@ -100,16 +100,23 @@ struct LessonScreen: View {
                                 }
                             }
                         }
+                        // A remote walks down the paper to its end, so there the button stands on the paper.
+                        if !Device.canPoint { start }
                     }
                 }
-                .frame(maxWidth: px(620)).padding(.top, px(24)).padding(.bottom, px(86)).padding(.horizontal, px(74)).frame(maxWidth: .infinity, minHeight: room.height)
+                .frame(maxWidth: px(620)).padding(.top, px(24)).padding(.bottom, px(Device.canPoint ? 86 : 24)).padding(.horizontal, px(74)).frame(maxWidth: .infinity, minHeight: room.height)
             }
             // Always in sight, however long the paper is.
-            ActionButton(title: "Walk on set", symbol: "play.fill") { isBriefed = true; Haptics.click() }.accessibilityIdentifier("start")
-                .padding(.top, px(26)).padding(.bottom, px(14)).frame(maxWidth: .infinity).background { LinearGradient(colors: [.clear, .black.opacity(0.88)], startPoint: .top, endPoint: .bottom).ignoresSafeArea().allowsHitTesting(false) }
-                .frame(maxHeight: .infinity, alignment: .bottom).remoteRegion()
+            if Device.canPoint {
+                start.padding(.top, px(26)).padding(.bottom, px(14)).frame(maxWidth: .infinity).background { LinearGradient(colors: [.clear, .black.opacity(0.88)], startPoint: .top, endPoint: .bottom).ignoresSafeArea().allowsHitTesting(false) }
+                    .frame(maxHeight: .infinity, alignment: .bottom)
+            }
             BackButton(symbol: "xmark").inCorner()
         }
+    }
+
+    private var start: some View {
+        ActionButton(title: "Walk on set", symbol: "play.fill") { isBriefed = true; Haptics.click() }.accessibilityIdentifier("start")
     }
 
     /// What to learn next: the job the player came from decides, and after its last lesson the whole crew list does.

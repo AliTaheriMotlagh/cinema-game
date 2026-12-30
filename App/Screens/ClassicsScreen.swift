@@ -25,7 +25,7 @@ struct ClassicsScreen: View {
             case .world: !film.isIranian
             case .unseen: !game.progress.hasSeen(film)
             }
-            return isOnShelf && (craft.map(film.departments.contains) ?? true) && film.matches(search)
+            return isOnShelf && (craft.map { film.departments.contains($0) } ?? true) && film.matches(search)
         }
     }
 
@@ -62,7 +62,7 @@ struct ClassicsScreen: View {
         VStack(alignment: .leading, spacing: px(4)) {
             let layout = room.isNarrow ? AnyLayout(VStackLayout(alignment: .leading, spacing: px(6))) : AnyLayout(HStackLayout(spacing: px(12)))
             layout {
-                Choices(options: [(.all, "All films"), (.iranian, "Iranian"), (.world, "The rest of the world"), (.unseen, "Not seen yet")], selection: $shelf).fixedSize(horizontal: !room.isNarrow, vertical: false)
+                Choices(options: [(Shelf.all, "All films"), (.iranian, "Iranian"), (.world, "The rest of the world"), (.unseen, "Not seen yet")], selection: $shelf).fixedSize(horizontal: !room.isNarrow, vertical: false)
                 if Device.canPoint {
                     HStack(spacing: px(8)) {
                         Image(systemName: "magnifyingglass").font(.symbol(14)).foregroundStyle(Theme.dim)
@@ -80,7 +80,7 @@ struct ClassicsScreen: View {
     @ViewBuilder private func row(_ title: String, _ films: [Classic]) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: px(9)) {
             Text(title.said).font(.title(22)).accessibilityAddTraits(.isHeader)
-            Text(say("\(films.count(where: game.progress.hasSeen)) of \(films.count) seen")).font(.label(13)).foregroundStyle(Theme.dim)
+            Text(say("\(films.count { game.progress.hasSeen($0) }) of \(films.count) seen")).font(.label(13)).foregroundStyle(Theme.dim)
         }
         .padding(.top, px(8))
         grid(films)
@@ -149,7 +149,7 @@ private struct ClassicCard: View {
                     if isSeen { Image(systemName: "checkmark.circle.fill").font(.symbol(15)).foregroundStyle(Theme.lamp).accessibilityLabel(say("Seen|a film")) }
                 }
                 Spacer(minLength: 0)
-                Text(film.title.said).font(.title(18)).lineLimit(3).minimumScaleFactor(0.75).fixedSize(horizontal: false, vertical: true)
+                Text(film.title.said).font(.title(18)).lineLimit(3).minimumScaleFactor(0.7).layoutPriority(1)
                 Text(film.director.said).font(.label(12.5)).opacity(0.72).lineLimit(1).minimumScaleFactor(0.8)
             }
             .padding(.horizontal, px(11)).padding(.vertical, px(10)).frame(maxWidth: .infinity, alignment: .leading)
@@ -237,7 +237,7 @@ private struct PlaceCard: View {
                 Image(systemName: symbol).font(.symbol(14, .semibold))
                 Text(kind).font(.label(14))
             }
-            .foregroundStyle(place.department.map(Theme.paper) ?? Theme.lamp)
+            .foregroundStyle(place.department.map { Theme.paper($0) } ?? Theme.lamp)
             Text(homage.how.said).font(.script(15.5)).lineSpacing(px(3)).fixedSize(horizontal: false, vertical: true)
             if !homage.watch.isEmpty { WatchLine(text: homage.watch) }
             Flow(spacing: px(8)) {

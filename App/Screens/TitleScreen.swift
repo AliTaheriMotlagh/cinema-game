@@ -69,11 +69,11 @@ struct TitleScreen: View {
 
     @ViewBuilder private var places: some View {
         let day = game.progress.nextShift
-        Place(symbol: "person.3.fill", title: "The whole crew") { game.path = [.career] }.accessibilityIdentifier("career")
-        Place(symbol: "sun.horizon.fill", title: "A day on the job") { game.path = [.career, .role(day.role), .shift(day.role)] }.accessibilityIdentifier("shift")
-        Place(symbol: "mic.fill", title: "The dubbing room") { game.path = [.voices] }.accessibilityIdentifier("voices")
-        Place(symbol: "camera.fill", title: "The rental house") { game.path = [.house] }.accessibilityIdentifier("house")
-        Place(symbol: "info.circle", title: "About the game") { game.path = [.notices] }.accessibilityIdentifier("notices")
+        Door(symbol: "person.3.fill", title: "The whole crew") { game.path = [.career] }.accessibilityIdentifier("career")
+        Door(symbol: "sun.horizon.fill", title: "A day on the job") { game.path = [.career, .role(day.role), .shift(day.role)] }.accessibilityIdentifier("shift")
+        Door(symbol: "mic.fill", title: "The dubbing room") { game.path = [.voices] }.accessibilityIdentifier("voices")
+        Door(symbol: "camera.fill", title: "The rental house") { game.path = [.house] }.accessibilityIdentifier("house")
+        Door(symbol: "info.circle", title: "About the game") { game.path = [.notices] }.accessibilityIdentifier("notices")
     }
 
     private var welcome: some View {
@@ -148,7 +148,7 @@ private struct Way: View {
 }
 
 /// A room of the studio, by its name alone.
-private struct Place: View {
+private struct Door: View {
     var symbol: String
     var title: String
     var action: () -> Void
