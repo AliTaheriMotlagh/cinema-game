@@ -15,3 +15,4 @@ Tools/tour.sh: line 89: 34888 Terminated: 15          "$app/Contents/MacOS/RollC
 PASS tour-mac (706 s)
 SKIP tour-fa-small
 SKIP tour-cut-pro
+FAIL tour-fa-tv (0 s)
