@@ -1,2 +1,3 @@
 0f24036 The camera test is looked at on the board, not opened again [skip ci]
 PASS ios (373 s)
+try-testCameraTest on iPhone 17e, iOS-26-5
