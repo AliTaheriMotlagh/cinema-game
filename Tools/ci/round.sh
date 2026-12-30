@@ -110,7 +110,7 @@ play() { # phase, device names or mac
     wait $tests; local result=$?
     # A simulator left running slows down everything that comes after it.
     [ "$1" = mac ] || limit 60 xcrun simctl shutdown "${found%%|*}" > /dev/null 2>&1
-    grep -E "error:|Test Case .*(passed|failed)|Executed" "$out/$phase.log" | sed "s|$PWD/||g" | tee -a "$out/summary.txt" | tail -30
+    grep -E "error:|Test Case .*(passed|failed)|Executed" "$out/$phase.log" | sed "s|$PWD/||g" | tee -a "$out/summary.txt" | tail -80
     limit 300 xcrun xcresulttool export attachments --path "out/$round-$phase.xcresult" --output-path "$out/$phase" > /dev/null 2>&1
     return $result
 }
