@@ -27,3 +27,4 @@ unsaid Ada Reel
 frames: 22 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-fa-tv (843 s)
+PASS vision (324 s)
