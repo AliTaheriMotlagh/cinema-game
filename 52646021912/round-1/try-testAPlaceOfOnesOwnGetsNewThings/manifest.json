@@ -1,0 +1,26 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "A8B4D036-7B15-4896-8DA1-84BAE4268C5C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "New things in the flat_0_9460AD45-F7D5-4A30-94B7-161DE22041FB.png",
+        "timestamp" : 1798591761.497
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "8586E405-7EFE-4372-88A0-E737CDAA9093.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "New things on the plan_0_44835171-3B27-4FE5-B3B6-F1FBA62B9068.png",
+        "timestamp" : 1798591753.295
+      }
+    ],
+    "testIdentifier" : "RollCreditsUITests/testAPlaceOfOnesOwnGetsNewThings()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/RollCreditsUITests/testAPlaceOfOnesOwnGetsNewThings"
+  }
+]

@@ -222,3 +222,83 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testAPlaceOfOnesOwnGetsNewThi
     t =    41.12s         Find the Target Application 'com.rollcredits.game'
     t =    41.15s         Find the Target Application 'com.rollcredits.game'
     t =    41.22s         Find the Target Application 'com.rollcredits.game'
+    t =    42.57s     Wait for com.rollcredits.game to idle
+    t =    44.12s Checking existence of `"choice.Shop, school, hospital" Button`
+    t =    45.70s Find the "choice.Shop, school, hospital" Button
+    t =    46.25s Find the "choice.Shop, school, hospital" Button
+    t =    46.88s Waiting 20.0s for "choice.Shop, school, hospital" Button to exist
+    t =    47.89s     Checking `Expect predicate `existsNoRetry == 1` for object "choice.Shop, school, hospital" Button`
+    t =    47.89s         Checking existence of `"choice.Shop, school, hospital" Button`
+    t =    48.15s Find the "choice.Shop, school, hospital" Button
+    t =    48.67s Find the "choice.Shop, school, hospital" Button
+    t =    48.93s Find the "choice.Shop, school, hospital" Button
+    t =    49.15s Tap "choice.Shop, school, hospital" Any
+    t =    49.15s     Wait for com.rollcredits.game to idle
+    t =    49.15s     Find the "choice.Shop, school, hospital" Any
+    t =    49.34s     Check for interrupting elements affecting "choice.Shop, school, hospital" Button
+    t =    49.41s     Synthesize event
+    t =    49.73s     Wait for com.rollcredits.game to idle
+    t =    49.74s Find the Target Application 'com.rollcredits.game'
+    t =    49.78s Checking existence of `"bring.blackboard" Any`
+    t =    49.86s Find the "bring.blackboard" Any
+    t =    49.94s Find the "bring.blackboard" Button
+    t =    50.05s Waiting 20.0s for "bring.blackboard" Button to exist
+    t =    51.09s     Checking `Expect predicate `existsNoRetry == 1` for object "bring.blackboard" Button`
+    t =    51.09s         Checking existence of `"bring.blackboard" Button`
+    t =    51.42s Find the "bring.blackboard" Button
+    t =    51.78s Find the "bring.blackboard" Button
+    t =    51.91s Find the "bring.blackboard" Button
+    t =    52.00s Tap "bring.blackboard" Any
+    t =    52.00s     Wait for com.rollcredits.game to idle
+    t =    52.00s     Find the "bring.blackboard" Any
+    t =    52.08s     Check for interrupting elements affecting "bring.blackboard" Button
+    t =    52.15s     Synthesize event
+    t =    52.47s     Wait for com.rollcredits.game to idle
+    t =    52.47s Find the Target Application 'com.rollcredits.game'
+    t =    52.53s Checking existence of `"bring.hospitalBed" Any`
+    t =    52.66s Find the "bring.hospitalBed" Any
+    t =    52.85s Find the "bring.hospitalBed" Button
+    t =    53.08s Waiting 20.0s for "bring.hospitalBed" Button to exist
+    t =    54.09s     Checking `Expect predicate `existsNoRetry == 1` for object "bring.hospitalBed" Button`
+    t =    54.09s         Checking existence of `"bring.hospitalBed" Button`
+    t =    54.26s Find the "bring.hospitalBed" Button
+    t =    54.74s Find the "bring.hospitalBed" Button
+    t =    54.89s Find the "bring.hospitalBed" Button
+    t =    55.02s Tap "bring.hospitalBed" Any
+    t =    55.02s     Wait for com.rollcredits.game to idle
+    t =    55.02s     Find the "bring.hospitalBed" Any
+    t =    55.16s     Check for interrupting elements affecting "bring.hospitalBed" Button
+    t =    55.22s     Synthesize event
+    t =    55.53s     Wait for com.rollcredits.game to idle
+    t =    55.75s Added attachment named 'New things on the plan'
+    t =    55.75s Waiting 20.0s for "walkIn" Any to exist
+    t =    56.77s     Checking `Expect predicate `existsNoRetry == 1` for object "walkIn" Any`
+    t =    56.77s         Checking existence of `"walkIn" Any`
+    t =    56.97s Tap "walkIn" Any
+    t =    56.97s     Wait for com.rollcredits.game to idle
+    t =    56.97s     Find the "walkIn" Any
+    t =    57.01s     Check for interrupting elements affecting "walkIn" Button
+    t =    57.10s     Synthesize event
+    t =    57.41s     Wait for com.rollcredits.game to idle
+    t =    57.59s Waiting 60.0s for "walkFacts" Any to exist
+    t =    58.60s     Checking `Expect predicate `existsNoRetry == 1` for object "walkFacts" Any`
+    t =    58.63s         Checking existence of `"walkFacts" Any`
+    t =    63.95s Added attachment named 'New things in the flat'
+    t =    63.97s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAPlaceOfOnesOwnGetsNewThings]' passed (64.460 seconds).
+Test Suite 'RollCreditsUITests' passed at 2026-12-30 00:49:22.011.
+	 Executed 1 test, with 0 failures (0 unexpected) in 64.460 (64.463) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-30 00:49:22.013.
+	 Executed 1 test, with 0 failures (0 unexpected) in 64.460 (64.465) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 00:49:22.015.
+	 Executed 1 test, with 0 failures (0 unexpected) in 64.460 (64.468) seconds
+2026-12-30 00:49:23.380 xcodebuild[26788:80197] [MT] IDETestOperationsObserverDebug: 121.124 elapsed -- Testing started completed.
+2026-12-30 00:49:23.380 xcodebuild[26788:80197] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-30 00:49:23.380 xcodebuild[26788:80197] [MT] IDETestOperationsObserverDebug: 121.124 sec, +121.124 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-testAPlaceOfOnesOwnGetsNewThings.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
