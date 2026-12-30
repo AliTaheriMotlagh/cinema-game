@@ -403,8 +403,9 @@ final class RollCreditsUITests: XCTestCase {
         XCTAssertTrue(element("verdict").waitForExistence(timeout: 20))
         tap("leave")
         wayOut().tap()
+        // It stands behind "More for this film". Looked at, and not touched: a touch would open the test again.
         reach("moreFilm")
-        reach("cameraTest")
+        show("cameraTest")
         XCTAssertTrue(element("cameraTest").waitForExistence(timeout: 20))
         keep("The board with a camera")
     }
