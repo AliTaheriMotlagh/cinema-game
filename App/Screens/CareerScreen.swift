@@ -165,11 +165,12 @@ struct RoleScreen: View {
                                 }
                                 .frame(width: px(112)).contentShape(.rect)
                             }
-                            .buttonStyle(Press()).accessibilityElement(children: .ignore).accessibilityLabel(thing.name.said).accessibilityAddTraits(.isButton).accessibilityIdentifier("tool.\(thing.id)")
+                            .buttonStyle(Press()).padding(Device.canPoint ? 0 : px(6)).accessibilityElement(children: .ignore).accessibilityLabel(thing.name.said).accessibilityAddTraits(.isButton).accessibilityIdentifier("tool.\(thing.id)")
                         }
                     }
                 }
-                .scrollIndicators(.never).scrollClipDisabled(!Device.canPoint)
+                // The row ends where the paper ends. A lit thing grows a little, and has room for that inside.
+                .scrollIndicators(.never)
             }
         }
     }

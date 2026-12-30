@@ -28,7 +28,7 @@ struct DecisionDesk<Words: View, Answers: View>: View {
                 }
                 .frame(maxWidth: px(isWide ? 1040 : 640)).padding(.vertical, px(6)).frame(maxWidth: .infinity, minHeight: max(0, room.height - px(76)))
             }
-            .scrollIndicators(.never).scrollBounceBehavior(.basedOnSize).remoteRegion()
+            .scrollIndicators(.never).scrollBounceBehavior(.basedOnSize).scrollClipDisabled(!Device.canPoint).remoteRegion()
         }
         .padding(.horizontal, px(14)).padding(.vertical, px(8))
         .reads()
