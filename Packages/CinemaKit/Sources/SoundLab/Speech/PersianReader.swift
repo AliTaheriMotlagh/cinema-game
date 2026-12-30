@@ -82,7 +82,9 @@ package final class PersianReader: Sendable {
     /// A taught word, with the endings of its own and the e that the network heard behind it.
     private func corrected(_ said: String, _ written: String, before next: String?) -> String {
         if let whole = next.flatMap({ taught[written + "+" + $0] }) ?? taught[written] {
-            guard said.hasSuffix("-e") || said.hasSuffix("-ye") else { return whole }
+            // With a bar at its end the word stands by itself, whatever the network heard behind it.
+            if whole.hasSuffix("|") { return String(whole.dropLast()) }
+            guard !whole.contains("-"), said.hasSuffix("-e") || said.hasSuffix("-ye") else { return whole }
             return whole + ("aAeoiu".contains(whole.last!) ? "-ye" : "-e")
         }
         // Half a space clings to the letter before it, so it is looked for among the scalars.
