@@ -1,6 +1,6 @@
 /// The films this game learns from. Title, director, year and what happened there are facts; every word about them is our own.
 /// Nobody who made one of them had anything to do with this game.
-extension Classic {
+public extension Classic {
     static let iranian: [Classic] = [
         Classic("cow", "The Cow|the film", 1969, "Dariush Mehrjui", "A village, one cow, and a man who cannot live without it. Iranian cinema grew up with this film."),
         Classic("qeysar", "Qeysar|the film", 1969, "Masoud Kimiai", "A man comes home and takes the law into his own hands. All of Iran talked about it."),
