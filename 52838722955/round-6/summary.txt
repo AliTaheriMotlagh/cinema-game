@@ -13,3 +13,8 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileRecording]' pass
 	 Executed 1 test, with 0 failures (0 unexpected) in 71.348 (71.424) seconds
 PASS try-testAwayWhileRecording (309 s)
 try-testAwayWhileExporting on iPhone 17e, iOS-27-2
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileExporting]' passed (256.863 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 256.863 (256.879) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 256.863 (256.883) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 256.863 (256.885) seconds
+PASS try-testAwayWhileExporting (628 s)

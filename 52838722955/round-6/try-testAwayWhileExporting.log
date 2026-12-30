@@ -374,3 +374,110 @@ objc[61106]: Class UIAccessibilityLoaderWebShared is implemented in both /privat
     t =   180.48s         Capturing element debug description
     t =   181.45s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
     t =   181.45s         Checking existence of `"exported" Any`
+    t =   182.23s         Capturing element debug description
+    t =   182.44s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   182.44s         Checking existence of `"exported" Any`
+    t =   183.69s         Capturing element debug description
+    t =   184.44s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   184.44s         Checking existence of `"exported" Any`
+    t =   185.12s         Capturing element debug description
+    t =   185.51s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   185.51s         Checking existence of `"exported" Any`
+    t =   186.30s         Capturing element debug description
+    t =   186.51s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   186.51s         Checking existence of `"exported" Any`
+    t =   187.42s         Capturing element debug description
+    t =   187.52s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   187.52s         Checking existence of `"exported" Any`
+    t =   188.04s         Capturing element debug description
+    t =   188.45s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   188.45s         Checking existence of `"exported" Any`
+    t =   189.51s         Capturing element debug description
+    t =   190.46s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   190.46s         Checking existence of `"exported" Any`
+    t =   192.18s         Capturing element debug description
+    t =   192.48s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   192.48s         Checking existence of `"exported" Any`
+    t =   199.73s         Capturing element debug description
+    t =   200.44s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   200.45s         Checking existence of `"exported" Any`
+    t =   206.23s         Capturing element debug description
+    t =   206.45s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   206.45s         Checking existence of `"exported" Any`
+    t =   207.94s         Capturing element debug description
+    t =   208.47s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   208.47s         Checking existence of `"exported" Any`
+    t =   210.16s         Capturing element debug description
+    t =   210.47s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   210.47s         Checking existence of `"exported" Any`
+    t =   211.37s         Capturing element debug description
+    t =   211.48s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   211.48s         Checking existence of `"exported" Any`
+    t =   212.09s         Capturing element debug description
+    t =   212.49s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   212.50s         Checking existence of `"exported" Any`
+    t =   213.35s         Capturing element debug description
+    t =   213.44s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   213.44s         Checking existence of `"exported" Any`
+    t =   214.05s         Capturing element debug description
+    t =   214.47s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   214.47s         Checking existence of `"exported" Any`
+    t =   215.79s         Capturing element debug description
+    t =   216.52s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   216.52s         Checking existence of `"exported" Any`
+    t =   217.64s         Capturing element debug description
+    t =   218.48s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   218.48s         Checking existence of `"exported" Any`
+    t =   219.82s         Capturing element debug description
+    t =   220.44s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   220.44s         Checking existence of `"exported" Any`
+    t =   222.46s         Capturing element debug description
+    t =   223.51s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   223.51s         Checking existence of `"exported" Any`
+    t =   224.95s         Capturing element debug description
+    t =   225.47s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   225.47s         Checking existence of `"exported" Any`
+    t =   227.87s         Capturing element debug description
+    t =   228.50s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   228.50s         Checking existence of `"exported" Any`
+    t =   229.18s         Capturing element debug description
+    t =   229.49s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   229.49s         Checking existence of `"exported" Any`
+    t =   230.41s         Capturing element debug description
+    t =   230.50s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   230.50s         Checking existence of `"exported" Any`
+    t =   231.12s         Capturing element debug description
+    t =   231.44s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   231.44s         Checking existence of `"exported" Any`
+    t =   232.15s         Capturing element debug description
+    t =   232.46s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   232.46s         Checking existence of `"exported" Any`
+    t =   235.38s         Capturing element debug description
+    t =   235.46s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   235.46s         Checking existence of `"exported" Any`
+    t =   236.40s Added attachment named 'Exported after two breaks'
+    t =   236.41s Tear Down
+    t =   236.72s Checking for reports corresponding to termination of 1 app(s).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileExporting]' passed (256.863 seconds).
+Test Suite 'RollCreditsUITests' passed at 2026-12-30 23:12:48.782.
+	 Executed 1 test, with 0 failures (0 unexpected) in 256.863 (256.879) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-30 23:12:48.786.
+	 Executed 1 test, with 0 failures (0 unexpected) in 256.863 (256.883) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 23:12:48.786.
+	 Executed 1 test, with 0 failures (0 unexpected) in 256.863 (256.885) seconds
+2026-12-30 23:12:52.541 xcodebuild[58703:605973] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 23:12:52.576 xcodebuild[58703:605973] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 23:12:52.597 xcodebuild[58703:605973] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 23:12:52.733 xcodebuild[58703:605973] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 23:12:52.735 xcodebuild[58703:605973] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 23:12:52.744 xcodebuild[58703:605973] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 23:12:54.272 xcodebuild[58703:605973] [MT] IDETestOperationsObserverDebug: 319.440 elapsed -- Testing started completed.
+2026-12-30 23:12:54.272 xcodebuild[58703:605973] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-30 23:12:54.272 xcodebuild[58703:605973] [MT] IDETestOperationsObserverDebug: 319.440 sec, +319.440 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/6-try-testAwayWhileExporting.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
