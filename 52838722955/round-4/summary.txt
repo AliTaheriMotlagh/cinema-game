@@ -16,3 +16,4 @@ PASS tour-mac (706 s)
 SKIP tour-fa-small
 SKIP tour-cut-pro
 FAIL tour-fa-tv (0 s)
+PASS tv (327 s)
