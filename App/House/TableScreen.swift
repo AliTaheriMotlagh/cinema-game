@@ -67,9 +67,11 @@ struct TableScreen<Words: View, Desk: View>: View {
 
     /// The way out stands above the words, unless the corner of the glass has room for it beside them.
     private var top: CGFloat { wings > 0 && room.isShallow ? 20 : 66 }
+    /// Words that begin beside the way out keep a little distance from it.
+    private var side: CGFloat { wings > 0 && room.isShallow && !room.isTall ? max(px(20), px(44 + 12) - wings) : px(20) }
 
     private var panel: some View {
-        ScrollView { words.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, px(20)).padding(.top, px(room.isTall ? 14 : top)).padding(.bottom, px(34)) }
+        ScrollView { words.frame(maxWidth: .infinity, alignment: .leading).padding(.leading, side).padding(.trailing, px(20)).padding(.top, px(room.isTall ? 14 : top)).padding(.bottom, px(34)) }
             .scrollIndicators(.hidden).scrollClipDisabled(!room.isTall || !Device.canPoint).background {
                 Rectangle().fill(.black.opacity(0.62)).overlay(alignment: room.isTall ? .top : .trailing) { Rectangle().fill(Theme.line).frame(width: room.isTall ? nil : 1, height: room.isTall ? 1 : nil) }.ignoresSafeArea()
             }

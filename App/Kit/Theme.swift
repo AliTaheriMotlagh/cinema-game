@@ -187,7 +187,8 @@ struct Flow: Layout {
         var places: [CGRect] = [], x: CGFloat = 0, y: CGFloat = 0, row: CGFloat = 0, widest: CGFloat = 0
         for view in subviews {
             var size = view.sizeThatFits(.unspecified)
-            size.width = min(size.width, width)
+            // A television rounds what a word gets to whole points, and half a point less than it needs costs it its end.
+            size.width = min(size.width.rounded(.up) + 1, width)
             if x > 0, x + size.width > width + 0.5 { (x, y, row) = (0, y + row + spacing, 0) }
             places.append(CGRect(origin: CGPoint(x: x, y: y), size: size))
             x += size.width + spacing

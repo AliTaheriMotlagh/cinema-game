@@ -62,7 +62,7 @@ struct HouseScreen: View {
                     Image(systemName: "circle.dotted.circle").font(.symbol(19)).foregroundStyle(Theme.lamp)
                     VStack(alignment: .leading, spacing: 0) {
                         Text(say("On the table today")).font(.label(12)).opacity(0.72)
-                        Text(thing.name.said).font(.label(18))
+                        Text(thing.name.said).font(.label(18)).fixedSize()
                     }
                     Image(systemName: "arrow.forward").font(.symbol(14, .semibold)).opacity(0.7)
                 }

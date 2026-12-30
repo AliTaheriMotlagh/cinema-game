@@ -31,7 +31,7 @@ final class RollCreditsUITests: XCTestCase {
         let alert = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
         guard alert.waitForExistence(timeout: 10) else { return }
         // Which of the two comes first is different from one iOS to the next.
-        let yes = alert.buttons["Allow"]
+        let yes = alert.buttons.matching(identifier: "Allow").firstMatch
         if yes.exists { yes.tap() } else { alert.buttons.element(boundBy: alert.buttons.count - 1).tap() }
     }
 
@@ -257,7 +257,9 @@ final class RollCreditsUITests: XCTestCase {
         keep("The end of the board")
         launch("-openFilms")
         XCTAssertTrue(element("ownFilm").waitForExistence(timeout: 30), "The scripts never appeared")
-        for story in Story.all { show("story.\(story.id)") }
+        // The shelf begins with what was learnt from Iranian films, and a hand only goes down.
+        let shelf = Story.all.filter { $0.homage?.film.isIranian == true } + Story.all.filter { $0.homage?.film.isIranian != true }
+        for story in shelf { show("story.\(story.id)") }
         keep("The last scripts")
     }
 
