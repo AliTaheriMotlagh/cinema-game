@@ -12,3 +12,9 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testAPlaceOfOnesOwnGetsNewThi
 	 Executed 1 test, with 0 failures (0 unexpected) in 64.460 (64.465) seconds
 	 Executed 1 test, with 0 failures (0 unexpected) in 64.460 (64.468) seconds
 PASS try-testAPlaceOfOnesOwnGetsNewThings (224 s)
+try-testBothLanguages on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.RollCreditsUITests testBothLanguages]' passed (43.261 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 43.261 (43.263) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 43.261 (43.266) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 43.261 (43.270) seconds
+PASS try-testBothLanguages (176 s)
