@@ -1,0 +1,14 @@
+ 8268 207504  70.5   00:06 /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
+ 8269 276960  68.2   00:06 /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
+ 8285 151408  62.7   00:02 /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
+  428  60704  54.4   05:48 /System/Library/CoreServices/iconservicesagent
+  353 191616  23.5   05:52 /usr/libexec/secinitd
+    1  21104  12.3   06:02 /sbin/launchd
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    54978.
+Pages active:                                 124961.
+Pages inactive:                               141941.
+Pages speculative:                              5196.
+Pages throttled:                                   0.
+Pages wired down:                              85109.
+Pages purgeable:                                2013.
