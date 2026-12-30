@@ -52,7 +52,11 @@ final class Game {
     let vault: Vault
     private(set) var progress: StudioCore.Progress
     private(set) var films: [FilmProject]
-    var path: [Route] = []
+    var path: [Route] = [] { didSet { mark(oldValue) } }
+    /// Which page somebody went to from each place, so that they come back to where they stood. The title forgets it all.
+    @ObservationIgnored private(set) var marks: [[Route]: Route] = [:]
+    /// What the shelf of famous films shows, until the title is reached.
+    var look = ClassicsLook()
     /// What the game speaks. Every screen is made afresh when it changes.
     private(set) var language: Language
 
@@ -117,6 +121,10 @@ final class Game {
             (path, sceneInHand) = (place.path, place.scene)
         }
         watchTheDoor()
+    }
+
+    private func mark(_ past: [Route]) {
+        if path.isEmpty { marks = [:]; look = ClassicsLook() } else if path.count > past.count, path.starts(with: past) { marks[past] = path[past.count] }
     }
 
     // MARK: Progress

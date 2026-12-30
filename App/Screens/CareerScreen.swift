@@ -29,7 +29,10 @@ struct CareerScreen: View {
                     .frame(maxWidth: .infinity)
                 }
                 .safeAreaInset(edge: .top, spacing: 0) { if Device.canPoint { departments(proxy) } }
-                .onAppear { if let next = game.progress.next, !game.progress.records.isEmpty { proxy.scrollTo(next.role, anchor: .center) } }
+                .onAppear {
+                    // Back to the job one comes from, and otherwise to the one that comes next.
+                    if case let .role(id) = game.marks[game.path] { proxy.scrollTo(id, anchor: .center) } else if let next = game.progress.next, !game.progress.records.isEmpty { proxy.scrollTo(next.role, anchor: .center) }
+                }
             }
             BackButton().inCorner()
             if let next = game.progress.next {
@@ -139,6 +142,7 @@ struct RoleScreen: View {
                     .frame(maxWidth: .infinity)
                 }
                 .onAppear {
+                    if case let .lesson(id) = game.marks[game.path] { return proxy.scrollTo(id, anchor: .center) }
                     // A long road opens where the player stopped.
                     guard let chapters, let here = chapters.first(where: { $0.lessons.contains { !game.progress.isPassed($0) } }), here.id != chapters[0].id else { return }
                     proxy.scrollTo(here.id, anchor: .top)

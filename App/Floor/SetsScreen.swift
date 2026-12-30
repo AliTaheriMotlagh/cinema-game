@@ -11,7 +11,7 @@ struct SetsScreen: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            ScrollView {
+            Returning { if case let .floor(id) = $0 { id } else { nil } } list: { ScrollView {
                 VStack(alignment: .leading, spacing: px(18)) {
                     VStack(alignment: .leading, spacing: px(3)) {
                         Text(say("On set|the walkable set")).font(.title(38)).accessibilityAddTraits(.isHeader)
@@ -25,7 +25,7 @@ struct SetsScreen: View {
                     }
                 }
                 .padding(.horizontal, px(20)).padding(.top, px(20)).padding(.bottom, px(40))
-            }
+            } }
             BackButton().inCorner()
         }
         .background(Theme.black)

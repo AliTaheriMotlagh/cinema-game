@@ -2,36 +2,38 @@ import StudioCore
 import SwiftUI
 import Wording
 
+/// What somebody looks for on the shelf.
+struct ClassicsLook: Equatable {
+    enum Shelf: Hashable { case all, iranian, world, unseen }
+
+    var shelf = Shelf.all
+    var craft: Department?
+    var search = ""
+}
+
 /// A shelf of famous films, Iranian ones first. The game shows none of their pictures: a title, who made it, and where in the
 /// game one can try out what they did.
 struct ClassicsScreen: View {
     @Environment(Game.self) private var game
     @Environment(\.room) private var room
 
-    enum Shelf: Hashable { case all, iranian, world, unseen }
-
-    @State private var shelf = Shelf.all
-    @State private var craft: Department?
-    @State private var search = ""
     @FocusState private var isTyping: Bool
-
-    private var isSorted: Bool { shelf == .all && craft == nil && search.isEmpty }
 
     private var found: [Classic] {
         Classic.all.filter { film in
-            let isOnShelf = switch shelf {
+            let isOnShelf = switch game.look.shelf {
             case .all: true
             case .iranian: film.isIranian
             case .world: !film.isIranian
             case .unseen: !game.progress.hasSeen(film)
             }
-            return isOnShelf && (craft.map { film.departments.contains($0) } ?? true) && film.matches(search)
+            return isOnShelf && (game.look.craft.map { film.departments.contains($0) } ?? true) && film.matches(game.look.search)
         }
     }
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            ScrollView {
+            Returning { if case let .classic(id) = $0 { id } else { nil } } list: { ScrollView {
                 VStack(alignment: .leading, spacing: px(16)) {
                     VStack(alignment: .leading, spacing: px(3)) {
                         Text(say("Famous films")).font(.title(34)).accessibilityAddTraits(.isHeader)
@@ -40,7 +42,7 @@ struct ClassicsScreen: View {
                     .padding(.leading, px(58))
                     filters
                     let films = found
-                    if isSorted {
+                    if game.look == ClassicsLook() {
                         Button { open(.ofTheDay()) } label: { Tonight(film: .ofTheDay()) }.buttonStyle(Press()).accessibilityIdentifier("tonight")
                         row("Iranian films", Classic.iranian)
                         row("Films of the world", Classic.world)
@@ -50,29 +52,29 @@ struct ClassicsScreen: View {
                     Text(say("These films belong to the people who made them, and none of them had anything to do with this game. It shows none of their pictures and uses none of their lines or music. The best thing to do with this list is to watch them.")).font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true).frame(maxWidth: px(680), alignment: .leading).padding(.top, px(10)).readByRemote()
                 }
                 .padding(.horizontal, px(20)).padding(.top, px(20)).padding(.bottom, px(40)).frame(maxWidth: px(1240)).frame(maxWidth: .infinity)
-            }
+            } }
             BackButton().inCorner()
         }
         .background(Theme.black)
         .onAppear { game.sound.ambience(set: nil) }
-        .accessibilityIdentifier("classics")
     }
 
     private var filters: some View {
-        VStack(alignment: .leading, spacing: px(4)) {
+        @Bindable var game = game
+        return VStack(alignment: .leading, spacing: px(4)) {
             let layout = room.isNarrow ? AnyLayout(VStackLayout(alignment: .leading, spacing: px(6))) : AnyLayout(HStackLayout(spacing: px(12)))
             layout {
-                Choices(options: [(Shelf.all, "All films"), (.iranian, "Iranian"), (.world, "The rest of the world"), (.unseen, "Not seen yet")], selection: $shelf).fixedSize(horizontal: !room.isNarrow, vertical: false)
+                Choices(options: [(ClassicsLook.Shelf.all, "All films"), (.iranian, "Iranian"), (.world, "The rest of the world"), (.unseen, "Not seen yet")], selection: $game.look.shelf).fixedSize(horizontal: !room.isNarrow, vertical: false)
                 if Device.canPoint {
                     HStack(spacing: px(8)) {
                         Image(systemName: "magnifyingglass").font(.symbol(14)).foregroundStyle(Theme.dim)
-                        TextField(say("Title, director or year"), text: $search).font(.label(15)).fieldInABox().focused($isTyping).submitLabel(.search).autocorrectionDisabled().accessibilityIdentifier("searchFilms")
-                        if !search.isEmpty { Button { search = "" } label: { Image(systemName: "xmark.circle.fill").font(.symbol(15)).foregroundStyle(Theme.dim).frame(width: px(30), height: px(38)).contentShape(.rect) }.buttonStyle(Press()).accessibilityLabel(say("Empty the search")) }
+                        TextField(say("Title, director or year"), text: $game.look.search).font(.label(15)).fieldInABox().focused($isTyping).submitLabel(.search).autocorrectionDisabled().accessibilityIdentifier("searchFilms")
+                        if !game.look.search.isEmpty { Button { game.look.search = "" } label: { Image(systemName: "xmark.circle.fill").font(.symbol(15)).foregroundStyle(Theme.dim).frame(width: px(30), height: px(38)).contentShape(.rect) }.buttonStyle(Press()).accessibilityLabel(say("Empty the search")) }
                     }
                     .padding(.horizontal, px(12)).frame(maxWidth: px(320)).frame(height: px(38)).background(Theme.key, in: .rect(cornerRadius: px(5)))
                 }
             }
-            Choices<Department?>(options: [(nil, "Every craft")] + Department.allCases.map { ($0, $0.name) }, selection: $craft)
+            Choices<Department?>(options: [(nil, "Every craft")] + Department.allCases.map { ($0, $0.name) }, selection: $game.look.craft)
         }
         .remoteRegion()
     }
@@ -208,7 +210,6 @@ struct ClassicScreen: View {
         }
         .background(LinearGradient(colors: [film.tint.0.opacity(0.75), Theme.black, Theme.black], startPoint: .topLeading, endPoint: .bottomTrailing).ignoresSafeArea())
         .onAppear { game.sound.ambience(set: nil) }
-        .accessibilityIdentifier("classicFilm")
     }
 
     private var front: some View {

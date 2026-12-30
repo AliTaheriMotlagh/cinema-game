@@ -124,6 +124,20 @@ struct RootView: View {
     }
 }
 
+/// A list that finds its place again: whoever comes back from one of its pages stands where they left.
+struct Returning<List: View>: View {
+    @Environment(Game.self) private var game
+    /// Which entry of the list leads to that page.
+    var entry: (Route) -> String?
+    @ViewBuilder var list: List
+
+    var body: some View {
+        ScrollViewReader { place in
+            list.onAppear { if let past = game.marks[game.path], let here = entry(past) { place.scrollTo(here, anchor: .center) } }
+        }
+    }
+}
+
 /// Leaves a screen.
 struct BackButton: View {
     @Environment(Game.self) private var game

@@ -285,6 +285,12 @@ final class RollCreditsUITests: XCTestCase {
         reach("classic.stilllife")
         XCTAssertTrue(element("classicTitle").waitForExistence(timeout: 20), "The film did not open")
         keep("One film")
+        // Whoever goes back stands before the card that they had taken, on the same shelf.
+        wayOut().tap()
+        XCTAssertTrue(element("classic.stilllife").waitForExistence(timeout: 20), "The shelf has forgotten where one stood")
+        XCTAssertTrue(app.frame.intersects(element("classic.stilllife").frame), "The film is off the screen: \(element("classic.stilllife").frame)")
+        XCTAssertFalse(element("tonight").exists, "The shelf has forgotten what was looked for")
+        reach("classic.stilllife")
         reach("seen")
         let lesson = try XCTUnwrap(Curriculum.all.first { Homage.of(.lesson($0.id))?.film.id == "stilllife" })
         reach("go.lesson.\(lesson.id)")

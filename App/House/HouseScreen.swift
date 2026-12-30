@@ -21,15 +21,15 @@ struct HouseScreen: View {
         ZStack(alignment: .topLeading) {
             StageView().ignoresSafeArea().accessibilityHidden(true)
             LinearGradient(colors: [.black.opacity(0.1), .black.opacity(0.1), .black.opacity(0.88)], startPoint: .top, endPoint: .bottom).ignoresSafeArea().allowsHitTesting(false)
-            ScrollView {
+            Returning { if case let .item(id) = $0, id != today.id { Equipment.named(id).map { "shelf.\($0.department.id)" } } else { nil } } list: { ScrollView {
                 VStack(alignment: .leading, spacing: px(26)) {
                     front
                     games
-                    ForEach(Equipment.departments) { shelf($0) }
+                    ForEach(Equipment.departments) { shelf($0).id("shelf.\($0.id)") }
                 }
                 .padding(.bottom, px(60))
             }
-            .scrollClipDisabled()
+            .scrollClipDisabled() }
             BackButton().inCorner()
         }
         .background(Theme.black)
