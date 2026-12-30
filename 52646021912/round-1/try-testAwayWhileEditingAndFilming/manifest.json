@@ -1,0 +1,26 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "81E94FED-74B3-47A2-AFFD-E22F27103217.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Back in the cutting room_0_2BF9CEA0-AFCE-46FA-A757-D9775899232C.png",
+        "timestamp" : 1798592162.829
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "C7A300B7-316D-45BC-B484-E13D4C047C0F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Back in the middle of a take_0_769612B2-3C4E-41A7-BED2-F7118EFFADA5.png",
+        "timestamp" : 1798592117.338
+      }
+    ],
+    "testIdentifier" : "RollCreditsUITests/testAwayWhileEditingAndFilming()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/RollCreditsUITests/testAwayWhileEditingAndFilming"
+  }
+]

@@ -239,3 +239,85 @@ objc[37350]: Class UIAccessibilityLoaderWebShared is implemented in both /Librar
     t =    57.91s Find the "job.editing" Button
     t =    58.04s Find the "job.editing" Button
     t =    58.17s Waiting 20.0s for "job.editing" Button to exist
+    t =    59.23s     Checking `Expect predicate `existsNoRetry == 1` for object "job.editing" Button`
+    t =    59.23s         Checking existence of `"job.editing" Button`
+    t =    59.57s Find the "job.editing" Button
+    t =    59.93s Find the "job.editing" Button
+    t =    60.03s Find the "job.editing" Button
+    t =    60.13s Tap "job.editing" Any
+    t =    60.13s     Wait for com.rollcredits.game to idle
+    t =    60.14s     Find the "job.editing" Any
+    t =    60.25s     Check for interrupting elements affecting "job.editing" Button
+    t =    60.45s     Synthesize event
+    t =    60.77s     Wait for com.rollcredits.game to idle
+    t =    60.78s Waiting 240.0s for "play" Any to exist
+    t =    61.82s     Checking `Expect predicate `existsNoRetry == 1` for object "play" Any`
+    t =    61.82s         Checking existence of `"play" Any`
+    t =    61.99s         Capturing element debug description
+    t =    62.82s     Checking `Expect predicate `existsNoRetry == 1` for object "play" Any`
+    t =    62.82s         Checking existence of `"play" Any`
+    t =    63.71s         Capturing element debug description
+    t =    63.81s     Checking `Expect predicate `existsNoRetry == 1` for object "play" Any`
+    t =    63.81s         Checking existence of `"play" Any`
+    t =    64.87s Tap "play" Any
+    t =    64.87s     Wait for com.rollcredits.game to idle
+    t =    66.41s     Find the "play" Any
+    t =    66.61s     Check for interrupting elements affecting "play" Button
+    t =    67.59s     Synthesize event
+    t =    68.19s     Wait for com.rollcredits.game to idle
+    t =    70.22s Requesting snapshot of accessibility hierarchy for app with pid 37809
+    t =    72.69s Requesting snapshot of accessibility hierarchy for app with pid 37809
+    t =    73.49s Pressing Home button
+    t =    74.16s     Interface orientation changed to Portrait
+    t =    74.22s Open com.apple.Preferences
+    t =    74.22s     Launch com.apple.Preferences
+    t =    74.22s         Terminate com.apple.Preferences:38252
+    t =    77.69s         Setting up automation session
+    t =    78.51s         Wait for com.apple.Preferences to idle
+    t =    86.43s Open com.rollcredits.game
+    t =    86.43s     Activate com.rollcredits.game
+    t =    86.56s         Interface orientation changed to Landscape Right
+    t =    88.98s         Wait for com.rollcredits.game to idle
+    t =    89.73s Wait for com.rollcredits.game to become Running Foreground
+    t =    89.73s Requesting snapshot of accessibility hierarchy for app with pid 37809
+    t =    91.57s Requesting snapshot of accessibility hierarchy for app with pid 37809
+    t =    92.44s Waiting 20.0s for "timeline" Any to exist
+    t =    93.52s     Checking `Expect predicate `existsNoRetry == 1` for object "timeline" Any`
+    t =    93.54s         Checking existence of `"timeline" Any`
+    t =    94.25s Added attachment named 'Back in the cutting room'
+    t =    94.26s Waiting 20.0s for "play" Any to exist
+    t =    95.26s     Checking `Expect predicate `existsNoRetry == 1` for object "play" Any`
+    t =    95.26s         Checking existence of `"play" Any`
+    t =    95.70s Tap "play" Any
+    t =    95.70s     Wait for com.rollcredits.game to idle
+    t =    95.73s     Find the "play" Any
+    t =    95.91s     Check for interrupting elements affecting "play" Button
+    t =    96.41s     Synthesize event
+    t =    96.87s     Wait for com.rollcredits.game to idle
+    t =    96.93s Waiting 20.0s for "jobDone" Any to exist
+    t =    97.95s     Checking `Expect predicate `existsNoRetry == 1` for object "jobDone" Any`
+    t =    97.95s         Checking existence of `"jobDone" Any`
+    t =    98.06s Tap "jobDone" Any
+    t =    98.06s     Wait for com.rollcredits.game to idle
+    t =    98.06s     Find the "jobDone" Any
+    t =    98.15s     Check for interrupting elements affecting "jobDone" Button
+    t =    98.30s     Synthesize event
+    t =    98.62s     Wait for com.rollcredits.game to idle
+    t =    98.63s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileEditingAndFilming]' passed (99.610 seconds).
+Test Suite 'RollCreditsUITests' passed at 2026-12-30 00:56:08.204.
+	 Executed 1 test, with 0 failures (0 unexpected) in 99.610 (99.627) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-30 00:56:08.206.
+	 Executed 1 test, with 0 failures (0 unexpected) in 99.610 (99.629) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 00:56:08.207.
+	 Executed 1 test, with 0 failures (0 unexpected) in 99.610 (99.631) seconds
+2026-12-30 00:56:09.521 xcodebuild[35393:107286] [MT] IDETestOperationsObserverDebug: 137.756 elapsed -- Testing started completed.
+2026-12-30 00:56:09.522 xcodebuild[35393:107286] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-30 00:56:09.522 xcodebuild[35393:107286] [MT] IDETestOperationsObserverDebug: 137.756 sec, +137.756 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-testAwayWhileEditingAndFilming.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
