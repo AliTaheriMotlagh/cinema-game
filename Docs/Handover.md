@@ -38,6 +38,10 @@ job on the set and rule has one, and a test says so. Whoever adds a scene or a l
 it takes the situation and the way it was told, with other people and other words. `Classic.ofTheDay` picks the film on the first
 screen. The ten scripts of `StoriesAfter.swift` were written from their films in this way.
 
+**Finding one's way** (`RootView.swift`). The title shows every room, and nothing is behind anything. Below the way back stands a
+way home as soon as somebody is two rooms in (`BackButton().inCorner()`). A list that leads to pages goes into `Returning`, and then
+opens where its player left it (`Game.marks`). On a Mac the menu Go has a key for each room.
+
 **Two rules** came with them. `.still` locks every camera where it holds its people for the longest (`AutoCrew.locked`), and `.apart` never
 lets two people share a picture (`CrewApart.swift`): the crew tries places round the partner until nobody walks into the frame,
 and otherwise stands where the partner stands. Some stories have a rule of their teacher (`Story.theirRule`), offered as a switch on
@@ -172,7 +176,7 @@ The road map has the details and a design for each of these. In short:
   call sheet برگه‌ی آفیش, slate کلاکت, trailer آنونس, rough cut راف‌کات, dailies راش‌ها, subtext زیرمتن, pitch پیچ (معرفی کوتاه), projectionist آپاراتچی. The calls:
   «صدا!»، «صدا رفت.»، «دوربین!»، «دوربین رفت.»، «حرکت!»، «کات!». A heading reads «خارجی. … . شب» or «داخلی. … . روز».
 - The Persian voice says a word as `Speech/PersianStress.swift` stresses it. A word it says wrongly goes into `Content/voices/fa.words`,
-  a noun that looks as if an ending leaned on it into `fa.nouns`. `stageshot read` shows how a text is read, and
+  a noun that looks as if an ending leaned on it into `fa.nouns`. A bar at the end of a taught word means that no small e follows it. `stageshot read` shows how a text is read, and
   `stageshot say x.wav "…" --voice parisa --melody yes` how high and how long every vowel is.
 - A good decision is seldom free. One answer in `Shifts*.swift` and `FilmCalls.swift` is the wise one, nearly always at a
   price, and tests see to it.
