@@ -326,7 +326,7 @@ public struct InsideGame: FloorGame {
             let eye = SIMD2<Float>(place.eye.x, place.eye.z)
             var free: [SIMD2<Float>] = [ground.nearest(eye)]
             for i in 0 ..< 12 {
-                let angle: Float = Float(i) * .pi / 6, way = SIMD2<Float>(sin(angle), cos(angle))
+                let angle = Float(i) * .pi / 6, way = SIMD2<Float>(sin(angle), cos(angle))
                 for far: Float in [0.45, 0.8, 1.2] { free.append(ground.nearest(eye + way * far)) }
             }
             let taken: [SIMD2<Float>] = spots.map(\.at)
