@@ -9,3 +9,4 @@ graphics memory: 304 MB at most
 Tools/tour.sh: line 103: 41347 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
 PASS tour-focus-fa-lying-on-mac (135 s)
 FAIL tour-focus-fa-lying-on-small (0 s)
+FAIL tour-focus-en-lying-on-pro (0 s)
