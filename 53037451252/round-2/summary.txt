@@ -10,3 +10,4 @@ Tools/tour.sh: line 103: 41347 Terminated: 15          "$app/Contents/MacOS/Roll
 PASS tour-focus-fa-lying-on-mac (135 s)
 FAIL tour-focus-fa-lying-on-small (0 s)
 FAIL tour-focus-en-lying-on-pro (0 s)
+PASS mac (7 s)
