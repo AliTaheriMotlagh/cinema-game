@@ -1796,4 +1796,12 @@ Test Suite 'All tests' passed at 2026-12-31 20:25:51.967.
 ◇ Test case passing 1 argument noise → .trolley to "Whatever happens on the set can be heard" started.
 ◇ Test case passing 1 argument noise → .creak to "Whatever happens on the set can be heard" started.
 ◇ Test case passing 1 argument noise → .crash to "Whatever happens on the set can be heard" started.
-◇ Test case passing 1 argument noise → .ring to "Whatever happens on the set can 
+◇ Test case passing 1 argument noise → .ring to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .tune to "Whatever happens on the set can be heard" started.
+✔ Test "Whatever happens on the set can be heard" with 20 test cases passed after 0.206 seconds.
+◇ Test "The studio lives between two takes, and holds its breath under the red lamp" started.
+✔ Test "The studio lives between two takes, and holds its breath under the red lamp" passed after 0.813 seconds.
+◇ Test "Nobody plays against their own face" started.
+✔ Test "Nobody plays against their own face" passed after 0.001 seconds.
+✔ Suite "On set" passed after 434.894 seconds.
+✔ Test run with 342 tests in 62 suites passed after 434.898 seconds.
