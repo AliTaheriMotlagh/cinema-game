@@ -3,3 +3,5 @@ PASS job-looks-reel1 (310 s)
   52.7  VERDICT 100 by helen: Nothing is left that somebody would look at instead of the eyes.
 PASS job-match-reel1 (10 s)
   70.2  VERDICT 100 by anna: You see what has changed. Most people only see that something is strange.
+PASS job-looks-subject1 (7 s)
+  50.4  VERDICT 100 by helen: Nothing is left that somebody would look at instead of the eyes.

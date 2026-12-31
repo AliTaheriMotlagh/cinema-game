@@ -1,0 +1,62 @@
+Building for production...
+[0/2] Write swift-version-7974D3F7F03D5E95.txt
+Build of product 'stageshot' complete! (0.17s)
+   0.0  prompt: door
+   0.9  prompt: talk.helen
+   1.9  prompt: talk.nora
+   2.8  nora (warm): You must be Sam. I am Nora. I keep the time here.
+   6.9  nora (warm): Have a look round, and talk to whoever you like. Everybody here needs a pair of hands.
+  13.0  [walk(SIMD2<Float>(5.4264283, 10.353085))] talk.nora []
+  13.1  prompt: talk.helen
+  13.2  [use] talk.helen []
+  13.8  [choose(0)]  ["task.set.looks", "tip", "bye"]
+  13.9  title: Last looks
+  13.9  helen (warm): Good that you are here. We look at them the way the lens does: from very near.
+  14.8  helen (warm): Do not touch your face, my dear.
+  14.8  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(-0.2578321, 2.2579455, 0.55594313)))
+  15.6  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(-1.3502781, 2.6356297, -1.4790928)))
+  16.4  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(-1.4459219, 2.6142406, -1.6316785)))
+  17.2  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(0.45891583, 2.6247547, -1.95)))
+  17.4  helen (neutral): Take away what does not belong there. But the little mole on the cheek of The Director stays. It is in every take.
+  18.0  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(0.3561468, 2.0803127, -0.11209333)))
+  24.9  nora (determined): Last looks, please!
+  27.7  title: The cheek
+  27.9  title: The eye
+  28.5  [choose(2)]  ["tool.puff", "tool.tissue", "tool.comb", "tool.roller", "done"]
+  28.5  · noise(StudioCore.FloorWorld.Noise.rustle, at: Optional(SIMD3<Float>(-0.5201923, 1.73204, -1.5552586)))
+  28.6  helen (warm): Now one sees both eyes.
+  29.5  title: The cheek
+  29.7  title: The corner of the mouth
+  30.2  [choose(1)]  ["tool.puff", "tool.tissue", "tool.comb", "tool.roller", "done"]
+  30.2  · noise(StudioCore.FloorWorld.Noise.rustle, at: Optional(SIMD3<Float>(-0.5204029, 1.605412, -1.5536194)))
+  30.6  helen (warm): That was the cake from the break.
+  31.3  title: The shoulder
+  31.9  [choose(3)]  ["tool.puff", "tool.tissue", "tool.comb", "tool.roller", "done"]
+  32.0  · noise(StudioCore.FloorWorld.Noise.rustle, at: Optional(SIMD3<Float>(-0.36281264, 1.4795289, -1.7398047)))
+  33.0  helen (warm): Good. On a large screen that would be as big as a cat.
+  37.3  cast.a (suspicious): Is something wrong with my face?
+  37.6  [choose(1)]  ["calm.scene", "calm.good", "calm.haste"]
+  38.1  [choose(4)]  ["tool.puff", "tool.tissue", "tool.comb", "tool.roller", "done"]
+  38.1  title: What the lens sees
+  38.1  nora (determined): Thank you, Helen’s department. First positions!
+  40.0  cast.a (warm): Thank you. I am breathing.
+  42.1  sheet 100 by helen: Nothing is left that somebody would look at instead of the eyes.
+          Gone|from the picture 1.00 3 of 3
+          A light hand 1.00 Nothing too much
+          What stays 1.00 The mole is there
+          Somebody at ease 1.00 Breathes
+          In time|for the take 1.00 49 seconds left
+  42.1  title: What Helen thinks
+  42.1  prompt: talk.helen
+  42.2  helen (warm): Nothing is left that somebody would look at instead of the eyes.
+  42.5  [choose(0)] talk.helen ["keep", "again.next"]
+  46.7  helen (warm): You see what the lens sees. That is the whole job.
+  50.4  VERDICT 100 by helen: Nothing is left that somebody would look at instead of the eyes.
+          Gone|from the picture 1.00 3 of 3
+          A light hand 1.00 Nothing too much
+          What stays 1.00 The mole is there
+          Somebody at ease 1.00 Breathes
+          In time|for the take 1.00 49 seconds left
+  50.4  title: 
+strays: 
+subject1: 0.114 ms for a moment of the day
