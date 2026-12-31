@@ -1,0 +1,13 @@
+diff --git a/AppUITests/InsideUITests.swift b/AppUITests/InsideUITests.swift
+index 3ebdd7a..6957d0f 100644
+--- a/AppUITests/InsideUITests.swift
++++ b/AppUITests/InsideUITests.swift
+@@ -60,7 +60,7 @@ final class InsideUITests: XCTestCase {
+             try page("05 \(id)")
+             let ways = try things().filter { $0.id.hasPrefix("way.\(id).") && app.frame.contains($0.place) }
+             XCTAssertGreaterThan(ways.count, 1, "\(name): there is nothing to choose from")
+-            element(try XCTUnwrap(ways.first { !$0.id.hasSuffix(".film") }).id).tap()
++            try element(XCTUnwrap(ways.first { !$0.id.hasSuffix(".film") }).id).tap()
+             XCTAssertTrue(element("compare").waitForExistence(timeout: 10), "\(name): nothing to compare with after a way of \(id)")
+             Thread.sleep(forTimeInterval: 1)
+             try page("06 \(id) changed")
