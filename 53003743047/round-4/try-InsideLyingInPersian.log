@@ -1560,3 +1560,183 @@ Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInPersian]' started
     t =   427.71s Checking existence of `"use" Any`
     t =   428.01s Checking existence of `"follow" Any`
     t =   428.29s Waiting 5.0s for "reason" Any to exist
+    t =   429.35s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   429.36s         Checking existence of `"reason" Any`
+    t =   430.00s         Capturing element debug description
+    t =   430.35s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   430.35s         Checking existence of `"reason" Any`
+    t =   430.90s         Capturing element debug description
+    t =   431.31s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   431.31s         Checking existence of `"reason" Any`
+    t =   431.76s         Capturing element debug description
+    t =   432.30s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   432.30s         Checking existence of `"reason" Any`
+    t =   432.56s         Capturing element debug description
+    t =   433.29s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   433.30s         Checking existence of `"reason" Any`
+    t =   433.56s         Capturing element debug description
+    t =   433.56s     Checking existence of `"reason" Any`
+    t =   433.87s Collecting debug information to assist test failure triage
+    t =   433.87s     Requesting snapshot of accessibility hierarchy for app with pid 15874
+    t =   433.92s Checking existence of `"reason" Any`
+    t =   434.25s Checking existence of `"use" Any`
+    t =   434.51s Checking existence of `"follow" Any`
+    t =   434.73s Waiting 5.0s for "reason" Any to exist
+    t =   435.77s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   435.77s         Checking existence of `"reason" Any`
+    t =   436.19s         Capturing element debug description
+    t =   436.73s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   436.73s         Checking existence of `"reason" Any`
+    t =   437.21s         Capturing element debug description
+    t =   437.73s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   437.74s         Checking existence of `"reason" Any`
+    t =   438.02s         Capturing element debug description
+    t =   438.76s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   438.76s         Checking existence of `"reason" Any`
+    t =   439.14s         Capturing element debug description
+    t =   439.73s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   439.73s         Checking existence of `"reason" Any`
+    t =   440.04s         Capturing element debug description
+    t =   440.04s     Checking existence of `"reason" Any`
+    t =   440.32s Collecting debug information to assist test failure triage
+    t =   440.32s     Requesting snapshot of accessibility hierarchy for app with pid 15874
+    t =   440.39s Checking existence of `"reason" Any`
+    t =   440.61s Checking existence of `"use" Any`
+    t =   440.87s Checking existence of `"follow" Any`
+    t =   441.08s Waiting 5.0s for "reason" Any to exist
+    t =   442.13s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   442.14s         Checking existence of `"reason" Any`
+    t =   442.33s         Capturing element debug description
+    t =   443.08s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   443.09s         Checking existence of `"reason" Any`
+    t =   443.26s         Capturing element debug description
+    t =   444.11s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   444.12s         Checking existence of `"reason" Any`
+    t =   444.27s         Capturing element debug description
+    t =   445.13s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   445.15s         Checking existence of `"reason" Any`
+    t =   445.32s         Capturing element debug description
+    t =   446.10s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   446.10s         Checking existence of `"reason" Any`
+    t =   446.33s         Capturing element debug description
+    t =   446.33s     Checking existence of `"reason" Any`
+    t =   446.46s Collecting debug information to assist test failure triage
+    t =   446.46s     Requesting snapshot of accessibility hierarchy for app with pid 15874
+    t =   446.55s Checking existence of `"reason" Any`
+    t =   446.67s Checking existence of `"use" Any`
+    t =   446.81s Checking existence of `"follow" Any`
+    t =   446.99s Waiting 5.0s for "reason" Any to exist
+    t =   448.00s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   448.00s         Checking existence of `"reason" Any`
+    t =   448.28s         Capturing element debug description
+    t =   449.03s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   449.03s         Checking existence of `"reason" Any`
+    t =   449.15s         Capturing element debug description
+    t =   450.00s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   450.00s         Checking existence of `"reason" Any`
+    t =   450.13s         Capturing element debug description
+    t =   451.00s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   451.00s         Checking existence of `"reason" Any`
+    t =   451.13s         Capturing element debug description
+    t =   452.00s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   452.00s         Checking existence of `"reason" Any`
+    t =   452.22s         Capturing element debug description
+    t =   452.22s     Checking existence of `"reason" Any`
+    t =   452.41s Collecting debug information to assist test failure triage
+    t =   452.41s     Requesting snapshot of accessibility hierarchy for app with pid 15874
+    t =   452.48s Checking existence of `"reason" Any`
+    t =   452.73s Checking existence of `"use" Any`
+    t =   452.93s Checking existence of `"follow" Any`
+    t =   453.03s Waiting 5.0s for "reason" Any to exist
+    t =   454.09s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   454.09s         Checking existence of `"reason" Any`
+    t =   454.30s         Capturing element debug description
+    t =   455.04s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   455.04s         Checking existence of `"reason" Any`
+    t =   455.27s         Capturing element debug description
+    t =   456.10s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   456.11s         Checking existence of `"reason" Any`
+    t =   456.30s         Capturing element debug description
+    t =   457.03s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   457.03s         Checking existence of `"reason" Any`
+    t =   457.44s         Capturing element debug description
+    t =   458.03s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   458.03s         Checking existence of `"reason" Any`
+    t =   458.35s         Capturing element debug description
+    t =   458.35s     Checking existence of `"reason" Any`
+    t =   458.62s Collecting debug information to assist test failure triage
+    t =   458.62s     Requesting snapshot of accessibility hierarchy for app with pid 15874
+    t =   458.67s Checking existence of `"reason" Any`
+    t =   458.93s Checking existence of `"use" Any`
+    t =   459.12s Checking existence of `"follow" Any`
+    t =   459.23s Waiting 5.0s for "reason" Any to exist
+    t =   460.28s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   460.28s         Checking existence of `"reason" Any`
+    t =   460.48s         Capturing element debug description
+    t =   461.32s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   461.32s         Checking existence of `"reason" Any`
+    t =   461.59s         Capturing element debug description
+    t =   462.32s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   462.32s         Checking existence of `"reason" Any`
+    t =   462.50s         Capturing element debug description
+    t =   463.23s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   463.24s         Checking existence of `"reason" Any`
+    t =   463.32s         Capturing element debug description
+    t =   464.23s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   464.23s         Checking existence of `"reason" Any`
+    t =   464.33s         Capturing element debug description
+    t =   464.34s     Checking existence of `"reason" Any`
+    t =   464.40s Collecting debug information to assist test failure triage
+    t =   464.40s     Requesting snapshot of accessibility hierarchy for app with pid 15874
+    t =   464.46s Checking existence of `"reason" Any`
+    t =   464.67s Checking existence of `"use" Any`
+    t =   464.77s Checking existence of `"follow" Any`
+    t =   464.89s Waiting 5.0s for "reason" Any to exist
+    t =   465.95s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   465.95s         Checking existence of `"reason" Any`
+    t =   466.05s         Capturing element debug description
+    t =   466.91s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   466.91s         Checking existence of `"reason" Any`
+    t =   467.17s         Capturing element debug description
+    t =   467.92s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   467.92s         Checking existence of `"reason" Any`
+    t =   468.16s         Capturing element debug description
+    t =   468.92s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   468.92s         Checking existence of `"reason" Any`
+    t =   469.01s         Capturing element debug description
+    t =   469.90s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   469.90s         Checking existence of `"reason" Any`
+    t =   470.22s         Capturing element debug description
+    t =   470.22s     Checking existence of `"reason" Any`
+    t =   470.40s Collecting debug information to assist test failure triage
+    t =   470.40s     Requesting snapshot of accessibility hierarchy for app with pid 15874
+    t =   470.50s Checking existence of `"reason" Any`
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:129: error: -[RollCreditsUITests.InsideUITests testInsideLyingInPersian] : XCTAssertTrue failed - lying fa: the cross is never reached
+    t =   474.47s Tear Down
+Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInPersian]' failed (479.087 seconds).
+2026-12-31 18:13:09.927234+0000 RollCreditsUITests-Runner[15350:308842] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-31 18:13:09.936944+0000 RollCreditsUITests-Runner[15350:309547] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-31 18:13:53.089852+0000 RollCreditsUITests-Runner[27147:341667] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-31 18:13:54.844.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-31 18:13:54.845.
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-31 18:13:54.845.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 18:13:54.845.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+2026-12-31 18:13:55.320 xcodebuild[87150:242435] [MT] IDETestOperationsObserverDebug: 561.590 elapsed -- Testing started completed.
+2026-12-31 18:13:55.320 xcodebuild[87150:242435] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 18:13:55.320 xcodebuild[87150:242435] [MT] IDETestOperationsObserverDebug: 561.590 sec, +561.590 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/4-try-InsideLyingInPersian.xcresult
+
+Failing tests:
+	InsideUITests.testInsideLyingInPersian()
+
+** TEST FAILED **
+
+Testing started

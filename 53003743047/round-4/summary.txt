@@ -1,2 +1,7 @@
 7183f9a The desk of a scene says what the director will say, and not what the needles say about somebody else [skip ci]
 try-InsideLyingInPersian on iPhone 17e, iOS-26-5
+AppUITests/InsideUITests.swift:129: error: -[RollCreditsUITests.InsideUITests testInsideLyingInPersian] : XCTAssertTrue failed - lying fa: the cross is never reached
+Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInPersian]' failed (479.087 seconds).
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+FAIL try-InsideLyingInPersian (1257 s)

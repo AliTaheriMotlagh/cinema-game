@@ -1,0 +1,24 @@
+Application, 0x114885a40, pid: 15874, label: 'Roll Credits' <App element pid: 15874>
+  Window (Main), 0x1148857c0, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 15874, elementOrHash.elementID: 4373039104.3>
+    Other, 0x114885680, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 15874, elementOrHash.elementID: 4443826688.4>
+      Other, 0x1148852c0, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 15874, elementOrHash.elementID: 4461004032.5>
+        Other, 0x114885540, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 15874, elementOrHash.elementID: 4373038080.6>
+          Other, 0x114885400, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 15874, elementOrHash.elementID: 4443219136.7>
+            Other, 0x114884280, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 15874, elementOrHash.elementID: 4373092608.8>
+            Other, 0x114884500, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 15874, elementOrHash.elementID: 4443218240.40>
+            Other, 0x114887c00, {{0.0, 0.0}, {844.0, 390.0}}, identifier: 'set', label: 'صحنه' <AX element pid: 15874, elementOrHash.elementID: 4443223616.41>
+            Button, 0x114887980, {{233.7, 127.7}, {248.3, 262.3}}, identifier: 'person.frank', label: 'فرانک، کارگردان' <AX element pid: 15874, elementOrHash.elementID: 4443252352.737>
+            Button, 0x114887ac0, {{395.0, 183.3}, {161.0, 206.7}}, identifier: 'person.mina', label: 'مینا، مسئول کلاکت' <AX element pid: 15874, elementOrHash.elementID: 4443249216.738>
+            Button, 0x114884000, {{200.0, 181.7}, {152.7, 208.3}}, identifier: 'person.bruno', label: 'برونو، فیلم‌بردار' <AX element pid: 15874, elementOrHash.elementID: 4443255040.740>
+            Button, 0x114884140, {{648.3, 173.0}, {151.7, 217.0}}, identifier: 'person.leo', label: 'لئو، متصدی بوم' <AX element pid: 15874, elementOrHash.elementID: 4443255488.739>
+            Button, 0x114887840, {{0.0, 194.3}, {101.3, 195.7}}, identifier: 'person.nora', label: 'نورا، دستیار اول کارگردان' <AX element pid: 15874, elementOrHash.elementID: 4443233728.882>
+            Button, 0x1148843c0, {{59.0, 10.0}, {44.0, 44.0}}, identifier: 'back', label: 'برگشت' <AX element pid: 15874, elementOrHash.elementID: 4443217792.43>
+            Other, 0x1148848c0, {{62.0, 257.0}, {720.0, 105.0}} <AX element pid: 15874, elementOrHash.elementID: 4443235072.871>
+              Button, 0x114884b40, {{426.0, 257.0}, {356.0, 51.0}}, identifier: 'answer.task.set.act', label: 'من برای بازی توی سکانس آماده‌ام., در نقش بازیگر' <AX element pid: 15874, elementOrHash.elementID: 4443231936.874>
+                StaticText, 0x114884780, {{565.0, 262.0}, {204.0, 23.7}}, label: 'من برای بازی توی سکانس آماده‌ام.' <AX element pid: 15874, elementOrHash.elementID: 4443240000.878>
+                StaticText, 0x114884a00, {{707.7, 285.7}, {61.3, 17.3}}, label: 'در نقش بازیگر' <AX element pid: 15874, elementOrHash.elementID: 4443231488.879>
+              Button, 0x114885040, {{62.0, 257.0}, {356.0, 51.0}}, identifier: 'answer.task.set.direct', label: 'می‌شه یکی از سکانس‌ها رو من کارگردانی کنم؟, کارگردانی یک سکانس' <AX element pid: 15874, elementOrHash.elementID: 4443230144.875>
+                StaticText, 0x114884c80, {{136.3, 262.0}, {268.7, 23.7}}, label: 'می‌شه یکی از سکانس‌ها رو من کارگردانی کنم؟' <AX element pid: 15874, elementOrHash.elementID: 4443230592.880>
+                StaticText, 0x114885180, {{313.0, 285.7}, {92.0, 17.3}}, label: 'کارگردانی یک سکانس' <AX element pid: 15874, elementOrHash.elementID: 4443234624.881>
+              Button, 0x114884f00, {{426.0, 314.0}, {356.0, 48.0}}, identifier: 'answer.tip', label: 'درباره‌ی کارت چی باید بدونم؟' <AX element pid: 15874, elementOrHash.elementID: 4443239104.876>
+              Button, 0x114884640, {{62.0, 314.0}, {356.0, 48.0}}, identifier: 'answer.bye', label: 'مزاحم کارت نمی‌شم.' <AX element pid: 15874, elementOrHash.elementID: 4443226560.877>
