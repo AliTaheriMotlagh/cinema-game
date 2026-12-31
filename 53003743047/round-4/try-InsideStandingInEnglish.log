@@ -813,3 +813,26 @@ Test Case '-[RollCreditsUITests.InsideUITests testInsideStandingInEnglish]' fail
 2026-12-31 18:22:45.821673+0000 RollCreditsUITests-Runner[32480:357672] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
 2026-12-31 18:22:45.827324+0000 RollCreditsUITests-Runner[32480:362929] [Default] Received confirmation that IDE processed remaining outgoing messages
 2026-12-31 18:23:10.238281+0000 RollCreditsUITests-Runner[38662:374906] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-31 18:23:12.844.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-31 18:23:12.846.
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-31 18:23:12.846.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 18:23:12.847.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+2026-12-31 18:23:13.393 xcodebuild[28434:346480] [MT] IDETestOperationsObserverDebug: 329.969 elapsed -- Testing started completed.
+2026-12-31 18:23:13.394 xcodebuild[28434:346480] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 18:23:13.394 xcodebuild[28434:346480] [MT] IDETestOperationsObserverDebug: 329.969 sec, +329.969 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/4-try-InsideStandingInEnglish.xcresult
+
+Failing tests:
+	InsideUITests.testInsideStandingInEnglish()
+
+** TEST FAILED **
+
+Testing started
