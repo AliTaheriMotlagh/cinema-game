@@ -28,3 +28,4 @@ Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' pass
 	 Executed 5 tests, with 0 failures (0 unexpected) in 112.501 (112.508) seconds
 PASS play-mac (134 s)
 PASS tv (281 s)
+PASS vision (322 s)
