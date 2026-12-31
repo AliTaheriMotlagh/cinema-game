@@ -12,3 +12,9 @@ Test Case '-[RollCreditsUITests.InsideUITests testInsideStandingInPersian]' fail
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
 FAIL try-InsideStandingInPersian (492 s)
+built for iOS Simulator (29 s)
+tour-inside-en-standing-on-small on iPhone 17e, iOS-26-5
+19 pictures
+frames: 24 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-inside-en-standing-on-small (299 s)
