@@ -1,0 +1,26 @@
+frames 9 a second, slowest twentieth 748 ms, 211 MB of pictures; one takes 0.0 ms for the set, 28.7 to prepare, 62.5 to draw at 80 %, 30 wanted, heat 0
+frames 18 a second, slowest twentieth 223 ms, 205 MB of pictures; one takes 0.0 ms for the set, 1.2 to prepare, 17.2 to draw at 80 %, 30 wanted, heat 0
+frames 30 a second, slowest twentieth 35 ms, 211 MB of pictures; one takes 0.0 ms for the set, 1.0 to prepare, 16.6 to draw at 80 %, 30 wanted, heat 0
+frames 30 a second, slowest twentieth 36 ms, 211 MB of pictures; one takes 0.0 ms for the set, 0.9 to prepare, 15.5 to draw at 80 %, 30 wanted, heat 0
+frames 24 a second, slowest twentieth 42 ms, 212 MB of pictures; one takes 0.0 ms for the set, 1.1 to prepare, 25.4 to draw at 80 %, 30 wanted, heat 0
+frames 30 a second, slowest twentieth 36 ms, 211 MB of pictures; one takes 0.0 ms for the set, 1.0 to prepare, 14.9 to draw at 80 %, 30 wanted, heat 0
+heard the first screen: -21 dB, and it should be heard
+shoot quiet-01-music
+frames 30 a second, slowest twentieth 36 ms, 211 MB of pictures; one takes 0.0 ms for the set, 1.1 to prepare, 15.4 to draw at 80 %, 30 wanted, heat 0
+frames 30 a second, slowest twentieth 36 ms, 211 MB of pictures; one takes 0.0 ms for the set, 1.1 to prepare, 15.3 to draw at 80 %, 30 wanted, heat 0
+frames 30 a second, slowest twentieth 35 ms, 211 MB of pictures; one takes 0.0 ms for the set, 0.9 to prepare, 14.9 to draw at 80 %, 30 wanted, heat 0
+heard with the music off: -120 dB, and it should be quiet
+shoot quiet-02-off
+frames 30 a second, slowest twentieth 36 ms, 211 MB of pictures; one takes 0.0 ms for the set, 0.9 to prepare, 14.8 to draw at 80 %, 30 wanted, heat 0
+shoot quiet-03-films
+frames 11 a second, slowest twentieth 86 ms, 205 MB of pictures; one takes 0.0 ms for the set, 1.1 to prepare, 17.1 to draw at 80 %, 30 wanted, heat 0
+frames 30 a second, slowest twentieth 37 ms, 211 MB of pictures; one takes 0.0 ms for the set, 0.9 to prepare, 14.3 to draw at 80 %, 30 wanted, heat 0
+frames 30 a second, slowest twentieth 37 ms, 211 MB of pictures; one takes 0.0 ms for the set, 0.9 to prepare, 14.5 to draw at 80 %, 30 wanted, heat 0
+frames 30 a second, slowest twentieth 36 ms, 211 MB of pictures; one takes 0.0 ms for the set, 0.9 to prepare, 15.2 to draw at 80 %, 30 wanted, heat 0
+heard back on the first screen: -120 dB, and it should be quiet
+frames 30 a second, slowest twentieth 36 ms, 211 MB of pictures; one takes 0.0 ms for the set, 0.8 to prepare, 14.7 to draw at 80 %, 30 wanted, heat 0
+frames 30 a second, slowest twentieth 35 ms, 211 MB of pictures; one takes 0.0 ms for the set, 0.9 to prepare, 14.8 to draw at 80 %, 30 wanted, heat 0
+frames 30 a second, slowest twentieth 35 ms, 211 MB of pictures; one takes 0.0 ms for the set, 0.9 to prepare, 15.3 to draw at 80 %, 30 wanted, heat 0
+heard with the music on again: -38 dB, and it should be heard
+heard behind the list of the films: -120 dB, and it should be quiet
+tour over

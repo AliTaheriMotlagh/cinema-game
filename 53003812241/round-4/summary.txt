@@ -1,0 +1,13 @@
+128c1b1 Only the set goes dark when a scene begins again, music leaves on time, and whoever has changed everything is led back [skip ci]
+built for macOS (250 s)
+tour-quiet-en-lying-on-mac on mac
+3 pictures
+heard back on the first screen: -120 dB, and it should be quiet
+heard behind the list of the films: -120 dB, and it should be quiet
+heard the first screen: -21 dB, and it should be heard
+heard with the music off: -120 dB, and it should be quiet
+heard with the music on again: -38 dB, and it should be heard
+frames: 27 a second on average, 9 at worst
+graphics memory: 212 MB at most
+Tools/tour.sh: line 99: 96220 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
+PASS tour-quiet-en-lying-on-mac (298 s)
