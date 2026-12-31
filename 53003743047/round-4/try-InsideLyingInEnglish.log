@@ -663,3 +663,83 @@ Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInEnglish]' started
     t =   191.84s Tap "way.cuts.speaker" Any
     t =   191.85s     Wait for com.rollcredits.game to idle
     t =   191.86s     Find the "way.cuts.speaker" Any
+    t =   192.37s     Check for interrupting elements affecting "way.cuts.speaker" Button
+    t =   192.82s     Synthesize event
+    t =   193.27s     Wait for com.rollcredits.game to idle
+    t =   193.29s Waiting 10.0s for "showFrank" Any to exist
+    t =   194.33s     Checking `Expect predicate `existsNoRetry == 1` for object "showFrank" Any`
+    t =   194.33s         Checking existence of `"showFrank" Any`
+    t =   194.60s Tap "closeStation" Any
+    t =   194.60s     Wait for com.rollcredits.game to idle
+    t =   194.61s     Find the "closeStation" Any
+    t =   194.88s     Check for interrupting elements affecting "closeStation" Button
+    t =   195.45s     Synthesize event
+    t =   195.86s     Wait for com.rollcredits.game to idle
+    t =   195.87s Waiting 10.0s for "closeStation" Any to not exist
+    t =   196.95s     Checking `Expect predicate `existsNoRetry == 0` for object "closeStation" Any`
+    t =   196.95s         Checking existence of `"closeStation" Any`
+    t =   197.44s Find the Target Application 'com.rollcredits.game'
+    t =   197.56s Tap "showFrank" Any
+    t =   197.56s     Wait for com.rollcredits.game to idle
+    t =   197.56s     Find the "showFrank" Any
+    t =   197.81s     Check for interrupting elements affecting "showFrank" Button
+    t =   198.07s     Synthesize event
+    t =   198.63s     Wait for com.rollcredits.game to idle
+    t =   198.66s Waiting 10.0s for "caption" Any to exist
+    t =   199.70s     Checking `Expect predicate `existsNoRetry == 1` for object "caption" Any`
+    t =   199.70s         Checking existence of `"caption" Any`
+    t =   200.63s Find the Target Application 'com.rollcredits.game'
+    t =   201.30s Added attachment named 'lying en 07 what Frank says'
+    t =   201.48s Find the Target Application 'com.rollcredits.game'
+    t =   201.62s Find the Target Application 'com.rollcredits.game'
+    t =   202.13s Find the Target Application 'com.rollcredits.game'
+    t =   202.65s Find the Target Application 'com.rollcredits.game'
+    t =   203.18s Find the Target Application 'com.rollcredits.game'
+    t =   203.72s Find the Target Application 'com.rollcredits.game'
+    t =   204.25s Find the Target Application 'com.rollcredits.game'
+    t =   204.78s Find the Target Application 'com.rollcredits.game'
+    t =   205.28s Find the Target Application 'com.rollcredits.game'
+    t =   205.83s Find the Target Application 'com.rollcredits.game'
+    t =   206.34s Find the Target Application 'com.rollcredits.game'
+    t =   206.97s Find the Target Application 'com.rollcredits.game'
+    t =   207.49s Find the Target Application 'com.rollcredits.game'
+    t =   208.03s Find the Target Application 'com.rollcredits.game'
+    t =   208.55s Find the Target Application 'com.rollcredits.game'
+    t =   209.07s Find the Target Application 'com.rollcredits.game'
+    t =   209.60s Find the Target Application 'com.rollcredits.game'
+    t =   210.15s Find the Target Application 'com.rollcredits.game'
+    t =   210.75s Find the Target Application 'com.rollcredits.game'
+    t =   211.29s Find the Target Application 'com.rollcredits.game'
+    t =   211.91s Find the Target Application 'com.rollcredits.game'
+    t =   212.30s Tear Down
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:22: error: -[RollCreditsUITests.InsideUITests testInsideLyingInEnglish] : XCTAssertTrue failed - lying en, 02 how to walk: coach.walk (123.0, 111.0, 193.0, 185.0) lies on chevron.up (212.66666666666666, 110.99999999999999, 13.666666984558105, 8.0)
+lying en, 02 how to walk: coach.walk (123.0, 111.0, 193.0, 185.0) lies on hand.point.up.left.fill (216.33333333333334, 178.33333333333331, 23.666667938232422, 25.666667938232422)
+lying en, 03 how to look round: coach.look (494.6666564941406, 158.25, 199.99996948242188, 137.75) lies on hand.point.up.left.fill (635.3333333333334, 184.33333333333331, 23.666667938232422, 25.666667938232422)
+lying en, 04 what is wanted: floorTitle (124.0, 19.0, 304.0, 38.33333333333333) lies on chevron.down (416.66666666666663, 23.666666666666664, 10.0, 6.0)
+lying en, 04 what is wanted: use (583.0, 232.0, 202.0, 42.0) lies on viewfinder (598.6666666666666, 246.0, 13.666666984558105, 14.0)
+lying en, 04 what is wanted: station.light (69.0, 291.0, 53.66666666666666, 62.0) lies on lightbulb.fill (89.66666666666666, 302.3333333333333, 12.0, 21.0)
+lying en, 04 what is wanted: station.camera (127.66666666666666, 291.0, 53.33333333333334, 62.0) lies on video.fill (144.0, 305.6666666666667, 22.0, 14.666666984558105)
+lying en, 04 what is wanted: station.lens (186.0, 291.0, 53.66666666666666, 62.0) lies on camera.aperture (203.66666666666666, 304.0, 18.33333396911624, 18.33333396911621)
+lying en, 04 what is wanted: station.hour (244.66666666666666, 291.0, 53.33333333333334, 59.66666666666663) lies on cloud.sun.fill (258.0, 303.3333333333333, 27.33333396911621, 19.33333396911621)
+lying en, 04 what is wanted: station.print (303.0, 291.0, 53.666666666666686, 62.0) lies on paintpalette.fill (319.0, 304.0, 21.666667938232422, 18.0)
+lying en, 04 what is wanted: station.cuts (361.66666666666663, 291.0, 53.333333333333314, 62.0) lies on scissors (375.99999999999994, 304.0, 24.666667938232422, 18.33333396911621)
+lying en, 05 light: floorTitle (124.0, 19.0, 244.0, 38.33333333333333) lies on chevron.down (356.66666666666663, 23.666666666666664, 10.0, 6.0)
+lying en, 06 light changed: floorTitle (124.0, 19.0, 244.0, 38.33333333333333) lies on chevron.down (356.66666666666663, 23.666666666666664, 10.0, 6.0)
+lying en, 06 light changed: compare (528.6666666666666, 201.0, 105.66666666666663, 42.0) lies on film (544.3333333333333, 215.66666666666666, 16.33333396911621, 13.0)
+lying en, 06 light changed: showFrank (643.3333333333333, 201.0, 131.66666666666663, 42.0) lies on eye.fill (658.6666666666666, 216.0, 18.666667938232422, 12.0)
+lying en, 05 cuts: floorTitle (124.0, 19.0, 244.0, 38.33333333333333) lies on chevron.down (356.66666666666663, 23.666666666666664, 10.0, 6.0)
+lying en, 05 cuts: compare (528.6666666666666, 201.0, 105.66666666666663, 42.0) lies on film (544.3333333333333, 215.66666666666666, 16.33333396911621, 13.0)
+lying en, 05 cuts: showFrank (643.3333333333333, 201.0, 131.66666666666663, 42.0) lies on eye.fill (658.6666666666666, 216.0, 18.666667938232422, 12.0)
+lying en, 06 cuts changed: floorTitle (124.0, 19.0, 244.0, 38.33333333333333) lies on chevron.down (356.66666666666663, 23.666666666666664, 10.0, 6.0)
+lying en, 06 cuts changed: compare (528.6666666666666, 201.0, 105.66666666666663, 42.0) lies on film (544.3333333333333, 215.66666666666666, 16.33333396911621, 13.0)
+lying en, 06 cuts changed: showFrank (643.3333333333333, 201.0, 131.66666666666663, 42.0) lies on eye.fill (658.6666666666666, 216.0, 18.666667938232422, 12.0)
+lying en, 07 the large picture: compare (112.0, 311.0, 105.66666666666666, 42.0) lies on film (127.66666666666666, 325.6666666666667, 16.33333396911624, 12.999999999999943)
+lying en, 07 what Frank says: use (583.0, 232.0, 202.0, 42.0) lies on viewfinder (598.6666666666666, 246.0, 13.666666984558105, 14.0)
+lying en, 07 what Frank says: station.light (69.0, 291.0, 53.66666666666666, 62.0) lies on lightbulb.fill (89.66666666666666, 302.3333333333333, 12.0, 21.0)
+lying en, 07 what Frank says: station.camera (127.66666666666666, 291.0, 53.33333333333334, 62.0) lies on video.fill (144.0, 305.6666666666667, 22.0, 14.666666984558105)
+lying en, 07 what Frank says: station.lens (186.0, 291.0, 53.66666666666666, 62.0) lies on camera.aperture (203.66666666666666, 304.0, 18.33333396911624, 18.33333396911621)
+lying en, 07 what Frank says: station.hour (244.66666666666666, 291.0, 53.33333333333334, 59.66666666666663) lies on cloud.sun.fill (258.0, 303.3333333333333, 27.33333396911621, 19.33333396911621)
+lying en, 07 what Frank says: station.print (303.0, 291.0, 53.666666666666686, 62.0) lies on paintpalette.fill (319.0, 304.0, 21.666667938232422, 18.0)
+lying en, 07 what Frank says: station.cuts (361.66666666666663, 291.0, 53.333333333333314, 62.0) lies on scissors (375.99999999999994, 304.0, 24.666667938232422, 18.33333396911621)
+    t =   214.30s     Tear Down
+    t =   214.31s         Tear Down
