@@ -1,2 +1,9 @@
 245d09d The tours of the new tables, with the app built first [skip ci] [again mac ios tour-looks-fa-lying-on-mac tour-looks-en-lying-on-pro tour-match-fa-lying-on-small tour-looks-fa-lying-on-small]
 FAIL tour-looks-fa-lying-on-mac (0 s)
+built for iOS Simulator (16 s)
+tour-looks-en-lying-on-pro on iPhone 16 Pro, iOS-26-5
+11 pictures
+voices reel1: 6 lines, 3.4 0.9 2.2 1.5 1.8 2.2 seconds, 6 with lips
+frames: 20 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-looks-en-lying-on-pro (279 s)
