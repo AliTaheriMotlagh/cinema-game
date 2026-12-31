@@ -116,8 +116,8 @@ use the office and the alley of an old script, without a word of it.
 **What is there since 2.6:** eighteen decisions behind the eight films (`StudioCore/Crossroads.swift`, `CrossroadScreen`), each with three ways, what they did, what came
 of it, a lesson and a source. What nobody did is called a guess. There is no clock on them: whoever has to read first cannot be hurried.
 
-- **More of them.** Every new film brings its own. Facts that were read and not used yet: the cloak of the Phantom that was coloured by hand; the balcony of *The Phantom* that still stood in
-  1965; the Oregon forest that caught fire while *The General* was shot, and the soldiers who put it out with their coats.
+- **More of them.** Every new film brings its own. Worth looking up, and to be read at a source first: the cloak of the Phantom that was coloured by hand, and the forest that caught fire
+  while *The General* was shot.
 - **Decisions that change the film.** The wish: decisions on the set change the people, the film and its end, as in the great interactive dramas. So the next step is to
   *play* the other way: the end of a scene in two versions, both made of the words that the film has, and the audience of the premiere answers to it.
 - **How to build it.** Data and pure functions in `StudioCore`: a node has a set, people, a job or none, and choices with their effects; a state
