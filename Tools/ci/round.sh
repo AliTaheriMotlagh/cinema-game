@@ -273,6 +273,8 @@ print(json.dumps({'version': plistlib.load(open('build/Build/Products/Release/Ro
         small) tour "$phase" Release-iphonesimulator "$what" "iPhone 1[6-9]e" "iPhone SE";;
         pro) make "iPhone 16 Pro"; tour "$phase" Release-iphonesimulator "$what" "iPhone 16 Pro$" "iPhone 17 Pro$";;
         pad) tour "$phase" Release-iphonesimulator "$what" "iPad Pro 11" "iPad Pro";;
+        tv) switches=("${switches[@]:2}"); tour "$phase" Release-appletvsimulator "$what" "Apple TV 4K";;
+        vision) switches=("${switches[@]:2}"); tour "$phase" Release-xrsimulator "$what" "Vision Pro";;
         esac && passed "$phase" || failed "$phase"
         unset spoken switches;;
     tour-small) tour tour-small Release-iphonesimulator short "iPhone 1[6-9]e" "iPhone SE" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
