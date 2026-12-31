@@ -53,6 +53,8 @@ final class Stage {
     @ObservationIgnored var clock: (() -> Double)?
     /// The film that stands on the stage, if it is one. Whoever leaves the stage touches nothing of the next one.
     @ObservationIgnored weak var film: FilmPlayer?
+    /// How often a set has been put up. Whoever goes away looks at it before they clear anything (`Game.clear`).
+    @ObservationIgnored private(set) var turn = 0
     @ObservationIgnored var onTick: ((Double, People) -> Void)?
     @ObservationIgnored private(set) var livePeople: People = [:]
     @ObservationIgnored var showsFlicker = false
@@ -110,6 +112,7 @@ final class Stage {
 
     /// Clears the stage and brings on a new setup.
     func open(_ setup: Setup, performance: Performance? = nil) {
+        turn &+= 1
         isReady = false
         problem = nil
         self.setup = setup

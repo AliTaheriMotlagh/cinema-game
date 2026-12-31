@@ -28,16 +28,9 @@ struct RootView: View {
         .alert(say("Something went wrong"), isPresented: Binding(get: { game.problem != nil }, set: { if !$0 { game.problem = nil } })) {
             Button(say("OK")) {}
         } message: { Text(game.problem ?? "") }
-        .staysAwake(isOnSet)
+        .staysAwake(game.path.last?.isOnSet == true)
         .onLeave(perform: game.path.isEmpty ? nil : { game.path.removeLast() })
         .task { openRequestedScreen() }
-    }
-
-    private var isOnSet: Bool {
-        switch game.path.last {
-        case .lesson, .shift, .job, .dub, .premiere, .voice, .menu, .floor, .inside, .cameras, .cuts: true
-        default: false
-        }
     }
 
     @ViewBuilder private var screen: some View {

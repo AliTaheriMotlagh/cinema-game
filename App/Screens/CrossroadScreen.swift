@@ -45,7 +45,7 @@ struct CrossroadScreen: View {
         .animation(.easeOut(duration: 0.3), value: isAnswered).animation(.easeOut(duration: 0.3), value: place)
         .task { await dressSet() }
         .task { if let guide = game.guide { await demonstrate(guide) } }
-        .onDisappear { game.sound.silence(); stage.onTick = nil; stage.viewer = nil }
+        .onDisappear { game.clear { $0.onTick = nil; $0.viewer = nil } }
     }
 
     private var head: some View {
@@ -178,7 +178,7 @@ struct CrossroadScreen: View {
     /// The next film takes the place of this one, so that the way back stays short.
     private func go(on next: Classic) {
         Haptics.click()
-        game.path = game.path.dropLast() + [.crossroads(next.id)]
+        game.path[game.path.count - 1] = .crossroads(next.id)
     }
 
     // MARK: Behind it

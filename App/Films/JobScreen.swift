@@ -47,7 +47,7 @@ struct JobScreen: View {
             if isCutting { film.settle(against: bench.before) } else { film.finish(job) }
             game.store(film)
         }
-        .onDisappear { game.sound.silence(); game.stage.pilot = nil; game.stage.clock = nil }
+        .onDisappear { game.clear { $0.pilot = nil; $0.clock = nil } }
     }
 
     @ViewBuilder private var work: some View {

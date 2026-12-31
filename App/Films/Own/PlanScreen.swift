@@ -58,7 +58,7 @@ struct PlanScreen: View {
         .padding(.horizontal, px(14)).padding(.top, px(8)).background(Theme.black.ignoresSafeArea()).reads()
         .task { await desk.work(out: game) }
         .onChange(of: game.sheet, initial: true) { if let sheet = game.sheet.flatMap(Tab.init) { tab = sheet } }
-        .onDisappear { game.stage.pilot = nil }
+        .onDisappear { game.clear { $0.pilot = nil } }
     }
 
     @ViewBuilder private func sheet(_ plan: ProductionPlan) -> some View {

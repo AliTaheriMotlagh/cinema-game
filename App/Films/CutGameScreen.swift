@@ -52,7 +52,7 @@ struct CutGameScreen: View {
         .task { await prepare() }
         .onChange(of: film?.printID) { if let film { player?.project(film) } }
         .onChange(of: scenePhase) { if scenePhase != .active { job?.cancel(); player?.pause() } else if moment == .rolling { roll() } }
-        .onDisappear { job?.cancel(); player?.stop(); game.sound.silence() }
+        .onDisappear { job?.cancel(); player?.stop(); game.clear { _ in } }
         .task { if let guide = game.guide { await demonstrate(guide) } }
     }
 

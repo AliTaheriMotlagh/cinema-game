@@ -62,7 +62,7 @@ struct ShiftScreen: View {
         .task(id: round) { await dressSet() }
         .task(id: [beat, round, phase == .working ? 1 : 0]) { await runClock() }
         .task { if let guide = game.guide { await demonstrate(guide) } }
-        .onDisappear { game.sound.silence(); stage.onTick = nil; stage.viewer = nil }
+        .onDisappear { game.clear { $0.onTick = nil; $0.viewer = nil } }
     }
 
     // MARK: The call sheet

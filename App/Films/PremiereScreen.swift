@@ -31,7 +31,7 @@ struct PremiereScreen: View {
         .animation(.easeInOut(duration: 0.4), value: phase)
         .task { await prepare() }
         .onChange(of: film.printID) { player?.project(film); game.store(film) }
-        .onDisappear { player?.stop(); game.sound.silence() }
+        .onDisappear { player?.stop(); game.clear { _ in } }
         #if os(visionOS)
         .preferredSurroundingsEffect(phase == .playing ? .systemDark : nil)
         #endif

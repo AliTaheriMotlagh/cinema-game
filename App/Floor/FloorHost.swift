@@ -260,9 +260,10 @@ final class FloorHost {
     }
 
     func close() {
-        game.stage.world = nil
-        game.stage.onMeters = nil
-        game.sound.silence()
+        game.clear {
+            $0.world = nil
+            $0.onMeters = nil
+        }
         day = nil
     }
 

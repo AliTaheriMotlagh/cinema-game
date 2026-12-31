@@ -57,7 +57,7 @@ struct LessonScreen: View {
         .animation(.easeOut(duration: 0.3), value: isBriefed)
         .animation(.easeOut(duration: 0.3), value: take == nil)
         .onAppear { if !isBriefed { game.sound.play(.page(lesson.title.count), gain: 0.4) } }
-        .onDisappear { game.sound.silence() }
+        .onDisappear { game.clear { _ in } }
     }
 
     private func finish(_ take: Take) {

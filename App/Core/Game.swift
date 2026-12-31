@@ -50,6 +50,14 @@ nonisolated enum Route: Hashable, Codable {
     case classics
     case classic(String)
     case notices
+
+    /// Something plays there, on a set and with its sound. The device stays awake, and the sound ends where somebody leaves.
+    var isOnSet: Bool {
+        switch self {
+        case .lesson, .shift, .job, .dub, .premiere, .voice, .menu, .floor, .inside, .cameras, .cuts, .crossroads: true
+        default: false
+        }
+    }
 }
 
 /// The game's memory and its one set of heavy machinery: a renderer, a sound stage and the acting company.
@@ -61,9 +69,22 @@ final class Game {
     var path: [Route] = [] {
         didSet {
             mark(oldValue)
+            turn = stage.turn
+            if oldValue.last?.isOnSet == true { sound.silence() }
             // The rain belongs to the title. Whatever comes next brings its own sound, or none.
             if oldValue.isEmpty, !path.isEmpty { sound.ambience(set: nil) }
         }
+    }
+
+    /// Which set stood there when the last screen was left.
+    @ObservationIgnored private var turn = 0
+
+    /// What a screen puts away when it has gone. It fades out for a moment while the next one is already there, so what stands on the stage and what is
+    /// heard may be the work of that one, and then it stays.
+    func clear(_ work: (Stage) -> Void) {
+        guard stage.turn == turn else { return }
+        work(stage)
+        sound.silence()
     }
 
     /// Which page somebody went to from each place, so that they come back to where they stood. The title forgets it all.
