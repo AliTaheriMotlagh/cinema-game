@@ -23,6 +23,8 @@ public struct SetDay: Sendable {
     public private(set) var prompt: FloorPrompt?
     /// The scene for whoever wants to walk into it. It takes a moment to shoot it from every side, so somebody may do that before.
     public var inside: InsideScene?
+    /// Where small things can lie on this set. It takes a moment to measure, so somebody does that before.
+    public var surfaces: Surfaces?
     /// Whoever comes for the first time is shown round.
     private var isNew = false
     private var isGreeted = false
@@ -100,6 +102,9 @@ public struct SetDay: Sendable {
         out.isOn = lamp.isOn
         return out
     }
+
+    /// The middle of the scene: what is measured, is measured round here.
+    public var heart: SIMD2<Float> { MatchGame.heart(film, world) }
 
     /// Everybody whose body is needed on this set, whichever part the player takes, and when they walk into the scene.
     public static func bodies(for scene: ScriptScene, cast: String) -> [String] {
@@ -313,6 +318,7 @@ public struct SetDay: Sendable {
         case "set.lamp": { LampGame($0.film, story: $0.story, cast: $0.cast, isSunny: $0.world.manifest.isExterior && (7 ... 17).contains($0.film.script.hour)) }
         case "set.direct": { DirectGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.call": { CallGame($0.film, story: $0.story, cast: $0.cast) }
+        case "set.match": { MatchGame($0.film, story: $0.story, cast: $0.cast, surfaces: $0.surfaces) }
         case "set.run": { RunGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.inside": { day in InsideGame(day.film, story: day.story, cast: day.cast, scene: day.inside ?? InsideScene(film: day.film, story: day.story, manifest: day.world.manifest, call: CrewCall(troupe: day.world.floor.troupe, manifest: day.world.manifest))) }
         default: nil
@@ -337,6 +343,7 @@ public struct SetDay: Sendable {
         (world.isRolling, world.isRedLit, world.isWorkLit, world.isInFinder) = (false, false, true, false)
         (world.inScene, world.ears, world.isFeedWanted, world.wheel) = ([], nil, false, nil)
         (world.bound, world.burden, world.finder) = (nil, 1, nil)
+        (world.photograph, world.isPhotoUp, world.handled) = (nil, false, nil)
         world.floor.remembersFrom = nil
         world.lower()
         world.follow(camera: nil)
@@ -352,7 +359,7 @@ public struct SetDay: Sendable {
     /// What can be watched on the monitor while the task is still on.
     public var footage: FloorPrint? { game?.footage }
     /// Whether the button of the finder does anything right now.
-    public var canLook: Bool { world.hasCamera && game?.ownsFinder != true && (world.isInFinder || game?.isBusy != true) }
+    public var canLook: Bool { world.hasCamera && game?.ownsFinder != true && (world.isInFinder || game?.isBusy != true || world.photograph != nil) }
 
     private mutating func finishIfOver() {
         guard let game, let verdict = game.verdict else { return }

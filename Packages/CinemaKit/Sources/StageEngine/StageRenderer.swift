@@ -142,7 +142,9 @@ public final class StageRenderer {
 
     // Scene cache.
     private(set) var set: SetAsset?
-    private var setDrawables: [Drawable] = []
+    var setDrawables: [Drawable] = []
+    /// How many of them are the set itself, before everything that stands about.
+    var builtCount = 0
     /// Pieces of the set that are out of the picture, by their names. The film camera may still want them in its own.
     private(set) var struckDrawables: [String: [Drawable]] = [:]
     private var setKey = 0, setStamp = 0
@@ -773,7 +775,9 @@ public final class StageRenderer {
         let key = hasher.finalize()
         if key != setKey, let set {
             setKey = key
-            setDrawables = try buildSet(set, state: state) + dress(dressing)
+            let built = try buildSet(set, state: state)
+            setDrawables = try built + dress(dressing)
+            builtCount = built.count
         }
     }
 
@@ -828,7 +832,7 @@ public final class StageRenderer {
     }
 
     /// Equipment that stands about, as part of the set.
-    private func dress(_ exhibits: [Exhibit]) throws -> [Drawable] {
+    func dress(_ exhibits: [Exhibit]) throws -> [Drawable] {
         guard !exhibits.isEmpty else { return [] }
         gear.dress(content)
         let parts = exhibits.flatMap { self.pieces(of: $0, brightness: 60) }

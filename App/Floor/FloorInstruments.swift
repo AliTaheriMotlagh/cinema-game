@@ -32,6 +32,7 @@ struct LivePicture: View {
 
     /// Whose picture it is: of the film as it was, or of what the player has made of it.
     private var status: String {
+        if host.isPhotograph { return say("The last take") }
         guard let board = host.board else { return host.isRolling ? say("REC") : say("STBY") }
         return board.isComparing || board.changed.isEmpty && board.about == nil ? say("The film") : say("Your version")
     }
@@ -54,7 +55,7 @@ struct LivePicture: View {
             }
             .animation(.easeOut(duration: 0.2), value: host.board?.isInPicture)
             .onDisappear { host.panes[stands] = nil }
-            .accessibilityElement().accessibilityLabel(say("What the film camera sees")).accessibilityIdentifier("livePicture")
+            .accessibilityElement().accessibilityLabel(host.isPhotograph ? say("The photograph of the last take") : say("What the film camera sees")).accessibilityIdentifier("livePicture")
     }
 }
 

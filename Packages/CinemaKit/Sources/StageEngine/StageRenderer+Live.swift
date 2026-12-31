@@ -21,6 +21,8 @@ final class LivePicture {
     /// When it was last drawn, and from where.
     var time = -1.0
     var camera: CameraState?
+    /// What stood about on a photograph, ready to be drawn.
+    var dressing: (key: Int, solid: [Drawable], glass: [Drawable])?
 
     var height: Int { picture.height }
 
@@ -68,8 +70,20 @@ extension StageRenderer {
         let targets = try targets(live.picture.width, live.picture.height), exposure = Float(feed.camera.exposure.luminanceScale)
         // Walls that somebody has rolled away for whoever walks about are where they belong in the film.
         let back = p.frame.state.struck.subtracting(feed.struck).flatMap { struckDrawables[$0] ?? [] }.filter { !$0.material.isGlass }
+        var solid = p.solid, glass = p.glass
+        // On a photograph things stand where they stood, and nobody has them in their hands.
+        if let old = feed.dressing {
+            if live.dressing?.key != old.hashValue {
+                let all = try dress(old)
+                live.dressing = (old.hashValue, all.filter { !$0.material.isGlass }, all.filter(\.material.isGlass))
+            }
+            let built = setDrawables.prefix(builtCount)
+            solid = built.filter { !$0.material.isGlass } + (live.dressing?.solid ?? [])
+            glass = built.filter(\.material.isGlass) + (live.dressing?.glass ?? [])
+        } else { live.dressing = nil }
         var seen = try see(
-            frame, plan: lighting(p.frame, exposure: exposure), exposure: exposure, solid: p.solid + back, movers: p.movers.filter { one in !one.isPaintedOut && !(one.owner.map(feed.hidden.contains) ?? false) }, glass: p.glass,
+            frame, plan: lighting(p.frame, exposure: exposure), exposure: exposure, solid: solid + back,
+            movers: feed.dressing != nil ? [] : p.movers.filter { one in !one.isPaintedOut && !(one.owner.map(feed.hidden.contains) ?? false) }, glass: glass,
             targets: targets, isLive: true
         )
         // What moves remembers where it was one picture ago, and not one picture of the monitor: no streaks here.

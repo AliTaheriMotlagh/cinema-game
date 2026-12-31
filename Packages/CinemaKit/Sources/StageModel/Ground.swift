@@ -369,7 +369,7 @@ public struct Ground: Sendable {
 }
 
 /// The set seen from above while it is being measured.
-private struct Plan {
+struct Plan {
     /// Squares on the floor, and how a triangle falls on them.
     struct Grid {
         let origin: SIMD2<Float>

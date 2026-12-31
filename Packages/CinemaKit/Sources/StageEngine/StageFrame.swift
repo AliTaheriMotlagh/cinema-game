@@ -93,6 +93,8 @@ public struct StageFrame: Sendable {
         public var grade = Grade.neutral
         /// Whoever is on the set and not in the film, by id: they are painted out like the lamps.
         public var hidden: Set<String> = []
+        /// What stood about when it was taken, where it is a photograph and not what the camera sees now.
+        public var dressing: [Exhibit]?
         /// Where it lies on the glass besides, in shares of the view from the top left.
         public var place: FrameWindow?
 

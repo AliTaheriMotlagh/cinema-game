@@ -127,7 +127,7 @@ struct FloorScreen: View {
             }
             .frame(maxWidth: middle).reads()
             Spacer(minLength: 0)
-            if host.canLook { MonitorButton(symbol: "viewfinder", label: "What the film camera sees", isOn: host.isInFinder) { host.take(.finder) }.transition(.opacity).accessibilityIdentifier("finder") }
+            if host.canLook { MonitorButton(symbol: host.isPhotograph ? "photo.fill" : "viewfinder", label: host.isPhotograph ? "The photograph of the last take" : "What the film camera sees", isOn: host.isInFinder) { host.take(.finder) }.transition(.opacity).accessibilityIdentifier("finder") }
             MonitorButton(symbol: "figure.wave", label: "Do something with your hands", isOn: host.request == .gestures) { host.take(.gestures) }.accessibilityIdentifier("gestures")
         }
         .padding(.horizontal, px(14)).animation(.snappy(duration: 0.3), value: host.title).animation(.easeOut(duration: 0.25), value: host.hint)
@@ -180,6 +180,8 @@ struct FloorScreen: View {
         case "mind": "brain.head.profile"
         case "desk": "lightbulb.fill"
         case "lamp": prompt.id == "lamp.done" ? "checkmark" : prompt.id == "lamp.put" ? "arrow.down.to.line" : "hand.raised.fill"
+        case "photo": "photo.on.rectangle.angled"
+        case "match": prompt.id == "match.down" ? "arrow.down.to.line" : "hand.raised.fill"
         case "fix": prompt.id == "fix.down" ? "arrow.down.to.line" : "hand.raised.fill"
         case "run": prompt.id.hasPrefix("run.give") ? "hand.point.right.fill" : prompt.id == "run.back" ? "arrow.down.to.line" : prompt.id.hasPrefix("run.serve") ? "cup.and.saucer.fill" : "hand.raised.fill"
         default: "hand.raised.fill"

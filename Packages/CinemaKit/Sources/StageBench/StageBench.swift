@@ -152,7 +152,9 @@ public final class StageBench {
     public func day(_ scene: String, cast: String, seed: UInt64 = 1) throws -> SetDay {
         let film = try rehearsal(scene), set = film.state.set, name = try FloorPlan.set(set, manifest: content.manifest(set)), manifest = try content.manifest(name)
         let ground = try Ground(content.built(name), struck: FloorPlan.struck(manifest).union(film.state.struck), standing: FloorPlan(manifest).footprints)
-        return try SetDay(film: film, story: .of(scene), cast: cast, manifest: manifest, ground: ground, troupe: troupe(SetDay.bodies(for: film.script, cast: cast)), seed: seed)
+        var day = try SetDay(film: film, story: .of(scene), cast: cast, manifest: manifest, ground: ground, troupe: troupe(SetDay.bodies(for: film.script, cast: cast)), seed: seed)
+        day.surfaces = try Surfaces(content.built(name), struck: FloorPlan.struck(manifest).union(film.state.struck), round: day.heart)
+        return day
     }
 
     /// A scene for somebody who walks into it, on the set with the hall round it and with all of its shots.
@@ -172,7 +174,7 @@ public final class StageBench {
         let world = day.world
         var frame = StageFrame(state: world.state(like: day.film.state), poses: world.poses, time: world.time)
         frame.crew = world.floor.people.map(\.state)
-        frame.dressing = world.things + world.marks
+        frame.dressing = world.shown + world.marks
         frame.exhibits = world.carried
         if let boom = world.boom { frame.microphone = .init(position: boom.tip, target: boom.target, end: boom.end) }
         frame.meters = world.meterRequests
@@ -183,7 +185,7 @@ public final class StageBench {
         (frame.darkest, frame.watched) = (world.darkest, world.watched)
         if eye != nil, let film = world.monitor(like: day.film.state) {
             var feed = StageFrame.Feed(camera: film.camera, struck: film.struck, place: world.isFeedWanted ? monitor : nil)
-            (feed.grade, feed.hidden) = (world.look?.grade ?? .neutral, world.unseen)
+            (feed.grade, feed.hidden, feed.dressing) = (world.look?.grade ?? .neutral, world.unseen, world.photograph)
             frame.feed = feed
         }
         // Whoever looks through the film camera sees what the film shows, in its colours and without anybody who works there.

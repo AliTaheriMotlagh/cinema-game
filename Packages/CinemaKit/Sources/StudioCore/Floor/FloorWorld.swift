@@ -290,6 +290,12 @@ public struct FloorWorld: Sendable {
     public var finder: CameraState?
     /// Instruments in the player's hands: a needle, and where it should stand.
     public var gauges: [FloorGauge] = []
+    /// What stood about when the last take was shot, for whoever has a photograph of it.
+    public var photograph: [Exhibit]?
+    /// The photograph is before the eye, and not the set as it is now.
+    public var isPhotoUp = false
+    /// Something that stands on the set while a hand still moves it.
+    public var handled: Exhibit?
     /// The picture of the film camera is shown beside the view, as on the little monitor that somebody has on their belt.
     public var isFeedWanted = false
     /// Where the player hears from when they wear headphones: the end of a microphone.
@@ -462,8 +468,15 @@ public struct FloorWorld: Sendable {
         if grips.count > 1 { floor.now(person, [.grasp(.right, grips[1], along: edge)]) }
     }
 
+    /// Everything that stands about, or that stood about where somebody looks at the photograph.
+    public var shown: [Exhibit] { isInFinder && isPhotoUp ? photograph ?? things : things }
+
     /// Everything in somebody's hands, where it is right now.
     public var carried: [Exhibit] {
+        (isInFinder && isPhotoUp ? nil : handled).map { [$0] + inHands } ?? inHands
+    }
+
+    private var inHands: [Exhibit] {
         held.sorted { $0.key < $1.key }.compactMap { id, thing in
             guard let person = floor[id] else { return nil }
             var out = thing.exhibit

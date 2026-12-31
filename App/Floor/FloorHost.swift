@@ -64,6 +64,8 @@ final class FloorHost {
     private(set) var needles: [Needle] = []
     /// The picture of the film camera belongs on the glass besides.
     private(set) var isFeedWanted = false
+    /// The little picture is a photograph of the last take.
+    private(set) var isPhotograph = false
     /// The eye has come down from the crane and is behind the player now.
     private(set) var hasLanded = false
     /// Somebody is talking to the player, or waits for an answer.
@@ -165,6 +167,8 @@ final class FloorHost {
             let troupe = try await game.company.gathered(SetDay.bodies(for: work.script, cast: cast))
             guard !Task.isCancelled else { return }
             var day = SetDay(film: work, story: story, cast: cast, manifest: manifest, ground: ground, troupe: troupe, seed: UInt64.random(in: 1 ... 9999))
+            let heart = day.heart
+            day.surfaces = await Task.detached(priority: .userInitiated) { Surfaces(built, struck: struck, round: heart) }.value
             // The crew shoots the scene from every side before anybody may walk into it, with the lamps as they hang in this room.
             let hung = day.film
             day.inside = await Task.detached(priority: .userInitiated) { InsideScene(film: hung, story: story, manifest: manifest, call: CrewCall(troupe: troupe, manifest: manifest)) }.value
@@ -348,7 +352,7 @@ final class FloorHost {
         for person in world.floor.people.filter({ world.floor.isSpeaking($0.id) }).map(\.id) + (world.living?.lines.map(\.part) ?? []) { if let mouth = world.people[person]?.mouth { game.sound.move(person, to: mouth) } }
         var frame = StageFrame(state: world.state(like: day.film.state), poses: world.poses, time: world.time)
         frame.crew = world.floor.people.map(\.state)
-        frame.dressing = world.things + world.marks
+        frame.dressing = world.shown + world.marks
         frame.exhibits = world.carried
         if let boom = world.boom { frame.microphone = .init(position: boom.tip, target: boom.target, end: boom.end) }
         frame.meters = world.meterRequests
@@ -369,7 +373,7 @@ final class FloorHost {
             if let eyes = world.people[FloorWorld.player]?.eyes, hasLanded { (frame.clearance, frame.followed) = (simd_distance(camera.position, eyes) + 0.1, FloorWorld.player) }
             if !isWaiting, let live = world.monitor(like: day.film.state) {
                 var feed = StageFrame.Feed(camera: live.camera, struck: live.struck, place: isFeedWanted ? place : nil)
-                (feed.grade, feed.hidden) = (world.look?.grade ?? .neutral, world.unseen)
+                (feed.grade, feed.hidden, feed.dressing) = (world.look?.grade ?? .neutral, world.unseen, world.photograph)
                 frame.feed = feed
             }
         }
@@ -438,6 +442,7 @@ final class FloorHost {
         set(\.canLook, day?.canLook ?? false)
         set(\.wheel, world.wheel)
         set(\.needles, world.gauges.map { Needle(id: $0.id, label: $0.label.said, isWanted: $0.good != 0 ... 1) })
+        set(\.isPhotograph, world.photograph != nil)
         set(\.isFeedWanted, world.isFeedWanted && !world.isInFinder && hasLanded)
         set(\.isTalking, day?.talk != nil)
         set(\.task, day?.game?.task)

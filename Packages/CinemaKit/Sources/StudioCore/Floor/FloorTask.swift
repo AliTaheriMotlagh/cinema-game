@@ -19,7 +19,7 @@ public struct FloorTask: Identifiable, Hashable, Sendable {
     /// What whoever does it is called on the call sheet.
     public var job: String { CrewMember.all.first { $0.role == role }?.job ?? Role.named(role).title }
     /// It needs a hand for the feet and one for the eyes at the same time, which the remote of a television has not got.
-    public var needsBothHands: Bool { ["set.boom", "set.frame", "set.lamp", "set.direct", "set.inside"].contains(id) }
+    public var needsBothHands: Bool { ["set.boom", "set.frame", "set.lamp", "set.match", "set.direct", "set.inside"].contains(id) }
 
     /// What can be played.
     public static let ready: [FloorTask] = all.filter { SetDay.isReady($0.id) }
@@ -52,6 +52,10 @@ public struct FloorTask: Identifiable, Hashable, Sendable {
         "set.call": [
             "Walk round the set slowly. First look at the floor, then at the picture, and in the end only listen.", "Two things belong to the scene and stay where they are. Nora says which.",
             "Every stand gets a sandbag, every cable gets tape, and every actor gets a mark.", "The roll is always the same: last looks, first positions, quiet, sound, camera.",
+        ],
+        "set.match": [
+            "Look at the photograph, then at the set, and at the photograph again. Your eye finds what jumps.", "First the people: which hand, which sleeve. Then what they have touched, and in the end what stands behind them.",
+            "Put a thing down where its edge meets another edge in the photograph.", "What is right stays where it is. Never tidy up on a set.",
         ],
         "set.direct": [
             "Tell people what they want. Nobody can play a feeling.", "First a wide one, so that everybody knows where they are. Then a face for each of them.", "Stay on one side of the line between the two.",
