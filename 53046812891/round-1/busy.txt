@@ -1,14 +1,14 @@
-18793 1387744  50.4   02:38 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
- 1036  41504  27.7   14:20 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd3955109471
-  340  22992   1.5   15:20 /usr/libexec/secd
-  787  43440   1.0   14:38 /System/Library/CoreServices/WiFiAgent.app/Contents/MacOS/WiFiAgent
-  411  31472   0.5   15:17 /System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd
-  114  88064   0.4   15:27 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+18793 1385488  29.5   06:54 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+  849  22048   0.5   18:50 /usr/libexec/adprivacyd
+14077  59760   0.4   09:39 /System/Library/PrivateFrameworks/Noticeboard.framework/Versions/A/Resources/nbagent.app/Contents/MacOS/nbagent
+ 3807  20352   0.4   16:07 /System/Library/PrivateFrameworks/SafariSafeBrowsing.framework/com.apple.Safari.SafeBrowsing.Service
+ 3804  16480   0.4   16:08 /System/Library/PrivateFrameworks/PrivateCloudCompute.framework/privatecloudcomputed.app/Contents/MacOS/privatecloudcomputed
+ 3092  12848   0.4   16:41 /System/Library/PrivateFrameworks/Categories.framework/Versions/A/XPCServices/CategoriesService.xpc/Contents/MacOS/CategoriesService
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                    20713.
-Pages active:                                 136836.
-Pages inactive:                               135338.
-Pages speculative:                              1321.
+Pages free:                                    25894.
+Pages active:                                 140459.
+Pages inactive:                               140118.
+Pages speculative:                               170.
 Pages throttled:                                   0.
-Pages wired down:                             106187.
-Pages purgeable:                                1513.
+Pages wired down:                              96738.
+Pages purgeable:                                 440.
