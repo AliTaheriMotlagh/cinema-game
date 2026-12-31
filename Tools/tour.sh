@@ -1,10 +1,10 @@
 #!/bin/bash
 # Lets the game walk through its screens and photographs each one when it says it is ready.
 #
-#     Tools/tour.sh <booted simulator, or "mac"> <RollCredits.app> <folder for the pictures> [short|cut|full|days|own|house|voices|menus|floor|films|inside] [en|fa] [more switches]
+#     Tools/tour.sh <booted simulator, or "mac"> <RollCredits.app> <folder for the pictures> [short|cut|full|days|own|house|voices|menus|floor|films|inside|quiet] [en|fa] [more switches]
 set -uo pipefail
 device=$1 app=$2 out=$3 flag=-tour language=${5:-en}
-case ${4:-short} in cut) flag=-cuttingTour;; full) flag=-fullTour;; days) flag=-dayTour;; own) flag=-ownTour;; house) flag=-houseTour;; voices) flag=-voiceTour;; menus) flag=-menuTour;; floor) flag=-floorTour;; films) flag=-filmTour;; inside) flag=-insideTour;; esac
+case ${4:-short} in cut) flag=-cuttingTour;; full) flag=-fullTour;; days) flag=-dayTour;; own) flag=-ownTour;; house) flag=-houseTour;; voices) flag=-voiceTour;; menus) flag=-menuTour;; floor) flag=-floorTour;; films) flag=-filmTour;; inside) flag=-insideTour;; quiet) flag=-quietTour;; esac
 more=("${@:6}")
 mkdir -p "$out"
 out=$(cd "$out" && pwd) log=$out/tour.log
@@ -80,7 +80,7 @@ while [ $state = walking ]; do
     fi
 done
 echo "$(find "$out" -name "*.jpg" | wc -l | tr -d ' ') pictures"
-grep -E "^(voices|mix|problem)" "$log" | sort -u | head -20
+grep -E "^(voices|mix|heard|problem)" "$log" | sort -u | head -20
 grep "^unsaid" "$log" | sort -u | head -60
 grep "^frames" "$log" | sed 's/[^0-9 ]//g' | awk '{n++; s+=$1; if (min == "" || $1 < min) min = $1} END {if (n) printf "frames: %.0f a second on average, %d at worst\n", s / n, min}'
 echo "graphics memory: $(sed -n 's/^frames.* \([0-9]*\) MB.*/\1/p' "$log" | sort -n | tail -1) MB at most"

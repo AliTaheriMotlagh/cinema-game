@@ -10,7 +10,7 @@ enum Tour {
     private static let samples = ["op.closeup", "dp.nd", "gf.three", "pd.palette", "vx.key", "cl.balance", "di.block", "op.pan", "fp.rack", "so.boom", "op.zolly", "gr.dolly", "ac.clap", "fo.steps", "ad.day", "pr.budget", "sd.mix", "cm.score", "st.fall", "wr.subtext", "sc.continuity", "ca.read", "di.eyes", "di.rhyme", "ed.join", "ar.caption", "wr.secret", "ac.small", "id.pitch", "op.moment", "ed.hold"]
 
     /// Named like the switch on the command line that asks for it.
-    enum Kind: String, CaseIterable { case short = "tour", cutting = "cuttingTour", full = "fullTour", days = "dayTour", own = "ownTour", house = "houseTour", voices = "voiceTour", menus = "menuTour", floor = "floorTour", films = "filmTour", inside = "insideTour" }
+    enum Kind: String, CaseIterable { case short = "tour", cutting = "cuttingTour", full = "fullTour", days = "dayTour", own = "ownTour", house = "houseTour", voices = "voiceTour", menus = "menuTour", floor = "floorTour", films = "filmTour", inside = "insideTour", quiet = "quietTour" }
 
     static func run(_ game: Game, _ kind: Kind) async {
         if let lies = LaunchPlan.current.lies { Device.turn(lies: lies) }
@@ -38,6 +38,7 @@ enum Tour {
         case .floor: await floor(game)
         case .films: await films(game)
         case .inside: await inside(game)
+        case .quiet: await quiet(game)
         }
         LaunchPlan.log("tour over")
     }
@@ -67,6 +68,33 @@ enum Tour {
         }
         game.path = []
         try? await Task.sleep(for: .seconds(1))
+    }
+
+    /// Whoever turns the music off on the first screen wants the rain behind it to go as well, there and on the way back. It is measured on the tape.
+    private static func quiet(_ game: Game) async {
+        func measure(_ place: String, isLoud: Bool, after wait: Double = 1.5) async {
+            try? await Task.sleep(for: .seconds(wait))
+            _ = SoundStage.heard()
+            try? await Task.sleep(for: .seconds(3))
+            let level = SoundStage.heard()
+            LaunchPlan.log("\(level.map { ($0 > -70) == isLoud } == true ? "heard" : "problem:") \(place): \(level.map { "\(Int($0)) dB" } ?? "nothing on the tape"), and it should be \(isLoud ? "heard" : "quiet")")
+        }
+        game.isMuted = false
+        game.path = [.films]
+        try? await Task.sleep(for: .seconds(1))
+        game.path = []
+        await measure("the first screen", isLoud: true, after: 6)
+        await stop("quiet-01-music", seconds: 0.2)
+        game.isMuted = true
+        await measure("with the music off", isLoud: false)
+        await stop("quiet-02-off", seconds: 0.2)
+        await visit(game, "quiet-03-films", [.films], seconds: 1)
+        game.path = []
+        await measure("back on the first screen", isLoud: false, after: 4)
+        game.isMuted = false
+        await measure("with the music on again", isLoud: true, after: 3)
+        game.path = [.films]
+        await measure("behind the list of the films", isLoud: false, after: 3)
     }
 
     /// The real films: the list, the shelf, one that is silent and one that speaks, and a game with the cuts of each.

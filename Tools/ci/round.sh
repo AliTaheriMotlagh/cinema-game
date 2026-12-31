@@ -73,7 +73,7 @@ tour() { # phase, products folder, how long, device names
     [ "$id" = mac ] || wake "$id"
     local over; touch "$state/before-$phase"
     for try in 1 2; do
-        Tools/tour.sh "$id" "build/Build/Products/$products/RollCredits.app" "$out/$phase" "$length" "${spoken:-en}" 2>&1 | tee -a "$out/summary.txt" | tee "$out/$phase.txt"
+        Tools/tour.sh "$id" "build/Build/Products/$products/RollCredits.app" "$out/$phase" "$length" "${spoken:-en}" ${switches[@]+"${switches[@]}"} 2>&1 | tee -a "$out/summary.txt" | tee "$out/$phase.txt"
         over=${PIPESTATUS[0]}
         find "$HOME/Library/Logs/DiagnosticReports" -name "RollCredits*" -newer "$state/before-$phase" -exec cp {} "$out/$phase/" \; 2> /dev/null
         # A game that crashed leaves a report. Without one, a simulator that was still waking up has closed it.
@@ -86,6 +86,7 @@ tour() { # phase, products folder, how long, device names
 play() { # phase, device names or mac
     local phase=$1 target found signing=CODE_SIGNING_ALLOWED=NO only=(); shift
     [[ $phase = try-* ]] && only=("-only-testing:RollCreditsUITests/RollCreditsUITests/${phase#try-}")
+    [[ $phase = try-Inside* ]] && only=("-only-testing:RollCreditsUITests/InsideUITests/test${phase#try-}")
     [[ $phase = turn-* ]] && only=("-only-testing:RollCreditsUITests/TurningUITests")
     if [ "$1" = mac ]; then
         # The test runner of a Mac has to be signed, if only by this machine. That also tries the game in its sandbox.
@@ -119,7 +120,7 @@ for phase in $left; do
     [ "$phase" = "$(echo $left | cut -d' ' -f1)" ] || publish "$out"
     began=$SECONDS
     # A request for a platform that another Mac builds is not for this one.
-    case $phase in tour-mac | tour-fa-mac | tour-own-mac | tour-cut-mac) made=Release;; tour-tv | tour-fa-tv | tour-own-tv | tour-cut-tv) made=Release-appletvsimulator;; tour-vision | tour-fa-vision | tour-own-vision | tour-cut-vision) made=Release-xrsimulator;; tour-* | play-small | play-pad | turn-pad | away) made=Release-iphonesimulator;; play-mac) made=Release;; play-tv) made=Release-appletvsimulator;; play-vision) made=Release-xrsimulator;; *) made=;; esac
+    case $phase in tour-mac | tour-fa-mac | tour-own-mac | tour-cut-mac | tour-*-on-mac) made=Release;; tour-tv | tour-fa-tv | tour-own-tv | tour-cut-tv) made=Release-appletvsimulator;; tour-vision | tour-fa-vision | tour-own-vision | tour-cut-vision) made=Release-xrsimulator;; tour-* | play-small | play-pad | turn-pad | away) made=Release-iphonesimulator;; play-mac) made=Release;; play-tv) made=Release-appletvsimulator;; play-vision) made=Release-xrsimulator;; *) made=;; esac
     if [ -n "$made" ] && [ ! -d "build/Build/Products/$made/RollCredits.app" ]; then
         case "$made $PHASES " in Release-iphone*" ios "* | Release\ *" mac "* | Release-apple*" tv "* | Release-xr*" vision "*) failed "$phase";; *) say "SKIP $phase"; touch "$state/$phase";; esac
         continue
@@ -251,6 +252,17 @@ print(json.dumps({'version': plistlib.load(open('build/Build/Products/Release/Ro
     tour-cut-mac) tour tour-cut-mac Release cut mac && passed "$phase" || failed "$phase";;
     tour-cut-tv) tour tour-cut-tv Release-appletvsimulator cut "Apple TV 4K" && passed "$phase" || failed "$phase";;
     tour-cut-vision) tour tour-cut-vision Release-xrsimulator cut "Vision Pro" && passed "$phase" || failed "$phase";;
+    # One long walk: "tour-inside-fa-standing-on-pro". What, the language, how the device is held, and which device.
+    tour-*-on-*)
+        IFS=- read -r _ what spoken held _ kind <<< "$phase"; switches=(-$held YES)
+        case $what in inside) switches+=(-openFloor "${scene:-subject1}" -haste 2);; esac
+        case $kind in
+        mac) switches=("${switches[@]:2}"); tour "$phase" Release "$what" mac;;
+        small) tour "$phase" Release-iphonesimulator "$what" "iPhone 1[6-9]e" "iPhone SE";;
+        pro) make "iPhone 16 Pro"; tour "$phase" Release-iphonesimulator "$what" "iPhone 16 Pro$" "iPhone 17 Pro$";;
+        pad) tour "$phase" Release-iphonesimulator "$what" "iPad Pro 11" "iPad Pro";;
+        esac && passed "$phase" || failed "$phase"
+        unset spoken switches;;
     tour-small) tour tour-small Release-iphonesimulator short "iPhone 1[6-9]e" "iPhone SE" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
     tour-pro) make "iPhone 16 Pro"; tour tour-pro Release-iphonesimulator short "iPhone 16 Pro$" "iPhone 17 Pro$" && passed "$phase" || failed "$phase";;
     tour-fa) make "iPhone 16 Pro"; spoken=fa tour tour-fa Release-iphonesimulator full "iPhone 16 Pro$" "iPhone 17 Pro$" && passed "$phase" || failed "$phase";;

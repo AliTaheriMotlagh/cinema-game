@@ -1,0 +1,216 @@
+#if os(iOS)
+import XCTest
+
+/// Walks into a scene of a real film with one finger, on a phone that lies and on one that stands. A small glass shows one thing at a time there, so
+/// each of these pages is looked at: nothing lies on anything else, nothing hangs over the edge, and there is always something that leads on.
+@MainActor
+final class InsideUITests: XCTestCase {
+    private struct Thing { var id: String, label: String, place: CGRect }
+
+    private var app: XCUIApplication!
+    private var name = ""
+    /// What lies on something else or hangs over the edge. All of it is told at the end, so that one run finds everything.
+    private var faults: [String] = []
+
+    override func setUp() async throws {
+        continueAfterFailure = false
+        app = XCUIApplication()
+        faults = []
+    }
+
+    override func tearDown() async throws { XCTAssert(faults.isEmpty, faults.joined(separator: "\n")) }
+
+    func testInsideLyingInPersian() throws { try walk(lies: true, "fa") }
+    func testInsideStandingInEnglish() throws { try walk(lies: false, "en") }
+    func testInsideLyingInEnglish() throws { try walk(lies: true, "en", isWhole: false) }
+    func testInsideStandingInPersian() throws { try walk(lies: false, "fa", isWhole: false) }
+
+    /// From the call sheet to the card at the door, or only through every page of the desk.
+    private func walk(lies: Bool, _ language: String, isWhole: Bool = true) throws {
+        name = "\(lies ? "lying" : "standing") \(language)"
+        // An iPad has the desk of a Mac.
+        try XCTSkipIf(UIDevice.current.userInterfaceIdiom == .pad)
+        XCUIDevice.shared.orientation = lies ? .landscapeLeft : .portrait
+        app.launchArguments = ["-hush", "YES", "-freshStart", "-log", "-language", language, "-openInside", "subject1"]
+        app.launch()
+        XCTAssertTrue(element("walkIn").waitForExistence(timeout: 180), "The studio was never lit")
+        XCUIDevice.shared.orientation = lies ? .landscapeLeft : .portrait
+        XCTAssertTrue(element("way").waitForExistence(timeout: 10), "The call sheet does not say how it goes")
+        XCTAssertFalse(element("job.set.act").exists, "Whoever was sent into a scene is asked for a job")
+        try page("01 call sheet")
+        element("walkIn").tap()
+
+        // Each thumb learns what it does by doing it, and nobody asks for anything meanwhile.
+        XCTAssertTrue(element("coach.walk").waitForExistence(timeout: 90), "Nobody shows a newcomer how to walk")
+        try page("02 how to walk")
+        push(from: 0.2, 0.62, by: CGVector(dx: 0, dy: -60), for: 1.2)
+        XCTAssertTrue(element("coach.look").waitForExistence(timeout: 20), "The left thumb does not walk")
+        try page("03 how to look round")
+        push(from: 0.8, 0.5, by: CGVector(dx: -110, dy: 0), for: 0.1)
+
+        // Somebody wants something, and one of the keys is the one to begin with.
+        let first = try XCTUnwrap(seen(within: 60) { all in all["floorTitle"].flatMap { _ in self.glowing(all) } }, "Nothing says where to begin")
+        try page("04 what is wanted")
+        for id in ["light", "camera", "lens", "hour", "print", "cuts"] { XCTAssertTrue(element("station.\(id)").isHittable, "\(name): \(id) is out of reach") }
+
+        // Every key opens its page, a way of it is chosen, and one can compare, show it and go back from there.
+        for id in ["light", "camera", "lens", "hour", "print", "cuts"] where isWhole || ["light", "cuts"].contains(id) {
+            element("station.\(id)").tap()
+            XCTAssertTrue(element("closeStation").waitForExistence(timeout: 10), "\(name): \(id) does not open")
+            try page("05 \(id)")
+            let ways = try things().filter { $0.id.hasPrefix("way.\(id).") && app.frame.contains($0.place) }
+            XCTAssertGreaterThan(ways.count, 1, "\(name): there is nothing to choose from")
+            element(try XCTUnwrap(ways.first { !$0.id.hasSuffix(".film") }).id).tap()
+            XCTAssertTrue(element("compare").waitForExistence(timeout: 10), "\(name): nothing to compare with after a way of \(id)")
+            Thread.sleep(forTimeInterval: 1)
+            try page("06 \(id) changed")
+            XCTAssertTrue(element("showFrank").isHittable && element("compare").isHittable && element("back").isHittable, "\(name): there is no way on from \(id)")
+            element("compare").tap()
+            element("compare").tap()
+            element("closeStation").tap()
+            XCTAssertTrue(element("station.\(id)").waitForExistence(timeout: 10), "\(name): the keys do not come back")
+        }
+
+        // The large picture with its tape machine, and back.
+        element("finder").tap()
+        XCTAssertTrue(element("reelPause").waitForExistence(timeout: 10), "\(name): the picture does not become large")
+        try page("07 the large picture")
+        element("reelSlow").tap()
+        element("reelPause").tap()
+        element("reelPause").tap()
+        element("back").tap()
+        XCTAssertTrue(element("station.light").waitForExistence(timeout: 10), "\(name): there is no way back from the large picture")
+
+        // Where to begin is still the same, and one of its ways is what is wanted.
+        try fulfil(first)
+        guard isWhole else { return }
+
+        // Somebody to talk to in the middle of it, and the desk is there again afterwards.
+        XCTAssertNotNil(seen(within: 40) { $0["floorTitle"] }, "\(name): nobody wants anything any more")
+        for _ in 0 ..< 14 where !element("answer.bye").exists {
+            let frank = element("person.frank")
+            if frank.exists, app.frame.insetBy(dx: 30, dy: 60).contains(CGPoint(x: frank.frame.midX, y: frank.frame.midY)) { frank.tap() } else { push(from: 0.75, 0.5, by: CGVector(dx: -100, dy: 0), for: 0.1) }
+            _ = element("answer.bye").waitForExistence(timeout: 3)
+        }
+        XCTAssertTrue(element("answer.bye").exists, "\(name): Frank does not talk")
+        try page("08 a talk")
+        if element("answer.tip").exists {
+            element("answer.tip").tap()
+            XCTAssertTrue(element("caption").waitForExistence(timeout: 10), "\(name): the question has no answer")
+        }
+        element("answer.bye").tap()
+        XCTAssertTrue(element("station.light").waitForExistence(timeout: 20), "\(name): the desk is gone after a talk")
+
+        // The card has more to say for whoever wants it, and one may leave a wish out.
+        for i in 0 ..< 8 where element("floorTitle").waitForExistence(timeout: 30) && element("floorTitle").isEnabled {
+            element("floorTitle").tap()
+            guard element("skipWish").waitForExistence(timeout: 5) else { continue }
+            if i == 0 {
+                try page("09 all that was said")
+                element("tip").tap()
+                XCTAssertTrue(element("caption").waitForExistence(timeout: 10), "\(name): there is no hint")
+                try page("10 a hint")
+                XCTAssertNotNil(seen(within: 30) { $0["caption"] == nil ? self.glowing($0) : nil }, "\(name): the hint does not say where to begin")
+                continue
+            }
+            element("skipWish").tap()
+            Thread.sleep(forTimeInterval: 1)
+        }
+
+        // The camera of the film has stood somewhere, and one looks from there.
+        XCTAssertNotNil(seen(within: 40) { $0["follow"] ?? $0["use"] }, "\(name): nothing leads to a cross")
+        try page("11 the way to a cross")
+        for _ in 0 ..< 12 where !element("reason").exists {
+            if element("use").exists { element("use").tap() } else if element("follow").exists { element("follow").tap() }
+            _ = element("reason").waitForExistence(timeout: 5)
+        }
+        XCTAssertTrue(element("reason").exists, "\(name): the cross is never reached")
+        try page("12 from a place of the film")
+        element("use").tap()
+        XCTAssertTrue(element("enough").waitForExistence(timeout: 30), "\(name): there is no end")
+        try page("13 enough")
+
+        // A break, and the end.
+        element("back").tap()
+        XCTAssertTrue(element("goOn").waitForExistence(timeout: 10), "\(name): there is no break")
+        try page("14 a break", isWhole: false)
+        element("goOn").tap()
+        XCTAssertTrue(element("enough").waitForExistence(timeout: 10))
+        element("enough").tap()
+        XCTAssertTrue(element("crewPass").waitForExistence(timeout: 30), "\(name): the day never ends")
+        try page("15 the card at the door", isWhole: false)
+    }
+
+    /// Tries the ways of a station until the director has felt it.
+    private func fulfil(_ station: String) throws {
+        element(station).tap()
+        XCTAssertTrue(element("closeStation").waitForExistence(timeout: 10))
+        let kind = station.replacingOccurrences(of: "station.", with: "way.") + "."
+        var tried: Set<String> = []
+        for _ in 0 ..< 12 {
+            // What lies further along the row comes onto the glass as soon as its neighbour is chosen.
+            guard let way = try things().first(where: { $0.id.hasPrefix(kind) && !$0.id.hasSuffix(".film") && !tried.contains($0.id) && app.frame.contains($0.place) }) else { break }
+            tried.insert(way.id)
+            element(way.id).tap()
+            XCTAssertTrue(element("showFrank").waitForExistence(timeout: 10), "\(name): nothing to show after \(way.id)")
+            element("showFrank").tap()
+            XCTAssertTrue(element("caption").waitForExistence(timeout: 10), "\(name): Frank says nothing about \(way.id)")
+            if tried.count == 1 { try page("07 what Frank says") }
+            if element("closeStation").waitForNonExistence(timeout: 2) { return }
+        }
+        XCTFail("\(name): none of \(tried.sorted()) is what was wanted")
+    }
+
+    // MARK: Looking
+
+    private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
+
+    private func push(from x: CGFloat, _ y: CGFloat, by way: CGVector, for seconds: TimeInterval) {
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y))
+        start.press(forDuration: 0.05, thenDragTo: start.withOffset(way), withVelocity: .default, thenHoldForDuration: seconds)
+    }
+
+    private func things() throws -> [Thing] {
+        var out: [Thing] = []
+        func look(_ one: any XCUIElementSnapshot) {
+            if !one.identifier.isEmpty, one.frame.width > 1 { out.append(Thing(id: one.identifier, label: one.label, place: one.frame)) }
+            one.children.forEach(look)
+        }
+        try look(app.snapshot())
+        return out
+    }
+
+    /// Waits until something is to be seen, one look at a time.
+    private func seen<T>(within seconds: TimeInterval, _ what: ([String: Thing]) -> T?) -> T? {
+        let end = Date(timeIntervalSinceNow: seconds)
+        while Date.now < end {
+            if let all = try? things(), let found = what(Dictionary(all.map { ($0.id, $0) }) { a, _ in a }) { return found }
+            Thread.sleep(forTimeInterval: 0.4)
+        }
+        return nil
+    }
+
+    /// The key that the next step names.
+    private func glowing(_ all: [String: Thing]) -> String? { all["nextStep"].flatMap { step in all.values.first { $0.id.hasPrefix("station.") && step.label.contains($0.label) }?.id } }
+
+    /// Keeps a picture of a page, and says what lies on something else there or hangs over the edge.
+    private func page(_ title: String, isWhole: Bool = true) throws {
+        // What has just been touched is still on its way.
+        Thread.sleep(forTimeInterval: 0.8)
+        let all = try things(), shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        (shot.name, shot.lifetime) = ("\(name) \(title)", .keepAlways)
+        add(shot)
+        guard isWhole else { return }
+        let glass = app.frame.insetBy(dx: -1, dy: -1)
+        // These hold others, lie in the picture on purpose, or run on inside a list.
+        let around = ["ways", "way", "set", "finder", "inPicture", "wayReason", "wayNote", "walkIn"], alone = all.filter { one in !around.contains(one.id) && !["person.", "way.", "about.", "everywhere"].contains { one.id.hasPrefix($0) } }
+        for one in alone where !glass.contains(one.place) { faults.append("\(name), \(title): \(one.id) hangs over the edge, \(one.place) on \(app.frame)") }
+        for (i, one) in alone.enumerated() {
+            for other in alone[(i + 1)...] where one.id != other.id {
+                let shared = one.place.insetBy(dx: 1, dy: 1).intersection(other.place.insetBy(dx: 1, dy: 1))
+                if !shared.isNull, shared.width > 2, shared.height > 2 { faults.append("\(name), \(title): \(one.id) \(one.place) lies on \(other.id) \(other.place)") }
+            }
+        }
+    }
+}
+#endif

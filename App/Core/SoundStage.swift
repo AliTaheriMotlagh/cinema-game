@@ -1,4 +1,5 @@
 import AVFoundation
+import os
 import SoundLab
 import simd
 import SystemCalls
@@ -449,8 +450,24 @@ final class SoundStage {
     private nonisolated static func tape(_ node: AVAudioNode) {
         let format = node.outputFormat(forBus: 0), url = FileManager.default.temporaryDirectory.appending(path: "heard.wav")
         guard let file = try? AVAudioFile(forWriting: url, settings: format.settings, commonFormat: format.commonFormat, interleaved: format.isInterleaved) else { return }
-        node.installTap(onBus: 0, bufferSize: 4096, format: format) { @Sendable buffer, _ in try? file.write(from: buffer) }
+        node.installTap(onBus: 0, bufferSize: 4096, format: format) { @Sendable buffer, _ in
+            try? file.write(from: buffer)
+            guard let channel = buffer.floatChannelData?[0], buffer.frameLength > 0 else { return }
+            var sum: Float = 0
+            for i in 0 ..< Int(buffer.frameLength) { sum += channel[i] * channel[i] }
+            let level = sum / Float(buffer.frameLength)
+            meter.withLock { $0 = (max($0.loudest, level), $0.count + 1) }
+        }
         print("tape", url.path)
+    }
+
+    /// The loudest moment on the tape since somebody asked last, and how many there were.
+    private nonisolated static let meter = OSAllocatedUnfairLock<(loudest: Float, count: Int)>(initialState: (0, 0))
+
+    /// How loud it was at most since the last time somebody asked, in decibels below full. Nil when nothing was written down.
+    static func heard() -> Double? {
+        let now = meter.withLock { all in defer { all = (0, 0) }; return all }
+        return now.count == 0 ? nil : 10 * log10(max(1e-12, Double(now.loudest)))
     }
 
     /// Where the ears are, and which way they look: radians as for a camera.

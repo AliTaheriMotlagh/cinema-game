@@ -14,6 +14,7 @@ import Wording
 ///     -openHouse           the rental house
 ///     -openMenu CAMERA     the menu of s35, lf, hybrid or fast
 ///     -openFloor SCENE     the set of a scene to walk about on, and -walkOn to skip the call sheet
+///     -openInside SCENE    walks into a scene of a real film, from its call sheet
 ///     -bot TASK            a machine plays that task on the set, such as set.act
 ///     -haste 3             the day on the set goes by three times as fast
 ///     -tape YES            everything that is heard is also written to a file, for measuring it
@@ -35,6 +36,7 @@ import Wording
 ///     -houseTour           walks along the shelves of the rental house
 ///     -floorTour           plays a scene on the walkable set
 ///     -insideTour          walks about in scenes of real films and changes them
+///     -quietTour           turns the music of the first screen off and on again, and measures what is heard
 ///     -lying YES           any of these tours with the phone on its side, and with -standing YES upright
 ///     -heat 2              behaves as on a hot device: 0 is cool, 1 fair, 2 serious, 3 critical
 ///     -hush YES            plays every sound without a speaker, for tests at night
@@ -49,6 +51,7 @@ struct LaunchPlan {
     var voice: VoiceGame?
     var menu: String?
     var floor: String?
+    var inside: String?
     var bot: String?
     var haste: Float = 1
     var heat: ProcessInfo.ThermalState?
@@ -85,6 +88,7 @@ struct LaunchPlan {
         voice = value("-openVoice").flatMap(VoiceGame.init)
         menu = value("-openMenu")
         floor = value("-openFloor")
+        inside = value("-openInside")
         bot = value("-bot")
         haste = value("-haste").flatMap(Float.init).map { min(8, max(0.25, $0)) } ?? 1
         heat = value("-heat").flatMap(Int.init).flatMap(ProcessInfo.ThermalState.init)
@@ -106,5 +110,5 @@ struct LaunchPlan {
     /// Prints every English word that a player of the Persian game gets to see.
     static func watchWords() { if current.logs { Wording.whenMissing { FileHandle.standardOutput.write(Data("unsaid \($0)\n".utf8)) } } }
 
-    var goesSomewhere: Bool { opensOwnPlan || opensCareer || opensClassics || opensFilms || opensHouse || item != nil || assembly != nil || rental != nil || voice != nil || menu != nil || floor != nil || opensSets || opensVoices || role != nil || lesson != nil || shift != nil || film != nil || cuts != nil }
+    var goesSomewhere: Bool { opensOwnPlan || opensCareer || opensClassics || opensFilms || opensHouse || item != nil || assembly != nil || rental != nil || voice != nil || menu != nil || floor != nil || inside != nil || opensSets || opensVoices || role != nil || lesson != nil || shift != nil || film != nil || cuts != nil }
 }

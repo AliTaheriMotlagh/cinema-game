@@ -110,6 +110,8 @@ struct RootView: View {
             game.path = [.house, .item("camera"), .menu(id)]
         } else if let scene = plan.floor {
             game.path = [.sets, .floor(scene)]
+        } else if let scene = plan.inside {
+            game.path = [.sets, .inside(scene)]
         } else if plan.opensSets {
             game.path = [.sets]
         } else if let quiz = plan.voice {
