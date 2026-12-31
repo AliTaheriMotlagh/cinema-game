@@ -69,7 +69,7 @@ final class Game {
     var path: [Route] = [] {
         didSet {
             mark(oldValue)
-            turn = stage.turn
+            setAtHand = stage.openings
             if oldValue.last?.isOnSet == true { sound.silence() }
             // The rain belongs to the title. Whatever comes next brings its own sound, or none.
             if oldValue.isEmpty, !path.isEmpty { sound.ambience(set: nil) }
@@ -77,12 +77,12 @@ final class Game {
     }
 
     /// Which set stood there when the last screen was left.
-    @ObservationIgnored private var turn = 0
+    @ObservationIgnored private var setAtHand = 0
 
     /// What a screen puts away when it has gone. It fades out for a moment while the next one is already there, so what stands on the stage and what is
     /// heard may be the work of that one, and then it stays.
     func clear(_ work: (Stage) -> Void) {
-        guard stage.turn == turn else { return }
+        guard stage.openings == setAtHand else { return }
         work(stage)
         sound.silence()
     }
