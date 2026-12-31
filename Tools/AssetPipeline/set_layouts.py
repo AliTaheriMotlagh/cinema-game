@@ -114,7 +114,7 @@ class Office:
     probes = {"low": [-3.0, 0.2, -2.65], "high": [3.0, 2.8, 2.7], "spacing": 0.6, "rays": 144, "patch": 0.3}
     marks = [mark("desk", "Behind the desk", 0.55, -1.75, 0), mark("visitor", "In front of the desk", 0.35, 0.35, 180),
              mark("window", "At the window", -0.75, -2.1, 25), mark("door", "At the door", -2.45, 1.75, 100),
-             mark("shelf", "By the bookshelf", -2.2, -0.7, 70), mark("centre", "Centre of the room", -0.3, 0.9, 0)]
+             mark("chair", "On the chair behind the desk", 1.32, -1.95, -20, "sit"), mark("close", "Close beside the desk", -0.22, -1.98, 75), mark("shelf", "By the bookshelf", -2.2, -0.7, 70), mark("centre", "Centre of the room", -0.3, 0.9, 0)]
     practicals = [practical("desk", "Desk lamp", [-0.12, 1.16, -0.95], [0, -1, 0], (0.24, 0.24), 850, 2700, 360),
                   practical("street", "Street light through the blinds", [2.0, 4.2, -7.2], [-0.24, -0.42, 0.87], (0.3, 0.3), 9000, 2300, 46),
                   practical("window", "Window", [0.2, 1.65, -2.72], [0, 0, 1], (2.2, 1.4), 0, 6500, 170, window=True, shadow=False)]
@@ -167,7 +167,7 @@ class Living:
     low, high, centre = [-3.3, 0.2, -2.8], [3.3, 2.6, 5.6], [0, 1.4, 0]
     probes = {"low": [-3.4, 0.2, -2.9], "high": [3.4, 2.6, 2.9], "spacing": 0.62, "rays": 144, "patch": 0.32}
     mirror = {"item": "mirror", "centre": [1.75, 1.6033, -2.9511], "normal": [0, 0, 1], "radius": 0.5}  # the glass of ornate_mirror_01
-    marks = [mark("window", "At the window", -2.55, -0.4, -80), mark("sofa", "In front of the sofa", 0.6, -1.0, 0),
+    marks = [mark("window", "At the window", -2.55, -0.4, -80), mark("sofa", "In front of the sofa", 0.6, -1.0, 0), mark("sofa.left", "On the sofa, on the left", 0.0, -2.3, 0, "sit"), mark("sofa.right", "On the sofa, on the right", 0.72, -2.3, 0, "sit"),
              mark("table", "By the round table", 1.9, 0.75, -120), mark("chair", "By the armchair", -1.0, 0.75, 60),
              mark("cabinet", "At the cabinet", 2.35, -1.55, -60), mark("centre", "Centre of the room", 0.1, 0.6, 0)]
     practicals = [practical("window", "Window", [-3.42, 1.45, -0.3], [1, 0, 0], (2.4, 1.9), 0, 6500, 170, window=True, shadow=True),
@@ -292,7 +292,7 @@ class Desert:
     mirror = None
     probes = {"low": [-9, 0.4, -9], "high": [9, 6.4, 9], "spacing": 2.0, "rays": 128, "patch": 1.0}
     marks = [mark("fire", "By the fire pit", -0.9, 0.2, 40), mark("car", "Beside the car", 1.5, -2.0, -40), mark("rock", "Against the rock", -3.3, -2.4, 60),
-             mark("open", "Out in the open", 0.7, 1.5, 0), mark("far", "Far away", 1.5, -8.0, 0), mark("tree", "Under the tree", 4.0, 0.6, -90)]
+             mark("open", "Out in the open", 0.7, 1.5, 0), mark("far", "Far away", 1.5, -8.0, 0), mark("tree", "Under the tree", 4.0, 0.6, -90), mark("stone", "Beside the tree", 2.95, 0.45, 85)]
     practicals = [practical("fire", "Camp fire", [-1.9, 0.35, 0.9], [0, 1, 0], (0.5, 0.35), 2600, 1900, 360)]
 
     def build(self, b, lib):

@@ -12,6 +12,7 @@ import bpy
 import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import costumes  # noqa: E402
 import stagekit as kit  # noqa: E402
 
 VISEMES = ["AA_VI_00_Sil", "AA_VI_01_PP", "AA_VI_02_FF", "AA_VI_03_TH", "AA_VI_04_DD", "AA_VI_05_KK", "AA_VI_06_CH",
@@ -156,10 +157,15 @@ def main():
     textures = {part: raw / f"{prefix}_{part}" for part in ("head", "body", "opacity")}
     head_color = image(f"{textures['head']}_color.tga")
     body_color = image(f"{textures['body']}_color.tga")
+    head_index = next(i for i, n in enumerate(names) if n.endswith("head"))
+    if source in costumes.ALL:
+        # Only the corners of the head look at its picture.
+        of_head = np.zeros(len(vertex), bool)
+        of_head[triangles[material == head_index].reshape(-1)] = True
+        costumes.ALL[source](head_color, body_color, uv[of_head], vertex[of_head], world)
     eyes = [index[n] for n in ("Bip01 LEye", "Bip01 REye")]
     corner_vertex = vertex[triangles]
     is_eye = np.isin(strongest[corner_vertex], eyes).all(axis=1)
-    head_index = next(i for i, n in enumerate(names) if n.endswith("head"))
     body_index = next(i for i, n in enumerate(names) if n.endswith("body"))
     centre_uv = uv[triangles].mean(axis=1)
 

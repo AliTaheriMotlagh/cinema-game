@@ -651,7 +651,7 @@ class Roof:
     mirror = None
     facing = 250
     probes = {"low": [-6, 0.35, -5.2], "high": [6, 5.4, 7.6], "spacing": 1.1, "rays": 128, "patch": 0.55}
-    marks = [mark("edge", "At the edge", -0.7, -4.35, 0), mark("sky", "Beside the skylight", -1.35, -0.9, 80), mark("vents", "Among the vents", 0.85, -1.25, -90), mark("door", "At the roof door", 3.55, -1.15, -60), mark("tank", "Under the water tank", -3.4, -2.1, 50),
+    marks = [mark("edge", "At the edge", -0.7, -4.35, 0), mark("sky", "Beside the skylight", -1.35, -0.9, 80), mark("vents", "Among the vents", 0.85, -1.25, -90), mark("pair", "Beside the roof door", 3.45, -2.2, 0), mark("door", "At the roof door", 3.55, -1.15, -60), mark("tank", "Under the water tank", -3.4, -2.1, 50),
              mark("front", "Out in front", 0.3, 1.6, 180)]
     practicals = [practical("sign", "Hotel sign", [0.35, 2.2, -4.75], [0, -0.12, 1], (4.1, 1.1), 5200, 1150, 165), practical("door", "Lamp over the roof door", [3.75, 2.42, -1.62], [-0.15, -1, 0.25], (0.2, 0.2), 1500, 2700, 160),
                   practical("skylight", "Skylight", [-2.35, 0.55, 0.15], [0, 1, 0], (1.4, 0.8), 900, 3000, 165, shadow=False), practical("city", "Glow of the city", [0, 3.2, -11], [0, -0.05, 1], (16, 3), 9000, 2500, 170, shadow=False)]
@@ -832,7 +832,7 @@ class Yard:
     mirror = None
     facing, sun = 240, {"latitude": 32, "dayOfYear": 355}
     probes = {"low": [-4.2, 0.3, -5.4], "high": [4.2, 4.6, 8.4], "spacing": 0.95, "rays": 128, "patch": 0.5}
-    marks = [mark("gate", "At the gate", 3.35, 1.0, -110), mark("pool", "By the pool", -0.7, 1.55, 100), mark("bench", "On the wooden bed", 2.06, -2.3, -90, "sit"), mark("path", "Between the pool and the bed", 1.68, -1.22, -120), mark("beside", "Between the pool and the steps", -0.12, -2.05, 90), mark("tree", "Under the tree", -2.35, -1.2, 60),
+    marks = [mark("gate", "At the gate", 3.35, 1.0, -110), mark("pool", "By the pool", -0.7, 1.55, 100), mark("bench", "On the wooden bed", 2.06, -2.3, -90, "sit"), mark("path", "Between the pool and the bed", 1.68, -1.22, -120), mark("beside", "Between the pool and the steps", -0.12, -2.05, 90), mark("tree", "Under the tree", -2.35, -1.2, 60), mark("near", "Near the wooden bed", 0.72, -1.72, 60), mark("shade", "In the shade of the tree", -1.4, -0.72, -117),
              mark("steps", "On the steps", 0.0, -3.25, 0, y=0.17), mark("middle", "Middle of the courtyard", 0.75, 1.9, 0)]
     practicals = [practical("glass", "Coloured window", [0, 1.75, -5.25], [0, -0.1, 1], (2.9, 1.9), 2600, 2350, 165, many=True), practical("lamp", "Oil lamp", [3.72, 0.86, -2.95], [0, -1, 0], (0.1, 0.16), 330, 1950, 360),
                   practical("bulbs", "String of bulbs", [0.1, 3.05, -1.4], [0, -1, 0], (3, 0.2), 1100, 2350, 360, shadow=False, many=True), practical("lantern", "Lantern at the gate", [4.05, 2.35, -0.15], [-1, -0.5, 0.2], (0.14, 0.2), 420, 2100, 360),

@@ -25,6 +25,7 @@ from PIL import Image, ImageDraw
 
 ACTORS = {
     "theo": "m013", "mara": "f011", "ines": "f014", "ruth": "f018", "walter": "m004", "sam": "m003", "julian": "m016",
+    "kian": "m025", "navid": "m008", "yusef": "m204", "laleh": "f016",
 }
 # The people behind the camera, at half the size: nobody films them in close-up.
 CREW = {

@@ -430,5 +430,85 @@ def globe():
     return k
 
 
-ALL = {"painted_globe": globe, "painted_rug": rug, "painted_star_tiles": star_tiles, "painted_coloured_glass": coloured_glass, "painted_blackboard": blackboard, "painted_menu_board": menu_board,
+def printed_cotton():
+    """A hanging of printed cotton from Isfahan, as it covers the wall of the director's room in Haji Agha, the Cinema Actor:
+    rosettes with dark hearts, leaves and tendrils on a light ground, a row of small cypresses at the foot, a border of dark almonds."""
+    k = Picture(1536, 1152, (0.74, 0.67, 0.54), 33)
+    w, h = 1536 / 1152, 1.0
+    ink, red, leaf, sand, light = (0.10, 0.07, 0.07), (0.40, 0.11, 0.09), (0.17, 0.22, 0.17), (0.62, 0.50, 0.34), (0.90, 0.85, 0.74)
+    dice = k.random
+
+    def almond(cx, cy, r, turn, colour, fat=0.42):
+        """A leaf or an almond: two arcs that meet in points."""
+        c, s = math.cos(turn), math.sin(turn)
+        window = k.near(((cx - r, cy - r), (cx + r, cy + r)), 0.004)
+        x, y = k.x[window] - cx, k.y[window] - cy
+        along, across = (x * c + y * s) / r, (-x * s + y * c) / r
+        cover = np.clip(0.5 + (fat * np.sqrt(np.clip(1 - along * along, 0, 1)) * (1 - 0.25 * along) - np.abs(across)) * r * k.h / 1.3, 0, 1) * (np.abs(along) < 1)
+        k.p[window] += (np.asarray(colour, float) - k.p[window]) * cover[..., None]
+
+    def rosette(cx, cy, r, heart, petal, turn):
+        n = 8 if r > 0.034 else 6 if r > 0.026 else 5
+        k.disc(cx, cy, r * 1.13, light)
+        for size, colour in ((0.40, ink), (0.33, petal)):
+            for i in range(n):
+                a = 2 * math.pi * i / n + turn
+                k.disc(cx + r * 0.64 * math.cos(a), cy + r * 0.64 * math.sin(a), r * size * 8 / (n + 1.5), colour)
+        for i in range(n):
+            a = 2 * math.pi * (i + 0.5) / n + turn
+            k.line([(cx + r * 0.42 * math.cos(a), cy + r * 0.42 * math.sin(a)), (cx + r * 0.95 * math.cos(a), cy + r * 0.95 * math.sin(a))], 0.0024, ink)
+        k.disc(cx, cy, r * 0.46, ink), k.disc(cx, cy, r * 0.39, light), k.disc(cx, cy, r * 0.29, heart)
+
+    # The border on three sides: two lines, and almonds that stand one above the other between them.
+    inner = 0.135
+    k.cover(k.edge(-np.minimum(np.minimum(k.x - inner, w - inner - k.x), 9)), (0.80, 0.73, 0.60))
+    for x in (0.018, inner - 0.012, w - 0.018, w - inner + 0.012):
+        k.line([(x, 0), (x, h)], 0.0065, ink), k.line([(x + 0.009, 0), (x + 0.009, h)], 0.003, red)
+    for side in (inner / 2, w - inner / 2):
+        for i in range(9):
+            y = 0.055 + i * 0.112
+            almond(side, y, 0.036, math.pi / 2, ink, 0.5), almond(side, y, 0.021, math.pi / 2, red, 0.45)
+            for dx in (-0.03, 0.03):
+                k.disc(side + dx, y + 0.056, 0.0075, leaf), k.disc(side + dx * 0.4, y + 0.056, 0.005, red)
+    # The field: the left half is the mirror of the right one, as from one set of blocks.
+    middle, reach = w / 2, w / 2 - inner - 0.03
+    seeds, tries = [], 0
+    while len(seeds) < 46 and tries < 9000:
+        tries += 1
+        r = (0.050, 0.044, 0.037, 0.029, 0.022)[min(4, tries // 500)]
+        x, y = dice.choice((0.0, dice.uniform(r * 1.15, reach - r))), dice.uniform(0.05, 0.80)
+        if all(math.hypot(x - a, y - c) > (r + q) * 1.24 for a, c, q in seeds):
+            seeds.append((x, y, r))
+    for sign in (1, -1):
+        r = random.Random(8)
+        for i, (x, y, size) in enumerate(seeds):
+            near = sorted(seeds, key=lambda s: math.hypot(s[0] - x, s[1] - y))[1:3]
+            for a, c, _ in near:
+                bend = r.uniform(-0.05, 0.05)
+                way = k.curve(lambda t: (middle + sign * (x + (a - x) * t + bend * math.sin(math.pi * t)), y + (c - y) * t + bend * 0.7 * math.sin(math.pi * t)), 14)
+                k.line(way, 0.0042, ink)
+                for t in (4, 7, 10):
+                    turn = r.uniform(0, 2 * math.pi)
+                    place, size = (way[t][0] + sign * 0.016 * math.cos(turn), way[t][1] + 0.016 * math.sin(turn)), r.uniform(0.016, 0.027)
+                    almond(*place, size + 0.005, turn if sign > 0 else math.pi - turn, light), almond(*place, size, turn if sign > 0 else math.pi - turn, r.choice((ink, leaf, leaf, red)))
+        r = random.Random(9)
+        for _ in range(620):
+            x, y = r.uniform(0.0, reach), r.uniform(0.02, 0.83)
+            if all(math.hypot(x - a, y - c) > q + 0.006 for a, c, q in seeds):
+                turn, size, colour = r.uniform(0, 2 * math.pi), r.uniform(0.008, 0.021), r.choice((ink, leaf, red, ink, sand))
+                almond(middle + sign * x, y, size + 0.0045, turn if sign > 0 else math.pi - turn, light), almond(middle + sign * x, y, size, turn if sign > 0 else math.pi - turn, colour)
+        for i, (x, y, size) in enumerate(seeds):
+            rosette(middle + sign * x, y, size, ink if i % 3 else red, (0.62, 0.36, 0.29) if i % 2 else sand, 0.4 * sign * (i % 5) + (0 if sign > 0 else math.pi))
+    # The foot: small dark cypresses between two lines.
+    for y in (0.855, 0.965):
+        k.line([(inner, y), (w - inner, y)], 0.005, ink), k.line([(inner, y + 0.009), (w - inner, y + 0.009)], 0.0028, red)
+    n = 15
+    for i in range(n):
+        x = inner + (w - 2 * inner) * (i + 0.5) / n
+        almond(x, 0.908, 0.036, -math.pi / 2, ink if i % 2 else leaf, 0.44), k.disc(x + (w - 2 * inner) / n / 2, 0.93, 0.008, red)
+    k.p *= 1 - 0.10 * k.noise(5, 31)[..., None] - 0.05 * k.noise(60, 32)[..., None]
+    return k
+
+
+ALL = {"painted_printed_cotton": printed_cotton, "painted_globe": globe, "painted_rug": rug, "painted_star_tiles": star_tiles, "painted_coloured_glass": coloured_glass, "painted_blackboard": blackboard, "painted_menu_board": menu_board,
        "painted_drawings": drawings, "painted_way_out": way_out, "painted_table_nine": table_nine}
