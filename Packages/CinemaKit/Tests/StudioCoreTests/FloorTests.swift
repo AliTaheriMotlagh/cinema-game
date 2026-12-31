@@ -96,7 +96,8 @@ import Wording
 
     @Test("A machine that knows the trade finishes every job", arguments: trades)
     func trade(_ one: (task: String, scene: String)) throws {
-        let out = try Self.work(one.task, in: one.scene), verdict = try #require(out.verdict, "The day never ended")
+        // A scene of a real film may last a minute and a half, and a director shoots it four times.
+        let out = try Self.work(one.task, in: one.scene, for: 900), verdict = try #require(out.verdict, "The day never ended")
         #expect(verdict.score >= 75, "\(verdict.score): \(verdict.parts.map { "\($0.name) \($0.share)" })")
         #expect(out.stuck.isEmpty, "\(out.stuck) marched on the spot")
         // Now and then somebody is late, but nobody stays in the picture.
