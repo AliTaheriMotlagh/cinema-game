@@ -9412,3 +9412,279 @@ Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheSet]' started.
     t =    36.19s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
     t =    36.19s         Checking existence of `"gestures" Any`
     t =    36.33s         Capturing element debug description
+    t =    37.15s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    37.15s         Checking existence of `"gestures" Any`
+    t =    37.47s         Capturing element debug description
+    t =    38.21s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    38.21s         Checking existence of `"gestures" Any`
+    t =    38.34s         Capturing element debug description
+    t =    39.22s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    39.22s         Checking existence of `"gestures" Any`
+    t =    39.42s         Capturing element debug description
+    t =    40.18s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    40.18s         Checking existence of `"gestures" Any`
+    t =    40.41s         Capturing element debug description
+    t =    41.16s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    41.17s         Checking existence of `"gestures" Any`
+    t =    41.41s         Capturing element debug description
+    t =    42.15s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    42.16s         Checking existence of `"gestures" Any`
+    t =    42.33s         Capturing element debug description
+    t =    43.15s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    43.15s         Checking existence of `"gestures" Any`
+    t =    43.39s         Capturing element debug description
+    t =    44.14s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    44.14s         Checking existence of `"gestures" Any`
+    t =    44.24s         Capturing element debug description
+    t =    45.21s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    45.21s         Checking existence of `"gestures" Any`
+    t =    45.32s         Capturing element debug description
+    t =    46.18s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    46.18s         Checking existence of `"gestures" Any`
+    t =    46.29s         Capturing element debug description
+    t =    47.23s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    47.23s         Checking existence of `"gestures" Any`
+    t =    47.34s         Capturing element debug description
+    t =    48.17s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    48.17s         Checking existence of `"gestures" Any`
+    t =    48.32s         Capturing element debug description
+    t =    49.15s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    49.15s         Checking existence of `"gestures" Any`
+    t =    49.81s         Capturing element debug description
+    t =    50.22s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    50.22s         Checking existence of `"gestures" Any`
+    t =    50.82s         Capturing element debug description
+    t =    51.23s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    51.23s         Checking existence of `"gestures" Any`
+    t =    51.60s         Capturing element debug description
+    t =    52.19s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    52.19s         Checking existence of `"gestures" Any`
+    t =    52.47s         Capturing element debug description
+    t =    53.20s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    53.20s         Checking existence of `"gestures" Any`
+    t =    53.40s         Capturing element debug description
+    t =    54.15s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    54.15s         Checking existence of `"gestures" Any`
+    t =    54.30s         Capturing element debug description
+    t =    55.15s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    55.15s         Checking existence of `"gestures" Any`
+    t =    55.45s         Capturing element debug description
+    t =    56.20s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    56.21s         Checking existence of `"gestures" Any`
+    t =    56.44s         Capturing element debug description
+    t =    57.17s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    57.17s         Checking existence of `"gestures" Any`
+    t =    57.36s         Capturing element debug description
+    t =    58.23s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    58.23s         Checking existence of `"gestures" Any`
+    t =    58.47s         Capturing element debug description
+    t =    59.23s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    59.23s         Checking existence of `"gestures" Any`
+    t =    59.41s         Capturing element debug description
+    t =    60.17s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    60.17s         Checking existence of `"gestures" Any`
+    t =    60.78s         Capturing element debug description
+    t =    61.20s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    61.20s         Checking existence of `"gestures" Any`
+    t =    61.64s         Capturing element debug description
+    t =    62.17s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    62.17s         Checking existence of `"gestures" Any`
+    t =    62.40s         Capturing element debug description
+    t =    63.14s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    63.14s         Checking existence of `"gestures" Any`
+    t =    63.77s         Capturing element debug description
+    t =    64.20s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    64.20s         Checking existence of `"gestures" Any`
+    t =    64.56s         Capturing element debug description
+    t =    65.19s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    65.19s         Checking existence of `"gestures" Any`
+    t =    65.46s         Capturing element debug description
+    t =    66.20s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    66.20s         Checking existence of `"gestures" Any`
+    t =    66.43s         Capturing element debug description
+    t =    67.17s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    67.18s         Checking existence of `"gestures" Any`
+    t =    67.47s         Capturing element debug description
+    t =    68.22s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    68.22s         Checking existence of `"gestures" Any`
+    t =    68.55s         Capturing element debug description
+    t =    69.22s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    69.22s         Checking existence of `"gestures" Any`
+    t =    69.64s         Capturing element debug description
+    t =    70.17s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    70.17s         Checking existence of `"gestures" Any`
+    t =    70.56s         Capturing element debug description
+    t =    71.20s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    71.20s         Checking existence of `"gestures" Any`
+    t =    71.93s         Capturing element debug description
+    t =    72.15s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    72.16s         Checking existence of `"gestures" Any`
+    t =    72.91s         Capturing element debug description
+    t =    73.21s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    73.22s         Checking existence of `"gestures" Any`
+    t =    73.69s         Capturing element debug description
+    t =    74.23s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    74.23s         Checking existence of `"gestures" Any`
+    t =    74.65s         Capturing element debug description
+    t =    75.17s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    75.17s         Checking existence of `"gestures" Any`
+    t =    75.50s         Capturing element debug description
+    t =    76.15s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    76.15s         Checking existence of `"gestures" Any`
+    t =    76.46s         Capturing element debug description
+    t =    77.19s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    77.19s         Checking existence of `"gestures" Any`
+    t =    77.48s         Capturing element debug description
+    t =    78.23s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    78.24s         Checking existence of `"gestures" Any`
+    t =    78.49s         Capturing element debug description
+    t =    79.14s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    79.15s         Checking existence of `"gestures" Any`
+    t =    79.46s         Capturing element debug description
+    t =    80.22s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    80.22s         Checking existence of `"gestures" Any`
+    t =    80.61s         Capturing element debug description
+    t =    81.15s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    81.15s         Checking existence of `"gestures" Any`
+    t =    81.41s         Capturing element debug description
+    t =    82.15s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    82.15s         Checking existence of `"gestures" Any`
+    t =    82.39s         Capturing element debug description
+    t =    83.15s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    83.15s         Checking existence of `"gestures" Any`
+    t =    83.56s         Capturing element debug description
+    t =    84.22s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    84.22s         Checking existence of `"gestures" Any`
+    t =    84.46s         Capturing element debug description
+    t =    85.21s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    85.22s         Checking existence of `"gestures" Any`
+    t =    85.37s         Capturing element debug description
+    t =    86.14s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    86.15s         Checking existence of `"gestures" Any`
+    t =    86.40s         Capturing element debug description
+    t =    87.16s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    87.16s         Checking existence of `"gestures" Any`
+    t =    87.60s         Capturing element debug description
+    t =    88.15s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    88.15s         Checking existence of `"gestures" Any`
+    t =    88.41s         Capturing element debug description
+    t =    89.15s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    89.15s         Checking existence of `"gestures" Any`
+    t =    89.52s         Capturing element debug description
+    t =    90.15s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    90.15s         Checking existence of `"gestures" Any`
+    t =    90.49s         Capturing element debug description
+    t =    91.26s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    91.26s         Checking existence of `"gestures" Any`
+    t =    91.61s         Capturing element debug description
+    t =    92.14s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    92.14s         Checking existence of `"gestures" Any`
+    t =    92.33s         Capturing element debug description
+    t =    93.17s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    93.17s         Checking existence of `"gestures" Any`
+    t =    93.39s         Capturing element debug description
+    t =    94.15s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    94.15s         Checking existence of `"gestures" Any`
+    t =    94.54s         Capturing element debug description
+    t =    95.17s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    95.18s         Checking existence of `"gestures" Any`
+    t =    95.54s         Capturing element debug description
+    t =    96.16s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    96.17s         Checking existence of `"gestures" Any`
+    t =    96.31s         Capturing element debug description
+    t =    97.17s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    97.17s         Checking existence of `"gestures" Any`
+    t =    97.38s         Capturing element debug description
+    t =    98.17s     Checking `Expect predicate `existsNoRetry == 1` for object "gestures" Any`
+    t =    98.17s         Checking existence of `"gestures" Any`
+    t =    98.35s         Capturing element debug description
+    t =    98.36s     Checking existence of `"gestures" Any`
+    t =    98.55s Collecting debug information to assist test failure triage
+    t =    98.55s     Requesting snapshot of accessibility hierarchy for app with pid 96151
+/Users/runner/work/cinema-game/cinema-game/AppUITests/TurningUITests.swift:68: error: -[RollCreditsUITests.TurningUITests testTurningOnTheSet] : XCTAssertTrue failed - set: gestures never appeared
+    t =   103.61s Added attachment named 'set 0 before'
+    t =   103.94s Setting device orientation to Landscape Right
+    t =   104.29s     Wait for com.rollcredits.game to idle
+    t =   106.82s Device orientation changed to Landscape Right
+    t =   106.84s Interface orientation changed to Landscape Left
+    t =   107.34s Added attachment named 'set 1 right'
+    t =   107.72s Setting device orientation to Portrait
+    t =   107.78s     Device orientation changed to Portrait
+    t =   107.78s     Wait for com.rollcredits.game to idle
+    t =   110.78s Added attachment named 'set 2 standing'
+    t =   111.19s Setting device orientation to Landscape Left
+    t =   111.53s     Wait for com.rollcredits.game to idle
+    t =   111.54s         Interface orientation changed to Landscape Right
+    t =   111.54s         Device orientation changed to Landscape Left
+    t =   114.50s Added attachment named 'set 3 left'
+    t =   114.82s Pressing Home button
+    t =   115.34s     Interface orientation changed to Portrait
+    t =   117.43s Open com.rollcredits.game
+    t =   117.43s     Activate com.rollcredits.game
+    t =   117.47s         Wait for com.rollcredits.game to idle
+    t =   120.52s Interface orientation changed to Landscape Right
+    t =   121.04s Added attachment named 'set 4 back from home'
+    t =   121.30s Tear Down
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheSet]' failed (122.873 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheTitle]' started.
+    t =     0.00s Start Test at 2026-12-31 23:38:19.834
+    t =     0.05s Set Up
+    t =     0.06s Setting device orientation to Landscape Left
+    t =     0.07s     Wait for com.rollcredits.game to idle
+    t =     0.07s Open com.rollcredits.game
+    t =     0.08s     Launch com.rollcredits.game
+    t =     0.08s         Terminate com.rollcredits.game:96151
+    t =    16.29s             Interface orientation changed to Portrait
+2026-12-31 23:38:37.023 xcodebuild[71562:435621] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 23:38:37.023 xcodebuild[71562:435621] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    17.50s         Interface orientation changed to Landscape Right
+    t =    18.10s         Setting up automation session
+    t =    19.62s         Wait for com.rollcredits.game to idle
+    t =    21.19s Waiting 40.0s for "name" Any to exist
+    t =    22.21s     Checking `Expect predicate `existsNoRetry == 1` for object "name" Any`
+    t =    22.21s         Checking existence of `"name" Any`
+    t =    26.09s Added attachment named 'title 0 before'
+    t =    26.17s Setting device orientation to Landscape Right
+    t =    26.18s     Device orientation changed to Landscape Right
+    t =    26.29s     Interface orientation changed to Landscape Left
+    t =    26.30s     Wait for com.rollcredits.game to idle
+    t =    29.07s Added attachment named 'title 1 right'
+    t =    29.15s Setting device orientation to Portrait
+    t =    29.15s     Device orientation changed to Portrait
+    t =    29.16s     Wait for com.rollcredits.game to idle
+    t =    31.92s Added attachment named 'title 2 standing'
+    t =    32.05s Setting device orientation to Landscape Left
+    t =    32.12s     Device orientation changed to Landscape Left
+    t =    32.12s     Interface orientation changed to Landscape Right
+    t =    32.14s     Wait for com.rollcredits.game to idle
+    t =    34.91s Added attachment named 'title 3 left'
+    t =    34.99s Pressing Home button
+    t =    35.41s     Interface orientation changed to Portrait
+    t =    37.47s Open com.rollcredits.game
+    t =    37.47s     Activate com.rollcredits.game
+    t =    37.50s         Wait for com.rollcredits.game to idle
+    t =    40.52s Interface orientation changed to Landscape Right
+    t =    40.80s Added attachment named 'title 4 back from home'
+    t =    40.90s Tear Down
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheTitle]' passed (41.376 seconds).
+Test Suite 'TurningUITests' failed at 2026-12-31 23:39:01.210.
+	 Executed 9 tests, with 1 failure (0 unexpected) in 397.191 (397.202) seconds
+Test Suite 'RollCreditsUITests.xctest' failed at 2026-12-31 23:39:01.211.
+	 Executed 12 tests, with 1 failure (0 unexpected) in 589.780 (589.806) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 23:39:01.211.
+	 Executed 12 tests, with 1 failure (0 unexpected) in 589.780 (589.807) seconds
+2026-12-31 23:39:02.218 xcodebuild[71562:435621] [MT] IDETestOperationsObserverDebug: 3818.659 elapsed -- Testing started completed.
+2026-12-31 23:39:02.219 xcodebuild[71562:435621] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 23:39:02.219 xcodebuild[71562:435621] [MT] IDETestOperationsObserverDebug: 3818.659 sec, +3818.659 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/3-play-small.xcresult
+
+Failing tests:
+	RollCreditsUITests.testFirstDayOnTheSet()
+	RollCreditsUITests.testSceneOnTheSet()
+	TurningUITests.testTurningOnTheSet()
+
+** TEST FAILED **
+
+Testing started
