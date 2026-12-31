@@ -195,6 +195,8 @@ typedef struct {
     vector_float4 lookShadow;           // log-space tint rgb, w: black level
     vector_float4 lookHighlight;        // log-space tint rgb, w: white softness
     vector_float4 lookMix;              // saturation, contrast, hue separation, strength
+    vector_float4 dye;                  // the dye a whole print has lain in, rgb, w: how far green and blue share one strip
+    vector_float4 paint;                // the colour somebody has put on the print where a cloth is deep red, w: how strongly
     vector_float4 frameRect;            // the recorded frame inside the rendered image, uv min and size
     vector_float4 crop;                 // the part of the rendered image to show, uv min and size
     vector_float4 plate;                // background plate: exposure, blur, black lift, scale

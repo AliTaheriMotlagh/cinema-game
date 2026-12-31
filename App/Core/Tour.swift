@@ -66,9 +66,12 @@ enum Tour {
             game.guide = nil
             let id = game.begin(.named(story)).id
             await visit(game, "62-board-\(story)", [.films, .film(id)], seconds: 2)
+            isOver = false
+            game.guide = { await stop("63-\(story)-\($0)", seconds: 0.3); isOver = $0 == "prints-over" }
             game.path = [.films, .film(id), .premiere(id)]
-            await until(150) { game.stage.clock != nil }
-            await stop("63-\(story)-early", seconds: story == "subject" ? 8.5 : 14)
+            await until(200) { isOver }
+            game.guide = nil
+            await stop("63-\(story)-early", seconds: story == "subject" ? 2 : 4)
             await stop("63-\(story)-late", seconds: story == "subject" ? 5 : 9)
         }
         game.path = []

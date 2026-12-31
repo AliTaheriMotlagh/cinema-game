@@ -122,12 +122,23 @@ if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "takes" {
     exit(0)
 }
 
-// stageshot film FOLDER [STORY...]: lets the crew make each film and photographs every cut.
+// stageshot film FOLDER [STORY...] [--look meadow]: lets the crew make each film and photographs every cut.
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "film" {
     let folder = CommandLine.arguments[2], wanted = Set(CommandLine.arguments.dropFirst(3).prefix { !$0.hasPrefix("--") })
     let bench = try StageBench(quality: .fine), rule = option("rule").flatMap(Rule.init)
     for story in Story.all where wanted.isEmpty || wanted.contains(story.id) {
-        let film = try bench.film(story, rule: rule)
+        var film = try bench.film(story, rule: rule)
+        // --look amber,moon: the same pictures on other prints. The last one stays.
+        let looks = (option("look") ?? "").split(separator: ",").map(String.init)
+        for look in looks.dropLast() {
+            film.grade.look = look
+            for (i, scene) in film.scenes.enumerated() {
+                for (k, cut) in scene.cuts.enumerated() {
+                    if let image = try bench.frame(film, at: film.start(ofScene: i) + cut.time - scene.range.lowerBound + 0.9, width: Int(option("width") ?? "") ?? 720) { try write(image, to: "\(folder)/film_\(scene.scene)_\(String(format: "%02d", k))_\(look).png") }
+                }
+            }
+        }
+        if let look = looks.last { film.grade.look = look }
         for (i, scene) in film.scenes.enumerated() {
             let e = scene.state.camera.exposure
             print(scene.scene, String(format: "%.1f s, T%.1f EI%.0f ND%.0f", scene.length, e.tStop, e.exposureIndex, e.neutralDensity))

@@ -327,7 +327,7 @@ extension FilmProject {
         switch job {
         case .casting: return cast.keys.sorted().compactMap { cast[$0].map { CastMember.named($0).name.said } }.joined(separator: say(", "))
         case .design:
-            let struck = scenes.map(\.state.struck.count).reduce(0, +), painted = Set(scenes.flatMap(\.state.paint.keys)).count
+            let struck = scenes.map { $0.state.struck.subtracting($0.script.struck).count }.reduce(0, +), painted = Set(scenes.flatMap(\.state.paint.keys)).count
             return struck + painted == 0 ? say("As it was found") : say("\(painted) painted, \(struck) struck")
         case .direction:
             let level = scenes.map(\.intensity).reduce(0, +) / Double(max(scenes.count, 1))

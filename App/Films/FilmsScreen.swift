@@ -173,7 +173,7 @@ struct Poster: View {
         .accessibilityElement().accessibilityLabel(say("Poster for \(film.title)"))
     }
 
-    private var key: String { "\(film.id)\(film.grade.hashValue)" + (film.isShot ? "\(film.posterMoment)" : "test\(film.cast.hashValue)") }
+    private var key: String { "\(film.id)\(film.shown.hashValue)" + (film.isShot ? "\(film.posterMoment)" : "test\(film.cast.hashValue)") }
 
     private func develop() async {
         if let ready = game.posters[key] { picture = ready; return }
@@ -190,7 +190,7 @@ extension Game {
     func cameraTest(for film: FilmProject, width: Int, cut shape: Double? = nil) -> CGImage? {
         guard let work = film.scenes.first, let manifest = try? content.manifest(work.state.set) else { return nil }
         let mood = work.script.mood
-        return stage.photograph(Setup(state: work.state, grade: film.grade), frame: { setup, people in
+        return stage.photograph(Setup(state: work.state, grade: film.shown), frame: { setup, people in
             AutoCrew.light(&setup.state, people: people, manifest: manifest, mood: mood)
             setup.camera = AutoCrew.camera(.closeA, base: setup.camera, people: people, manifest: manifest)
         }, width: width, cut: shape)
@@ -199,7 +199,7 @@ extension Game {
     /// One finished frame, or nil where the film has no picture.
     func frame(of film: FilmProject, at time: Double, width: Int, cut shape: Double? = nil) -> CGImage? {
         guard case let .scene(index, t, shotID, _) = film.moment(at: time), let shot = film.scenes[index].shot(shotID) else { return nil }
-        return still(film.scenes[index], shot: shot, at: t, grade: film.grade, width: width, cut: shape)
+        return still(film.scenes[index], shot: shot, at: t, grade: film.shown, width: width, cut: shape)
     }
 
     /// A shot of a scene at a scene time.

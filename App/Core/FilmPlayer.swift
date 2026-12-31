@@ -52,6 +52,12 @@ final class FilmPlayer {
     /// Takes in changes made while editing.
     func update(_ film: FilmProject) { self.film = film }
 
+    /// Hangs another print of the film on the projector while it runs.
+    func project(_ film: FilmProject) {
+        self.film = film
+        game.stage.setup.grade = film.shown
+    }
+
     /// Mixes the soundtrack for what is on the bench now.
     func prepare(hasMusic: Bool? = nil) async {
         isPreparing = true
@@ -161,7 +167,7 @@ final class FilmPlayer {
         lastShot = ""
         let work = film.scenes[index], stage = game.stage
         let (insets, monitor, tick, allowsCamera) = (stage.insets, stage.monitor, stage.onTick, stage.allowsCamera)
-        stage.open(Setup(state: work.state, grade: film.grade), performance: work.performance)
+        stage.open(Setup(state: work.state, grade: film.shown), performance: work.performance)
         stage.hidesGear = true
         stage.insets = insets
         stage.monitor = monitor

@@ -157,6 +157,9 @@ fragment float4 labFragment(
         float t = smoothstep(0.18, 0.68, grey);
         float3 look = c + (lab.lookShadow.rgb * (1.0 - t) + lab.lookHighlight.rgb * t);
         look = (look - pivot) * lab.lookMix.y + pivot;
+        // Two strips saw red and green, and blue fell to the green one.
+        float cool = look.g * 0.58 + look.b * 0.42;
+        look = mix(look, float3(look.r, cool + 0.006, cool - 0.012), lab.dye.w);
         float lookGrey = luminance(look);
         float3 chroma = look - lookGrey;
         float3 axis = normalize(float3(0.72, 0.05, -0.77));
@@ -171,7 +174,12 @@ fragment float4 labFragment(
             float over = log2(max(luminance(light), 1e-6) / 0.18);
             glow = pow(mix(1.0, min(lab.headroom, 6.0), square(smoothstep(2.6, 7.0, over))), 1.0 / 2.2);
         }
-        graded = lab.lookShadow.w + saturate(graded) * (1.0 - lab.lookShadow.w);
+        // A print that has lain in dye: what is white takes its colour, and black stays black.
+        float3 dyed = saturate(graded) * lab.dye.rgb;
+        // One colour more, put on by hand. Only a cloth is ever that red: no skin, no wood and no brick.
+        float deep = color.r / max(max(color.g, color.b), 1e-4);
+        dyed = mix(dyed, saturate(luminance(saturate(graded)) * 1.9) * lab.paint.rgb, lab.paint.w * smoothstep(4.4, 6.6, deep));
+        graded = lab.lookShadow.w + dyed * (1.0 - lab.lookShadow.w);
         if (lab.view == MONITOR_BLACK_AND_WHITE) { graded = float3(luminance(graded)); }
     }
 

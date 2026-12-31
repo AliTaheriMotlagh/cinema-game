@@ -12,9 +12,9 @@ public extension Story {
         Story(id: "lesson", title: "Haji Agha: The Film School", logline: "A teacher explains what cinema is good for. A pupil has a question about nuts.", genre: "Silent comedy",
               parts: ["a": "The teacher", "b": "A pupil, who has thought about it"], scenes: [lessonRoom], look: "nitrate"),
         Story(id: "enlist", title: "The General: The Recruiting Office", logline: "1861. An engine driver wants to be a soldier, and nobody tells him why he may not.", genre: "Silent comedy",
-              parts: ["a": "The recruiting officer", "b": "Johnnie Gray, engineer"], scenes: [enlistRoom], look: "nitrate"),
+              parts: ["a": "The recruiting officer", "b": "Johnnie Gray, engineer"], scenes: [enlistRoom], look: "sepia"),
         Story(id: "uniform", title: "The General: Annabelle", logline: "She believes that he was a coward. He was the first in the line.", genre: "Silent comedy",
-              parts: ["a": "Annabelle Lee", "b": "Johnnie Gray, engineer"], scenes: [uniformYard], look: "nitrate"),
+              parts: ["a": "Annabelle Lee", "b": "Johnnie Gray, engineer"], scenes: [uniformYard], look: "sepia"),
         Story(id: "author", title: "Girl Shy: The Publisher", logline: "A tailor’s apprentice who stutters has written a book about how to win women. Today he hears what it is worth.", genre: "Silent comedy",
               parts: ["a": "Roger Thornby, publisher", "b": "Harold, who wrote the book"], scenes: [authorOffice], look: "nitrate"),
         Story(id: "park", title: "Girl Shy: Under the Tree", logline: "He is poor again, and she must not wait for him. So he tells her that it was only a game.", genre: "Silent drama",
@@ -26,7 +26,7 @@ public extension Story {
         Story(id: "thousand", title: "Safety Last!: A New Idea", logline: "A shop assistant hears through a door what a new idea is worth. He has none, and goes in.", genre: "Silent comedy",
               parts: ["a": "The general manager", "b": "Harold, shop assistant"], scenes: [thousandOffice], look: "nitrate"),
         Story(id: "rooftop", title: "The Phantom of the Opera: On the Roof", logline: "High above Paris she tells him what lives under the opera house. They are not alone.", genre: "Horror",
-              parts: ["a": "Christine Daaé, singer", "b": "Raoul, who loves her"], scenes: [rooftopNight], look: "nitrate"),
+              parts: ["a": "Christine Daaé, singer", "b": "Raoul, who loves her"], scenes: [rooftopNight], look: "cloak"),
         Story(id: "cemetery", title: "Night of the Living Dead: The Cemetery", logline: "A brother frightens his sister at their father’s grave, as he did when they were small. A man walks between the stones.", genre: "Horror",
               parts: ["a": "Barbra", "b": "Johnny, her brother"], scenes: [cemeteryHill], look: "nitrate"),
     ]
@@ -293,6 +293,14 @@ extension Critics {
     ]
 }
 
+extension ScriptScene {
+    /// What stands in our rooms and was not yet there when a scene plays, by the names in the set.
+    static let anachronisms: [String: Set<String>] = [
+        "suitor1": ["television", "boombox", "moving boxes"], "enlist1": ["typewriter"], "uniform1": ["string of bulbs"], "author1": ["projector"], "thousand1": ["projector"],
+        "ring1": ["projector"], "murder1": ["camera"], "rooftop1": ["hotel sign", "air conditioner", "camera", "aerial"],
+    ]
+}
+
 extension Staging {
     static let furtherFilms: [String: Staging] = [
         "suitor1": Staging(moves: [], wants: [
@@ -339,7 +347,7 @@ extension Staging {
             "a": "You are Christine. He is everywhere, even up here. You want to be gone from this house, and you still want to sing.",
             "b": "You are Raoul. You are not sure whether you believe her. You want to take her away in any case.",
         ], acts: [0: Act("idle_look_around_01"), 1: Act("idle_nervous_01"), 9: Act(left: SIMD3(0.12, 1.25, 0.42), right: SIMD3(-0.12, 1.22, 0.42))], extras: [
-            Extra("phantom", "The Phantom, who hears it all", played: "yusef", at: "tank", [0: Act("idle_breathe_03", looks: SIMD3(3.5, 1.5, -1.7))]),
+            Extra("phantom", "The Phantom, who hears it all", played: "erik", at: "tank", lamp: -38, [0: Act("idle_breathe_03", looks: SIMD3(3.5, 1.5, -1.7))]),
         ]),
         "cemetery1": Staging(moves: [], wants: [
             "a": "You are Barbra. You have always been afraid here. You want him to stop, and you want to go home.",
@@ -446,7 +454,7 @@ extension Original {
                 Cut(.after(3, 1), 2, film: 3128, why: "She says that she has seen him, and the film shows him to us. Now we know more than the two of them, and that is suspense."),
                 Cut(.after(3, 3), 1, film: 3132, why: "The same picture as before. It frightens us now, because we know who is listening."), Cut(.during(5), 0, film: 3148),
                 Cut(.after(8, 0.3), 2, film: 3184, why: "They have made their plan, and he has heard it. The film needs no word for that."), Cut(.after(8, 2), 1, film: 3190), Cut(.after(8, 4), 0, film: 3280),
-        ], cards: [1: 7, 3: 4, 5: 7.5, 7: 16, 8: 8], brightness: 1.5),
+        ], cards: [1: 7, 3: 4, 5: 7.5, 7: 16, 8: 8], brightness: 1.8),
         "cemetery1": Original(from: 327, to: 396, views: [
             View("Johnny under the tree", .closeB, from: SIMD3(2.35, 1.4, 1.0), to: SIMD3(4.0, 1.42, 0.6), lens: 40),
             View("Barbra", .closeA, from: SIMD3(4.0, 1.55, 1.3), to: SIMD3(2.9, 1.45, 0.45), lens: 42),

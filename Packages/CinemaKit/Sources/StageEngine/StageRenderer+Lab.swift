@@ -153,6 +153,8 @@ extension StageRenderer {
         u.lookShadow = SIMD4(SIMD3<Float>(look.shadow), Float(look.blackLevel * grade.lookStrength))
         u.lookHighlight = SIMD4(SIMD3<Float>(look.highlight), Float(look.shoulder))
         u.lookMix = SIMD4(Float(look.saturation), Float(look.contrast), Float(look.separation), Float(grade.lookStrength))
+        u.dye = SIMD4(SIMD3<Float>(RGB.one + (look.dye - RGB.one) * grade.lookStrength), Float(look.twoStrip * grade.lookStrength))
+        u.paint = SIMD4(SIMD3<Float>(look.paint), look.paint == .zero ? 0 : Float(grade.lookStrength))
         u.contrast = Float(grade.contrast)
         u.saturation = Float(grade.saturation)
         u.frameRect = SIMD4(p.frame.window.origin.x, p.frame.window.origin.y, p.frame.window.size.x, p.frame.window.size.y)

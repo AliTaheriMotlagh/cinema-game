@@ -13,6 +13,7 @@ struct PremiereScreen: View {
     @State private var player: FilmPlayer?
     @State private var phase = Phase.preparing
     @State private var showsControls = false
+    @State private var showsPrints = false
 
     private enum Phase { case preparing, playing, judging, reviews }
 
@@ -29,6 +30,7 @@ struct PremiereScreen: View {
         }
         .animation(.easeInOut(duration: 0.4), value: phase)
         .task { await prepare() }
+        .onChange(of: film.printID) { player?.project(film); game.store(film) }
         .onDisappear { player?.stop(); game.sound.silence() }
         #if os(visionOS)
         .preferredSurroundingsEffect(phase == .playing ? .systemDark : nil)
@@ -50,14 +52,17 @@ struct PremiereScreen: View {
     private func screening(_ player: FilmPlayer) -> some View {
         ZStack {
             StageView().ignoresSafeArea().accessibilityHidden(true)
-            Marquee(film: film, moment: player.moment, credits: film.credits(player: game.playerName, earned: game.progress.earned), subtitle: film.showsSubtitles ? film.subtitle(at: player.time) : [], card: film.card(at: player.time))
+            // Whoever reads why a print looks as it does has no eyes for the words of the film, and they would lie on top of each other.
+            Marquee(film: film, moment: player.moment, credits: film.credits(player: game.playerName, earned: game.progress.earned), subtitle: film.showsSubtitles && !(showsPrints && hasControls) ? film.subtitle(at: player.time) : [], card: film.card(at: player.time))
             #if !os(tvOS)
             Color.clear.contentShape(.rect).onTapGesture { withAnimation(.easeOut(duration: 0.2)) { showsControls.toggle() } }
                 .accessibilityElement().accessibilityLabel(say("The film")).accessibilityHint(say("Shows the controls")).accessibilityAddTraits(.isButton).accessibilityIdentifier("screen")
             #endif
-            if showsControls || !Device.canPoint { controls(player).transition(.opacity) }
+            if hasControls { controls(player).transition(.opacity) }
         }
     }
+
+    private var hasControls: Bool { showsControls || !Device.canPoint }
 
     private func controls(_ player: FilmPlayer) -> some View {
         VStack {
@@ -67,6 +72,7 @@ struct PremiereScreen: View {
                 QuietButton(title: "To the reviews", symbol: "newspaper") { finish() }.accessibilityIdentifier("toReviews")
             }
             Spacer()
+            if showsPrints { PrintPanel(film: $film).monitorPanel(10).transition(.opacity) }
             HStack(spacing: px(12)) {
                 MonitorButton(symbol: player.isPlaying ? "pause.fill" : "play.fill", label: player.isPlaying ? say("Pause") : say("Play")) { player.isPlaying ? player.pause() : player.play() }.accessibilityIdentifier("play")
                 #if !os(tvOS)
@@ -75,6 +81,7 @@ struct PremiereScreen: View {
                 ProgressView(value: min(player.time, player.duration), total: max(player.duration, 1)).tint(.white)
                 #endif
                 Text("\(clock(player.time)) / \(clock(player.duration))").font(.gear(17)).monospacedDigit()
+                if !film.script.prints.isEmpty { MonitorButton(symbol: "paintpalette", label: "Colours", isOn: showsPrints) { withAnimation(.easeOut(duration: 0.2)) { showsPrints.toggle() } }.accessibilityIdentifier("prints") }
                 MonitorButton(symbol: "captions.bubble", label: "Subtitles", isOn: film.showsSubtitles) { film.hasSubtitles = !film.showsSubtitles; game.store(film) }.accessibilityIdentifier("subtitles")
             }
             .keepsItsSides()
@@ -111,6 +118,20 @@ struct PremiereScreen: View {
         // In a cinema there is nothing round the picture.
         game.stage.monitor.outsideDim = 0
         player.play(from: 0)
+        if let guide = game.guide { Task { await demonstrate(guide) } }
+    }
+
+    /// The tour hangs up every print of a real film, one after the other.
+    private func demonstrate(_ guide: (String) async -> Void) async {
+        try? await Task.sleep(for: .seconds(FilmProject.titleLength + 2))
+        (showsControls, showsPrints) = (true, true)
+        for print in film.script.prints {
+            film.project(print)
+            try? await Task.sleep(for: .seconds(1))
+            await guide("print-\(print.id)")
+        }
+        (showsControls, showsPrints) = (false, false)
+        await guide("prints-over")
     }
 
     private func finish() {

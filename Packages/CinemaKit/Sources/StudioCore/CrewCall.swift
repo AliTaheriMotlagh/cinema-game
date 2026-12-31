@@ -75,9 +75,36 @@ public struct CrewCall: Sendable {
                 work.state.camera.exposure.exposureIndex = min(work.state.camera.exposure.exposureIndex, 800)
             }
             AutoCrew.light(&work.state, people: people, manifest: manifest, mood: work.script.mood, isDaylit: isDaylit, isFrugal: work.page != nil)
+            // Somebody whose lamp stands behind a wall is still in the dark. Then the lamp walks round to the other side.
+            func faces() -> [String: Double] {
+                let reading = StageReading(state: work.state, people: people, meters: meter(Setup(state: work.state), poses, people))
+                return people.keys.reduce(into: [:]) { $0[$1] = Metric.faceStops($1).value(reading) }
+            }
+            let first = faces(), dark = Set(first.filter { $0.value < AutoCrew.keyStops(work.script.mood) - 1.8 }.keys)
+            if !dark.isEmpty {
+                let before = work.state.lights
+                AutoCrew.light(&work.state, people: people, manifest: manifest, mood: work.script.mood, isDaylit: isDaylit, isFrugal: work.page != nil, turned: dark)
+                let second = faces()
+                if dark.reduce(0, { $0 + (second[$1] ?? -9) - (first[$1] ?? -9) }) < 0.5 * Double(dark.count) { work.state.lights = before }
+            }
             if let stops = read(), stops > (manifest.isExterior ? -0.4 : 0.5) { work.state.camera.exposure = AutoCrew.expose(work.state.camera.exposure, faceStops: stops, target: manifest.isExterior && work.script.mood == .warm ? -0.6 : 0) }
         }
         if let wish = work.script.original?.brightness, let stops = read() { work.state.camera.exposure = AutoCrew.expose(work.state.camera.exposure, faceStops: stops, target: wish) }
+        // Whoever lurks in the background gets a small lamp when everything else is set, and stays darker than the people the scene is about.
+        for extra in Staging.of(work.script.id).extras {
+            guard let azimuth = extra.lamp, let actor = work.state.actor(extra.id), let pose = poses[extra.id], let person = troupe.rigs[actor.cast]?.landmarks(pose) else { continue }
+            work.state.lights.append(Gaffer.lamp("auto.\(extra.id)", "Small lamp", "pocket", on: person, azimuth: azimuth, elevation: 24, distance: 2.6, stops: -0.7, camera: work.state.camera, beam: 34))
+        }
+        // Nobody saw the colour of the light in a black and white film. Whoever wants to see one of them in colour wants to see skin.
+        if work.script.source != nil {
+            let reading = StageReading(state: work.state, people: people, meters: meter(Setup(state: work.state), poses, people))
+            let shifts = people.keys.sorted().compactMap { Metric.warmth($0).value(reading) }
+            if let warmest = shifts.max() {
+                // Between the two of them, and nobody turns orange because the other one stands at a window.
+                let mean = shifts.reduce(0, +) / Double(shifts.count), wanted = min(work.script.mood == .warm ? 16.0 : 6, 24 - (warmest - mean))
+                work.state.camera.whiteBalance = AutoCrew.balance(work.state.camera.whiteBalance, warmth: mean, target: wanted)
+            }
+        }
         // The camera of the film comes last: it sees the same light with other numbers.
         work.loadCamera()
         work.isLitByPlayer = false

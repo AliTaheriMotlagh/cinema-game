@@ -50,6 +50,7 @@ struct CutGameScreen: View {
         .overlay(alignment: .topLeading) { BackButton(symbol: "xmark").inCorner() }
         .animation(.easeOut(duration: 0.25), value: moment)
         .task { await prepare() }
+        .onChange(of: film?.printID) { if let film { player?.project(film) } }
         .onChange(of: scenePhase) { if scenePhase != .active { job?.cancel(); player?.pause() } else if moment == .rolling { roll() } }
         .onDisappear { job?.cancel(); player?.stop(); game.sound.silence() }
         .task { if let guide = game.guide { await demonstrate(guide) } }
@@ -81,6 +82,7 @@ struct CutGameScreen: View {
                 if answers.isEmpty { Text(say("Watch the scene. At some cuts it stops, and you say what the film shows next.")).font(.label(14.5)).foregroundStyle(Theme.dim).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true) }
             }
             .padding(.top, px(12)).accessibilityElement(children: .combine)
+            if !room.isShallow || !answers.isEmpty { PrintPanel(film: Binding(get: { self.film ?? film }, set: { self.film = $0 })).padding(.top, px(6)) }
         case .preparing, .over: EmptyView()
         }
     }
@@ -195,7 +197,7 @@ struct CutGameScreen: View {
             for id in question.options {
                 await game.whenPresent()
                 guard !Task.isCancelled, let shot = work.shot(id) else { return }
-                stills[id] = game.still(work, shot: shot, at: min(question.time + work.range.lowerBound + 0.4, work.range.upperBound), grade: film.grade, width: 360)
+                stills[id] = game.still(work, shot: shot, at: min(question.time + work.range.lowerBound + 0.4, work.range.upperBound), grade: film.shown, width: 360)
             }
         }
     }

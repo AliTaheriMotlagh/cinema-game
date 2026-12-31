@@ -54,7 +54,7 @@ public struct ScriptScene: Codable, Hashable, Identifiable, Sendable {
 
     public func actors(cast: [String: String], manifest: SetManifest, wardrobe: [String: RGB] = [:]) -> [ActorState] {
         let staging = Staging.of(id), extras = staging.extras.compactMap { one in
-            manifest.mark(one.mark).map { ActorState(id: one.id, cast: one.cast, position: $0.position, facing: $0.facing, posture: $0.posture) }
+            manifest.mark(one.mark).map { ActorState(id: one.id, cast: one.cast, position: $0.position, facing: $0.facing, posture: $0.posture, wardrobe: one.clothes) }
         }
         return marks.keys.sorted().compactMap { part in
             guard let mark = mark(part, in: manifest), let member = cast[character(part)] else { return nil }
@@ -71,8 +71,8 @@ public struct ScriptScene: Codable, Hashable, Identifiable, Sendable {
     /// The scene as it stands on the page.
     public func cues(manifest: SetManifest) -> [SceneCue] { cues(manifest: manifest, reading: Reading()) }
 
-    /// Pieces of the set that are not in this script: a theatre has no green screen.
-    public var struck: Set<String> { isTheatre ? ["green screen"] : [] }
+    /// Pieces of the set that are not in this script: a theatre has no green screen, and a house of 1933 no television.
+    public var struck: Set<String> { isTheatre ? ["green screen"] : Self.anachronisms[id] ?? [] }
     public var practicals: [String: PracticalSetting] {
         // By day nobody burns a lamp that nobody needs, and at first light the candles are out.
         let out: [String] = switch id {

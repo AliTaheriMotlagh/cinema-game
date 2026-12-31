@@ -43,8 +43,14 @@ import Wording
 
     @Test("Watching with an editor's eyes: every film asks, and the crew's own cut has the answers", arguments: Story.films.map(\.id))
     func cuts(story id: String) throws {
-        let film = try StageBench(quality: .fine).film(Story.named(id), rule: nil)
+        let bench = try StageBench(quality: .fine), film = try bench.film(Story.named(id), rule: nil)
         for work in film.scenes {
+            // Whoever hangs up the print in colour sees people: nobody is orange, and only the moon may turn somebody blue.
+            let play = try #require(work.performance), call = try bench.call(work), poses = call.poses(work.state, play, at: call.lightingMoment(play)), people = call.people(work.state, poses)
+            let reading = StageReading(state: work.state, people: people, meters: bench.meter(Setup(state: work.state), poses, people))
+            for part in people.keys { #expect(((work.script.mood == .night ? -40 : -25) ... 34).contains(Metric.warmth(part).value(reading) ?? 0), "\(id) \(part): \(Metric.warmth(part).value(reading) ?? 0)") }
+            // Nobody stands in the dark because a wall stands before the lamp.
+            for part in people.keys where work.script.mood != .day { #expect((Metric.faceStops(part).value(reading) ?? -9) > -4.2, "\(id) \(part): \(Metric.faceStops(part).value(reading) ?? -9)") }
             let questions = CutGame.questions(work)
             #expect(questions.count >= 2, "\(id) asks \(questions.count) questions")
             for question in questions {
@@ -58,6 +64,38 @@ import Wording
             #expect(zip(questions, questions.dropFirst()).allSatisfy { $1.time - $0.time > 0.8 })
             #expect(CutGame.score(questions.map(\.answer), questions) == 100 && CutGame.score(questions.map(\.now), questions) == 0)
         }
+    }
+
+    @Test("Every real film hangs on the projector as it was, and in other colours, and each print says why", arguments: Story.films.map(\.id))
+    func prints(story id: String) throws {
+        let story = Story.named(id), prints = story.prints, looks = Set(prints.map(\.id)), isSilent = story.source?.isSilent == true
+        #expect(prints.count >= 3 && looks.count == prints.count && looks.isSubset(of: FilmLook.all.map(\.id)))
+        // One is the film, and it comes first. The others are ours.
+        #expect(prints.filter(\.isOriginal).map(\.id) == [story.look] && prints.first?.isOriginal == true)
+        #expect(looks.contains("meadow"), "in colour")
+        // Nobody dyed a film that talked, and nobody had three strips before 1935.
+        #expect(looks.contains("amber") == isSilent && looks.contains("twostrip") == isSilent && looks.contains("threestrip") != isSilent)
+        for print in prints { #expect(print.why.count > 60 && print.why.said(in: .persian) != print.why && print.name.said(in: .persian) != print.name, "\(print.id)") }
+    }
+
+    @Test("Another print changes the projector, and not the film")
+    func projector() throws {
+        let content = try StageBench(quality: .light).content
+        var film = FilmProject(story: .named("rooftop")) { try? content.manifest($0) }
+        #expect(film.print?.id == "cloak" && film.shown == film.grade)
+        // Whatever somebody did to the colours of the film stays, below another print as well.
+        film.grade.contrast = 1.2
+        let grade = film.grade, colour = try #require(film.script.prints.last)
+        film.project(colour)
+        #expect(film.print == colour && film.grade == grade && film.shown.look == "meadow" && film.shown.contrast == 1.2)
+        film = try JSONDecoder().decode(FilmProject.self, from: JSONEncoder().encode(film))
+        #expect(film.print == colour)
+        film.project(film.script.prints[0])
+        #expect(film.printID == nil && film.shown == grade)
+        // A film of somebody's own has the colours that somebody gave it.
+        var own = FilmProject(story: .named("reel")) { try? content.manifest($0) }
+        own.printID = "meadow"
+        #expect(own.print == nil && own.shown == own.grade)
     }
 
     @Test("Whatever somebody is given to do, men and women can do it")

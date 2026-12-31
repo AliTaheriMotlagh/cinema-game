@@ -201,6 +201,8 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
     public var hasSubtitles: Bool?
     /// Characters that the player has played in person, on the set to walk about on.
     public var acted: Set<String>?
+    /// Another print of a real film than the one that was made. See Prints.swift.
+    public var printID: String?
 
     public enum Campaign: String, Codable, CaseIterable, Sendable {
         case festival, internet, cinemas
@@ -409,6 +411,13 @@ public extension AutoCrew {
         guard manifest.id.isMeasuredSet, !manifest.isExterior else { return nil }
         let glass = manifest.practicals.filter(\.isWindow).map { $0.width * $0.height }.reduce(0, +), floor = Double((manifest.high.x - manifest.low.x) * (manifest.high.z - manifest.low.z))
         return glass > 0.05 && floor > 0 ? glass / floor : nil
+    }
+
+    /// The white of a camera after a look at the light on the faces, so that skin looks like skin. `warmth` is what the meter
+    /// says now, in mired, and `target` what it should say: a little warm is kind.
+    static func balance(_ kelvin: Double, warmth: Double, target: Double) -> Double {
+        guard abs(warmth - target) > 6 else { return kelvin }
+        return min(10_000, max(2500, 1e6 / max(1e6 / kelvin + warmth - target, 100)))
     }
 
     /// Corrects the exposure after a meter reading: glass first, then iris, then sensitivity.

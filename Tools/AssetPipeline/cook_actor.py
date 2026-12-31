@@ -158,15 +158,28 @@ def main():
     head_color = image(f"{textures['head']}_color.tga")
     body_color = image(f"{textures['body']}_color.tga")
     head_index = next(i for i, n in enumerate(names) if n.endswith("head"))
-    if source in costumes.ALL:
+    body_index = next(i for i, n in enumerate(names) if n.endswith("body"))
+    if actor in costumes.ALL:
         # Only the corners of the head look at its picture.
         of_head = np.zeros(len(vertex), bool)
         of_head[triangles[material == head_index].reshape(-1)] = True
-        costumes.ALL[source](head_color, body_color, uv[of_head], vertex[of_head], world)
+        costumes.ALL[actor](head_color, body_color, uv[of_head], vertex[of_head], world)
+    for piece in costumes.SEWN[actor](world) if actor in costumes.SEWN else []:
+        points, normals, uvs, faces = (np.asarray(piece[k], t) for k, t in (("points", np.float32), ("normals", np.float32), ("uvs", np.float32), ("faces", np.int32)))
+        along, turned = kit.tangents(points, normals, uvs, faces)
+        triangles, material = np.concatenate([triangles, faces + len(vertex)]), np.concatenate([material, np.full(len(faces), body_index, material.dtype)])
+        vertex = np.concatenate([vertex, np.arange(len(points), dtype=vertex.dtype) + len(world)])
+        world, normal, tangent = np.concatenate([world, points]), np.concatenate([normal, normals]), np.concatenate([tangent, along])
+        sign, uv = np.concatenate([sign, turned]), np.concatenate([uv, uvs])
+        slots, shares = np.zeros((len(points), 4), np.uint32), np.zeros((len(points), 4))
+        for i, bound in enumerate(piece["weights"]):
+            for slot, (name, share) in enumerate(sorted(bound.items(), key=lambda b: -b[1])):
+                slots[i, slot], shares[i, slot] = index[name], share
+        joints, weights = np.concatenate([joints, slots]), np.concatenate([weights, shares])
+    strongest = joints[:, 0]
     eyes = [index[n] for n in ("Bip01 LEye", "Bip01 REye")]
     corner_vertex = vertex[triangles]
     is_eye = np.isin(strongest[corner_vertex], eyes).all(axis=1)
-    body_index = next(i for i, n in enumerate(names) if n.endswith("body"))
     centre_uv = uv[triangles].mean(axis=1)
 
     skin_bones = [i for n, i in index.items() if any(key in n for key in SKIN_BONES)]
@@ -196,6 +209,8 @@ def main():
         keys[name].data.foreach_get("co", moved)
         deltas.append(kit.to_game((moved - basis).reshape(-1, 3) @ to_world[:3, :3].T))
     deltas = np.stack(deltas)
+    # No face moves what was sewn on.
+    deltas = np.concatenate([deltas, np.zeros((len(deltas), len(world) - deltas.shape[1], 3), deltas.dtype)], axis=1)
 
     smooth = np.isin(part, [1, 2, 4])
     world, normal, tangent, sign, uv, triangles, vertex, joints, weights, deltas = refine(
@@ -265,12 +280,17 @@ def main():
         save_png(color, png)
         jobs.append(((png, out / "textures" / f"{actor}_{name}_base.ktx", "color"), {"size": size}))
         gloss = halve(image(f"{stem}_specular.tga"))[:, :, :3].mean(axis=2)
+        felt = costumes.FELT.get(actor, []) if name == "head" else []
+        for x0, y0, x1, y1 in felt:
+            gloss *= 1 - costumes.box(gloss[..., None], x0 / 900, y0 / 900, x1 / 900, y1 / 900)
         rough = np.clip(0.80 - 0.95 * gloss, 0.40, 0.84) if name == "head" else np.clip(0.93 - 1.5 * gloss, 0.22, 0.95)
         surface = np.stack([np.ones_like(rough), rough, np.zeros_like(rough), np.ones_like(rough)], axis=2)
         png = temporary / f"{actor}_{name}_surface.png"
         save_png(surface, png)
         jobs.append(((png, out / "textures" / f"{actor}_{name}_surface.ktx", "data"), {"quality": "ASTC8x8", "size": size // 2}))
         relief = image(glob.glob(f"{stem}_normal.tga")[0])
+        for x0, y0, x1, y1 in felt:
+            costumes.lay(relief, costumes.box(relief, x0 / 900, y0 / 900, x1 / 900, y1 / 900), (0.5, 0.5, 1))
         if name == "body":
             relief = halve(relief)
         png = temporary / f"{actor}_{name}_normal.png"

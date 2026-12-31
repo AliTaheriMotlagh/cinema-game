@@ -280,9 +280,12 @@ public enum AutoCrew {
         public var name: String { rawValue.capitalized }
     }
 
+    /// What the key gives a face, measured from middle grey.
+    static func keyStops(_ mood: Mood, isSimple: Bool = false) -> Double { isSimple ? -0.9 : mood == .tense ? -0.4 : 0.1 }
+
     /// Key, fill and back light for two people, chosen by mood and set to the camera's stop. A film that will be shot outside
-    /// this game is `isFrugal`: every lamp has to be rented and carried.
-    public static func light(_ state: inout StageState, people: People, manifest: SetManifest, mood: Mood, isDaylit: Bool = false, isFrugal: Bool = false) {
+    /// this game is `isFrugal`: every lamp has to be rented and carried. Whoever is `turned` gets the key from the other side, because on this one a wall stands in its way.
+    public static func light(_ state: inout StageState, people: People, manifest: SetManifest, mood: Mood, isDaylit: Bool = false, isFrugal: Bool = false, turned: Set<String> = []) {
         guard let a = people["a"] ?? people.values.first else { return }
         let camera = state.camera
         let ratio: Double = switch mood {
@@ -308,10 +311,10 @@ public enum AutoCrew {
         for (id, person) in people.sorted(by: { $0.key < $1.key }).prefix(2) {
             // Light each face from the far side, so the camera sees the shadow side.
             let cross = simd_cross(person.facing, front).y
-            let side: Double = cross > 0 ? -1 : 1
+            let side: Double = (cross > 0) == turned.contains(id) ? 1 : -1
             var key = smallest(["panel", "softbox"], or: "panel") {
                 Gaffer.lamp(
-                    "auto.key.\(id)", "Key \(id.uppercased())", $0, on: person, azimuth: 42 * side, elevation: 32, distance: 1.9, stops: isSimple ? -0.9 : mood == .tense ? -0.4 : 0.1,
+                    "auto.key.\(id)", "Key \(id.uppercased())", $0, on: person, azimuth: 42 * side, elevation: 32, distance: 1.9, stops: keyStops(mood, isSimple: isSimple),
                     camera: camera, kelvin: kelvin, hasGrid: true
                 )
             }

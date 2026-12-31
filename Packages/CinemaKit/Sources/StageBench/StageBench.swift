@@ -241,7 +241,7 @@ public final class StageBench {
     /// One frame of a film as the audience sees it, or nil when there is no picture.
     public func frame(_ film: FilmProject, at time: Double, width: Int = 480) throws -> CGImage? {
         guard case let .scene(index, t, _, _) = film.moment(at: time) else { return nil }
-        return try frame(film.scenes[index], at: t, grade: film.grade, width: width)
+        return try frame(film.scenes[index], at: t, grade: film.shown, width: width)
     }
 
     /// One picture of a scene that has been cut, at a time of its performance.

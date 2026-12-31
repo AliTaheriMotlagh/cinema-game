@@ -20,6 +20,12 @@ public struct FilmLook: Codable, Hashable, Identifiable, Sendable {
     public let grainSize: Double
     /// 0 clips like a sensor, 1 rolls off like film.
     public let shoulder: Double
+    /// What white has become after the whole print has lain in a dye.
+    public private(set) var dye = RGB.one
+    /// 1 where only two strips of film saw the scene, one of them red and one of them green.
+    public private(set) var twoStrip = 0.0
+    /// The one colour that somebody has put on a dyed print by hand. It lands on whatever is deep red.
+    public private(set) var paint = RGB.zero
 
     public static let all: [FilmLook] = [
         FilmLook(id: "neutral", name: "Neutral", note: "The scene as the camera saw it.",
@@ -43,6 +49,24 @@ public struct FilmLook: Codable, Hashable, Identifiable, Sendable {
         FilmLook(id: "nitrate", name: "Nitrate", note: "Black and white with deep blacks and glowing highlights.",
                  shadow: .zero, highlight: .zero, blackLevel: 0.004, saturation: 0, contrast: 1.32, separation: 0,
                  halation: 0.05, grain: 0.85, grainSize: 1.7, shoulder: 0.9),
+        FilmLook(id: "amber", name: "Amber bath", note: "Black and white in a bath of yellow dye, for rooms where a lamp burns.",
+                 shadow: .zero, highlight: .zero, blackLevel: 0.004, saturation: 0, contrast: 1.26, separation: 0,
+                 halation: 0.05, grain: 0.85, grainSize: 1.7, shoulder: 0.9, dye: RGB(1, 0.8, 0.48)),
+        FilmLook(id: "moon", name: "Blue bath", note: "Black and white in a bath of blue dye. Everybody knew that it was night.",
+                 shadow: .zero, highlight: .zero, blackLevel: 0.004, saturation: 0, contrast: 1.26, separation: 0,
+                 halation: 0.05, grain: 0.85, grainSize: 1.7, shoulder: 0.9, dye: RGB(0.36, 0.62, 1)),
+        FilmLook(id: "cloak", name: "Blue bath, one red", note: "A blue print, and one red cloth on it that somebody has coloured on every single picture.",
+                 shadow: .zero, highlight: .zero, blackLevel: 0.004, saturation: 0, contrast: 1.26, separation: 0,
+                 halation: 0.05, grain: 0.85, grainSize: 1.7, shoulder: 0.9, dye: RGB(0.36, 0.62, 1), paint: RGB(1, 0.17, 0.09)),
+        FilmLook(id: "sepia", name: "Brown bath", note: "Black and white in brown. It looks like an old photograph, and that is why it fits a story from long ago.",
+                 shadow: .zero, highlight: .zero, blackLevel: 0.004, saturation: 0, contrast: 1.28, separation: 0,
+                 halation: 0.05, grain: 0.85, grainSize: 1.7, shoulder: 0.9, dye: RGB(1, 0.86, 0.7)),
+        FilmLook(id: "twostrip", name: "Two strips", note: "The colour of the twenties: one strip for red and one for green. A true blue is missing.",
+                 shadow: .zero, highlight: RGB(0.008, 0.002, -0.004), blackLevel: 0.006, saturation: 1.2, contrast: 1.2, separation: 0,
+                 halation: 0.04, grain: 0.7, grainSize: 1.7, shoulder: 0.9, twoStrip: 1),
+        FilmLook(id: "threestrip", name: "Three strips", note: "The colour of the late thirties: red, green and blue on a strip each. Nothing in it is shy.",
+                 shadow: RGB(0, -0.002, 0.004), highlight: RGB(0.010, 0.004, -0.008), blackLevel: 0.004, saturation: 1.52, contrast: 1.22, separation: 0.1,
+                 halation: 0.04, grain: 0.45, grainSize: 1.5, shoulder: 0.9),
     ]
 
     public static func named(_ id: String) -> FilmLook { all.first { $0.id == id } ?? all[0] }

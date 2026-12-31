@@ -271,7 +271,7 @@ private final class Lab {
             var state = work.state
             state.camera = shot.take.camera(at: t)
             var frame = StageFrame(state: state, poses: calls[index].poses(work.state, play, at: t), time: t)
-            frame.grade = film.grade
+            frame.grade = film.shown
             frame.hidesGear = true
             frame.isCut = isFirst && i == 0
             return frame
