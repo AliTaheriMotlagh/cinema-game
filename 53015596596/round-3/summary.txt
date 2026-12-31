@@ -1,2 +1,6 @@
 f3c6826 On a tablet that lies: whole words on the desk, the thumb beside the needles, and the arrow above the desk [skip ci]
 try-InsideStandingInPersian-on-pad on iPad Pro 11-inch (M5), iOS-26-5
+AppUITests/InsideUITests.swift:22: error: -[RollCreditsUITests.InsideUITests testInsideStandingInPersian] : XCTAssertTrue failed - standing fa, 02 how to walk: coach.walk (81.0, 551.0, 221.5, 252.0) lies on chevron.up (184.0, 551.0, 16.0, 9.5)
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+FAIL try-InsideStandingInPersian-on-pad (1298 s)
