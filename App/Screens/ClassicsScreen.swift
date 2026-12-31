@@ -19,6 +19,9 @@ struct ClassicsScreen: View {
 
     @FocusState private var isTyping: Bool
 
+    /// How many of them can be played here, because nobody has to be asked.
+    private static let free = Set(Story.films.compactMap(\.source?.film.id)).count
+
     private var found: [Classic] {
         Classic.all.filter { film in
             let isOnShelf = switch game.look.shelf {
@@ -49,7 +52,7 @@ struct ClassicsScreen: View {
                     } else if films.isEmpty {
                         Text(say("No film like that is on this shelf.")).font(.label(16)).foregroundStyle(Theme.dim).padding(.vertical, px(30)).frame(maxWidth: .infinity).accessibilityIdentifier("noFilm")
                     } else { grid(films) }
-                    Text(say("These films belong to the people who made them, and none of them had anything to do with this game. It shows none of their pictures and uses none of their lines or music. The best thing to do with this list is to watch them.")).font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true).frame(maxWidth: px(680), alignment: .leading).padding(.top, px(10)).readByRemote()
+                    Text(say("\(Self.free) of these films belong to nobody any more. Their scenes are in this game, word for word. The others belong to the people who made them, and the game shows none of their pictures and uses none of their lines or music. The best thing to do with this list is to watch them all.")).font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true).frame(maxWidth: px(680), alignment: .leading).padding(.top, px(10)).readByRemote()
                 }
                 .padding(.horizontal, px(20)).padding(.top, px(20)).padding(.bottom, px(40)).frame(maxWidth: px(1240)).frame(maxWidth: .infinity)
             } }
@@ -287,12 +290,14 @@ private struct PlaceCard: View {
             return [Door(id: "lesson.\(id)", title: lesson.title, symbol: "graduationcap.fill") { game.path.append(.lesson(id)) }]
         case let .scene(id):
             guard let story = Story.all.first(where: { $0.scenes.contains { $0.id == id } }) else { return [] }
-            return (story.source == nil ? [] : [Door(id: "cuts.\(id)", title: "Where does the film cut?", symbol: "scissors") { game.path.append(.cuts(story.id)) }]) + [
+            let inside = Door(id: "inside.\(id)", title: FloorTask.inside.title, symbol: FloorTask.inside.symbol) { game.path.append(.inside(id)) }, cuts = Door(id: "cuts.\(id)", title: "Where does the film cut?", symbol: "scissors") { game.path.append(.cuts(story.id)) }
+            return (story.source == nil ? [] : CallSheet.hasBothHands ? [inside, cuts] : [cuts]) + [
                 Door(id: "film.\(story.id)", title: say("Film it: \(story.title)"), symbol: "film") { game.path = [.films, .film(game.begin(story).id)] },
                 Door(id: "set.\(id)", title: "Walk on this set", symbol: "figure.walk") { game.path = [.sets, .floor(id)] },
             ]
         case let .day(role): return [Door(id: "day.\(role)", title: Shift.named(role)?.title ?? "", symbol: "sun.horizon.fill") { game.path.append(.shift(role)) }]
         case .call, .rule: return [Door(id: "films", title: "Make a film", symbol: "film") { game.path = [.films] }]
+        case .floor(FloorTask.inside.id): return [Door(id: "sets", title: FloorTask.inside.title, symbol: "figure.walk") { game.path = [.sets, .inside(game.progress.nextInside().id)] }]
         case let .floor(id): return [Door(id: "sets", title: FloorTask.named(id)?.title ?? "Go on set", symbol: "figure.walk") { game.path = [.sets] }]
         case .dubbing: return [Door(id: "voices", title: "The dubbing room", symbol: "mic.fill") { game.path = [.voices] }]
         }

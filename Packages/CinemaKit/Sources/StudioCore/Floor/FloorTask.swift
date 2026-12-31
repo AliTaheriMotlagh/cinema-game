@@ -19,7 +19,7 @@ public struct FloorTask: Identifiable, Hashable, Sendable {
     /// What whoever does it is called on the call sheet.
     public var job: String { CrewMember.all.first { $0.role == role }?.job ?? Role.named(role).title }
     /// It needs a hand for the feet and one for the eyes at the same time, which the remote of a television has not got.
-    public var needsBothHands: Bool { ["set.boom", "set.frame", "set.lamp", "set.direct"].contains(id) }
+    public var needsBothHands: Bool { ["set.boom", "set.frame", "set.lamp", "set.direct", "set.inside"].contains(id) }
 
     /// What can be played.
     public static let ready: [FloorTask] = all.filter { SetDay.isReady($0.id) }
@@ -57,6 +57,10 @@ public struct FloorTask: Identifiable, Hashable, Sendable {
             "Tell people what they want. Nobody can play a feeling.", "First a wide one, so that everybody knows where they are. Then a face for each of them.", "Stay on one side of the line between the two.",
             "In a take look at one thing only: do you believe them?", "After the last word count to three before you say \"Cut!\".",
         ],
+        "set.inside": [
+            "First ask what somebody should feel. Only then touch something.", "Change one thing at a time. Otherwise you never know what did it.", "Look at the film and at yours, one after the other. The difference is the lesson.",
+            "There is more than one door to every feeling: a lamp, a lens, a height, a cut. Try the second one as well.",
+        ],
     ]
 
     public static let all: [FloorTask] = [
@@ -70,9 +74,16 @@ public struct FloorTask: Identifiable, Hashable, Sendable {
         FloorTask(id: "set.call", title: "Get the set ready", giver: "nora", role: "ad", ask: "Shall I call the roll?", note: "Find what is wrong before the camera does, then call it.", symbol: "megaphone.fill"),
         FloorTask(id: "set.looks", title: "Last looks", giver: "helen", role: "makeup", ask: "Is there time for last looks?", note: "Thirty seconds, one powder puff, and skin that shines.", symbol: "sparkles"),
         FloorTask(id: "set.direct", title: "Direct the scene", giver: "frank", role: "director", ask: "May I direct one?", note: "Place the camera, give one note, and know when you have it.", symbol: "person.fill.viewfinder"),
+        FloorTask(id: "set.inside", title: "Walk into the scene", giver: "frank", role: "director", ask: "May I walk into the scene?", note: "They play round you. Change light, camera and colour, and see why.", symbol: "slider.horizontal.3"),
     ]
 
     public static func named(_ id: String) -> FloorTask? { all.first { $0.id == id } }
+
+    /// To walk about in a scene while it is played, and to change it.
+    public static let inside = named("set.inside")!
+
+    /// What there is to do on a set, in the order in which it is offered. Into a scene of a real film everybody wants to walk first.
+    public static func offered(in story: Story) -> [FloorTask] { story.source == nil ? ready : [inside] + ready.filter { $0 != inside } }
     public static func tasks(of person: String) -> [FloorTask] { all.filter { $0.giver == person } }
 }
 
@@ -159,7 +170,7 @@ public extension Progress {
     /// The next job on the set. First each of them once, every time on another set, and then whatever is still open anywhere.
     var nextOnSet: (scene: ScriptScene, task: FloorTask) {
         let scenes = ScriptScene.onSet, tasks = FloorTask.ready
-        if let i = tasks.firstIndex(where: { !isPassed($0.id) }) { return (scenes[i % scenes.count], tasks[i]) }
+        if let i = tasks.firstIndex(where: { !isPassed($0.id) }) { return (tasks[i] == .inside ? nextInside() : scenes[i % scenes.count], tasks[i]) }
         for turn in 0 ..< scenes.count {
             for (i, task) in tasks.enumerated() {
                 let scene = scenes[(i + turn) % scenes.count]
@@ -167,5 +178,13 @@ public extension Progress {
             }
         }
         return (scenes[0], tasks[0])
+    }
+
+    /// The next scene of a real film to walk into, from the one where the player is just now. First those where nobody has been yet, and then the one with
+    /// the fewest points.
+    func nextInside(after id: String? = nil) -> ScriptScene {
+        let all = Story.films.flatMap(\.scenes), start = all.firstIndex { $0.id == id }.map { $0 + 1 } ?? 0, round = all.indices.map { all[($0 + start) % all.count] }.filter { $0.id != id }
+        func points(_ scene: ScriptScene) -> Int { best("\(FloorTask.inside.id).\(scene.id)") }
+        return round.first { points($0) < Scoring.pass } ?? round.min { points($0) < points($1) } ?? all[0]
     }
 }

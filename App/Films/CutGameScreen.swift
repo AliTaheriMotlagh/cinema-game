@@ -140,6 +140,7 @@ struct CutGameScreen: View {
                     if let homage = story.homage, !homage.watch.isEmpty { WatchLine(text: homage.watch) }
                     Flow(spacing: px(10)) {
                         ActionButton(title: "Film it yourself", symbol: "film") { game.path = [.films, .film(game.begin(story).id)] }.accessibilityIdentifier("filmIt")
+                        if CallSheet.hasBothHands, let scene = story.scenes.first { QuietButton(title: FloorTask.inside.title, symbol: FloorTask.inside.symbol) { game.path = [.sets, .inside(scene.id)] }.accessibilityIdentifier("inside") }
                         QuietButton(title: "Watch it again", symbol: "arrow.counterclockwise") { again() }.accessibilityIdentifier("again")
                     }
                     .remoteRegion()

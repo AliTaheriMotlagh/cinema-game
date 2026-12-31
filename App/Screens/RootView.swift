@@ -35,7 +35,7 @@ struct RootView: View {
 
     private var isOnSet: Bool {
         switch game.path.last {
-        case .lesson, .shift, .job, .dub, .premiere, .voice, .menu, .floor, .cameras, .cuts: true
+        case .lesson, .shift, .job, .dub, .premiere, .voice, .menu, .floor, .inside, .cameras, .cuts: true
         default: false
         }
     }
@@ -66,6 +66,7 @@ struct RootView: View {
         case let .menu(id): MenuScreen(menu: .named(id))
         case .sets: SetsScreen()
         case let .floor(scene): FloorScreen(scene: .named(scene), game: game)
+        case let .inside(scene): FloorScreen(scene: .named(scene), game: game, job: .inside)
         case .voices: VoicesScreen()
         case let .voice(quiz): VoiceScreen(quiz: quiz)
         case .classics: ClassicsScreen()

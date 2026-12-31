@@ -193,7 +193,7 @@ final class FilmPlayer {
 extension Game {
     /// A scene with its first cast: acted, voiced and lit, for lessons that need something to happen.
     func rehearsal(of scene: String, reading: Reading? = nil) async throws -> (film: FilmProject, index: Int) {
-        let story = Story.all.first { $0.scenes.contains { $0.id == scene } } ?? Story.all[0]
+        let story = Story.of(scene)
         var film = FilmProject(story: story) { try? self.content.manifest($0) }
         guard let index = film.scenes.firstIndex(where: { $0.scene == scene }) else { throw CocoaError(.fileNoSuchFile) }
         film.scenes[index].reading = reading

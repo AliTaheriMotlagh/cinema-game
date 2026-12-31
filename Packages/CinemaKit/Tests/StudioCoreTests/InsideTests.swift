@@ -1,0 +1,446 @@
+import FilmScience
+import Foundation
+import simd
+import StageBench
+import StageModel
+import StudioCore
+import Testing
+import Wording
+
+/// A scene that somebody walks into and changes. Whatever the desk offers is there to be seen, does what the words under it say,
+/// and answers the questions of the director in more than one way.
+@Suite("Inside a scene", .serialized) struct InsideTests {
+    /// A bench of its own, because the days of the other suites go on at the same time. Within this one the tests come one after another.
+    private nonisolated(unsafe) static var bench: StageBench?
+    private nonisolated(unsafe) static var scenes: [String: InsideScene] = [:]
+    static let all = ScriptScene.onSet.map(\.id)
+    static let films = Story.films.flatMap(\.scenes).map(\.id)
+
+    static func openBench() throws -> StageBench {
+        if let bench { return bench }
+        let new = try StageBench(quality: .light)
+        bench = new
+        return new
+    }
+
+    static func open(_ id: String) throws -> InsideScene {
+        if let ready = scenes[id] { return ready }
+        let new = try openBench().inside(id)
+        scenes[id] = new
+        return new
+    }
+
+    static func troupe(_ inside: InsideScene) throws -> Troupe { try openBench().troupe(Array(Set(inside.film.actors.map(\.cast)))) }
+
+    /// Everybody with a part at a few moments of the play, away from its very beginning and its very end.
+    static func moments(_ inside: InsideScene, _ count: Int = 6) throws -> [(time: Double, people: People)] {
+        let play = try #require(inside.work.performance), range = inside.work.range, call = try openBench().call(inside.work)
+        return (0 ..< count).map { i in
+            let time = range.lowerBound + (Double(i) + 0.5) / Double(count) * (range.upperBound - range.lowerBound)
+            return (time, call.people(inside.work.state, play, at: time).filter { inside.parts.contains($0.key) })
+        }
+    }
+
+    /// The film, about one of them, with one thing changed.
+    static func version(_ station: Variation.Station, _ way: String, about: String? = nil) -> Version {
+        var out = Version(about: about)
+        out[station] = way
+        return out
+    }
+
+    // MARK: The desk
+
+    @Test("At every station there is more than one way, the first is the film, and each of them says why", arguments: all)
+    func stations(_ id: String) throws {
+        let inside = try Self.open(id)
+        for station in Variation.Station.allCases {
+            let ways = inside.variations(station)
+            // In a room without a window it is always the same time of day, and only the air is left to change. A practice scene has one print.
+            if station != .print || inside.story.source != nil { #expect(ways.count >= (station == .hour ? 2 : 3), "\(id) offers \(ways.count) ways for \(station)") }
+            #expect(ways.first?.isFilm == true && ways.dropFirst().allSatisfy { !$0.isFilm } && Set(ways.map(\.id)).count == ways.count)
+            for way in ways {
+                #expect(inside.variation(station, way.way) == way && way.station == station)
+                #expect(way.why.count > 40 && way.why.said(in: .persian) != way.why && way.name.said(in: .persian) != way.name, "\(way.id) in Persian")
+            }
+        }
+    }
+
+    @Test("Whoever chooses a camera of their own sees the face that the picture is about", arguments: all)
+    func pictures(_ id: String) throws {
+        let inside = try Self.open(id)
+        for moment in try Self.moments(inside) {
+            for part in inside.parts {
+                for station in [Variation.Station.camera, .lens] {
+                    for way in inside.variations(station).dropFirst() {
+                        let version = Self.version(station, way.way, about: part), camera = inside.setup(version, at: moment.time, people: moment.people).camera
+                        #expect(inside.subject(version, at: moment.time) == part)
+                        let face = try #require(moment.people[part]), seen = try #require(face.framed(by: camera), "\(id) \(way.id): \(part) is behind the camera")
+                        #expect((0.03 ... 0.97).contains(seen.eyes.x) && (0.02 ... 0.95).contains(seen.eyes.y), "\(id) \(way.id) at \(moment.time): the eyes of \(part) are at \(seen.eyes)")
+                        #expect((14 ... 150).contains(camera.focalLength) && camera.position.y > 0.1, "\(way.id): \(camera.focalLength) mm at \(camera.position)")
+                    }
+                }
+            }
+        }
+    }
+
+    @Test("A lens changes the room and leaves the face as large as it was", arguments: films)
+    func lenses(_ id: String) throws {
+        let inside = try Self.open(id)
+        for moment in try Self.moments(inside, 3) {
+            for part in inside.parts {
+                func size(_ way: String) throws -> Double { try #require(moment.people[part]?.framed(by: inside.setup(Self.version(.lens, way, about: part), at: moment.time, people: moment.people).camera)).headHeight }
+                let film = try size(Version.film)
+                for way in ["wide", "long"] {
+                    let now = try size(way)
+                    #expect((0.6 ... 1.7).contains(now / film), "\(id) \(way) at \(moment.time): the head of \(part) goes from \(film) to \(now)")
+                }
+            }
+        }
+    }
+
+    @Test("Every lamp that somebody chooses stands on the set, and on the side that its name says", arguments: all)
+    func lamps(_ id: String) throws {
+        let inside = try Self.open(id), hall = inside.manifest.hall, low = hall?.roomLow ?? inside.manifest.low, high = hall?.roomHigh ?? inside.manifest.high
+        let floor = try Ground(Self.openBench().content.built(inside.work.state.set), cell: 0.04)
+        for moment in try Self.moments(inside, 3) {
+            for way in inside.variations(.light).dropFirst() {
+                let lamps = inside.setup(Self.version(.light, way.way), at: moment.time, people: moment.people).state.lights.filter { $0.id.hasPrefix(InsideScene.key) }
+                #expect(Set(lamps.map(\.id)) == Set(inside.parts.map { InsideScene.key + $0 }), "\(id) \(way.id): \(lamps.map(\.id))")
+                for lamp in lamps {
+                    let part = String(lamp.id.dropFirst(InsideScene.key.count)), face = try #require(moment.people[part]), to = lamp.position - face.eyes
+                    #expect(lamp.isOn && lamp.dimmer > 0 && lamp.position.y >= 0.15)
+                    #expect((low.x - 0.05 ... high.x + 0.05).contains(lamp.position.x) && lamp.position.z > low.z - 0.05 && lamp.position.y < high.y + 0.4, "\(id) \(way.id): the lamp for \(part) stands at \(lamp.position) in a room from \(low) to \(high)")
+                    let level = simd_length(SIMD2(to.x, to.z)), nose = SIMD2(face.facing.x, face.facing.z), before = simd_dot(SIMD2(to.x, to.z), simd_normalize(nose)) / max(level, 0.01)
+                    switch way.way {
+                    case "below": #expect(to.y < -0.15, "\(id): the lamp from below is \(to.y) over the eyes of \(part)")
+                    case "above": #expect(to.y > level * 0.7, "\(id): the lamp from above is \(to.y) up and \(level) away")
+                    // Before somebody who looks at a wall there is no room for a lamp.
+                    case "front" where floor.view(at: SIMD2(face.eyes.x, face.eyes.z) + simd_normalize(nose) * 0.45) > 0.3: #expect(before > 0.05, "\(id): the lamp from the front stands beside \(part), at \(before)")
+                    default: break
+                    }
+                }
+            }
+        }
+    }
+
+    @Test("What the desk says about a way is what the needles do", arguments: all)
+    func needles(_ id: String) throws {
+        let inside = try Self.open(id), troupe = try Self.troupe(inside)
+        for part in inside.parts {
+            func felt(_ station: Variation.Station, _ way: String) throws -> Impression { try #require(inside.feeling(Self.version(station, way, about: part), about: part, played: troupe), "\(id): \(part) is never seen with \(station).\(way)") }
+            let film = try felt(.light, Version.film), low = try felt(.camera, "low"), high = try felt(.camera, "high"), near = try felt(.camera, "near"), far = try felt(.camera, "far")
+            #expect(low[.strength] > 0.55 && low[.strength] > high[.strength] + 0.25, "\(id) \(part): from below \(low[.strength]), from above \(high[.strength])")
+            #expect(high[.strength] < 0.4, "\(id) \(part): from above \(high[.strength])")
+            #expect(near[.nearness] > 0.8 && far[.nearness] < 0.4, "\(id) \(part): near \(near[.nearness]), far \(far[.nearness])")
+            let tilted = try felt(.camera, "tilted"), fast = try felt(.cuts, "fast")
+            #expect(tilted[.unease] > film[.unease] + 0.2 && fast[.unease] > film[.unease] + 0.1, "\(id) \(part): the film \(film[.unease]), tilted \(tilted[.unease]), cut all the time \(fast[.unease])")
+            let front = try felt(.light, "front"), side = try felt(.light, "side"), below = try felt(.light, "below"), behind = try felt(.light, "behind")
+            #expect(front[.secret] < side[.secret] && side[.secret] < behind[.secret], "\(id) \(part): \(front[.secret]), \(side[.secret]), \(behind[.secret])")
+            #expect(below[.unease] > front[.unease] + 0.3)
+            for needle in Impression.Needle.allCases { for one in [film, low, high, near, far, front, side, below, behind] { #expect((0 ... 1).contains(one[needle])) } }
+        }
+    }
+
+    // MARK: The director
+
+    @Test("The director asks for something that the film does not do already, and there is always more than one way to it", arguments: all)
+    func wishes(_ id: String) throws {
+        let inside = try Self.open(id), troupe = try Self.troupe(inside), asked = inside.questions(played: troupe)
+        #expect(asked.count >= 3 && Set(asked.map(\.id)).count == asked.count, "\(id) asks for \(asked.map(\.id))")
+        // A film has its own wishes, out of its own story, and all of them are asked.
+        if inside.story.source != nil { #expect(asked == InsideWish.of(inside.work.script) && asked.count == 4) }
+        for wish in asked {
+            let ways = inside.ways(to: wish, played: troupe, pairs: true)
+            #expect(!ways.isMetByFilm && ways.isMetByRecipe, "\(id) \(wish.id): by the film \(ways.isMetByFilm), by whoever knows how \(ways.isMetByRecipe)")
+            #expect(ways.single.count + ways.double.count >= 2, "\(id) \(wish.id) has only \(ways.single.count) and \(ways.double.count) ways")
+            #expect(inside.parts.contains(wish.about) && wish.ask.said(in: .persian) != wish.ask, "\(wish.id) in Persian")
+            #expect(inside.solution(to: wish).changed.count <= 2)
+        }
+    }
+
+    // MARK: The film
+
+    @Test("Where the camera of the film stood there is something to learn, and the picture shows it", arguments: films)
+    func places(_ id: String) throws {
+        let inside = try Self.open(id), range = inside.work.range, places = inside.places
+        #expect(places.count >= 2 && Set(places.map(\.id)).count == places.count, "\(id) has \(places.count) places")
+        for place in places {
+            #expect(!place.visits.isEmpty && place.name.said(in: .persian) != place.name, "\(place.name)")
+            for visit in place.visits {
+                #expect(range.contains(visit.from) && visit.to > visit.from + 0.3 && visit.to <= range.upperBound + 0.01 && visit.why.said(in: .persian) != visit.why)
+                // From there one sees the piece of the film that the words are about.
+                let shot = try #require(inside.work.cut(at: (visit.from + visit.to) / 2).flatMap { inside.work.shot($0.shot) })
+                #expect(simd_distance(shot.take.camera(at: visit.from).position, place.eye) < 1.3, "\(id): \(place.name) is not where the film is at \(visit.from)")
+            }
+        }
+    }
+
+    @Test("Nobody has their head in a wall while they play", arguments: all)
+    func walls(_ id: String) throws {
+        let bench = try Self.openBench(), (call, work, play) = try bench.scene(id), floor = try Ground(bench.content.built(work.state.set), cell: 0.04)
+        for time in stride(from: 0.0, to: play.duration, by: 0.5) {
+            for (part, body) in call.people(work.state, call.poses(work.state, play, at: time)) {
+                let head = body.eyes - body.facing * 0.08, room = floor.view(at: SIMD2(head.x, head.z))
+                // The Director beats his against the wall, until somebody comes in.
+                let isBeating = id == "subject1" && part == "a" && time < 8
+                #expect(room > (isBeating ? 0.015 : 0.07), "\(id): \(part) has \(room) m for the head after \(time) s, at \(head)")
+            }
+        }
+    }
+
+    // MARK: Hands
+
+    /// Somebody who has just walked in. They stand still, and do nothing but touch the desk.
+    private struct Visitor {
+        var day: SetDay
+        var lines: [String] = []
+        var verdict: FloorVerdict?
+        /// Where their eye looks. The game may turn it, and so may they.
+        var yaw: Float = 0
+        var pitch: Float = 0
+        var game: InsideGame? { day.game as? InsideGame }
+
+        init(_ id: String) throws {
+            day = try InsideTests.openBench().day(id, cast: "theo")
+            day.begin(with: FloorTask.inside.id)
+            wait(0.5)
+        }
+
+        mutating func wait(_ seconds: Double) {
+            for _ in 0 ..< Int((seconds * 30).rounded()) {
+                for thing in day.step(1 / 30, lead: .init(), yaw: yaw, pitch: pitch) {
+                    if case let .look(to, up) = thing { (yaw, pitch) = (to, up) }
+                    if case let .speech(_, text, _, _) = thing { lines.append(text) }
+                    if case let .verdict(verdict, _) = thing { self.verdict = verdict }
+                }
+            }
+        }
+
+        mutating func pick(_ ids: String..., wait seconds: Double = 1.6) {
+            for id in ids { day.act(.pick(id)) }
+            wait(seconds)
+        }
+    }
+
+    @Test("Whoever touches the desk sees it at once, the film is one press away, and in the end all is as it was")
+    func desk() throws {
+        var me = try Visitor("subject1")
+        let eyes = try #require(me.day.world.people["b"]?.eyes), before = try (camera: me.day.world.camera, look: #require(me.day.world.look))
+        #expect(me.game?.board.isRunning == true && me.game?.board.open == nil && me.game?.board.changed.isEmpty == true && me.day.world.isFeedWanted)
+        // A station opens and closes with the same key.
+        me.pick("station.camera", wait: 0.1)
+        #expect(me.game?.board.open == .camera && me.game?.board.ways.count ?? 0 > 5 && me.game?.board.way?.isFilm == true)
+        me.pick("reel.pause", "about.b", "way.camera.low")
+        #expect(me.day.world.camera.position.y < eyes.y - 0.3 && me.game?.board.changed == [.camera] && me.game?.board.about == "b")
+        #expect((me.day.world.gauges.first { $0.id == "strength" }?.value ?? 0) > 0.55)
+        me.pick("compare")
+        #expect(me.game?.board.isComparing == true && me.game?.board.way?.isFilm == true && me.game?.version[.camera] == "low")
+        #expect(simd_distance(me.day.world.camera.position, before.camera.position) < 0.4, "The film is not back: \(me.day.world.camera.position) and \(before.camera.position)")
+        me.pick("compare")
+        #expect(me.game?.board.isComparing == false && me.day.world.camera.position.y < eyes.y - 0.3)
+        // Colours are those of the picture, and only when somebody wants it those of the whole set.
+        me.pick("way.print.meadow")
+        #expect(me.day.world.look?.grade.look == "meadow" && me.day.world.look?.isEverywhere == false && me.game?.board.note != nil)
+        me.pick("everywhere")
+        #expect(me.day.world.look?.isEverywhere == true)
+        let noon = me.day.world.lamps
+        me.pick("way.light.below")
+        #expect(me.day.world.lamps != noon && me.day.world.lamps.contains { $0.id.hasPrefix(InsideScene.key) && $0.position.y < eyes.y })
+        // Nothing that is not on the desk does anything.
+        let now = me.game?.version
+        me.pick("way.light.nowhere", "way.nothing.film", "station.nothing", "nothing", wait: 0.2)
+        #expect(me.game?.version == now)
+        me.pick("reset")
+        #expect(me.game?.version.isFilm == true && me.game?.version.about == nil && me.day.world.look?.grade == before.look.grade)
+        me.day.stopTask()
+        #expect(me.day.world.living == nil && me.day.world.look == nil && me.day.world.unseen.isEmpty && !me.day.world.isCameraHidden && me.day.world.tape.isEmpty && me.day.world.gauges.isEmpty)
+    }
+
+    @Test("Whoever opens the desk sees the scene, and nobody takes the eye out of their hand", arguments: films)
+    func glancing(_ id: String) throws {
+        var me = try Visitor(id)
+        /// How far from the middle of the picture somebody's face is, in radians.
+        func off(_ part: String) throws -> Float {
+            let eye = Companion.place(behind: me.day.world.place, yaw: me.yaw, ground: me.day.world.floor.ground), to = try #require(me.day.world.people[part]).eyes
+            return abs(Walker.difference(me.yaw, atan2(eye.x - to.x, eye.y - to.z)))
+        }
+        let usual = me.yaw
+        // They have looked round, and now they open something.
+        me.yaw = usual + 1.4
+        me.wait(0.2)
+        #expect(me.yaw == usual + 1.4, "\(id): the eye turns although nobody has touched the desk")
+        me.pick("station.light", wait: 1.5)
+        let game = try #require(me.game), about = try game.scene.subject(game.version, at: #require(me.day.world.living).time), gap = try off(about)
+        #expect(gap < 0.4, "\(id): the face of \(about) is \(gap) away from the middle")
+        // From one station to the next it stays where it is, and whoever turns it has it.
+        me.yaw = usual - 1.4
+        me.pick("station.camera", wait: 0.5)
+        #expect(me.yaw == usual - 1.4)
+        me.pick("station.camera", "station.lens", wait: 0.1)
+        me.yaw += 0.3
+        let mine = me.yaw
+        me.wait(1)
+        #expect(me.yaw == mine)
+    }
+
+    @Test("The scene is played round whoever walks in it: it stops, goes slowly, goes back and begins again")
+    func tape() throws {
+        var me = try Visitor("thousand1")
+        func share() throws -> Double { try #require(me.day.world.living).share }
+        let long = try #require(me.day.world.living).length, first = try share()
+        me.wait(1)
+        #expect(try share() >= first)
+        me.pick("reel.at.0.5", "reel.pause", wait: 0.2)
+        let still = try share(), stood = me.day.world.people["a"]?.eyes
+        me.wait(1)
+        let later = try share()
+        #expect(abs(later - still) < 0.001 && abs(still - 0.5) < 0.05 && me.day.world.people["a"]?.eyes == stood)
+        me.pick("reel.pause", wait: 0.2)
+        // The director may be speaking right now, and as long as that takes everybody holds their breath.
+        me.day.change { $0.stopPerforming() }
+        let before = try share()
+        me.wait(2)
+        let usual = try share() - before
+        me.pick("reel.slow", wait: 0.1)
+        me.day.change { $0.stopPerforming() }
+        let begun = try share()
+        me.wait(2)
+        let slow = try share() - begun
+        #expect(abs(usual * long - 2) < 0.3 && abs(slow * long - 2.0 / 3) < 0.2, "\(usual * long) s, and slowly \(slow * long) s")
+        me.pick("reel.slow", "reel.at.0.99", wait: 0.1)
+        for _ in 0 ..< 12 where me.day.world.living?.rounds == 0 { me.day.change { $0.stopPerforming() }; me.wait(1) }
+        #expect(me.day.world.living?.rounds == 1)
+    }
+
+    @Test("From a cross on the floor one sees the film as it was, and reads why", arguments: ["subject1", "uniform1", "ring1"])
+    func visiting(_ id: String) throws {
+        var me = try Visitor(id)
+        #expect(me.day.world.tape.count >= 2 && me.day.world.tape.allSatisfy { $0.shape == .cross })
+        let crosses = me.day.world.tape
+        for (i, a) in crosses.enumerated() { for b in crosses[(i + 1)...] { #expect(simd_distance(a.place, b.place) > 0.7, "\(a.id) and \(b.id)") } }
+        me.pick("way.camera.low")
+        let cross = try #require(crosses.first)
+        me.day.change { $0.floor.put(FloorWorld.player, at: cross.place, facing: cross.facing) }
+        me.wait(0.4)
+        #expect(me.day.prompt?.id == cross.id)
+        me.day.act(.use)
+        me.wait(0.8)
+        // Through the glass there is the film, whatever lies on the desk.
+        let board = try #require(me.game?.board), place = try #require(me.game?.scene.places[Int(cross.id.dropFirst("place.".count)) ?? 0])
+        #expect(me.day.world.isInFinder && board.isVisiting && board.found == 1 && board.card?.text == place.visits[0].why.said && board.open == nil)
+        #expect(simd_distance(me.day.world.camera.position, place.eye) < 1.3)
+        #expect(me.day.world.tape.first { $0.id == cross.id }?.colour == "green")
+        #expect(me.day.prompt?.id == "place.leave")
+        me.day.act(.use)
+        me.wait(0.4)
+        #expect(!me.day.world.isInFinder && me.game?.board.isVisiting == false && me.game?.version[.camera] == "low")
+    }
+
+    @Test("A director is content with what somebody feels, and hears nothing about how it was done")
+    func showing() throws {
+        var me = try Visitor("subject1")
+        let asked = try #require(me.game).wishes
+        #expect(asked.first?.kind == .lonely && me.game?.board.wish == 1 && me.game?.board.isHeard == false)
+        // Whoever cannot wait gets the wish when they touch something.
+        me.pick("station.camera", wait: 1)
+        for _ in 0 ..< 40 where me.day.world.hint != asked[0].ask.said { me.wait(1) }
+        #expect(me.game?.board.isHeard == true && me.lines.contains(asked[0].ask.said) && me.day.world.hint == asked[0].ask.said)
+        me.pick("show", wait: 12)
+        #expect(me.game?.board.wish == 1 && me.lines.contains { $0.hasPrefix("Not yet.") }, "\(me.lines)")
+        me.pick("way.camera.far", "about.a", "show", wait: 14)
+        #expect(me.game?.board.wish == 2, "\(me.lines)")
+        // One can let a wish be, and at any time say that it is enough.
+        for wish in 2 ... 4 {
+            for _ in 0 ..< 20 where me.game?.board.isHeard == false { me.wait(1) }
+            me.pick("skip", wait: 1)
+            #expect(me.game?.board.wish == (wish == 4 ? nil : wish + 1))
+        }
+        for _ in 0 ..< 20 where me.game?.board.isHeard == false { me.wait(1) }
+        me.pick("enough", wait: 0.5)
+        let verdict = try #require(me.verdict)
+        #expect(me.day.game == nil && verdict.score < 60 && verdict.by == "frank")
+    }
+
+    @Test("In a silent film one hears what its cards say, and in every other one what is said")
+    func words() throws {
+        for id in ["subject1", "ring1"] {
+            var me = try Visitor(id), heard: Set<String> = []
+            let lines = try Set(#require(me.day.film.performance).lines.map(\.line.text))
+            for _ in 0 ..< 40 {
+                me.day.change { $0.stopPerforming() }
+                me.wait(0.5)
+                if let one = me.day.overheard { heard.insert(one.words); #expect(["a", "b"].contains(one.part)) }
+            }
+            #expect(!heard.isEmpty && heard.isSubset(of: lines), "\(id): \(heard.subtracting(lines))")
+        }
+    }
+
+    // MARK: Keys
+
+    @Test("Keys and a controller reach everything that lies on the desk")
+    func keys() {
+        var board = InsideBoard()
+        #expect(board.pick(at: 0) == nil && board.pick(.next) == nil && board.pick(.compare) == nil)
+        board.stations = [.light, .camera, .cuts]
+        #expect(board.pick(at: 1) == "station.camera" && board.pick(at: 3) == nil)
+        // With nothing open, sideways opens the first or the last, and so does down.
+        #expect(board.pick(.next) == "station.light" && board.pick(.back) == "station.cuts" && board.pick(.down) == "station.light")
+        (board.open, board.changed) = (.cuts, [.camera])
+        #expect(board.pick(.next) == "station.light" && board.pick(.back) == "station.camera")
+        #expect(board.pick(.compare) == "compare" && board.pick(.pause) == "reel.pause")
+        // Nobody shows anything as long as nobody has asked, and when all is done there is only the way out.
+        (board.wish, board.isHeard) = (1, false)
+        #expect(board.pick(.show) == nil)
+        board.isHeard = true
+        #expect(board.pick(.show) == "show")
+        board.wish = nil
+        #expect(board.pick(.show) == "enough")
+    }
+
+    @Test("Up and down go through the ways of a station, round and round")
+    func ways() throws {
+        var me = try Visitor("subject1")
+        me.pick("station.lens", wait: 0.1)
+        for way in ["lens.wide", "lens.long", "lens.film"] {
+            let next = try #require(me.game?.board.pick(.down))
+            #expect(next == "way.\(way)")
+            me.pick(next, wait: 0.1)
+        }
+        #expect(me.game?.board.pick(.up) == "way.lens.long" && me.game?.board.pick(at: 1) == "way.lens.wide" && me.game?.board.pick(at: 3) == nil)
+    }
+
+    // MARK: Which scene
+
+    @Test("Into a real film everybody wants to walk first, and there is always a next one")
+    func order() {
+        for story in Story.all {
+            let offered = FloorTask.offered(in: story)
+            #expect(Set(offered.map(\.id)) == Set(FloorTask.ready.map(\.id)) && offered.count == FloorTask.ready.count)
+            #expect((offered.first == FloorTask.inside) == (story.source != nil))
+        }
+        var progress = Progress(), seen: [String] = [], here: String?
+        for _ in Self.films {
+            let next = progress.nextInside(after: here)
+            #expect(next.id != here && !seen.contains(next.id))
+            _ = progress.record("\(FloorTask.inside.id).\(next.id)", score: 90)
+            seen.append(next.id)
+            here = next.id
+        }
+        #expect(Set(seen) == Set(Self.films))
+        // When all of them are done, it is the turn of whichever went worst.
+        var again = Progress()
+        for id in Self.films { _ = again.record("\(FloorTask.inside.id).\(id)", score: id == "ring1" ? 71 : 90) }
+        #expect(again.nextInside().id == "ring1" && again.nextInside(after: "ring1").id != "ring1")
+    }
+
+    @Test("A version of a scene can be written down")
+    func writing() throws {
+        var version = Version(about: "b")
+        #expect(version.isFilm && version.changed.isEmpty)
+        (version[.light], version[.hour], version[.camera]) = ("below", "night", "low")
+        #expect(version.changed == [.light, .camera, .hour] && !version.isFilm)
+        #expect(try JSONDecoder().decode(Version.self, from: JSONEncoder().encode(version)) == version)
+        version[.light] = Version.film
+        #expect(version.changed == [.camera, .hour])
+    }
+}

@@ -8,10 +8,10 @@ struct FloorScreen: View {
     @Environment(Game.self) private var game
     @Environment(\.room) private var room
     @Environment(\.wings) private var wings
-    @State private var host: FloorHost
+    @State fileprivate var host: FloorHost
     @State private var isIn = false
 
-    init(scene: ScriptScene, game: Game) { _host = State(initialValue: FloorHost(scene, game: game)) }
+    init(scene: ScriptScene, game: Game, job: FloorTask? = nil) { _host = State(initialValue: FloorHost(scene, game: game, job: job)) }
 
     var body: some View {
         ZStack {
@@ -29,13 +29,13 @@ struct FloorScreen: View {
         .onChange(of: wings, initial: true) { host.margin = wings > 0 ? wings + px(22) : 0 }
         .task {
             await host.open()
-            if let guide = game.guide { await demonstrate(guide) } else if game.skipsBriefs, host.isReady { walkIn(with: LaunchPlan.current.bot.flatMap(FloorTask.named)) }
+            if let guide = game.guide { if host.job == .inside { await demonstrateInside(guide) } else { await demonstrate(guide) } } else if game.skipsBriefs, host.isReady { walkIn(with: LaunchPlan.current.bot.flatMap(FloorTask.named)) }
         }
         .onDisappear { host.close() }
         .onLeave { if isIn { host.leave() } else { goHome() } }
     }
 
-    private func walkIn() {
+    fileprivate func walkIn() {
         host.walkIn()
         withAnimation(.easeInOut(duration: 0.6)) { isIn = true }
     }
@@ -92,6 +92,7 @@ struct FloorScreen: View {
             FloorInstruments(host: host, stands: false, showsNeedles: !hasNeedlesApart).padding(.horizontal, px(14)).padding(.top, px(64)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
             if hasNeedlesApart { FloorInstruments(host: host, stands: false, showsPicture: false).padding(.horizontal, px(14)).padding(.top, px(64)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).allowsHitTesting(false) }
             heights.padding(.horizontal, px(14)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+            ways
         }
     }
 
@@ -104,7 +105,7 @@ struct FloorScreen: View {
     /// The words at the top keep clear of what hangs on both sides of them.
     private var middle: CGFloat {
         guard !room.isTall, host.isFeedWanted || !host.needles.isEmpty else { return px(460) }
-        return min(px(460), max(px(250), room.width - 2 * (FloorInstruments.width(in: room) + px(26))))
+        return min(px(460), max(px(250), room.width - 2 * (FloorInstruments.width(in: room, isLarge: host.board != nil) + px(26))))
     }
 
     // MARK: Along the edges
@@ -127,6 +128,14 @@ struct FloorScreen: View {
             MonitorButton(symbol: "figure.wave", label: "Do something with your hands", isOn: host.request == .gestures) { host.take(.gestures) }.accessibilityIdentifier("gestures")
         }
         .padding(.horizontal, px(14)).animation(.snappy(duration: 0.3), value: host.title).animation(.easeOut(duration: 0.25), value: host.hint)
+    }
+
+    /// Every way to do what is open on the desk, at the edge and clear of the desk itself and of the words above it.
+    @ViewBuilder private var ways: some View {
+        if let board = host.board, let station = board.open, board.card == nil, host.choices.isEmpty, InsideDesk.isAside(in: room) {
+            Scrolled { WaysPanel(host: host, board: board, station: station, isAside: true) }.reads().frame(width: WaysPanel.width)
+                .padding(.leading, px(14)).padding(.top, px(64)).padding(.bottom, px(214)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading).transition(.move(edge: .leading).combined(with: .opacity))
+        }
     }
 
     @ViewBuilder private var heights: some View { if host.hasLens { FinderHeights(host: host).transition(.opacity) } }
@@ -164,6 +173,9 @@ struct FloorScreen: View {
         case "up": "arrow.up.square.fill"
         case "clap": "hands.clap.fill"
         case "pole": "mic.fill"
+        case "place": prompt.id == "place.leave" ? "arrow.uturn.backward" : "viewfinder"
+        case "mind": "brain.head.profile"
+        case "desk": "lightbulb.fill"
         case "lamp": prompt.id == "lamp.done" ? "checkmark" : prompt.id == "lamp.put" ? "arrow.down.to.line" : "hand.raised.fill"
         case "fix": prompt.id == "fix.down" ? "arrow.down.to.line" : "hand.raised.fill"
         case "run": prompt.id.hasPrefix("run.give") ? "hand.point.right.fill" : prompt.id == "run.back" ? "arrow.down.to.line" : prompt.id.hasPrefix("run.serve") ? "cup.and.saucer.fill" : "hand.raised.fill"
@@ -177,7 +189,7 @@ struct FloorScreen: View {
 
     // MARK: For tours
 
-    private func until(_ isTrue: () -> Bool) async { for _ in 0 ..< 240 where !isTrue() && !Task.isCancelled { try? await Task.sleep(for: .milliseconds(250)) } }
+    fileprivate func until(_ isTrue: () -> Bool) async { for _ in 0 ..< 240 where !isTrue() && !Task.isCancelled { try? await Task.sleep(for: .milliseconds(250)) } }
 
     /// One job from the call sheet to the card at the end, with a picture of everything that is new on the way.
     private func demonstrate(_ guide: (String) async -> Void) async {
@@ -218,6 +230,72 @@ struct FloorScreen: View {
             await guide("after")
             return
         }
+        await guide("after")
+    }
+}
+
+private extension FloorScreen {
+    /// A scene from inside: a few steps in it, every station of the desk once, the film beside it, and then a machine that does what
+    /// the director asks for, up to the card at the end.
+    func demonstrateInside(_ guide: (String) async -> Void) async {
+        func rest(_ seconds: Double) async { try? await Task.sleep(for: .seconds(seconds)) }
+        await guide("01-call")
+        guard host.isReady else { await guide("after"); return }
+        walkIn()
+        await rest(0.8)
+        await guide("02-hall")
+        await until { host.board != nil }
+        await rest(1.6)
+        await guide("03-landed")
+        // Half a step to the side, as somebody does who wants to see better.
+        host.hands.stick = SIMD2(0.7, 0.5)
+        await rest(0.5)
+        host.hands.stick = .zero
+        await rest(0.8)
+        await guide("04-walked")
+        for (i, station) in (host.board?.stations ?? []).enumerated() {
+            host.pick("station.\(station.rawValue)")
+            await rest(0.6)
+            guard !Task.isCancelled, let ways = host.board?.ways, ways.count > 1 else { continue }
+            // The second one of each, and by night whatever looks best then.
+            let way = ways.first { ["low", "below", "wide", "night", "dusk", "listener"].contains($0.way) } ?? ways[ways.count - 1]
+            host.pick("way.\(way.id)")
+            await rest(1.4)
+            await guide("05-\(i + 1)-\(station.rawValue)-\(way.way)")
+            if i == 0 {
+                host.pick("compare")
+                await rest(0.8)
+                await guide("06-compared")
+                host.pick("compare")
+            }
+            if station != .hour { host.pick("way.\(station.rawValue).film") }
+        }
+        host.pick("close")
+        host.take(.finder)
+        await rest(0.8)
+        await guide("07-finder")
+        host.take(.finder)
+        host.request = .pause
+        await rest(0.6)
+        await guide("08-pause")
+        host.closeRequest()
+        host.pick("reset")
+        guard host.scene.id == ScriptScene.onSet.first?.id || LaunchPlan.current.floor != nil else { await guide("after"); return }
+        host.bot = FloorBot(task: FloorTask.inside.id)
+        var seen: Set<String> = []
+        for _ in 0 ..< 1600 {
+            try? await Task.sleep(for: .milliseconds(150))
+            guard !Task.isCancelled else { return }
+            if host.request == .wrap { break }
+            guard let board = host.board else { continue }
+            let key = board.isVisiting ? "10-visit-\(board.found)" : !host.title.isEmpty && board.wish != nil && host.caption != nil ? "09-wish-\(board.wish ?? 0)" : ""
+            if !key.isEmpty, seen.insert(key).inserted {
+                await rest(1.2 / Double(host.haste))
+                await guide(key)
+            }
+        }
+        await rest(1.5)
+        await guide("11-wrap")
         await guide("after")
     }
 }

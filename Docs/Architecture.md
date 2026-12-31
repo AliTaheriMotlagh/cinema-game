@@ -8,7 +8,7 @@ App            SwiftUI screens, one target for every platform
   Stations     the seven kinds of lesson
   Films        the film builder: ten jobs and the premiere
   House        the rental house: equipment to walk round, put together and switch on
-  Floor        the walkable set: a body of one's own, the crew, and their jobs
+  Floor        the walkable set: a body of one's own, the crew, their jobs, and the desk for whoever walks into a scene
   Films/Cutting  the cutting room: one timeline with a page each for picture, dubbing, sound, music and mix
   Voice        the dubbing room: the way to a film's lines, and games for the ears and for the player's own voice
   Core         the game's memory, the live stage, sound, playback, export
@@ -62,6 +62,18 @@ tests play every day well, badly and not at all, and prove that every spoilt set
 what only such a story has, and `FilmProject.rewrite` changes a film that is already lit and shot: a new line keeps the
 lamps, a new place starts the scene again. All ten jobs, the crew and the critics work on it without knowing the difference.
 
+**A real film is its words, its places and its cuts.** A `Story` with a `FilmSource` is taken from a film that nobody has to be asked for,
+and the source says why, who wrote it and where the words were read or heard. `FilmStories.swift` holds the script, `FilmScenes.swift`
+an `Original` for each scene: the places where the camera stood, the cuts, how long the cards stay, and for many cuts a sentence on why
+the film cuts there. The crew shoots a scene in this way when nobody else does. Every line is compared with `Docs/Transcripts` by a
+test, so nobody can put a better sentence into the mouth of a film. In a silent film nobody is heard: the words stand on cards
+(`TitleCard`), in the language of the film, until the player asks for voices. `CutGame` stops the film at its cuts and asks for the next picture.
+
+**One film, several prints.** A `FilmPrint` is a look and the reason for it: black and white, the yellow and blue baths of the twenties, two
+strips, three strips, and the colours of our set. Only the first of them is the film (`isOriginal`), and beside every other one the
+screen says that the colours are ours. A print changes what hangs on the projector (`FilmProject.shown`). It does not change the film,
+its reviews or its files.
+
 **A real place is a few numbers.** `Location` is a room or a street in metres: walls, openings, furniture from `PropStore`,
 marks, compass, day and fuse. `SetBuilder` makes geometry and a `SetManifest` out of it while the game runs, borrowing
 furniture and surfaces from the cooked sets, and `Bounce` bakes the light that the walls throw back. Its name is
@@ -103,6 +115,15 @@ expert names the thing that a press is meant for (`FloorMove.on`), and the hand 
 `TakeSheet` of measured things. What was shot
 leaves as a `FloorPrint`, and `CrewCall` makes a scene of a film out of it. `FloorHost` in the app only draws, listens and
 speaks. In a studio `HallBuilder` puts the hall round the cooked set.
+
+**Whoever walks into a scene gets the same scene in another version.** A `Version` says what was chosen at each of seven stations: light,
+camera, lens, hour, print, acting and cuts. Nothing chosen means: as in the film. `InsideScene` turns a version and a moment into a camera, lamps, a
+sky and a grade (`setup`), so a sheet of pictures, a test and the game all see the same. `Impression` reads four things from where the
+camera and the lamps stand: how strong somebody looks, how near we are, how secret it is and how restless. An `InsideWish` is what a
+director wants people to feel, as a range on those needles. It is never the name of a button, and a wish that has only one answer is not asked;
+`stageshot wishes` lists every wish with all its answers. `LivingScene` plays the actors round the player, who can stop them, slow them down and begin
+again, and `InsideGame` ties it together as one more job (`set.inside`). The world is seen in colour, and the finder and the monitor show the print of
+the film.
 
 **On the set every sound has a place.** `SoundStage` puts noises and voices round the ears of the player, or at the end of the
 boom for whoever wears the headphones. `StudioLife` says what goes on elsewhere between two takes. Everything meets at one
@@ -166,8 +187,9 @@ stands up.
 
 ## Checks
 
-`Tools/tour.sh` lets the game walk through its own screens (`Tour`) and photographs each one, on any simulator: all kinds of
-screens, or only the `days`, the `own` film, the `house`, the `voices`, the `menus` or the `floor`. The
+`Tools/tour.sh` lets the game walk through its own screens (`Tour`) and photographs each one, on any simulator or on the Mac: all kinds of
+screens, or only the `days`, the `own` film, the `house`, the `voices`, the `menus`, the `floor`, the `films`, or one scene from `inside`
+(`… inside fa -openFloor ring1 -haste 2`). The
 `Check` workflow runs the package tests and the UI tests on every push. The `Workshop` workflow keeps one Mac busy with
 everything else: every platform, every tour, and another round whenever new code arrives. Its results land on the branch
 `workshop-results`.
@@ -224,6 +246,25 @@ and `cook_mouths.py` for people (`cook_all_actors.sh` runs all three), `cook_set
    line. It names everybody who was in the picture and did not belong there.
 7. **Give it to the players:** a line in `PropStore` for each thing that they can put into a place of their own. `stageshot store <folder>`
    photographs all of them, with somebody beside each.
+
+## Adding a scene of a real film
+
+1. **Prove that it is free.** The pictures, the script, and whatever the script was made from (a play, a novel, a song), in the country of the
+   film and in the United States, each with a second source. An American film is free 95 years after it came out, earlier when it carried no
+   copyright notice or was never renewed. A film that anybody can watch on the internet is not free because of that. Write the reason
+   down in `FilmSource.freedom`; the player reads it.
+2. **Write down the words.** A file in `Docs/Transcripts`, one line for each sentence or card, with its time in the copy that was used and one
+   word on its state: read, heard, or not sure. Cards are read from the picture and compared with a printed text if there is one. A word that nobody is
+   sure of stays marked, and does not go into the game.
+3. **The script** goes into `FilmStories.swift` in the language of the film. The Persian of an English film is a translation and says so; the
+   Persian of a Persian film is its own card, letter by letter.
+4. **The pictures.** Look at every shot of the scene, measure where the camera stands, and write the views and the cuts into
+   `FilmScenes.swift`, with the second of the film for each. A cut gets a `why` when it teaches something. The words are for somebody who has
+   never cut a film. Two views of a scene that look alike make a question that nobody can answer.
+5. **Compare.** `stageshot film <folder> <story>` shoots it. Lay its pictures beside those of the film, shot by shot.
+6. **Its looks and its lesson:** a reason in `Prints.swift` for the way it looked, and a homage in `ClassicScenes.swift`.
+7. **Walk into it.** Give the scene marks that leave room round the actors, then `stageshot inside <folder> <scene>` for every version of it, and
+   `stageshot wishes <scene>` for what the director can ask. `stageshot day <scene> <folder> --task set.inside --board` lets a machine play it.
 
 ## Adding a lesson
 

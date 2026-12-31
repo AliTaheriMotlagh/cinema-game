@@ -3,12 +3,28 @@
 Everything else in this repository was made for the game. Each licence below was read at its source on 24 December 2026,
 except where it says otherwise.
 
+## The films that can be played
+
+Twelve scenes of the game come from eight real films. Their words, their cards and the way they were cut are those of the film. The
+pictures are not: they are made on the device, with actors, sets and clothes of our own. Nobody has to be asked for these films:
+
+- Safety Last! (1923), Girl Shy (1924), The Phantom of the Opera (1925, in the version of 1929) and The General (1926) came out
+  before 1931 and are free in the United States.
+- His Girl Friday (1940) and D.O.A. (1950) lost their copyright after twenty-eight years, because nobody renewed it. The play
+  behind His Girl Friday, The Front Page (1928), has been free since the end of 2023.
+- Night of the Living Dead (1968) was shown without a copyright notice, and by the law of that time it was free from the first evening.
+- Haji Agha, the Cinema Actor (Ovanes Ohanian, Tehran 1933): Iran protects a film for thirty years after its first showing, and a script
+  for fifty years after the death of its writer, who died in 1960 or 1961.
+
+The words were read and heard in the copies on Wikimedia Commons and in the Internet Archive on 31 December 2026, and compared with
+printed texts where there are any. They lie in the folder Docs/Transcripts of the project.
+
 ## The films that the game speaks about
 
-The game names 151 famous films, who directed them and in which year they were first shown, and tells in its own words what
+The game names 145 more famous films, who directed them and in which year they were first shown, and tells in its own words what
 can be learnt from them. It holds none of their pictures, sounds, lines, music, posters or titles in
-their own lettering, and no scene of the game retells one of theirs. The films belong to the people and companies who made
-them. None of them has anything to do with this game or has approved of it. Where the facts were read is
+their own lettering. These films belong to the people and companies who made
+them. Nobody who made any of the films here has anything to do with this game or has approved of it. Where the facts were read is
 written in the file Docs/Films.md of the project.
 
 ## Models and textures: Poly Haven
@@ -51,8 +67,8 @@ square_brick_paving, square_tiled_wall, terrazzo_tiles, wood_floor, yellow_brick
 
 ## Actors and movement: Microsoft Rocketbox
 
-Source: https://github.com/microsoft/Microsoft-Rocketbox, revision `0943055db6ec570bcef9f2c8b41c9e5467c808f9`. Licence: MIT. Eight of its avatars
-play the cast under names of our own, and its motion clips are the base of their movement. The library asks research work
+Source: https://github.com/microsoft/Microsoft-Rocketbox, revision `0943055db6ec570bcef9f2c8b41c9e5467c808f9`. Licence: MIT. Twenty-one of its avatars
+play the cast and the crew under names of our own, and its motion clips are the base of their movement. The library asks research work
 to cite Gonzalez-Franco et al., "The Rocketbox Library and the Utility of Freely Available Rigged Avatars", Frontiers in
 Virtual Reality, 2020, doi 10.3389/frvir.2020.561558.
 

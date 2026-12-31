@@ -49,6 +49,34 @@ private struct Following {
     func hidden(by place: SIMD3<Float>) -> Float { Companion.hidden(by: SIMD2(place.x, place.z), from: eye, to: body) }
 }
 
+/// Equipment that hangs between the eye of somebody who walks about and the faces they have come for.
+private struct Veils {
+    private let eye: SIMD3<Float>
+    private let faces: [SIMD3<Float>]
+    private var most: [String: Float] = [:]
+
+    init?(_ frame: StageFrame) {
+        guard let eye = frame.viewer?.position, !frame.watched.isEmpty else { return nil }
+        (self.eye, faces) = (eye, frame.watched)
+    }
+
+    /// One thing with this box round it. All that belongs to the same owner goes together.
+    mutating func hang(_ owner: String, _ low: SIMD3<Float>, _ high: SIMD3<Float>) {
+        var least = Float.infinity
+        for face in faces {
+            // Up to a hand's breadth before the face, and never what is behind it.
+            let way = face - eye, end = 1 - 0.3 / max(simd_length(way), 0.31)
+            for i in 0 ..< 20 {
+                let p = eye + way * end * (Float(i) + 0.5) / 20
+                least = min(least, simd_distance(p, simd_clamp(p, low, high)))
+            }
+        }
+        most[owner] = max(most[owner] ?? 0, 1 - simd_smoothstep(0.03, 0.3, least))
+    }
+
+    func missing(_ owner: String?) -> Float { owner.flatMap { most[$0] }.map { $0 * (owner == "camera" ? 0.6 : 0.88) } ?? 0 }
+}
+
 /// Draws the set through a film camera: real lamps, bounce light, lens and shutter, then the lab.
 ///
 /// Not thread-safe. The app keeps one on the main actor; an export creates its own.
@@ -478,7 +506,7 @@ public final class StageRenderer {
         let raw = GPUResults(meters: meters.map { UnsafePointer($0.contents.assumingMemoryBound(to: MeterReading.self)) }, scopes: scopes)
         let requests = meterRequests(prepared.frame).map(\.id), lightIDs = prepared.plan.ids
         let height = scopeTarget?.graded.height ?? 0
-        let adapting = prepared.frame.viewer != nil, exposure = prepared.exposure, limit = prepared.frame.darkest
+        let adapting = prepared.frame.viewer != nil, exposure = prepared.exposure, limit = prepared.frame.darkest, focus = Self.focus(prepared.frame)
         commands.addCompletedHandler { [gate, results, failures] buffer in
             guard buffer.status == .completed else {
                 failures.post(buffer.error.map { String(describing: $0) } ?? "not finished")
@@ -503,7 +531,7 @@ public final class StageRenderer {
                     height: height, log: Array(UnsafeBufferPointer(start: base, count: size)), graded: Array(UnsafeBufferPointer(start: base + size, count: size))
                 )
                 scope = image
-                if adapting { adapted = Self.adapt(exposure, to: image, limit: limit) }
+                if adapting { adapted = Self.adapt(exposure, to: image, limit: limit, focus: focus) }
             }
             results.post(Results(meters: readings, scope: scope, gpuTime: buffer.gpuEndTime - buffer.gpuStartTime, ended: buffer.gpuEndTime, adapted: adapted, isLonger: isLonger))
             gate.signal()
@@ -517,12 +545,27 @@ public final class StageRenderer {
         commands.commit()
     }
 
+    /// Where somebody looks who has come for these faces, in shares of the picture. A bright window at the side does not close their eyes.
+    private static func focus(_ frame: StageFrame) -> (low: SIMD2<Double>, high: SIMD2<Double>)? {
+        guard let viewer = frame.viewer else { return nil }
+        let lens = CameraGeometry(viewer), seen = frame.watched.compactMap { lens.project($0)?.frame }.filter { (0 ... 1).contains($0.x) && (0 ... 1).contains($0.y) }
+        guard let first = seen.first else { return nil }
+        let low = seen.reduce(first) { SIMD2(min($0.x, $1.x), min($0.y, $1.y)) }, high = seen.reduce(first) { SIMD2(max($0.x, $1.x), max($0.y, $1.y)) }
+        return (SIMD2(low.x - 0.13, low.y - 0.2), SIMD2(high.x + 0.13, high.y + 0.26))
+    }
+
     /// Moves the walk-round exposure part of the way towards a comfortable average. An eye in a dark hall looks at what is
     /// lit, so the brightest tenth of the picture has a say as well.
-    private static func adapt(_ exposure: Float, to image: ScopeImage, limit: Float) -> Float {
+    private static func adapt(_ exposure: Float, to image: ScopeImage, limit: Float, focus: (low: SIMD2<Double>, high: SIMD2<Double>)? = nil) -> Float {
         var levels: [Double] = []
         levels.reserveCapacity(image.log.count / 16 + 1)
-        for i in stride(from: 0, to: image.log.count, by: 16) { levels.append(log2(max(ColorScience.logDecode(Double(image.log[i + 1]) / 255), 0.002))) }
+        for i in stride(from: 0, to: image.log.count, by: 16) {
+            if let focus {
+                let at = SIMD2((Double(i / 4 % ScopeImage.width) + 0.5) / Double(ScopeImage.width), (Double(i / 4 / ScopeImage.width) + 0.5) / Double(max(1, image.height)))
+                guard at.x > focus.low.x, at.y > focus.low.y, at.x < focus.high.x, at.y < focus.high.y else { continue }
+            }
+            levels.append(log2(max(ColorScience.logDecode(Double(image.log[i + 1]) / 255), 0.002)))
+        }
         guard !levels.isEmpty else { return exposure }
         let mean = levels.reduce(0, +) / Double(levels.count)
         levels.sort()
@@ -846,7 +889,7 @@ public final class StageRenderer {
                 solid.append(Drawable(
                     vertices: body.buffers[body.current], previous: body.buffers[body.previous], indices: body.asset.indices,
                     indexOffset: part.indexStart * 4, indexCount: part.indexCount, material: material, instances: slice.buffer,
-                    instanceOffset: slice.offset, low: low, high: high, missing: missing
+                    instanceOffset: slice.offset, low: low, high: high, owner: actor.id, missing: missing
                 ))
             }
         }
@@ -856,7 +899,7 @@ public final class StageRenderer {
     }
 
     private func gatherGear(_ frame: StageFrame, plan: LightingPlan, into list: inout [Drawable]) {
-        var transforms: [String: simd_float4x4] = [:]
+        var transforms: [String: simd_float4x4] = [:], veils = Veils(frame)
         let first = list.count
         defer {
             gearTransforms = transforms
@@ -867,6 +910,7 @@ public final class StageRenderer {
                     let near: Float = simd_distance(eye, simd_clamp(eye, list[i].low, list[i].high)), between: Float = follows?.hidden(by: (list[i].low + list[i].high) / 2) ?? 0
                     list[i].missing = max(Drawable.missing(at: near, whole: 0.62), between)
                 }
+                if let veils { for i in first ..< list.count { list[i].missing = max(list[i].missing, veils.missing(list[i].owner)) } }
             }
         }
         brightestFace = frame.viewer == nil ? .infinity : 2.6 / max(adaptation, 1e-6)
@@ -898,6 +942,11 @@ public final class StageRenderer {
             if frame.isAtWork, simd_distance(SIMD2(foot.x, foot.z), SIMD2(frame.camera.position.x, frame.camera.position.z)) < frame.clearance { return }
             add(frame.isAtWork ? gear.lightStand(height: height) : gear.stand(height: height - 0.05), simd_float4x4(translation: foot), id: "\(id)-stand", radius: max(height, 0.6), owner: owner)
         }
+        /// A cloth or a wide face, wherever it is turned to.
+        func hang(_ owner: String, at middle: SIMD3<Float>, _ turn: simd_quatf, _ width: Float, _ height: Float) {
+            let corners = [SIMD2<Float>(-1, -1), SIMD2(1, -1), SIMD2(-1, 1), SIMD2(1, 1)].map { middle + turn.act(SIMD3($0.x * width / 2, $0.y * height / 2, 0)) }
+            veils?.hang(owner, corners.reduce(corners[0], simd_min), corners.reduce(corners[0], simd_max))
+        }
         if !frame.exhibits.isEmpty || frame.isAtWork { gear.dress(content) }
         for exhibit in frame.exhibits { gather(exhibit, of: frame, moved: &transforms, into: &list) }
         if let microphone = frame.microphone {
@@ -923,23 +972,33 @@ public final class StageRenderer {
             let glow = SIMD4(SIMD3<Float>(lamp.colour), Float(lamp.candela / area))
             let size = Float(max(lamp.kind.width, lamp.kind.height, lamp.diffusion.frameSize))
             if frame.isAtWork, let (head, foot) = gear.head(of: lamp, glow: glow) {
+                let start = list.count
                 gather(head, of: frame, moved: &transforms, into: &list)
-                if lamp.kind.shape == .spot, lamp.diffusion != .none { add(gear.diffusion(lamp), simd_float4x4(position: lamp.position, rotation: rotation), id: "\(lamp.id)-frame", radius: size + 0.3, owner: lamp.id, glow: glow) }
+                for one in list[start...] { veils?.hang(lamp.id, one.low, one.high) }
+                if lamp.kind.shape == .spot, lamp.diffusion != .none {
+                    let side = Float(lamp.diffusion.frameSize)
+                    hang(lamp.id, at: lamp.position + lamp.direction * side * 0.5, rotation, side, side)
+                    add(gear.diffusion(lamp), simd_float4x4(position: lamp.position, rotation: rotation), id: "\(lamp.id)-frame", radius: size + 0.3, owner: lamp.id, glow: glow)
+                }
                 stand(under: foot, id: lamp.id, owner: lamp.id, from: lamp.foot)
                 continue
             }
+            hang(lamp.id, at: lamp.position, rotation, size, size)
             add(gear.head(lamp), simd_float4x4(position: lamp.position, rotation: rotation), id: lamp.id, radius: size * 0.75 + 0.6, owner: lamp.id, glow: glow)
             if lamp.kind.shape != .lantern, !lamp.id.hasPrefix("hand.") { stand(under: lamp.position - lamp.direction * 0.12, id: lamp.id, owner: lamp.id, from: lamp.foot) }
         }
         for piece in frame.state.grip {
+            hang(piece.id, at: piece.position, piece.orientation, piece.width, piece.height)
             add(gear.board(piece), simd_float4x4(position: piece.position, rotation: piece.orientation), id: piece.id,
                 radius: max(piece.width, piece.height), owner: piece.id)
             if piece.kind != .silk { stand(under: piece.position - SIMD3(0, piece.height * 0.5, 0), id: piece.id, owner: piece.id) }
         }
-        if frame.viewer != nil {
+        if frame.viewer != nil, frame.showsCamera {
             let camera = frame.state.camera
             if frame.isAtWork {
+                let start = list.count
                 for thing in gear.camera(camera, floor: floor(under: camera.position)) { gather(thing, of: frame, moved: &transforms, into: &list) }
+                for one in list[start...] { veils?.hang("camera", one.low, one.high) }
                 return
             }
             add(gear.camera(), simd_float4x4(position: camera.position, rotation: camera.orientation), id: "camera", radius: 0.9)

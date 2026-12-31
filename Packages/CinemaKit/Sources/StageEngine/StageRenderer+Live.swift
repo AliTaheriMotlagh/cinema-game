@@ -69,7 +69,7 @@ extension StageRenderer {
         // Walls that somebody has rolled away for whoever walks about are where they belong in the film.
         let back = p.frame.state.struck.subtracting(feed.struck).flatMap { struckDrawables[$0] ?? [] }.filter { !$0.material.isGlass }
         var seen = try see(
-            frame, plan: lighting(p.frame, exposure: exposure), exposure: exposure, solid: p.solid + back, movers: p.movers.filter { !$0.isPaintedOut }, glass: p.glass,
+            frame, plan: lighting(p.frame, exposure: exposure), exposure: exposure, solid: p.solid + back, movers: p.movers.filter { one in !one.isPaintedOut && !(one.owner.map(feed.hidden.contains) ?? false) }, glass: p.glass,
             targets: targets, isLive: true
         )
         // What moves remembers where it was one picture ago, and not one picture of the monitor: no streaks here.

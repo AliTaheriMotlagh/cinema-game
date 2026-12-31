@@ -20,6 +20,8 @@ public enum FloorAct: Hashable, Sendable {
     case walk(SIMD2<Float>)
     /// Sees what the film camera sees, and back again.
     case finder
+    /// One of the things on a desk that has more on it than answers, by its name.
+    case pick(String)
     /// Enough of this.
     case leave
 }
@@ -158,6 +160,9 @@ public struct FloorWorld: Sendable {
     public enum Happening: Hashable, Sendable {
         case footstep(at: SIMD3<Float>, isRunning: Bool, isPlayer: Bool)
         case speech(person: String, text: String, emotion: Emotion, cue: Int?)
+        /// A line of the scene that is played round the player, from this second of it on, and the end of it.
+        case line(part: String, beat: Int, from: Double)
+        case hush(part: String)
         case noise(Noise, at: SIMD3<Float>?)
         /// Time passes while nobody looks.
         case blink
@@ -212,6 +217,15 @@ public struct FloorWorld: Sendable {
         var nagged: Double
     }
 
+    /// What somebody has changed about the place itself, and how the film is printed.
+    public struct Look: Hashable, Sendable {
+        public var atmosphere: Atmosphere
+        public var practicals: [String: PracticalSetting]
+        public var grade: Grade
+        /// Not only the film looks like that, but the whole world.
+        public var isEverywhere = false
+    }
+
     public let manifest: SetManifest
     public let plan: FloorPlan
     public var floor: SetFloor
@@ -241,6 +255,15 @@ public struct FloorWorld: Sendable {
     public var tape: [TapeMark] = []
     /// The microphone, while somebody holds it up.
     public var boom: Boom?
+
+    // The scene of the film, when somebody walks about in it
+    /// It is played round the player, again and again.
+    public internal(set) var living: LivingScene?
+    public internal(set) var look: Look?
+    /// Whom the film does not see: whoever works here, and the one whose eyes it looks through.
+    public internal(set) var unseen: Set<String> = []
+    /// The film camera is somewhere where no camera has room, in somebody's head. Nobody sees it there.
+    public internal(set) var isCameraHidden = false
 
     // What burns
     public var lamps: [FilmLight] = []
@@ -458,11 +481,12 @@ public struct FloorWorld: Sendable {
         out.camera = isInFinder ? glass : camera
         out.lights = lamps
         out.grip = film.grip.filter { !laidAside.contains($0.id) }
+        if let look { (out.atmosphere, out.practicals) = (look.atmosphere, look.practicals) }
         // Outside, and on a stage without a hall, somebody puts a lantern up, so that nobody falls over a cable in the dark.
-        let isSunny = ["desert", "yard", "roof"].contains(manifest.id) && (6.8 ... 17.6).contains(film.atmosphere.hour)
+        let isSunny = ["desert", "yard", "roof"].contains(manifest.id) && (6.8 ... 17.6).contains(out.atmosphere.hour)
         if isWorkLit, manifest.hall == nil, !isSunny { out.lights += plan.work }
         // Whoever works here is drawn as somebody who works here, and not as the cast of a scene.
-        out.actors = []
+        out.actors = living?.actors ?? []
         // The wall on wheels stands at the side, unless the camera is in the room and looks at the place where it belongs.
         out.struck = isInFinder && looksOut ? film.struck : film.struck.union(FloorPlan.struck(manifest))
         for lamp in manifest.hall?.work ?? [] { out.practicals[lamp] = PracticalSetting(isOn: isWorkLit) }
@@ -475,6 +499,13 @@ public struct FloorWorld: Sendable {
         guard hasCamera else { return nil }
         return (camera, looksOut(camera) ? film.struck : film.struck.union(FloorPlan.struck(manifest)))
     }
+
+    /// The faces that somebody has come for who walks about in a scene.
+    public var watched: [SIMD3<Float>] { living == nil ? [] : inScene.sorted().compactMap { people[$0]?.eyes } }
+
+    /// How far the eye of somebody who walks about opens in the dark. Under the sky it stops early, because night is night. Whoever has brought the
+    /// night into a scene still wants to see what they have done.
+    public var darkest: Float { manifest.hall != nil ? 0.12 : look == nil ? 4 : 0.5 }
 
     /// Whose light matters: the player and whoever plays with them. Nobody reads a meter on the coffee.
     public var meterRequests: [MeterRequest] { StageReading.meterRequests(people.filter { inScene.isEmpty ? $0.key == Self.player : inScene.contains($0.key) }) }
@@ -503,13 +534,16 @@ public struct FloorWorld: Sendable {
     /// Whatever stands in the way of a body and is not built in, without the camera.
     private var equipment: [Walker.Obstacle] {
         var out = things.compactMap { thing -> Walker.Obstacle? in FloorPlan.footprint(of: thing).map { .init(at: SIMD2(thing.position.x, thing.position.z), radius: $0) } }
-        for lamp in lamps + plan.work where lamp.position.y > 0.6 && !lamp.id.hasPrefix("hand.") { out.append(.init(at: SIMD2(lamp.position.x, lamp.position.z), radius: 0.16)) }
+        // In a scene that is played round somebody the lamps go where they are wanted, and nobody has to climb over them.
+        for lamp in (living == nil ? lamps : []) + plan.work where lamp.position.y > 0.6 && !lamp.id.hasPrefix("hand.") { out.append(.init(at: SIMD2(lamp.position.x, lamp.position.z), radius: 0.16)) }
         return out
     }
 
     private var obstacles: [Walker.Obstacle] {
         var out = equipment
-        if hasCamera, operated == nil { out.append(.init(at: SIMD2(camera.position.x, camera.position.z), radius: 0.3)) }
+        // The ones in the scene do not make room for anybody. Its camera is somewhere else after every cut, and stands in nobody's way.
+        for actor in living?.actors ?? [] { if let body = people[actor.id] { out.append(.init(at: SIMD2(body.hips.x, body.hips.z), radius: 0.2)) } }
+        if hasCamera, operated == nil, living == nil { out.append(.init(at: SIMD2(camera.position.x, camera.position.z), radius: 0.3)) }
         return out
     }
 
@@ -587,10 +621,11 @@ public struct FloorWorld: Sendable {
 
     /// Bodies and faces as they are now.
     mutating func pose() {
-        let states = floor.people.map(\.state)
+        let states = floor.people.map(\.state), cast = living?.actors ?? []
         poses = floor.troupe.poses(states, performance: floor.performance, time: floor.time)
+        if let living { poses.merge(floor.troupe.poses(cast, performance: living.play, time: living.time)) { _, new in new } }
         var out: People = [:]
-        for state in states { if let pose = poses[state.id], let rig = floor.troupe.rigs[state.cast] { out[state.id] = rig.landmarks(pose) } }
+        for state in states + cast { if let pose = poses[state.id], let rig = floor.troupe.rigs[state.cast] { out[state.id] = rig.landmarks(pose) } }
         people = out
     }
 }

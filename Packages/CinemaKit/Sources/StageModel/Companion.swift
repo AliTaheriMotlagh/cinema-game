@@ -90,6 +90,13 @@ public struct Companion: Sendable {
         base = ground.height(at: shoulder + back * reach) + 0.22
     }
 
+    /// Where the eye comes to rest behind somebody who stands there and looks that way.
+    public static func place(behind at: SIMD2<Float>, yaw: Float, distance: Float = 2.5, side: Float = 0.42, ground: Ground) -> SIMD2<Float> {
+        let right = SIMD2(cos(yaw), -sin(yaw)), back = SIMD2(sin(yaw), cos(yaw))
+        let shoulder = at + right * max(0, min(side, ground.sight(from: at, to: at + right * (side + 0.16), margin: 0.1) * (side + 0.16) - 0.16))
+        return shoulder + back * max(0.42, ground.sight(from: shoulder, to: shoulder + back * distance, margin: 0.16) * distance)
+    }
+
     /// How much somebody at `place` stands between the eye and the body it follows: 0 not at all, 1 right in the middle. Whoever
     /// stands beside that body, before it or behind the eye is in nobody's way.
     public static func hidden(by place: SIMD2<Float>, from eye: SIMD2<Float>, to body: SIMD2<Float>) -> Float {

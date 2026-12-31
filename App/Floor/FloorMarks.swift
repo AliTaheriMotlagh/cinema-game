@@ -127,6 +127,7 @@ struct FloorPeople: View {
 /// Names, places and what a press would do, written over the picture where they belong.
 struct FloorMarks: View {
     @Environment(Stage.self) private var stage
+    @Environment(\.room) private var room
     var host: FloorHost
 
     var body: some View {
@@ -141,7 +142,7 @@ struct FloorMarks: View {
             if let goal = world.goal { mark(goal, world, size, &context) }
             // What the player does with their own hands has its key on the button at the edge.
             // On a person it stands at the chest, and not on the face.
-            if let prompt = host.prompt, host.choices.isEmpty, world.distance(to: prompt.place) > 0.6, let (at, _) = place(prompt.place + SIMD3(0, prompt.id.hasPrefix("talk.") ? -0.42 : 0.12, 0)) { hint(at, &context) }
+            if let prompt = host.prompt, host.choices.isEmpty, world.distance(to: prompt.place) > 0.6, let (at, _) = place(prompt.place + SIMD3(0, prompt.id.hasPrefix("talk.") ? -0.42 : 0.12, 0)), !isUnderDesk(at) { hint(at, &context) }
         }
         .allowsHitTesting(false).accessibilityHidden(true)
     }
@@ -227,6 +228,9 @@ struct FloorMarks: View {
         let words = context.resolve(Text(say("\(goal.label), \(Double(far), digits: 1) m")).font(.label(14)).foregroundStyle(Theme.lamp)), half = words.measure(in: size).width / 2 + max(px(12), host.margin + px(4))
         layer.draw(words, at: CGPoint(x: min(max(at.x, half), max(half, size.width - half)), y: at.y - r * 1.6), anchor: .bottom)
     }
+
+    /// What is open on the desk covers it, and a key that shines through a sentence is in the way.
+    private func isUnderDesk(_ at: CGPoint) -> Bool { host.board?.open != nil && InsideDesk.isAside(in: room) && at.x < host.margin + WaysPanel.width + px(28) }
 
     /// The key for it, where there are keys.
     private func hint(_ at: CGPoint, _ context: inout GraphicsContext) {

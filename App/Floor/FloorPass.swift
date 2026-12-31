@@ -78,7 +78,7 @@ struct FloorPause: View {
     private var jobs: some View {
         VStack(alignment: .leading, spacing: px(8)) {
             Text(say("Who needs a hand?")).font(.title(24)).accessibilityAddTraits(.isHeader)
-            ForEach(FloorTask.ready) { task in
+            ForEach(FloorTask.offered(in: host.story)) { task in
                 let isOut = task.needsBothHands && !CallSheet.hasBothHands
                 JobRow(symbol: task.symbol, title: task.title, note: isOut ? "This one needs a game controller." : task.note, colour: Theme.paper(Role.named(task.role).department), stars: game.progress.stars("\(task.id).\(host.scene.id)"), isOn: false) { host.again(task) }
                     .disabled(isOut).accessibilityIdentifier("job.\(task.id)")
@@ -90,7 +90,7 @@ struct FloorPause: View {
     private var controls: some View {
         VStack(alignment: .leading, spacing: px(9)) {
             Text(say("What your hands do")).font(.title(20)).accessibilityAddTraits(.isHeader)
-            ForEach(FloorControl.all(for: host.hands.kind)) { ControlCaps(control: $0) }
+            ForEach(host.board == nil ? FloorControl.all(for: host.hands.kind) : FloorControl.desk(for: host.hands.kind)) { ControlCaps(control: $0) }
         }
         .frame(maxWidth: .infinity, alignment: .leading).monitorPanel(14).readByRemote()
     }
@@ -163,7 +163,12 @@ struct FloorWrap: View {
                 }
             }
             if wrap.isShown { QuietButton(title: "Stay on the set", symbol: "figure.walk") { host.stay() }.accessibilityIdentifier("stay") }
-            QuietButton(title: say("Next: \(next.task.title)"), symbol: "arrow.forward") { game.path = [.sets, .floor(next.scene.id)] }.accessibilityIdentifier("nextJob")
+            if wrap.task == .inside {
+                let scene = game.progress.nextInside(after: host.scene.id)
+                QuietButton(title: say("On to “\(Story.of(scene.id).title.said)”"), symbol: "arrow.forward") { game.path = [.sets, .inside(scene.id)] }.accessibilityIdentifier("nextScene")
+            } else {
+                QuietButton(title: say("Next: \(next.task.title)"), symbol: "arrow.forward") { game.path = [.sets, .floor(next.scene.id)] }.accessibilityIdentifier("nextJob")
+            }
         }
     }
 

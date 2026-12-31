@@ -94,6 +94,7 @@ extension Homage {
         "set.run": Homage("onecut", "A live broadcast in one single shot, and behind the camera everything goes wrong at once. Somebody runs, somebody lies, somebody holds up the whole company with his shoulders.", watch: "The second half. Now you know what the first half cost."),
         "set.call": Homage("oblivion", "A microphone in the picture, an actor who has forgotten his line, a machine that makes too much smoke, and then a beep that nobody can find. It is take after take in somebody’s bad dream.", watch: "The one perfect take, and what was not running."),
         "set.direct": Homage("onceupon", "A man comes to the court of Naser al-Din Shah with a camera, and from then on everybody wants to be in the picture, the Shah most of all. Tell them what to do before they tell you.", watch: "Old Iranian films that suddenly come to life. How many do you know?"),
+        "set.inside": Homage("sherlock", "Buster Keaton walks into the film that is running on his own screen, and it takes no notice of him. He sits down on a bench, there is a cut, and the bench is gone. Nobody has ever explained a cut better.", watch: "Where he stands before every cut, and where he stands after it."),
     ]
 
     /// For the room in which voices are changed.

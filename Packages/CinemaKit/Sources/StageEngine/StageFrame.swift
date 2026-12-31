@@ -60,10 +60,14 @@ public struct StageFrame: Sendable {
     public var isCut = false
     /// Looks at the set from here instead of through the film camera, which then shows up as an object.
     public var viewer: CameraState?
+    /// The film camera stands where it looks from, for everybody who walks about to see.
+    public var showsCamera = true
     /// Nobody wants a lamp stand before their eyes: none is drawn nearer to the viewer than this, in metres.
     public var clearance: Float = 0
     /// The one whom the viewer walks behind, by id. Whoever comes between the two of them dissolves.
     public var followed: String?
+    /// Faces that the viewer has come for. A lamp, a board or a camera that gets between them and the viewer is only a shade of itself.
+    public var watched: [SIMD3<Float>] = []
     /// How far the eye of somebody who walks about opens in the dark. In a studio it stops early, and the dark stays dark.
     public var darkest: Float = 4
     /// Brightness multiplier from lamps that pulse with the mains.
@@ -87,6 +91,8 @@ public struct StageFrame: Sendable {
         /// Pieces of the set that are out of this picture. A wall on wheels may stand in one picture and not in the other.
         public var struck: Set<String>
         public var grade = Grade.neutral
+        /// Whoever is on the set and not in the film, by id: they are painted out like the lamps.
+        public var hidden: Set<String> = []
         /// Where it lies on the glass besides, in shares of the view from the top left.
         public var place: FrameWindow?
 

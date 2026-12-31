@@ -140,7 +140,7 @@ extension StageRenderer {
         let isThroughLens = p.frame.viewer == nil
         var u = LabUniforms()
         let balance = ColorScience.whiteBalance(
-            kelvin: isThroughLens ? camera.whiteBalance : 5000, tint: isThroughLens ? camera.tint : 0
+            kelvin: isThroughLens ? camera.whiteBalance : Self.eyeBalance(p.frame), tint: isThroughLens ? camera.tint : 0
         )
         u.whiteBalance = simd_float4x4(columns: (
             SIMD4(SIMD3<Float>(balance.columns.0), 0), SIMD4(SIMD3<Float>(balance.columns.1), 0), SIMD4(SIMD3<Float>(balance.columns.2), 0), SIMD4(0, 0, 0, 1)
@@ -208,6 +208,14 @@ extension StageRenderer {
             u.plate = SIMD4(Float(pow(2, key.plateExposure)), Float(key.plateBlur * 6), Float(key.blackLift), Float(max(key.plateScale, 0.2)))
         }
         return u
+    }
+
+    /// Eyes get used to lamplight, but never quite. Whoever stands on a set sees it half way between daylight and what the
+    /// film camera is set to.
+    static func eyeBalance(_ frame: StageFrame) -> Double {
+        let daylight = 5000.0
+        guard frame.isAtWork else { return daylight }
+        return 2e6 / (1e6 / daylight + 1e6 / min(max(frame.state.camera.whiteBalance, 2400), 7500))
     }
 
     private func develop(

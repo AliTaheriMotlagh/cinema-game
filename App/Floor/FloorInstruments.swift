@@ -11,10 +11,11 @@ struct FloorInstruments: View {
     var showsPicture = true
     var showsNeedles = true
 
-    static func width(in room: CGSize) -> CGFloat { room.isTall ? min(room.width * 0.56, px(240)) : min(room.width * 0.27, px(330)) }
+    /// - Parameter isLarge: For somebody who changes the picture, and has to see what became of it.
+    static func width(in room: CGSize, isLarge: Bool = false) -> CGFloat { room.isTall ? min(room.width * (isLarge ? 0.62 : 0.56), px(isLarge ? 300 : 240)) : min(room.width * (isLarge ? 0.33 : 0.27), px(isLarge ? 430 : 330)) }
 
     var body: some View {
-        let width = Self.width(in: room)
+        let width = Self.width(in: room, isLarge: host.board != nil)
         VStack(alignment: .trailing, spacing: px(6)) {
             if showsPicture, host.isFeedWanted { LivePicture(host: host, stands: stands).frame(width: width, height: width * 9 / 16) }
             if showsNeedles, !host.needles.isEmpty {
@@ -29,6 +30,12 @@ private struct LivePicture: View {
     var host: FloorHost
     var stands: Bool
 
+    /// Whose picture it is: of the film as it was, or of what the player has made of it.
+    private var status: String {
+        guard let board = host.board else { return host.isRolling ? say("REC") : say("STBY") }
+        return board.isComparing || board.changed.isEmpty && board.about == nil ? say("The film") : say("Your version")
+    }
+
     var body: some View {
         Color.clear
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { host.panes[stands] = $0 }
@@ -36,16 +43,23 @@ private struct LivePicture: View {
             .overlay(alignment: .topLeading) {
                 HStack(spacing: px(4)) {
                     Circle().fill(host.isRolling ? Theme.record : .white.opacity(0.45)).frame(width: px(6))
-                    Text(host.isRolling ? say("REC") : say("STBY")).font(.gear(10)).foregroundStyle(.white)
+                    Text(status).font(.gear(10)).foregroundStyle(.white)
                 }
                 .padding(.horizontal, px(5)).padding(.vertical, px(2)).background(.black.opacity(0.5), in: .rect(cornerRadius: px(3))).padding(px(5))
             }
+            .overlay(alignment: .bottom) {
+                if host.board?.isInPicture == true {
+                    Text(say("You are in the picture")).font(.label(11.5)).foregroundStyle(Theme.black).lineLimit(1).minimumScaleFactor(0.7).padding(.horizontal, px(8)).padding(.vertical, px(3)).background(Theme.lamp, in: .capsule).padding(px(6)).transition(.opacity).accessibilityIdentifier("inPicture")
+                }
+            }
+            .animation(.easeOut(duration: 0.2), value: host.board?.isInPicture)
             .onDisappear { host.panes[stands] = nil }
             .accessibilityElement().accessibilityLabel(say("What the film camera sees")).accessibilityIdentifier("livePicture")
     }
 }
 
-/// A needle on its scale: green is where it belongs. The value moves with every picture, so it is drawn and not laid out.
+/// A needle on its scale: green is where it belongs. When it may stand anywhere there is no green. The value moves with every
+/// picture, so it is drawn and not laid out.
 private struct NeedleScale: View {
     @Environment(Stage.self) private var stage
     var host: FloorHost
@@ -59,7 +73,7 @@ private struct NeedleScale: View {
                 let high = px(7), bar = CGRect(x: 0, y: size.height - high, width: size.width, height: high), isGood = gauge.good.contains(gauge.value)
                 let good = CGRect(x: size.width * gauge.good.lowerBound, y: bar.minY, width: size.width * (gauge.good.upperBound - gauge.good.lowerBound), height: high)
                 context.fill(Path(roundedRect: bar, cornerRadius: high / 2), with: .color(.white.opacity(0.16)))
-                context.fill(Path(roundedRect: good, cornerRadius: high / 2), with: .color(Theme.good.opacity(0.45)))
+                if gauge.good != 0 ... 1 { context.fill(Path(roundedRect: good, cornerRadius: high / 2), with: .color(Theme.good.opacity(0.45))) }
                 let x = min(size.width - px(2), max(px(2), size.width * gauge.value))
                 context.fill(Path(roundedRect: CGRect(x: x - px(1.75), y: bar.minY - px(4), width: px(3.5), height: high + px(4)), cornerRadius: px(1.5)), with: .color(isGood ? .white : Theme.record))
                 if !gauge.text.isEmpty { context.draw(Text(gauge.text).font(.gear(12)).foregroundStyle(isGood ? .white : Theme.record), at: CGPoint(x: size.width, y: 0), anchor: .topTrailing) }

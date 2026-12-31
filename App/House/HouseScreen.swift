@@ -29,7 +29,8 @@ struct HouseScreen: View {
                 }
                 .padding(.bottom, px(60))
             }
-            .scrollClipDisabled() }
+            .scrollClipDisabled()
+            }
             BackButton().inCorner()
         }
         .background(Theme.black)

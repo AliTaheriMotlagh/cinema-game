@@ -1,10 +1,11 @@
 #!/bin/bash
 # Lets the game walk through its screens and photographs each one when it says it is ready.
 #
-#     Tools/tour.sh <booted simulator, or "mac"> <RollCredits.app> <folder for the pictures> [short|cut|full|days|own|house|voices|menus|floor|films] [en|fa]
+#     Tools/tour.sh <booted simulator, or "mac"> <RollCredits.app> <folder for the pictures> [short|cut|full|days|own|house|voices|menus|floor|films|inside] [en|fa] [more switches]
 set -uo pipefail
 device=$1 app=$2 out=$3 flag=-tour language=${5:-en}
-case ${4:-short} in cut) flag=-cuttingTour;; full) flag=-fullTour;; days) flag=-dayTour;; own) flag=-ownTour;; house) flag=-houseTour;; voices) flag=-voiceTour;; menus) flag=-menuTour;; floor) flag=-floorTour;; films) flag=-filmTour;; esac
+case ${4:-short} in cut) flag=-cuttingTour;; full) flag=-fullTour;; days) flag=-dayTour;; own) flag=-ownTour;; house) flag=-houseTour;; voices) flag=-voiceTour;; menus) flag=-menuTour;; floor) flag=-floorTour;; films) flag=-filmTour;; inside) flag=-insideTour;; esac
+more=("${@:6}")
 mkdir -p "$out"
 out=$(cd "$out" && pwd) log=$out/tour.log
 : > "$log"
@@ -18,7 +19,7 @@ if [ "$device" = mac ]; then
     cp -cR "$app" "$copy" 2> /dev/null || cp -R "$app" "$copy"
     codesign --force --sign - "$copy" 2> /dev/null
     app=$copy
-    "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" > "$log" 2> "$log.err" &
+    "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err" &
     game=$!
     # Only the window of the game. Whatever else is open on this Mac is nobody's business.
     window=
@@ -46,7 +47,7 @@ else
     # A simulator keeps everything under /tmp to itself, so the log lies where both of us can read it.
     log=$notes/tour.log
     : > "$log"
-    xcrun simctl launch --terminate-running-process --stdout="$log" --stderr="$log.err" "$device" "$id" -freshStart $flag -hush YES -language "$language" > /dev/null || { echo "The game did not launch"; exit 1; }
+    xcrun simctl launch --terminate-running-process --stdout="$log" --stderr="$log.err" "$device" "$id" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > /dev/null || { echo "The game did not launch"; exit 1; }
     shoot() { xcrun simctl io "$device" screenshot --type=jpeg "$1" > /dev/null 2>&1; }
     # Asked for as a whole: grep leaving early would look like a crash.
     runs() { local all; all=$(xcrun simctl spawn "$device" launchctl list 2> /dev/null); case $all in *"$id"* | "") true;; *) false;; esac; }

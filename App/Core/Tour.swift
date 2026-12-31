@@ -10,7 +10,7 @@ enum Tour {
     private static let samples = ["op.closeup", "dp.nd", "gf.three", "pd.palette", "vx.key", "cl.balance", "di.block", "op.pan", "fp.rack", "so.boom", "op.zolly", "gr.dolly", "ac.clap", "fo.steps", "ad.day", "pr.budget", "sd.mix", "cm.score", "st.fall", "wr.subtext", "sc.continuity", "ca.read", "di.eyes", "di.rhyme", "ed.join", "ar.caption", "wr.secret", "ac.small", "id.pitch", "op.moment", "ed.hold"]
 
     /// Named like the switch on the command line that asks for it.
-    enum Kind: String, CaseIterable { case short = "tour", cutting = "cuttingTour", full = "fullTour", days = "dayTour", own = "ownTour", house = "houseTour", voices = "voiceTour", menus = "menuTour", floor = "floorTour", films = "filmTour" }
+    enum Kind: String, CaseIterable { case short = "tour", cutting = "cuttingTour", full = "fullTour", days = "dayTour", own = "ownTour", house = "houseTour", voices = "voiceTour", menus = "menuTour", floor = "floorTour", films = "filmTour", inside = "insideTour" }
 
     static func run(_ game: Game, _ kind: Kind) async {
         try? await Task.sleep(for: .seconds(3))
@@ -36,6 +36,7 @@ enum Tour {
         case .menus: await menus(game)
         case .floor: await floor(game)
         case .films: await films(game)
+        case .inside: await inside(game)
         }
         LaunchPlan.log("tour over")
     }
@@ -54,8 +55,22 @@ enum Tour {
         try? await Task.sleep(for: .seconds(1))
     }
 
+    /// Scenes of real films to walk about in: one from the first look to the card at the end, and a visit to others.
+    private static func inside(_ game: Game) async {
+        for scene in LaunchPlan.current.floor.map({ [$0] }) ?? ["subject1", "rooftop1", "ring1"] {
+            var isOver = false
+            game.guide = { await stop("\(scene)-\($0)", seconds: 0.2); isOver = $0 == "after" }
+            game.path = [.sets, .inside(scene)]
+            await until(500) { isOver }
+            game.guide = nil
+        }
+        game.path = []
+        try? await Task.sleep(for: .seconds(1))
+    }
+
     /// The real films: the list, the shelf, one that is silent and one that speaks, and a game with the cuts of each.
     private static func films(_ game: Game) async {
+        await visit(game, "60-a-title", [], seconds: 2)
         await visit(game, "60-films", [.films], seconds: 3)
         await visit(game, "61-shelf", [.classics, .classic("haji")], seconds: 2)
         for story in ["subject", "murder"] {

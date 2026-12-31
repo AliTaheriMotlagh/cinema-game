@@ -43,6 +43,7 @@ public extension Classic {
         Classic("nosferatu", "Nosferatu|the film", 1922, "F. W. Murnau", "The first great vampire. He is most frightening when he is only a shadow."),
         Classic("nanook", "Nanook of the North|the film", 1922, "Robert J. Flaherty", "A hunter and his family in the ice. The documentary begins here, and so does the argument about it."),
         Classic("safetylast", "Safety Last!|the film", 1923, "Fred C. Newmeyer and Sam Taylor", "A man with glasses hangs from the hand of a clock, high above the street."),
+        Classic("sherlock", "Sherlock Jr.|the film", 1924, "Buster Keaton", "A projectionist falls asleep and walks into the film on his own screen. Every cut throws him somewhere else."),
         Classic("girlshy", "Girl Shy|the film", 1924, "Fred C. Newmeyer and Sam Taylor", "A boy who stutters writes a book about how to win women, and then he has to race to a wedding."),
         Classic("phantom", "The Phantom of the Opera|the film", 1925, "Rupert Julian", "A masked man lives under the opera house and loves a singer. Lon Chaney made his face himself, and nobody was allowed to see it beforehand."),
         Classic("general", "The General|the film", 1926, "Buster Keaton and Clyde Bruckman", "A man, a locomotive, and an army on either side. Nobody ever ran on a moving train like that."),

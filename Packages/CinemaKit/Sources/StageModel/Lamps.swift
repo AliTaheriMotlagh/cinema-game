@@ -249,6 +249,14 @@ public struct GripPiece: Codable, Hashable, Identifiable, Sendable {
         self.height = height
     }
 
+    /// The cloth is in the way of a look from here to there.
+    public func stands(between a: SIMD3<Float>, and b: SIMD3<Float>) -> Bool {
+        let back = orientation.inverse, from = back.act(a - position), to = back.act(b - position)
+        guard from.z * to.z < 0 else { return false }
+        let at = from + (to - from) * (from.z / (from.z - to.z))
+        return abs(at.x) < width / 2 && abs(at.y) < height / 2
+    }
+
     public var orientation: simd_quatf {
         simd_quatf(angle: yaw, axis: SIMD3(0, 1, 0)) * simd_quatf(angle: pitch, axis: SIMD3(1, 0, 0))
     }

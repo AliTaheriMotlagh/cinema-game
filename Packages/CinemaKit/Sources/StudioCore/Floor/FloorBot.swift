@@ -50,6 +50,7 @@ public struct FloorBot: Sendable {
         if lazy > 0.5, game is RunGame, world.isRolling { out.go = SIMD2(sin(Float(world.time)), cos(Float(world.time))) * 0.6 }
         // They have a look round, find the first things, and then they think that this is all.
         if lazy > 0.5, let call = game as? CallGame, call.isSearching, call.found >= 2 { return Hands() }
+        if lazy > 0.5, let inside = game as? InsideGame, inside.board.wish == nil, inside.board.isHeard, !world.isPerforming { return Hands(acts: [.pick("enough")]) }
         if var look = move.look {
             // A beginner is late, and looks a little beside it.
             let clock = Float(world.time)
@@ -82,6 +83,11 @@ public struct FloorBot: Sendable {
             questions += 1
             // Half of what a careless one says is wrong.
             if lazy > 0.5, questions.isMultiple(of: 2) { out.acts = [.choose((i + 1) % world.choices.count)]; return out }
+        }
+        // Whoever has their thoughts elsewhere shows something before anything has changed, and never looks at the floor.
+        if case let .pick(id) = act, lazy > 0.5, id.hasPrefix("way.") {
+            questions += 1
+            if questions.isMultiple(of: 2) { out.acts = [.pick("show")]; return out }
         }
         if case let .choose(i) = act, world.choices.indices.contains(i), world.choices[i].id == "keep" {
             asked += 1

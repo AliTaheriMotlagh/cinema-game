@@ -108,7 +108,9 @@ fragment float4 labFragment(
     if (lab.eye > 0.0) {
         float own = log2(max(luminance(color), 1e-5) / 0.18), around = log2(max(luminance(wide), 1e-5) / 0.18);
         float off = mix(own, around, 0.6), beyond = sign(off) * max(abs(off) - 1.0, 0.0);
-        color *= exp2(-beyond * lab.eye);
+        // From inside a room it sees the street through the window, where film is only white.
+        float glare = max(off - 2.0, 0.0);
+        color *= exp2(-(beyond + glare) * lab.eye);
     }
 
     float3x3 balance = float3x3(lab.whiteBalance[0].xyz, lab.whiteBalance[1].xyz, lab.whiteBalance[2].xyz);
@@ -178,7 +180,7 @@ fragment float4 labFragment(
         float3 dyed = saturate(graded) * lab.dye.rgb;
         // One colour more, put on by hand. Only a cloth is ever that red: no skin, no wood and no brick.
         float deep = color.r / max(max(color.g, color.b), 1e-4);
-        dyed = mix(dyed, saturate(luminance(saturate(graded)) * 1.9) * lab.paint.rgb, lab.paint.w * smoothstep(4.4, 6.6, deep));
+        dyed = mix(dyed, saturate(luminance(saturate(graded)) * 1.9) * lab.paint.rgb, lab.paint.w * smoothstep(5.4, 7.0, deep));
         graded = lab.lookShadow.w + dyed * (1.0 - lab.lookShadow.w);
         if (lab.view == MONITOR_BLACK_AND_WHITE) { graded = float3(luminance(graded)); }
     }

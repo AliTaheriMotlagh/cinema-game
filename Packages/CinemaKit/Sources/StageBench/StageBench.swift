@@ -151,9 +151,14 @@ public final class StageBench {
     /// A day on the set of a scene, with everybody in their place.
     public func day(_ scene: String, cast: String, seed: UInt64 = 1) throws -> SetDay {
         let film = try rehearsal(scene), set = film.state.set, name = try FloorPlan.set(set, manifest: content.manifest(set)), manifest = try content.manifest(name)
-        let story = Story.all.first { $0.scenes.contains { $0.id == scene } } ?? Story.all[0]
-        let ground = try Ground(content.built(name), struck: FloorPlan.struck(manifest), standing: FloorPlan(manifest).footprints)
-        return try SetDay(film: film, story: story, cast: cast, manifest: manifest, ground: ground, troupe: troupe(SetDay.bodies(for: film.script, cast: cast)), seed: seed)
+        let ground = try Ground(content.built(name), struck: FloorPlan.struck(manifest).union(film.state.struck), standing: FloorPlan(manifest).footprints)
+        return try SetDay(film: film, story: .of(scene), cast: cast, manifest: manifest, ground: ground, troupe: troupe(SetDay.bodies(for: film.script, cast: cast)), seed: seed)
+    }
+
+    /// A scene for somebody who walks into it, on the set with the hall round it and with all of its shots.
+    public func inside(_ id: String) throws -> InsideScene {
+        let day = try day(id, cast: "frank"), call = try self.call(day.film)
+        return InsideScene(film: day.film, story: day.story, manifest: day.world.manifest, call: call)
     }
 
     /// What somebody on the floor sees, or the film camera when there is no eye. `monitor` is where its picture lies on the glass.
@@ -175,8 +180,19 @@ public final class StageBench {
         if let eye, let me = world.people[FloorWorld.player]?.eyes { (frame.clearance, frame.followed) = (simd_distance(eye.position, me) + 0.1, FloorWorld.player) }
         frame.hidesGear = eye == nil
         frame.isCut = true
-        frame.darkest = world.manifest.hall == nil ? 4 : 0.12
-        if eye != nil, let film = world.monitor(like: day.film.state) { frame.feed = .init(camera: film.camera, struck: film.struck, place: world.isFeedWanted ? monitor : nil) }
+        (frame.darkest, frame.watched) = (world.darkest, world.watched)
+        if eye != nil, let film = world.monitor(like: day.film.state) {
+            var feed = StageFrame.Feed(camera: film.camera, struck: film.struck, place: world.isFeedWanted ? monitor : nil)
+            (feed.grade, feed.hidden) = (world.look?.grade ?? .neutral, world.unseen)
+            frame.feed = feed
+        }
+        // Whoever looks through the film camera sees what the film shows, in its colours and without anybody who works there.
+        if let look = world.look, eye == nil || look.isEverywhere { frame.grade = look.grade }
+        if eye == nil {
+            frame.crew.removeAll { world.unseen.contains($0.id) }
+            frame.state.actors.removeAll { world.unseen.contains($0.id) }
+        }
+        frame.showsCamera = !world.isCameraHidden
         return frame
     }
 
@@ -221,7 +237,7 @@ public final class StageBench {
     public func scene(_ id: String) throws -> (call: CrewCall, work: SceneWork, performance: Performance) {
         let script = ScriptScene.named(id), manifest = try content.manifest(script.set)
         let actors = script.actors(cast: ScriptScene.defaultCast[id] ?? [:], manifest: manifest)
-        var work = SceneWork(scene: id, state: StageState(set: script.set, camera: AutoCrew.stock(for: script), actors: actors, atmosphere: script.atmosphere()))
+        var work = SceneWork(scene: id, state: StageState(set: script.set, camera: AutoCrew.stock(for: script), actors: actors, practicals: script.practicals, atmosphere: script.atmosphere(), struck: script.struck))
         let call = try self.call(work), play = call.rehearse(work)
         work.performance = play
         return (call, work, play)

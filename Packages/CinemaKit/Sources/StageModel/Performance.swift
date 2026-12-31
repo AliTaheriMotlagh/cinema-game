@@ -700,7 +700,9 @@ public struct PerformanceBuilder: Sendable {
         }
         for one in acts {
             if let motion = one.act.motion {
-                let clip = Act.clip(motion, female: track.isFemale), isSeated = track.stance(at: one.from) == .sit, length = one.act.again ?? one.to - one.from
+                let clip = Act.clip(motion, female: track.isFemale), length = one.act.again ?? one.to - one.from
+                // Somebody begins to speak before they have quite sat down.
+                let isSeated = track.stance(at: min(one.from + 0.5, one.to)) == .sit
                 for start in stride(from: one.from, to: max(one.from + 0.01, one.to - 0.3), by: max(length, 0.3)) {
                     // Whoever sits stays seated, and does it with everything above the belt.
                     if isSeated {

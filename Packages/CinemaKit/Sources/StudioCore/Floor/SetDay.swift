@@ -19,6 +19,8 @@ public struct SetDay: Sendable {
     /// Whom the player is talking to.
     public private(set) var talk: String?
     public private(set) var prompt: FloorPrompt?
+    /// The scene for whoever wants to walk into it. It takes a moment to shoot it from every side, so somebody may do that before.
+    public var inside: InsideScene?
     /// Whoever comes for the first time is shown round.
     private var isNew = false
     private var isGreeted = false
@@ -97,10 +99,19 @@ public struct SetDay: Sendable {
         return out
     }
 
-    /// Everybody whose body is needed on this set, whichever part the player takes.
+    /// Everybody whose body is needed on this set, whichever part the player takes, and when they walk into the scene.
     public static func bodies(for scene: ScriptScene, cast: String) -> [String] {
         let parts = scene.marks.keys.sorted().map { partner(in: scene, as: $0, cast: cast) }
-        return Array(Set(CrewMember.all.map(\.id) + [cast] + parts)).sorted()
+        return Array(company(of: scene).union(CrewMember.all.map(\.id) + [cast] + parts + [double(for: cast, in: scene)].compactMap(\.self))).sorted()
+    }
+
+    /// Everybody whom one sees in the scene, with those who have no words.
+    static func company(of scene: ScriptScene) -> Set<String> { Set((ScriptScene.defaultCast[scene.id] ?? [:]).values).union(Staging.of(scene.id).extras.map(\.cast)) }
+
+    /// Nobody meets themselves. Whoever walks into a scene in which their own body plays gets another one for as long as that takes.
+    static func double(for cast: String, in scene: ScriptScene) -> String? {
+        let company = company(of: scene), isFemale = CastMember.named(cast).isFemale
+        return company.contains(cast) ? CastMember.all.first { $0.isFemale == isFemale && !company.contains($0.id) }?.id : nil
     }
 
     /// Who plays a part when the player plays another one: whoever was cast for it, unless that is the player.
@@ -140,6 +151,9 @@ public struct SetDay: Sendable {
         start(id)
     }
 
+    /// What somebody says in the scene that is played round the player. In a silent film it is what its card says.
+    public var overheard: (part: String, words: String)? { world.living?.lines.last.map { ($0.part, film.page == nil ? $0.line.text.said : $0.line.text) } }
+
     /// Whom the player is dealing with, for an eye that wants to see both.
     public var partner: String? {
         if let talk { return talk }
@@ -158,7 +172,7 @@ public struct SetDay: Sendable {
         case let .walk(place): walk(to: place)
         case .finder: if canLook { world.isInFinder.toggle() }
         case .leave: if talk != nil { closeTalk() } else if world.isInFinder, canLook { world.isInFinder = false }
-        case .choose, .lookAway, .speak: break
+        case .choose, .lookAway, .speak, .pick: break
         }
     }
 
@@ -229,7 +243,7 @@ public struct SetDay: Sendable {
 
     private mutating func offer(_ id: String) {
         var all: [FloorChoice] = []
-        if game == nil { all += FloorTask.tasks(of: id).filter { Self.isReady($0.id) }.map { FloorChoice("task.\($0.id)", $0.ask, $0.title) } }
+        if game == nil || game is InsideGame { all += FloorTask.tasks(of: id).filter { Self.isReady($0.id) && $0.id != game?.task.id }.map { FloorChoice("task.\($0.id)", $0.ask, $0.title) } }
         if CrewMember.named(id)?.tips.isEmpty == false { all.append(FloorChoice("tip", "What should I know about your work?")) }
         all.append(FloorChoice("bye", "I will let you work."))
         world.choices = all
@@ -282,6 +296,7 @@ public struct SetDay: Sendable {
         case "set.direct": { DirectGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.call": { CallGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.run": { RunGame($0.film, story: $0.story, cast: $0.cast) }
+        case "set.inside": { day in InsideGame(day.film, story: day.story, cast: day.cast, scene: day.inside ?? InsideScene(film: day.film, story: day.story, manifest: day.world.manifest, call: CrewCall(troupe: day.world.floor.troupe, manifest: day.world.manifest))) }
         default: nil
         }
     }

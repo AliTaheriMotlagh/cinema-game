@@ -109,13 +109,18 @@ struct CallSheet: View {
 
     private var jobs: some View {
         VStack(alignment: .leading, spacing: px(8)) {
+            // Whoever comes for a real film wants to be in it first, and to look round afterwards.
+            let all = FloorTask.offered(in: host.story), isReal = host.story.source != nil
+            if isReal { row(all[0]) }
             JobRow(symbol: "figure.walk", title: "Look round", note: "Talk to whoever you like. Everybody has work for you.", colour: .white, stars: nil, isOn: host.job == nil) { host.job = nil }.accessibilityIdentifier("job.look")
-            ForEach(FloorTask.ready) { task in
-                let isOut = task.needsBothHands && !Self.hasBothHands
-                JobRow(symbol: task.symbol, title: task.title, note: isOut ? "This one needs a game controller." : task.note, colour: Theme.paper(Role.named(task.role).department), stars: game.progress.stars("\(task.id).\(host.scene.id)"), isOn: host.job == task) { host.job = task }
-                    .disabled(isOut).accessibilityIdentifier("job.\(task.id)")
-            }
+            ForEach(isReal ? Array(all.dropFirst()) : all) { row($0) }
         }
+    }
+
+    private func row(_ task: FloorTask) -> some View {
+        let isOut = task.needsBothHands && !Self.hasBothHands
+        return JobRow(symbol: task.symbol, title: task.title, note: isOut ? "This one needs a game controller." : task.note, colour: Theme.paper(Role.named(task.role).department), stars: game.progress.stars("\(task.id).\(host.scene.id)"), isOn: host.job == task) { host.job = task }
+            .disabled(isOut).accessibilityIdentifier("job.\(task.id)")
     }
 
     /// A thumb for the feet and one for the eyes. The remote of a television has one for both.

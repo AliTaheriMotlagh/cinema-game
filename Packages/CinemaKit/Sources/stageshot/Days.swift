@@ -26,10 +26,17 @@ enum Days {
         }
         var eye = Companion(behind: day.world.player?.walker.facing ?? 0), shot = option("from").flatMap(Double.init) ?? 0, metered = 0.0, title = "", prompt = "", last = Date(), work = 0.0, steps = 0, crowd: [String] = [], strays: [String: Double] = [:], near: [String] = []
         let dt: Float = 1.0 / 30, ceiling = Float(day.world.manifest.hall == nil ? 6 : 5)
+        var began: Double?, hasPicked = false
         func note(_ text: String) { print(String(format: "%6.1f  ", day.world.time) + text) }
         while day.world.time < longest {
             last = Date()
-            let hands = bot.play(day, eye: SIMD2(eye.yaw, eye.pitch), dt: dt)
+            // --pick way.hour.night,way.light.below: what somebody touches on the desk of a scene, who then only stands and looks.
+            var hands = bot.play(day, eye: SIMD2(eye.yaw, eye.pitch), dt: dt)
+            if let picks = option("pick"), day.game is InsideGame {
+                (hands.acts, hands.go, hands.turn, hands.wheel) = ([], .zero, .zero, 0)
+                if began == nil { began = day.world.time }
+                if !hasPicked, day.world.time > (began ?? 0) + 1 { hasPicked = true; for id in picks.split(separator: ",") { day.act(.pick(String(id))) } }
+            }
             for act in hands.acts {
                 // --undo ID: what is switched on is switched off again before the next press, as by somebody who forgets it.
                 if case .use = act, let id = option("undo"), let i = day.world.choices.firstIndex(where: { $0.id == id && $0.isOn }) { day.act(.choose(i)) }
@@ -53,6 +60,22 @@ enum Days {
                 }
             }
             if day.world.title != title { title = day.world.title; note("title: \(title)") }
+            // --eye: where the player stands and from where one sees them, once a second.
+            if CommandLine.arguments.contains("--eye"), steps % 30 == 0, let me = day.world.player { note(String(format: "player at %.2f %.2f, eye at %.2f %.2f %.2f yaw %.2f pitch %.2f", me.place.x, me.place.y, eye.camera.position.x, eye.camera.position.y, eye.camera.position.z, eye.yaw, eye.pitch) + (day.world.goal.map { String(format: ", goal at %.2f %.2f", $0.place.x, $0.place.z) } ?? "") + ", tape " + day.world.tape.map { String(format: "%@ %.2f %.2f", $0.id, $0.place.x, $0.place.y) }.joined(separator: ", ") + ", people " + day.world.floor.people.map { String(format: "%@ %.2f %.2f", $0.id, $0.place.x, $0.place.y) }.joined(separator: ", ")) }
+            // --around: what stands within three metres of the player's eye, once a second.
+            if CommandLine.arguments.contains("--around"), steps % 30 == 0 {
+                let from = eye.camera.position, picture = bench.frame(of: day, from: eye.camera)
+                func far(_ at: SIMD3<Float>) -> Float { simd_distance(SIMD2(at.x, at.z), SIMD2(from.x, from.z)) }
+                note(String(format: "eye at %.2f %.2f %.2f", from.x, from.y, from.z))
+                for one in picture.state.grip where far(one.position) < 3 { note(String(format: "   cloth %@ %@ at %.2f %.2f %.2f, %.2f x %.2f", one.id, one.kind.rawValue, one.position.x, one.position.y, one.position.z, one.width, one.height)) }
+                for one in picture.state.lights where far(one.position) < 3 { note(String(format: "   lamp %@ %@ at %.2f %.2f %.2f, %@ %.2f", one.id, one.fixture, one.position.x, one.position.y, one.position.z, one.diffusion.rawValue, one.diffusion.frameSize)) }
+                for one in picture.dressing + picture.exhibits where far(one.position) < 3 { note(String(format: "   thing %@ %@ %@ at %.2f %.2f %.2f", one.id, one.item, one.model, one.position.x, one.position.y, one.position.z)) }
+            }
+            // --board: what lies on the desk of whoever walks about in the scene.
+            if CommandLine.arguments.contains("--board"), steps % 30 == 0, let inside = day.game as? InsideGame, let living = day.world.living {
+                let one = inside.board
+                note(String(format: "%4.1f of %.1f s  %@  %@  ", living.time, living.length, one.changed.map { "\($0.rawValue).\(inside.version[$0])" }.joined(separator: " "), one.about ?? "-") + day.world.gauges.map { String(format: "%@ %.2f%@", String($0.id.prefix(4)), $0.value, $0.good == 0 ... 1 ? "" : $0.good.contains($0.value) ? "✓" : "✗") }.joined(separator: " ") + (one.isInPicture ? "  YOU ARE IN THE PICTURE" : ""))
+            }
             if (day.prompt?.id ?? "") != prompt { prompt = day.prompt?.id ?? ""; if !prompt.isEmpty { note("prompt: \(prompt)") } }
             // --watch NAME: where somebody is, what they still have to do, and who and what is next to them.
             if let name = option("watch"), steps % 15 == 0, let who = day.world.floor[name] {

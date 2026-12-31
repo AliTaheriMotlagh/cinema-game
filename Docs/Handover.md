@@ -21,22 +21,35 @@ one thing at a time: package tests, or one simulator, or one build.
 ## What works
 
 **On set** (`App/Floor`, `StudioCore/Floor`) is a studio to walk about in with a body of one's own, on glass, with keys, a mouse or
-a controller. Eight jobs can be done there in 27 scenes on eleven sets: acting, fetching, slate, boom, key light, camera, getting the set ready
-and calling the roll, and directing. Each has its steps, somebody who shows it, a verdict by the crew, dailies on the monitor, and a
-way into the film builder.
+a controller. Nine jobs can be done there in 20 scenes on eleven sets: walking into the scene and changing it, acting, fetching, slate, boom, key
+light, camera, getting the set ready and calling the roll, and directing. Each has its steps, somebody who shows it, a verdict by the crew, dailies on
+the monitor, and a way into the film builder.
 
 Seven kinds of lesson, 113 lessons for 31 jobs, the director's road with five shooting days, a working day for each of the
-31 jobs, 21 stories, ten jobs in the film builder with a call to answer after each, premiere, reviews, credits, export and
-sharing. All of it in English and in Persian, with one switch on the first screen. The actors and the crew speak both
+31 jobs, twelve stories from eight real films and five to practise on, ten jobs in the film builder with a call to answer after each, premiere,
+reviews, credits, export and sharing. All of it in English and in Persian, with one switch on the first screen. The actors and the crew speak both
 languages, with voices that the game brings along and makes on the device (`SoundLab/Speech`, `Content/voices`).
+
+**Real films** (`FilmStories.swift`, `FilmScenes.swift`, `Originals.swift`, `Prints.swift`, `CutGame.swift`) are new since 31 December 2026, and they are what the
+owner of the game wants above all: no invented story, no invented line. Twelve scenes from eight films that nobody has to be asked for are played
+word for word, with the cards of the silent ones, the places of the camera and the cuts of the film, and for many cuts a sentence on why. The words are
+compared with `Docs/Transcripts` by a test. Each film hangs on the projector in several prints (as it was, black and white, the baths of the
+twenties, two and three strips, in colour), each with its reason, and the screen says which colours are ours. `CutGame` stops the film at its cuts and
+asks what comes next. Which films, and why they are free, is in [Films.md](Films.md); how another one gets in, in
+[Architecture.md](Architecture.md). Sixteen invented scripts of 1.5 and 2.0 gave way to them (`Story.retired`): nobody is offered them any more, and only a
+film that a player had saved with one of them still opens.
+
+**Walk into the scene** (`StudioCore/Inside`, `App/Floor/InsideDesk.swift`, the job `set.inside`). The actors play the scene round the player, again and again. On
+the desk lie seven stations: light, camera, lens, hour, colours, acting and cuts, each with several ways and the reason for every one. Four needles say what it
+does to whoever watches. Frank asks for a feeling, one after the other, and there is always more than one way to it. Crosses on the floor show where the camera of
+the film stood; whoever steps on one looks through it and reads why. One key changes between the film and one's own version.
 
 **The famous films** (`Classics.swift`, `ClassicFilms.swift`, `ClassicLessons.swift`, `ClassicScenes.swift`, `App/Screens/ClassicsScreen.swift`) are
 new in 2.0. A `Classic` is a film with its title, year, director and a sentence on why people still talk about it. A `Homage` ties one
 place in the game to one film: what the film does there, and what to look out for. Every scene, lesson, working day, decision,
 job on the set and rule has one, and a test says so. Whoever adds a scene or a lesson adds its homage, with facts read at a source
-([Films.md](Films.md)). The game never holds a picture, a line, music or a poster of a film, and no scene of it retells one of theirs:
-it takes the situation and the way it was told, with other people and other words. `Classic.ofTheDay` picks the film on the first
-screen. The ten scripts of `StoriesAfter.swift` were written from their films in this way.
+([Films.md](Films.md)). Of a film that has an owner the game holds no picture, line, music or poster. `Classic.ofTheDay` picks the film on the first
+screen.
 
 **Finding one's way** (`RootView.swift`). The title shows every room, and nothing is behind anything. Below the way back stands a
 way home as soon as somebody is two rooms in (`BackButton().inCorner()`). A list that leads to pages goes into `Returning`, and then
@@ -48,8 +61,8 @@ and otherwise stands where the partner stands. Some stories have a rule of their
 the page of the film.
 
 **Eleven places.** Office, living room, alley, desert and studio were there from the beginning. Since 1.5 there are a café, an interview
-room, a hospital corridor, a classroom, an old house with a courtyard, and a roof over the city, and a film for each of them
-(`StoriesAway.swift`). 43 things from them can be put into a place of one's own. How to make another one is in
+room, a hospital corridor, a classroom, an old house with a courtyard, and a roof over the city. The scenes of the real films stand in
+them, and some stand in a place that is not quite theirs (road map, point 3). 43 things from them can be put into a place of one's own. How to make another one is in
 [Architecture.md](Architecture.md), under "Adding a place".
 
 **The rental house** (`App/House`) has 102 models of real equipment: walk round them, take them apart and put them together,
@@ -138,12 +151,11 @@ The road map has the details and a design for each of these. In short:
 
 1. **On the real phone:** the screens beside the walkable set, microphone, haptics, half an hour without a cable.
 2. **Two more jobs on the walkable set:** continuity (`set.match`) and last looks (`set.looks`). `FloorTask.all` names both already.
-3. **Six more places, each with a film:** a candle-lit hall, a jetty in the mist, a workshop, an underground platform, a spaceship, a kitchen.
-   Their scenes are written and their models are chosen.
-4. **A story that remembers what you decided**, "The Lantern", with at least five endings.
-5. **The same moment in two ways:** famous techniques, shot twice and compared while both run.
+3. **More real films, and the places they need:** more of the eight, one that was made in colour, famous silent ones, and a street that joins all sets.
+4. **The last invented films go,** and decisions change real ones: the lessons still stand on five stories of our own.
+5. **Walk into the scene, what comes next:** carrying a lamp by hand, another way to play it, two takes side by side, match the shot.
 6. **More for a film of one's own:** more than two people in a scene, several ideas for one scene, genres.
-7. **Voices:** a better Persian accent, real male voices, and more to do with the player's own voice.
+7. **Voices:** the voices of the films themselves, a better Persian accent, real male voices, and more to do with the player's own voice.
 8. Menus for more equipment, a real room from the scanner of a phone, practice without an end.
 9. New heads with more expressions, a title in front of the picture house, a more artistic typeface.
 10. Apple TV and Vision Pro in Persian, `OtherDevicesUITests` on iPad and Mac, large text.

@@ -24,6 +24,7 @@ func write(_ image: CGImage, to path: String) throws {
 }
 
 if CommandLine.arguments.dropFirst().first == "read" { Voices.read(); exit(0) }
+if CommandLine.arguments.dropFirst().first == "shelf" { Shelf.write(); exit(0) }
 if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "say" { try Voices.say(CommandLine.arguments[3], to: CommandLine.arguments[2]); exit(0) }
 
 if CommandLine.arguments.count >= 2, CommandLine.arguments[1] == "ear" { Voices.ear(); exit(0) }
@@ -43,6 +44,9 @@ if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "crew" { try Wa
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "motions" { try Walks.motions(to: CommandLine.arguments[2]); exit(0) }
 if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "floor" { try Walks.floor(CommandLine.arguments[2], to: CommandLine.arguments[3]); exit(0) }
 
+if CommandLine.arguments.count >= 2, CommandLine.arguments[1] == "wishes" { try Insides.wishes(CommandLine.arguments.dropFirst(2).filter { !$0.hasPrefix("--") }); exit(0) }
+if CommandLine.arguments.count >= 2, CommandLine.arguments[1] == "heads" { try Insides.heads(Array(CommandLine.arguments.dropFirst(2))); exit(0) }
+if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "inside" { try Insides.shoot(to: CommandLine.arguments[2], scene: CommandLine.arguments[3]); exit(0) }
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "eyes" { try Days.eyes(to: CommandLine.arguments[2]); exit(0) }
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "scenes" { try Days.scenes(to: CommandLine.arguments[2]); exit(0) }
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "plan" { try Plans.draw(CommandLine.arguments[2]); exit(0) }

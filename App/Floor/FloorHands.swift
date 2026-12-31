@@ -1,6 +1,8 @@
 import GameController
 import simd
+import StudioCore
 import SwiftUI
+import Wording
 
 /// Every hand that can play on the set: thumbs on glass, a keyboard, a controller, the remote of a television.
 /// It is read once for every picture.
@@ -14,6 +16,8 @@ final class FloorHands {
         case follow
         /// Eyes off the other one for as long as it is held.
         case away(Bool)
+        /// Something on the desk of whoever changes a scene.
+        case desk(InsideBoard.Move)
     }
 
     /// What they all want in one picture.
@@ -31,6 +35,8 @@ final class FloorHands {
     var hasChoices = false
     /// There is a lens or a dimmer to turn, so the shoulders of a controller belong to it.
     var hasWheel = false
+    /// There is a desk with a scene on it, and most of the buttons belong to that.
+    var hasDesk = false
     /// What a finger or a mouse has turned since the last picture, in radians to the left and up.
     private var dragged = SIMD2<Float>.zero
     private var spun = 0.0
@@ -61,6 +67,9 @@ final class FloorHands {
     /// There is a key or a button with a name for everything.
     var hasNames: Bool { kind == .keys || kind == .pad }
 
+    /// What is printed on the key for the thing with this number, where there are keys.
+    func cap(at i: Int) -> String? { kind == .keys && i < 9 ? numeral(i + 1) : nil }
+
     /// A finger on the glass.
     func touch() { if kind != .eyes, !Device.hasKeyboardFirst { kind = .glass } }
 
@@ -85,7 +94,12 @@ final class FloorHands {
             if step != .zero || look != .zero { kind = .keys }
             isFast = isFast || isHeld(.leftShift) || isHeld(.rightShift)
             press("e", isHeld(.keyE) || isHeld(.returnOrEnter) || isHeld(.spacebar), .use, up: .release)
-            for (i, codes) in [[GCKeyCode.one, .keypad1], [.two, .keypad2], [.three, .keypad3], [.four, .keypad4], [.five, .keypad5]].enumerated() { press("\(i)", codes.contains(where: isHeld), .choose(i)) }
+            let numbers: [[GCKeyCode]] = [[.one, .keypad1], [.two, .keypad2], [.three, .keypad3], [.four, .keypad4], [.five, .keypad5], [.six, .keypad6], [.seven, .keypad7], [.eight, .keypad8], [.nine, .keypad9]]
+            for (i, codes) in numbers.enumerated() { press("\(i)", codes.contains(where: isHeld), .choose(i)) }
+            if hasDesk {
+                press("c", isHeld(.keyC), .desk(.compare))
+                press("p", isHeld(.keyP), .desk(.pause))
+            }
             press("g", isHeld(.keyG), .gestures)
             press("v", isHeld(.keyV), .finder)
             press("f", isHeld(.keyF), .follow)
@@ -104,9 +118,15 @@ final class FloorHands {
             isFast = isFast || isJogging || pad.rightTrigger.value > 0.4
             press("A", pad.buttonA.isPressed, .use, up: .release)
             for (i, button) in [pad.buttonX, pad.buttonY, pad.buttonB].enumerated() where hasChoices { press("c\(i)", button.isPressed, .choose(i)) }
-            for (i, button) in [pad.dpad.left, pad.dpad.up, pad.dpad.right, pad.dpad.down].enumerated() { press("d\(i)", button.isPressed, .choose(i)) }
+            let cross = [pad.dpad.left, pad.dpad.up, pad.dpad.right, pad.dpad.down]
+            for (i, button) in cross.enumerated() { press("d\(i)", button.isPressed, hasDesk ? .desk([.back, .up, .next, .down][i]) : .choose(i)) }
             if hasChoices { press("c4", pad.leftTrigger.isPressed, .choose(4)) }
-            if !hasChoices {
+            if hasDesk {
+                press("Y", pad.buttonY.isPressed, .desk(.show))
+                press("X", pad.buttonX.isPressed, .desk(.compare))
+                press("B", pad.buttonB.isPressed, .leave)
+                press("L2", pad.leftTrigger.isPressed, .desk(.pause))
+            } else if !hasChoices {
                 press("Y", pad.buttonY.isPressed, .gestures)
                 press("X", pad.buttonX.isPressed, .finder)
                 press("B", pad.buttonB.isPressed, .leave)

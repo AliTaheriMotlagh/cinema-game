@@ -17,15 +17,22 @@ it on a live set, then make a whole film with every job at once.
 - **Learn:** 31 jobs and 113 lessons, from the first idea to letting the film go: story, writing, directing, camera, focus,
   light, grip, sound, editing, archive pictures, design, colour and more. Pass every lesson of a job and your name appears
   in the credits.
+- **Play real films:** twelve scenes from eight films that nobody has to be asked for, from Haji Agha, the Cinema Actor (Tehran 1933) and
+  The General to Night of the Living Dead. Every word is the word of the film, a silent film has its cards, and the company shoots
+  and cuts each scene the way the film did, until you do it in your own way. Watch them as they were, or in colour, and read why they looked as
+  they did. A game stops the film at its cuts and asks what comes next.
+- **Walk into a scene:** the actors play it round you, as often as you like. Move the light under a face, look up at somebody, let the rain
+  come, take the colour away, cut on the one who listens. Four needles show what it does to whoever watches, every choice says why, and
+  a director asks you for a feeling and never for a button. On the floor lie crosses where the camera of the film stood.
 - **From famous films:** every lesson, scene, working day and job names the film that did it first, how it was done there, and what
-  to look out for when you watch it: 151 films from 1902 to 2019, 32 of them Iranian, from Close-Up and The Cow to Citizen Kane
-  and Parasite. The game holds none of their pictures, lines or music ([the list](Docs/Films.md)).
+  to look out for when you watch it: 153 films from 1902 to 2019, 32 of them Iranian, from Close-Up and The Cow to Citizen Kane
+  and Parasite. The list says [which of them the game may play and why](Docs/Films.md); of all the others it holds no pictures, lines or music.
 - **Work a day:** every job has a day of its own. Three people want something from you while the clock runs, and once you
   have to mend a set that somebody has spoilt. There is seldom one right answer: everything costs time, money, the crew or
   the film, and what came of it is told after the wrap.
 - **Direct:** the director's road runs through twelve chapters and ends on the floor: five shooting days with a scene, two
   actors, a clock and things that go wrong. Give every line a verb, choose the angle, watch the take, print it or go again.
-- **Make a film:** 21 scripts, each after a famous scene and with words of its own, and ten jobs, from casting to release. The
+- **Make a film:** twelve scenes of real films and five scripts to practise on, and ten jobs, from casting to release. The
   company does every job you leave open. Decide whose scene it is, and give the film a rule of its own: one lens, a camera that
   never moves, two people who never share a picture, no music, or three cuts a scene. After every job of
   yours somebody telephones, and wants a decision. Before you shoot, put two cameras in front of your own scene: change the

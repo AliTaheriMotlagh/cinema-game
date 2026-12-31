@@ -75,6 +75,7 @@ public struct HallBuilder {
         (hallLow.y, hallHigh.y) = (0, Self.roof)
         backsOfWalls()
         try shell()
+        paintSky(view)
         try underTheRoof()
         doors()
         try leftLying()
@@ -153,6 +154,34 @@ public struct HallBuilder {
         }
         return (least, most)
     }
+
+    /// Somebody who looks out from the floor, or from right beside the window, sees past the edge of the cloth. There the wall of the hall is painted like a sky,
+    /// and so is the wall next to it as far as the back of the set.
+    private mutating func paintSky(_ view: (low: SIMD3<Float>, high: SIMD3<Float>)) {
+        guard view.low != low || view.high != high else { return }
+        // Several windows in one wall look at the same sky.
+        var walls: [SIMD3<Float>] = []
+        for window in practicals where window.isWindow && !walls.contains(where: { simd_dot($0, window.direction) > 0.9 }) {
+            walls.append(window.direction)
+            for side in sides {
+                let f = side.frame, faces = simd_dot(f.out, window.direction), half = side.length / 2 - 0.1
+                var from = -half, to = half
+                if faces > 0.9 {
+                    let ends = [simd_dot(view.low - f.origin, f.right), simd_dot(view.high - f.origin, f.right)].sorted()
+                    // As far as the corner, where the next wall goes on with it. Only towards the crew it stops.
+                    (from, to) = (f.right.z < -0.5 ? max(-half, ends[0] - 1.5) : -half, f.right.z > 0.5 ? min(half, ends[1] + 1.5) : half)
+                } else if abs(faces) < 0.1, f.out.z > -0.5 {
+                    // From the corner behind the window to the plane of its wall.
+                    let edge = simd_dot(window.position - f.origin, f.right)
+                    if simd_dot(window.direction, f.right) > 0 { to = min(half, edge) } else { from = max(-half, edge) }
+                } else { continue }
+                guard to - from > 0.2 else { continue }
+                timber.quads(Self.sky, [[f.point(from, -Self.step, 0.12), f.point(to, -Self.step, 0.12), f.point(to, Self.roof - 0.42, 0.12), f.point(from, Self.roof - 0.42, 0.12)]], item: "cloth", tile: nil, casts: false)
+            }
+        }
+    }
+
+    private static let sky = SetManifest.Material(name: "painted sky", model: "backing", tint: [1.25, 1.5, 1.8], roughness: 1)
 
     private mutating func hangCloth(from a: SIMD3<Float>, to b: SIMD3<Float>, facing: SIMD3<Float>) {
         let right = simd_cross(SIMD3<Float>(0, 1, 0), facing), middle = (a + b) / 2, half = abs(simd_dot(b - a, right)) / 2, top = b.y

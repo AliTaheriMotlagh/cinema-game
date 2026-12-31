@@ -151,6 +151,9 @@ public struct Story: Codable, Hashable, Identifiable, Sendable {
 
     public static func named(_ id: String) -> Story { all.first { $0.id == id } ?? retired.first { $0.id == id } ?? all[0] }
 
+    /// The story in which a scene stands.
+    public static func of(_ scene: String) -> Story { all.first { $0.scenes.contains { $0.id == scene } } ?? all[0] }
+
     static func l(_ part: String, _ text: String, _ e: Emotion) -> ScriptScene.Beat { .init(part: part, kind: .line(text), emotion: e) }
     static func p(_ part: String, _ seconds: Double, _ e: Emotion) -> ScriptScene.Beat { .init(part: part, kind: .pause(seconds), emotion: e) }
     static func w(_ part: String, _ mark: String, _ e: Emotion) -> ScriptScene.Beat { .init(part: part, kind: .walk(mark), emotion: e) }

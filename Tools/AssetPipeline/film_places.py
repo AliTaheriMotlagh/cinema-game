@@ -91,7 +91,7 @@ class Bureau:
     mirror = None
     probes = {"low": [-2.5, 0.2, -2.0], "high": [1.2, 2.8, 2.5], "spacing": 0.5, "rays": 144, "patch": 0.26}
     marks = [mark("desk", "Behind the table, on the left", -0.26, -1.22, 14, "sit"), mark("guest", "Behind the table, on the right", 0.30, -1.22, -14, "sit"), mark("wall", "At the wall behind the table", -0.42, -1.74, 176),
-             mark("beside", "Beside the wall", 0.3, -1.62, -80), mark("door", "At the door", 0.86, 1.35, -140), mark("front", "In front of the table", 0.1, 0.45, 180), mark("window", "At the window", 0.86, 0.3, 140),
+             mark("beside", "Beside the wall", 0.32, -1.8, -80), mark("door", "At the door", 0.86, 1.35, -140), mark("front", "In front of the table", 0.1, 0.45, 180), mark("window", "At the window", 0.86, 0.3, 140),
              mark("typist", "At the typewriter", -1.87, -0.72, 180, "sit"), mark("centre", "Centre of the room", -0.5, 0.95, 0)]
     practicals = [practical("window", "Window", [1.28, 1.86, -1.22], [-1, 0, 0], (1.5, 1.5), 0, 6500, 170, window=True, shadow=True),
                   practical("lamp", "Lamp over the table", [0.05, 2.32, -0.45], [0, -1, 0], (0.24, 0.24), 1500, 2700, 160),

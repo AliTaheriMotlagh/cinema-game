@@ -12,7 +12,8 @@ struct NoticesScreen: View {
     private static let about = [
         "This is a game about making films. Every job of a film crew can be learnt here by doing it, and every lesson leads to a film that did it well.",
         "It asks for no account, shows no advertising, collects nothing and never goes online. What you film, write and record stays on this device.",
-        "The famous films that it speaks about belong to the people who made them. They had nothing to do with this game, and it holds none of their pictures, lines or music.",
+        "Some of the scenes come from real films, word for word. These films are so old, or were published in such a way, that nobody has to be asked for them. The page of each film says why.",
+        "All the other famous films that it speaks about belong to the people who made them. The game holds none of their pictures, lines or music. And nobody who made any of these films had anything to do with this game.",
         "Below are the people whose models, sounds and tools it stands on, with their licences, in the language in which they were written.",
     ]
 

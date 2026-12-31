@@ -33,6 +33,7 @@ public struct Ground: Sendable {
         var plan = Plan(origin: low, cell: cell, width: width, depth: depth)
         plan.draw(set, struck: struck)
         for thing in standing { plan.stand(thing) }
+        plan.closeWalls()
         bodies = Self.distances(plan.bodies, width: width, depth: depth, cell: cell, closesEdge: true)
         sights = Self.distances(plan.sights, width: width, depth: depth, cell: cell, closesEdge: false)
         floor = plan.settled()
@@ -394,6 +395,18 @@ private struct Plan {
         bodies = [Bool](repeating: false, count: width * depth)
         sights = bodies
         floor = [Float](repeating: -.infinity, count: width * depth)
+    }
+
+    /// A wall with niches in it stands on the edge of the plan with its piers, and between them the plan ends before the wall does. Nobody sees
+    /// through there all the same.
+    mutating func closeWalls() {
+        let w = grid.width, d = grid.depth, most = Int(3 / grid.cell)
+        let sides: [(count: Int, cell: (Int, Int) -> Int)] = [(d, { $0 * w + $1 }), (d, { $0 * w + w - 1 - $1 }), (w, { $1 * w + $0 }), (w, { (d - 1 - $1) * w + $0 })]
+        for side in sides {
+            let piers = (0 ..< side.count).filter { i in (0 ..< 3).contains { sights[side.cell(i, $0)] } }
+            guard let first = piers.first, let last = piers.last, first < most, side.count - last < most, zip(piers, piers.dropFirst()).allSatisfy({ $1 - $0 < most }) else { continue }
+            for i in 0 ..< side.count { sights[side.cell(i, 0)] = true }
+        }
     }
 
     mutating func draw(_ set: BuiltSet, struck: Set<String>) {

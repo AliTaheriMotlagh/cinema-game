@@ -172,9 +172,9 @@ public extension FilmProject {
 
 // MARK: - The first crew
 
-public extension AutoCrew {
+internal extension AutoCrew {
     /// The shots of the film, from where its camera stood.
-    internal static func shoot(_ original: Original, state: StageState, performance: Performance) -> [Shot] {
+    static func shoot(_ original: Original, state: StageState, performance: Performance) -> [Shot] {
         original.views.enumerated().map { i, view in
             var c = state.camera
             // The lenses are written down for the usual sensor. Another one sees the same picture through another lens.
@@ -191,7 +191,7 @@ public extension AutoCrew {
     }
 
     /// The cuts of the film, on the lines of this performance.
-    internal static func edit(like original: Original, _ work: SceneWork) -> [Cut] {
+    static func edit(like original: Original, _ work: SceneWork) -> [Cut] {
         guard let play = work.performance else { return [] }
         var cuts: [Cut] = []
         for cut in original.cuts {

@@ -69,6 +69,10 @@ final class FloorHost {
     private(set) var task: FloorTask?
     private(set) var sheet: FloorVerdict?
     private(set) var wrap: Wrap?
+    /// What lies on the desk of somebody who walks about in a scene and changes it.
+    private(set) var board: InsideBoard?
+    /// What somebody in that scene says. It gives way to everybody who speaks to the player.
+    private(set) var overheard: Caption?
     private(set) var isBlinking = false
     /// Somebody who knows how it is done has the hands of the player until they want them back.
     private(set) var isShown = false
@@ -119,16 +123,25 @@ final class FloorHost {
     @ObservationIgnored private(set) var index = 0
     /// The way to say the next line that has been chosen before it is time.
     private(set) var chosen: Int?
+    /// The voices of the scene itself, by the number of the line, for whoever walks about while it is played.
+    @ObservationIgnored private var takes: [Int: VoiceBooth.Recording] = [:]
 
-    init(_ scene: ScriptScene, game: Game) {
+    /// - Parameter job: What the player has come for, if somebody has sent them.
+    init(_ scene: ScriptScene, game: Game, job: FloorTask? = nil) {
         self.scene = scene
         self.game = game
-        story = Story.all.first { $0.scenes.contains { $0.id == scene.id } } ?? Story.all[0]
+        story = .of(scene.id)
         cast = game.progress.body ?? "theo"
-        // Whoever comes for the first time looks round. After that the next job is laid out.
-        let next = game.progress.nextOnSet
-        job = game.progress.knowsTheSet && next.scene.id == scene.id ? next.task : nil
         first = game.progress.knowsTheSet ? nil : FirstSteps()
+        self.job = job ?? Self.offered(for: scene, of: story, game.progress)
+    }
+
+    /// The job that is laid out: the next one, if it is here. Into a scene of a real film everybody wants to walk first.
+    private static func offered(for scene: ScriptScene, of story: Story, _ progress: StudioCore.Progress) -> FloorTask? {
+        let next = progress.nextOnSet
+        if progress.knowsTheSet, next.scene.id == scene.id { return next.task }
+        guard story.source != nil, CallSheet.hasBothHands else { return nil }
+        return progress.isPassed("\(FloorTask.inside.id).\(scene.id)") ? nil : .inside
     }
 
     // MARK: In and out
@@ -140,15 +153,21 @@ final class FloorHost {
             guard let work = film?.scenes[index] else { return }
             let content = game.content, name = try StudioCore.FloorPlan.set(work.state.set, manifest: content.manifest(work.state.set)), manifest = try content.manifest(name)
             let built = try content.built(name), plan = StudioCore.FloorPlan(manifest), cast = cast
-            let ground = await Task.detached(priority: .userInitiated) { Ground(built, struck: StudioCore.FloorPlan.struck(manifest), standing: plan.footprints) }.value
+            let struck = StudioCore.FloorPlan.struck(manifest).union(work.state.struck), story = story
+            let ground = await Task.detached(priority: .userInitiated) { Ground(built, struck: struck, standing: plan.footprints) }.value
             let troupe = try await game.company.gathered(SetDay.bodies(for: work.script, cast: cast))
             guard !Task.isCancelled else { return }
-            let day = SetDay(film: work, story: story, cast: cast, manifest: manifest, ground: ground, troupe: troupe, seed: UInt64.random(in: 1 ... 9999))
+            var day = SetDay(film: work, story: story, cast: cast, manifest: manifest, ground: ground, troupe: troupe, seed: UInt64.random(in: 1 ... 9999))
+            // The crew shoots the scene from every side before anybody may walk into it, with the lamps as they hang in this room.
+            let hung = day.film
+            day.inside = await Task.detached(priority: .userInitiated) { InsideScene(film: hung, story: story, manifest: manifest, call: CrewCall(troupe: troupe, manifest: manifest)) }.value
+            guard !Task.isCancelled else { return }
             eye = Companion(behind: day.world.player?.walker.facing ?? 0)
             self.day = day
             enter()
             isReady = true
             LaunchPlan.log("floor \(scene.id) ready")
+            takes = try await game.company.record(work, manifest: content.manifest(work.state.set))
         } catch {
             problem = error.localizedDescription
         }
@@ -316,7 +335,7 @@ final class FloorHost {
         // Whoever wears headphones hears from the end of the pole.
         game.sound.listen(at: world.ears ?? eye.camera.position, yaw: eye.yaw)
         game.sound.breathe(dt, isQuiet: world.isRolling || world.isRedLit)
-        for person in world.floor.people where world.floor.isSpeaking(person.id) { if let mouth = world.people[person.id]?.mouth { game.sound.move(person.id, to: mouth) } }
+        for person in world.floor.people.filter({ world.floor.isSpeaking($0.id) }).map(\.id) + (world.living?.lines.map(\.part) ?? []) { if let mouth = world.people[person]?.mouth { game.sound.move(person, to: mouth) } }
         var frame = StageFrame(state: world.state(like: day.film.state), poses: world.poses, time: world.time)
         frame.crew = world.floor.people.map(\.state)
         frame.dressing = world.things + world.marks
@@ -324,14 +343,25 @@ final class FloorHost {
         if let boom = world.boom { frame.microphone = .init(position: boom.tip, target: boom.target, end: boom.end) }
         frame.meters = world.meterRequests
         frame.window = window
-        frame.darkest = world.manifest.hall == nil ? 4 : 0.12
+        (frame.darkest, frame.watched) = (world.darkest, world.watched)
         frame.isCut = isFresh || wasInFinder != world.isInFinder
         frame.hidesGear = world.isInFinder
-        if world.isInFinder { frame.monitor.outsideDim = 0.12 } else {
+        frame.showsCamera = !world.isCameraHidden
+        // Whoever looks through the film camera sees what the film shows, in its colours and without anybody who works there.
+        if let look = world.look, world.isInFinder || look.isEverywhere { frame.grade = look.grade }
+        if world.isInFinder {
+            frame.monitor.outsideDim = 0.12
+            frame.crew.removeAll { world.unseen.contains($0.id) }
+            frame.state.actors.removeAll { world.unseen.contains($0.id) }
+        } else {
             frame.viewer = camera
             frame.monitor.outsideDim = 1
             if let eyes = world.people[FloorWorld.player]?.eyes, hasLanded { (frame.clearance, frame.followed) = (simd_distance(camera.position, eyes) + 0.1, FloorWorld.player) }
-            if !isWaiting, let live = world.monitor(like: day.film.state) { frame.feed = .init(camera: live.camera, struck: live.struck, place: isFeedWanted ? place : nil) }
+            if !isWaiting, let live = world.monitor(like: day.film.state) {
+                var feed = StageFrame.Feed(camera: live.camera, struck: live.struck, place: isFeedWanted ? place : nil)
+                (feed.grade, feed.hidden) = (world.look?.grade ?? .neutral, world.unseen)
+                frame.feed = feed
+            }
         }
         (isFresh, wasInFinder) = (false, world.isInFinder)
         return frame
@@ -402,11 +432,15 @@ final class FloorHost {
         set(\.isTalking, day?.talk != nil)
         set(\.task, day?.game?.task)
         set(\.canFollow, !world.isInFinder && world.goal.map { world.distance(to: $0.place) > $0.radius } == true)
-        // Nobody learns to walk in the middle of a talk or a take. At work it is enough to know how to get there.
-        let isFree = hasLanded && request == nil && bot == nil && world.choices.isEmpty && world.line == nil && !world.isRolling && !world.isInFinder
+        // Nobody learns to walk in the middle of a talk or a take, or while something lies open on the desk. At work it is enough to know how to get there.
+        let isFree = hasLanded && request == nil && bot == nil && world.choices.isEmpty && world.line == nil && !world.isRolling && !world.isInFinder && board?.open == nil
         set(\.lesson, isFree ? first?.step.flatMap { $0 == .talk && day?.game != nil ? nil : $0 } : nil)
         set(\.chosen, day?.game?.play.flatMap { play in play.chosen.flatMap { play.ways.firstIndex(of: $0) } })
+        // The desk is there as soon as the eye has come down to whoever stands behind it.
+        set(\.board, hasLanded ? (day?.game as? InsideGame)?.board : nil)
+        set(\.overheard, hasLanded ? day?.overheard.map { Caption(person: $0.part, name: story.character($0.part).said, text: $0.words) } : nil)
         hands.hasChoices = !world.choices.isEmpty
+        hands.hasDesk = board != nil && world.choices.isEmpty
         hands.hasWheel = world.wheel != nil
         if caption != nil, world.time > silentAt { caption = nil }
         warmUp()
@@ -418,7 +452,11 @@ final class FloorHost {
         switch press {
         case .use: act(.use)
         case .release: break
-        case let .choose(i): choose(i)
+        case let .choose(i): if choices.isEmpty, let board { if let id = board.pick(at: i) { pick(id) } } else { choose(i) }
+        case let .desk(move):
+            // Where one reads from the right, the next key lies on the left.
+            let isTurned = game.language.isRightToLeft && [.next, .back].contains(move)
+            if let id = board?.pick(isTurned ? move == .next ? .back : .next : move) { pick(id) }
         case .gestures: request = request == .gestures ? nil : .gestures
         case .finder: act(.finder)
         case .leave: leave()
@@ -429,7 +467,20 @@ final class FloorHost {
 
     /// One step back: closes what is open, ends a talk, or takes a break.
     func leave() {
-        if request == .wrap { stay() } else if request != nil { closeRequest() } else if isTalking || isInFinder && canLook { act(.leave) } else { request = .pause }
+        if request == .wrap { stay() } else if request != nil { closeRequest() } else if isTalking || isInFinder && canLook { act(.leave) } else if board?.open != nil { pick("close") } else { request = .pause }
+    }
+
+    /// Pulls the scene to another moment, by its share of the whole.
+    func wind(to share: Double) {
+        takeOver()
+        send(.pick("reel.at.\(min(1, max(0, share)))"))
+    }
+
+    /// Touches something on the desk, by its name.
+    func pick(_ id: String) {
+        takeOver()
+        Haptics.click()
+        send(.pick(id))
     }
 
     func act(_ act: FloorAct) {
@@ -551,6 +602,12 @@ final class FloorHost {
             steps += 1
             sound.play(kit.footstep(world.surface(at: place), seed: steps), at: place, gain: isPlayer ? (isRunning ? 0.34 : 0.2) : 0.16)
         case let .speech(person, text, emotion, _): utter(person, text, emotion)
+        case let .line(part, beat, from):
+            // Whoever comes in the middle of a line hears the rest of it.
+            guard let take = takes[beat]?.audio, let place = world.people[part]?.mouth else { return }
+            let gone = min(take.count, max(0, Int(from * Audio.rate)))
+            if gone < take.count { sound.speak(Audio(left: Array(take.left[gone...]), right: Array(take.right[gone...])), by: part, at: place) }
+        case let .hush(part): sound.hush(part)
         case let .noise(noise, place):
             sound.play(noise.audio(kit, seed: steps), at: place ?? world.over(world.place, 1.2), gain: [.bell, .bells, .crash].contains(noise) ? 1 : 0.7)
             if noise == .clap || noise == .crash { Haptics.thump() }

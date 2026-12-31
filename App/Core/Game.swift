@@ -39,6 +39,8 @@ nonisolated enum Route: Hashable, Codable {
     /// Every set to walk about on, and one of them by the scene that is shot there today.
     case sets
     case floor(String)
+    /// The same set, to walk about in the scene while it is played.
+    case inside(String)
     /// The dubbing room, and one of its games.
     case voices
     case voice(VoiceGame)

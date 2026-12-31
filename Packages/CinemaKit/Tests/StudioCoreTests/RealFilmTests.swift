@@ -67,7 +67,7 @@ import Wording
     }
 
     @Test("Every real film hangs on the projector as it was, and in other colours, and each print says why", arguments: Story.films.map(\.id))
-    func prints(story id: String) throws {
+    func prints(story id: String) {
         let story = Story.named(id), prints = story.prints, looks = Set(prints.map(\.id)), isSilent = story.source?.isSilent == true
         #expect(prints.count >= 3 && looks.count == prints.count && looks.isSubset(of: FilmLook.all.map(\.id)))
         // One is the film, and it comes first. The others are ours.

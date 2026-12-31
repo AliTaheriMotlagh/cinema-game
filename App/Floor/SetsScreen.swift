@@ -11,7 +11,7 @@ struct SetsScreen: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            Returning { if case let .floor(id) = $0 { id } else { nil } } list: { ScrollView {
+            Returning { switch $0 { case let .floor(id), let .inside(id): id; default: nil } } list: { ScrollView {
                 VStack(alignment: .leading, spacing: px(18)) {
                     VStack(alignment: .leading, spacing: px(3)) {
                         Text(say("On set|the walkable set")).font(.title(38)).accessibilityAddTraits(.isHeader)
@@ -40,7 +40,7 @@ private struct SceneStrip: View {
     var scene: ScriptScene
     var number: Int
 
-    private var story: Story { Story.all.first { $0.scenes.contains { $0.id == scene.id } } ?? Story.all[0] }
+    private var story: Story { .of(scene.id) }
 
     private var colour: Color {
         switch (scene.isOutside, scene.isAtNight) {
@@ -61,7 +61,7 @@ private struct SceneStrip: View {
                     Text(story.title.said).font(.label(13)).opacity(0.7).lineLimit(1)
                     if let film = Homage.of(.scene(scene.id))?.film { Text(say("After “\(film.title)”, \(film.year)")).font(.label(12.5)).opacity(0.7).lineLimit(1).minimumScaleFactor(0.8) }
                     HStack(spacing: px(9)) {
-                        ForEach(FloorTask.ready) { task in
+                        ForEach(FloorTask.offered(in: story)) { task in
                             let stars = game.progress.stars("\(task.id).\(scene.id)")
                             Image(systemName: task.symbol).font(.symbol(13)).opacity(stars > 0 ? 1 : 0.28).accessibilityLabel(stars > 0 ? say("\(task.title): \(stars) stars") : task.title.said)
                         }

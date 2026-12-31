@@ -1,8 +1,8 @@
 import Foundation
 import Wording
 
-/// A film that everybody who makes films should have seen. The game shows none of its pictures and speaks none of its lines:
-/// it says who made it, what one can learn from it, and leaves the rest to the cinema.
+/// A film that everybody who makes films should have seen. The game says who made it and what one can learn from it, and leaves
+/// the rest to the cinema. Its lines are spoken here only when nobody has to be asked for them (`FilmSource`).
 public struct Classic: Identifiable, Hashable, Sendable {
     public let id: String
     public let title: String
@@ -41,7 +41,7 @@ public struct Classic: Identifiable, Hashable, Sendable {
     /// figures of either script.
     private static func plain(_ text: String) -> String {
         let figures = String(text.map { letter in letter.wholeNumberValue.flatMap { $0 < 10 ? Character(String($0)) : nil } ?? letter })
-        return figures.replacing("\u{200C}", with: " ").replacing("ي", with: "ی").replacing("ك", with: "ک").replacing("ۀ", with: "ه‌ی").folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil).trimmingCharacters(in: .whitespacesAndNewlines)
+        return figures.replacing("\u{200C}", with: " ").replacing("ي", with: "ی").replacing("ك", with: "ک").replacing("ۀ", with: "ه ی").folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil).trimmingCharacters(in: .whitespacesAndNewlines)
     }
 }
 

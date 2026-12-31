@@ -46,7 +46,7 @@ struct TitleScreen: View {
         .onChange(of: game.path.isEmpty) { if !game.path.isEmpty { game.sound.theme(isOn: false) } }
     }
 
-    /// Four things to do, and below them the rest of the studio by name. Everything is one touch away, and nothing is behind anything.
+    /// Five things to do, and below them the rest of the studio by name. Everything is one touch away, and nothing is behind anything.
     private var menu: some View {
         VStack(alignment: .leading, spacing: px(9)) {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(maximum: px(430)), spacing: px(8)), count: room.isShallow && room.width > px(620) ? 2 : 1), alignment: .leading, spacing: px(8)) { ways }.remoteRegion()
@@ -58,6 +58,10 @@ struct TitleScreen: View {
         // Straight back to the film on the desk, if there is one.
         let film = game.films.first { $0.premiere == nil && !$0.isUntouched }
         Way(symbol: "film", title: say("Make a film"), detail: film.map { say("Go on with “\($0.title)”") } ?? say("Pick a script or write your own"), isFirst: true) { game.path = film.map { [.films, .film($0.id)] } ?? [.films] }.accessibilityIdentifier("films").comesFirst()
+        if CallSheet.hasBothHands {
+            let scene = game.progress.nextInside(), film = Homage.of(.scene(scene.id))?.film
+            Way(symbol: FloorTask.inside.symbol, title: say("Walk into a film"), detail: film.map { "\($0.title.said) · \(numeral($0.year))" } ?? scene.heading.said) { game.path = [.sets, .inside(scene.id)] }.accessibilityIdentifier("intoFilm")
+        }
         if let next = game.progress.next {
             Way(symbol: "graduationcap.fill", title: say("Learn"), detail: say("Next: \(next.title)")) { game.path = [.career, .lesson(next.id)] }.accessibilityIdentifier("continue")
         } else {

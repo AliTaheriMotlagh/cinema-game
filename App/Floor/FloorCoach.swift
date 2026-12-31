@@ -66,6 +66,24 @@ struct FloorControl: Identifiable {
     var step: FirstSteps.Step?
     var id: String { text }
 
+    /// What the hands do for somebody with a scene on their desk. There is no line to say there, and no ring to turn.
+    static func desk(for kind: FloorHands.Kind) -> [FloorControl] {
+        let usual = all(for: kind), feet = usual.filter { $0.step != nil }, one = "1", nine = "9", film = "C", stop = "P", lens = "V", follow = "F"
+        let numbers = "What lies on your desk, and every way to do it", before = "The film as it was, and back to yours", hold = "The scene stops, and goes on.", finder = "You look through the film camera.", arrow = "You walk to the yellow arrow by yourself."
+        switch kind {
+        case .keys:
+            return feet + [
+                FloorControl(caps: [.key(one), .symbol("ellipsis"), .key(nine)], text: numbers), FloorControl(caps: [.key(film)], text: before), FloorControl(caps: [.key(stop)], text: hold), FloorControl(caps: [.key(lens)], text: finder), FloorControl(caps: [.key(follow)], text: arrow),
+            ]
+        case .pad:
+            return feet + [
+                FloorControl(caps: [.symbol("dpad.fill")], text: numbers), FloorControl(caps: [.symbol("x.circle.fill")], text: before), FloorControl(caps: [.symbol("y.circle.fill")], text: "You show the director what you have."),
+                FloorControl(caps: [.symbol("lt.button.roundedtop.horizontal.fill")], text: hold), FloorControl(caps: [.symbol("r.joystick.press.down.fill")], text: arrow),
+            ]
+        case .glass, .eyes, .remote: return usual
+        }
+    }
+
     static func all(for kind: FloorHands.Kind) -> [FloorControl] {
         switch kind {
         case .keys:

@@ -89,6 +89,7 @@ public struct CrewCall: Sendable {
             }
             if let stops = read(), stops > (manifest.isExterior ? -0.4 : 0.5) { work.state.camera.exposure = AutoCrew.expose(work.state.camera.exposure, faceStops: stops, target: manifest.isExterior && work.script.mood == .warm ? -0.6 : 0) }
         }
+        if work.script.original != nil, !manifest.isExterior { lightTheWait(&work, isDaylit: isDaylit, meter: meter) }
         if let wish = work.script.original?.brightness, let stops = read() { work.state.camera.exposure = AutoCrew.expose(work.state.camera.exposure, faceStops: stops, target: wish) }
         // Whoever lurks in the background gets a small lamp when everything else is set, and stays darker than the people the scene is about.
         for extra in Staging.of(work.script.id).extras {
@@ -108,6 +109,32 @@ public struct CrewCall: Sendable {
         // The camera of the film comes last: it sees the same light with other numbers.
         work.loadCamera()
         work.isLitByPlayer = false
+    }
+
+    /// The lamps stand where everybody ends up. Somebody who has waited at the door for half of the scene, while the film looked at them, needs one for that place as well.
+    private func lightTheWait(_ work: inout SceneWork, isDaylit: Bool, meter: MeterReader) {
+        guard let play = work.performance else { return }
+        let home = people(work.state, play, at: lightingMoment(play)), step = 0.5, moments = Array(stride(from: 0, to: play.duration, by: step))
+        for id in home.keys.sorted() {
+            guard let track = play.tracks[id], let there = home[id] else { continue }
+            let places = moments.map { (time: $0, at: track.place(at: $0).position) }.filter { simd_length(SIMD2($0.at.x - there.feet.x, $0.at.z - there.feet.z)) > 1.1 }
+            // The place where they stay the longest, and for how long.
+            func company(_ one: SIMD3<Float>) -> [Double] { places.filter { simd_distance($0.at, one) < 0.35 }.map(\.time) }
+            guard let stay = places.map({ company($0.at) }).max(by: { $0.count < $1.count }), Double(stay.count) * step > 5 else { continue }
+            let poses = poses(work.state, play, at: stay[stay.count / 2]), people = people(work.state, poses), before = work.state.lights
+            func brightness() -> Double { Metric.faceStops(id).value(StageReading(state: work.state, people: people, meters: meter(Setup(state: work.state), poses, people))) ?? -9 }
+            guard brightness() < AutoCrew.keyStops(work.script.mood) - 0.6 else { continue }
+            let tries = [Set<String>(), [id]].compactMap { turned -> (lamp: FilmLight, stops: Double)? in
+                var state = work.state
+                AutoCrew.light(&state, people: people, manifest: manifest, mood: work.script.mood, isDaylit: isDaylit, isFrugal: work.page != nil, turned: turned)
+                guard var lamp = state.lights.first(where: { $0.id == "auto.key.\(id)" }) else { return nil }
+                (lamp.id, lamp.name) = ("auto.wait.\(id)", "Lamp for the wait")
+                work.state.lights = before + [lamp]
+                defer { work.state.lights = before }
+                return (lamp, brightness())
+            }
+            if let best = tries.max(by: { $0.stops < $1.stops }) { work.state.lights.append(best.lamp) }
+        }
     }
 
     /// Everything from an empty stage to a scene that plays.

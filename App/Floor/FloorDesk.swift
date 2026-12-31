@@ -16,7 +16,7 @@ struct FloorDesk: View {
             }
             if let step = host.lesson { FloorCoach(host: host, step: step, isOnGlass: false).transition(.opacity).id(step) }
             // The next words get a box of their own, because a box that grows into another one leaves them outside for a moment.
-            if let caption = host.caption { Subtitle(caption: caption, isMine: caption.person == FloorWorld.player).id(caption).transition(.asymmetric(insertion: .opacity, removal: .identity)) }
+            if let caption = host.caption ?? host.overheard { Subtitle(caption: caption, isMine: caption.person == FloorWorld.player).id(caption).transition(.asymmetric(insertion: .opacity, removal: .identity)) }
             if let line = host.line {
                 LineStrip(host: host, line: line).transition(.move(edge: .bottom).combined(with: .opacity))
             } else if host.hasLens {
@@ -25,9 +25,11 @@ struct FloorDesk: View {
                 ToolBelt(host: host).transition(.move(edge: .bottom).combined(with: .opacity))
             } else if !host.choices.isEmpty {
                 Answers(host: host).transition(.move(edge: .bottom).combined(with: .opacity))
+            } else if let board = host.board {
+                InsideDesk(host: host, board: board).transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
-        .frame(maxWidth: px(room.isTall ? 460 : 620)).animation(.snappy(duration: 0.25), value: host.choices).animation(.easeOut(duration: 0.2), value: host.caption).animation(.snappy(duration: 0.25), value: host.line)
+        .frame(maxWidth: px(room.isTall ? 460 : host.board == nil ? 620 : 720)).animation(.snappy(duration: 0.25), value: host.choices).animation(.easeOut(duration: 0.2), value: host.caption ?? host.overheard).animation(.snappy(duration: 0.25), value: host.line)
         .animation(.easeOut(duration: 0.25), value: host.isShown).animation(.easeOut(duration: 0.25), value: host.lesson)
     }
 }

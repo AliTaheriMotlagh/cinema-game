@@ -651,7 +651,7 @@ class Roof:
     mirror = None
     facing = 250
     probes = {"low": [-6, 0.35, -5.2], "high": [6, 5.4, 7.6], "spacing": 1.1, "rays": 128, "patch": 0.55}
-    marks = [mark("edge", "At the edge", -0.7, -4.35, 0), mark("sky", "Beside the skylight", -1.35, -0.9, 80), mark("vents", "Among the vents", 0.85, -1.25, -90), mark("pair", "Beside the roof door", 3.45, -2.2, 0), mark("door", "At the roof door", 3.55, -1.15, -60), mark("tank", "Under the water tank", -3.4, -2.1, 50),
+    marks = [mark("edge", "At the edge", -0.7, -4.35, 0), mark("sky", "Beside the skylight", -1.35, -0.9, 80), mark("vents", "Among the vents", 0.85, -1.25, -90), mark("pair", "Beside the roof door", 3.08, -2.1, 17), mark("whisper", "At the corner of the roof house", 3.3, -1.36, -163), mark("door", "At the roof door", 3.55, -1.15, -60), mark("tank", "Under the water tank", -3.4, -2.1, 50),
              mark("front", "Out in front", 0.3, 1.6, 180)]
     practicals = [practical("sign", "Hotel sign", [0.35, 2.2, -4.75], [0, -0.12, 1], (4.1, 1.1), 5200, 1150, 165), practical("door", "Lamp over the roof door", [3.75, 2.42, -1.62], [-0.15, -1, 0.25], (0.2, 0.2), 1500, 2700, 160),
                   practical("skylight", "Skylight", [-2.35, 0.55, 0.15], [0, 1, 0], (1.4, 0.8), 900, 3000, 165, shadow=False), practical("city", "Glow of the city", [0, 3.2, -11], [0, -0.05, 1], (16, 3), 9000, 2500, 170, shadow=False)]

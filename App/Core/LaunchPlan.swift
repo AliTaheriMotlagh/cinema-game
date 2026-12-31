@@ -34,6 +34,7 @@ import Wording
 ///     -ownTour             makes a film from an empty page to the plan for the real set
 ///     -houseTour           walks along the shelves of the rental house
 ///     -floorTour           plays a scene on the walkable set
+///     -insideTour          walks about in scenes of real films and changes them
 ///     -heat 2              behaves as on a hot device: 0 is cool, 1 fair, 2 serious, 3 critical
 ///     -hush YES            plays every sound without a speaker, for tests at night
 ///     -log                 prints the frame rate, the recorded voices the loudness of mixes, and words that Persian lacks
