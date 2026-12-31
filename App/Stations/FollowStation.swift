@@ -108,16 +108,19 @@ struct FollowStation: View {
         case .pan:
             Swing(value: Binding(get: { hand.x }, set: { hand.x = $0 }), range: range.x, ideal: isHinting ? hand.ideal.x : nil)
         case .boom:
-            BoomPad(x: Binding(get: { hand.x }, set: { hand.x = $0 }), y: Binding(get: { hand.y }, set: { hand.y = $0 }), range: range.y, ideal: isHinting ? hand.ideal : nil)
+            BoomPad(x: Binding(get: { hand.x }, set: { hand.x = $0 }), y: Binding(get: { hand.y }, set: { hand.y = $0 }), range: range.y, names: (name("a"), name("b")), ideal: isHinting ? hand.ideal : nil)
         case .dolly:
             Text(say("The zoom is widening by itself. You are the dolly.")).font(.label(15)).foregroundStyle(Theme.dim).frame(minHeight: px(34))
         }
     }
 
+    /// Whom somebody plays, by the name that the task calls them.
+    private func name(_ part: String) -> String { Story.of(follow.scene).character(part) }
+
     /// Chalk marks an assistant would measure before the take: where each actor stands now.
     private var marks: [(name: String, distance: Double)] {
         guard let camera = hand?.session.camera else { return [] }
-        return floor.setup.state.actors.compactMap { actor in floor.people[actor.id].map { (CastMember.named(actor.cast).firstName, Operator.focusDistance(camera, to: $0.eyes)) } }
+        return floor.setup.state.actors.compactMap { actor in floor.people[actor.id].map { (name(actor.id), Operator.focusDistance(camera, to: $0.eyes)) } }
     }
 
     @ViewBuilder private var preparing: some View {
@@ -323,6 +326,8 @@ struct BoomPad: View {
     @Binding var x: Double
     @Binding var y: Double
     var range: ClosedRange<Double>
+    /// Who sits at which end.
+    var names: (String, String)
     var ideal: (x: Double, y: Double)?
 
     private func level(_ v: Double) -> CGFloat { CGFloat((range.upperBound - v) / (range.upperBound - range.lowerBound)) }
@@ -336,7 +341,7 @@ struct BoomPad: View {
             GeometryReader { g in
                 let place = CGPoint(x: x * g.size.width, y: level(y) * g.size.height)
                 ZStack(alignment: .topLeading) {
-                    HStack { Text(say("Walter")); Spacer(); Text(say("Hildy")) }.font(.label(13)).foregroundStyle(Theme.dim).padding(.horizontal, px(10)).frame(maxHeight: .infinity, alignment: .bottom).padding(.bottom, px(4))
+                    HStack { Text(names.0); Spacer(); Text(names.1) }.font(.label(13)).foregroundStyle(Theme.dim).padding(.horizontal, px(28)).frame(maxHeight: .infinity, alignment: .bottom).padding(.bottom, px(4))
                     if let ideal { Circle().stroke(Theme.good, lineWidth: 3).frame(width: px(40), height: px(40)).offset(x: ideal.x * g.size.width - px(20), y: level(ideal.y) * g.size.height - px(20)) }
                     Image(systemName: "mic.fill").font(.symbol(17)).foregroundStyle(Theme.black).frame(width: px(38), height: px(38)).background(.white, in: .circle).offset(x: place.x - px(19), y: place.y - px(19))
                 }
