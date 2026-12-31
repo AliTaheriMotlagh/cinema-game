@@ -90,7 +90,7 @@ import Wording
 }
 
 @Suite("Shot their way", .serialized) struct TheirWayTests {
-    @Test("The crew keeps the rule that the film was made by", arguments: ["salt", "inventory", "sides"])
+    @Test("The crew keeps the rule that the film was made by", arguments: ["salt", "inventory", "sides"] + Story.films.filter { $0.theirRule != nil }.map(\.id))
     func rules(id: String) throws {
         let bench = try StageBench(), story = Story.named(id), rule = try #require(story.theirRule)
         var film = FilmProject(story: story) { try? bench.content.manifest($0) }
@@ -101,8 +101,8 @@ import Wording
         #expect(report.score >= 65 && film.scenes.allSatisfy { !$0.cuts.isEmpty })
         #expect(try #require(report.crafts.first { $0.name == "Camera" }?.score) >= 70)
 
-        // The same film without its rule does not keep it by chance.
-        guard rule == .apart || rule == .still && film.scenes.contains(where: { $0.performance?.tracks.values.contains { !$0.moves.isEmpty } == true }) else { return }
+        // A real scene has its rule from the film itself. Any other film without its rule does not keep it by chance.
+        guard story.source == nil, rule == .apart || rule == .still && film.scenes.contains(where: { $0.performance?.tracks.values.contains { !$0.moves.isEmpty } == true }) else { return }
         film.obey(nil)
         for i in film.scenes.indices { try bench.call(film.scenes[i]).complete(&film.scenes[i], meter: { bench.meter($0, $1, $2) }) }
         let calls = try film.scenes.map { try bench.call($0) }

@@ -119,9 +119,11 @@ public extension Story {
     /// The famous film whose scene this one has learnt from.
     var homage: Homage? { scenes.first.flatMap { Homage.of(.scene($0.id)) } }
 
-    /// The rule that its teacher kept, for whoever wants to shoot it the same way.
+    /// The rule that its teacher kept, for whoever wants to shoot it the same way. A real scene tells it itself: where the film hardly ever
+    /// cuts, that is the rule.
     var theirRule: Rule? {
-        switch id {
+        if source != nil { return scenes.allSatisfy { ($0.original?.cuts.count).map { $0 <= 4 } ?? false } ? .threeCuts : nil }
+        return switch id {
         case "salt": .apart
         case "inventory", "calls": .still
         case "sides": .threeCuts
