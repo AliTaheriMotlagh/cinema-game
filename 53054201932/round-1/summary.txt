@@ -1,3 +1,17 @@
 83e501f The next film is no job [skip ci]
 swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
 PASS lint (16 s)
+FAIL package (641 s)
+Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:48:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+    |                                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✘ Test "Whoever asks for another job in the middle of a scene has it at once" recorded an issue with 1 argument id → "set.finder" at InsideTests.swift:462:9: Expectation failed: (me.day.game?.task == task && me.day.talk == nil && me.day.world.living == nil && me.day.world.look == nil → false) && (me.day.world.tape.allSatisfy { !$0.id.hasPrefix("place.") } → <not evaluated>)
+✘ Test "Whoever asks for another job in the middle of a scene has it at once" with 13 test cases failed after 7.293 seconds with 1 issue.
+✘ Suite "Inside a scene" failed after 151.656 seconds with 1 issue.
+↳ /// A scene that somebody walks into and changes. Whatever the desk offers is there to be seen, does what the words under it say,
+↳ /// and answers the questions of the director in more than one way.
+✘ Test run with 353 tests in 63 suites failed after 368.405 seconds with 1 issue.
