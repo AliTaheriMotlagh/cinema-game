@@ -1,2 +1,7 @@
 5aec5b8 Only the next step on the phone desk has the colour of a lamp, and whoever has walked to a cross can look from there [skip ci]
 PASS ios (423 s)
+tour-inside-fa-standing-on-pad on iPad Pro 11-inch (M5), iOS-26-5
+19 pictures
+frames: 24 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-inside-fa-standing-on-pad (545 s)
