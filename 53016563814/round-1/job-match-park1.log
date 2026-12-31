@@ -1,0 +1,80 @@
+Building for production...
+[0/2] Write swift-version-7974D3F7F03D5E95.txt
+Build of product 'stageshot' complete! (0.24s)
+   0.0  prompt: door
+   1.0  prompt: talk.nora
+   1.5  nora (warm): You must be Sam. I am Nora. I keep the time here.
+   5.6  nora (warm): Have a look round, and talk to whoever you like. Everybody here needs a pair of hands.
+  11.7  [walk(SIMD2<Float>(2.7512512, 5.350724))] talk.nora []
+  14.0  prompt: talk.frank
+  14.7  prompt: talk.anna
+  14.7  [use] talk.anna []
+  15.2  anna (warm): Page four. You are on page four.
+  16.1  [choose(0)]  ["task.set.match", "tip", "bye"]
+  16.1  title: Match the last take
+  18.0  anna (suspicious): Everybody is back from the break, and somebody has touched things.
+  23.1  · noise(StudioCore.FloorWorld.Noise.shutter, at: nil)
+  23.1  anna (determined): Here is a photograph of the last take. 4 things are different now. Put them back to where they were.
+  29.5  title: As it was: 0 of 4
+  29.9  [walk(SIMD2<Float>(-1.5, 9.35))]  []
+  33.3  prompt: match.take.5
+  34.2  [use] match.take.5 []
+  34.2  · noise(StudioCore.FloorWorld.Noise.lift, at: Optional(SIMD3<Float>(-1.5, 0.738, 9.35)))
+  34.7  [walk(SIMD2<Float>(-1.8970175, -2.9206529))]  []
+  43.1  prompt: match.down
+  44.6  [use] match.down []
+  44.6  title: Put it down as it was
+  44.6  prompt: photo
+  45.1  [choose(0)] photo ["done"]
+  45.1  · noise(StudioCore.FloorWorld.Noise.put, at: Optional(SIMD3<Float>(-1.8970175, 0.0, -2.9206529)))
+  45.1  title: As it was: 1 of 4
+  45.1  anna (warm): Exactly like that. Nobody will ever know.
+  45.1  prompt: match.take.1
+  45.6  [walk(SIMD2<Float>(-1.6401469, -1.7764752))] match.take.1 []
+  45.6  prompt: match.take.4
+  48.5  prompt: match.take.4
+  48.9  [use] match.take.4 []
+  48.9  title: Put it down as it was
+  48.9  prompt: photo
+  49.7  [choose(0)] photo ["done"]
+  49.8  · noise(StudioCore.FloorWorld.Noise.put, at: Optional(SIMD3<Float>(-1.9218011, 0.0, -1.6731752)))
+  49.8  title: As it was: 2 of 4
+  49.8  anna (warm): Exactly like that. Nobody will ever know.
+  49.8  prompt: match.take.1
+  50.2  [use] match.take.1 []
+  50.3  title: Put it down as it was
+  50.3  prompt: photo
+  50.9  [choose(0)] photo ["done"]
+  51.0  · noise(StudioCore.FloorWorld.Noise.put, at: Optional(SIMD3<Float>(-1.3155831, 0.0, -2.3231754)))
+  51.0  title: As it was: 3 of 4
+  51.4  [walk(SIMD2<Float>(-1.1655855, -0.873178))]  []
+  52.1  prompt: match.take.0
+  53.0  [use] match.take.0 []
+  53.0  · noise(StudioCore.FloorWorld.Noise.lift, at: Optional(SIMD3<Float>(-1.1655855, 0.34, -0.873178)))
+  53.0  title: As it was: 4 of 4
+  53.2  anna (warm): Exactly like that. Nobody will ever know.
+  56.5  anna (warm): Good. In a film a candle never goes out by itself. It has a length for every shot.
+  62.7  anna (warm): That was everything. Now look at both takes.
+  66.3  title: The last take
+  67.9  title: The next take
+  69.0  title: The last take
+  70.1  title: The next take
+  71.2  title: The last take
+  72.3  title: The next take
+  73.4  sheet 100 by anna: You see what has changed. Most people only see that something is strange.
+          Found|in the picture 1.00 4 of 4
+          To the hand's breadth 1.00 4 exactly
+          What was right 1.00 Nothing touched
+          In time|for work 1.00 136 seconds left
+  73.4  title: What Anna thinks
+  73.4  anna (warm): You see what has changed. Most people only see that something is strange.
+  73.7  [choose(0)]  ["keep", "again.next"]
+  78.7  anna (warm): You have the eye. Next time you get the notebook as well.
+  82.7  VERDICT 100 by anna: You see what has changed. Most people only see that something is strange.
+          Found|in the picture 1.00 4 of 4
+          To the hand's breadth 1.00 4 exactly
+          What was right 1.00 Nothing touched
+          In time|for work 1.00 136 seconds left
+  82.7  title: 
+strays: 
+park1: 0.126 ms for a moment of the day
