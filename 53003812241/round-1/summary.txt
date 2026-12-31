@@ -40,3 +40,7 @@ error: The file “StudioCore.swiftmodule” couldn’t be opened because there 
 error: The file “StudioCore.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'StudioCore' from project 'CinemaKit')
 error: the following command failed with exit code 1 but produced no further output
 FAIL tour-inside-fa-lying-on-mac (25 s)
+play-mac on mac
+Packages/CinemaKit/Sources/StudioCore/Inside/InsideGame.swift:320:64: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+Packages/CinemaKit/Sources/StudioCore/Inside/InsideScene.swift:567:26: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+FAIL play-mac (32 s)
