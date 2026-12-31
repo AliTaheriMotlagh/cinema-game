@@ -13,3 +13,8 @@ Test Case '-[RollCreditsUITests.InsideUITests testInsideStandingInEnglish]' fail
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
 FAIL try-InsideStandingInEnglish (509 s)
 try-InsideLyingInEnglish on iPhone 17e, iOS-26-5
+AppUITests/InsideUITests.swift:161: error: -[RollCreditsUITests.InsideUITests testInsideLyingInEnglish] : failed - lying en: none of ["way.camera.far", "way.camera.high", "way.camera.low", "way.camera.near", "way.camera.shoulder", "way.camera.tilted"] is what was wanted
+Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInEnglish]' failed (178.794 seconds).
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+FAIL try-InsideLyingInEnglish (334 s)
