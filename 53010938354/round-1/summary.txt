@@ -1,2 +1,3 @@
 7183f9a The desk of a scene says what the director will say, and not what the needles say about somebody else [skip ci]
 PASS ios (450 s)
+try-InsideStandingInEnglish on iPhone 17e, iOS-26-5
