@@ -61,6 +61,8 @@ final class FloorHost {
     private(set) var hasLens = false
     /// What is on offer are the parts of something that the hands hold, and not answers.
     private(set) var hasTools = false
+    /// Very near to a face, with something to work on it in the hand.
+    var isAtAFace: Bool { hasTools && isInFinder }
     /// The button of the finder does something right now.
     private(set) var canLook = false
     private(set) var wheel: FloorWheel?

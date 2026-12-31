@@ -116,11 +116,15 @@ struct FloorScreen: View {
     private var top: some View {
         HStack(alignment: .top, spacing: px(8)) {
             MonitorButton(symbol: "pause.fill", label: "Pause") { host.leave() }.accessibilityIdentifier("back").comesLast()
+            // As much on this side as on the other one, or the words move over whatever hangs under this one.
+            if host.canLook, !room.isTall { MonitorButton(symbol: "pause.fill", label: "Pause") {}.hidden() }
             Spacer(minLength: 0)
             VStack(spacing: px(6)) {
                 if host.isRolling { RecordLamp().transition(.opacity) }
                 if !host.title.isEmpty { TaskTitle(host: host).transition(.move(edge: .top).combined(with: .opacity)) }
-                if !host.hint.isEmpty {
+                if host.isAtAFace, room.isShallow, let caption = host.caption {
+                    Subtitle(caption: caption, isMine: false).id(caption).transition(.opacity)
+                } else if !host.hint.isEmpty {
                     Text(host.hint).font(.label(13.5)).multilineTextAlignment(.center).foregroundStyle(.white.opacity(0.92)).fixedSize(horizontal: false, vertical: true)
                         .padding(.horizontal, px(12)).padding(.vertical, px(5)).background(.black.opacity(0.45), in: .rect(cornerRadius: px(8))).transition(.opacity).accessibilityIdentifier("floorHint")
                 }

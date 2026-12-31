@@ -16,7 +16,8 @@ struct FloorDesk: View {
             }
             if let step = host.lesson { FloorCoach(host: host, step: step, isOnGlass: false).transition(.opacity).id(step) }
             // The next words get a box of their own, because a box that grows into another one leaves them outside for a moment.
-            if let caption = host.caption ?? host.overheard { Subtitle(caption: caption, isMine: caption.person == FloorWorld.player).id(caption).transition(.asymmetric(insertion: .opacity, removal: .identity)) }
+            // On a small glass they would lie on the very face that is looked at, so there they stand at the top.
+            if let caption = host.caption ?? host.overheard, !(host.isAtAFace && room.isShallow) { Subtitle(caption: caption, isMine: caption.person == FloorWorld.player).id(caption).transition(.asymmetric(insertion: .opacity, removal: .identity)) }
             if let line = host.line {
                 LineStrip(host: host, line: line).transition(.move(edge: .bottom).combined(with: .opacity))
             } else if host.hasLens {
@@ -35,7 +36,7 @@ struct FloorDesk: View {
 }
 
 /// What somebody says, under their name.
-private struct Subtitle: View {
+struct Subtitle: View {
     var caption: FloorHost.Caption
     var isMine: Bool
 
@@ -159,6 +160,11 @@ private struct ToolBelt: View {
         case "tool.dim": "sun.max.fill"
         case "tool.beam": "flashlight.on.fill"
         case "tool.bag": "scalemass.fill"
+        case "tool.puff": "circle.dotted.circle"
+        case "tool.tissue": "hands.sparkles.fill"
+        case "tool.comb": "comb.fill"
+        case "tool.roller": "tshirt.fill"
+        case "done": "checkmark"
         default: "arrow.up.and.down.and.arrow.left.and.right"
         }
     }

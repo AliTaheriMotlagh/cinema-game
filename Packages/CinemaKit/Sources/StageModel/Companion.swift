@@ -83,9 +83,10 @@ public struct Companion: Sendable {
         // A little shorter than the way to the wall. In at once, out again in its own time.
         let distance = distance * (1 - closeness * 0.36)
         let open = ground.sight(from: shoulder, to: shoulder + back * distance, margin: 0.16) * distance
-        let wanted = max(0.42, min(distance, open))
+        // With a wall at one's back the eye comes right up to the head, and never through the wall.
+        let nearest = Self.nearest(from: shoulder, back: back, ground: ground), wanted = max(nearest, min(distance, open))
         reach += (wanted - reach) * (1 - exp(-dt * (wanted < reach ? 22 : 2.4)))
-        if reach > open { reach = max(0.42, open) }
+        if reach > open { reach = max(nearest, open) }
         top = ceiling
         base = ground.height(at: shoulder + back * reach) + 0.22
     }
@@ -94,8 +95,11 @@ public struct Companion: Sendable {
     public static func place(behind at: SIMD2<Float>, yaw: Float, distance: Float = 2.5, side: Float = 0.42, ground: Ground) -> SIMD2<Float> {
         let right = SIMD2(cos(yaw), -sin(yaw)), back = SIMD2(sin(yaw), cos(yaw))
         let shoulder = at + right * max(0, min(side, ground.sight(from: at, to: at + right * (side + 0.16), margin: 0.1) * (side + 0.16) - 0.16))
-        return shoulder + back * max(0.42, ground.sight(from: shoulder, to: shoulder + back * distance, margin: 0.16) * distance)
+        return shoulder + back * max(nearest(from: shoulder, back: back, ground: ground), ground.sight(from: shoulder, to: shoulder + back * distance, margin: 0.16) * distance)
     }
+
+    /// Something slim, like a stand, does not push the eye into the head. A wall does.
+    private static func nearest(from shoulder: SIMD2<Float>, back: SIMD2<Float>, ground: Ground) -> Float { ground.sight(from: shoulder, to: shoulder + back * 0.42, margin: 0.05) * 0.42 }
 
     /// How much somebody at `place` stands between the eye and the body it follows: 0 not at all, 1 right in the middle. Whoever
     /// stands beside that body, before it or behind the eye is in nobody's way.

@@ -24,6 +24,8 @@ public struct SlateGame: FloorGame {
     private var height: Float = 1.3
     private var isUp = false
     private var still = 0.0
+    /// How often Bruno has asked for the board somewhere else.
+    private var faults = 0
     private var hinted = 0.0
     private var sheet = Sheet()
     /// The camera has rolled without waiting for the slate.
@@ -98,7 +100,7 @@ public struct SlateGame: FloorGame {
         guard written.count == 3 else { question(&world); return }
         world.choices = []
         phase = .place
-        (sheet, still, isUp) = (Sheet(), 0, false)
+        (sheet, still, isUp, faults) = (Sheet(), 0, false, 0)
         sheet.slips = slips
         world.title = "In front of the lens"
         world.hint = "Hold it up where the camera can read all of it."
@@ -177,17 +179,23 @@ public struct SlateGame: FloorGame {
         let now = Self.reading(world)
         world.gauges = [FloorGauge("slate", "The board in the picture", now.share, good: 0.7 ... 1)]
         still = now.fault == nil && now.share > 0.6 ? still + Double(dt) : 0
-        if still > 0.8, !world.isPerforming {
-            phase = .ready
-            world.goal = nil
-            world.title = "Hold it there"
-            world.hint = "First they call sound, then camera. Clap only when it is your turn."
-            world.perform([.line("bruno", "There. I can read it.".said, .warm)])
-            return
-        }
+        if still > 0.8, !world.isPerforming { accept("There. I can read it.", &world); return }
         guard let fault = now.fault, world.time > hinted, !world.isPerforming else { return }
+        // Nobody keeps a whole company waiting for a piece of wood.
+        guard faults < 8 else { accept("That will have to do. We are losing the light.", &world); return }
+        faults += 1
         hinted = world.time + 3.2
+        if ["Lower.", "Higher."].contains(fault) { world.hint = "The board goes up and down with your eyes. Look down, and it comes down." }
         world.perform([.line("bruno", fault.said, .neutral)])
+    }
+
+    /// Bruno has the board where he wants it, or as well as he will get it.
+    private mutating func accept(_ words: String, _ world: inout FloorWorld) {
+        phase = .ready
+        world.goal = nil
+        world.title = "Hold it there"
+        world.hint = "First they call sound, then camera. Clap only when it is your turn."
+        world.perform([.line("bruno", words.said, .warm)])
     }
 
     // MARK: A take
