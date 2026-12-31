@@ -1,0 +1,48 @@
+Application, 0x118073340, pid: 91989, label: 'Roll Credits' <App element pid: 91989>
+  Window (Main), 0x118072e40, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 91989, elementOrHash.elementID: 4410951680.3>
+    Other, 0x118072a80, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 91989, elementOrHash.elementID: 4481444352.4>
+      Other, 0x118072d00, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 91989, elementOrHash.elementID: 4502668544.5>
+        Other, 0x118072bc0, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 91989, elementOrHash.elementID: 4410950656.6>
+          Other, 0x118073ac0, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 91989, elementOrHash.elementID: 4480902784.7>
+            Other, 0x118073d40, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 91989, elementOrHash.elementID: 4411054336.8>
+            Other, 0x118073c00, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 91989, elementOrHash.elementID: 4480901888.40>
+            Other, 0x118073980, {{0.0, 0.0}, {844.0, 390.0}}, identifier: 'set', label: 'صحنه' <AX element pid: 91989, elementOrHash.elementID: 4480906368.41>
+            Other, 0x1180735c0, {{47.0, 0.0}, {750.0, 370.0}} <AX element pid: 91989, elementOrHash.elementID: 4480916480.77>
+            Button, 0x118073840, {{59.0, 10.0}, {44.0, 44.0}}, identifier: 'back', label: 'مکث' <AX element pid: 91989, elementOrHash.elementID: 4480900544.43>
+            Button, 0x118073700, {{124.0, 19.0}, {304.0, 47.0}}, identifier: 'floorTitle', label: 'فرانک می‌خواهد, پرویز را قوی نشان بده', value: خواسته‌ی ۲ از ۴ <AX element pid: 91989, elementOrHash.elementID: 4480923200.735>
+              StaticText, 0x118070280, {{351.3, 19.0}, {76.7, 19.0}}, label: 'فرانک می‌خواهد' <AX element pid: 91989, elementOrHash.elementID: 4480519680.737>
+              Other, 0x118070000, {{308.3, 25.7}, {36.0, 6.0}} <AX element pid: 91989, elementOrHash.elementID: 4480524160.738>
+              Image, 0x118070140, {{125.3, 25.7}, {10.0, 6.0}}, identifier: 'chevron.down', label: 'Go Down' <AX element pid: 91989, elementOrHash.elementID: 4480521472.739>
+              StaticText, 0x118070780, {{290.7, 41.0}, {137.3, 25.0}}, label: 'پرویز را قوی نشان بده' <AX element pid: 91989, elementOrHash.elementID: 4480924544.740>
+            Other, 0x1180703c0, {{124.0, 73.0}, {304.0, 44.3}}, identifier: 'needle.strength', label: 'کوچک یا قوی', value: قوی <AX element pid: 91989, elementOrHash.elementID: 4480924096.736>
+              StaticText, 0x118070500, {{370.0, 73.0}, {58.0, 17.3}}, label: 'کوچک یا قوی' <AX element pid: 91989, elementOrHash.elementID: 4480914688.741>
+            Other, 0x118070b40, {{551.9, 9.2}, {233.8, 132.2}}, identifier: 'livePicture', label: 'تصویری که دوربین می‌گیرد' <AX element pid: 91989, elementOrHash.elementID: 4480936896.414>
+              StaticText, 0x1180708c0, {{572.5, 17.0}, {33.0, 12.7}}, label: 'نسخه‌ی تو' <AX element pid: 91989, elementOrHash.elementID: 4480940032.431>
+            Button, 0x118070a00, {{552.7, 10.0}, {232.3, 130.7}}, identifier: 'finder', label: 'تصویری که دوربین می‌گیرد' <AX element pid: 91989, elementOrHash.elementID: 4480936448.415>
+            StaticText, 0x118070c80, {{634.0, 145.7}, {151.0, 42.7}}, identifier: 'sceneWords', label: 'پرویز
+آتش گرفت … زود آب بیاورید' <AX element pid: 91989, elementOrHash.elementID: 4480937792.742>
+            Button, 0x118070640, {{590.0, 225.7}, {195.0, 42.0}}, identifier: 'use', label: 'از چشم خود فیلم نگاه کن ' <AX element pid: 91989, elementOrHash.elementID: 4480898752.694>
+              Image, 0x118070dc0, {{605.7, 239.7}, {13.7, 14.0}}, identifier: 'viewfinder', label: 'Scan' <AX element pid: 91989, elementOrHash.elementID: 4480897856.703>
+              StaticText, 0x118071180, {{628.0, 235.7}, {143.0, 22.0}}, label: 'از چشم خود فیلم نگاه کن ' <AX element pid: 91989, elementOrHash.elementID: 4480902336.704>
+            Button, 0x118071040, {{361.7, 286.3}, {53.3, 65.3}}, identifier: 'station.light', label: 'نور', value: مثل خود فیلم <AX element pid: 91989, elementOrHash.elementID: 4480898304.695>
+              Image, 0x118070f00, {{382.3, 297.7}, {12.0, 21.0}}, identifier: 'lightbulb.fill', label: 'Lightbulb' <AX element pid: 91989, elementOrHash.elementID: 4480899648.705>
+              StaticText, 0x118071680, {{382.1, 334.3}, {12.3, 17.3}}, label: 'نور' <AX element pid: 91989, elementOrHash.elementID: 4480893824.706>
+            Button, 0x1180712c0, {{303.0, 286.3}, {53.7, 65.3}}, identifier: 'station.camera', label: 'دوربین', value: مثل خود فیلم <AX element pid: 91989, elementOrHash.elementID: 4480528640.696>
+              Image, 0x118071540, {{319.7, 301.0}, {22.0, 14.7}}, identifier: 'video.fill', label: 'Facetime Video Call' <AX element pid: 91989, elementOrHash.elementID: 4480527744.707>
+              StaticText, 0x118071400, {{314.9, 334.3}, {30.0, 17.3}}, label: 'دوربین' <AX element pid: 91989, elementOrHash.elementID: 4480517440.708>
+            Button, 0x118071900, {{244.7, 286.3}, {53.3, 65.3}}, identifier: 'station.lens', label: 'لنز', value: مثل خود فیلم <AX element pid: 91989, elementOrHash.elementID: 4480911552.697>
+              Image, 0x1180717c0, {{262.0, 299.3}, {18.3, 18.3}}, identifier: 'camera.aperture', label: 'camera.aperture' <AX element pid: 91989, elementOrHash.elementID: 4480918272.709>
+              StaticText, 0x118071a40, {{265.6, 334.3}, {11.3, 17.3}}, label: 'لنز' <AX element pid: 91989, elementOrHash.elementID: 4480912000.710>
+            Button, 0x118071e00, {{186.0, 286.3}, {53.7, 65.0}}, identifier: 'station.hour', label: 'ساعت و هوا', value: مثل خود فیلم <AX element pid: 91989, elementOrHash.elementID: 4480922304.698>
+              Image, 0x118071cc0, {{199.3, 298.7}, {27.3, 19.3}}, identifier: 'cloud.sun.fill', label: 'Partly Cloudy' <AX element pid: 91989, elementOrHash.elementID: 4480912896.711>
+              StaticText, 0x118072440, {{186.4, 334.3}, {53.0, 17.0}}, label: 'ساعت و هوا' <AX element pid: 91989, elementOrHash.elementID: 4480916032.712>
+            Button, 0x118071b80, {{127.7, 286.3}, {53.3, 65.3}}, identifier: 'station.print', label: 'رنگ', value: مثل خود فیلم <AX element pid: 91989, elementOrHash.elementID: 4480913792.699>
+              Image, 0x118072080, {{143.3, 299.3}, {21.7, 18.0}}, identifier: 'paintpalette.fill', label: 'paintpalette.fill' <AX element pid: 91989, elementOrHash.elementID: 4480919616.713>
+              StaticText, 0x1180721c0, {{145.8, 334.3}, {17.0, 17.3}}, label: 'رنگ' <AX element pid: 91989, elementOrHash.elementID: 4480913344.714>
+            Button, 0x118071f40, {{69.0, 286.3}, {53.7, 65.3}}, identifier: 'station.cuts', label: 'کات‌ها', value: مثل خود فیلم <AX element pid: 91989, elementOrHash.elementID: 4480915584.700>
+              Image, 0x118072580, {{83.7, 299.3}, {24.7, 18.3}}, identifier: 'scissors', label: 'Cut' <AX element pid: 91989, elementOrHash.elementID: 4480910656.715>
+              StaticText, 0x118072300, {{81.6, 334.3}, {28.7, 17.3}}, label: 'کات‌ها' <AX element pid: 91989, elementOrHash.elementID: 4480909312.716>
+            StaticText, 0x118072800, {{516.7, 284.7}, {258.3, 20.3}}, identifier: 'nextStep', label: 'چه چیزی را عوض می‌کنی؟ روی یکی از دکمه‌ها بزن.' <AX element pid: 91989, elementOrHash.elementID: 4480924992.701>
+            Button, 0x118072940, {{645.0, 311.0}, {130.0, 42.0}}, identifier: 'tip', label: 'راهنمایی‌ام کن' <AX element pid: 91989, elementOrHash.elementID: 4480915136.724>
+              Image, 0x1180726c0, {{749.7, 323.7}, {9.7, 16.7}}, identifier: 'lightbulb.fill', label: 'Lightbulb' <AX element pid: 91989, elementOrHash.elementID: 4480920064.730>
+              StaticText, 0x118072f80, {{659.0, 321.0}, {82.0, 22.0}}, label: 'راهنمایی‌ام کن' <AX element pid: 91989, elementOrHash.elementID: 4480920960.731>
