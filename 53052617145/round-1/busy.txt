@@ -1,0 +1,14 @@
+13775 2313648 293.2   02:55 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
+ 1026  41232   0.5   11:10 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd1784982404
+  178  24784   0.5   12:17 /usr/libexec/airportd
+  490  27168   0.3   11:59 /usr/libexec/triald
+  160  18080   0.3   12:18 /usr/libexec/trustd
+  966  47216   0.1   11:12 /System/Library/CoreServices/WiFiAgent.app/Contents/MacOS/WiFiAgent
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     3873.
+Pages active:                                 154425.
+Pages inactive:                               150208.
+Pages speculative:                              3786.
+Pages throttled:                                   0.
+Pages wired down:                              87900.
+Pages purgeable:                                 246.
