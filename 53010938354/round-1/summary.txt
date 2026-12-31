@@ -7,3 +7,8 @@ Test Case '-[RollCreditsUITests.InsideUITests testInsideStandingInEnglish]' fail
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
 FAIL try-InsideStandingInEnglish (614 s)
 try-InsideStandingInPersian on iPhone 17e, iOS-26-5
+AppUITests/InsideUITests.swift:165: error: -[RollCreditsUITests.InsideUITests testInsideStandingInPersian] : failed - standing fa: none of ["way.camera.film", "way.camera.high", "way.camera.low"] is what was wanted
+Test Case '-[RollCreditsUITests.InsideUITests testInsideStandingInPersian]' failed (249.684 seconds).
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+FAIL try-InsideStandingInPersian (492 s)

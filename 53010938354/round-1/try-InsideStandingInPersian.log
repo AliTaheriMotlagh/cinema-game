@@ -560,3 +560,27 @@ Test Case '-[RollCreditsUITests.InsideUITests testInsideStandingInPersian]' star
 Test Case '-[RollCreditsUITests.InsideUITests testInsideStandingInPersian]' failed (249.684 seconds).
 2026-12-31 18:23:52.441352+0000 RollCreditsUITests-Runner[36005:105493] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
 2026-12-31 18:23:52.611982+0000 RollCreditsUITests-Runner[36005:106333] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-31 18:24:36.567512+0000 RollCreditsUITests-Runner[39921:118451] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-31 18:24:38.773.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-31 18:24:38.775.
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-31 18:24:38.775.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 18:24:38.776.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+2026-12-31 18:24:39.255 xcodebuild[33821:99515] [MT] IDETestOperationsObserverDebug: 353.028 elapsed -- Testing started completed.
+2026-12-31 18:24:39.255 xcodebuild[33821:99515] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 18:24:39.255 xcodebuild[33821:99515] [MT] IDETestOperationsObserverDebug: 353.028 sec, +353.028 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-InsideStandingInPersian.xcresult
+
+Failing tests:
+	InsideUITests.testInsideStandingInPersian()
+
+** TEST FAILED **
+
+Testing started
