@@ -1,14 +1,14 @@
-15402 779376 100.0   00:37 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
-  815   6272   0.3   10:12 /usr/libexec/sysmond
- 1008  40864   0.2   10:01 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd1530281851
-   93  21264   0.2   11:03 /usr/sbin/systemstats
-  420  40016   0.1   10:52 /System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod
-  164  20032   0.1   11:02 /usr/libexec/trustd
+17436 1349648  68.8   03:45 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+  501  25824   0.1   14:54 /usr/libexec/networkserviceproxy
+23826    128   0.0   00:00 head
+23825    448   0.0   00:00 sort
+23824   1856   0.0   00:00 ps
+21510  10368   0.0   01:18 /usr/libexec/DataDetectorsSourceAccess
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                    91065.
-Pages active:                                 112732.
-Pages inactive:                               107249.
-Pages speculative:                              9568.
+Pages free:                                    27603.
+Pages active:                                 141984.
+Pages inactive:                               141432.
+Pages speculative:                               408.
 Pages throttled:                                   0.
-Pages wired down:                              86908.
-Pages purgeable:                                 139.
+Pages wired down:                              95050.
+Pages purgeable:                                1002.
