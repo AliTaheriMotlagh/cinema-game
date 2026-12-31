@@ -269,7 +269,7 @@ private extension FloorScreen {
             await rest(0.6)
             guard !Task.isCancelled, let ways = host.board?.ways, ways.count > 1 else { continue }
             // The second one of each, and by night whatever looks best then.
-            let way = ways.first { ["low", "below", "wide", "night", "dusk", "listener"].contains($0.way) } ?? ways[ways.count - 1]
+            let way = ways.first { ["low", "below", "wide", "vertigo", "night", "dusk", "bigger", "listener"].contains($0.way) } ?? ways[ways.count - 1]
             host.pick("way.\(way.id)")
             await rest(1.4)
             await guide("05-\(i + 1)-\(station.rawValue)-\(way.way)")

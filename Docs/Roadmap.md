@@ -126,13 +126,14 @@ of it, a lesson and a source. What nobody did is called a guess. There is no clo
 
 ## 5. Walk into the scene: what comes next
 
-The mode is there since 2.1 (`StudioCore/Inside`, `App/Floor/InsideDesk.swift`): seven stations, reasons for every choice, a director with a wish, a switch
+The mode is there since 2.1 (`StudioCore/Inside`, `App/Floor/InsideDesk.swift`): eight stations, reasons for every choice, a director with a wish, a switch
 between the film and one's own version. Still open:
 
 - **By hand.** Carry a lamp round the face and see the shadow go; take the camera to a place of one's own and keep it as a version.
-- **Another way to play it.** The actors rehearse the same lines louder, smaller, faster (`intensity` of a `Reading`), and the needles answer.
+- **Another way to play it.** Smaller and bigger are there since 2.8 (`InsideScene.play`). Louder and faster change the clock of the scene, and everything that hangs on it.
 - **Two takes side by side.** The film left, one's own version right, in the same moment of the same `Performance`. Now they can be switched, not compared.
-- **Moves.** Dolly zoom, slow push-in, whip pan, one long take: the stations know only cameras that stand still.
+- **Moves.** Six are there since 2.8 (`InsideMove.swift`): slowly closer and away, dolly zoom, round somebody, on the shoulder, whip pan. Still open: one long take that goes from one to
+  the other without a cut.
 - **What the film itself did**, one sentence for each station of each scene, after looking at the original again.
 
 ## 6. More for a film of one's own

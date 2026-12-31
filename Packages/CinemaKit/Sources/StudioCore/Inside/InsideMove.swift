@@ -24,6 +24,16 @@ extension InsideScene {
     /// The moves for which somebody lays rails. For the others nobody but the operator does anything.
     static let rails: Set<String> = ["push", "pull", "vertigo", "circle"]
 
+    /// Every picture of the scene, one after the other.
+    func pieces(_ version: Version) -> [ClosedRange<Double>] {
+        var out: [ClosedRange<Double>] = [], at = work.range.lowerBound
+        while at < work.range.upperBound - 0.01 {
+            out.append(piece(version, at: at + 0.005))
+            at = max(at + 0.01, out[out.count - 1].upperBound)
+        }
+        return out
+    }
+
     /// The camera of a version on its way. `marks` is where everybody was when they last stood still, so that no rail runs after somebody who only
     /// leans over.
     func moved(_ camera: CameraState, _ version: Version, at time: Double, people: People, marks: People? = nil) -> CameraState {
@@ -41,9 +51,10 @@ extension InsideScene {
         let seen = people[about].flatMap { face in CameraGeometry(camera).project(face.eyes).flatMap { (0.02 ... 0.98).contains($0.frame.x) && (0.02 ... 0.98).contains($0.frame.y) ? (face.eyes, $0.frame) : nil } }
         let (goal, eyes) = seen ?? (camera.position + camera.forward * Float(camera.focusDistance), SIMD2(0.5, 0.5))
         var c = camera
+        let back = camera.position - goal, far = Double(simd_length(back))
         /// Along the line from the lens to the eyes nothing stands in the way, as long as nobody rolls backwards.
         func roll(to share: Double, isZoomed: Bool = false) {
-            let back = camera.position - goal, far = Double(simd_length(back)), share = min(1, max(share, 0.5 / max(far, 0.5), isZoomed ? 15 / camera.focalLength : 0))
+            let share = min(1, max(share, 0.5 / max(far, 0.5)))
             c.position = goal + back * Float(share)
             if isZoomed { c.focalLength = camera.focalLength * share }
             // Nearer by, a face at the edge would fall out of the picture.
@@ -53,7 +64,8 @@ extension InsideScene {
         // As fast as it takes to get there within one picture, and never faster than somebody walks slowly.
         case "push": roll(to: 1 - 0.45 * since / max(6, long))
         case "pull": roll(to: 0.55 + 0.45 * since / max(6, long))
-        case "vertigo": roll(to: 1 - 0.55 * Self.tide(since), isZoomed: true)
+        // In three seconds nobody pushes a dolly further than a few steps, and no lens of a crew is wider than 15 millimetres.
+        case "vertigo": roll(to: 1 - min(0.55, 2.6 / max(far, 0.1), max(0, 1 - 15 / camera.focalLength), max(0, 1 - 0.5 / max(far, 0.1))) * Self.tide(since), isZoomed: true)
         default:
             let still = seen == nil ? goal : marks?[about]?.eyes ?? goal, other = (marks ?? people).first { $0.key != about }?.value, swing = Float(sin(2 * .pi * since / 15))
             let turn = swing * arc(swing < 0 ? -1 : 1, camera.position, still, past: other)

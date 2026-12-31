@@ -120,8 +120,8 @@ expert names the thing that a press is meant for (`FloorMove.on`), and the hand 
 leaves as a `FloorPrint`, and `CrewCall` makes a scene of a film out of it. `FloorHost` in the app only draws, listens and
 speaks. In a studio `HallBuilder` puts the hall round the cooked set.
 
-**Whoever walks into a scene gets the same scene in another version.** A `Version` says what was chosen at each of seven stations: light,
-camera, lens, hour, print, acting and cuts. Nothing chosen means: as in the film. `InsideScene` turns a version and a moment into a camera, lamps, a
+**Whoever walks into a scene gets the same scene in another version.** A `Version` says what was chosen at each of eight stations: light,
+camera, lens, movement, hour, print, acting and cuts. Nothing chosen means: as in the film. `InsideScene` turns a version and a moment into a camera, lamps, a
 sky and a grade (`setup`), so a sheet of pictures, a test and the game all see the same. `Impression` reads four things from where the
 camera and the lamps stand: how strong somebody looks, how near we are, how secret it is and how restless. An `InsideWish` is what a
 director wants people to feel, as a range on those needles. It is never the name of a button, and a wish that has only one answer is not asked;

@@ -40,7 +40,7 @@ asks what comes next. Which films, and why they are free, is in [Films.md](Films
 to real scenes: nobody is offered them any more, and only a film that a player had saved with one of them still opens.
 
 **Walk into the scene** (`StudioCore/Inside`, `App/Floor/InsideDesk.swift`, the job `set.inside`). The actors play the scene round the player, again and again. On
-the desk lie seven stations: light, camera, lens, hour, colours, acting and cuts, each with several ways and the reason for every one. Four needles say what it
+the desk lie eight stations: light, camera, lens, movement, hour, colours, acting and cuts (movement and acting since 2.8; `InsideMove.swift`), each with several ways and the reason for every one. Four needles say what it
 does to whoever watches. Frank asks for a feeling, one after the other, and there is always more than one way to it. Crosses on the floor show where the camera of
 the film stood; whoever steps on one looks through it and reads why. One key changes between the film and one's own version.
 Another one, "Keep it as a film", makes a film of one's own out of the version (2.2; `InsideKeep.swift`, `KeepKey`): it stands among the films, and can be cut, dubbed and shown.

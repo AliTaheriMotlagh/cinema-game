@@ -656,7 +656,8 @@ final class FloorHost {
             // Whoever comes in the middle of a line hears the rest of it.
             guard let take = takes[beat]?.audio, let place = world.people[part]?.mouth else { return }
             let gone = min(take.count, max(0, Int(from * Audio.rate)))
-            if gone < take.count { sound.speak(Audio(left: Array(take.left[gone...]), right: Array(take.right[gone...])), by: part, at: place) }
+            // Whoever plays it bigger speaks up, too.
+            if gone < take.count { sound.speak(Audio(left: Array(take.left[gone...]), right: Array(take.right[gone...])).scaled((day?.game as? InsideGame)?.loudness ?? 1), by: part, at: place) }
         case let .hush(part): sound.hush(part)
         case let .noise(noise, place):
             sound.play(noise.audio(kit, seed: steps), at: place ?? world.over(world.place, 1.2), gain: [.bell, .bells, .crash].contains(noise) ? 1 : 0.7)

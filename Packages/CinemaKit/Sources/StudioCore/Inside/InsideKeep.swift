@@ -46,14 +46,15 @@ public extension InsideScene {
         let step = 0.1, count = Int((play.duration / step).rounded(.up)) + 1, stock = out.state.camera, list = views(version)
         let everybody = (0 ... count).map { people(troupe, at: Double($0) * step) }
         var shots: [Shot] = [], cuts: [Cut] = []
+        let pieces = version[.move] == Version.film ? [] : pieces(version)
         for view in list.map(\.view).reduce(into: [View]()) { if !$0.contains($1) { $0.append($1) } } {
             let mine = list.indices.filter { list[$0].view == view }, at = list[mine[0]].at, aims = everybody.enumerated().map { camera(version, at: Double($0) * step, cut: at, people: $1, stock: stock) }
             let parts = mine.map { Int(list[$0].from / step) ..< Int(($0 + 1 < list.count ? list[$0 + 1].from : play.duration) / step) + 1 }
             let spans = mine.map { list[$0].from ... max(list[$0].from, $0 + 1 < list.count ? list[$0 + 1].from : work.range.upperBound) }
             // Whoever looks out of somebody’s eyes goes where these eyes go. Every other camera stands on its legs, and then it does what it is asked to do there.
             for legs in version[.camera] == "eyes" ? [follow(aims, parts)] : stand(aims, on: view.about, everybody, parts, isOver: version[.camera] == "shoulder") {
-                let one = roll(legs, version, parts, spans, each: step, everybody)
-                let shot = Shot(id: "\(Self.mine)\(shots.count + 1)", name: name(version, view), angle: angle(version, view), take: Self.shoot(one, each: step, for: play.duration) { shaken($0, version, at: $1, in: spans.first { [time = $1] in $0.contains(time) }) }, isPlayers: true)
+                let one = roll(legs, version, parts, spans, pieces, each: step, everybody)
+                let shot = Shot(id: "\(Self.mine)\(shots.count + 1)", name: name(version, view), angle: angle(version, view), take: Self.shoot(one, each: step, for: play.duration) { camera, time in shaken(camera, version, at: time, in: pieces.last { $0.lowerBound <= time }) }, isPlayers: true)
                 shots.append(shot)
                 // Where the picture came from somebody else, the cut is where it was on the set, and not a few frames earlier.
                 cuts += one.cuts.map { from in Cut(time: mine.first { Int(list[$0].from / step) == from }.map { list[$0].from } ?? Double(from) * step, shot: shot.id) }
@@ -226,15 +227,22 @@ public extension InsideScene {
         return out
     }
 
-    /// The same camera with the move that somebody wants, for as long as the film shows it. `spans` is from when until when that is.
-    private func roll(_ way: Way, _ version: Version, _ parts: [Range<Int>], _ spans: [ClosedRange<Double>], each step: Double, _ everybody: [People]) -> Way {
+    /// The same camera with the move that somebody wants, for as long as the film shows it. `spans` is from when until when that is, and `pieces` are the
+    /// pictures as one saw them on the set: when somebody else begins to speak in a wide one, the camera goes on with what it does.
+    private func roll(_ way: Way, _ version: Version, _ parts: [Range<Int>], _ spans: [ClosedRange<Double>], _ pieces: [ClosedRange<Double>], each step: Double, _ everybody: [People]) -> Way {
         guard Self.rails.contains(version[.move]) else { return way }
         var out = way
         for (part, span) in zip(parts, spans) {
-            let part = part.clamped(to: 0 ..< min(everybody.count, way.wanted.count))
-            guard let marks = everybody.indices.contains(part.lowerBound) ? everybody[part.lowerBound] : nil else { continue }
-            for i in part { out.wanted[i] = rolled(way.wanted[i], version, at: min(max(Double(i) * step, span.lowerBound), span.upperBound), in: span, people: everybody[i], marks: marks) }
-            out.jumps.formUnion([part.lowerBound, part.upperBound])
+            var last: ClosedRange<Double>?
+            for i in part where way.wanted.indices.contains(i) && everybody.indices.contains(i) {
+                let time = min(max(Double(i) * step, span.lowerBound + 0.005), max(span.lowerBound + 0.005, span.upperBound - 0.005))
+                guard let piece = pieces.last(where: { $0.lowerBound <= time }) else { continue }
+                if piece != last { out.jumps.insert(i) }
+                last = piece
+                let marks = everybody[min(everybody.count - 1, Int(piece.lowerBound / step) + 1)]
+                out.wanted[i] = rolled(way.wanted[i], version, at: time, in: piece, people: everybody[i], marks: marks)
+            }
+            out.jumps.insert(part.upperBound)
         }
         return out
     }

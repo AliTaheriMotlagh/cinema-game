@@ -157,6 +157,8 @@ public struct InsideGame: FloorGame {
     /// The scene as the player wants to have it.
     public private(set) var version = Version()
     private var open: Variation.Station?
+    /// How loud they speak, next to how it is in the film.
+    public var loudness: Float { shown[.acting] == "smaller" ? 0.55 : shown[.acting] == "bigger" ? 1.5 : 1 }
     /// How big they play it right now.
     private var played = Version.film
     private var isComparing = false, isEverywhere = false, isInPicture = false, isRunning = true, isSlow = false
