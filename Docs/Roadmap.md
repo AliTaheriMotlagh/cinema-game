@@ -4,8 +4,7 @@ Everything that was wished for and is not finished, with what is known about how
 and test, and the words that Persian uses are in [Handover.md](Handover.md); how the game is made is in
 [Architecture.md](Architecture.md). Take a part out of this page when it is done, and put it into the handover.
 
-The parts are in the order in which they would help a player most. **1 and 2 come first**: they are short, and the rest stands
-on them.
+The parts are in the order in which they would help a player most. **1 comes first**: it is short, and the rest stands on it.
 
 **One rule stands above all of it since 31 December 2026: no invented stories and no invented lines.** What is played, said and shown comes from real
 films that nobody has to be asked for, with their own words. A real scene may be changed on purpose, and then the game says so. The five
@@ -45,39 +44,11 @@ come late for five seconds.
   hand feels, and the sound in headphones.
 - **The Mac:** the frame time of the app itself, also with `-heat 2`.
 
-## 2. Two more jobs on the set
+## 2. More jobs on the set
 
-`FloorTask.all` names them already, `FloorTask.ready` hides them. A job needs a `FloorGame` (the newest and clearest example is
-`CallGame.swift`), a line in `SetDay.make`, at least three steps in `FloorTask.steps`, symbols in `FloorScreen.symbol(for:)`,
-and its Persian. `FloorTests` then plays it in every scene, well and carelessly. Look at it with `stageshot day reel1 <folder>
---task set.match --every 8`, and at every thing whose name begins with `match.` from near by with `--near match.`. Play it on many days
-(`--every 0 --seed 21`, `22`, …) before you believe in it: every job here was stuck on some day until that was done.
+Eleven jobs can be done since 2.2. How another one gets in is in [Architecture.md](Architecture.md), "Adding a job on the set".
 
-**`set.match`, "Match the last take", for Anna.** Since the last take somebody has moved things. Anna hands over a photograph
-from the film camera, taken while everything was right.
-
-- Three to five things are different, all of them in the picture and never two in one place: moved by 20 cm or more, turned by
-  40° or more, gone (it lies on one of the two tables), one too many, or in another state (a full cup, a short candle, a lamp).
-  `FloorPlan.shelves` has measured places on the furniture of the office, the living room and the alley. In the other sets things lie
-  on the ground. A piece of a thing can be missing (`Exhibit.missing`, like the sandbag of a stand).
-- The player holds the photograph up with the button of the viewfinder, small in a corner or as large as half the screen, and
-  walks. A thing is taken, carried and put down like the box in `CallGame`, and the wheel turns it. Within 6 cm and 10° it is
-  right, within 15 cm it is half right.
-- After 40 seconds without a find Anna says where to look, after 60 an arrow shows it, and then it counts half.
-- Her marks: found 3, how exactly 2, nothing else touched 1.5, in time 1. In the end both takes are cut together on the monitor.
-  Whatever is still wrong jumps, and the player sees why this job exists.
-- The craft: first the people (which hand, which sleeve), then what they touched, then what stands behind them.
-
-**`set.looks`, "Last looks", for Helen.** Thirty seconds near a face, between "Last looks!" and "First positions!".
-
-- The picture is the close-up of the film camera, large. Round buttons: puff, tissue, comb, lint roller.
-- Two or three of these are wrong: the forehead shines, a strand of hair hangs into an eye, there is lint on a shoulder, a
-  collar stands up. One thing belongs to the scene and has to stay: a scar, or the sweat of a hot day.
-- `ActorState.powder` takes the shine off skin already. Too much of it looks like chalk, and that is a mistake too.
-- The actor is nervous. One of three sentences helps, and it is not the one about the scene.
-- Her marks: what the lens sees 3, not too much 2, what had to stay 1.5, a calm actor 1, in time 1.
-
-**After these:** focus puller, dolly grip, sound mixer, digital imaging, wardrobe, producer, and the rooms of the editors. A
+**Next:** focus puller, dolly grip, sound mixer, digital imaging, wardrobe, producer, and the rooms of the editors. A
 mirror, a make-up table and folding chairs in the hall. Speaking to the crew with one's own voice (hold a button, `Ear`
 listens). A free set where the player puts up whatever is in the rental house. A power cut.
 

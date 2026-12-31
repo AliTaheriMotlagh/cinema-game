@@ -108,7 +108,8 @@ the stage when it appears. Nothing heavy waits behind the screen in front.
 
 **The walkable set is a world that needs no screen.** `FloorWorld` holds the people, their orders, the lamps, the tape on the
 floor and what the player is told; `SetFloor` moves the crew round obstacles, and lets whoever is stuck squeeze past them. A job is
-a `FloorGame` (`ActingGame`, `BoomGame`, `FrameGame`, `SlateGame`, `DirectGame`, `LampGame`, `RunGame`, `CallGame`) on top of
+a `FloorGame` (`ActingGame`, `BoomGame`, `FrameGame`, `SlateGame`, `DirectGame`, `LampGame`, `RunGame`, `CallGame`, `MatchGame`,
+`LooksGame`, `InsideGame`) on top of
 `SceneRun`, which rolls sound and camera and plays the scene. `SetDay` ties them together and turns presses into acts. Every game
 has an expert: `FloorBot` plays with it, which is how "Show me how" works and how the tests finish every job in every scene. An
 expert names the thing that a press is meant for (`FloorMove.on`), and the hand waits until that thing is on offer. The verdict is a
@@ -265,6 +266,16 @@ and `cook_mouths.py` for people (`cook_all_actors.sh` runs all three), `cook_set
 6. **Its looks and its lesson:** a reason in `Prints.swift` for the way it looked, and a homage in `ClassicScenes.swift`.
 7. **Walk into it.** Give the scene marks that leave room round the actors, then `stageshot inside <folder> <scene>` for every version of it, and
    `stageshot wishes <scene>` for what the director can ask. `stageshot day <scene> <folder> --task set.inside --board` lets a machine play it.
+
+## Adding a job on the set
+
+1. **The game:** a `FloorGame` in `StudioCore/Floor` (`MatchGame.swift` is the newest one with things to carry, `LooksGame.swift` the one that is done with the hands
+   in a large picture). It needs a line in `SetDay.make`, at least three steps in `FloorTask.steps`, symbols in `FloorScreen.symbol(for:)`, a homage in
+   `ClassicScenes.swift` to a film that lives from this job, and its Persian.
+2. **Its expert** plays it for "Show me how" and for the tests, and a careless player gets a rule in `FloorBot`. `FloorTests` then plays it in every scene, well and
+   carelessly.
+3. **Many days.** `stageshot day <scene> <folder> --task <job> --every 0 --seed 21`, `22`, …: every job here was stuck on some day until that was done.
+4. **Look at it** with `--every 8`, at small things from near by with `--near <name>`, and on a phone with the phase `tour-<job>-fa-lying-on-small` of the workshop.
 
 ## Adding a lesson
 

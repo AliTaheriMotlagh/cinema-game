@@ -12,8 +12,8 @@ it on a live set, then make a whole film with every job at once.
 | ![The crew at work in the courtyard of an old house](Site/pictures/yard.jpg) | ![The crew at work on a roof, in the light of a hotel sign](Site/pictures/roof.jpg) |
 
 - **Go on set:** walk about eleven sets with a body of your own, talk to the crew and do their work: play a part, hold the boom,
-  carry the camera, set the key light, mark the take, fetch what is missing, find what is wrong before the camera does, and
-  direct. Every take is judged by whoever knows the trade, plays on the monitor, and can be cut into your film.
+  carry the camera, set the key light, mark the take, fetch what is missing, find what is wrong before the camera does, match the last take,
+  see to a face just before the camera rolls, and direct. Every take is judged by whoever knows the trade, plays on the monitor, and can be cut into your film.
 - **Learn:** 31 jobs and 113 lessons, from the first idea to letting the film go: story, writing, directing, camera, focus,
   light, grip, sound, editing, archive pictures, design, colour and more. Pass every lesson of a job and your name appears
   in the credits.
