@@ -83,11 +83,15 @@ tour() { # phase, products folder, how long, device names
     [ "$id" = mac ] || xcrun simctl shutdown "$id"
     [ "$over" = 0 ] && ! grep -q "CRASHED\|no picture\|^problem" "$out/$phase.txt"
 }
+stand() { # The game keeps a phone on its side. Its upright desk belongs to a narrow window on an iPad, which nobody can pull to size here, so for one test a phone may stand.
+    plutil -replace UISupportedInterfaceOrientations -json '["UIInterfaceOrientationPortrait"]' App/Info.plist; rm -f "$state/made-Release-iphonesimulator"
+}
 play() { # phase, device names or mac
     local phase=$1 target found signing=CODE_SIGNING_ALLOWED=NO only=(); shift
     [[ $phase = try-* ]] && only=("-only-testing:RollCreditsUITests/RollCreditsUITests/${phase#try-}")
     [[ $phase = try-Inside* ]] && only=("-only-testing:RollCreditsUITests/InsideUITests/test${phase#try-}")
     [[ $phase = turn-* ]] && only=("-only-testing:RollCreditsUITests/TurningUITests")
+    [[ $phase = try-InsideStanding* ]] && stand
     if [ "$1" = mac ]; then
         # The test runner of a Mac has to be signed, if only by this machine. That also tries the game in its sandbox.
         target="platform=macOS,arch=arm64" signing=CODE_SIGN_IDENTITY=-; say "$phase on mac"
@@ -109,6 +113,7 @@ play() { # phase, device names or mac
         [ $((beats % 24)) = 0 ] && { [ "$1" = mac ] || limit 30 xcrun simctl io "${found%%|*}" screenshot --type=jpeg "$out/$phase-now.jpg" > /dev/null 2>&1; publish "$out"; }
     done
     wait $tests; local result=$?
+    git checkout -q -- App/Info.plist
     # A simulator left running slows down everything that comes after it.
     [ "$1" = mac ] || limit 60 xcrun simctl shutdown "${found%%|*}" > /dev/null 2>&1
     grep -E "error:|Test Case .*(passed|failed)|Executed" "$out/$phase.log" | sed "s|$PWD/||g" | tee -a "$out/summary.txt" | tail -80

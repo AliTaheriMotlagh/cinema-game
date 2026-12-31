@@ -1,8 +1,9 @@
 #if os(iOS)
 import XCTest
 
-/// Walks into a scene of a real film with one finger, on a phone that lies and on one that stands. A small glass shows one thing at a time there, so
-/// each of these pages is looked at: nothing lies on anything else, nothing hangs over the edge, and there is always something that leads on.
+/// Walks into a scene of a real film with one finger. A small glass shows one thing at a time there, so each of these pages is looked at: nothing lies on
+/// anything else, nothing hangs over the edge, and there is always something that leads on. A phone keeps the game on its side. The upright desk belongs to
+/// a narrow window on an iPad, and `Tools/ci/round.sh` lets a phone stand to try it.
 @MainActor
 final class InsideUITests: XCTestCase {
     private struct Thing { var id: String, label: String, place: CGRect }
@@ -35,6 +36,7 @@ final class InsideUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(element("walkIn").waitForExistence(timeout: 180), "The studio was never lit")
         XCUIDevice.shared.orientation = lies ? .landscapeLeft : .portrait
+        try XCTSkipIf(!lies && app.frame.width > app.frame.height, "This phone does not stand")
         XCTAssertTrue(element("way").waitForExistence(timeout: 10), "The call sheet does not say how it goes")
         XCTAssertFalse(element("job.set.act").exists, "Whoever was sent into a scene is asked for a job")
         try page("01 call sheet")

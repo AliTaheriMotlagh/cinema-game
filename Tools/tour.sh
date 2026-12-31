@@ -37,6 +37,15 @@ if [ "$device" = mac ]; then
     runs() { kill -0 $game 2> /dev/null; }
     stop() { kill $game 2> /dev/null; }
 else
+    # The game keeps a phone on its side. Its upright desk belongs to a narrow window on an iPad, which nobody can pull to size here, so a copy may stand.
+    case " ${more[*]-} " in *" -standing YES "*)
+        copy=$(mktemp -d)/RollCredits.app
+        trap 'rm -rf "$(dirname "$copy")"' EXIT
+        cp -cR "$app" "$copy" 2> /dev/null || cp -R "$app" "$copy"
+        plutil -replace UISupportedInterfaceOrientations -json '["UIInterfaceOrientationPortrait"]' "$copy/Info.plist"
+        codesign --force --sign - "$copy" 2> /dev/null
+        app=$copy;;
+    esac
     # With a team of your own the game has a name of its own.
     id=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist") || exit 1
     xcrun simctl install "$device" "$app" || exit 1
