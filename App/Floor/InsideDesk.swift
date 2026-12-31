@@ -67,6 +67,7 @@ struct InsideDesk: View {
                 }
                 .buttonStyle(Press()).accessibilityLabel(say("Compare with the film")).accessibilityAddTraits(board.isComparing ? .isSelected : []).accessibilityIdentifier("compare")
             }
+            KeepKey(host: host, isShort: true)
             if room.isTall { Spacer(minLength: 0) }
             if let wish = board.wish {
                 Button { host.pick("skip") } label: { Image(systemName: "forward.end.fill").font(.symbol(14, .semibold)).foregroundStyle(Theme.dim).frame(width: px(36), height: px(42)).contentShape(.rect) }
@@ -92,6 +93,38 @@ struct InsideDesk: View {
             .foregroundStyle(Theme.black).padding(.horizontal, px(13)).frame(minHeight: px(42)).background(Theme.lamp, in: .rect(cornerRadius: px(8))).contentShape(.rect)
         }
         .buttonStyle(Press()).accessibilityValue(board.wish.map { say("Wish \($0) of \(board.wishes)") } ?? "")
+    }
+}
+
+/// One's own version of a scene becomes a film with one press, and with the next one somebody stands before it.
+struct KeepKey: View {
+    @Environment(Game.self) private var game
+    var host: FloorHost
+    /// Beside many other keys there is no room for many words.
+    var isShort = false
+
+    var body: some View {
+        Group {
+            switch host.keeping {
+            case .nothing: EmptyView()
+            case .possible: key("square.and.arrow.down", isShort ? say("Keep it") : say("Keep it as a film")) { host.keep() }.accessibilityHint(say("Your version becomes a film of your own.")).accessibilityIdentifier("keepVersion")
+            case .busy: key("hourglass", say("The crew is at it")) {}.disabled(true)
+            case let .done(film): key("film.stack", say("Open my film"), isMain: !isShort) { Haptics.click(); game.path = [.films, .film(film)] }.accessibilityIdentifier("openMine")
+            }
+        }
+        .transition(.opacity).animation(.easeOut(duration: 0.2), value: host.keeping)
+    }
+
+    private func key(_ symbol: String, _ text: String, isMain: Bool = false, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: px(6)) {
+                Image(systemName: symbol).font(.symbol(14, .semibold))
+                Text(text).font(.label(isShort ? 14 : 15)).lineLimit(1).minimumScaleFactor(0.7)
+            }
+            .foregroundStyle(isMain ? Theme.black : .white).padding(.horizontal, px(isShort ? 11 : 14)).frame(minHeight: px(42)).background(isMain ? AnyShapeStyle(Theme.lamp) : AnyShapeStyle(Theme.key), in: .rect(cornerRadius: px(isShort ? 8 : 9)))
+            .overlay(RoundedRectangle(cornerRadius: px(isShort ? 8 : 9)).stroke(isMain ? .clear : Theme.line)).contentShape(.rect)
+        }
+        .buttonStyle(Press())
     }
 }
 

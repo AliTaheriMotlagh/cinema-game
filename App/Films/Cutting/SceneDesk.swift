@@ -193,6 +193,8 @@ extension SceneWork {
     func title(of shot: Shot, names: [String: String]) -> String {
         guard let angle = shot.angle else { return shot.name.said }
         let who = angle.favours.flatMap { names[$0] } ?? ""
+        // Whoever has looked up at somebody wants to find that again.
+        if shot.id.hasPrefix(InsideScene.mine), shot.name != angle.name { return who.isEmpty ? shot.name.said : say("\(shot.name.said), \(who)") }
         return switch angle {
         case .master: say("Wide")
         case .insert: say("Profile")

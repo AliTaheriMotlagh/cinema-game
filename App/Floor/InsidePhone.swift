@@ -165,7 +165,7 @@ struct InsidePhone: View {
             if let words = host.caption ?? host.overheard { SceneWords(caption: words).frame(maxWidth: px(520)) }
             VStack(spacing: px(8)) {
                 SceneTape(host: host, board: board)
-                if !board.changed.isEmpty { HStack(spacing: px(10)) { CompareKey(host: host, board: board); Spacer(minLength: 0) }.reads() }
+                if !board.changed.isEmpty { HStack(spacing: px(10)) { CompareKey(host: host, board: board); Spacer(minLength: 0); KeepKey(host: host) }.reads() }
             }
             .panel()
         }

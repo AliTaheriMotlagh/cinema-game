@@ -24,6 +24,7 @@ it on a live set, then make a whole film with every job at once.
 - **Walk into a scene:** the actors play it round you, as often as you like. Move the light under a face, look up at somebody, let the rain
   come, take the colour away, cut on the one who listens. Four needles show what it does to whoever watches, every choice says why, and
   a director asks you for a feeling and never for a button. On the floor lie crosses where the camera of the film stood.
+  One press makes a film of your own out of what you have changed.
 - **From famous films:** every lesson, scene, working day and job names the film that did it first, how it was done there, and what
   to look out for when you watch it: 153 films from 1902 to 2019, 32 of them Iranian, from Close-Up and The Cow to Citizen Kane
   and Parasite. The list says [which of them the game may play and why](Docs/Films.md); of all the others it holds no pictures, lines or music.

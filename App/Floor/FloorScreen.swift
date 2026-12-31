@@ -30,7 +30,7 @@ struct FloorScreen: View {
         .onChange(of: wings, initial: true) { host.margin = wings > 0 ? wings + px(22) : 0 }
         .task {
             await host.open()
-            if let guide = game.guide { if host.job == .inside { await demonstrateInside(guide) } else { await demonstrate(guide) } } else if game.skipsBriefs, host.isReady { walkIn(with: LaunchPlan.current.bot.flatMap(FloorTask.named)) }
+            if let guide = game.guide { if host.job == .inside, LaunchPlan.current.bot ?? FloorTask.inside.id == FloorTask.inside.id { await demonstrateInside(guide) } else { await demonstrate(guide) } } else if game.skipsBriefs, host.isReady { walkIn(with: LaunchPlan.current.bot.flatMap(FloorTask.named)) }
         }
         .onDisappear { host.close() }
         .onLeave { if isIn { host.leave() } else { goHome() } }
@@ -276,9 +276,16 @@ private extension FloorScreen {
             if station != .hour { host.pick("way.\(station.rawValue).film") }
         }
         host.pick("close")
+        // One way of one's own, seen as large as the glass, and taken home.
+        host.pick("way.camera.low")
+        host.pick("close")
         host.take(.finder)
         await rest(0.8)
         await guide("07-finder")
+        host.keep()
+        await until { if case .done = host.keeping { true } else { false } }
+        await rest(0.5)
+        await guide("08-kept")
         host.take(.finder)
         host.request = .pause
         await rest(0.6)

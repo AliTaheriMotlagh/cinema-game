@@ -22,7 +22,7 @@ public struct InsideScene: Sendable {
     private var front: SIMD3<Float> { wide.position }
     /// Whom the film looks at the longest.
     private let main: String
-    private let props: Props
+    let props: Props
     /// Where those stand who belong to the picture and have no words.
     private let bystanders: [SIMD3<Float>]
 
@@ -96,6 +96,7 @@ public struct InsideScene: Sendable {
     /// Where the cuts go when somebody cuts all the time.
     private static let round: [AutoCrew.Angle] = [.closeA, .closeB, .master, .overA, .closeB, .insert, .overB, .closeA, .master, .closeB]
     private static func beat(at time: Double) -> Int { Int(max(0, time) / 0.9) % round.count }
+    static func angle(at time: Double) -> AutoCrew.Angle { round[beat(at: time)] }
     /// The sun shines on the scene itself, so no lamp has a chance.
     public var isSunny: Bool { manifest.isExterior && (6 ... 17.9).contains(work.script.hour) }
 
@@ -526,8 +527,8 @@ public struct InsideScene: Sendable {
             && !(other.map { Self.isNear($0.eyes, to: camera.position, face.eyes) || Self.isNear($0.chest, to: camera.position, face.eyes) } ?? false)
     }
 
-    /// The camera at a moment, by whichever cuts somebody wants.
-    private func shot(_ version: Version, _ way: String, about: String, at time: Double, people: People) -> CameraState? {
+    /// The camera at a moment, by whichever cuts somebody wants. `cut` is the moment that says which picture is on, when it is not the one that is looked at.
+    private func shot(_ version: Version, _ way: String, about: String, at time: Double, cut: Double, people: People) -> CameraState? {
         func take(_ angle: AutoCrew.Angle) -> CameraState? { work.shot("auto.\(angle.rawValue)")?.take.camera(at: time) }
         func close(_ part: String) -> CameraState? {
             guard let face = people[part] else { return nil }
@@ -539,11 +540,11 @@ public struct InsideScene: Sendable {
         case "never": return wide
         case "speaker", "listener": return close(about)
         case "fast":
-            let angle = Self.round[Self.beat(at: time)]
+            let angle = Self.angle(at: cut)
             if let part = angle.favours { return angle == .closeA || angle == .closeB ? close(part) : take(angle).flatMap { c in people[part].flatMap { sees(c, $0, past: nil) ? c : nil } } ?? close(part) }
             return angle == .master ? wide : take(angle).flatMap { c in people.values.allSatisfy { sees(c, $0, past: nil) } ? c : nil } ?? wide
         default:
-            let own = work.cut(at: time).flatMap { work.shot($0.shot) }?.take.camera(at: time)
+            let own = work.cut(at: cut).flatMap { work.shot($0.shot) }?.take.camera(at: time)
             // Whoever wants to stay with one of them gets the picture of the film that shows this one, and a new one only when there is none.
             guard let part = version.about, let face = people[part] else { return own }
             let other = people.first { $0.key != part }?.value
@@ -554,9 +555,10 @@ public struct InsideScene: Sendable {
         }
     }
 
-    private func camera(_ version: Version, at time: Double, people: People, stock: CameraState) -> CameraState {
-        let about = subject(version, at: time), way = version[.camera], other = people.first { $0.key != about }?.value
-        var c = shot(version, version[.cuts], about: about, at: time, people: people) ?? shot(version, Version.film, about: about, at: time, people: people) ?? stock
+    /// Where the camera of a version is at a moment, and what it looks at. With `cut` it stays with the picture that is on at that moment.
+    func camera(_ version: Version, at time: Double, cut: Double? = nil, people: People, stock: CameraState) -> CameraState {
+        let cut = cut ?? time, about = subject(version, at: cut), way = version[.camera], other = people.first { $0.key != about }?.value
+        var c = shot(version, version[.cuts], about: about, at: time, cut: cut, people: people) ?? shot(version, Version.film, about: about, at: time, cut: cut, people: people) ?? stock
         (c.exposure, c.whiteBalance) = (stock.exposure, stock.whiteBalance)
         guard let face = people[about] else { return c }
         if way == "shoulder", other != nil {
@@ -652,7 +654,7 @@ public struct InsideScene: Sendable {
     }
 
     /// How badly the other one is in the way: in front of the face, or right where the camera wants to stand.
-    private func hides(_ other: Landmarks?, from place: SIMD3<Float>, _ face: SIMD3<Float>) -> Float {
+    func hides(_ other: Landmarks?, from place: SIMD3<Float>, _ face: SIMD3<Float>) -> Float {
         guard let other else { return 0 }
         let isBetween = [other.eyes, other.chest, other.hips].contains { Self.isNear($0, to: place, face) }, gap = simd_length(SIMD2(place.x - other.chest.x, place.z - other.chest.z))
         return (isBetween ? 2.5 : 0) + (gap < 0.5 && place.y < other.headTop.y + 0.1 ? 3 : 0)
@@ -683,7 +685,7 @@ public struct InsideScene: Sendable {
     }
 
     /// From the hall one looks through the opening, and not through a side wall or over the top.
-    private func passes(_ place: SIMD3<Float>, _ face: SIMD3<Float>) -> Bool {
+    func passes(_ place: SIMD3<Float>, _ face: SIMD3<Float>) -> Bool {
         guard let hall = manifest.hall, place.z > hall.roomHigh.z, face.z < hall.roomHigh.z else { return true }
         let share = (place.z - hall.roomHigh.z) / (place.z - face.z), at = place + (face - place) * share
         return at.x > hall.roomLow.x + 0.2 && at.x < hall.roomHigh.x - 0.2 && at.y < hall.roomHigh.y - 0.15

@@ -124,7 +124,8 @@ camera and the lamps stand: how strong somebody looks, how near we are, how secr
 director wants people to feel, as a range on those needles. It is never the name of a button, and a wish that has only one answer is not asked;
 `stageshot wishes` lists every wish with all its answers. `LivingScene` plays the actors round the player, who can stop them, slow them down and begin
 again, and `InsideGame` ties it together as one more job (`set.inside`). The world is seen in colour, and the finder and the monitor show the print of
-the film.
+the film. A version that somebody wants to keep is a `Keepsake`, and `InsideScene.kept` makes a `SceneWork` out of it: one camera for each view, which runs
+through the whole scene, a cut wherever the picture went to somebody else, and the lamps of that hour. `FilmProject(_:_:story:title:manifests:)` puts it into a film.
 
 **On the set every sound has a place.** `SoundStage` puts noises and voices round the ears of the player, or at the end of the
 boom for whoever wears the headphones. `StudioLife` says what goes on elsewhere between two takes. Everything meets at one

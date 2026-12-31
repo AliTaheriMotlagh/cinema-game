@@ -43,6 +43,7 @@ film that a player had saved with one of them still opens.
 the desk lie seven stations: light, camera, lens, hour, colours, acting and cuts, each with several ways and the reason for every one. Four needles say what it
 does to whoever watches. Frank asks for a feeling, one after the other, and there is always more than one way to it. Crosses on the floor show where the camera of
 the film stood; whoever steps on one looks through it and reads why. One key changes between the film and one's own version.
+Another one, "Keep it as a film", makes a film of one's own out of the version (2.2; `InsideKeep.swift`, `KeepKey`): it stands among the films, and can be cut, dubbed and shown.
 A small glass, and an iPad that stands, have a desk of their own (`App/Floor/InsidePhone.swift`): it shows one thing at a time, what is wanted at the top, the picture beside it, what to
 do next along the lower edge, and the key to begin with glows. The key that glows leads on until the wish is met, also after somebody has changed everything
 (`InsideGame.help`). A phone keeps the game on its side, so the upright form of this desk is for an iPad and its narrow windows.

@@ -32,6 +32,9 @@ final class FloorHost {
         var isWanted: Bool
     }
 
+    /// A version of a scene that somebody takes home: there is one, the crew makes a film of it, and the film is there.
+    enum Keeping: Equatable { case nothing, possible, busy, done(UUID) }
+
     /// A job that is over, for the card with the player's face on it.
     struct Wrap: Hashable {
         var task: FloorTask
@@ -75,6 +78,8 @@ final class FloorHost {
     private(set) var wrap: Wrap?
     /// What lies on the desk of somebody who walks about in a scene and changes it.
     private(set) var board: InsideBoard?
+    /// What has become of the version that the player has made of it.
+    private(set) var keeping = Keeping.nothing
     /// What somebody in that scene says. It gives way to everybody who speaks to the player.
     private(set) var overheard: Caption?
     private(set) var isBlinking = false
@@ -128,6 +133,8 @@ final class FloorHost {
     @ObservationIgnored private var first: FirstSteps?
     /// The scene, lit and rehearsed, before the player came.
     @ObservationIgnored private(set) var film: FilmProject?
+    /// The last version that has been taken home, and the film that has come of it.
+    @ObservationIgnored private var home: (version: Version, film: UUID?)?
     @ObservationIgnored private(set) var index = 0
     /// The way to say the next line that has been chosen before it is time.
     private(set) var chosen: Int?
@@ -454,6 +461,7 @@ final class FloorHost {
         set(\.chosen, day?.game?.play.flatMap { play in play.chosen.flatMap { play.ways.firstIndex(of: $0) } })
         // The desk is there as soon as the eye has come down to whoever stands behind it.
         set(\.board, hasLanded ? (day?.game as? InsideGame)?.board : nil)
+        weigh()
         set(\.overheard, hasLanded ? day?.overheard.map { Caption(person: $0.part, name: story.character($0.part).said, text: $0.words) } : nil)
         hands.hasChoices = !world.choices.isEmpty
         hands.hasDesk = board != nil && world.choices.isEmpty
@@ -484,6 +492,27 @@ final class FloorHost {
     /// One step back: closes what is open, ends a talk, or takes a break.
     func leave() {
         if request == .wrap { stay() } else if request != nil { closeRequest() } else if isTalking || isInFinder && canLook { act(.leave) } else if board?.open != nil { pick("close") } else { request = .pause }
+    }
+
+    /// The version that the player has made of the scene becomes a film of their own. They stay where they are meanwhile.
+    func keep() {
+        guard keeping == .possible, let mine = day?.keepsake else { return }
+        takeOver()
+        home = (mine.version, nil)
+        weigh()
+        Task {
+            let film = await game.takeHome(mine, of: self)
+            home = film == nil ? nil : (mine.version, film)
+            weigh()
+            if film != nil { Haptics.success() }
+        }
+    }
+
+    /// Whether there is something to take home, or it is there already.
+    private func weigh() {
+        let mine = day?.keepsake?.version
+        let now: Keeping = if let home, home.version == mine { home.film.map(Keeping.done) ?? .busy } else { mine == nil ? .nothing : .possible }
+        if keeping != now { keeping = now }
     }
 
     /// Pulls the scene to another moment, by its share of the whole.

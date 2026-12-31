@@ -318,8 +318,7 @@ public struct MatchGame: FloorGame {
         for far in [Float(0.3), 0.26, 0.36, 0.22] {
             for turn in turns {
                 let angle: Float = world.camera.yaw + .pi / 2 + turn, to: SIMD2<Float> = place + SIMD2<Float>(sin(angle), cos(angle)) * far
-                guard let at = rest(at: to, height: thing.position.y, radius: radius, world), surfaces?.sees(at + SIMD3<Float>(0, 0.07, 0), from: world.camera.position) != false else { continue }
-                guard !all.contains(where: { $0.id != thing.id && Self.isNear($0, to, radius + 0.12) }), let seen = view.project(at) else { continue }
+                guard let at = rest(at: to, height: thing.position.y, radius: radius, world), surfaces?.sees(at + SIMD3<Float>(0, 0.07, 0), from: world.camera.position) != false, !all.contains(where: { $0.id != thing.id && Self.isNear($0, to, radius + 0.12) }), let seen = view.project(at) else { continue }
                 if (0.04 ... 0.96).contains(seen.frame.x), (0.06 ... 0.94).contains(seen.frame.y) { return at }
             }
         }

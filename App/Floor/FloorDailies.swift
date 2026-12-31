@@ -100,5 +100,15 @@ extension Game {
         return film.id
     }
 
+    /// A version that somebody has made while they walked about in a scene becomes a film among their own.
+    func takeHome(_ mine: Keepsake, of host: FloorHost) async -> UUID? {
+        guard let day = host.day, let inside = day.inside else { return nil }
+        let troupe = day.world.floor.troupe
+        let work = await Task.detached(priority: .userInitiated) { inside.kept(mine, troupe: troupe) }.value
+        let film = FilmProject(mine, work, story: host.story, title: say("\(host.story.title.said), my way")) { try? self.content.manifest($0) }
+        store(film)
+        return film.id
+    }
+
     func wear(_ member: String) { change { $0.body = member } }
 }

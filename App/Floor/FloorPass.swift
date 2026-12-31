@@ -165,6 +165,7 @@ struct FloorWrap: View {
                     QuietButton(title: isBusy ? "It is cut in" : "Put it into the film", symbol: "film") { put() }.disabled(isBusy).accessibilityIdentifier("putIntoFilm")
                 }
             }
+            if !wrap.isShown { KeepKey(host: host) }
             if wrap.isShown { QuietButton(title: "Stay on the set", symbol: "figure.walk") { host.stay() }.accessibilityIdentifier("stay") }
             if wrap.task == .inside {
                 let scene = game.progress.nextInside(after: host.scene.id)

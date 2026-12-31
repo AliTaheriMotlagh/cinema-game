@@ -222,6 +222,54 @@ import Wording
         }
     }
 
+    // MARK: Taken home
+
+    /// What somebody might have made: one thing changed, or several of them at once.
+    private static func versions(_ inside: InsideScene) -> [Version] {
+        var near = version(.camera, "near"), tall = version(.camera, "low", about: inside.parts.last), slow = version(.lens, "long")
+        near[.light] = "side"
+        tall[.hour] = "night"
+        slow[.cuts] = "speaker"
+        let all = [near, tall, slow, version(.camera, "shoulder"), version(.camera, "eyes"), version(.lens, "wide"), version(.cuts, "fast"), version(.cuts, "never"), version(.light, "below"), Version(about: "a")]
+        return all.filter { one in Variation.Station.allCases.allSatisfy { inside.variation($0, one[$0]) != nil } }
+    }
+
+    @Test("A version that somebody takes home shows what they saw on the set, from the first word to the last", arguments: all)
+    func keeping(_ id: String) throws {
+        let inside = try Self.open(id), troupe = try Self.troupe(inside), moments = try Self.moments(inside, 24), range = inside.work.range
+        for version in Self.versions(inside) {
+            let name = "\(id), \(version.changed.map { "\($0.rawValue).\(version[$0])" }.joined(separator: " and ")) \(version.about ?? "")", work = inside.kept(Keepsake(version: version), troupe: troupe)
+            #expect(work.cuts.first?.time == range.lowerBound && work.cuts.allSatisfy { work.shot($0.shot) != nil && range.contains($0.time) } && zip(work.cuts, work.cuts.dropFirst()).allSatisfy { $0.time < $1.time }, "\(name): the cuts are out of order")
+            #expect(work.shots.count >= inside.work.shots.count && work.performance == inside.work.performance && Set(work.shots.map(\.id)).count == work.shots.count, "\(name): something of the film is gone")
+            #expect((work.state.lights != inside.work.state.lights) == (version[.light] != Version.film || version[.hour] != Version.film), "\(name): the lamps")
+            var same = 0, lost: [String] = []
+            for (time, people) in moments {
+                let part = inside.subject(version, at: time), wanted = inside.setup(version, at: time, people: people).camera, shot = try #require(work.cut(at: time).flatMap { work.shot($0.shot) }), got = shot.take.camera(at: time)
+                let there = people[part]?.framed(by: wanted), here = people[part]?.framed(by: got)
+                // Between two places that are equally good the camera on the set may waver. The one at home stays where it is, as long as the head has its size.
+                let isAsLarge = there.map { there in here.map { (0.55 ... 1.8).contains($0.headHeight / max(there.headHeight, 1e-4)) } ?? false } ?? false
+                if isAsLarge || simd_distance(wanted.position, got.position) < 0.3 && abs(wanted.focalLength / got.focalLength - 1) < 0.12 { same += 1 }
+                // Whoever was in the picture there is in it at home as well.
+                if let there, (0.05 ... 0.95).contains(there.eyes.x), (0.05 ... 0.95).contains(there.eyes.y) {
+                    guard let here, (0 ... 1).contains(here.eyes.x), (0 ... 1).contains(here.eyes.y) else { lost.append(String(format: "%.1f", time)); continue }
+                }
+            }
+            // When the picture changes all the time, nobody can say which one it was.
+            #expect(same >= (version[.cuts] == "fast" ? 12 : 19), "\(name): only \(same) of 24 pictures are what they were on the set")
+            #expect(lost.count <= 2, "\(name): \(lost.count) of 24 pictures have lost them, at \(lost)")
+            // A picture may jump when somebody has walked right before the lens, and not all the time.
+            let jumps = zip(work.cuts, work.cuts.dropFirst().map(\.time) + [range.upperBound]).reduce(0) { sum, piece in
+                guard let take = work.shot(piece.0.shot)?.take else { return sum }
+                return sum + stride(from: piece.0.time + 0.1, to: piece.1 - 0.1, by: 1.0 / 30).count { simd_distance(take.camera(at: $0).position, take.camera(at: $0 + 1.0 / 30).position) > 0.3 }
+            }
+            #expect(Double(jumps) <= 1 + (range.upperBound - range.lowerBound) / 15, "\(name): the picture jumps \(jumps) times without a cut")
+            let film = FilmProject(Keepsake(version: version), work, story: inside.story, title: "Mine") { try? Self.openBench().content.manifest($0) }
+            #expect(film.scenes.contains(work) && film.title == "Mine" && film.done == version.jobs && !film.isUntouched, "\(name): the film has something else in it")
+            #expect(film.tongue == work.tongue ?? .english, "\(name): they speak another language")
+        }
+    }
+
+
     @Test("Whoever touches the desk sees it at once, the film is one press away, and in the end all is as it was")
     func desk() throws {
         var me = try Visitor("subject1")

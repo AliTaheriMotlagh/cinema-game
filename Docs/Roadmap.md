@@ -131,7 +131,6 @@ between the film and one's own version. Still open:
 - **Another way to play it.** The actors rehearse the same lines louder, smaller, faster (`intensity` of a `Reading`), and the needles answer.
 - **Two takes side by side.** The film left, one's own version right, in the same moment of the same `Performance`. Now they can be switched, not compared.
 - **Match the shot.** A picture of the film's own shot, and the player looks for the place, the height and the lens. Every cross on the floor is an answer.
-- **Keep it.** A version becomes a film of the player's own (`FilmProject`) with one press.
 - **Moves.** Dolly zoom, slow push-in, whip pan, one long take: the stations know only cameras that stand still.
 - **What the film itself did**, one sentence for each station of each scene, after looking at the original again.
 

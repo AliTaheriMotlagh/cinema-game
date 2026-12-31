@@ -16,6 +16,8 @@ public struct SetDay: Sendable {
     public private(set) var game: (any FloorGame)?
     /// What came of the last task and can go into a film: a take, or a whole scene.
     public private(set) var kept: FloorPrint?
+    /// What is left of a scene that somebody has changed from inside.
+    public private(set) var souvenir: Keepsake?
     /// Whom the player is talking to.
     public private(set) var talk: String?
     /// Whom they are walking over to for that.
@@ -329,7 +331,7 @@ public struct SetDay: Sendable {
     public mutating func start(_ id: String) {
         guard var new = Self.make(id)?(self) else { return }
         stopTask()
-        (kept, meets) = (nil, nil)
+        (kept, souvenir, meets) = (nil, nil, nil)
         new.begin(&world)
         game = new
     }
@@ -359,12 +361,14 @@ public struct SetDay: Sendable {
 
     /// What can be watched on the monitor while the task is still on.
     public var footage: FloorPrint? { game?.footage }
+    /// The version of a scene that can be taken home right now, and after the task the one that is left of it.
+    public var keepsake: Keepsake? { (game as? InsideGame)?.keepsake ?? souvenir }
     /// Whether the button of the finder does anything right now.
     public var canLook: Bool { world.hasCamera && game?.ownsFinder != true && (world.isInFinder || game?.isBusy != true || world.photograph != nil) }
 
     private mutating func finishIfOver() {
         guard let game, let verdict = game.verdict else { return }
-        kept = game.footage
+        (kept, souvenir) = (game.footage, keepsake)
         let id = game.task.id
         stopTask()
         world.happenings.append(.verdict(verdict, task: id))

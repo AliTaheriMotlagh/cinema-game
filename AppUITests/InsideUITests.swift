@@ -141,6 +141,16 @@ final class InsideUITests: XCTestCase {
         element("enough").tap()
         XCTAssertTrue(element("crewPass").waitForExistence(timeout: 30), "\(tour): the day never ends")
         try page("15 the card at the door", isWhole: false)
+
+        // What somebody has made of the scene goes home with them, as a film.
+        for _ in 0 ..< 4 where !element("keepVersion").isHittable { app.swipeUp() }
+        element("keepVersion").tap()
+        XCTAssertTrue(element("openMine").waitForExistence(timeout: 90), "\(tour): no film comes of it")
+        try page("16 taken home", isWhole: false)
+        element("openMine").tap()
+        XCTAssertTrue(element("openMine").waitForNonExistence(timeout: 30), "\(tour): the film does not open")
+        Thread.sleep(forTimeInterval: 3)
+        try page("17 a film of one's own", isWhole: false)
     }
 
     /// Goes from one glowing key to the next and tries its ways, until there is something to show, and the director has felt it.

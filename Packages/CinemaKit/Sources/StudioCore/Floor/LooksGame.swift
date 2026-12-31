@@ -190,7 +190,7 @@ public struct LooksGame: FloorGame {
         if var tracking = run.tracking {
             var people = run.opening
             for (part, id) in run.parts { people[part] = world.people[id] ?? people[part] }
-            out = tracking.picture(of: people, world: world, stock: out) ?? out
+            out = tracking.picture(of: people, world: world, stock: out)
         }
         out.support = .sticks
         // Not so far away that the lens would have to be a telescope, and never from behind.

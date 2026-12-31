@@ -166,6 +166,8 @@ public struct InsideGame: FloorGame {
     private var actors: [ActorState] = []
     /// Where everybody was when their lamps were set, where their heads were a moment ago, and how long they have been somewhere else.
     private var marks: People = [:], heads: [String: SIMD3<Float>] = [:], away: [String: Float] = [:]
+    /// The last version of theirs that the director was content with.
+    private var liked: Keepsake?
     private var irises: [String: ExposureSettings] = [:], iris = "", readAt = 0.0
     private var picture = 0
     private(set) var feeling = Impression()
@@ -196,6 +198,12 @@ public struct InsideGame: FloorGame {
 
     private var stations: [Variation.Station] { [Variation.Station.light, .camera, .lens, .hour, .print, .cuts].filter { scene.variations($0).count > 1 } }
     private var current: InsideWish? { wishes.indices.contains(wish) ? wishes[wish] : nil }
+    /// What there is to take home: the scene as it is now, or the last way that the director liked when the player has gone back to the film.
+    public var keepsake: Keepsake? {
+        guard !version.isFilm || version.about != nil else { return liked }
+        let settled = scene.settled(version)
+        return Keepsake(version: version, exposure: irises["\(settled[.hour])/\(settled[.light])"])
+    }
     /// What is on the screen right now.
     private var shown: Version { isComparing || visit != nil ? Version() : version }
     private func name(_ part: String) -> String { scene.story.character(part).said }
@@ -326,7 +334,7 @@ public struct InsideGame: FloorGame {
             let eye = SIMD2<Float>(place.eye.x, place.eye.z)
             var free: [SIMD2<Float>] = [ground.nearest(eye)]
             for i in 0 ..< 12 {
-                let angle: Float = Float(i) * .pi / 6, way = SIMD2<Float>(sin(angle), cos(angle))
+                let angle = Float(i) * .pi / 6, way = SIMD2<Float>(sin(angle), cos(angle))
                 for far: Float in [0.45, 0.8, 1.2] { free.append(ground.nearest(eye + way * far)) }
             }
             let taken: [SIMD2<Float>] = spots.map(\.at)
@@ -409,6 +417,7 @@ public struct InsideGame: FloorGame {
         }
         world.floor.now("frank", [.gesture("gestic_presentation_left_01", 2)])
         world.perform([.line("frank", answer.words, .warm)])
+        liked = keepsake
         close(with: tries == 1 ? 1 : tries == 2 ? 0.7 : tries == 3 ? 0.5 : 0.35, &world)
     }
 
