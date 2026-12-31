@@ -357,7 +357,7 @@ final class FloorHost {
         let world = day.world
         read(world)
         camera = world.isInFinder ? world.glass : seen(world)
-        window = world.isInFinder ? FrameWindow.fitted(aspect: camera.aspect.rawValue, in: SIMD2(size.width, size.height), margin: SIMD2(0.08, 0.1)) : Self.window(for: size)
+        window = world.isInFinder ? Self.finder(camera.aspect.rawValue, in: size, isOverTools: hasTools) : Self.window(for: size)
         // Whoever wears headphones hears from the end of the pole.
         game.sound.listen(at: world.ears ?? eye.camera.position, yaw: eye.yaw)
         game.sound.breathe(dt, isQuiet: world.isRolling || world.isRedLit)
@@ -419,6 +419,14 @@ final class FloorHost {
         start.aim(at: SIMD3(middle.x, 1, middle.z))
         out.yaw = start.yaw + Walker.difference(start.yaw, end.yaw) * share
         out.pitch = start.pitch + (end.pitch - start.pitch) * share
+        return out
+    }
+
+    /// The picture of a finder. A phone on its side has the tools right below it, so there it moves up, and nothing lies on what one looks at.
+    private static func finder(_ aspect: Double, in size: CGSize, isOverTools: Bool) -> FrameWindow {
+        let share = isOverTools && size.isShallow ? 0.72 : 1.0
+        var out = FrameWindow.fitted(aspect: aspect, in: SIMD2(size.width, size.height * share), margin: SIMD2(0.08, share < 1 ? 0.04 : 0.1))
+        (out.origin.y, out.size.y) = (out.origin.y * Float(share), out.size.y * Float(share))
         return out
     }
 

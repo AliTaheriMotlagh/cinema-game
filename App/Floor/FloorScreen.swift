@@ -121,7 +121,8 @@ struct FloorScreen: View {
             Spacer(minLength: 0)
             VStack(spacing: px(6)) {
                 if host.isRolling { RecordLamp().transition(.opacity) }
-                if !host.title.isEmpty { TaskTitle(host: host).transition(.move(edge: .top).combined(with: .opacity)) }
+                // On a small glass the words of somebody take the place of the title, or the two of them would lie on the picture.
+                if !host.title.isEmpty, !(host.isAtAFace && room.isShallow && host.caption != nil) { TaskTitle(host: host).transition(.move(edge: .top).combined(with: .opacity)) }
                 if host.isAtAFace, room.isShallow, let caption = host.caption {
                     Subtitle(caption: caption, isMine: false).id(caption).transition(.opacity)
                 } else if !host.hint.isEmpty {
