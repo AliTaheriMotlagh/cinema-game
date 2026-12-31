@@ -1629,3 +1629,33 @@ standing en, 13 enough: station.print (256.0, 731.0, 53.666666666666686, 62.0) l
 standing en, 13 enough: station.cuts (314.66666666666663, 731.0, 53.333333333333314, 62.0) lies on scissors (328.99999999999994, 744.0, 24.666667938232422, 18.33333396911621)
     t =   367.12s     Tear Down
     t =   367.12s         Tear Down
+Test Case '-[RollCreditsUITests.InsideUITests testInsideStandingInEnglish]' exceeded execution time allowance of 15 minutes. The test may have hung; check Xcode's test report for additional diagnostics. If the test requires additional time, use -[XCTestCase executionTimeAllowance] or one of xcodebuild's command-line overrides.
+
+
+*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/work/cinema-game/cinema-game/out/2-try-InsideStandingInEnglish.xcresult
+
+2026-12-31 19:03:35.457728+0000 RollCreditsUITests-Runner[8171:293030] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-31 19:03:37.093.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-31 19:03:37.094.
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-31 19:03:37.094.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 19:03:37.094.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+2026-12-31 19:03:37.514 xcodebuild[55141:165487] [MT] IDETestOperationsObserverDebug: 955.151 elapsed -- Testing started completed.
+2026-12-31 19:03:37.514 xcodebuild[55141:165487] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 19:03:37.514 xcodebuild[55141:165487] [MT] IDETestOperationsObserverDebug: 955.151 sec, +955.151 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/2-try-InsideStandingInEnglish.xcresult
+
+Failing tests:
+	InsideUITests.testInsideStandingInEnglish()
+	InsideUITests.testInsideStandingInEnglish()
+
+** TEST FAILED **
+
+Testing started

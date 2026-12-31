@@ -1,2 +1,6 @@
 b358e62 The row of ways shows what lies on both sides of the chosen one [skip ci]
 try-InsideStandingInEnglish on iPhone 17e, iOS-26-5
+AppUITests/InsideUITests.swift:22: error: -[RollCreditsUITests.InsideUITests testInsideStandingInEnglish] : XCTAssertTrue failed - standing en, 02 how to walk: coach.walk (10.666666984558105, 386.0, 158.3333282470703, 185.0) lies on chevron.up (83.0, 385.99999999999994, 13.666666984558105, 8.0)
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+FAIL try-InsideStandingInEnglish (1566 s)
