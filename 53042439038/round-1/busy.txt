@@ -1,0 +1,14 @@
+21844 529376 215.4   00:26 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
+21843 587872  75.1   00:26 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
+  985  40960   0.5   12:57 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd2699357282
+ 1000  41840   0.1   12:54 /Users/runner/actions-runner/cached/bin/Runner.Worker
+22906   1440   0.0   00:00 head
+22905   1424   0.0   00:00 sort
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    84871.
+Pages active:                                 106957.
+Pages inactive:                               114396.
+Pages speculative:                              9132.
+Pages throttled:                                   0.
+Pages wired down:                              87318.
+Pages purgeable:                                  44.
