@@ -1,0 +1,20 @@
+78a6747 The phone desk and the sound meter are written the way the checker likes it
+FAIL ios (158 s)
+App/House/AssemblyScreen.swift:2:8: error: unable to resolve module dependency: 'StudioCore'
+App/House/AssemblyScreen.swift:2:8: error: Unable to resolve module dependency: 'StudioCore'
+AppUITests/RollCreditsUITests.swift:2:8: error: unable to resolve module dependency: 'StudioCore'
+AppUITests/RollCreditsUITests.swift:2:8: error: Unable to resolve module dependency: 'StudioCore'
+Packages/CinemaKit/Sources/StudioCore/Inside/InsideGame.swift:320:64: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+Packages/CinemaKit/Sources/StudioCore/Inside/InsideScene.swift:567:26: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+error: The file “RollCredits.abi.json” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftdoc” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftmodule” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCreditsUITests.abi.json” couldn’t be opened because there is no such file. (in target 'RollCreditsUITests' from project 'RollCredits')
+error: The file “RollCreditsUITests.swiftdoc” couldn’t be opened because there is no such file. (in target 'RollCreditsUITests' from project 'RollCredits')
+error: The file “RollCreditsUITests.swiftmodule” couldn’t be opened because there is no such file. (in target 'RollCreditsUITests' from project 'RollCredits')
+error: The file “RollCreditsUITests.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'RollCreditsUITests' from project 'RollCredits')
+error: The file “StudioCore.abi.json” couldn’t be opened because there is no such file. (in target 'StudioCore' from project 'CinemaKit')
+error: The file “StudioCore.swiftdoc” couldn’t be opened because there is no such file. (in target 'StudioCore' from project 'CinemaKit')
+error: The file “StudioCore.swiftmodule” couldn’t be opened because there is no such file. (in target 'StudioCore' from project 'CinemaKit')
+error: The file “StudioCore.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'StudioCore' from project 'CinemaKit')
