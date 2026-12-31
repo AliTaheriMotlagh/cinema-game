@@ -15,3 +15,8 @@ tour-inside-fa-standing-on-small on iPhone 17e, iOS-26-5
 frames: 24 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-inside-fa-standing-on-small (292 s)
+tour-inside-en-lying-on-pro on iPhone 16 Pro, iOS-26-5
+19 pictures
+frames: 24 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-inside-en-lying-on-pro (262 s)
