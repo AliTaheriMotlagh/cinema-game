@@ -1,0 +1,27 @@
+Building for production...
+[0/25] /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/arm64-apple-macosx/release/CinemaKitPackageTests.derived/runner.swift
+[1/25] Write swift-version-7974D3F7F03D5E95.txt
+[2/25] Write sources
+[16/25] Copying fa.json
+[17/25] Copying Shaders
+[18/25] Write sources
+[19/26] Compiling StageShared shared.c
+[20/26] Compiling SystemCalls SystemCalls.m
+[22/26] Compiling Wording Language.swift
+[23/28] Compiling FilmScience ColorScience.swift
+[24/30] Compiling WordingTests CompletenessTests.swift
+[25/31] Compiling FilmScienceTests FilmScienceTests.swift
+[26/31] Compiling StageModel Bounce.swift
+[27/33] Compiling SoundLab Audio.swift
+[28/34] Compiling StageModelTests LocationTests.swift
+[29/35] Compiling SoundLabTests RecordingTests.swift
+[30/35] Compiling StageEngine CameraShelf.swift
+[31/35] Compiling StudioCore Breakdown.swift
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:48:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 46 |         let everybody = (0 ... count).map { people(troupe, at: Double($0) * step) }
+ 47 |         var shots: [Shot] = [], cuts: [Cut] = []
+ 48 |         for view in list.map(\.view).reduce(into: [View]()) { if !$0.contains($1) { $0.append($1) } } {
+    |                                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 49 |             let mine = list.indices.filter { list[$0].view == view }, at = list[mine[0]].at, aims = everybody.enumerated().map { camera(version, at: Double($0) * step, cut: at, people: $1, stock: stock) }
+ 50 |             let parts = mine.map { Int(list[$0].from / step) ..< Int(($0 + 1 < list.count ? list[$0 + 1].from : play.duration) / step) + 1 }
+[32/36] Compiling StageBench StageBench.swift
