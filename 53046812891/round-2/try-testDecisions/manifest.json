@@ -1,0 +1,53 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "58FB02D9-2769-4B07-A38D-4CCF7EC7B0E7.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "All decided_0_CD2B5623-E03C-4753-A966-E239AAA4A0EC.png",
+        "timestamp" : 1798759927.867
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "526A8BBD-D74C-46CA-AEDF-3D9B875C4D89.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "What they did 2_0_8360933A-AE8E-4F32-975F-F71D079DB84B.png",
+        "timestamp" : 1798759923.636
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "86A4B207-943E-450B-A91B-EF8ADAE8ECBB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Decision 2_0_9236ACCC-8196-4953-BA71-EB6CD6D1C091.png",
+        "timestamp" : 1798759918.069
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "8BF87583-601C-4CC0-BAD4-7EEC031F7D5C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "What they did 1_0_B4620CC6-6B65-4010-8E96-49864E7602C8.png",
+        "timestamp" : 1798759911.575
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "0DCD76F0-4057-4E63-83AF-B1C814F5E174.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Decision 1_0_548D943A-05B0-4019-829C-F4954A7B3EB3.png",
+        "timestamp" : 1798759905.788
+      }
+    ],
+    "testIdentifier" : "RollCreditsUITests/testDecisions()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/RollCreditsUITests/testDecisions"
+  }
+]

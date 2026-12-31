@@ -41,3 +41,8 @@ frames: 25 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-decisions-en-lying-on-pro (551 s)
 try-testDecisions on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.RollCreditsUITests testDecisions]' passed (63.213 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 63.213 (63.215) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 63.213 (63.217) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 63.213 (63.218) seconds
+PASS try-testDecisions (272 s)

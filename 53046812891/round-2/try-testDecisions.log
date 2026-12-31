@@ -161,3 +161,189 @@ CopySwiftLibs /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Re
     builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/RollCreditsUITests --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Frameworks --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/PlugIns --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.VbteZM/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
 Ignoring --strip-bitcode because --sign was not passed
 
+2026-12-31 23:31:05.885808+0000 RollCreditsUITests-Runner[11331:282003] [Default] Running tests...
+2026-12-31 23:31:05.976386+0000 RollCreditsUITests-Runner[11331:282621] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-31 23:31:06.022375+0000 RollCreditsUITests-Runner[11331:282620] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[11331]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x104af8310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x104ba0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-31 23:31:12.405.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-31 23:31:12.406.
+Test Suite 'RollCreditsUITests' started at 2026-12-31 23:31:12.407.
+Test Case '-[RollCreditsUITests.RollCreditsUITests testDecisions]' started.
+    t =     0.00s Start Test at 2026-12-31 23:31:12.408
+    t =     0.92s Set Up
+    t =     0.97s Open com.rollcredits.game
+    t =     0.97s     Launch com.rollcredits.game
+2026-12-31 23:31:15.165 xcodebuild[8145:272644] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 23:31:15.166 xcodebuild[8145:272644] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     9.78s         Setting up automation session
+    t =    10.06s             Interface orientation changed to Landscape Right
+    t =    12.91s         Wait for com.rollcredits.game to idle
+    t =    19.67s Find the Target Application 'com.rollcredits.game'
+    t =    20.10s Checking existence of `"crossroads" Any`
+    t =    20.71s Find the "crossroads" Any
+    t =    20.88s Press Target Application 'com.rollcredits.game'[0.50, 0.75] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.50, 0.25] with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =    20.88s     Wait for com.rollcredits.game to idle
+    t =    20.89s     Find the Target Application 'com.rollcredits.game'
+    t =    20.96s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    21.06s     Synthesize event
+    t =    21.06s         Find the Target Application 'com.rollcredits.game'
+    t =    21.10s         Find the Target Application 'com.rollcredits.game'
+    t =    21.18s         Find the Target Application 'com.rollcredits.game'
+    t =    21.27s         Find the Target Application 'com.rollcredits.game'
+    t =    21.36s         Find the Target Application 'com.rollcredits.game'
+    t =    22.59s     Wait for com.rollcredits.game to idle
+    t =    24.17s Checking existence of `"crossroads" Button`
+    t =    24.86s Find the "crossroads" Button
+    t =    25.09s Find the "crossroads" Button
+    t =    25.25s Waiting 20.0s for "crossroads" Button to exist
+    t =    26.30s     Checking `Expect predicate `existsNoRetry == 1` for object "crossroads" Button`
+    t =    26.30s         Checking existence of `"crossroads" Button`
+    t =    26.36s Find the "crossroads" Button
+    t =    26.77s Find the "crossroads" Button
+    t =    27.06s Find the "crossroads" Button
+    t =    27.13s Tap "crossroads" Any
+    t =    27.13s     Wait for com.rollcredits.game to idle
+    t =    27.13s     Find the "crossroads" Any
+    t =    27.18s     Check for interrupting elements affecting "crossroads" Button
+    t =    27.30s     Synthesize event
+    t =    27.61s     Wait for com.rollcredits.game to idle
+    t =    30.71s Waiting 20.0s for "crossroad" Any to exist
+    t =    31.81s     Checking `Expect predicate `existsNoRetry == 1` for object "crossroad" Any`
+    t =    31.82s         Checking existence of `"crossroad" Any`
+    t =    32.32s Checking existence of `"way.0" Any`
+    t =    32.43s Checking existence of `"way.1" Any`
+    t =    32.70s Checking existence of `"way.2" Any`
+    t =    33.38s Added attachment named 'Decision 1'
+    t =    33.39s Find the Target Application 'com.rollcredits.game'
+    t =    33.46s Checking existence of `"way.0" Any`
+    t =    33.63s Find the "way.0" Any
+    t =    33.86s Find the "way.0" Button
+    t =    34.02s Waiting 20.0s for "way.0" Button to exist
+    t =    35.12s     Checking `Expect predicate `existsNoRetry == 1` for object "way.0" Button`
+    t =    35.12s         Checking existence of `"way.0" Button`
+    t =    35.36s Find the "way.0" Button
+    t =    35.78s Find the "way.0" Button
+    t =    36.12s Find the "way.0" Button
+    t =    36.27s Tap "way.0" Any
+    t =    36.27s     Wait for com.rollcredits.game to idle
+    t =    36.28s     Find the "way.0" Any
+    t =    36.43s     Check for interrupting elements affecting "way.0" Button
+    t =    36.86s     Synthesize event
+    t =    37.33s     Wait for com.rollcredits.game to idle
+    t =    37.37s Waiting 20.0s for "whatTheyDid" Any to exist
+    t =    38.42s     Checking `Expect predicate `existsNoRetry == 1` for object "whatTheyDid" Any`
+    t =    38.42s         Checking existence of `"whatTheyDid" Any`
+    t =    39.17s Added attachment named 'What they did 1'
+    t =    39.17s Find the Target Application 'com.rollcredits.game'
+    t =    39.42s Checking existence of `"goOn" Any`
+    t =    39.82s Find the "goOn" Any
+    t =    40.00s Find the "goOn" Button
+    t =    40.33s Waiting 20.0s for "goOn" Button to exist
+    t =    41.37s     Checking `Expect predicate `existsNoRetry == 1` for object "goOn" Button`
+    t =    41.37s         Checking existence of `"goOn" Button`
+    t =    41.57s Find the "goOn" Button
+    t =    42.09s Find the "goOn" Button
+    t =    42.28s Find the "goOn" Button
+    t =    42.47s Tap "goOn" Any
+    t =    42.47s     Wait for com.rollcredits.game to idle
+    t =    42.47s     Find the "goOn" Any
+    t =    42.71s     Check for interrupting elements affecting "goOn" Button
+    t =    42.95s     Synthesize event
+    t =    43.43s     Wait for com.rollcredits.game to idle
+    t =    43.48s Waiting 20.0s for "crossroad" Any to exist
+    t =    44.55s     Checking `Expect predicate `existsNoRetry == 1` for object "crossroad" Any`
+    t =    44.55s         Checking existence of `"crossroad" Any`
+    t =    44.73s Checking existence of `"way.0" Any`
+    t =    44.92s Checking existence of `"way.1" Any`
+    t =    45.07s Checking existence of `"way.2" Any`
+    t =    45.66s Added attachment named 'Decision 2'
+    t =    45.67s Find the Target Application 'com.rollcredits.game'
+    t =    45.74s Checking existence of `"way.1" Any`
+    t =    46.00s Find the "way.1" Any
+    t =    46.21s Find the "way.1" Button
+    t =    46.47s Waiting 20.0s for "way.1" Button to exist
+    t =    47.52s     Checking `Expect predicate `existsNoRetry == 1` for object "way.1" Button`
+    t =    47.52s         Checking existence of `"way.1" Button`
+    t =    47.91s Find the "way.1" Button
+    t =    48.46s Find the "way.1" Button
+    t =    48.71s Find the "way.1" Button
+    t =    48.91s Tap "way.1" Any
+    t =    48.91s     Wait for com.rollcredits.game to idle
+    t =    48.92s     Find the "way.1" Any
+    t =    49.15s     Check for interrupting elements affecting "way.1" Button
+    t =    49.41s     Synthesize event
+    t =    49.79s     Wait for com.rollcredits.game to idle
+    t =    49.79s Waiting 20.0s for "whatTheyDid" Any to exist
+    t =    50.85s     Checking `Expect predicate `existsNoRetry == 1` for object "whatTheyDid" Any`
+    t =    50.85s         Checking existence of `"whatTheyDid" Any`
+    t =    51.23s Added attachment named 'What they did 2'
+    t =    51.23s Find the Target Application 'com.rollcredits.game'
+    t =    51.25s Checking existence of `"goOn" Any`
+    t =    51.33s Find the "goOn" Any
+    t =    51.39s Find the "goOn" Button
+    t =    51.52s Waiting 20.0s for "goOn" Button to exist
+    t =    52.57s     Checking `Expect predicate `existsNoRetry == 1` for object "goOn" Button`
+    t =    52.57s         Checking existence of `"goOn" Button`
+    t =    52.68s Find the "goOn" Button
+    t =    53.04s Find the "goOn" Button
+    t =    53.16s Find the "goOn" Button
+    t =    53.28s Tap "goOn" Any
+    t =    53.28s     Wait for com.rollcredits.game to idle
+    t =    53.30s     Find the "goOn" Any
+    t =    53.54s     Check for interrupting elements affecting "goOn" Button
+    t =    53.69s     Synthesize event
+    t =    54.07s     Wait for com.rollcredits.game to idle
+    t =    54.08s Waiting 20.0s for "crossroadsOver" Any to exist
+    t =    55.12s     Checking `Expect predicate `existsNoRetry == 1` for object "crossroadsOver" Any`
+    t =    55.12s         Checking existence of `"crossroadsOver" Any`
+    t =    55.46s Added attachment named 'All decided'
+    t =    55.46s Find the Target Application 'com.rollcredits.game'
+    t =    55.49s Checking existence of `"nextCrossroads" Any`
+    t =    55.64s Find the "nextCrossroads" Any
+    t =    55.74s Find the "nextCrossroads" Button
+    t =    55.87s Waiting 20.0s for "nextCrossroads" Button to exist
+    t =    56.92s     Checking `Expect predicate `existsNoRetry == 1` for object "nextCrossroads" Button`
+    t =    56.92s         Checking existence of `"nextCrossroads" Button`
+    t =    57.01s Find the "nextCrossroads" Button
+    t =    57.37s Find the "nextCrossroads" Button
+    t =    57.55s Find the "nextCrossroads" Button
+    t =    57.69s Tap "nextCrossroads" Any
+    t =    57.69s     Wait for com.rollcredits.game to idle
+    t =    57.70s     Find the "nextCrossroads" Any
+    t =    57.82s     Check for interrupting elements affecting "nextCrossroads" Button
+    t =    57.92s     Synthesize event
+    t =    58.26s     Wait for com.rollcredits.game to idle
+    t =    59.13s Waiting 20.0s for "crossroad" Any to exist
+    t =    60.20s     Checking `Expect predicate `existsNoRetry == 1` for object "crossroad" Any`
+    t =    60.20s         Checking existence of `"crossroad" Any`
+    t =    60.37s Get all elements bound by index for: Elements matching predicate '"back" IN identifiers'
+    t =    60.45s Find the "back" Any
+    t =    60.57s Find the "back" Button
+    t =    60.79s Tap "back" Button
+    t =    60.79s     Wait for com.rollcredits.game to idle
+    t =    60.80s     Find the "back" Button
+    t =    61.01s     Check for interrupting elements affecting "back" Button
+    t =    61.08s     Synthesize event
+    t =    61.41s     Wait for com.rollcredits.game to idle
+    t =    61.43s Waiting 20.0s for "tonight" Any to exist
+    t =    62.47s     Checking `Expect predicate `existsNoRetry == 1` for object "tonight" Any`
+    t =    62.47s         Checking existence of `"tonight" Any`
+    t =    62.55s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testDecisions]' passed (63.213 seconds).
+Test Suite 'RollCreditsUITests' passed at 2026-12-31 23:32:15.622.
+	 Executed 1 test, with 0 failures (0 unexpected) in 63.213 (63.215) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-31 23:32:15.623.
+	 Executed 1 test, with 0 failures (0 unexpected) in 63.213 (63.217) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 23:32:15.623.
+	 Executed 1 test, with 0 failures (0 unexpected) in 63.213 (63.218) seconds
+2026-12-31 23:32:17.213 xcodebuild[8145:272644] [MT] IDETestOperationsObserverDebug: 131.019 elapsed -- Testing started completed.
+2026-12-31 23:32:17.214 xcodebuild[8145:272644] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 23:32:17.214 xcodebuild[8145:272644] [MT] IDETestOperationsObserverDebug: 131.019 sec, +131.019 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/2-try-testDecisions.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
