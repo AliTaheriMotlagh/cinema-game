@@ -1,0 +1,246 @@
+Failed frontend command:
+/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift /Users/runner/work/cinema-game/cinema-game/AppUITests/OtherDevicesUITests.swift /Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift /Users/runner/work/cinema-game/cinema-game/AppUITests/TurningUITests.swift -supplementary-output-file-map /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/supplementaryOutputs-4 -target arm64-apple-ios17.0-simulator -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests-dependencies-1.json -debug-module-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.swiftmodule -Xllvm -aarch64-use-tbi -enable-objc-interop -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -I /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/PackageFrameworks -F /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -no-color-diagnostics -Xcc -fno-color-diagnostics -g -debug-info-format\=dwarf -dwarf-version\=4 -module-cache-path /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -swift-version 6 -O -serialize-debugging-options -const-gather-protocols-file /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests_const_extract_protocols.json -enable-experimental-feature DebugDescriptionMacro -module-alias Testing\=_Testing_Unavailable -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/work/cinema-game/cinema-game/build/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/cinema-game/cinema-game -file-compilation-dir /Users/runner/work/cinema-game/cinema-game -Xcc -ivfsstatcache -Xcc /Users/runner/work/cinema-game/cinema-game/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/swift-overrides.hmap -Xcc -iquote -Xcc /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/RollCreditsUITests-generated-files.hmap -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/RollCreditsUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/RollCreditsUITests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits-50939bb12bc038c023df6e08a9367b4b-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/RollCreditsUITests-project-headers.hmap -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/include -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/DerivedSources -no-auto-bridging-header-chaining -module-name RollCreditsUITests -frontend-parseable-output -disable-clang-spi -clang-target arm64-apple-ios26.5-simulator -target-sdk-version 26.5 -target-sdk-name iphonesimulator26.5 -in-process-plugin-server-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -enable-default-cmo -num-threads 3 -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/InsideUITests.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/OtherDevicesUITests.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.o -o /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/TurningUITests.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/InsideUITests.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/OtherDevicesUITests.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/RollCreditsUITests.o -index-unit-output-path /RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/Objects-normal/arm64/TurningUITests.o
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: error: overriding property must be as accessible as its enclosing type
+    private var name = ""
+    ~~~~~~~     ^
+    internal
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: overridden declaration is here
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: error: cannot override with a stored property 'name'
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: attempt to override property here
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:54:128: error: ambiguous use of 'name'
+        for id in ["light", "camera", "lens", "hour", "print", "cuts"] { XCTAssertTrue(element("station.\(id)").isHittable, "\(name): \(id) is out of reach") }
+                                                                                                                               ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:59:85: error: ambiguous use of 'name'
+            XCTAssertTrue(element("closeStation").waitForExistence(timeout: 10), "\(name): \(id) does not open")
+                                                                                    ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:62:52: error: ambiguous use of 'name'
+            XCTAssertGreaterThan(ways.count, 1, "\(name): there is nothing to choose from")
+                                                   ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:64:80: error: ambiguous use of 'name'
+            XCTAssertTrue(element("compare").waitForExistence(timeout: 10), "\(name): nothing to compare with after a way of \(id)")
+                                                                               ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:67:126: error: ambiguous use of 'name'
+            XCTAssertTrue(element("showFrank").isHittable && element("compare").isHittable && element("back").isHittable, "\(name): there is no way on from \(id)")
+                                                                                                                             ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:71:86: error: ambiguous use of 'name'
+            XCTAssertTrue(element("station.\(id)").waitForExistence(timeout: 10), "\(name): the keys do not come back")
+                                                                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:76:78: error: ambiguous use of 'name'
+        XCTAssertTrue(element("reelPause").waitForExistence(timeout: 10), "\(name): the picture does not become large")
+                                                                             ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:82:82: error: ambiguous use of 'name'
+        XCTAssertTrue(element("station.light").waitForExistence(timeout: 10), "\(name): there is no way back from the large picture")
+                                                                                 ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:89:67: error: ambiguous use of 'name'
+        XCTAssertNotNil(seen(within: 40) { $0["floorTitle"] }, "\(name): nobody wants anything any more")
+                                                                  ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:95:56: error: ambiguous use of 'name'
+        XCTAssertTrue(element("answer.bye").exists, "\(name): Frank does not talk")
+                                                       ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:99:80: error: ambiguous use of 'name'
+            XCTAssertTrue(element("caption").waitForExistence(timeout: 10), "\(name): the question has no answer")
+                                                                               ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:102:82: error: ambiguous use of 'name'
+        XCTAssertTrue(element("station.light").waitForExistence(timeout: 20), "\(name): the desk is gone after a talk")
+                                                                                 ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:111:84: error: ambiguous use of 'name'
+                XCTAssertTrue(element("caption").waitForExistence(timeout: 10), "\(name): there is no hint")
+                                                                                   ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:113:104: error: ambiguous use of 'name'
+                XCTAssertNotNil(seen(within: 30) { $0["caption"] == nil ? self.glowing($0) : nil }, "\(name): the hint does not say where to begin")
+                                                                                                       ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:121:76: error: ambiguous use of 'name'
+        XCTAssertNotNil(seen(within: 40) { $0["follow"] ?? $0["use"] }, "\(name): nothing leads to a cross")
+                                                                           ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:127:52: error: ambiguous use of 'name'
+        XCTAssertTrue(element("reason").exists, "\(name): the cross is never reached")
+                                                   ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:130:75: error: ambiguous use of 'name'
+        XCTAssertTrue(element("enough").waitForExistence(timeout: 30), "\(name): there is no end")
+                                                                          ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:135:73: error: ambiguous use of 'name'
+        XCTAssertTrue(element("goOn").waitForExistence(timeout: 10), "\(name): there is no break")
+                                                                        ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:140:77: error: ambiguous use of 'name'
+        XCTAssertTrue(element("crewPass").waitForExistence(timeout: 30), "\(name): the day never ends")
+                                                                            ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:155:82: error: ambiguous use of 'name'
+            XCTAssertTrue(element("showFrank").waitForExistence(timeout: 10), "\(name): nothing to show after \(way.id)")
+                                                                                 ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:157:80: error: ambiguous use of 'name'
+            XCTAssertTrue(element("caption").waitForExistence(timeout: 10), "\(name): Frank says nothing about \(way.id)")
+                                                                               ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:161:20: error: ambiguous use of 'name'
+        XCTFail("\(name): none of \(tried.sorted()) is what was wanted")
+                   ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:201:42: error: ambiguous use of 'name'
+        (shot.name, shot.lifetime) = ("\(name) \(title)", .keepAlways)
+                                         ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:207:78: error: ambiguous use of 'name'
+        for one in alone where !glass.contains(one.place) { faults.append("\(name), \(title): \(one.id) hangs over the edge, \(one.place) on \(app.frame)") }
+                                                                             ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:211:91: error: ambiguous use of 'name'
+                if !shared.isNull, shared.width > 2, shared.height > 2 { faults.append("\(name), \(title): \(one.id) \(one.place) lies on \(other.id) \(other.place)") }
+                                                                                          ^
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:11:17: note: found this candidate 
+    private var name = ""
+                ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTActivity.h:21:38: note: found this candidate in module 'XCTest'
+@property (readonly, copy) NSString *name;
+                                     ^
+error: The file “RollCreditsUITests.swiftmodule” couldn’t be opened because there is no such file. (in target 'RollCreditsUITests' from project 'RollCredits')
+error: The file “RollCreditsUITests.swiftdoc” couldn’t be opened because there is no such file. (in target 'RollCreditsUITests' from project 'RollCredits')
+error: The file “RollCreditsUITests.abi.json” couldn’t be opened because there is no such file. (in target 'RollCreditsUITests' from project 'RollCredits')
+error: The file “RollCreditsUITests.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'RollCreditsUITests' from project 'RollCredits')
+** TEST BUILD FAILED **
+
