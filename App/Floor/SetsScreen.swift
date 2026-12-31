@@ -59,7 +59,7 @@ private struct SceneStrip: View {
                 VStack(alignment: .leading, spacing: px(1)) {
                     Text(scene.heading.said).font(.script(14, bold: true)).lineLimit(2).multilineTextAlignment(.leading).minimumScaleFactor(0.8)
                     Text(story.title.said).font(.label(13)).opacity(0.7).lineLimit(1)
-                    if let film = Homage.of(.scene(scene.id))?.film { Text(say("After “\(film.title)”, \(film.year)")).font(.label(12.5)).opacity(0.7).lineLimit(1).minimumScaleFactor(0.8) }
+                    if let film = Homage.of(.scene(scene.id))?.film { Text(story.source == nil ? say("After “\(film.title)”, \(film.year)") : film.credit).font(.label(12.5)).opacity(0.7).lineLimit(1).minimumScaleFactor(0.8) }
                     HStack(spacing: px(9)) {
                         ForEach(FloorTask.offered(in: story)) { task in
                             let stars = game.progress.stars("\(task.id).\(scene.id)")
