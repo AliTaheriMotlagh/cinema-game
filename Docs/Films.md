@@ -186,7 +186,7 @@ Their words, pictures and cuts are those of the film, and why nobody has to be a
 | Ida (آیدا) | 2013 | Paweł Pawlikowski | lesson “Room to look” (Camera Operator) |
 | Boyhood (پسرانگی) | 2014 | Richard Linklater | lesson “Neutral first” (Colorist) |
 | The Grand Budapest Hotel (هتل بزرگ بوداپست) | 2014 | Wes Anderson | lesson “Dead centre” (Camera Operator) |
-| Son of Saul (پسر شائول) | 2015 | László Nemes | lesson “Choose who matters” (Cinematographer); rule for a film: One lens |
+| Son of Saul (پسر شائول) | 2015 | László Nemes | lesson “Choose who matters” (Cinematographer); job on the set: Pull the focus; rule for a film: One lens |
 | Mad Max: Fury Road (مکس دیوانه: جاده‌ی خشم) | 2015 | George Miller | lesson “Sunglasses for the lens” (Cinematographer) |
 | The Revenant (از گور برگشته) | 2015 | Alejandro G. Iñárritu | lesson “The sun does not wait” (Director) |
 | One Cut of the Dead (یک برش از مردگان) | 2017 | Shin’ichirō Ueda | job on the set: Fetch and carry |
