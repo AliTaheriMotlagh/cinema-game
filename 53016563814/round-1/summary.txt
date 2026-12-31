@@ -9,3 +9,9 @@ PASS job-match-park1 (9 s)
   82.7  VERDICT 100 by anna: You see what has changed. Most people only see that something is strange.
 PASS mac (398 s)
 Packages/CinemaKit/Sources/StudioCore/Floor/LooksGame.swift:193:74: warning: left side of nil coalescing operator '??' has non-optional type 'CameraState', so the right side is never used
+tour-looks-fa-lying-on-mac on mac
+21 pictures
+frames: 30 a second on average, 0 at worst
+graphics memory: 300 MB at most
+Tools/tour.sh: line 99: 37701 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
+PASS tour-looks-fa-lying-on-mac (131 s)
