@@ -21,3 +21,4 @@ graphics memory: 0 MB at most
 PASS tour-looks-fa-lying-on-small (287 s)
 PASS mac (338 s)
 Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:48:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+PASS ios (10 s)
