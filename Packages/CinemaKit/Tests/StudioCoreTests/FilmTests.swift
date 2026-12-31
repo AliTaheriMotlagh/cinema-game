@@ -59,11 +59,13 @@ import Wording
     @Test("A film is acted in one language, and in another only from the beginning")
     func tongues() throws {
         let bench = try StageBench()
-        func film() -> FilmProject { FilmProject(story: Story.all[0]) { try? bench.content.manifest($0) } }
+        func film(_ story: String = "reel") -> FilmProject { FilmProject(story: .named(story)) { try? bench.content.manifest($0) } }
         var persian = Wording.$rehearsed.withValue(.persian) { film() }, english = film()
         #expect(persian.tongue == .persian && english.tongue == .english)
         let line = try #require(persian.scenes.lazy.flatMap(\.script.beats).compactMap { if case let .line(text) = $0.kind { text } else { nil } }.first)
         #expect(persian.scenes[0].spoken(line).unicodeScalars.contains { (0x600 ... 0x6FF).contains($0.value) } && english.scenes[0].spoken(line) == line)
+        // A real film speaks its own language, whoever begins with it.
+        #expect(Wording.$rehearsed.withValue(.persian) { film("murder") }.tongue == .english && film("subject").tongue == .persian)
         // Whoever plays in the language of the actors needs no words under the picture.
         #expect(persian.showsSubtitles && !english.showsSubtitles)
         #expect(!Wording.$rehearsed.withValue(.persian) { persian.showsSubtitles })

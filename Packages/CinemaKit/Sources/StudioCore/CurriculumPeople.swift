@@ -240,10 +240,20 @@ extension Curriculum {
         }, solution: [0, 0, 0, -13]))
     )
 
+    /// One lamp low beside the camera, and one from behind for the edge: dark trousers and black shoes need both.
+    private static func lightTheFeet(_ state: inout StageState, _: People) {
+        let way = SIMD3<Float>(0.8, 0.3, 0.35)
+        for (id, name, place, stops) in [("feet.key", "Key", SIMD3<Float>(-0.6, 1.1, 3.4), 1.2), ("feet.edge", "Rim", SIMD3<Float>(1.95, 0.9, -1.5), 1.6)] {
+            var lamp = FilmLight(id: id, name: name, fixture: "fresnel650", position: place, target: way, kelvin: 3400, beam: 50)
+            lamp.dimmer = min(1, Gaffer.lux(stops: stops, camera: state.camera) / max(lamp.illuminance(at: Double(simd_distance(place, way))), 1e-3))
+            state.lights.append(lamp)
+        }
+    }
+
     private static let foSteps: Lesson = .init(
         id: "fo.steps", role: "foley", title: "Walk for him", principle: "The microphone on set was aimed at the mouth, so the feet are silent. You put on his shoes and walk while he walks. Land with the heel, on the frame.",
-        steps: ["Watch Johnnie’s feet.", "Tap on every footfall. He comes in, goes out, and tries once more.", "Find the rhythm, then stop when he stops."],
-        activity: .cue(CueLesson(scene: "enlist1", prompt: "Walk with Johnnie", button: "Step", moments: .footsteps("b"), tolerance: 0.2, sound: "step"))
+        steps: ["Watch Bigelow’s feet.", "Tap on every footfall. He comes in, stops, and goes on.", "Find the rhythm, then stop when he stops."],
+        activity: .cue(CueLesson(scene: "murder1", prompt: "Walk with Bigelow", button: "Step", moments: .footsteps("b"), tolerance: 0.2, sound: "step", dress: lightTheFeet))
     )
 
     private static let cmScore: Lesson = .init(
