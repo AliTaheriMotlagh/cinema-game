@@ -7,3 +7,5 @@ PASS job-looks-subject1 (7 s)
   50.4  VERDICT 100 by helen: Nothing is left that somebody would look at instead of the eyes.
 PASS job-match-park1 (9 s)
   82.7  VERDICT 100 by anna: You see what has changed. Most people only see that something is strange.
+PASS mac (398 s)
+Packages/CinemaKit/Sources/StudioCore/Floor/LooksGame.swift:193:74: warning: left side of nil coalescing operator '??' has non-optional type 'CameraState', so the right side is never used
