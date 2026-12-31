@@ -125,8 +125,9 @@ struct InsidePhone: View {
     /// The keys, what there is to do now, and the button that does it.
     private func bar(_ board: InsideBoard) -> some View {
         VStack(alignment: .trailing, spacing: px(8)) {
+            // What happens to be within reach is quiet: only the next step has the colour of a lamp.
             if let prompt = host.prompt, !isNext(prompt) {
-                Pill(symbol: FloorScreen.symbol(for: prompt), text: "\(prompt.verb.said) \(prompt.name.said)", isMain: true) { host.act(.use); Haptics.click() }.transition(.scale(scale: 0.9).combined(with: .opacity)).accessibilityIdentifier("use")
+                Pill(symbol: FloorScreen.symbol(for: prompt), text: "\(prompt.verb.said) \(prompt.name.said)") { host.act(.use); Haptics.click() }.transition(.scale(scale: 0.9).combined(with: .opacity)).accessibilityIdentifier("use")
             }
             Group {
                 if room.isTall {
