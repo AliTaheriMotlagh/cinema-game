@@ -773,13 +773,8 @@ final class RollCreditsUITests: GameTestCase {
     /// work on it, and the one after that begins on the title.
     func testClosedWhileAway() {
         let player = ["-hush", "YES", "-vault", "away-\(UUID().uuidString)"]
-<<<<<<< HEAD
         app.launchArguments = player + ["-openFilm", "murder", "-openJob", "casting"]
-        app.launch()
-=======
-        app.launchArguments = player + ["-openFilm", "inventory", "-openJob", "casting"]
         start(app)
->>>>>>> origin/main
         tap("cast.ruth", timeout: 60)
         XCUIDevice.shared.press(.home)
         Thread.sleep(forTimeInterval: 3)
