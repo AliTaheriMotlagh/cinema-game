@@ -65,6 +65,10 @@ public struct FloorTask: Identifiable, Hashable, Sendable {
             "Tell people what they want. Nobody can play a feeling.", "First a wide one, so that everybody knows where they are. Then a face for each of them.", "Stay on one side of the line between the two.",
             "In a take look at one thing only: do you believe them?", "After the last word count to three before you say \"Cut!\".",
         ],
+        "set.focus": [
+            "Measure to the eyes, and never to the nose.", "Whoever walks gets two marks on the ring: where they begin and where they stop.",
+            "With an open iris and a long lens a few centimetres are sharp. Know how many before you roll.", "Look at the actor and not at the ring. Turn while they walk, and never after them.",
+        ],
         "set.inside": [
             "First ask what somebody should feel. Only then touch something.", "Change one thing at a time. Otherwise you never know what did it.", "Look at the film and at yours, one after the other. The difference is the lesson.",
             "There is more than one door to every feeling: a lamp, a lens, a height, a cut. Try the second one as well.",
@@ -83,6 +87,7 @@ public struct FloorTask: Identifiable, Hashable, Sendable {
         FloorTask(id: "set.looks", title: "Last looks", giver: "helen", role: "makeup", ask: "Is there time for last looks?", note: "Thirty seconds, one powder puff, and skin that shines.", symbol: "sparkles"),
         FloorTask(id: "set.direct", title: "Direct the scene", giver: "frank", role: "director", ask: "May I direct one?", note: "Place the camera, give one note, and know when you have it.", symbol: "person.fill.viewfinder"),
         FloorTask(id: "set.inside", title: "Walk into the scene", giver: "frank", role: "director", ask: "May I walk into the scene?", note: "They play round you. Change light, camera and colour, and see why.", symbol: "slider.horizontal.3"),
+        FloorTask(id: "set.focus", title: "Pull the focus", giver: "mina", role: "focus", ask: "May I pull focus?", note: "Measure with a tape, and hold two eyes sharp by hand.", symbol: "scope"),
     ]
 
     public static func named(_ id: String) -> FloorTask? { all.first { $0.id == id } }

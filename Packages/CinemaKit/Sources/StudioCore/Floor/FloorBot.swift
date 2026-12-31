@@ -53,6 +53,8 @@ public struct FloorBot: Sendable {
         if lazy > 0.5, let match = game as? MatchGame, match.isSearching, match.found >= 2 { return Hands() }
         if lazy > 0.5, let looks = game as? LooksGame, looks.isLooking, looks.mended >= 1, let i = world.choices.firstIndex(where: { $0.id == "done" }) { return Hands(acts: [.choose(i)]) }
         if lazy > 0.5, let inside = game as? InsideGame, inside.board.wish == nil, inside.board.isHeard, !world.isPerforming { return Hands(acts: [.pick("enough")]) }
+        // Somebody who dreams turns the ring late, and never far enough.
+        if lazy > 0.5, game is FocusGame, world.isRolling { out.wheel *= world.time.truncatingRemainder(dividingBy: 5) < 2.4 ? 0.12 : -0.05 }
         if var look = move.look {
             // A beginner is late, and looks a little beside it.
             let clock = Float(world.time)
@@ -81,7 +83,7 @@ public struct FloorBot: Sendable {
         guard world.time - since >= 0.35 + Double(lazy) * 1.6, world.time >= due else { return out }
         waited = nil
         due = world.time + 0.5
-        if case let .choose(i) = act, world.choices.indices.contains(i), ["want", "turn", "note", "see", "way", "lamp", "word"].contains(world.choices[i].id.prefix { $0 != "." }) {
+        if case let .choose(i) = act, world.choices.indices.contains(i), ["want", "turn", "note", "see", "way", "lamp", "word", "depth"].contains(world.choices[i].id.prefix { $0 != "." }) {
             questions += 1
             // Half of what a careless one says is wrong.
             if lazy > 0.5, questions.isMultiple(of: 2) { out.acts = [.choose((i + 1) % world.choices.count)]; return out }

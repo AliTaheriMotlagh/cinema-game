@@ -18,6 +18,7 @@ struct FloorDesk: View {
             // The next words get a box of their own, because a box that grows into another one leaves them outside for a moment.
             // On a small glass they would lie on the very face that is looked at, so there they stand at the top.
             if let caption = host.caption ?? host.overheard, !(host.isAtAFace && room.isShallow) { Subtitle(caption: caption, isMine: caption.person == FloorWorld.player).id(caption).transition(.asymmetric(insertion: .opacity, removal: .identity)) }
+            if let wheel = host.wheel, !wheel.chalk.isEmpty { MarkedRing(host: host, wheel: wheel).transition(.move(edge: .bottom).combined(with: .opacity)) }
             if let line = host.line {
                 LineStrip(host: host, line: line).transition(.move(edge: .bottom).combined(with: .opacity))
             } else if host.hasLens {
@@ -223,6 +224,16 @@ private struct HandWheel: View {
         }
         .accessibilityElement().accessibilityLabel(wheel.label.said).accessibilityValue(wheel.text).accessibilityIdentifier("wheel")
         .accessibilityAdjustableAction { way in host.turn(to: min(1, max(0, wheel.value + (way == .increment ? 0.05 : -0.05)))) }
+    }
+}
+
+/// The follow focus: it turns freely, and what stands on it was measured with a tape.
+private struct MarkedRing: View {
+    var host: FloorHost
+    var wheel: FloorWheel
+
+    var body: some View {
+        FocusRing(value: Binding(get: { FocusScale.metres(at: wheel.value) }, set: { host.turn(to: FocusScale.share(of: $0)) }), range: FocusScale.near ... FocusScale.far, marks: wheel.chalk.map { ($0.name, FocusScale.metres(at: $0.value)) }, ideal: nil)
     }
 }
 

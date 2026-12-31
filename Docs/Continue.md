@@ -34,7 +34,7 @@ that is not finished, in order, with a design for each part), `Docs/Architecture
    `unsaid`: English words that a player of the Persian game got to see. Names are fine, anything else is a mistake.
 4. *Deeper play for every role: the hard moments and the real decisions of the job.* Done: a working day for each of the 31
    jobs (`Shifts*.swift`), and a call to answer after each job of a film (`FilmCalls.swift`).
-5. *Not just menus: a character I can walk about with, who does the work of every role.* Eleven jobs can be done on the walkable set.
+5. *Not just menus: a character I can walk about with, who does the work of every role.* Twelve jobs can be done on the walkable set.
    More roles are wished for (road map, point 2).
 6. *Whoever wants to make a real film comes here first and sees every stage as a simulation.* And *a mock-up for every area of a
    film, made from my own data.* Done as "Your own film": script, recorded lines, places built to their measures, clothes and
@@ -55,7 +55,7 @@ that is not finished, in order, with a design for each part), `Docs/Architecture
 13. *The films in colour as well, and like in GTA: walk into the scenes, play, change things, see the different states, learn and understand
     why.* Done for all twelve scenes: several prints of each film, and "Walk into the scene" (`StudioCore/Inside`). What comes next is in point 5.
 14. *Voices that are better, more real and more varied.* Open, point 7. The real voices of the three sound films would be the best ones.
-15. *Every job and every tool, and a mock-up for some of the work.* Eleven jobs on the walkable set, 102 things in the rental house. More is wished for.
+15. *Every job and every tool, and a mock-up for some of the work.* Twelve jobs on the walkable set, 102 things in the rental house. More is wished for.
 
 **Start with this, in this order**
 

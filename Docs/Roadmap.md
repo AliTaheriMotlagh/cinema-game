@@ -45,9 +45,9 @@ come late for five seconds.
 
 ## 2. More jobs on the set
 
-Eleven jobs can be done since 2.2. How another one gets in is in [Architecture.md](Architecture.md), "Adding a job on the set".
+Twelve jobs can be done since 2.4, and the focus puller is the newest. How another one gets in is in [Architecture.md](Architecture.md), "Adding a job on the set".
 
-**Next:** focus puller, dolly grip, sound mixer, digital imaging, wardrobe, producer, and the rooms of the editors. A
+**Next:** dolly grip, sound mixer, digital imaging, wardrobe, producer, and the rooms of the editors. A
 mirror, a make-up table and folding chairs in the hall. Speaking to the crew with one's own voice (hold a button, `Ear`
 listens). A free set where the player puts up whatever is in the rental house. A power cut.
 

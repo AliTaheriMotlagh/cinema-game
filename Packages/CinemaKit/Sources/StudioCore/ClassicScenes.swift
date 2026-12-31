@@ -96,6 +96,7 @@ extension Homage {
         "set.match": Homage("blowup", "A photographer hangs one picture on the wall, makes it larger and larger, and finds something in it that he did not see while he was standing there. Whoever holds the last take in their hands looks like that.", watch: "How long he looks, and that nobody says a word."),
         "set.looks": Homage("tobe", "An actor has to pass for a spy, and his life hangs on a false beard. So he shaves the dead spy, gives him a second false beard, and lets his enemy pull at it. Ernst Lubitsch makes a whole scene out of glue and hair.", watch: "The beard. Who pulls at it, and when?"),
         "set.direct": Homage("onceupon", "A man comes to the court of Naser al-Din Shah with a camera, and from then on everybody wants to be in the picture, the Shah most of all. Tell them what to do before they tell you.", watch: "Old Iranian films that suddenly come to life. How many do you know?"),
+        "set.focus": Homage("saul", "The camera stays close to one man for almost the whole film, and what is behind him dissolves. There were only four or five people round it, and one of them was there to keep that face sharp.", watch: "His eyes, for as long as nobody cuts. Not what is behind them."),
         "set.inside": Homage("sherlock", "Buster Keaton walks into the film that is running on his own screen, and it takes no notice of him. He sits down on a bench, there is a cut, and the bench is gone. Nobody has ever explained a cut better.", watch: "Where he stands before every cut, and where he stands after it."),
     ]
 

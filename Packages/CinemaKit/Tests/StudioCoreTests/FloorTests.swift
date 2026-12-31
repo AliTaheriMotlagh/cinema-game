@@ -108,7 +108,16 @@ import Wording
         // Now and then somebody is late, but nobody stays in the picture.
         for (name, seconds) in out.strays { #expect(seconds < 6, "\(name) was in the picture for \(seconds) seconds") }
         #expect(verdict.parts.allSatisfy { (0 ... 1).contains($0.share) && !$0.note.isEmpty })
-        if ["set.frame", "set.direct"].contains(one.task) { #expect(out.day.kept?.angles.isEmpty == false) }
+        if ["set.frame", "set.direct", "set.focus"].contains(one.task) { #expect(out.day.kept?.angles.isEmpty == false) }
+    }
+
+    @Test("The ring of a lens goes from near to far, and every distance has one place on it")
+    func ring() {
+        #expect(FocusScale.share(of: FocusScale.near) == 0 && FocusScale.share(of: FocusScale.far) == 1)
+        for metres in [0.6, 1, 1.86, 3, 7.5] { #expect(abs(FocusScale.metres(at: FocusScale.share(of: metres)) - metres) < 1e-9) }
+        // Near by the same turn is a shorter way.
+        #expect(FocusScale.metres(at: 0.3) - FocusScale.metres(at: 0.2) < FocusScale.metres(at: 0.8) - FocusScale.metres(at: 0.7))
+        #expect(FocusScale.share(of: 40) == 1 && FocusScale.share(of: 0.1) == 0)
     }
 
     /// On every day other things are wrong, and they lie in other places. All of them can be found, and nobody gets stuck on the way.

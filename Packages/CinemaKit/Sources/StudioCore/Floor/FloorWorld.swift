@@ -122,8 +122,19 @@ public struct FloorWheel: Hashable, Sendable {
     public var text: String
     /// What stands on it from one end to the other, where it clicks from one to the next.
     public var marks: [String]
+    /// What somebody has written on it with a pencil, and where. Such a ring turns freely.
+    public var chalk: [Chalk]
 
-    public init(_ label: String, _ value: Double, text: String = "", marks: [String] = []) { (self.label, self.value, self.text, self.marks) = (label, min(1, max(0, value)), text, marks) }
+    public struct Chalk: Hashable, Sendable {
+        public var name: String
+        public var value: Double
+
+        public init(_ name: String, at value: Double) { (self.name, self.value) = (name, value) }
+    }
+
+    public init(_ label: String, _ value: Double, text: String = "", marks: [String] = [], chalk: [Chalk] = []) {
+        (self.label, self.value, self.text, self.marks, self.chalk) = (label, min(1, max(0, value)), text, marks, chalk)
+    }
 }
 
 /// How well a task went, in the words of whoever gave it.
