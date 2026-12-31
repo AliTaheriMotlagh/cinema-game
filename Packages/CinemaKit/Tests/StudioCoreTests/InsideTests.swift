@@ -494,7 +494,9 @@ import Wording
         let i = try #require(me.day.world.choices.firstIndex { $0.id == "task.\(id)" }, "\(task.giver) does not offer \(id): \(me.day.world.choices.map(\.id))")
         me.day.act(.choose(i))
         me.wait(3)
-        #expect(me.day.game?.task == task && me.day.talk == nil && me.day.world.living == nil && me.day.world.look == nil && me.day.world.tape.allSatisfy { !$0.id.hasPrefix("place.") })
+        #expect(me.day.game?.task == task && me.day.talk == nil && me.day.world.tape.allSatisfy { !$0.id.hasPrefix("place.") })
+        // Whoever looks for the shot of the film has a scene of their own standing before them. Everybody else begins on an empty set.
+        if id == "set.finder" { #expect(me.day.world.living?.isRunning == false) } else { #expect(me.day.world.living == nil && me.day.world.look == nil) }
         #expect(!me.day.world.title.isEmpty || !me.day.world.choices.isEmpty || me.day.world.isPerforming || me.day.world.goal != nil, "\(id) begins, and nobody says what there is to do")
     }
 

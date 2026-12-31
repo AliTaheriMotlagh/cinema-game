@@ -1,0 +1,22 @@
+import XCTest
+
+/// Before a test begins, XCTest sends away the game that the test before it has left there. On a Mac with too much to do that can take longer than XCTest
+/// waits for it, which says nothing about the game. So a test waits a moment and asks once more. A game that is still there after that hangs, and fails.
+@MainActor
+class GameTestCase: XCTestCase {
+    private nonisolated(unsafe) var isStuck = false
+
+    override nonisolated func record(_ issue: XCTIssue) {
+        if issue.compactDescription.contains("Failed to terminate") { isStuck = true } else { super.record(issue) }
+    }
+
+    func start(_ app: XCUIApplication) {
+        for _ in 1 ... 3 {
+            isStuck = false
+            app.launch()
+            if !isStuck { return }
+            Thread.sleep(forTimeInterval: 10)
+        }
+        XCTFail("The game from the last test cannot be sent away")
+    }
+}

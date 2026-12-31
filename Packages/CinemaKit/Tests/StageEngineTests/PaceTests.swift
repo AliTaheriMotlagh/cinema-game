@@ -223,9 +223,14 @@ extension ChipTests {
                 frame.grade = setup.grade
                 return try renderer.still(frame, width: 320, height: 180, warmUp: 24)
             }
-            let empty = renderer.device.currentAllocatedSize, first = try picture(), full = renderer.device.currentAllocatedSize
-            renderer.rest()
-            let left = renderer.device.currentAllocatedSize
+            let empty = renderer.device.currentAllocatedSize, first = try autoreleasepool(invoking: picture), full = renderer.device.currentAllocatedSize
+            autoreleasepool { renderer.rest() }
+            // The chip takes its memory back when it gets round to it, and on a busy Mac that is a moment later.
+            var left = renderer.device.currentAllocatedSize
+            for _ in 1 ... 100 where left - empty >= (full - empty) / 4 {
+                Thread.sleep(forTimeInterval: 0.1)
+                left = renderer.device.currentAllocatedSize
+            }
             #expect(renderer.isResting)
             #expect(left - empty < (full - empty) / 4, "\(empty >> 20) MB at first, \(full >> 20) with a picture, \(left >> 20) at rest")
             #expect(throws: StageError.self) { _ = try picture() }
