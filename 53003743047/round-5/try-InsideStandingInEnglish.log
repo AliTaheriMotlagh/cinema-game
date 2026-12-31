@@ -1458,3 +1458,35 @@ standing en, 13 enough: station.print (256.0, 731.0, 53.666666666666686, 62.0) l
 standing en, 13 enough: station.cuts (314.66666666666663, 731.0, 53.333333333333314, 62.0) lies on scissors (328.99999999999994, 744.0, 24.666667938232422, 18.33333396911621)
     t =   387.61s     Tear Down
     t =   387.61s         Tear Down
+Test Case '-[RollCreditsUITests.InsideUITests testInsideStandingInEnglish]' exceeded execution time allowance of 15 minutes. The test may have hung; check Xcode's test report for additional diagnostics. If the test requires additional time, use -[XCTestCase executionTimeAllowance] or one of xcodebuild's command-line overrides.
+
+
+*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/work/cinema-game/cinema-game/out/5-try-InsideStandingInEnglish.xcresult
+
+2026-12-31 19:32:35.779889+0000 RollCreditsUITests-Runner[51844:674596] [Default] Running tests...
+2026-12-31 19:32:36.030983+0000 RollCreditsUITests-Runner[51844:674827] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+2026-12-31 19:32:38.094037+0000 RollCreditsUITests-Runner[51844:674825] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2026-12-31 19:32:38.166.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-31 19:32:38.166.
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-31 19:32:38.166.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 19:32:38.167.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+2026-12-31 19:32:38.686 xcodebuild[21162:595412] [MT] IDETestOperationsObserverDebug: 955.067 elapsed -- Testing started completed.
+2026-12-31 19:32:38.686 xcodebuild[21162:595412] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 19:32:38.686 xcodebuild[21162:595412] [MT] IDETestOperationsObserverDebug: 955.067 sec, +955.067 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/5-try-InsideStandingInEnglish.xcresult
+
+Failing tests:
+	InsideUITests.testInsideStandingInEnglish()
+	InsideUITests.testInsideStandingInEnglish()
+
+** TEST FAILED **
+
+Testing started
