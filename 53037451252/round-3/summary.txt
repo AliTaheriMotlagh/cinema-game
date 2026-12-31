@@ -1,0 +1,9 @@
+549c3c9 Whoever turns the ring looks where the lens looks [skip ci]
+built for iOS Simulator (150 s)
+tour-focus-fa-lying-on-small on iPhone 17e, iOS-26-5
+14 pictures
+voices murder1: 10 lines, 1.7 0.7 1.3 1.8 0.8 0.8 3.7 1.9 0.8 1.5 seconds, 10 with lips
+unsaid ۷۵ میلی‌متر، ⁦T⁩۲، ۲٫۰۹ متر
+frames: 22 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-focus-fa-lying-on-small (524 s)
