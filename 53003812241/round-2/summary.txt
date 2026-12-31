@@ -1,0 +1,2 @@
+5ee4352 Four more long sums are taken in short steps, so that every compiler builds the scene desk
+PASS mac (284 s)
