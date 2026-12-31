@@ -8133,3 +8133,71 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testSceneOnTheSet]' started.
     t =   606.37s Find the Target Application 'com.rollcredits.game'
     t =   606.98s Checking existence of `"crewPass" Any`
     t =   607.69s Find the Target Application 'com.rollcredits.game'
+    t =   608.26s Checking existence of `"crewPass" Any`
+    t =   608.58s Find the Target Application 'com.rollcredits.game'
+    t =   609.03s Checking existence of `"crewPass" Any`
+    t =   609.29s Find the Target Application 'com.rollcredits.game'
+    t =   609.98s Checking existence of `"crewPass" Any`
+    t =   610.52s Find the Target Application 'com.rollcredits.game'
+    t =   611.04s Checking existence of `"crewPass" Any`
+    t =   611.26s Find the Target Application 'com.rollcredits.game'
+    t =   611.81s Checking existence of `"crewPass" Any`
+    t =   612.19s Find the Target Application 'com.rollcredits.game'
+    t =   612.68s Checking existence of `"crewPass" Any`
+    t =   612.91s Find the Target Application 'com.rollcredits.game'
+    t =   613.39s Checking existence of `"crewPass" Any`
+    t =   613.63s Find the Target Application 'com.rollcredits.game'
+    t =   614.15s Checking existence of `"crewPass" Any`
+    t =   614.34s Find the Target Application 'com.rollcredits.game'
+    t =   614.82s Checking existence of `"crewPass" Any`
+    t =   615.02s Find the Target Application 'com.rollcredits.game'
+    t =   615.54s Checking existence of `"crewPass" Any`
+    t =   615.71s Find the Target Application 'com.rollcredits.game'
+    t =   616.18s Checking existence of `"crewPass" Any`
+    t =   616.39s Find the Target Application 'com.rollcredits.game'
+    t =   616.92s Checking existence of `"crewPass" Any`
+    t =   617.12s Find the Target Application 'com.rollcredits.game'
+    t =   617.60s Checking existence of `"crewPass" Any`
+    t =   617.86s Find the Target Application 'com.rollcredits.game'
+    t =   618.43s Checking existence of `"crewPass" Any`
+    t =   618.63s Find the Target Application 'com.rollcredits.game'
+    t =   619.14s Checking existence of `"crewPass" Any`
+    t =   619.40s Find the Target Application 'com.rollcredits.game'
+    t =   619.92s Checking existence of `"crewPass" Any`
+    t =   620.25s Find the Target Application 'com.rollcredits.game'
+    t =   620.73s Checking existence of `"crewPass" Any`
+    t =   621.28s Find the Target Application 'com.rollcredits.game'
+    t =   621.77s Checking existence of `"crewPass" Any`
+    t =   622.29s Find the Target Application 'com.rollcredits.game'
+    t =   623.05s Checking existence of `"crewPass" Any`
+    t =   623.57s Find the Target Application 'com.rollcredits.game'
+    t =   624.03s Checking existence of `"crewPass" Any`
+    t =   624.29s Find the Target Application 'com.rollcredits.game'
+    t =   624.83s Checking existence of `"crewPass" Any`
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:593: error: -[RollCreditsUITests.RollCreditsUITests testSceneOnTheSet] : XCTAssertTrue failed - The day never ended
+    t =   627.43s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testSceneOnTheSet]' failed (636.252 seconds).
+2026-12-31 23:26:46.712617+0000 RollCreditsUITests-Runner[58336:652157] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-31 23:26:46.760728+0000 RollCreditsUITests-Runner[58336:671031] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-31 23:29:06.018985+0000 RollCreditsUITests-Runner[84457:719715] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-31 23:29:11.404.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-31 23:29:11.405.
+Test Suite 'RollCreditsUITests' started at 2026-12-31 23:29:11.405.
+Test Case '-[RollCreditsUITests.RollCreditsUITests testShootingDay]' started.
+    t =     0.01s Start Test at 2026-12-31 23:29:11.414
+    t =     0.36s Set Up
+    t =     0.38s Open com.rollcredits.game
+    t =     0.38s     Launch com.rollcredits.game
+2026-12-31 23:29:12.676 xcodebuild[71562:435621] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 23:29:12.677 xcodebuild[71562:435621] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[84457]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1083ac310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108310398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.76s         Interface orientation changed to Landscape Right
+    t =     3.03s         Setting up automation session
+    t =     4.97s         Wait for com.rollcredits.game to idle
+    t =    13.85s Waiting 60.0s for "start" Any to exist
+    t =    14.92s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    14.92s         Checking existence of `"start" Any`
