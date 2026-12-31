@@ -11,3 +11,4 @@ Test Case '-[RollCreditsUITests.InsideUITests testInsideStandingInEnglish]' fail
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
 FAIL try-InsideStandingInEnglish (538 s)
+try-InsideLyingInEnglish on iPhone 17e, iOS-26-5
