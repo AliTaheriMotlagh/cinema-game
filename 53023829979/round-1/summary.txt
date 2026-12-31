@@ -37,3 +37,8 @@ voices reel1: 6 lines, 3.4 0.9 2.2 1.5 1.8 2.2 seconds, 6 with lips
 frames: 20 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-looks-en-lying-on-pro (308 s)
+tour-inside-en-lying-on-small on iPhone 17e, iOS-26-5
+20 pictures
+frames: 26 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-inside-en-lying-on-small (470 s)
