@@ -5,3 +5,8 @@ tour-inside-fa-lying-on-pad on iPad Pro 11-inch (M5), iOS-26-5
 frames: 21 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-inside-fa-lying-on-pad (713 s)
+tour-inside-en-lying-on-pad on iPad Pro 11-inch (M5), iOS-26-5
+17 pictures
+frames: 24 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-inside-en-lying-on-pad (369 s)
