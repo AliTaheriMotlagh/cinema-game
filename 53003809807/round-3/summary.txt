@@ -1,2 +1,7 @@
 68958d9 The walk through the scene desk has a name that nothing else has
 PASS ios (17 s)
+tour-inside-en-standing-on-pro on iPhone 16 Pro, iOS-26-5
+18 pictures
+frames: 26 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-inside-en-standing-on-pro (507 s)
