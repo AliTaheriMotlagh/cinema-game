@@ -4,7 +4,7 @@ import XCTest
 
 /// Plays the game with what the other machines have: a mouse, a remote, or a look and a pinch.
 @MainActor
-final class OtherDevicesUITests: XCTestCase {
+final class OtherDevicesUITests: GameTestCase {
     private var app: XCUIApplication!
 
     override func setUp() async throws {
@@ -18,7 +18,7 @@ final class OtherDevicesUITests: XCTestCase {
 
     private func launch(_ arguments: [String]) {
         app.launchArguments = ["-ApplePersistenceIgnoreState", "YES", "-hush", "YES", "-freshStart", "YES"] + arguments
-        app.launch()
+        start(app)
     }
 
     private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
