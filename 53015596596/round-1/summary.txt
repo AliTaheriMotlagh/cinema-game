@@ -5,3 +5,4 @@ tour-inside-fa-standing-on-pad on iPad Pro 11-inch (M5), iOS-26-5
 frames: 24 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-inside-fa-standing-on-pad (545 s)
+try-InsideStandingInPersian-on-pad on iPad Pro 11-inch (M5), iOS-26-5
