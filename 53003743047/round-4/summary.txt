@@ -22,3 +22,14 @@ Test Case '-[RollCreditsUITests.InsideUITests testInsideStandingInPersian]' fail
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
 FAIL try-InsideStandingInPersian (347 s)
+built for iOS Simulator (27 s)
+tour-quiet-en-lying-on-small on iPhone 17e, iOS-26-5
+3 pictures
+heard back on the first screen: -120 dB, and it should be quiet
+heard behind the list of the films: -120 dB, and it should be quiet
+heard the first screen: -20 dB, and it should be heard
+heard with the music off: -120 dB, and it should be quiet
+heard with the music on again: -38 dB, and it should be heard
+frames: 26 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-quiet-en-lying-on-small (193 s)
