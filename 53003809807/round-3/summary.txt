@@ -25,3 +25,13 @@ tour-inside-fa-standing-on-pad on iPad Pro 11-inch (M5), iOS-26-5
 frames: 24 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-inside-fa-standing-on-pad (781 s)
+tour-films-en-standing-on-pro on iPhone 16 Pro, iOS-26-5
+29 pictures
+mix 109 s, -16.2 LUFS, peak -1.0 dB, voices over music 0.0 dB
+mix 35 s, -16.8 LUFS, peak -1.0 dB, voices over music 9.4 dB
+mix 71 s, -16.2 LUFS, peak -1.0 dB, voices over music 0.0 dB
+mix 73 s, -16.1 LUFS, peak -1.0 dB, voices over music 9.5 dB
+voices murder1: 10 lines, 1.7 0.7 1.3 1.8 0.8 0.8 3.7 1.9 0.8 1.5 seconds, 10 with lips
+frames: 26 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-films-en-standing-on-pro (378 s)
