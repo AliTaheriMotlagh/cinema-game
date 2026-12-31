@@ -4,7 +4,7 @@
 #     Tools/tour.sh <booted simulator, or "mac"> <RollCredits.app> <folder for the pictures> [short|cut|full|days|own|house|voices|menus|floor|films|inside|quiet] [en|fa] [more switches]
 set -uo pipefail
 device=$1 app=$2 out=$3 flag=-tour language=${5:-en}
-case ${4:-short} in cut) flag=-cuttingTour;; full) flag=-fullTour;; days) flag=-dayTour;; own) flag=-ownTour;; house) flag=-houseTour;; voices) flag=-voiceTour;; menus) flag=-menuTour;; floor) flag=-floorTour;; films) flag=-filmTour;; inside) flag=-insideTour;; quiet) flag=-quietTour;; esac
+case ${4:-short} in cut) flag=-cuttingTour;; full) flag=-fullTour;; days) flag=-dayTour;; own) flag=-ownTour;; house) flag=-houseTour;; voices) flag=-voiceTour;; menus) flag=-menuTour;; floor) flag=-floorTour;; films) flag=-filmTour;; inside) flag=-insideTour;; quiet) flag="-quietTour -tape YES";; esac
 more=("${@:6}")
 mkdir -p "$out"
 out=$(cd "$out" && pwd) log=$out/tour.log
