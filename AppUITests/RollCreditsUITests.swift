@@ -552,6 +552,8 @@ final class RollCreditsUITests: GameTestCase {
         tap("onSet")
         XCTAssertTrue(element("walkIn").waitForExistence(timeout: 180), "The studio was never lit")
         keep("The call sheet")
+        // Whoever comes without a job learns to talk to people as well, because that is how one gets a job.
+        reach("job.look")
         tap("walkIn")
 
         // Each hand learns what it does by doing it.
@@ -610,7 +612,9 @@ final class RollCreditsUITests: GameTestCase {
             if now["rolling"] != nil, !hasRolled { hasRolled = true; keep("Rolling") }
             if let line = now["line"]?.label, said.insert(line).inserted, said.count == 2 { keep("A line") }
             if now["sheet"] != nil, seen.insert("sheet").inserted { keep("What the director thinks") }
-            if let next = ways.lazy.compactMap({ now[$0] }).first ?? now["floorTitle"].flatMap({ $0.isButton ? $0 : nil }) { touch(next.place) }
+            // The captain plays on a chair, and beside it the button of the hands says so.
+            let chair = now["use"].flatMap { $0.label.hasPrefix("Sit down") ? $0 : nil }
+            if let next = ways.lazy.compactMap({ now[$0] }).first ?? chair ?? now["floorTitle"].flatMap({ $0.isButton ? $0 : nil }) { touch(next.place) }
             Thread.sleep(forTimeInterval: 0.4)
         }
         XCTAssertTrue(element("crewPass").exists, "The day never ended")
