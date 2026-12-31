@@ -26,3 +26,5 @@ macro expansion #expect:1:56: [1;33mwarning: [1;39m'#require(_:_:)' is redunda
 ↳ Testing Library Version: 2084
 ↳ Target Platform: arm64e-apple-macos14.0
 ✔ Test run with 18 tests in 5 suites passed after 0.001 seconds.
+swiftlint: 2 warnings, 1 errors. swiftformat would change 1 files.
+FAIL lint (12 s)

@@ -1,0 +1,3 @@
+/Users/runner/work/cinema-game/cinema-game/App/Core/SoundStage.swift:470:20: error: Empty Count Violation: Prefer checking `isEmpty` over comparing `count` to zero (empty_count)
+/Users/runner/work/cinema-game/cinema-game/App/Floor/InsidePhone.swift:68:179: warning: Void Function in Ternary Violation: Using ternary to call Void functions should be avoided (void_function_in_ternary)
+/Users/runner/work/cinema-game/cinema-game/App/Floor/FloorHost.swift:448:62: warning: Toggle Bool Violation: Prefer `someBool.toggle()` over `someBool = !someBool` (toggle_bool)
