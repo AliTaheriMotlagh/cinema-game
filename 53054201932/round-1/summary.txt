@@ -24,3 +24,5 @@ frames: 35 a second on average, 3 at worst
 graphics memory: 296 MB at most
 Tools/tour.sh: line 103: 40752 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
 PASS tour-finder-fa-lying-on-mac (73 s)
+PASS ios (348 s)
+Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:48:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
