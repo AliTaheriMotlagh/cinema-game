@@ -455,7 +455,7 @@ final class FloorHost {
         set(\.wheel, world.wheel)
         set(\.needles, world.gauges.map { Needle(id: $0.id, label: $0.label.said, isWanted: $0.good != 0 ... 1) })
         set(\.isPhotograph, world.photograph != nil)
-        set(\.isFeedWanted, world.isFeedWanted && (!world.isInFinder || world.isFeedBeside) && hasLanded)
+        set(\.isFeedWanted, world.isFeedWanted && (world.isInFinder ? world.isFeedBeside : hasLanded))
         set(\.isTalking, day?.talk != nil)
         set(\.task, day?.game?.task)
         set(\.canFollow, !world.isInFinder && world.goal.map { world.distance(to: $0.place) > $0.radius } == true)
