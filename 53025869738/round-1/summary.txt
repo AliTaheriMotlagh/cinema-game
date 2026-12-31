@@ -11,3 +11,7 @@ frames: 24 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-inside-en-lying-on-pad (369 s)
 try-InsideLyingInPersian-on-pad on iPad Pro 11-inch (M5), iOS-26-5
+	 Executed 1 test, with 1 test skipped and 0 failures (0 unexpected) in 14.736 (14.750) seconds
+	 Executed 1 test, with 1 test skipped and 0 failures (0 unexpected) in 14.736 (14.755) seconds
+	 Executed 1 test, with 1 test skipped and 0 failures (0 unexpected) in 14.736 (14.768) seconds
+PASS try-InsideLyingInPersian-on-pad (292 s)

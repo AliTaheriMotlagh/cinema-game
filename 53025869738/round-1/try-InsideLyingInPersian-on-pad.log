@@ -173,3 +173,33 @@ CopySwiftLibs /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Re
     builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/RollCreditsUITests --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Frameworks --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/PlugIns --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.5UwpQR/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
 Ignoring --strip-bitcode because --sign was not passed
 
+2026-12-31 20:27:28.347623+0000 RollCreditsUITests-Runner[39844:117933] [Default] Running tests...
+2026-12-31 20:27:28.482974+0000 RollCreditsUITests-Runner[39844:117933] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+objc[39844]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106298310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1061fc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-31 20:28:11.016.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-31 20:28:11.028.
+Test Suite 'InsideUITests' started at 2026-12-31 20:28:11.028.
+Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInPersian]' started.
+    t =     0.01s Start Test at 2026-12-31 20:28:11.035
+    t =     2.78s Set Up
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:39: -[RollCreditsUITests.InsideUITests testInsideLyingInPersian] : Test skipped - An iPad on its side has the desk of a Mac
+    t =     4.54s Tear Down
+Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInPersian]' skipped (14.736 seconds).
+Test Suite 'InsideUITests' passed at 2026-12-31 20:28:25.778.
+	 Executed 1 test, with 1 test skipped and 0 failures (0 unexpected) in 14.736 (14.750) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-31 20:28:25.783.
+	 Executed 1 test, with 1 test skipped and 0 failures (0 unexpected) in 14.736 (14.755) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 20:28:25.784.
+	 Executed 1 test, with 1 test skipped and 0 failures (0 unexpected) in 14.736 (14.768) seconds
+2026-12-31 20:28:55.211400+0000 RollCreditsUITests-Runner[39844:119864] [Default] Xcode took 29.05 seconds to acknowledge that testing finished.
+2026-12-31 20:28:56.921 xcodebuild[36084:107634] [MT] IDETestOperationsObserverDebug: 154.413 elapsed -- Testing started completed.
+2026-12-31 20:28:56.921 xcodebuild[36084:107634] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 20:28:56.921 xcodebuild[36084:107634] [MT] IDETestOperationsObserverDebug: 154.414 sec, +154.413 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-InsideLyingInPersian-on-pad.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
