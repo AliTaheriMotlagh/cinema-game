@@ -1,3 +1,52 @@
 4d7ab92 Version 2.3: every lesson, every working day and every day of directing stands on a real scene
 swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
 PASS lint (17 s)
+FAIL package (621 s)
+Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:48:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+    |                                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✘ Test "A film is acted in one language, and in another only from the beginning" recorded an issue at FilmTests.swift:64:9: Expectation failed: (persian.tongue == .persian → true) && (english.tongue == .english → false)
+✘ Test "A film is acted in one language, and in another only from the beginning" recorded an issue at FilmTests.swift:66:9: Expectation failed: (persian.scenes[0].spoken(line).unicodeScalars.contains { (0x600 ... 0x6FF).contains($0.value) } → true) && (english.scenes[0].spoken(line) == line → false)
+✘ Test "A film is acted in one language, and in another only from the beginning" recorded an issue at FilmTests.swift:68:9: Expectation failed: (persian.showsSubtitles → true) && (!english.showsSubtitles → false)
+↳ // Whoever plays in the language of the actors needs no words under the picture.
+✘ Test "Everybody who says something has a voice" recorded an issue with 1 argument language → .english at ShiftTests.swift:46:17: Expectation failed: (isQuoted == !call.speech.isEmpty → false) || (Caller.silent.contains(call.who) → false)
+↳ Yusef, who plays Haji Agha
+✘ Test "Everybody who says something has a voice" recorded an issue with 1 argument language → .english at ShiftTests.swift:46:17: Expectation failed: (isQuoted == !call.speech.isEmpty → false) || (Caller.silent.contains(call.who) → false)
+↳ Ines, in front of the mirror
+✘ Test "Everybody who says something has a voice" recorded an issue with 1 argument language → .english at ShiftTests.swift:46:17: Expectation failed: (isQuoted == !call.speech.isEmpty → false) || (Caller.silent.contains(call.who) → false)
+↳ One line. Reel one, 4 minutes 10.
+✘ Test "Everybody who says something has a voice" recorded an issue with 1 argument language → .english at ShiftTests.swift:53:13: Expectation failed: (Set(Caller.all.keys).union(Caller.silent).subtracting(names) → ["Walter, before the last scene", "One line. Reel five, 11 minutes 20.", "Mara, in front of the mirror"]).isEmpty → false
+✘ Test "Everybody who says something has a voice" recorded an issue with 1 argument language → .persian at ShiftTests.swift:46:17: Expectation failed: (isQuoted == !call.speech.isEmpty → false) || (Caller.silent.contains(call.who) → false)
+↳ Yusef, who plays Haji Agha
+✘ Test "Everybody who says something has a voice" recorded an issue with 1 argument language → .persian at ShiftTests.swift:46:17: Expectation failed: (isQuoted == !call.speech.isEmpty → false) || (Caller.silent.contains(call.who) → false)
+↳ Ines, in front of the mirror
+✘ Test "Everybody who says something has a voice" recorded an issue with 1 argument language → .persian at ShiftTests.swift:46:17: Expectation failed: (isQuoted == !call.speech.isEmpty → false) || (Caller.silent.contains(call.who) → false)
+↳ One line. Reel one, 4 minutes 10.
+✘ Test "Everybody who says something has a voice" recorded an issue with 1 argument language → .persian at ShiftTests.swift:53:13: Expectation failed: (Set(Caller.all.keys).union(Caller.silent).subtracting(names) → ["Walter, before the last scene", "One line. Reel five, 11 minutes 20.", "Mara, in front of the mirror"]).isEmpty → false
+✘ Test "A film is acted in one language, and in another only from the beginning" failed after 40.326 seconds with 3 issues.
+↳ /// Films from before the voices spoke Persian stay English. New ones speak the language they were begun in.
+✘ Test "Everybody who says something has a voice" with 2 test cases failed after 40.331 seconds with 8 issues.
+↳ /// Whoever is quoted is heard: every call with words in it has a voice, in both languages.
+✘ Suite "Film project" failed after 52.244 seconds with 3 issues.
+✘ Suite ShiftTests failed after 52.249 seconds with 8 issues.
+✘ Test "Whoever has to be followed can be seen from the first moment to the last" recorded an issue at CurriculumTests.swift:117:37: Expectation failed: (moment.presence → 0.019571419899229687) > 0.035
+↳ fo.steps hides its subject at 1.3666666666666667 s: 0.019571419899229687
+✘ Test "Whoever has to be followed can be seen from the first moment to the last" recorded an issue at CurriculumTests.swift:117:37: Expectation failed: (moment.presence → 0.024274113685879117) > 0.035
+↳ fo.steps hides its subject at 28.454209996714738 s: 0.024274113685879117
+✘ Test "Whoever has to be followed can be seen from the first moment to the last" recorded an issue at CurriculumTests.swift:117:37: Expectation failed: (moment.presence → 0.0191829053602871) > 0.035
+↳ fo.steps hides its subject at 31.008419993429477 s: 0.0191829053602871
+✘ Test "Whoever has to be followed can be seen from the first moment to the last" recorded an issue at CurriculumTests.swift:117:37: Expectation failed: (moment.presence → 0.02390374331550879) > 0.035
+↳ fo.steps hides its subject at 46.73596332347755 s: 0.02390374331550879
+✘ Test "Whoever has to be followed can be seen from the first moment to the last" failed after 16.404 seconds with 4 issues.
+✘ Suite "Lessons on the set" failed after 84.504 seconds with 4 issues.
+✘ Test "Care is worth something, and whoever has none gets home as well" recorded an issue with 1 argument task → "set.lamp" at FloorTests.swift:177:9: Expectation failed: (good.score → 94) > (bad.score + 5 → 94)
+↳ 94 with care, 89 without
+✘ Test "Care is worth something, and whoever has none gets home as well" recorded an issue with 1 argument task → "set.lamp" at FloorTests.swift:178:9: Expectation failed: (good.remark → "It comes from where Frank wanted it. The rest is cooking.") != (bad.remark → "It comes from where Frank wanted it. The rest is cooking.")
+✘ Test "Care is worth something, and whoever has none gets home as well" with 11 test cases failed after 69.504 seconds with 2 issues.
+✘ Suite "On set" failed after 290.649 seconds with 2 issues.
+↳ /// A machine works on the walkable set the way a player does: it walks, looks, turns and presses.
+✘ Test run with 345 tests in 62 suites failed after 290.651 seconds with 17 issues.
