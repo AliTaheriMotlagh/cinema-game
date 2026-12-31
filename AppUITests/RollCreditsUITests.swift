@@ -257,8 +257,8 @@ final class RollCreditsUITests: XCTestCase {
         keep("The end of the board")
         launch("-openFilms")
         XCTAssertTrue(element("ownFilm").waitForExistence(timeout: 30), "The scripts never appeared")
-        // The shelf begins with what was learnt from Iranian films, and a hand only goes down.
-        let shelf = Story.all.filter { $0.homage?.film.isIranian == true } + Story.all.filter { $0.homage?.film.isIranian != true }
+        // The shelf begins with the Iranian films, and a hand only goes down.
+        let shelf = Story.films.filter { $0.source?.film.isIranian == true } + Story.films.filter { $0.source?.film.isIranian != true }
         for story in shelf { show("story.\(story.id)") }
         keep("The last scripts")
     }
@@ -304,9 +304,9 @@ final class RollCreditsUITests: XCTestCase {
         tap("home")
         XCTAssertTrue(element("classics").waitForExistence(timeout: 20), "There is no short way to the title")
         tap("classics")
-        reach("classic.stilllife")
-        // And from there straight into the script that was written after it.
-        reach("go.film.calls")
+        reach("classic.cherry")
+        // And from a film straight into the script that has learnt from it.
+        reach("go.film.salt")
         XCTAssertTrue(element("teacher").waitForExistence(timeout: 30), "The film does not say whom it has learnt from")
         show("theirWay")
         element("theirWay").tap()

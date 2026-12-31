@@ -35,7 +35,8 @@ public struct Ground: Sendable {
         for thing in standing { plan.stand(thing) }
         plan.closeWalls()
         bodies = Self.distances(plan.bodies, width: width, depth: depth, cell: cell, closesEdge: true)
-        sights = Self.distances(plan.sights, width: width, depth: depth, cell: cell, closesEdge: false)
+        // Round a studio stand its walls. Under the open sky one looks back at the set from wherever one likes.
+        sights = Self.distances(plan.sights, width: width, depth: depth, cell: cell, closesEdge: manifest.hall != nil)
         floor = plan.settled()
     }
 

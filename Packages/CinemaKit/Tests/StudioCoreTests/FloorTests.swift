@@ -171,6 +171,25 @@ import Wording
         #expect(good.remark != bad.remark)
     }
 
+    /// With the back to a wall there is hardly room for an eye behind the shoulder. It used to stand outside then, and the wall was the whole picture.
+    @Test("The eye behind somebody never leaves the studio, wherever they stand and look", arguments: Set(ScriptScene.onSet.map(\.set)).sorted())
+    func indoors(_ set: String) throws {
+        let scene = try #require(ScriptScene.onSet.first { $0.set == set }), world = try Self.openBench().day(scene.id, cast: "theo").world, ground = world.floor.ground, plan = world.plan
+        guard let hall = world.manifest.hall else { return }
+        for place in plan.tables.map(\.place) + plan.stores + [plan.mirror.place, plan.door.place, plan.village.place] + plan.posts.values.map(\.place) {
+            let here = ground.nearest(place)
+            for turn in 0 ..< 16 {
+                var eye = Companion(behind: Float(turn) * .pi / 8)
+                for _ in 0 ..< 60 { eye.follow(SIMD3(here.x, 1.5, here.y), isLed: true, dt: 1 / 30, ground: ground, ceiling: 5) }
+                let at = SIMD2(eye.camera.position.x, eye.camera.position.z), wall: Float = 0.2
+                #expect(at.x > hall.low.x - wall && at.x < hall.high.x + wall && at.y > hall.low.z - wall && at.y < hall.high.z + wall, "From \(here) the eye goes to \(at)")
+                // It looks past the shoulder, so a corner beside the head does not count.
+                let yaw = Float(turn) * .pi / 8 + .pi, shoulders = [0, 0.2, 0.42].map { here + SIMD2(cos(yaw), -sin(yaw)) * $0 }
+                #expect(shoulders.contains { ground.sight(from: $0, to: at, margin: 0) == 1 }, "Something stands between \(here) and the eye at \(at)")
+            }
+        }
+    }
+
     @Test("Everybody has a place on the set, and there is a way to it", arguments: Set(ScriptScene.onSet.map(\.set)).sorted())
     func places(_ set: String) throws {
         let scene = try #require(ScriptScene.onSet.first { $0.set == set }), world = try Self.openBench().day(scene.id, cast: "theo").world, ground = world.floor.ground, plan = world.plan
