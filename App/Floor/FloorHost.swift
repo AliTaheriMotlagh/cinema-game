@@ -371,7 +371,7 @@ final class FloorHost {
         (frame.darkest, frame.watched) = (world.darkest, world.watched)
         frame.isCut = isFresh || wasInFinder != world.isInFinder
         frame.hidesGear = world.isInFinder
-        frame.showsCamera = !world.isCameraHidden
+        (frame.showsCamera, frame.rails) = (!world.isCameraHidden, world.rails)
         // Whoever looks through the film camera sees what the film shows, in its colours and without anybody who works there.
         if let look = world.look, world.isInFinder || look.isEverywhere { frame.grade = look.grade }
         if world.isInFinder {

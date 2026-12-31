@@ -139,6 +139,8 @@ public struct SetFloor: Sendable {
             walker.standUp(at: time, to: ground.isFree(before, radius: 0.15) ? nil : front, troupe: troupe, into: &track)
         }
 
+        fileprivate mutating func ride(to place: SIMD3<Float>?, facing: Float, dt: Float) { walker.ride(to: place, facing: facing, dt: dt, into: &track) }
+
         /// How they look to the renderer.
         public var state: ActorState {
             ActorState(id: id, cast: cast, position: walker.position, facing: walker.facing, posture: walker.posture == .sitting ? .sit : .stand, wardrobe: wardrobe, powder: powder)
@@ -266,6 +268,12 @@ public struct SetFloor: Sendable {
         people[i].walker.reset(to: SIMD3(free.x, ground.height(at: free), free.y), facing: facing)
         people[i].track.stances?.append(.init(time: time, posture: .stand))
         stand(i)
+    }
+
+    /// Somebody stands on something that rolls. Nil, and they step down from it.
+    public mutating func ride(_ id: String, to place: SIMD3<Float>?, facing: Float, dt: Float) {
+        guard let i = index(of: id) else { return }
+        people[i].ride(to: place, facing: facing, dt: dt)
     }
 
     /// Somebody who speaks into a microphone is not finished before the microphone is: the line stays open.

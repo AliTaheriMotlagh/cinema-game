@@ -109,7 +109,7 @@ the stage when it appears. Nothing heavy waits behind the screen in front.
 **The walkable set is a world that needs no screen.** `FloorWorld` holds the people, their orders, the lamps, the tape on the
 floor and what the player is told; `SetFloor` moves the crew round obstacles, and lets whoever is stuck squeeze past them. A job is
 a `FloorGame` (`ActingGame`, `BoomGame`, `FrameGame`, `SlateGame`, `DirectGame`, `LampGame`, `RunGame`, `CallGame`, `MatchGame`,
-`LooksGame`, `FocusGame`, `InsideGame`) on top of
+`LooksGame`, `FocusGame`, `DollyGame`, `InsideGame`) on top of
 `SceneRun`, which rolls sound and camera and plays the scene. `SetDay` ties them together and turns presses into acts. Every game
 has an expert: `FloorBot` plays with it, which is how "Show me how" works and how the tests finish every job in every scene. An
 expert names the thing that a press is meant for (`FloorMove.on`), and the hand waits until that thing is on offer. The verdict is a
@@ -270,7 +270,7 @@ and `cook_mouths.py` for people (`cook_all_actors.sh` runs all three), `cook_set
 
 ## Adding a job on the set
 
-1. **The game:** a `FloorGame` in `StudioCore/Floor` (`FocusGame.swift` is the newest and one of the shortest, `MatchGame.swift` the one with things to carry, `LooksGame.swift` the one that is done with the hands
+1. **The game:** a `FloorGame` in `StudioCore/Floor` (`DollyGame.swift` is the newest, `FocusGame.swift` one of the shortest, `MatchGame.swift` the one with things to carry, `LooksGame.swift` the one that is done with the hands
    in a large picture). It needs a line in `SetDay.make`, at least three steps in `FloorTask.steps`, symbols in `FloorScreen.symbol(for:)`, a homage in
    `ClassicScenes.swift` to a film that lives from this job, and its Persian.
 2. **Its expert** plays it for "Show me how" and for the tests, and a careless player gets a rule in `FloorBot`. `FloorTests` then plays it in every scene, well and

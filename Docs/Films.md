@@ -96,7 +96,7 @@ Their words, pictures and cuts are those of the film, and why nobody has to be a
 | Brief Encounter (برخورد کوتاه) | 1945 | David Lean | lesson “Nobody admits it” (Director) |
 | The Ghost and Mrs. Muir (روح و خانم مویر) | 1947 | Joseph L. Mankiewicz | lesson “Every object testifies” (Set Decorator & Props) |
 | Bicycle Thieves (دزد دوچرخه) | 1948 | Vittorio De Sica | decision in every film: Casting |
-| Rope (طناب) | 1948 | Alfred Hitchcock | working day of the Clapper Loader; rule for a film: Three cuts a scene |
+| Rope (طناب) | 1948 | Alfred Hitchcock | working day of the Clapper Loader; job on the set: Push the dolly; rule for a film: Three cuts a scene |
 | The Third Man (مرد سوم) | 1949 | Carol Reed | lesson “A crooked floor” (Camera Operator) |
 | Sunset Boulevard (سانست بلوار) | 1950 | Billy Wilder | lesson “Find your light” (Actor); lesson “The night they watch it” (Editor) |
 | Rashomon (راشومون) | 1950 | Akira Kurosawa | lesson “Protect the highlights” (Digital Imaging Technician) |

@@ -1001,7 +1001,7 @@ public final class StageRenderer {
             let camera = frame.state.camera
             if frame.isAtWork {
                 let start = list.count
-                for thing in gear.camera(camera, floor: floor(under: camera.position)) { gather(thing, of: frame, moved: &transforms, into: &list) }
+                for thing in gear.camera(camera, floor: floor(under: camera.position), rails: frame.rails) { gather(thing, of: frame, moved: &transforms, into: &list) }
                 for one in list[start...] { veils?.hang("camera", one.low, one.high) }
                 return
             }

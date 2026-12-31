@@ -108,7 +108,40 @@ import Wording
         // Now and then somebody is late, but nobody stays in the picture.
         for (name, seconds) in out.strays { #expect(seconds < 6, "\(name) was in the picture for \(seconds) seconds") }
         #expect(verdict.parts.allSatisfy { (0 ... 1).contains($0.share) && !$0.note.isEmpty })
-        if ["set.frame", "set.direct", "set.focus"].contains(one.task) { #expect(out.day.kept?.angles.isEmpty == false) }
+        if ["set.frame", "set.direct", "set.focus", "set.dolly"].contains(one.task) { #expect(out.day.kept?.angles.isEmpty == false) }
+    }
+
+    @Test("A dolly comes after the hands, stops where they stop, and runs into the wedge when nobody stops it")
+    func mass() {
+        var soft = DollyMass(), hard = DollyMass(), fastest = 0.0
+        for i in 0 ..< 300 {
+            let t = Double(i) / 30
+            soft.step(1 / 30, hands: min(1.2, t * 0.3), way: -0.1 ... 1.5)
+            hard.step(1 / 30, hands: 3, way: -0.1 ... 1.5)
+            fastest = max(fastest, hard.speed)
+            if t > 0, t < 1 { #expect(soft.along < t * 0.3, "It is there before the hand") }
+        }
+        #expect(abs(soft.along - 1.2) < 0.01 && abs(soft.speed) < 0.01 && !soft.hasBumped)
+        #expect(hard.hasBumped && hard.along == 1.5 && fastest < 2.5)
+    }
+
+    @Test("Every scene has a word with which the camera begins, somebody to go to, and room on the floor for the rails", arguments: ScriptScene.onSet.map(\.id))
+    func rails(scene: String) throws {
+        var day = try Self.openBench().day(scene, cast: "theo", seed: 3), bot = FloorBot(task: "set.dolly")
+        day.begin(isNew: false, name: "Sam")
+        while day.world.rails == nil, day.world.time < 90 {
+            let hands = bot.play(day, eye: SIMD2(day.world.yaw, day.world.pitch), dt: 1.0 / 30)
+            for act in hands.acts { day.act(act) }
+            _ = day.step(1.0 / 30, lead: .init(go: hands.go), yaw: day.world.yaw + hands.turn.x, pitch: day.world.pitch + hands.turn.y)
+        }
+        let found = day.world.rails, rails = try #require(found, "No rails after \(day.world.time) seconds: \(day.world.title)"), ground = day.world.floor.ground
+        #expect(rails.length > 0.75)
+        for along in stride(from: Float(0), through: rails.length, by: 0.1) {
+            for side in [-0.3, 0.3] as [Float] { let at = rails.place(at: along) + SIMD3(cos(rails.facing), 0, -sin(rails.facing)) * side; #expect(ground.room(at: SIMD2(at.x, at.z)) > 0, "Something stands on the rails at \(along) m") }
+        }
+        // Whoever has the camera stands on the deck, and whoever pushes stands behind the bar.
+        let bruno = try #require(day.world.floor["bruno"]).walker.position, me = try #require(day.world.player).place, bar = rails.place(-Rails.feet)
+        #expect(abs(bruno.y - rails.start.y - Rails.deck) < 0.02 && simd_distance(me, SIMD2(bar.x, bar.z)) < 0.3)
     }
 
     @Test("The ring of a lens goes from near to far, and every distance has one place on it")

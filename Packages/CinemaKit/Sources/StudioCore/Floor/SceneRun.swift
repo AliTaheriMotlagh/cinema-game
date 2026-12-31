@@ -136,6 +136,9 @@ public struct SceneRun: Sendable {
         takes = 0
     }
 
+    /// The camera has been put on a dolly. Whoever has it turns its head, and somebody else moves it.
+    mutating func ride() { tracking?.isOnRails = true }
+
     /// The camera stands where it is wanted, or nearly.
     func isFramed(_ world: FloorWorld) -> Bool { tracking?.isThere(world, stock: film.state.camera, people: opening) != false }
 

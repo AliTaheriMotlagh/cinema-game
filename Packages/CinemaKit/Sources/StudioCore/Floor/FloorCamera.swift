@@ -25,6 +25,8 @@ struct Tracking: Sendable {
     private var held: [String: SIMD2<Double>] = [:]
     /// There is no room for legs at the post, so it stays on the shoulder.
     private var isCarried = false
+    /// It stands on a dolly, and somebody else moves it.
+    var isOnRails = false
 
     /// A place and a lens that somebody has chosen through a finder. The camera stands there on its legs, or on a shoulder where
     /// there is no room for them, and only turns its head.
@@ -67,7 +69,7 @@ struct Tracking: Sendable {
     func aimed(_ stock: CameraState, _ people: People) -> CameraState? {
         guard let post, let lens else { return nil }
         var out = stock
-        (out.position, out.focalLength, out.support) = (post, glass ?? lens, isCarried ? .handheld : .sticks)
+        (out.position, out.focalLength, out.support) = (isOnRails ? stock.position : post, glass ?? lens, isOnRails ? .dolly : isCarried ? .handheld : .sticks)
         let parts = held.keys.filter { people[$0] != nil }.sorted(), seen = parts.isEmpty ? people.keys.sorted() : parts
         let faces = seen.compactMap { people[$0]?.eyes }, count = Float(max(faces.count, 1))
         guard !faces.isEmpty else { return out }
@@ -87,7 +89,8 @@ struct Tracking: Sendable {
     }
 
     /// Who stands where, from the first beat to the last, with stand-ins.
-    static func stages(of script: ScriptScene, in manifest: SetManifest) -> [People] {
+    /// `until` stops before a beat, and then the last of them is how it is when that begins.
+    static func stages(of script: ScriptScene, in manifest: SetManifest, until last: Int? = nil) -> [People] {
         let staging = Staging.of(script.id)
         var marks: [String: Mark] = [:]
         for part in script.marks.keys { marks[part] = script.mark(part, in: manifest) }
@@ -104,7 +107,7 @@ struct Tracking: Sendable {
             return out
         }
         var out = [people()]
-        for (i, beat) in script.beats.enumerated() {
+        for (i, beat) in script.beats.prefix(last ?? script.beats.count).enumerated() {
             let before = marks
             if case let .walk(name) = beat.kind, let mark = manifest.mark(name) { marks[beat.part] = mark }
             for part in before.keys.sorted() { if let move = staging.move(of: part, after: i), let mark = manifest.mark(move.mark) { marks[part] = mark } }
@@ -198,7 +201,14 @@ struct Tracking: Sendable {
             if (0.3 ... 1.6).contains(far) { focus = far }
         }
         let gap = SIMD2(wanted.position.x - world.camera.position.x, wanted.position.z - world.camera.position.z)
-        if post != nil, world.camera.support == .sticks, simd_length(gap) < 0.35 {
+        if isOnRails {
+            // Whoever rides has only the head of it in their hands, and does not turn it to where the others stand who push.
+            if let rails = world.rails {
+                let ahead = rails.facing + .pi, off = Walker.difference(ahead, wanted.yaw)
+                wanted.yaw = ahead + min(1.05, max(-1.05, off))
+            }
+            world.turn(dt, to: wanted, haste: 3.4)
+        } else if post != nil, world.camera.support == .sticks, simd_length(gap) < 0.35 {
             world.glide(dt, to: wanted)
             world.follow(camera: who)
         } else {
@@ -315,6 +325,7 @@ struct Tracking: Sendable {
 
     /// The camera stands where it is wanted, or nearly.
     func isThere(_ world: FloorWorld, stock: CameraState, people: People) -> Bool {
+        if isOnRails { return world.camera.support == .dolly }
         let goal = post == nil ? spot?.place ?? .zero : wanted(world, stock: stock, people: people).position, gap = SIMD2(goal.x - world.camera.position.x, goal.z - world.camera.position.z)
         return simd_length(gap) < 0.3 && (world.camera.support == .sticks) == isOnLegs
     }
@@ -328,7 +339,7 @@ extension FloorWorld {
         turn(dt, to: wanted, haste: 2.3)
     }
 
-    private mutating func turn(_ dt: Float, to wanted: CameraState, haste: Float) {
+    fileprivate mutating func turn(_ dt: Float, to wanted: CameraState, haste: Float) {
         let share = 1 - exp(-dt * haste)
         camera.yaw += Walker.difference(camera.yaw, wanted.yaw) * share
         camera.pitch += (wanted.pitch - camera.pitch) * share
@@ -399,6 +410,16 @@ extension FloorWorld {
         let back = simd_quatf(angle: -there.walker.facing, axis: SIMD3(0, 1, 0)), mount = CameraMount(camera), grips = mount.grips, handles = mount.handles
         let left = back.act(grips.left - there.walker.position), right = back.act(grips.right - there.walker.position)
         floor.now(who, [.grasp(.left, left, along: handles.left.map(back.act)), .grasp(.right, right, along: back.act(handles.right))])
+    }
+
+    /// The camera on its dolly, and whoever operates rides behind it with both hands on it.
+    mutating func roll(_ dt: Float, camera who: String, height: Float) {
+        guard let rails else { return }
+        (camera.support, operated) = (.dolly, who)
+        camera.position = rails.lens(height: height, camera)
+        let post = CameraMount(camera).post(over: rails.start.y + Rails.deck)
+        floor.ride(who, to: SIMD3(post.place.x, rails.start.y + Rails.deck, post.place.y), facing: post.facing, dt: dt)
+        grip(who)
     }
 
     /// Whoever operates stands behind the camera on its legs, and keeps both hands on it. Nobody, and it stands there alone.

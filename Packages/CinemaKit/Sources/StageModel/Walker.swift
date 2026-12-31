@@ -65,6 +65,8 @@ public struct Walker: Sendable {
     private var lead: Lead?
     /// How high the floor is under whoever sits.
     private var floor: Float
+    /// How high the deck is that they stand on while it rolls. Nil on their own feet.
+    private var deck: Float?
 
     public init(at position: SIMD3<Float>, facing: Float, isFemale: Bool, posture: Posture = .standing) {
         self.position = position
@@ -98,7 +100,7 @@ public struct Walker: Sendable {
             velocity = .zero
         }
         // Up a step with the leg, not with a jerk.
-        if posture == .standing { position.y += (ground.height(at: place) - position.y) * (1 - exp(-dt * 14)) }
+        if posture == .standing { position.y += ((deck ?? ground.height(at: place)) - position.y) * (1 - exp(-dt * 14)) }
         write(at: time, into: &track)
         return speed > 0.25 ? max(0, Int((phase * 2).rounded(.down) - before)) : 0
     }
@@ -205,6 +207,16 @@ public struct Walker: Sendable {
         floor = position.y
         velocity = .zero
         lead = nil
+    }
+
+    /// Stands on something that rolls, and goes where it goes without a step. Nil, and they are back on their own feet.
+    public mutating func ride(to place: SIMD3<Float>?, facing: Float, dt: Float, into track: inout ActorTrack) {
+        guard let place else { deck = nil; return }
+        guard posture == .standing, lead == nil else { return }
+        (position, deck, velocity) = (place, place.y, .zero)
+        self.facing += Self.difference(self.facing, facing) * (1 - exp(-dt * 5))
+        guard let count = track.path?.count, count > 0, let now = track.path?.last?.time else { return }
+        track.path![count - 1] = ActorTrack.Step(time: now, position: position, facing: self.facing, phase: phase, speed: 0)
     }
 
     private func write(at time: Double, into track: inout ActorTrack) {

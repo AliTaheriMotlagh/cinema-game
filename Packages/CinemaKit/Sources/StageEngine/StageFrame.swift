@@ -62,6 +62,8 @@ public struct StageFrame: Sendable {
     public var viewer: CameraState?
     /// The film camera stands where it looks from, for everybody who walks about to see.
     public var showsCamera = true
+    /// The rails that it rolls on, when somebody pushes it.
+    public var rails: Rails?
     /// Nobody wants a lamp stand before their eyes: none is drawn nearer to the viewer than this, in metres.
     public var clearance: Float = 0
     /// The one whom the viewer walks behind, by id. Whoever comes between the two of them dissolves.

@@ -132,8 +132,11 @@ public struct FloorWheel: Hashable, Sendable {
         public init(_ name: String, at value: Double) { (self.name, self.value) = (name, value) }
     }
 
-    public init(_ label: String, _ value: Double, text: String = "", marks: [String] = [], chalk: [Chalk] = []) {
-        (self.label, self.value, self.text, self.marks, self.chalk) = (label, min(1, max(0, value)), text, marks, chalk)
+    /// Something heavy that comes after the hand, and where it is now.
+    public var follower: Double?
+
+    public init(_ label: String, _ value: Double, text: String = "", marks: [String] = [], chalk: [Chalk] = [], follower: Double? = nil) {
+        (self.label, self.value, self.text, self.marks, self.chalk, self.follower) = (label, min(1, max(0, value)), text, marks, chalk, follower)
     }
 }
 
@@ -248,6 +251,8 @@ public struct FloorWorld: Sendable {
     public internal(set) var held: [String: Held] = [:]
     public var camera: CameraState
     public var hasCamera = true
+    /// What it rolls on, while somebody pushes it.
+    public internal(set) var rails: Rails?
     /// Whoever has the camera in their hands.
     public internal(set) var operated: String?
     /// When whoever has it is told again where to put their feet.
@@ -563,6 +568,7 @@ public struct FloorWorld: Sendable {
     private var equipment: [Walker.Obstacle] {
         var out = things.compactMap { thing -> Walker.Obstacle? in FloorPlan.footprint(of: thing).map { .init(at: SIMD2(thing.position.x, thing.position.z), radius: $0) } }
         // In a scene that is played round somebody the lamps go where they are wanted, and nobody has to climb over them.
+        if let rails { for off in [Float(-0.36), 0, 0.36] { let at = rails.place(off); out.append(.init(at: SIMD2(at.x, at.z), radius: Rails.side)) } }
         for lamp in (living == nil ? lamps : []) + plan.work where lamp.position.y > 0.6 && !lamp.id.hasPrefix("hand.") { out.append(.init(at: SIMD2(lamp.position.x, lamp.position.z), radius: 0.16)) }
         return out
     }

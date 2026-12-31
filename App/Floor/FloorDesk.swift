@@ -18,7 +18,10 @@ struct FloorDesk: View {
             // The next words get a box of their own, because a box that grows into another one leaves them outside for a moment.
             // On a small glass they would lie on the very face that is looked at, so there they stand at the top.
             if let caption = host.caption ?? host.overheard, !(host.isAtAFace && room.isShallow) { Subtitle(caption: caption, isMine: caption.person == FloorWorld.player).id(caption).transition(.asymmetric(insertion: .opacity, removal: .identity)) }
-            if let wheel = host.wheel, !wheel.chalk.isEmpty { MarkedRing(host: host, wheel: wheel).transition(.move(edge: .bottom).combined(with: .opacity)) }
+            if let wheel = host.wheel, !wheel.chalk.isEmpty {
+                Group { if let follower = wheel.follower { RailStrip(host: host, wheel: wheel, follower: follower) } else { MarkedRing(host: host, wheel: wheel) } }
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
             if let line = host.line {
                 LineStrip(host: host, line: line).transition(.move(edge: .bottom).combined(with: .opacity))
             } else if host.hasLens {
@@ -234,6 +237,63 @@ private struct MarkedRing: View {
 
     var body: some View {
         FocusRing(value: Binding(get: { FocusScale.metres(at: wheel.value) }, set: { host.turn(to: FocusScale.share(of: $0)) }), range: FocusScale.near ... FocusScale.far, marks: wheel.chalk.map { ($0.name, FocusScale.metres(at: $0.value)) }, ideal: nil)
+    }
+}
+
+/// The rails from the side: two marks, the dolly, and the hand that pulls it along. It is heavy, so it comes after the hand.
+private struct RailStrip: View {
+    var host: FloorHost
+    var wheel: FloorWheel
+    var follower: Double
+    @State private var origin: Double?
+
+    private func push(_ value: Double) { host.turn(to: min(1, max(0, value))) }
+
+    var body: some View {
+        HStack(spacing: px(8)) {
+            if !Device.canPoint { HoldStep(symbol: "minus") { push(wheel.value - 0.02) } }
+            GeometryReader { g in
+                let side = px(26), wide = max(1, g.size.width - side * 2)
+                Canvas { context, size in
+                    let x = { (share: Double) -> CGFloat in side + share * wide }, rail = size.height * 0.62
+                    for i in 0 ... 12 { context.fill(Path(CGRect(x: x(Double(i) / 12) - px(3), y: rail, width: px(6), height: px(7))), with: .color(.white.opacity(0.28))) }
+                    context.fill(Path(CGRect(x: 0, y: rail - px(2), width: size.width, height: px(3))), with: .color(.white.opacity(0.7)))
+                    for mark in wheel.chalk {
+                        let p = x(mark.value)
+                        context.fill(Path { $0.move(to: CGPoint(x: p, y: rail + px(3))); $0.addLine(to: CGPoint(x: p - px(7), y: rail + px(15))); $0.addLine(to: CGPoint(x: p + px(7), y: rail + px(15))); $0.closeSubpath() }, with: .color(Theme.lamp))
+                        context.draw(Text(numeral(Int(mark.name) ?? 0)).font(.gear(13)).foregroundStyle(Theme.lamp), at: CGPoint(x: p + px(15), y: rail + px(11)))
+                    }
+                    // A deck, two wheels, the column with the camera on it, and the bar.
+                    let d = x(follower), deck = rail - px(13)
+                    for q in [CGFloat(-1), 1] { context.fill(Path(ellipseIn: CGRect(x: d + q * px(13) - px(4), y: rail - px(10), width: px(8), height: px(8))), with: .color(.white)) }
+                    context.fill(Path(roundedRect: CGRect(x: d - px(21), y: deck - px(2), width: px(42), height: px(5)), cornerRadius: px(1.5)), with: .color(.white))
+                    context.fill(Path(CGRect(x: d + px(6), y: deck - px(13), width: px(3), height: px(12))), with: .color(.white))
+                    context.fill(Path(roundedRect: CGRect(x: d + px(1), y: deck - px(22), width: px(15), height: px(10)), cornerRadius: px(2)), with: .color(.white))
+                    context.stroke(Path { $0.move(to: CGPoint(x: d - px(20), y: deck)); $0.addLine(to: CGPoint(x: d - px(24), y: deck - px(14))) }, with: .color(.white), lineWidth: px(2.5))
+                    // The hand, and the rope between the two.
+                    let hand = x(wheel.value)
+                    context.stroke(Path { $0.move(to: CGPoint(x: d, y: deck)); $0.addLine(to: CGPoint(x: hand, y: deck)) }, with: .color(Theme.lamp.opacity(0.8)), style: StrokeStyle(lineWidth: px(2), dash: [px(3), px(3)]))
+                    context.stroke(Path(ellipseIn: CGRect(x: hand - px(15), y: deck - px(15), width: px(30), height: px(30))), with: .color(Theme.lamp), lineWidth: px(3))
+                }
+                .contentShape(.rect)
+                #if !os(tvOS)
+                .gesture(DragGesture(minimumDistance: 0).onChanged { touch in
+                    let from = origin ?? wheel.value
+                    origin = from
+                    push(from + touch.translation.width / wide)
+                }.onEnded { _ in origin = nil })
+                #endif
+                #if os(macOS)
+                .onScroll { push(wheel.value + ($0.height + $0.width) * 0.002) }
+                #endif
+            }
+            Text(wheel.text).font(.gear(15)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.7).frame(width: px(92))
+            if !Device.canPoint { HoldStep(symbol: "plus") { push(wheel.value + 0.02) } }
+        }
+        .frame(height: px(70)).padding(.horizontal, px(8)).background(.black.opacity(0.62), in: .rect(cornerRadius: px(8)))
+        .environment(\.layoutDirection, .leftToRight)
+        .accessibilityElement(children: Device.canPoint ? .ignore : .contain).accessibilityLabel(wheel.label.said).accessibilityValue(wheel.text).accessibilityIdentifier("rails")
+        .accessibilityAdjustableAction { push(wheel.value + ($0 == .increment ? 0.04 : -0.04)) }
     }
 }
 

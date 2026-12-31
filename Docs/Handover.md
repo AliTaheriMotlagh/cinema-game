@@ -21,8 +21,8 @@ one thing at a time: package tests, or one simulator, or one build.
 ## What works
 
 **On set** (`App/Floor`, `StudioCore/Floor`) is a studio to walk about in with a body of one's own, on glass, with keys, a mouse or
-a controller. Twelve jobs can be done there in 20 scenes on eleven sets: walking into the scene and changing it, acting, fetching, slate, boom, key
-light, camera, pulling focus, getting the set ready and calling the roll, matching the last take, last looks, and directing. Each has its steps, somebody who shows it, a verdict by the crew, dailies on
+a controller. Thirteen jobs can be done there in twelve real scenes: walking into the scene and changing it, acting, fetching, slate, boom, key
+light, camera, pulling focus, pushing the dolly, getting the set ready and calling the roll, matching the last take, last looks, and directing. Each has its steps, somebody who shows it, a verdict by the crew, dailies on
 the monitor, and a way into the film builder.
 
 Seven kinds of lesson, 113 lessons for 31 jobs, the director's road with five shooting days, a working day for each of the
@@ -159,7 +159,7 @@ renderer does when one of them is not is in `Pace.swift` and `Fineness`.
 The road map has the details and a design for each of these. In short:
 
 1. **On the real phone:** the screens beside the walkable set, microphone, haptics, half an hour without a cable.
-2. **More jobs on the walkable set:** dolly grip, sound mixer, wardrobe. Twelve are there.
+2. **More jobs on the walkable set:** sound mixer, wardrobe. Thirteen are there.
 3. **More real films, and the places they need:** more of the eight, one that was made in colour, famous silent ones, and a street that joins all sets.
 4. **Decisions change real films:** the bridge that can fall only once, the cloak that somebody paints red by hand, the notice that nobody put on the film.
 5. **Walk into the scene, what comes next:** carrying a lamp by hand, another way to play it, two takes side by side, match the shot.
