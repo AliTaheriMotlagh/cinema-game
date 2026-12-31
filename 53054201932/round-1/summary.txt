@@ -17,3 +17,10 @@ macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'fl
 ✘ Test run with 353 tests in 63 suites failed after 368.405 seconds with 1 issue.
 PASS mac (361 s)
 Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:48:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+tour-finder-fa-lying-on-mac on mac
+20 pictures
+voices murder1: 10 lines, 1.7 0.7 1.3 1.8 0.8 0.8 3.7 1.9 0.8 1.5 seconds, 10 with lips
+frames: 35 a second on average, 3 at worst
+graphics memory: 296 MB at most
+Tools/tour.sh: line 103: 40752 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
+PASS tour-finder-fa-lying-on-mac (73 s)
