@@ -6,7 +6,7 @@ import XCTest
 /// an iPad, and `Tools/ci/round.sh` lets a phone stand to try it on the narrowest glass.
 @MainActor
 final class InsideUITests: XCTestCase {
-    private struct Thing { var id: String, label: String, value: String, place: CGRect }
+    private struct Thing { var id: String, label: String, value: String, place: CGRect, isPicture: Bool }
 
     private var app: XCUIApplication!
     private var tour = ""
@@ -19,7 +19,14 @@ final class InsideUITests: XCTestCase {
         faults = []
     }
 
-    override func tearDown() async throws { XCTAssert(faults.isEmpty, faults.joined(separator: "\n")) }
+    /// A line for each fault, so that the short report of a round shows all of them.
+    private func note(_ fault: String) {
+        faults.append(fault)
+        print("error: \(fault)")
+    }
+
+    /// The verdict belongs to the test itself. Said while the test is being put away, it kept the runner waiting until its time was up.
+    private func tell() { XCTAssert(faults.isEmpty, "\(tour): \(faults.count) things lie on something else or hang over the edge") }
 
     func testInsideLyingInPersian() throws { try walk(lies: true, "fa") }
     func testInsideStandingInEnglish() throws { try walk(lies: false, "en") }
@@ -84,7 +91,7 @@ final class InsideUITests: XCTestCase {
 
         // Everything is changed now, and the key that glows leads back to what is wanted, one after the other.
         try fulfil()
-        guard isWhole else { return }
+        guard isWhole else { return tell() }
 
         // Somebody to talk to in the middle of it, and the desk is there again afterwards.
         XCTAssertNotNil(seen(within: 40) { $0["floorTitle"] }, "\(tour): nobody wants anything any more")
@@ -141,6 +148,7 @@ final class InsideUITests: XCTestCase {
         element("enough").tap()
         XCTAssertTrue(element("crewPass").waitForExistence(timeout: 30), "\(tour): the day never ends")
         try page("15 the card at the door", isWhole: false)
+        tell()
     }
 
     /// Goes from one glowing key to the next and tries its ways, until there is something to show, and the director has felt it.
@@ -184,7 +192,7 @@ final class InsideUITests: XCTestCase {
     private func things() throws -> [Thing] {
         var out: [Thing] = []
         func look(_ one: any XCUIElementSnapshot) {
-            if !one.identifier.isEmpty, one.frame.width > 1 { out.append(Thing(id: one.identifier, label: one.label, value: one.value as? String ?? "", place: one.frame)) }
+            if !one.identifier.isEmpty, one.frame.width > 1 { out.append(Thing(id: one.identifier, label: one.label, value: one.value as? String ?? "", place: one.frame, isPicture: one.elementType == .image)) }
             one.children.forEach(look)
         }
         try look(app.snapshot())
@@ -223,16 +231,19 @@ final class InsideUITests: XCTestCase {
         // What has just been touched is still on its way.
         Thread.sleep(forTimeInterval: 0.8)
         let all = try things()
-        if keep(title) { faults.append("\(tour), \(title): the glass is black") }
+        if keep(title) { note("\(tour), \(title): the glass is black") }
         guard isWhole else { return }
         let glass = app.frame.insetBy(dx: -1, dy: -1)
         // These hold others, lie in the picture on purpose, or run on inside a list.
-        let around = ["ways", "way", "set", "finder", "inPicture", "wayReason", "wayNote", "walkIn"], alone = all.filter { one in !around.contains(one.id) && !["person.", "way.", "about.", "everywhere"].contains { one.id.hasPrefix($0) } }
-        for one in alone where !glass.contains(one.place) { faults.append("\(tour), \(title): \(one.id) hangs over the edge, \(one.place) on \(app.frame)") }
+        let around = ["ways", "way", "set", "finder", "inPicture", "wayReason", "wayNote", "walkIn"]
+        // The little picture on a key is a part of the key, and the key itself is looked at.
+        let keys = all.filter { !$0.isPicture && !["ways", "way", "set", "finder", "inPicture"].contains($0.id) }.map { $0.place.insetBy(dx: -1.5, dy: -1.5) }
+        let alone = all.filter { one in !around.contains(one.id) && !["person.", "way.", "about.", "everywhere"].contains { one.id.hasPrefix($0) } && !(one.isPicture && keys.contains { $0.contains(one.place) }) }
+        for one in alone where !glass.contains(one.place) { note("\(tour), \(title): \(one.id) hangs over the edge, \(one.place) on \(app.frame)") }
         for (i, one) in alone.enumerated() {
-            for other in alone[(i + 1)...] where one.id != other.id {
+            for other in alone[(i + 1)...] where one.id != other.id && !(one.isPicture && other.isPicture) {
                 let shared = one.place.insetBy(dx: 1, dy: 1).intersection(other.place.insetBy(dx: 1, dy: 1))
-                if !shared.isNull, shared.width > 2, shared.height > 2 { faults.append("\(tour), \(title): \(one.id) \(one.place) lies on \(other.id) \(other.place)") }
+                if !shared.isNull, shared.width > 2, shared.height > 2 { note("\(tour), \(title): \(one.id) \(one.place) lies on \(other.id) \(other.place)") }
             }
         }
     }
