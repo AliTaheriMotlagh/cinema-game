@@ -37,7 +37,7 @@ if [ "$device" = mac ]; then
     runs() { kill -0 $game 2> /dev/null; }
     stop() { kill $game 2> /dev/null; }
 else
-    # The game keeps a phone on its side. Its upright desk belongs to a narrow window on an iPad, which nobody can pull to size here, so a copy may stand.
+    # The game keeps a phone on its side. Its upright desk belongs to an iPad, and a copy may stand to show it on the narrowest glass.
     case " ${more[*]-} " in *" -standing YES "*)
         copy=$(mktemp -d)/RollCredits.app
         trap 'rm -rf "$(dirname "$copy")"' EXIT
