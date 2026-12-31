@@ -1,0 +1,85 @@
+[0/1] Planning build
+Building for production...
+[0/2] Write swift-version-7974D3F7F03D5E95.txt
+Build of product 'stageshot' complete! (0.70s)
+   0.0  prompt: door
+   0.9  prompt: talk.helen
+   1.9  prompt: talk.nora
+   2.8  nora (warm): You must be Sam. I am Nora. I keep the time here.
+   6.9  nora (warm): Have a look round, and talk to whoever you like. Everybody here needs a pair of hands.
+  13.0  [walk(SIMD2<Float>(3.0987883, 5.080494))] talk.nora []
+  13.3  prompt: sit.village.2
+  14.3  prompt: talk.anna
+  14.3  [use] talk.anna []
+  14.9  [choose(0)]  ["task.set.match", "tip", "bye"]
+  15.0  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(-0.6258736, 2.5332873, -0.5679444)))
+  15.0  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(0.04737848, 2.5436323, -2.4658484)))
+  15.0  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(-0.6990118, 2.5332873, -1.0057793)))
+  15.0  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(-0.38730147, 2.5527737, 1.2828112)))
+  15.0  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(2.171877, 2.0552948, -0.3196314)))
+  15.0  title: Match the last take
+  15.0  anna (suspicious): Everybody is back from the break, and somebody has touched things.
+  16.0  anna (warm): Page four. You are on page four.
+  18.6  · noise(StudioCore.FloorWorld.Noise.shutter, at: nil)
+  18.8  anna (determined): Here is a photograph of the last take. 4 things are different now. Put them back to where they were.
+  25.2  title: As it was: 0 of 4
+  25.5  [walk(SIMD2<Float>(-0.20000172, -0.5500021))]  []
+  31.0  prompt: match.take.3
+  31.3  prompt: match.take.2
+  31.4  prompt: match.take.0
+  32.3  [use] match.take.0 []
+  32.3  · noise(StudioCore.FloorWorld.Noise.rustle, at: Optional(SIMD3<Float>(-0.20000172, 0.78705263, -0.5500021)))
+  32.3  title: As it was: 1 of 4
+  32.3  anna (warm): Good. In the last take it was that time, and in the next one it is no later.
+  32.3  prompt: match.take.2
+  32.8  [walk(SIMD2<Float>(-1.318249, -1.0742456))] match.take.2 []
+  33.6  prompt: match.take.5
+  35.4  prompt: match.take.5
+  35.8  [use] match.take.5 []
+  35.8  title: Put it down as it was
+  35.8  prompt: photo
+  36.3  [choose(0)] photo ["done"]
+  36.4  · noise(StudioCore.FloorWorld.Noise.put, at: Optional(SIMD3<Float>(-1.6180959, 0.0, -1.064662)))
+  36.4  title: As it was: 2 of 4
+  36.4  prompt: match.take.4
+  36.8  [walk(SIMD2<Float>(-1.0222433, -1.5499998))] match.take.4 []
+  36.9  prompt: match.take.1
+  37.6  anna (warm): Exactly like that. Nobody will ever know.
+  38.0  [use] match.take.1 []
+  38.0  title: Put it down as it was
+  38.0  prompt: photo
+  38.9  [choose(0)] photo ["done"]
+  38.9  · noise(StudioCore.FloorWorld.Noise.put, at: Optional(SIMD3<Float>(-1.0222433, 0.0, -1.5499998)))
+  38.9  title: As it was: 3 of 4
+  38.9  prompt: match.take.4
+  39.4  [walk(SIMD2<Float>(-1.801666, -1.9999998))] match.take.4 []
+  39.7  prompt: match.take.6
+  40.7  [use] match.take.6 []
+  40.7  · noise(StudioCore.FloorWorld.Noise.lift, at: Optional(SIMD3<Float>(-1.801666, 0.0, -1.9999998)))
+  40.7  title: As it was: 4 of 4
+  41.0  anna (warm): Exactly like that. Nobody will ever know.
+  44.4  anna (warm): Thank you. The whole world laughs about a paper cup that somebody forgot in a castle.
+  50.3  anna (warm): That was everything. Now look at both takes.
+  53.8  title: The last take
+  55.4  title: The next take
+  56.5  title: The last take
+  57.6  title: The next take
+  58.7  title: The last take
+  59.8  title: The next take
+  60.9  sheet 100 by anna: You see what has changed. Most people only see that something is strange.
+          Found|in the picture 1.00 4 of 4
+          To the hand's breadth 1.00 4 exactly
+          What was right 1.00 Nothing touched
+          In time|for work 1.00 144 seconds left
+  60.9  title: What Anna thinks
+  61.0  anna (warm): You see what has changed. Most people only see that something is strange.
+  61.3  [choose(0)]  ["keep", "again.next"]
+  66.3  anna (warm): You have the eye. Next time you get the notebook as well.
+  70.2  VERDICT 100 by anna: You see what has changed. Most people only see that something is strange.
+          Found|in the picture 1.00 4 of 4
+          To the hand's breadth 1.00 4 exactly
+          What was right 1.00 Nothing touched
+          In time|for work 1.00 144 seconds left
+  70.2  title: 
+strays: 
+reel1: 0.144 ms for a moment of the day
