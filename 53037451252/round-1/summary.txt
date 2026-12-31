@@ -1,3 +1,4 @@
 5a562dc A twelfth job on the set: pulling focus [skip ci]
 swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
 PASS lint (19 s)
+FAIL tour-focus-fa-lying-on-mac (0 s)
