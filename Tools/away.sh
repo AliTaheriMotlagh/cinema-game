@@ -28,8 +28,8 @@ try() { # name, seconds to get there, arguments
     grep -E "^(away|back|problem)" "$log" | sed "s/^/$name: /"
     if [ -z "$before" ] || [ "$before" != "$after" ] || [ "$(grep -c "^back" "$log")" -lt 2 ]; then echo "$name: the game did not stay ($before, then ${after:-nothing})"; good=no; fi
 }
-try editing 90 -openFilm inventory -openJob editing
-try set 60 -openFloor reel1 -walkOn
+try editing 90 -openFilm murder -openJob editing
+try set 60 -openFloor murder1 -walkOn
 try lesson 25 -openLesson op.closeup -walkOn
 try mix 40 -openLesson sd.mix -walkOn
 try voice 25 -openVoice ear

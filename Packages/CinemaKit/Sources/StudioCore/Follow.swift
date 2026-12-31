@@ -52,8 +52,13 @@ public struct FollowSession: Sendable {
         return held
     }
 
+    /// The seconds of the performance that are the take.
+    public var span: ClosedRange<Double> {
+        let first = lesson.start(in: performance)
+        return first ... max(first, min(first + (lesson.lasts ?? .infinity), performance.duration))
+    }
     /// How long the zoom takes, in seconds.
-    private var zoomLength: Double { min(performance.duration - 1, 14) }
+    private var zoomLength: Double { min(span.upperBound - span.lowerBound - 1, 14) }
 
     /// Applies the hand and returns how right this moment is, 0 to 1.
     @discardableResult
@@ -80,7 +85,7 @@ public struct FollowSession: Sendable {
                 right = isInShot ? 0 : Composition.falloff(Double(simd_distance(microphone, mouth)), inside: 0 ... 0.72, softness: 0.8)
             }
         case .dolly:
-            let t = Ease.smooth(min(1, max(0, (time - 1) / zoomLength)))
+            let t = Ease.smooth(min(1, max(0, (time - span.lowerBound - 1) / zoomLength)))
             camera.focalLength = 85 + (32 - 85) * t
             if let p = people[id] {
                 let far = start.position, away = simd_normalize(far - p.eyes), distance = simd_distance(far, p.eyes)
@@ -98,13 +103,13 @@ public struct FollowSession: Sendable {
     public static let sampleRate = 30.0
 
     private mutating func keep(_ right: Double, until time: Double) {
-        let due = Int(time * Self.sampleRate) + 1
+        let due = Int((time - span.lowerBound) * Self.sampleRate) + 1
         if due > samples.count { samples += repeatElement(right, count: due - samples.count) }
     }
 
     /// Ends the take. What was never played was not held.
-    public mutating func close(at duration: Double) {
-        let missing = Int(duration * Self.sampleRate) - samples.count
+    public mutating func close() {
+        let missing = Int((span.upperBound - span.lowerBound) * Self.sampleRate) - samples.count
         if !samples.isEmpty, Double(missing) > Self.sampleRate / 2 { samples += repeatElement(0, count: missing) }
     }
 

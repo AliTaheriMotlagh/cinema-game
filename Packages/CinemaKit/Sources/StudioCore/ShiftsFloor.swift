@@ -1,11 +1,11 @@
 /// Days in front of the camera, and right beside it.
 extension Shift {
     static let floor: [Shift] = [
-        Shift(role: "director", title: "Forty people are waiting", scene: "reel2", beats: [
-            call("Walter, before the last scene", "“I cannot do it like this. He would never hand it to her.” Behind him stand forty people, two lamps and a rain machine that costs four hundred an hour.", "An actor who refuses is often the first one to have understood the scene. Find out what he knows.", [
-                .init("“What would he do?”", "“He would put it down, and look away.” You try it. It is the scene.", -3, 0, 9, 13),
+        Shift(role: "director", title: "Forty people are waiting", scene: "suitor1", beats: [
+            call("Yusef, who plays Haji Agha", "“I cannot do it like this. He would never go down on his knees.” Behind him stand forty people, two lamps and a house that costs four hundred an hour.", "An actor who refuses is often the first one to have understood the scene. Find out what he knows.", [
+                .init("“What would he do?”", "“He would hold on to the boy’s sleeve, and look away.” You try it. It is the scene.", -3, 0, 9, 13),
                 .init("“Try it the way it is written, and then your way.”", "Fair. The first one is dead, and costs you twenty minutes. The second one is the film.", -7, -3, 4, 8),
-                .init("“Please. We have no time.”", "He hands it to her. You can see that he would never do it.", 4, 1, -9, -10, later: "People asked at the premiere why he gives it to her. You did not know what to say."),
+                .init("“Please. We have no time.”", "He kneels. You can see that he would never do it.", 4, 1, -9, -10, later: "People asked at the premiere why he kneels. You did not know what to say."),
             ]),
             call("Two takes, side by side", "Take three: perfect picture, and she is good. Take six: her eyes go soft for a second, and you had to look away because it hurt. You can only print one.", "The audience forgives everything except boredom. Nobody has ever left a cinema whistling the focus.", [
                 .init("Take six", "The focus puller goes pale. You tell him that it is the best thing in the film, and that he was there.", 2, 0, 6, 12),
@@ -13,13 +13,13 @@ extension Shift {
                 .init("One more, with both", "It has neither.", -7, -3, -5, -4),
             ]),
             work("di.block", "They have moved between the takes. Put the distance back that tells the truth.", seconds: 75, after: [.drifted]),
-            call("The producer, in the rain, with an umbrella", "“The last shot. The empty alley. Nobody understands it. End on her face, then we all go home an hour earlier.”", "Fight for three things in a film, and give everything else away with a smile. You have to know which three.", [
-                .init("“This is one of my three. Take the crane instead.”", "She laughs. She did not know that there was a list. You get the alley, and she gets the crane money.", 0, 8, 5, 11),
-                .init("Do both, to be safe", "You shoot her face, and then the alley, tired and too quickly.", -8, -3, -6, 1),
-                .init("End on her face", "An hour earlier. In the car you think of the alley.", 7, 4, 4, -12, later: "You drove past that alley last week. You still look at it."),
+            call("The producer, in the rain, with an umbrella", "“The last shot. The empty street. Nobody understands it. End on her face, then we all go home an hour earlier.”", "Fight for three things in a film, and give everything else away with a smile. You have to know which three.", [
+                .init("“This is one of my three. Take the crane instead.”", "She laughs. She did not know that there was a list. You get the street, and she gets the crane money.", 0, 8, 5, 11),
+                .init("Do both, to be safe", "You shoot her face, and then the street, tired and too quickly.", -8, -3, -6, 1),
+                .init("End on her face", "An hour earlier. In the car you think of the street.", 7, 4, 4, -12, later: "You drove down that street last week. You still look at it."),
             ]),
         ]),
-        Shift(role: "script", title: "The glass was in the other hand", scene: "reel1", beats: [
+        Shift(role: "script", title: "The glass was in the other hand", scene: "author1", beats: [
             call("Your notes, page 31", "In the wide shot he drank with his left hand. You have just watched four close-ups, printed, with the glass in his right. They are already changing the lens.", "You are only useful while it can still be repaired. Say it at once, with a solution in the same sentence.", [
                 .init("“Left hand in the wide. He could change it over on ‘No’.”", "He does. Now it looks as if he had hidden something. “Leave that in,” says the director.", -3, 0, 6, 11),
                 .init("Write it down for the editor", "The editor has your note, and no picture that helps.", 3, -2, -2, -7),
@@ -37,13 +37,13 @@ extension Shift {
                 .init("Say nothing. He is so pleased.", "He is, until the first day in the cutting room.", 2, -3, 0, -10, later: "They paid a painter to take the scarf out, frame by frame. A hundred and twelve frames."),
             ]),
         ]),
-        Shift(role: "actor", title: "Take nine", scene: "inventory1", beats: [
+        Shift(role: "actor", title: "Take nine", scene: "park1", beats: [
             call("Inside your head, take nine", "It was there in take two. Now there is nothing left. The camera is thirty centimetres from your face, and it is waiting for a tear.", "Do not chase the feeling. Do the thing the person is doing, and leave the door open.", [
                 .init("Forget the tear. Try to fold the paper without your hands shaking.", "You cannot fold it. Somewhere in there your eyes fill, and you hardly notice.", 0, 0, 6, 13),
                 .init("Think of your dog", "It works for the dog. In the picture somebody is thinking about something else.", 0, 0, 0, -5),
                 .init("Ask for the menthol stick", "Your eyes are red and wet, and quite empty.", 1, 0, -2, -8, later: "“She cries so beautifully,” somebody wrote. You read it twice, and put the paper away."),
             ]),
-            work("ac.listen", "Your partner is good today. Come in on her breath.", seconds: 60),
+            work("ac.listen", "Your partner is good today. Come in on the breath.", seconds: 60),
             call("The other chair", "It is your close-up. Your partner has already gone to her trailer. Somebody from production is going to read her lines, with a sandwich in one hand.", "What you give when the camera is not on you is what people tell each other about you.", [
                 .init("Knock on her door: “Would you come back for five minutes?”", "“Of course. I thought that you would rather be alone.” She is better behind the camera than in front of it.", -4, 0, 8, 11),
                 .init("Play it to the sandwich", "It can be done. It only takes everything you have, and a little is missing.", 2, 0, -2, -5),
@@ -55,7 +55,7 @@ extension Shift {
                 .init("Call your agent", "The agent is very loud. For the rest of the day everybody asks you before they hand you a cup.", -8, 0, -8, 0),
             ]),
         ]),
-        Shift(role: "stunts", title: "“I am fine”", scene: "reel2", beats: [
+        Shift(role: "stunts", title: "“I am fine”", scene: "thousand1", beats: [
             call("Your best performer, getting up", "“I am fine.” The jump was good. She is putting a little less weight on the left foot, and she smiles too much.", "Nobody in this job says that it hurts. That is why somebody has to look.", [
                 .init("“Sit down. Shoe off. Medic.”", "She swears, and then she is quiet. A small crack. If she had jumped again it would have been a big one.", -5, -3, 14, 3, later: "She was jumping again after five weeks. She calls you before every film."),
                 .init("“Once more, then?”", "Once more. She does not get up quite so quickly.", 2, -5, -17, 4),
@@ -73,7 +73,7 @@ extension Shift {
                 .init("Ask him how he feels about it", "He says fine. He would say fine if the roof were burning.", -1, 0, -8, 0),
             ]),
         ]),
-        Shift(role: "sfx", title: "Real fire", scene: "salt2", beats: [
+        Shift(role: "sfx", title: "Real fire", scene: "cemetery1", beats: [
             call("Otis, warming his hands", "“Closer. I want to feel it. It will be in my face, you will see.” The line on the ground is one metre fifty from the flame. You drew that line this morning, when there was no wind.", "The line is not where it is dangerous. It is where it is still boring. Keep it that way.", [
                 .init("Move the camera instead, so that he and the fire overlap", "In the picture he is standing in it. On the ground he is where you want him.", -3, 0, 8, 12),
                 .init("Move the line by half a metre. He is a professional.", "His face really does change. His sleeve too, a little.", 2, -3, -13, 6, later: "The costume department has framed the sleeve. It is hanging in your workshop."),

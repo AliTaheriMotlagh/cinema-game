@@ -1,7 +1,7 @@
 import Foundation
 import StageModel
 
-/// Whole days on the floor. Each takes a scene, two actors who have not found it yet, and a clock.
+/// Whole days on the floor. Each takes a scene of a real film, two actors who have not found it yet, and a clock.
 extension Curriculum {
     static let days: [Lesson] = [dayTurn, daySubtext, dayTone, dayWithheld, daySun]
 
@@ -9,6 +9,7 @@ extension Curriculum {
         Lesson(id: id, role: "director", title: title, principle: principle, steps: steps, activity: .floor(floor))
     }
 
+    /// Haji Agha’s house. The scene turns on one sentence of the suitor.
     private static let dayTurn = day(
         "di.day.turn", "First day: the turn",
         "A scene is a change. Somebody walks in with the upper hand and walks out without it. Find the line where it changes over, and then everything before it and after it knows what it is for.",
@@ -18,149 +19,156 @@ extension Curriculum {
             "Watch each take. Something may go wrong in the corner of the frame.",
         ],
         FloorLesson(
-            scene: "inventory1", prompt: "A brother and sister divide their mother’s things", minutes: 155,
-            arrival: Reading(verbs: [0: .sad, 1: .sad, 2: .sad, 4: .sad, 6: .sad, 7: .sad]),
-            opening: "They have both decided that it is a sad scene. It is, but not yet.",
+            scene: "suitor1", prompt: "A father says no, and a suitor knows what he is afraid of", minutes: 155,
+            arrival: Reading(verbs: [0: .angry, 1: .angry, 2: .angry, 5: .angry, 6: .angry, 8: .angry, 10: .angry]),
+            opening: "They both think that it is a quarrel. So they shout, and nobody can win.",
             aims: [
-                Aim("Nell leads until the tape. From the tape on, Danny does", .turn(from: "a", to: "b", at: 4), why: "She has the list, so she pushes. Then he asks for the one thing that is not on it."),
-                Aim("The question about the tape hangs in the air", .hold(after: 4, atLeast: 2.2), why: "She knows the answer. Let us watch her know it."),
-                Aim("Danny does not punish her at the end", .play([7], [.tender, .warm]), why: "He could. That he does not is the only gift in the scene."),
+                Aim("Haji Agha leads until Parviz gets up. From then on, Parviz does", .turn(from: "a", to: "b", at: 8), why: "It is his house and his daughter. Then Parviz names the one thing that he fears: what people will say."),
+                Aim("The threat hangs in the air before Haji Agha begs", .hold(after: 8, atLeast: 1.5), why: "He has to work out how many people “everybody” is. Let us watch him count."),
+                Aim("Parviz stays polite when he threatens", .play([8], [.amused, .warm, .neutral]), why: "He says that the other one is right. That is far more dangerous than shouting."),
                 Aim("Nobody plays the same thing twice running", .neverTwice, why: "The same verb twice is one line said slowly."),
             ],
             needs: [.master, .closeA, .closeB],
             troubles: [
-                Trouble("clock", at: 34, who: "Sam, plays Danny", "“Why do I not want the clock? It is a nice clock.”", [
-                    .init("“You did not come for a thing. Make her see you.”", "He knows what to do to her now, and stops worrying about the clock.", isWise: true, minutes: 3, trust: ["b": 0.2]),
-                    .init("“Say it sadder. Like this: I do not WANT a clock.”", "He says it exactly as you did. It is now your performance, in his mouth.", isWise: false, minutes: 2, trust: ["b": -0.2]),
-                    .init("“It is in the script. Let us move on.”", "He moves on. The question does not.", isWise: false, trust: ["b": -0.15]),
+                Trouble("right", at: 34, who: "Navid, plays Parviz", "“Why do I say that he is right? I do not agree with him at all.”", [
+                    .init("“Because then he has nobody left to fight. Look at him when you say it.”", "He tries it, and sees how the other one grows smaller. He never asks again.", isWise: true, minutes: 3, trust: ["b": 0.2]),
+                    .init("“Then say it louder. He must hear that you are angry.”", "Now he is one more man who shouts in this house.", isWise: false, minutes: 2, trust: ["b": -0.2]),
+                    .init("“It is on the card. Let us move on.”", "He moves on. The question does not.", isWise: false, trust: ["b": -0.15]),
                 ]),
                 Trouble("flat", at: 96, who: "The producer", "“The landlord wants us out half an hour early. What can you lose?”", [
                     .init("“An angle I like and do not need.”", "You keep the wide and both faces. Nobody will ever miss the rest.", isWise: true, lost: 20),
                     .init("“Nothing. We will go faster.”", "Everybody goes faster, and nobody listens. It costs more than it saves.", isWise: false, minutes: 8, trust: ["a": -0.1, "b": -0.1], lost: 20),
-                    .init("“The wide shot. The faces will do.”", "Now nobody will know that there is half a room of boxes between them.", isWise: false, lost: 10),
+                    .init("“The wide shot. The faces will do.”", "Now nobody will see that they sit on the same sofa, as far apart as it allows.", isWise: false, lost: 10),
                 ]),
             ],
             solution: .init(
-                reading: Reading([0: .init(verb: .determined), 1: .init(verb: .sad), 2: .init(verb: .angry), 4: .init(verb: .determined, hold: Reading.silence), 6: .init(verb: .sad), 7: .init(verb: .tender)]),
-                order: [.master, .closeA, .closeB], answers: ["clock": 0, "flat": 0]
+                reading: Reading([0: .init(verb: .angry), 1: .init(verb: .nervous), 2: .init(verb: .determined), 5: .init(verb: .warm), 6: .init(verb: .suspicious), 8: .init(verb: .amused, hold: Reading.silence), 10: .init(verb: .afraid)]),
+                order: [.master, .closeA, .closeB], answers: ["right": 0, "flat": 0]
             )
         )
     )
 
+    /// The tree in “Girl Shy”. He lies for her sake, and only we may know it.
     private static let daySubtext = day(
         "di.day.subtext", "Nobody admits it",
         "What people say is the lid. Direct what is under it. When a line explains what the face has already told us, one of them has to go, and it is never the face.",
         steps: [
-            "Harlan has something to hide, so he must not look like it.",
-            "Take one line out. A look stays in its place.",
-            "Walter is best the first time. Ask yourself whose close-up comes first.",
+            "Harold lies to her for her own good, so he must not look like it.",
+            "Take one card out. A look stays in its place.",
+            "Ruth is best the first time. Ask yourself whose close-up comes first.",
         ],
         FloorLesson(
-            scene: "reel1", prompt: "An investigator and a man with a film in his coat", minutes: 155,
-            arrival: Reading(verbs: [0: .angry, 1: .nervous, 3: .angry, 4: .nervous, 6: .angry, 7: .sad]),
-            opening: "They have both read the last page. She shouts, he sweats, and it is over before it begins.",
+            scene: "park1", prompt: "A man who tells a girl that it was only a game", minutes: 155,
+            arrival: Reading(verbs: [2: .sad, 4: .sad, 6: .sad, 8: .sad, 9: .sad, 11: .sad]),
+            opening: "They have both read the last page. He weeps, she weeps, and it is over before it begins.",
             aims: [
-                Aim("Harlan gives nothing away before the coat", .play([1, 4], [.neutral, .warm, .amused, .tender]), why: "If we can see the secret, she can too."),
-                Aim("Vera pushes a little harder with every line", .climb("b", by: 0.45), why: "Start at the top and there is nowhere to go."),
-                Aim("One line is gone, and a look says it", .silent(1), why: "Find the line that his face does not need."),
-                Aim("Her last question gets a silence before its answer", .hold(after: 6, atLeast: 1.5), why: "He has kept this for years. It cannot come out at once."),
+                Aim("Harold gives nothing away to her", .play([8, 11], [.neutral, .amused, .determined]), why: "If she can see that it hurts him, she will not go. And she has to go."),
+                Aim("He pushes a little harder with every lie", .climb("b", by: 0.45), why: "The first one is hard to say. The last one has to sound as if he had said it a hundred times."),
+                Aim("One card is gone, and a face says it", .silent(1), why: "Find the card that her face does not need."),
+                Aim("She gets time to understand which day he means", .hold(after: 6, atLeast: 3), why: "At first she thinks that he is only shy. Let us watch how she finds out."),
             ],
-            needs: [.master, .overB, .closeA],
+            needs: [.master, .closeA, .closeB],
             troubles: [
-                Trouble("hide", at: 30, who: "Walter, plays Harlan", "“What am I hiding? I should like to show a little of it.”", [
-                    .init("“You are enjoying her. It has been a long time since anybody came.”", "He looks at her, pleased. It is much more frightening.", isWise: true, minutes: 3, trust: ["a": 0.2]),
-                    .init("“Show us a little of it, then.”", "Now everyone sees it, and she only has to wait.", isWise: false, trust: ["a": 0.05]),
-                    .init("“You are guilty. Look at your coat now and then.”", "He looks at the coat. So does the whole cinema.", isWise: false, minutes: 2, trust: ["a": -0.15]),
+                Trouble("hide", at: 30, who: "Theo, plays Harold", "“I love her. May I not show a little of it?”", [
+                    .init("“To the tree, when she looks down. Never to her.”", "He turns away for one second. Now we know something that she does not.", isWise: true, minutes: 3, trust: ["b": 0.2]),
+                    .init("“Show us a little of it, then.”", "Now she sees it too, and nobody understands why she leaves.", isWise: false, trust: ["b": 0.05]),
+                    .init("“You are a liar. Grin.”", "He grins. We do not like him any more, and she is well rid of him.", isWise: false, minutes: 2, trust: ["b": -0.15]),
                 ]),
-                Trouble("writer", at: 84, who: "The writer, on the telephone", "“I hear you are cutting my lines.”", [
-                    .init("“Only one. He plays it so well that we do not need it.”", "Silence. Then: “Which one?” Then: “Good.”", isWise: true, minutes: 3),
-                    .init("“I am the director.”", "That is true. It is also the last favour that the writer does you.", isWise: false, minutes: 1),
-                    .init("“Then we shoot every word, twice.”", "The crew hears you. It is a long afternoon.", isWise: false, minutes: 14),
+                Trouble("card", at: 84, who: "The producer, on the telephone", "“I hear you are cutting a card out of a classic.”", [
+                    .init("“Only one. She plays it so well that we do not need it.”", "Silence. Then: “Which one?” Then: “Good.”", isWise: true, minutes: 3),
+                    .init("“I am the director.”", "That is true. It is also the last favour that the producer does you.", isWise: false, minutes: 1),
+                    .init("“Then we shoot every card, twice.”", "The crew hears you. It is a long afternoon.", isWise: false, minutes: 14),
                 ]),
             ],
             solution: .init(
-                reading: Reading([0: .init(verb: .neutral), 1: .init(verb: .warm), 3: .init(verb: .suspicious), 4: .init(isCut: true), 6: .init(verb: .determined, hold: Reading.silence), 7: .init(verb: .sad)]),
-                order: [.closeA, .master, .overB], answers: ["hide": 0, "writer": 0]
+                reading: Reading([2: .init(verb: .warm), 4: .init(verb: .tender), 6: .init(verb: .nervous, hold: Reading.silence), 8: .init(verb: .neutral), 9: .init(isCut: true), 11: .init(verb: .amused)]),
+                order: [.closeA, .master, .closeB], answers: ["hide": 0, "card": 0]
             )
         )
     )
 
+    /// The recruiting office in “The General”. Buster Keaton plays it without a smile.
     private static let dayTone = day(
         "di.day.tone", "Nobody told them it is funny",
         "Tone is a promise that every department keeps. A comedy breaks its promise the moment somebody in it knows that it is one. They mean every word. We laugh.",
         steps: [
             "Take the smiles away. Both of them are serious people.",
             "Pull the lines apart: when one pushes, the other gives.",
-            "Cut every pause but one, and put that one before the last line.",
+            "Cut every pause but one, and keep the one before “We can’t use you.”",
         ],
         FloorLesson(
-            scene: "notes1", prompt: "An actor has notes about the corpse he plays", minutes: 150,
-            arrival: Reading(verbs: [0: .amused, 1: .amused, 3: .amused, 4: .amused, 5: .amused, 7: .amused]),
+            scene: "enlist1", prompt: "A man who wants to be a soldier, and an officer who may not say why not", minutes: 170,
+            arrival: Reading(verbs: [1: .amused, 2: .amused, 6: .amused, 11: .amused, 12: .amused, 13: .amused]),
             opening: "They both know it is funny. That is what is wrong with it.",
             aims: [
-                Aim("Baum is not in a comedy. He is in a hurry", .play([0, 3, 5], [.determined, .angry, .suspicious, .neutral, .nervous]), why: "He has a schedule. The moment he smiles, there is no schedule and no joke."),
-                Aim("Pip means it, until the very last line", .play([1, 4], [.warm, .determined, .tender, .nervous, .neutral]), why: "He really does want to know what the dead man wants."),
+                Aim("The officer is not in a comedy. He has a war to win", .play([1, 6, 12], [.determined, .angry, .suspicious, .neutral]), why: "There is a queue before his door. The moment he smiles, there is no queue and no joke."),
+                Aim("Johnnie means it, even as William Brown", .play([2, 11, 13], [.warm, .determined, .nervous, .neutral, .tender]), why: "He is not playing a trick. He wants to be taken, whatever his name is."),
                 Aim("The lines pull in opposite directions", .clash(0.6, pairs: 4), why: "Two people who push the same way are a choir."),
-                Aim("One pause in the whole scene, and it comes before the last line", .onePause(before: 7), why: "A pause is a drum. Hit it once."),
+                Aim("One pause in the whole scene, and it comes before the no", .onePause(before: 6), why: "In it we learn the reason, and he does not. A pause is a drum. Hit it once."),
             ],
-            needs: [.master, .closeA, .overB],
+            needs: [.master, .closeB, .overA],
             troubles: [
-                Trouble("face", at: 36, who: "Otis, plays Baum", "“Shall I do the face? People love the face.”", [
-                    .init("“No face. You have forty minutes and a corpse who talks.”", "He looks at his watch. It is the funniest thing he has done all day.", isWise: true, minutes: 2, trust: ["b": 0.2]),
+                Trouble("face", at: 36, who: "Navid, plays Johnnie", "“Shall I do a face? People love a face.”", [
+                    .init("“No face. Buster Keaton has one for everything, and it hardly moves.”", "He does nothing at all. It is the funniest thing he has done all day.", isWise: true, minutes: 2, trust: ["b": 0.2]),
                     .init("“Do the face. We can cut it later.”", "It is in every take now. You will not cut it later.", isWise: false),
                     .init("“What face?”", "He shows you. The crew laughs for eleven minutes.", isWise: false, minutes: 11, trust: ["b": 0.05]),
                 ]),
-                Trouble("laugh", at: 92, who: "The sound mixer", "“The crew laughed over the last line. I have no clean sound of it.”", [
-                    .init("“Then we go again, and they laugh into their sleeves.”", "Seven minutes, and you own the line.", isWise: true, minutes: 7),
-                    .init("“Leave it. It shows that it is funny.”", "It shows that somebody was standing behind the camera.", isWise: false),
+                Trouble("laugh", at: 92, who: "The first assistant", "“The crew laughs in every take, and now he waits for it.”", [
+                    .init("“Then we go again, and they laugh into their sleeves.”", "Seven minutes, and he is alone in that office again.", isWise: true, minutes: 7),
+                    .init("“Let him wait. It shows that it is funny.”", "It shows that he knows it. Nobody laughs any more.", isWise: false),
                     .init("“Send the crew out.”", "Now nobody is holding the lamp.", isWise: false, minutes: 10),
                 ]),
             ],
             solution: .init(
-                reading: Reading([0: .init(verb: .determined), 1: .init(verb: .warm), 2: .init(isCut: true), 3: .init(verb: .suspicious), 4: .init(verb: .tender), 5: .init(verb: .angry), 7: .init(verb: .amused)]),
-                order: [.master, .closeA, .overB], answers: ["face": 0, "laugh": 0]
+                reading: Reading([
+                    1: .init(verb: .determined), 2: .init(verb: .warm), 6: .init(verb: .determined), 7: .init(isCut: true), 9: .init(isCut: true), 11: .init(verb: .nervous), 12: .init(verb: .suspicious), 13: .init(verb: .neutral),
+                    14: .init(isCut: true),
+                ]),
+                order: [.master, .closeB, .overA], answers: ["face": 0, "laugh": 0]
             )
         )
     )
 
+    /// The police station in “D.O.A.”. We know what the captain knows, and not a moment sooner.
     private static let dayWithheld = day(
         "di.day.withheld", "What we do not show",
         "The camera is a pair of eyes that somebody chose. What it refuses to look at grows in the dark. Decide whose eyes these are, and what they do not get.",
         steps: [
-            "These are Ada’s eyes. We come close to her.",
-            "The old man is at home. He has no idea that he is frightening.",
-            "Do not shoot his close-up, whoever asks for it.",
+            "These are the captain’s eyes. We come close to him.",
+            "To him it is a night like any other. He has no idea who stands before him.",
+            "Do not shoot Bigelow’s close-up, whoever asks for it.",
         ],
         FloorLesson(
-            scene: "chair1", prompt: "The new tenant meets the old one", minutes: 150,
-            arrival: Reading(verbs: [0: .afraid, 1: .suspicious, 2: .afraid, 4: .angry, 6: .afraid, 7: .suspicious]),
-            opening: "He is playing a ghost, and she is running from one. We have all seen that film.",
+            scene: "murder1", prompt: "A captain asks who was murdered", minutes: 150,
+            arrival: Reading(verbs: [1: .afraid, 2: .suspicious, 4: .suspicious, 5: .afraid, 6: .suspicious, 8: .afraid]),
+            opening: "One of them plays a dying man, and the other knows it already. Then nobody needs to ask.",
             aims: [
-                Aim("Linden only wants his chair back", .play([1, 4, 7], [.neutral, .warm, .tender, .amused, .sad]), why: "A ghost who tries to frighten us is an actor in a sheet."),
-                Aim("March is given time to arrive", .hold(after: 4, atLeast: 2.4), why: "She hears it, and then she counts the months."),
-                Aim("Ada stops being afraid of him", .play([6], [.sad, .tender, .warm, .neutral]), why: "After March there is nothing left to be afraid of. That is worse."),
-                Aim("Nobody plays the same thing twice running", .neverTwice, why: "Fear on one note is a noise."),
+                Aim("The captain has a night like any other", .play([2, 4, 6], [.neutral, .warm, .determined]), why: "He asks what he asks everybody. If he smells something now, so do we."),
+                Aim("“Who was murdered?” is given time", .hold(after: 6, atLeast: 2.4), why: "Everybody in the cinema thinks of somebody else. Give them the time for it."),
+                Aim("Bigelow does not ask for pity", .play([1, 8], [.neutral, .determined, .warm]), why: "He says it as if it were his address. That is what makes it terrible."),
+                Aim("Nobody plays the same thing twice running", .neverTwice, why: "Tired on one note is only tired."),
             ],
             needs: [.master, .closeA, .overB], avoids: [.closeB],
             troubles: [
-                Trouble("trailer", at: 40, who: "The producer", "“For the trailer I need a big close-up of the ghost.”", [
-                    .init("“You can have him over her shoulder. The shoulder is what sells it.”", "He tries to argue, and finds that he is already looking for the face in the dark.", isWise: true, minutes: 3),
+                Trouble("trailer", at: 40, who: "The producer", "“For the trailer I need a big close-up of the dying man.”", [
+                    .init("“You can have him over the captain’s shoulder. The shoulder is what sells it.”", "He tries to argue, and finds that he is already trying to look past it.", isWise: true, minutes: 3),
                     .init("“All right, one close-up. We will not use it.”", "Twenty minutes, for a picture that will be on every poster.", isWise: false, minutes: 20),
                     .init("“Over my dead body.”", "Everybody laughs except the producer.", isWise: false, minutes: 4),
                 ]),
-                Trouble("fear", at: 96, who: "Mara, plays Ada", "“I have been afraid since breakfast. I have nothing left.”", [
-                    .init("“Good. Stop being afraid. Work out how long ago March was.”", "She counts. You can see her count.", isWise: true, minutes: 3, trust: ["a": 0.2]),
-                    .init("“Think of something that frightens you.”", "She thinks of something, and leaves the room for ten minutes.", isWise: false, minutes: 10, trust: ["a": -0.2]),
-                    .init("“Only one more. Just open your eyes wider.”", "The eyes are wider. Nobody is behind them.", isWise: false, trust: ["a": -0.15]),
+                Trouble("tired", at: 96, who: "Julian, plays Bigelow", "“I have been dying since breakfast. I have nothing left.”", [
+                    .init("“Good. Stop dying. You have come to report something, and time is short.”", "He reports it. It gets cold in the room.", isWise: true, minutes: 3, trust: ["b": 0.2]),
+                    .init("“Think of something that frightens you.”", "He thinks of something, and leaves the room for ten minutes.", isWise: false, minutes: 10, trust: ["b": -0.2]),
+                    .init("“Only one more. Just open your eyes wider.”", "The eyes are wider. Nobody is behind them.", isWise: false, trust: ["b": -0.15]),
                 ]),
             ],
             solution: .init(
-                reading: Reading([0: .init(verb: .afraid), 1: .init(verb: .neutral), 2: .init(verb: .determined), 4: .init(verb: .tender, hold: Reading.silence), 6: .init(verb: .sad), 7: .init(verb: .warm)]),
-                order: [.master, .closeA, .overB], answers: ["trailer": 0, "fear": 0]
+                reading: Reading([1: .init(verb: .neutral), 2: .init(verb: .neutral), 4: .init(verb: .determined), 5: .init(verb: .sad), 6: .init(verb: .neutral, hold: Reading.silence), 8: .init(verb: .neutral)]),
+                order: [.master, .overB, .closeA], answers: ["trailer": 0, "tired": 0]
             )
         )
     )
 
+    /// The cemetery in “Night of the Living Dead”. The sky is only there for an hour.
     private static let daySun = day(
         "di.day.sun", "The sun does not wait",
         "A plan is what you have so that you can change it. The light goes, the wind comes, and somebody has to know what the scene cannot live without.",
@@ -170,32 +178,32 @@ extension Curriculum {
             "You have less time than you want. Choose.",
         ],
         FloorLesson(
-            scene: "salt2", prompt: "Two strangers, one fire, half an hour of sky", minutes: 150,
-            arrival: Reading(verbs: [0: .afraid, 1: .angry, 3: .afraid, 4: .angry]),
-            opening: "He is the villain, and she knows it. Then why does she not leave?",
+            scene: "cemetery1", prompt: "A brother, a sister, and an hour of sky", minutes: 150,
+            arrival: Reading(verbs: [5: .afraid, 7: .afraid, 8: .determined, 9: .afraid, 10: .determined, 12: .determined, 16: .angry]),
+            opening: "He plays the monster, and she is afraid from the first word. Nothing has happened yet.",
             aims: [
-                Aim("Cole leads until the silence. After it, June does", .turn(from: "b", to: "a", at: 3), why: "She stops running and tells him to sit down. That is the film."),
-                Aim("His question is left to burn with the fire", .hold(after: 1, atLeast: 2.4), why: "She has just understood that there was somebody else."),
-                Aim("Cole gives way at the end", .play([4], [.tender, .warm, .sad, .neutral]), why: "He is as tired as she is. It is the first true thing that he says."),
-                Aim("Nobody plays the same thing twice running", .neverTwice, why: "If they do not change, the night did nothing."),
+                Aim("Johnny plays, and means no harm", .play([8, 10, 12], [.amused, .warm]), why: "He does what he did when they were small. The moment he wants to frighten us, it is over."),
+                Aim("After “There comes one of them now” we look too", .hold(after: 12, atLeast: 1.5), why: "Somebody walks there, far away. For a moment nobody knows what to think of him."),
+                Aim("Barbra is angry before she is afraid", .play([5, 7, 9], [.angry, .determined, .suspicious]), why: "He is only her brother. The fear comes when somebody else is there."),
+                Aim("Her last “Johnny!” is another word than the first", .play([16], [.afraid, .nervous]), why: "It is written the same way both times. First she scolds him, and in the end she calls him."),
             ],
             needs: [.master, .closeA, .closeB],
             troubles: [
-                Trouble("wind", at: 30, who: "The gaffer", "“Wind is up. The fire will not stay lit for long.”", [
-                    .init("“Then we shoot the wide now, and light the faces from a lamp in the sand.”", "Nobody will ever know. The fire is in the wide, and the lamp is the fire.", isWise: true, minutes: 2),
-                    .init("“We wait until it drops.”", "It drops. So does the sun.", isWise: false, minutes: 22),
-                    .init("“More petrol.”", "The fire is enormous. So is the bill, and so is the shaking of your producer.", isWise: false, minutes: 8),
+                Trouble("clouds", at: 30, who: "The gaffer", "“Clouds are coming up. Soon there will be no sky left behind those stones.”", [
+                    .init("“Then we shoot the wide now, and light the faces from a lamp later.”", "Nobody will ever know. The sky is in the wide, and the lamp is the sky.", isWise: true, minutes: 2),
+                    .init("“We wait until they have passed.”", "They pass. So does the sun.", isWise: false, minutes: 22),
+                    .init("“We put a sky in later.”", "It can be done. For the price of it you could come back tomorrow.", isWise: false, minutes: 8),
                 ]),
-                Trouble("villain", at: 78, who: "Otis, plays Cole", "“Is he lying? I have to know if he is lying.”", [
-                    .init("“He tells the truth, and it sounds like a lie. Get her to stay.”", "He has something to do now, and it is not being a villain.", isWise: true, minutes: 2, trust: ["b": 0.2]),
+                Trouble("game", at: 78, who: "Sam, plays Johnny", "“Do I want to frighten her, or not? I have to know.”", [
+                    .init("“You are bored, and she was always so easy to frighten. Play.”", "He is ten years old again. Nobody thinks of a monster until one walks into the picture.", isWise: true, minutes: 2, trust: ["b": 0.2]),
                     .init("“You decide. Surprise me.”", "He is surprised as well. So is she, in the wrong places.", isWise: false, minutes: 3, trust: ["b": -0.05]),
-                    .init("“He is lying. Narrow your eyes.”", "He narrows his eyes. There goes the mystery.", isWise: false, trust: ["b": -0.1]),
+                    .init("“Yes. Use a deep voice.”", "He uses a deep voice. Now everybody waits for the monster, and it comes as promised.", isWise: false, trust: ["b": -0.1]),
                 ]),
             ],
             sun: .init(from: 17.35, to: 18.45, lastSky: 62),
             solution: .init(
-                reading: Reading([0: .init(verb: .nervous), 1: .init(verb: .suspicious, hold: Reading.silence), 3: .init(verb: .determined), 4: .init(verb: .tender)]),
-                order: [.master, .closeA, .closeB], answers: ["wind": 0, "villain": 0]
+                reading: Reading([5: .init(verb: .angry), 7: .init(verb: .determined), 8: .init(verb: .amused), 9: .init(verb: .angry), 10: .init(verb: .warm), 12: .init(verb: .amused, hold: Reading.silence), 16: .init(verb: .afraid)]),
+                order: [.master, .closeA, .closeB], answers: ["clouds": 0, "game": 0]
             )
         )
     )

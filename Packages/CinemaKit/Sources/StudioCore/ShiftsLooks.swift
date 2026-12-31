@@ -1,7 +1,7 @@
 /// Days of the people who decide what everything looks like.
 extension Shift {
     static let looks: [Shift] = [
-        Shift(role: "designer", title: "That is not the blue we chose", scene: "inventory1", beats: [
+        Shift(role: "designer", title: "That is not the blue we chose", scene: "suitor1", beats: [
             call("The camera test, 6 in the morning", "On the wall it is the blue that you chose. On the monitor it is grey, and her face in front of it looks ill. The set has been drying since midnight. They shoot at nine.", "Nothing has a colour until it has been photographed. Test small, in the light that it will live in.", [
                 .init("Roll a warmer glaze over the part behind her, only as far as the camera sees", "Two people, forty minutes. Outside the frame the wall is still grey, and nobody will ever know.", -3, 1, 7, 12),
                 .init("Paint the whole room again", "It is beautiful by noon. Forty people have watched it dry.", -13, -8, -5, 7),
@@ -19,7 +19,7 @@ extension Shift {
                 .init("“Not possible.”", "They shoot it from the door. It is a good shot of the door.", 2, 0, -5, -6),
             ]),
         ]),
-        Shift(role: "props", title: "It broke in your hand", scene: "reel1", beats: [
+        Shift(role: "props", title: "It broke in your hand", scene: "subject1", beats: [
             call("Two halves of a watch", "The watch. His watch, from the first scene to the last. It is in two pieces, and they roll in six minutes. The second one is in the van, and the van is in traffic.", "Anything that is in the story exists three times. Anything that is only in the room exists once.", [
                 .init("Glue it, and ask for the shot where he only holds it closed", "The director finds the closed hand better. You glue with a steady hand and a very fast heart.", -2, 0, 5, 10),
                 .init("Take yours", "It is a watch. It is also blue.", 3, 0, 2, -10, later: "On a page for watch lovers they have already counted eleven shots."),
@@ -37,16 +37,16 @@ extension Shift {
                 .init("Give him an empty plate", "He spoons up nothing, and you can see it.", 2, 0, 3, -9),
             ]),
         ]),
-        Shift(role: "costume", title: "There is only one of it", scene: "reel2", beats: [
+        Shift(role: "costume", title: "There is only one of it", scene: "ring1", beats: [
             call("A cup of coffee, and a white shirt", "The coffee is on the shirt. There is only one of it. The producer said in spring that one would do. They roll in ten minutes, and you see him from the front.", "Whatever is worn in a fight, in rain or near coffee, you buy three times. Then nobody ever spills anything.", [
                 .init("Jacket closed, tie wider, and a note for the script supervisor", "Eight minutes. In the story he has now closed his jacket. It suits him rather well.", -1, 0, 6, 9),
                 .init("Wash it out and dry it with the hair dryer", "It is clean, and it is transparent.", -7, 0, -2, -5),
                 .init("“Shoot him from the back.”", "They do. It is his most important line.", 2, 0, -4, -10, later: "“Why do we never see his face there?” asked the first review."),
             ]),
             work("co.separate", "The jacket went back to the wrong rail. He is disappearing into the wall again.", seconds: 75, after: [.undone]),
-            call("Mara, in front of the mirror", "“I hate it.” It is right for the part: too tight at the shoulders, a colour that she would never wear. She has to live in it for thirty days.", "She has to be able to move and breathe in it. Whether she likes it is another question, and an interesting one.", [
-                .init("“What would Ada say about it?”", "A long look into the mirror. “She would hate it as well. She would wear it all the same.” She pulls at the sleeve. The gesture stays.", -2, 0, 9, 12),
-                .init("Let her choose something of her own", "She looks wonderful. Ada has disappeared.", 1, -3, 5, -12),
+            call("Ines, in front of the mirror", "“I hate it.” It is right for the part: too tight at the shoulders, a colour that she would never wear. She has to live in it for thirty days.", "She has to be able to move and breathe in it. Whether she likes it is another question, and an interesting one.", [
+                .init("“What would Hildy say about it?”", "A long look into the mirror. “She would hate it as well. She would wear it all the same.” She pulls at the sleeve. The gesture stays.", -2, 0, 9, 12),
+                .init("Let her choose something of her own", "She looks wonderful. Hildy has disappeared.", 1, -3, 5, -12),
                 .init("“The director has approved it.”", "He has. For thirty days she wears it as a punishment.", 3, 0, -11, -3),
             ]),
             call("The zip", "It has burst. He has put on six kilos since the fitting, and he is standing in front of you, ashamed, in his socks. Three people are waiting at the door.", "You know more about people’s bodies than anybody on the set. It stays in the wardrobe.", [
@@ -55,7 +55,7 @@ extension Shift {
                 .init("Order the bigger size", "It comes tomorrow. Today he plays the scene behind a chair.", -2, -5, 1, -6),
             ]),
         ]),
-        Shift(role: "makeup", title: "The first face of the day", scene: "chair1", beats: [
+        Shift(role: "makeup", title: "The first face of the day", scene: "rooftop1", beats: [
             call("Her cheek, 5:40", "Red spots, and they are coming up as you watch. It was the new foundation. She has a close-up at nine. “Can you cover it?”", "You are working on a person, and then on a face. In that order.", [
                 .init("Everything off, cold compress, medic, and a call to the 1st AD", "They turn the day round: her back first, her face after lunch. At two it is almost gone.", -4, 0, 13, 7),
                 .init("Cover it. You are good at that.", "At nine it looks perfect. At ten it does not.", 2, -6, -14, -4, later: "She could not work for a week. She still sends you the name of every cream that she tolerates."),
@@ -73,7 +73,7 @@ extension Shift {
                 .init("“You will be great!”", "He smiles. The mirror sees it, and so do you.", 3, 0, -8, -5),
             ]),
         ]),
-        Shift(role: "vfx", title: "We will fix it in post", scene: "notes1", beats: [
+        Shift(role: "vfx", title: "We will fix it in post", scene: "enlist1", beats: [
             call("A green wall, full of creases", "Creases, a shadow across the middle, and a green floor that shines up at his chin. “Keep rolling,” says somebody. “They will fix it in post.” You are post.", "Ten minutes here are three weeks there. Nobody but you can do that sum, so do it out loud.", [
                 .init("“Ten minutes: two clamps, one step forward, black cloth on the floor. Saves me three weeks.”", "The gaffer already has the clamps in his hand. Nobody had ever told him in minutes.", -3, 8, 7, 10),
                 .init("Say nothing, and note the shot numbers", "Forty-one numbers. You will get to know every one of them.", 4, -11, -4, -6, later: "In week two one of your people quit. It was shot thirty-eight, the one with the hair."),

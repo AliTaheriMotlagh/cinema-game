@@ -26,7 +26,7 @@ Their words, pictures and cuts are those of the film, and why nobody has to be a
 | The Phantom of the Opera (شبح اپرا) | 1925 | Rupert Julian | “The Phantom of the Opera: On the Roof” | An American film of 1925, in the version of 1929. In the United States everything that came out before 1931 is free. |
 | The General (ژنرال) | 1926 | Buster Keaton and Clyde Bruckman | “The General: The Recruiting Office”, “The General: Annabelle” | An American film of 1926. In the United States everything that came out before 1931 is free. |
 | Haji Agha, the Cinema Actor (حاجی آقا، آکتور سینما) | 1933 | Ovanes Ohanian | “Haji Agha: The Subject”, “Haji Agha: The Suitor”, “Haji Agha: The Film School” | Iran protects a film for thirty years after it was first shown, and a script for fifty years after its writer has died. Ohanian died in 1961 at the latest. Iran and the United States have no treaty about copyright. |
-| His Girl Friday (منشی همه‌کارهٔ او) | 1940 | Howard Hawks | “His Girl Friday: The Ring” | An American film of 1940. Its copyright was not renewed. The play is of 1928, and its copyright ended with the year 2023. |
+| His Girl Friday (منشی همه‌کاره‌ی او) | 1940 | Howard Hawks | “His Girl Friday: The Ring” | An American film of 1940. Its copyright was not renewed. The play is of 1928, and its copyright ended with the year 2023. |
 | D.O.A. (مرده هنگام ورود) | 1950 | Rudolph Maté | “D.O.A.: I Want to Report a Murder” | An American film of 1950. Its copyright was not renewed in time, and so it ended after twenty-eight years. |
 | Night of the Living Dead (شب مردگان زنده) | 1968 | George A. Romero | “Night of the Living Dead: The Cemetery” | An American film of 1968. The cinemas got it without a copyright notice, and by the law of that time it was free from the first evening. |
 
@@ -55,7 +55,7 @@ Their words, pictures and cuts are those of the film, and why nobody has to be a
 | The White Balloon (بادکنک سفید) | 1995 | Jafar Panahi | working day of the 1st Assistant Director |
 | Salaam Cinema (سلام سینما) | 1995 | Mohsen Makhmalbaf | working day of the Casting Director |
 | Gabbeh (گبه) | 1996 | Mohsen Makhmalbaf | lesson “Paint the feeling” (Production Designer) |
-| Taste of Cherry (طعم گیلاس) | 1997 | Abbas Kiarostami | film to practise on “Salt Road”, scene 1; lesson “Find the room it belongs in” (Marketing & Distribution); lesson “Forty minutes of gold” (Location Manager); rule for a film: Never both in one picture |
+| Taste of Cherry (طعم گیلاس) | 1997 | Abbas Kiarostami | lesson “Find the room it belongs in” (Marketing & Distribution); lesson “Forty minutes of gold” (Location Manager); rule for a film: Never both in one picture |
 | Children of Heaven (بچه‌های آسمان) | 1997 | Majid Majidi | lesson “Thirty seconds in a lift” (Story) |
 | Leila (لیلا) | 1997 | Dariush Mehrjui | lesson “Smaller, and mean it” (Actor) |
 | The Wind Will Carry Us (باد ما را خواهد برد) | 1999 | Abbas Kiarostami | lesson “Outside the frame” (Director) |
@@ -87,24 +87,24 @@ Their words, pictures and cuts are those of the film, and why nobody has to be a
 | The Cameraman (فیلم‌بردار) | 1928 | Edward Sedgwick | job on the set: Hold the frame |
 | M (ام) | 1931 | Fritz Lang | lesson “Heard, not seen” (Sound Designer) |
 | The Thief of Bagdad (دزد بغداد) | 1940 | Ludwig Berger, Michael Powell and Tim Whelan | lesson “Pull the green” (VFX Compositor) |
-| His Girl Friday (منشی همه‌کارهٔ او) | 1940 | Howard Hawks | scene “His Girl Friday: The Ring” |
+| His Girl Friday (منشی همه‌کاره‌ی او) | 1940 | Howard Hawks | scene “His Girl Friday: The Ring” |
 | Citizen Kane (همشهری کین) | 1941 | Orson Welles | lesson “Everything at once” (Cinematographer); lesson “Below the eyes” (Camera Operator); lesson “Distance is dialogue” (Director); working day of the Set Decorator & Props |
 | Cat People (آدم‌های گربه‌نما) | 1942 | Jacques Tourneur | lesson “What we do not show” (Director) |
-| To Be or Not to Be (بودن یا نبودن) | 1942 | Ernst Lubitsch | film to practise on “Dead Man, With Notes” |
+| To Be or Not to Be (بودن یا نبودن) | 1942 | Ernst Lubitsch | job on the set: Last looks |
 | Casablanca (کازابلانکا) | 1942 | Michael Curtiz | lesson “Three lamps” (Gaffer); working day of the Screenwriter; decision in every film: Music |
-| Double Indemnity (غرامت مضاعف) | 1944 | Billy Wilder | film to practise on “The Last Reel”, scene 1 |
+| Double Indemnity (غرامت مضاعف) | 1944 | Billy Wilder | lesson “How much to hide” (Cinematographer) |
 | Brief Encounter (برخورد کوتاه) | 1945 | David Lean | lesson “Nobody admits it” (Director) |
-| The Ghost and Mrs. Muir (روح و خانم مویر) | 1947 | Joseph L. Mankiewicz | film to practise on “The Reading Chair”, scene 1; film to practise on “The Reading Chair”, scene 2 |
+| The Ghost and Mrs. Muir (روح و خانم مویر) | 1947 | Joseph L. Mankiewicz | lesson “Every object testifies” (Set Decorator & Props) |
 | Bicycle Thieves (دزد دوچرخه) | 1948 | Vittorio De Sica | decision in every film: Casting |
 | Rope (طناب) | 1948 | Alfred Hitchcock | working day of the Clapper Loader; rule for a film: Three cuts a scene |
-| The Third Man (مرد سوم) | 1949 | Carol Reed | film to practise on “The Last Reel”, scene 2; lesson “A crooked floor” (Camera Operator) |
+| The Third Man (مرد سوم) | 1949 | Carol Reed | lesson “A crooked floor” (Camera Operator) |
 | Sunset Boulevard (سانست بلوار) | 1950 | Billy Wilder | lesson “Find your light” (Actor); lesson “The night they watch it” (Editor) |
 | Rashomon (راشومون) | 1950 | Akira Kurosawa | lesson “Protect the highlights” (Digital Imaging Technician) |
 | D.O.A. (مرده هنگام ورود) | 1950 | Rudolph Maté | scene “D.O.A.: I Want to Report a Murder” |
 | Singin’ in the Rain (آواز در باران) | 1952 | Gene Kelly and Stanley Donen | lesson “Close, but never in shot” (Production Sound Mixer); job on the set: Hold the boom; the dubbing room |
-| Tokyo Story (داستان توکیو) | 1953 | Yasujirō Ozu | film to practise on “Inventory”; lesson “The line” (Camera Operator) |
+| Tokyo Story (داستان توکیو) | 1953 | Yasujirō Ozu | lesson “The line” (Camera Operator) |
 | On the Waterfront (در بارانداز) | 1954 | Elia Kazan | lesson “Give them a verb” (Director) |
-| Rear Window (پنجره‌ی عقبی) | 1954 | Alfred Hitchcock | lesson “Every object testifies” (Set Decorator & Props); working day of the Gaffer |
+| Rear Window (پنجره‌ی عقبی) | 1954 | Alfred Hitchcock | working day of the Gaffer |
 | Pather Panchali (پاتر پانچالی) | 1955 | Satyajit Ray | working day of the Producer |
 | The Searchers (جویندگان) | 1956 | John Ford | lesson “Hold the window” (Gaffer) |
 | Aparajito (آپاراجیتو) | 1956 | Satyajit Ray | lesson “Light for nothing” (Key Grip) |
@@ -125,14 +125,14 @@ Their words, pictures and cuts are those of the film, and why nobody has to be a
 | Winter Light (نور زمستانی) | 1963 | Ingmar Bergman | lesson “Big is soft” (Gaffer) |
 | 8½ (هشت و نیم) | 1963 | Federico Fellini | working day of the Director |
 | Dr. Strangelove (دکتر استرنج‌لاو) | 1964 | Stanley Kubrick | lesson “Against the picture” (Composer) |
-| Blow-Up (آگراندیسمان) | 1966 | Michelangelo Antonioni | lesson “One frame, one story” (Camera Operator) |
+| Blow-Up (آگراندیسمان) | 1966 | Michelangelo Antonioni | lesson “One frame, one story” (Camera Operator); job on the set: Match the last take |
 | The Good, the Bad and the Ugly (خوب، بد، زشت) | 1966 | Sergio Leone | lesson “Wide, close, closer” (Editor) |
 | The Graduate (فارغ‌التحصیل) | 1967 | Mike Nichols | lesson “Rack with the line” (Focus Puller) |
 | Playtime (پلی‌تایم) | 1967 | Jacques Tati | lesson “Walk for him” (Foley Artist) |
 | 2001: A Space Odyssey (۲۰۰۱: ادیسه‌ی فضایی) | 1968 | Stanley Kubrick | lesson “Leave it out” (Editor); working day of the Composer |
 | Once Upon a Time in the West (روزی روزگاری در غرب) | 1968 | Sergio Leone | lesson “Against the face” (Casting Director) |
 | Night of the Living Dead (شب مردگان زنده) | 1968 | George A. Romero | scene “Night of the Living Dead: The Cemetery” |
-| The Godfather (پدرخوانده) | 1972 | Francis Ford Coppola | lesson “How much to hide” (Cinematographer); decision in every film: Colour |
+| The Godfather (پدرخوانده) | 1972 | Francis Ford Coppola | decision in every film: Colour |
 | Day for Night (شب آمریکایی) | 1973 | François Truffaut | lesson “Roll call” (Clapper Loader); working day of the Script Supervisor; job on the set: Mark the take |
 | Scenes from a Marriage (صحنه‌هایی از یک ازدواج) | 1973 | Ingmar Bergman | lesson “First day: the turn” (Director) |
 | The Conversation (مکالمه) | 1974 | Francis Ford Coppola | lesson “Cut on the thought” (Editor) |
@@ -151,7 +151,7 @@ Their words, pictures and cuts are those of the film, and why nobody has to be a
 | Raging Bull (گاو خشمگین) | 1980 | Martin Scorsese | working day of the Foley Artist |
 | The Elephant Man (مرد فیل‌نما) | 1980 | David Lynch | working day of the Hair & Make-up |
 | Blow Out (انفجار) | 1981 | Brian De Palma | lesson “One clean clap” (Clapper Loader) |
-| Blade Runner (بلید رانر) | 1982 | Ridley Scott | lesson “Black is a colour” (Gaffer); decision in every film: Editing |
+| Blade Runner (بلید رانر) | 1982 | Ridley Scott | decision in every film: Editing |
 | E.T. the Extra-Terrestrial (ای‌تی) | 1982 | Steven Spielberg | lesson “Say what, not how” (Director) |
 | Fitzcarraldo (فیتزکارالدو) | 1982 | Werner Herzog | lesson “What is wrong with it?” (Location Manager) |
 | The Sacrifice (ایثار) | 1986 | Andrei Tarkovsky | working day of the Special Effects Supervisor |
@@ -182,7 +182,7 @@ Their words, pictures and cuts are those of the film, and why nobody has to be a
 | Children of Men (فرزندان بشر) | 2006 | Alfonso Cuarón | working day of the Camera Operator |
 | No Country for Old Men (جایی برای پیرمردها نیست) | 2007 | Joel and Ethan Coen | rule for a film: No music |
 | The Social Network (شبکه‌ی اجتماعی) | 2010 | David Fincher | lesson “The voice is king” (Sound Designer) |
-| Once Upon a Time in Anatolia (روزی روزگاری در آناتولی) | 2011 | Nuri Bilge Ceylan | film to practise on “Salt Road”, scene 2 |
+| Once Upon a Time in Anatolia (روزی روزگاری در آناتولی) | 2011 | Nuri Bilge Ceylan | lesson “Black is a colour” (Gaffer) |
 | Ida (آیدا) | 2013 | Paweł Pawlikowski | lesson “Room to look” (Camera Operator) |
 | Boyhood (پسرانگی) | 2014 | Richard Linklater | lesson “Neutral first” (Colorist) |
 | The Grand Budapest Hotel (هتل بزرگ بوداپست) | 2014 | Wes Anderson | lesson “Dead centre” (Camera Operator) |

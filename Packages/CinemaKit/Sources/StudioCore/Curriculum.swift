@@ -147,7 +147,7 @@ public enum Curriculum {
     private static let dpAnamorphic: Lesson = stage(
         "dp.anamorphic", "dp", "Two faces, one wide frame", "Anamorphic glass squeezes a wide view onto the sensor. The bokeh turns oval, lamps draw blue lines, and there is room for two people and the silence between them.",
         steps: ["Fit the anamorphic set.", "Choose the 2.39 frame.", "Hold both people, sharp, at least waist high."],
-        tools: [.move, .lens, .focus, .family, .aspect], goals: [Goal("Anamorphic lens", .lensFamily(.anamorphic), 1...1), Goal("Scope frame", .aspect, 2.3...2.5), Goal("Harlan in frame", .inFrame("a"), 1...1), Goal("Vera in frame", .inFrame("b"), 1...1), Goal("Not too wide", .headsInFrame("a"), 3...9)],
+        tools: [.move, .lens, .focus, .family, .aspect], goals: [Goal("Anamorphic lens", .lensFamily(.anamorphic), 1...1), Goal("Scope frame", .aspect, 2.3...2.5), Goal("Walter in frame", .inFrame("a"), 1...1), Goal("Hildy in frame", .inFrame("b"), 1...1), Goal("Not too wide", .headsInFrame("a"), 3...9)],
         start: setup("office", [("a", "walter", -0.75, -0.2, 90), ("b", "ines", 0.75, -0.2, -90)], haze: 0.45, camera: camera(2.8, aspect: .television)),
         prepare: all(lamp("key", "Key", "panel", 30, 30, 1.6, 0.2, kelvin: 3200), lamp("keyb", "Key B", "panel", -30, 30, 1.6, 0.2, kelvin: 3200, on: "b"), frame(4, -40, lens: 50)),
         solve: { s, people in
@@ -210,16 +210,16 @@ public enum Curriculum {
 
     private static let opOver: Lesson = stage(
         "op.over", "operator", "Over the shoulder", "A dirty single: the back of one head, the face of the other. It ties two people together in space. Stay close behind the near shoulder and let it take a soft third of the frame.",
-        steps: ["Stand behind Vera, less than a metre and a half from her.", "Look past her at Harlan.", "Harlan sharp, Vera a soft shape."],
-        tools: [.move, .height, .lens, .iris, .focus], goals: [Goal("Close behind Vera", .distance("b"), 0.45...1.5), Goal("Harlan in medium close-up", .headsInFrame("a"), 2...5), sharp, Goal("Vera soft", .softness("b"), 4...400), Goal("Eyes in the upper half", .eyeY("a"), 0.2...0.5)],
+        steps: ["Stand behind Hildy, less than a metre and a half from her.", "Look past her at Walter.", "Walter sharp, Hildy a soft shape."],
+        tools: [.move, .height, .lens, .iris, .focus], goals: [Goal("Close behind Hildy", .distance("b"), 0.45...1.5), Goal("Walter in medium close-up", .headsInFrame("a"), 2...5), sharp, Goal("Hildy soft", .softness("b"), 4...400), Goal("Eyes in the upper half", .eyeY("a"), 0.2...0.5)],
         start: setup("office", officeTwo, camera: camera(2.8)), prepare: all(lamp("key", "Key", "panel", 45, 30, 1.6, 0.2, kelvin: 3400), frame(9, 40, lens: 28)),
         solve: { s, people in s.camera = AutoCrew.camera(.overA, base: s.camera, people: people, manifest: nil) }
     )
 
     private static let opLine: Lesson = stage(
         "op.line", "operator", "The line", "Draw a line between two people and stay on one side of it. Cross it and in the next cut they both look the same way, as if one of them had left.",
-        steps: ["The last shot was Harlan, from the window side. Now shoot Vera.", "Stay on the same side of the line.", "Match the size: a close-up for a close-up."],
-        tools: [.move, .lens, .focus], goals: [Goal("Same side of the line", .sameSide("a", "b", SIMD2(2.2, -0.2)), 1...1), Goal("Vera’s close-up", .headsInFrame("b"), 1.3...3), Goal("Eyes sharp", .softness("b"), 0...1.4), Goal("Face to camera", .angleFrom(SIMD2(0.55, -1.75), "b"), 8...55)],
+        steps: ["The last shot was Walter, from the window side. Now shoot Hildy.", "Stay on the same side of the line.", "Match the size: a close-up for a close-up."],
+        tools: [.move, .lens, .focus], goals: [Goal("Same side of the line", .sameSide("a", "b", SIMD2(2.2, -0.2)), 1...1), Goal("Hildy’s close-up", .headsInFrame("b"), 1.3...3), Goal("Eyes sharp", .softness("b"), 0...1.4), Goal("Face to camera", .angleFrom(SIMD2(0.55, -1.75), "b"), 8...55)],
         start: setup("office", officeTwo, camera: camera(2.8, lens: 75)), prepare: all(lamp("key", "Key", "panel", 40, 30, 1.6, 0.2, kelvin: 3400, on: "b"), frame(5, 60, lens: 50, on: "b")),
         solve: all { s, people in
             frame(2.1, 28, lens: 75, on: "b")(&s, people)
@@ -248,27 +248,12 @@ public enum Curriculum {
         start: setup("office", office, camera: camera()), prepare: all(lamp("key", "Key", "panel", 30, 30, 1.6, 0.2, kelvin: 3400), frame(3, 30)), solve: frame(6, 0, raise: 0, lens: 35, eyes: SIMD2(0.5, 0.45))
     )
 
-    /// Harlan starts at the dark end of the alley, lost in the smoke. Nobody can follow an actor they cannot see.
-    static func lightTheWalk(_ state: inout StageState, _ people: People) {
-        guard let harlan = people["a"] else { return }
-        state.atmosphere.haze = 0.12
-        state.lights += [
-            Gaffer.lamp("walk.key", "Walk key", "panel", on: harlan, azimuth: -38, elevation: 34, distance: 2.4, stops: -0.7, camera: state.camera, kelvin: 3400),
-            Gaffer.lamp("walk.back", "Walk back", "fresnel650", on: harlan, azimuth: 152, elevation: 48, distance: 2.4, stops: 0.5, camera: state.camera, beam: 40),
-        ]
-        // Low from the side, half way: dark trousers and black shoes need an edge.
-        let halfWay = harlan.feet + SIMD3(-0.5, 0.35, 2.4)
-        var low = FilmLight(id: "walk.low", name: "Walk low", fixture: "fresnel650", position: SIMD3(2.3, 0.9, halfWay.z - 0.5), target: halfWay, kelvin: 3400, beam: 55)
-        low.dimmer = min(1, Gaffer.lux(stops: 1.4, camera: state.camera) / max(low.illuminance(at: Double(simd_distance(low.position, halfWay))), 1e-3))
-        state.lights.append(low)
-    }
-
     private static let opPan: Lesson = .init(
         id: "op.pan", role: "operator", title: "Lead the walk", principle: "Follow a walking actor by looking where they are going. Keep space in front of them, start the pan as they start, and land with them.",
-        steps: ["Harlan walks out of the dark into the lamp.", "Drag to pan. Hold him inside the bracket.", "Do not chase: anticipate."],
-        activity: .follow(FollowLesson(scene: "reel2", prompt: "Hold Harlan in the bracket", control: .pan("a", x: 0.42), dress: lightTheWalk, camera: { c, people in
+        steps: ["Annabelle comes through the gate, and after the quarrel she walks out again.", "Drag to pan. Hold her inside the bracket.", "Do not chase: anticipate."],
+        activity: .follow(FollowLesson(scene: "uniform1", prompt: "Hold Annabelle in the bracket", control: .pan("a", x: 0.42), lasts: 26, camera: { c, people in
             var c = c
-            c.position = SIMD3(1.0, 1.5, 1.2)
+            c.position = SIMD3(-0.4, 1.5, 2.6)
             c.focalLength = 50
             if let a = people["a"] { Operator.compose(&c, on: a.eyes, at: SIMD2(0.42, 0.36)); c.focusDistance = Operator.focusDistance(c, to: a.eyes) }
             return c
@@ -277,11 +262,11 @@ public enum Curriculum {
 
     private static let opZolly: Lesson = .init(
         id: "op.zolly", role: "operator", title: "The dolly zoom", principle: "Zoom out while you push in, and the face stays still while the world stretches behind it. Two people make this shot: one on the zoom, one on the dolly. You are the dolly.",
-        steps: ["The zoom widens by itself.", "Slide the dolly forward so his head keeps its size.", "Slow at first, faster at the end."],
-        activity: .follow(FollowLesson(scene: "reel1", prompt: "Keep his head the same size", control: .dolly("a"), camera: { c, people in
+        steps: ["The zoom widens by itself.", "Slide the dolly forward so that Christine’s head keeps its size.", "Slow at first, faster at the end."],
+        activity: .follow(FollowLesson(scene: "rooftop1", prompt: "Keep her head the same size", control: .dolly("a"), lasts: 16, camera: { c, people in
             var c = c
             c.focalLength = 85
-            if let a = people["a"] { Operator.frame(&c, on: a, heads: 3, angle: 24) }
+            if let a = people["a"] { Operator.frame(&c, on: a, heads: 3, angle: 40) }
             return c
         }))
     )
@@ -301,30 +286,28 @@ public enum Curriculum {
 
     private static let fpRack: Lesson = .init(
         id: "fp.rack", role: "focus", title: "Rack with the line", principle: "A rack focus is a cut without cutting. Land on the listener a moment before the audience wants to see them, and it feels like their own idea.",
-        steps: ["Watch who speaks.", "Turn the ring to bring the speaker sharp as each line starts.", "Know your two marks and travel between them."],
-        activity: .follow(FollowLesson(scene: "reel1", prompt: "Hold whoever is speaking", control: .focus([]), camera: { c, people in
+        steps: ["The captain asks, and Bigelow answers. Watch who speaks.", "Turn the ring to bring the speaker sharp as each line starts.", "Know your two marks and travel between them."],
+        activity: .follow(FollowLesson(scene: "murder1", prompt: "Hold whoever is speaking", control: .focus([]), opens: 2, camera: { c, people in
             var c = c
-            c.focalLength = 50
-            c.exposure.tStop = 2
-            if let a = people["a"], let b = people["b"] {
-                let away = simd_normalize(SIMD3(b.eyes.x - a.eyes.x, 0, b.eyes.z - a.eyes.z))
-                c.position = b.eyes + away * 1.5 + SIMD3(-0.75, 0.06, 0)
-                Operator.compose(&c, on: (a.eyes + b.eyes) / 2, at: SIMD2(0.5, 0.38))
-                c.focusDistance = Operator.focusDistance(c, to: b.eyes)
-            }
+            c.focalLength = 25
+            c.exposure.tStop = 1.4
+            // From the captain's end of the table. Bigelow sits a metre farther away, and he is the one who has something to say.
+            c.position = SIMD3(-1.6, 1.35, 1.2)
+            Operator.compose(&c, on: SIMD3(0, 1.2, -0.45), at: SIMD2(0.5, 0.4))
+            if let b = people["b"] { c.focusDistance = Operator.focusDistance(c, to: b.eyes) }
             return c
         }))
     )
 
     private static let fpWalk: Lesson = .init(
         id: "fp.walk", role: "focus", title: "Hold the walk", principle: "An actor walking towards the camera crosses the whole focus scale in a few seconds. The closer they come, the faster you must turn.",
-        steps: ["Harlan walks towards you.", "Keep his eyes sharp all the way.", "Turn faster as he gets near."],
-        activity: .follow(FollowLesson(scene: "reel2", prompt: "Keep Harlan sharp", control: .focus([.init(time: 0, actor: "a")]), dress: lightTheWalk, camera: { c, people in
+        steps: ["Harold comes in to hear about his book, with a flower in his buttonhole.", "Keep his eyes sharp all the way.", "Turn faster as he gets near."],
+        activity: .follow(FollowLesson(scene: "author1", prompt: "Keep Harold sharp", control: .focus([.init(time: 0, actor: "b")]), lasts: 10, camera: { c, people in
             var c = c
-            c.position = SIMD3(-0.4, 1.55, 1.4)
+            c.position = SIMD3(1.75, 1.55, -0.35)
             c.focalLength = 75
             c.exposure.tStop = 2
-            if let a = people["a"] { Operator.compose(&c, on: a.eyes, at: SIMD2(0.5, 0.36)); c.focusDistance = Operator.focusDistance(c, to: a.eyes) }
+            if let b = people["b"] { Operator.compose(&c, on: b.eyes, at: SIMD2(0.5, 0.36)); c.focusDistance = Operator.focusDistance(c, to: b.eyes) }
             return c
         }))
     )
@@ -345,7 +328,7 @@ public enum Curriculum {
     private static let acClap: Lesson = .init(
         id: "ac.clap", role: "clapper", title: "One clean clap", principle: "Picture and sound are recorded on different machines. The clap is the one frame where both agree. It must be sharp, in shot, and on the count.",
         steps: ["Listen to the count: three, two, one.", "Clap exactly on each mark.", "A soft or late clap costs the editor an hour."],
-        activity: .cue(CueLesson(scene: "reel1", prompt: "Clap on the fourth beat", button: "Clap", moments: .fixed([4, 8, 12]), tolerance: 0.22, sound: "clap"))
+        activity: .cue(CueLesson(scene: "ring1", prompt: "Clap on the fourth beat", button: "Clap", moments: .fixed([4, 8, 12]), tolerance: 0.22, sound: "clap"))
     )
 
     private static let ditBackup: Lesson = .init(

@@ -118,16 +118,17 @@ struct CueStation: View {
         func take(_ angle: AutoCrew.Angle) -> CameraState { angles[angle]?.camera(at: t) ?? floor.setup.camera }
         switch cue.sound {
         case "cut":
-            // Each good cut shows Harlan until Vera speaks again.
+            // Each good cut shows Walter until Hildy speaks again.
             let last = Scoring.hits(taps: taps, moments: moments, tolerance: cue.tolerance).hits.last { $0.error != nil && $0.moment + ($0.error ?? 0) <= t }
             guard let last, let lines = player?.film.scenes.first(where: { $0.scene == cue.scene })?.performance?.lines else { return take(.overB) }
             let answer = lines.first { $0.actor == "b" && $0.line.time > last.moment }?.line.time ?? .infinity
             return t < answer - 0.1 ? take(.closeA) : take(.overB)
         case "hold":
-            // The silent face stays until the cut. Then we see the one who hears what comes next.
+            // The silent face stays until the cut: whoever has just been told something. After the last silence we see them all.
             let hits = Scoring.hits(taps: taps, moments: moments, tolerance: cue.tolerance).hits
             let done = hits.count { hit in hit.error.map { hit.moment + $0 <= t } ?? (hit.moment + cue.tolerance < t) }
-            return take([.closeB, .closeA, .closeB, .master][min(done, 3)])
+            guard done < moments.count, let lines = player?.film.scenes.first(where: { $0.scene == cue.scene })?.performance?.lines else { return take(.master) }
+            return take(lines.last { $0.line.time < moments[done] }?.actor == "a" ? .closeB : .closeA)
         case "shutter": return take(.closeA)
         case "track":
             // Every push adds its share of the way in.
@@ -137,7 +138,7 @@ struct CueStation: View {
             return take(.insert).mixed(with: take(.closeB), min(share, 1) * 0.85)
         case "step":
             var c = take(.master)
-            if let a = floor.livePeople["a"] { Operator.watchFeet(&c, of: a) }
+            if case let .footsteps(id) = cue.moments, let walker = floor.livePeople[id] { Operator.watchFeet(&c, of: walker) }
             return c
         default: return take(.master)
         }

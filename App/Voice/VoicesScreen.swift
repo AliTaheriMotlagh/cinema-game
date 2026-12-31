@@ -47,9 +47,9 @@ struct VoicesScreen: View {
         .onChange(of: room) { VoiceSet.frame(stage, isMirrored: game.language.isRightToLeft, room: room) }
     }
 
-    /// The films that somebody can lend their voice to. One of them is always there.
+    /// The films that somebody can lend their voice to. One that speaks is always there.
     private var films: some View {
-        let mine = game.films.filter { film in film.script.scenes.contains { $0.beats.contains { if case .line = $0.kind { true } else { false } } } }, ready = Story.all[0]
+        let mine = game.films.filter { film in film.script.scenes.contains { $0.beats.contains { if case .line = $0.kind { true } else { false } } } }, ready = Story.named("murder")
         return VStack(alignment: .leading, spacing: px(10)) {
             Text(say("Dub a scene. Which film?")).font(.label(18)).accessibilityAddTraits(.isHeader)
             ScrollView(.horizontal) {

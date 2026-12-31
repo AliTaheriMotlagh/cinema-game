@@ -122,7 +122,7 @@ enum Player {
         var day = ShootingDay(lesson: floor, cast: Player.cast(floor), seed: 3)
         Player.shoot(&day, .master)
         #expect(day.usable.count == 1)
-        day.note(0, .init(verb: .angry))
+        day.note(0, .init(verb: .determined))
         #expect(day.usable.isEmpty && day.prints.count == 1)
         day.note(0, floor.arrival[0])
         #expect(day.usable.count == 1)
@@ -133,7 +133,7 @@ enum Player {
         let floor = try Self.floor("di.day.turn")
         var day = ShootingDay(lesson: floor, cast: Player.cast(floor), seed: 3)
         day.note(0, .init(verb: .determined))
-        day.note(2, .init(verb: .angry))
+        day.note(2, .init(verb: .nervous))
         let two = try #require(day.players["a"])
         #expect(!two.isCrowded && day.minute == 4)
         // Changing a note they have not tried yet is free.

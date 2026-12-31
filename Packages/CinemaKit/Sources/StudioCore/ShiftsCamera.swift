@@ -1,7 +1,7 @@
 /// Days round the camera, the lamps and the microphone.
 extension Shift {
     static let camera: [Shift] = [
-        Shift(role: "dp", title: "Twenty minutes of light", scene: "salt2", beats: [
+        Shift(role: "dp", title: "Twenty minutes of light", scene: "cemetery1", beats: [
             call("The gaffer, pointing at the hill", "Twenty minutes, then the sun is gone. The wide shot, both faces, and the insert of the keys are still open. A lens change takes five.", "Ask of every shot whether it needs the sky. What does not need it can be lit at midnight.", [
                 .init("The wide now. The faces come after dark, by a lamp.", "The sky is in the film for ever. Nobody will find the lamp that took its place on their cheeks.", 6, 2, 6, 11),
                 .init("The faces first. They matter most.", "They are lovely. Behind them the sky goes out, shot by shot, and then there is no wide.", -4, -4, -2, -6, later: "The editor asked where they are. Nobody has a shot that says it."),
@@ -19,7 +19,7 @@ extension Shift {
                 .init("Light it, and order pizza", "Nobody has ever been angry about a pizza. It still takes fifty minutes.", -10, -5, 1, 0),
             ]),
         ]),
-        Shift(role: "operator", title: "The perfect take, almost", scene: "reel1", beats: [
+        Shift(role: "operator", title: "The perfect take, almost", scene: "ring1", beats: [
             call("Your own eye, at the viewfinder", "The best take of the week. In second forty the boom was in the top of the frame, for as long as a blink. Everybody is hugging. Only you saw it.", "You are the only one who sees the picture while it is made. If you do not say it, nobody can decide anything.", [
                 .init("“Boom, top of frame, at forty seconds. Before that it is clean.”", "A sigh. Then the director says: “I cut away at thirty-eight.” Nobody has to do it again.", -1, 0, 9, 9),
                 .init("Say nothing. Perhaps nobody will see it.", "It is a wonderful evening.", 2, 0, 0, -12, later: "Somebody made a list of mistakes in your film. The boom is number one."),
@@ -37,13 +37,13 @@ extension Shift {
                 .init("Give the camera to the assistant", "It is a kind thought. He has never done the move.", 2, 0, 2, -7),
             ]),
         ]),
-        Shift(role: "focus", title: "No marks, no rehearsal", scene: "inventory1", beats: [
+        Shift(role: "focus", title: "No marks, no rehearsal", scene: "author1", beats: [
             call("The director, already in the chair", "“We shoot the rehearsal. No marks. I want them free.” It is the 85, wide open. The sharp part is as deep as your thumb.", "Say what it costs in centimetres and seconds. Then let them choose.", [
                 .init("“Give me two thirds of a stop, and I give you all of it.”", "The cinematographer looks at you, and closes the iris a hair. You get nearly all of it.", 0, 0, 6, 10),
                 .init("Say nothing, and pray", "One line in three is sharp. Unfortunately not the good ones.", 0, -3, -2, -11, later: "In the edit, the scene is played almost entirely on the back of a head."),
                 .init("“That is impossible.”", "It is only very difficult. They ask somebody else next time.", -3, 0, -9, 0),
             ]),
-            work("fp.walk", "She will not stop where she stopped before. Keep the eyes.", seconds: 60),
+            work("fp.walk", "Harold will not stop where he stopped before. Keep his eyes sharp.", seconds: 60),
             call("Your stomach", "Take four was soft at the end. You felt it in your fingers. The director says: “Beautiful. Moving on.” Nobody looked at the big monitor.", "Your word is worth more than any monitor. It only stays worth that if you say it when it hurts.", [
                 .init("“I missed the last look. One more for me?”", "Nobody is angry. The next one is sharp, and a little better.", -4, 0, 7, 11),
                 .init("Tell the cinematographer in the car, tonight", "He is glad that you told him. The set is already being taken down.", 3, -7, -4, -6),
@@ -55,7 +55,7 @@ extension Shift {
                 .init("Stop measuring, and trust your eye", "Your eye is good to within twenty centimetres. The lens is good to within three.", 2, 0, 4, -10),
             ]),
         ]),
-        Shift(role: "clapper", title: "Four minutes left on the card", scene: "reel2", beats: [
+        Shift(role: "clapper", title: "Four minutes left on the card", scene: "thousand1", beats: [
             call("The number on the camera", "Four minutes left on the card. They are about to roll on a scene that ran for three minutes fifty in rehearsal. Everybody is on their marks.", "A minute before a take is cheap. A minute in the middle of one cannot be bought at any price.", [
                 .init("“New card. One minute.”", "Forty people wait for fifty seconds. The scene runs for four minutes twenty.", -2, 0, 6, 12),
                 .init("It will just fit", "It does, up to the word that everybody came for.", 2, -4, -10, -13, later: "The last word of that take exists only in your memory. It was very good."),
@@ -73,7 +73,7 @@ extension Shift {
                 .init("Correct the reports at home", "Your reports are right. The pictures still say 3.", -2, -2, -2, 0),
             ]),
         ]),
-        Shift(role: "dit", title: "One file, one o’clock", scene: "reel1", beats: [
+        Shift(role: "dit", title: "One file, one o’clock", scene: "lesson1", beats: [
             call("The screen, one in the morning", "One clip of two hundred and twelve fails the check. The camera team needs that card back at six. Production is on the phone: “Can we format?”", "Until everything has been checked three times you are not slow. You are the only one who still has the film.", [
                 .init("“No. Take a rental card. This one stays with me.”", "It costs eighty euros and a taxi. At two you copy it again on another reader, and it is all there.", -3, -4, 4, 14, later: "The clip was the ending. Nobody will ever know how close it was."),
                 .init("One of two hundred and twelve. Format it.", "Somebody will ask which one it was.", 6, 4, -5, -20, later: "It was the ending."),
@@ -91,7 +91,7 @@ extension Shift {
                 .init("“Absolutely not.”", "Quite right, and now you have an enemy with an office.", 1, 0, -7, 6),
             ]),
         ]),
-        Shift(role: "gaffer", title: "Sixty amperes", scene: "reel2", beats: [
+        Shift(role: "gaffer", title: "Sixty amperes", scene: "rooftop1", beats: [
             call("Darkness", "The whole building is out. Your four kilowatts, the coffee machine and the hair dryer met on one fuse. Everybody is waiting, and somebody is looking for a candle.", "Add it up before you plug it in. When it has happened anyway: find the reason first, and the switch afterwards.", [
                 .init("Everything off, spread the load over two lines, then the fuse", "Eight minutes. After that nothing ever goes out again.", -4, 0, 7, 8),
                 .init("Push the fuse back in", "Light! Everybody claps. It lasts for as long as the coffee takes to boil.", -7, -3, -4, -4, later: "The fuse box was warm all day. The electrician who came on Sunday did not say anything for a while."),
@@ -109,7 +109,7 @@ extension Shift {
                 .init("“No time.”", "It is true. Only now he will look at that corner all evening.", 4, 0, -6, -2),
             ]),
         ]),
-        Shift(role: "grip", title: "The squeak", scene: "chair1", beats: [
+        Shift(role: "grip", title: "The squeak", scene: "cemetery1", beats: [
             call("The track, metre three", "It squeaks. Only once, and only there, exactly where she says that she is not afraid. The sound mixer has taken off his headphones and is looking at you.", "Silence is something that you build. You hear it only when somebody forgot to.", [
                 .init("“Five minutes.” Wedges, talcum, and one of you kneeling on the joint", "You kneel through four takes. You have never been in a film so closely, and nobody will know.", -3, 0, 7, 11),
                 .init("Push faster over that spot", "It squeaks faster.", -2, 0, -3, -8),
@@ -127,13 +127,13 @@ extension Shift {
                 .init("One centimetre is nothing", "It was nothing. By evening it is three.", 4, 0, -15, 2, later: "They found the foot in the morning, half a metre deep. The arm had been lying in the grass since four."),
             ]),
         ]),
-        Shift(role: "sound", title: "Something is humming", scene: "inventory1", beats: [
+        Shift(role: "sound", title: "Something is humming", scene: "suitor1", beats: [
             call("Your headphones", "A hum, fifty hertz, very low. It is the fridge in the kitchen. The director wants to roll. Behind him somebody from the art department is eating a yoghurt out of it.", "Clean sound is made before the take. Afterwards there is only damage.", [
                 .init("Pull the plug, and leave your car keys in the fridge", "Silence. And nobody has ever forgotten to switch it on again if his keys were in it.", -1, 0, 6, 11),
                 .init("Record it. They can filter it later.", "They can. The voices then sound as if they came through a letterbox.", 3, -4, 0, -9),
                 .init("Pull the plug, and make a note", "You were going to remember it.", 0, -5, -8, 10, later: "On Monday the owner opened the fridge. The art department has sent flowers."),
             ]),
-            work("so.boom", "She turns her head on the third line. Be there first.", seconds: 60),
+            work("so.boom", "Bigelow waits before he says the two words that matter. Stay over him.", seconds: 60),
             call("The sky, again", "Take seven is the one. They have never been so good. In the middle of her confession a plane arrives, and it takes its time.", "Let them finish. Then get those words again at once, while they still mean them.", [
                 .init("Let it run, then ask for the words alone, right now", "Everybody stays where they are. She says it again, only for you, and it fits like a glove.", -2, 0, 8, 12),
                 .init("“Cut! Plane!”", "The plane goes away. So does the confession.", -5, -2, -11, -10),

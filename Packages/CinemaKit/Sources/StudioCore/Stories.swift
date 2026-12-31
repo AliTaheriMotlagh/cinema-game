@@ -128,11 +128,11 @@ public struct Story: Codable, Hashable, Identifiable, Sendable {
         }
     }
 
-    /// Every story that can be made into a film: those that real films tell, and the few that the lessons were written on.
-    public static let all: [Story] = practice + films
+    /// Every story that the game offers. All of them are scenes of real films, in the words of the film.
+    public static let all: [Story] = films
 
-    /// Scenes written for the lessons and for a day on the set. They are exercises and are never offered as famous films.
-    public static let practice: [Story] = [
+    /// The scenes on which the lessons stood before there were real ones. Films that somebody has begun with them still open.
+    private static let practice: [Story] = [
         Story(id: "reel", title: "The Last Reel", logline: "A retired projectionist hides the only copy of a film that could reopen a case.", genre: "Noir",
               parts: ["a": "Harlan, 60, projectionist", "b": "Vera, investigator"], scenes: [reelOffice, reelAlley], look: "ember"),
         Story(id: "inventory", title: "Inventory", logline: "A brother and sister divide their mother’s things. One item is not on the list.", genre: "Drama",
@@ -147,12 +147,12 @@ public struct Story: Codable, Hashable, Identifiable, Sendable {
 
     /// Scripts that the game used to offer. Nobody finds them any more, but a film that somebody has begun with one of them
     /// still opens.
-    static let retired: [Story] = away + after
+    static let retired: [Story] = practice + away + after
 
     public static func named(_ id: String) -> Story { all.first { $0.id == id } ?? retired.first { $0.id == id } ?? all[0] }
 
     /// The story in which a scene stands.
-    public static func of(_ scene: String) -> Story { all.first { $0.scenes.contains { $0.id == scene } } ?? all[0] }
+    public static func of(_ scene: String) -> Story { (all + retired).first { $0.scenes.contains { $0.id == scene } } ?? all[0] }
 
     static func l(_ part: String, _ text: String, _ e: Emotion) -> ScriptScene.Beat { .init(part: part, kind: .line(text), emotion: e) }
     static func p(_ part: String, _ seconds: Double, _ e: Emotion) -> ScriptScene.Beat { .init(part: part, kind: .pause(seconds), emotion: e) }

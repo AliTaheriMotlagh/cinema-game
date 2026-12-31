@@ -69,19 +69,31 @@ public struct FollowLesson: Sendable {
     public var scene: String
     public var prompt: String
     public var control: Control
-    /// Changes the lit set for this lesson. It is given everyone on their first marks.
+    /// The spoken line, counted from nought, with which the take begins, where the lesson needs only the end of a scene.
+    public var opens: Int?
+    /// Seconds after which the take is over, where the scene goes on for longer than the lesson needs.
+    public var lasts: Double?
+    /// Changes the lit set for this lesson. It is given everyone where they are when the take begins.
     public var dress: @Sendable (inout StageState, People) -> Void
     public var camera: @Sendable (CameraState, People) -> CameraState
 
     public init(
-        scene: String, prompt: String, control: Control, dress: @escaping @Sendable (inout StageState, People) -> Void = { _, _ in },
+        scene: String, prompt: String, control: Control, opens: Int? = nil, lasts: Double? = nil, dress: @escaping @Sendable (inout StageState, People) -> Void = { _, _ in },
         camera: @escaping @Sendable (CameraState, People) -> CameraState
     ) {
         self.scene = scene
         self.prompt = prompt
         self.control = control
+        self.opens = opens
+        self.lasts = lasts
         self.dress = dress
         self.camera = camera
+    }
+
+    /// The second of the performance at which the take begins: a breath before the line.
+    public func start(in play: Performance) -> Double {
+        guard let opens, case let lines = play.lines, lines.indices.contains(opens) else { return 0 }
+        return max(0, lines[opens].line.time - 0.7)
     }
 }
 

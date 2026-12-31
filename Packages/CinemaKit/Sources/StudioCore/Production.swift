@@ -145,6 +145,20 @@ public extension FilmProject {
     /// What an editor lays under the pictures until the composer arrives.
     static func temporaryMusic(for story: String) -> ScoreSettings {
         switch story {
+        // The scenes of real films. Nobody has the music of the film here, so each of them gets what its scene feels like.
+        case "subject": ScoreSettings(tempo: 96, minor: 0.3, tension: 0.05, density: 0.4, seed: 103)
+        case "suitor": ScoreSettings(tempo: 108, minor: 0.35, tension: 0.2, density: 0.45, seed: 107)
+        case "lesson": ScoreSettings(tempo: 112, minor: 0.1, tension: 0, density: 0.45, seed: 109)
+        case "enlist": ScoreSettings(tempo: 116, minor: 0.1, tension: 0.05, density: 0.5, seed: 113)
+        case "uniform": ScoreSettings(tempo: 66, minor: 0.45, tension: 0.05, density: 0.35, seed: 127)
+        case "author": ScoreSettings(tempo: 88, minor: 0.3, tension: 0.15, density: 0.35, seed: 131)
+        case "park": ScoreSettings(tempo: 58, minor: 0.6, tension: 0.05, density: 0.35, seed: 137)
+        case "murder": ScoreSettings(tempo: 64, minor: 0.95, tension: 0.5, density: 0.2, seed: 139)
+        case "ring": ScoreSettings(tempo: 124, minor: 0.1, tension: 0.05, density: 0.5, seed: 149)
+        case "thousand": ScoreSettings(tempo: 104, minor: 0.15, tension: 0.15, density: 0.4, seed: 151)
+        case "rooftop": ScoreSettings(tempo: 60, minor: 0.85, tension: 0.4, density: 0.3, seed: 157)
+        case "cemetery": ScoreSettings(tempo: 54, minor: 0.95, tension: 0.65, density: 0.15, seed: 163)
+        // Scripts that are offered to nobody any more.
         case "inventory": ScoreSettings(tempo: 62, minor: 0.3, tension: 0.05, density: 0.35, seed: 4)
         case "salt": ScoreSettings(tempo: 74, minor: 0.9, tension: 0.6, density: 0.2, seed: 9)
         case "notes": ScoreSettings(tempo: 104, minor: 0.05, tension: 0, density: 0.45, seed: 12)

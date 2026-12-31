@@ -433,7 +433,7 @@ final class RollCreditsUITests: XCTestCase {
 
     /// Two cameras on a scene: one is changed, one is taken for the film, and the pictures are guessed.
     func testCameraTest() {
-        launch("-openFilm", "reel", "-openCameras")
+        launch("-openFilm", "ring", "-openCameras")
         tap("camera.b", timeout: 60)
         tap("part.stop")
         tap("more.stop")
@@ -568,13 +568,13 @@ final class RollCreditsUITests: XCTestCase {
         tap("stay")
         tap("back")
         tap("goHome")
-        XCTAssertTrue(element("set.reel1").waitForExistence(timeout: 20), "The way home does not lead to the board")
+        XCTAssertTrue(element("set.murder1").waitForExistence(timeout: 20), "The way home does not lead to the board")
         keep("The board")
     }
 
     /// Plays a scene with one finger, from the call sheet to the card at the door, and puts it into a film.
     func testSceneOnTheSet() throws {
-        launch("-openFloor", "reel1")
+        launch("-openFloor", "murder1")
         XCTAssertTrue(element("walkIn").waitForExistence(timeout: 180), "The studio was never lit")
         reach("job.set.act")
         tap("walkIn")
@@ -606,7 +606,7 @@ final class RollCreditsUITests: XCTestCase {
 
     /// Every page of the cutting room: what is touched changes, and what was changed can be taken back.
     func testCuttingRoom() {
-        launch("-openFilm", "reel", "-openJob", "editing")
+        launch("-openFilm", "ring", "-openJob", "editing")
         XCTAssertTrue(element("split").waitForExistence(timeout: 300), "The cutting room never opened")
         // The timeline follows the finger, and the clock goes along.
         let clock = element("clock"), before = clock.label
@@ -664,7 +664,7 @@ final class RollCreditsUITests: XCTestCase {
     /// From the title to a line of a film, spoken into the microphone. A simulator hears nobody, and the room says so.
     func testDubbingRoom() {
         launch("-openVoices")
-        reach("dub.reel")
+        reach("dub.murder")
         XCTAssertTrue(element("record").waitForExistence(timeout: 300), "The booth never opened")
         app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'say.'")).element(boundBy: 1).tap()
         keep("The booth")
@@ -699,7 +699,7 @@ final class RollCreditsUITests: XCTestCase {
 
     /// In the middle of a cut that plays, and in the middle of filming.
     func testAwayWhileEditingAndFilming() {
-        launch("-openFilm", "reel", "-openJob", "camera")
+        launch("-openFilm", "ring", "-openJob", "camera")
         XCTAssertTrue(element("take").waitForExistence(timeout: 240), "The set was never ready")
         tap("take")
         Thread.sleep(forTimeInterval: 4)
@@ -733,7 +733,7 @@ final class RollCreditsUITests: XCTestCase {
 
     /// In the middle of the lab's work. It waits, and goes on.
     func testAwayWhileExporting() {
-        launch("-openFilm", "reel", "-openPremiere", "-draftExport")
+        launch("-openFilm", "ring", "-openPremiere", "-draftExport")
         XCTAssertTrue(element("screen").waitForExistence(timeout: 300), "The film never started")
         element("screen").tap()
         tap("toReviews")
@@ -750,7 +750,7 @@ final class RollCreditsUITests: XCTestCase {
     /// work on it, and the one after that begins on the title.
     func testClosedWhileAway() {
         let player = ["-hush", "YES", "-vault", "away-\(UUID().uuidString)"]
-        app.launchArguments = player + ["-openFilm", "inventory", "-openJob", "casting"]
+        app.launchArguments = player + ["-openFilm", "murder", "-openJob", "casting"]
         app.launch()
         tap("cast.ruth", timeout: 60)
         XCUIDevice.shared.press(.home)
@@ -770,7 +770,7 @@ final class RollCreditsUITests: XCTestCase {
 
     /// A finger on the colour wheel that wants to see the rest of the panel gets to see it, and no colour changes.
     func testWheelLetsThePanelScroll() {
-        launch("-openFilm", "inventory", "-openJob", "colour")
+        launch("-openFilm", "murder", "-openJob", "colour")
         let ball = element("ball.Highlights")
         XCTAssertTrue(ball.waitForExistence(timeout: 240), "There is no ball")
         for name in ["Shadows", "Middle", "Highlights"] {
@@ -799,7 +799,7 @@ final class RollCreditsUITests: XCTestCase {
 
     /// Recasts a film, leaves the rest to the company, and sits through the premiere.
     func testFilmBuilderToPremiere() {
-        launch("-openFilm", "inventory", "-draftExport")
+        launch("-openFilm", "murder", "-draftExport")
         XCTAssertTrue(element("job.casting").waitForExistence(timeout: 30))
         keep("Production board")
         tap("job.casting")

@@ -91,7 +91,8 @@ struct FloorPause: View {
         VStack(spacing: px(8)) {
             VStack(alignment: .leading, spacing: px(9)) {
                 Text(say("What your hands do")).font(.title(20)).accessibilityAddTraits(.isHeader)
-                ForEach(host.board == nil ? FloorControl.all(for: host.hands.kind) : FloorControl.desk(for: host.hands.kind)) { ControlCaps(control: $0) }
+                let list = host.board == nil ? FloorControl.all(for: host.hands.kind) : FloorControl.desk(for: host.hands.kind), most = list.map(\.caps.count).max() ?? 1
+                ForEach(list) { ControlCaps(control: $0, most: most) }
             }
             .frame(maxWidth: .infinity, alignment: .leading).monitorPanel(14).readByRemote()
             Breaker(title: "Background sound", isOn: Binding(get: { !game.isMuted }, set: { game.isMuted = !$0 })).padding(.horizontal, px(14))

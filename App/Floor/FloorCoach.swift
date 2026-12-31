@@ -128,12 +128,14 @@ struct FloorControl: Identifiable {
 struct ControlCaps: View {
     var control: FloorControl
     var isLarge = false
+    /// How many keys stand side by side in the longest line of the list. A finger is one picture, and its words stand right beside it.
+    var most = 4
 
     private var side: CGFloat { px(isLarge ? 30 : 23) }
 
     var body: some View {
         HStack(spacing: px(isLarge ? 13 : 10)) {
-            HStack(spacing: px(4)) { ForEach(control.caps, id: \.self) { cap($0) } }.environment(\.layoutDirection, .leftToRight).frame(minWidth: isLarge ? nil : px(104), alignment: .leading)
+            HStack(spacing: px(4)) { ForEach(control.caps, id: \.self) { cap($0) } }.environment(\.layoutDirection, .leftToRight).frame(minWidth: isLarge ? nil : px(26) * CGFloat(most), alignment: .leading)
             Text(control.text.said).font(.label(isLarge ? 16 : 13.5)).foregroundStyle(.white).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .combine)

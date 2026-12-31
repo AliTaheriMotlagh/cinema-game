@@ -23,7 +23,7 @@ enum Tour {
             await visit(game, "02-classics", [.classics], seconds: 2)
             await visit(game, "02-classic", [.classics, .classic("closeup")], seconds: 2)
             await visit(game, "03-voices", [.voices], seconds: 3)
-            let film = game.newFilm(.named("reel"))
+            let film = game.newFilm(.named("ring"))
             await visit(game, "04-board", [.films, .film(film.id)], seconds: 3)
             await cutting(game, film.id)
             await visit(game, "05-colour", [.films, .film(film.id), .job(film.id, .colour)], seconds: 5)
@@ -50,7 +50,7 @@ enum Tour {
         await stop("floor-board", seconds: 1.5)
         var isOver = false
         game.guide = { await stop("floor-\($0)", seconds: 0.4); isOver = $0 == "after" }
-        game.path = [.sets, .floor(LaunchPlan.current.floor ?? "reel1")]
+        game.path = [.sets, .floor(LaunchPlan.current.floor ?? "murder1")]
         await until(500) { isOver }
         game.guide = nil
         game.path = []
@@ -147,7 +147,7 @@ enum Tour {
             game.guide = nil
         }
 
-        var film = game.newFilm(.named("inventory"))
+        var film = game.newFilm(.named("murder"))
         let id = film.id
         film.obey(.oneLens)
         game.store(film)
@@ -264,7 +264,7 @@ enum Tour {
             game.guide = nil
             await stop("\(lesson.id)-review", seconds: 1.5)
         }
-        let film = game.newFilm(.named("reel"))
+        let film = game.newFilm(.named("ring"))
         await visit(game, "10-direction", [.films, .film(film.id), .job(film.id, .direction)], seconds: 4)
     }
 

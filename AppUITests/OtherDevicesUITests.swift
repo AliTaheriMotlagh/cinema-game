@@ -188,7 +188,7 @@ final class OtherDevicesUITests: XCTestCase {
 
     /// Leaves a whole film to the company, watches the start, and reads the reviews.
     func testFilmToReviews() {
-        launch("-openFilm", "inventory", "-draftExport")
+        launch("-openFilm", "murder", "-draftExport")
         press("premiere")
         #if os(tvOS)
         XCTAssertTrue(element("toReviews").waitForExistence(timeout: 400), "The film never started")
@@ -233,8 +233,8 @@ final class OtherDevicesUITests: XCTestCase {
             (["-openLesson", "dp.nd", "-walkOn"], ["dial.Iris.up", "take", "dial.Iris.down", "tool.sensitivity", "showMe", "back"]),
             (["-openLesson", "sd.mix", "-walkOn"], ["showMe", "print", "back"]),
             (["-openLesson", "ad.day", "-walkOn"], ["showMe", "back"]),
-            (["-openFilm", "inventory", "-openJob", "casting"], ["jobDone", "back"]),
-            (["-openFilm", "inventory", "-openJob", "lighting"], ["jobDone", "back"]),
+            (["-openFilm", "murder", "-openJob", "casting"], ["jobDone", "back"]),
+            (["-openFilm", "murder", "-openJob", "lighting"], ["jobDone", "back"]),
         ]
         for place in places {
             launch(place.open)

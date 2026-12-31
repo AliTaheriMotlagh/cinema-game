@@ -1,28 +1,28 @@
 /// Days of the people who make a film possible before anybody shouts action.
 extension Shift {
     static let office: [Shift] = [
-        Shift(role: "story", title: "They love it, but", scene: "reel1", beats: [
-            call("The producer, delighted", "“We love your projectionist. One small thing: could he be thirty, and could he and the investigator fall in love?”", "Find out what a note is afraid of. Then you can fix the fear and keep the story.", [
-                .init("“What worries you about him being old?”", "“That nobody will care about a man in a room.” Now you know what you have to solve, and it is not his age.", -2, 0, 5, 9),
-                .init("“Of course. Thirty.”", "Everybody is happy until Thursday, when nobody can remember what the film was about.", 3, 4, -2, -14, later: "The new draft is about two attractive people and a reel. There are eleven of those this year."),
+        Shift(role: "story", title: "They love it, but", scene: "murder1", beats: [
+            call("The producer, delighted", "“We love your poisoned man. One small thing: could they find a cure, and could he marry his secretary?”", "Find out what a note is afraid of. Then you can fix the fear and keep the story.", [
+                .init("“What worries you about his dying?”", "“That nobody will care about a man who is as good as dead.” Now you know what you have to solve, and it is not his death.", -2, 0, 5, 9),
+                .init("“Of course. A cure.”", "Everybody is happy until Thursday, when nobody can remember what the film was about.", 3, 4, -2, -14, later: "The new draft is about two attractive people and a hospital. There are eleven of those this year."),
                 .init("“Then find another writer.”", "The room goes quiet. The idea is still yours, and so is the rent.", -4, -8, -8, 4),
             ]),
-            call("Your phone, 7 in the morning", "Another film is announced: a retired projectionist, a hidden reel. They start shooting in May.", "Nobody owns a situation. What you own is how you look at it.", [
-                .init("Read what they announced, and write down what only yours has", "They have a treasure hunt. You have a man who is ashamed. Those are two films.", -3, 0, 3, 8, later: "The other film came out first. Yours was the one people wrote to each other about."),
+            call("Your phone, 7 in the morning", "Another film is announced: a poisoned man, a few days left. They start shooting in May.", "Nobody owns a situation. What you own is how you look at it.", [
+                .init("Read what they announced, and write down what only yours has", "They have a hunt. You have a man who wakes up when it is too late. Those are two films.", -3, 0, 3, 8, later: "The other film came out first. Yours was the one people wrote to each other about."),
                 .init("Give it up. They were faster.", "Two years go into a drawer because of nine lines in a newspaper.", 2, -6, -6, -8),
-                .init("Change everything, quickly", "By evening he is a lighthouse keeper with a box. It has become nobody’s story.", -8, -2, -2, -8),
+                .init("Change everything, quickly", "By evening he is a lighthouse keeper with a cough. It has become nobody’s story.", -8, -2, -2, -8),
             ]),
             work("id.keep", "Somebody wants to change everything. Know what it dies without.", seconds: 100),
-            call("A woman you have never met", "“The man with the reel. That is my father, is it not? He told you that at the wedding.” It is. He did.", "A true story has people in it who will still be there after the premiere. Ask them early, while no is still a possible answer.", [
+            call("A woman you have never met", "“The man who has only a few days left. That is my father, is it not? You sat beside him at the wedding.” It is. You did.", "A true story has people in it who will still be there after the premiere. Ask them early, while no is still a possible answer.", [
                 .init("“Yes. May I tell you what I made of it, before anybody films it?”", "She listens for an hour. Two things have to go, and she gives you a better one.", -5, 0, 5, 9, later: "At the premiere she sat in the front row, and she had brought him."),
                 .init("“It is only inspired by him.”", "That is what everybody says. She hangs up politely.", 2, -8, -4, -2, later: "A letter from her lawyer arrived in the week of the premiere."),
                 .init("Change the name and the city, and hope", "Everyone who was at that wedding will know him by the second scene.", 1, -5, -5, -3),
             ]),
         ]),
-        Shift(role: "writer", title: "New pages by morning", scene: "reel1", beats: [
-            call("The 1st AD, at nine in the evening", "“We lost the cinema. Tomorrow’s fire has to happen somewhere else. We have the office, two actors, and no fire.”", "What you cannot show, somebody has to come back from. It is often the better scene.", [
-                .init("He comes into the office and smells of smoke", "One line about the smoke, one coat, two faces. It costs nothing, and it is worse than any fire.", 5, 9, 4, 8, later: "The critics mentioned the fire that is never shown. Nobody mentioned the budget."),
-                .init("He describes the fire for a page and a half", "It is all there, and nobody can see it. The actor asks what he is doing while he talks.", 3, 6, -3, -7),
+        Shift(role: "writer", title: "New pages by morning", scene: "enlist1", beats: [
+            call("The 1st AD, at nine in the evening", "“We lost the bridge. Tomorrow’s train crash has to happen somewhere else. We have an office, two actors, and no train.”", "What you cannot show, somebody has to come back from. It is often the better scene.", [
+                .init("He comes into the office, black with soot, and asks for a glass of water", "One hand that shakes, one glass, two faces. It costs nothing, and it is worse than any crash.", 5, 9, 4, 8, later: "The critics mentioned the crash that is never shown. Nobody mentioned the budget."),
+                .init("He describes the crash for a page and a half", "It is all there, and nobody can see it. The actor asks what he is doing while he talks.", 3, 6, -3, -7),
                 .init("“Then we do not shoot tomorrow.”", "Forty people get a free day, and somebody has to pay for it.", -12, -10, -5, 0),
             ]),
             work("wr.subtext", "The actors have the new pages. Take out everything that says what it means.", seconds: 120),
@@ -32,12 +32,12 @@ extension Shift {
                 .init("“The words stay as they are.”", "They stay. So does the look that she gives you.", 2, 0, -10, 1),
             ]),
             call("The table read. Page 84.", "The twist. Eleven people read it aloud, and nobody looks up. One turns the page too early.", "The room never lies. Its explanations do. Go back to where they stopped leaning forward.", [
-                .init("Ask where they first guessed it", "“Page 31. The bit with the coat.” So the trouble is on page 31, not here.", -3, 0, 4, 11),
+                .init("Ask where they first guessed it", "“Page 31. The bit with the letter.” So the trouble is on page 31, not here.", -3, 0, 4, 11),
                 .init("Make the twist bigger", "Now nobody guesses it, because nobody could. They do not believe it either.", -5, -2, -2, -9),
                 .init("They were tired. It will work on screen.", "It will be the same page, only forty metres wide.", 3, 0, -3, -9, later: "In the first screening, a whole row looked at its watch in minute 84."),
             ]),
         ]),
-        Shift(role: "producer", title: "Eight days before the first day", scene: "reel1", beats: [
+        Shift(role: "producer", title: "Eight days before the first day", scene: "ring1", beats: [
             call("Your biggest investor", "“I am out. Nothing personal.” That is a fifth of the film, and the trucks are booked.", "A smaller film that knows it is small beats a big one with holes. Tell your partners before they hear it.", [
                 .init("Call the director tonight, and cut together", "It hurts until two in the morning. Then there is a film that costs four fifths, and it is the same film.", -4, 8, 6, 6, later: "The street scene you gave up is the one nobody missed."),
                 .init("Say nothing, and look for money while you shoot", "You learn to smile in corridors. In week two the camera hire asks for its deposit.", 4, -13, -9, -3, later: "The crew found out from the caterer that nobody had paid the caterer."),
@@ -55,7 +55,7 @@ extension Shift {
                 .init("“There is no money.”", "You both know that it is not true. From now on she counts what you tell her.", 5, 6, -12, -5),
             ]),
         ]),
-        Shift(role: "locations", title: "The neighbour with the lawnmower", scene: "inventory1", beats: [
+        Shift(role: "locations", title: "The neighbour with the lawnmower", scene: "suitor1", beats: [
             call("Through the window, during a take", "A lawnmower. It started exactly when you shouted quiet. It is his garden, and he is looking at you.", "Nobody owes you silence. People give it to somebody who knocked on their door before the trucks came.", [
                 .init("Go over, say your name, and ask when it would suit him", "He wants to mow until eleven. He also wants to see a camera. At ten he is sitting beside the sound mixer, quiet as a church.", -4, 2, 7, 6, later: "He watched the trucks for you all night. Somebody had been at the cable van."),
                 .init("Give him two hundred to stop", "He stops. By noon three more neighbours have discovered their gardens.", 4, -10, 0, 1),
@@ -73,7 +73,7 @@ extension Shift {
                 .init("Find out who did it first", "It was somebody. Everybody has a theory, and nobody has a floor.", -6, 0, -8, 0),
             ]),
         ]),
-        Shift(role: "ad", title: "Ninety minutes behind", scene: "reel2", beats: [
+        Shift(role: "ad", title: "Ninety minutes behind", scene: "cemetery1", beats: [
             call("Your watch, 11:40", "Ninety minutes behind, and lunch is at one. Four shots are left in this scene, and the next scene has a child in it who must be home by three.", "The day has things that can move and things that cannot. Do the ones that cannot first.", [
                 .init("Take the child now. This scene waits, lit as it is.", "The lamps stay, the door closes, and the child is brilliant because nobody has kept her waiting.", 9, 3, 5, 6),
                 .init("Finish here, but faster", "You take four worse shots. At ten to three a girl puts on her coat and goes home.", -8, -8, -5, -6, later: "The child came back on another day, with two teeth fewer."),
@@ -91,14 +91,14 @@ extension Shift {
                 .init("Shoot the reverse without him", "Clever, and it saves the hour. She plays the whole scene to a tennis ball.", 6, 2, -2, -5),
             ]),
         ]),
-        Shift(role: "casting", title: "The nephew", scene: "notes1", beats: [
-            call("The producer, not quite looking at you", "“My sister’s boy would be a wonderful Danny. Just let him read. No pressure at all.”", "Let everybody read, by the same rules, in front of the same camera. Then the tape says no, and you do not have to.", [
+        Shift(role: "casting", title: "The nephew", scene: "lesson1", beats: [
+            call("The producer, not quite looking at you", "“My sister’s boy would be a wonderful Johnny. Just let him read. No pressure at all.”", "Let everybody read, by the same rules, in front of the same camera. Then the tape says no, and you do not have to.", [
                 .init("“Gladly. Tuesday at ten, the same pages as everybody.”", "He is nice, and he cannot do it. On Wednesday the producer watches the tape and says it before you can.", -3, 0, 5, 7),
                 .init("“The part is gone.”", "It is not, and he knows. You will need that signature next week.", 3, -4, -7, 2),
                 .init("Give the boy a smaller part", "He has two lines, and he has invited his friends to the set.", 2, 4, -3, -7, later: "His two lines are in the trailer. People have made a song of them."),
             ]),
             call("The door, number fourteen", "She is right for it. You saw it when she walked in. Then the red light goes on, and she forgets everything: words, hands, her name.", "You are not testing nerves. You are looking for the person who will be there on day nineteen.", [
-                .init("Turn off the light, and talk about the bus here", "She tells you about the bus. In the middle of it you say the first line, and she answers as Nell.", -5, 0, 8, 12, later: "She thanked you from the stage, two years later. The bus was in the speech."),
+                .init("Turn off the light, and talk about the bus here", "She tells you about the bus. In the middle of it you say the first line, and she answers as Barbra.", -5, 0, 8, 12, later: "She thanked you from the stage, two years later. The bus was in the speech."),
                 .init("“Thank you, we will let you know.”", "The next one remembers all the words.", 5, 0, -5, -9),
                 .init("“Again, from the top, and relax.”", "Nobody in history has relaxed because of that.", -3, 0, -5, -5),
             ]),
@@ -109,8 +109,8 @@ extension Shift {
                 .init("Let the six o’clock pass", "At ten past she is somebody else’s. At half past, everybody asks why nobody told them.", 1, 3, -9, 2),
             ]),
         ]),
-        Shift(role: "marketing", title: "One picture for everybody", scene: "reel2", beats: [
-            call("The distributor, on a screen", "“The shot where the reel burns. That is the trailer.” It is the best shot you have. It is also the last one in the film.", "A trailer sells the question. Whoever buys the answer stays at home.", [
+        Shift(role: "marketing", title: "One picture for everybody", scene: "uniform1", beats: [
+            call("The distributor, on a screen", "“The shot where the bridge burns. That is the trailer.” It is the best shot you have. It is also the end of the film.", "A trailer sells the question. Whoever buys the answer stays at home.", [
                 .init("Cut to black as he strikes the match", "Nobody breathes. In the comments, four thousand people ask what he did.", -3, 2, 3, 13),
                 .init("Give it to them. It is only one second.", "Within an hour somebody has made a picture of that second, with a circle round it.", 4, 6, -5, -12, later: "“Good film, but I had seen the ending,” wrote nine out of ten."),
                 .init("“I will not cut a trailer from it at all.”", "Principled. The cinema shows somebody else’s trailer in that minute.", 0, -8, -5, 2),

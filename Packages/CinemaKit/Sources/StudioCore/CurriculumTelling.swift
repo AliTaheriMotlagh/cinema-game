@@ -40,9 +40,9 @@ extension Curriculum {
     ]
 
     private static let diEyes: Lesson = stage(
-        "di.eyes", "director", "Whose eyes are these?", "Every shot belongs to somebody. Stand where Vera stands, at the height of her eyes and close to the line along which she looks, and the audience is on her side before she has said a word. Move the camera one step away, and she is alone again.",
-        steps: ["This camera belongs to nobody.", "Bring it to Vera’s side, at the height of her eyes.", "Leave her out of the picture. Harlan now looks almost at us."],
-        tools: [.move, .height, .lens, .focus], goals: [Goal("Close to her line of sight", .offEyeline("a", "b"), 0...12), Goal("At Vera’s eye height", .heightAboveEyes("b"), -0.12...0.12), Goal("Vera out of the picture", .offScreen("b"), 1...1), Goal("Harlan, medium shot", .headsInFrame("a"), 1.8...5.5), Goal("Harlan sharp", .softness("a"), 0...1.4)],
+        "di.eyes", "director", "Whose eyes are these?", "Every shot belongs to somebody. Stand where Hildy stands, at the height of her eyes and close to the line along which she looks, and the audience is on her side before she has said a word. Move the camera one step away, and she is alone again.",
+        steps: ["This camera belongs to nobody.", "Bring it to Hildy’s side, at the height of her eyes.", "Leave her out of the picture. Walter now looks almost at us."],
+        tools: [.move, .height, .lens, .focus], goals: [Goal("Close to her line of sight", .offEyeline("a", "b"), 0...12), Goal("At Hildy’s eye height", .heightAboveEyes("b"), -0.12...0.12), Goal("Hildy out of the picture", .offScreen("b"), 1...1), Goal("Walter, medium shot", .headsInFrame("a"), 1.8...5.5), Goal("Walter sharp", .softness("a"), 0...1.4)],
         start: setup("office", officeTwo, haze: 0.35, camera: camera(2.8, lens: 35)), prepare: all(lamp("key", "Key", "panel", 45, 30, 1.6, 0.2, kelvin: 3400), frame(6.6, 62, raise: 0.5, lens: 18, eyes: SIMD2(0.8, 0.36))),
         solve: { s, people in
             guard let a = people["a"], let b = people["b"] else { return }
@@ -63,11 +63,11 @@ extension Curriculum {
     )
 
     private static let genres: [SpotLesson.Still] = {
-        let harlan: [(String, String, Float, Float, Float)] = [("a", "walter", -0.3, 0.7, 0)]
+        let walter: [(String, String, Float, Float, Float)] = [("a", "walter", -0.3, 0.7, 0)]
         return [
-            .init(setup("office", harlan, haze: 0.05, camera: camera(4, wb: 4300, lens: 32, aspect: .academy), look: "meadow"), .neutral, frame: all(frame(7.5, 0, lens: 32, eyes: SIMD2(0.5, 0.42)), lamp("key", "Key", "book", 12, 22, 2.4, 0, kelvin: 4300), lamp("fill", "Fill", "book", -35, 15, 2.6, -0.8, kelvin: 4300), shine("walls", "book", -0.4, 2.5, 2.2, at: SIMD3(0, 1.5, -2.5), -0.4, kelvin: 4300))),
-            .init(setup("office", harlan, haze: 0.4, camera: camera(1.6, wb: 3800, lens: 85, aspect: .academy), look: "ember"), .tender, frame: all(frame(2.3, 28, lens: 85, eyes: SIMD2(0.42, 0.38)), lamp("key", "Key", "softbox", 50, 22, 1.8, 0, kelvin: 3000), lamp("rim", "Rim", "fresnel650", 150, 40, 2.2, 0.9, kelvin: 2900, beam: 30))),
-            .init(setup("office", harlan, haze: 0.55, camera: camera(2.8, wb: 3600, lens: 25, aspect: .academy), look: "harbour"), .suspicious, frame: all(frame(4.6, -24, raise: -0.6, lens: 25, eyes: SIMD2(0.62, 0.34)), lamp("key", "Key", "fresnel650", 96, 18, 2, 0.2, beam: 22), lamp("back", "Back|a lamp", "fresnel650", 170, 50, 2.4, 0.4, kelvin: 5600, beam: 34))),
+            .init(setup("office", walter, haze: 0.05, camera: camera(4, wb: 4300, lens: 32, aspect: .academy), look: "meadow"), .neutral, frame: all(frame(7.5, 0, lens: 32, eyes: SIMD2(0.5, 0.42)), lamp("key", "Key", "book", 12, 22, 2.4, 0, kelvin: 4300), lamp("fill", "Fill", "book", -35, 15, 2.6, -0.8, kelvin: 4300), shine("walls", "book", -0.4, 2.5, 2.2, at: SIMD3(0, 1.5, -2.5), -0.4, kelvin: 4300))),
+            .init(setup("office", walter, haze: 0.4, camera: camera(1.6, wb: 3800, lens: 85, aspect: .academy), look: "ember"), .tender, frame: all(frame(2.3, 28, lens: 85, eyes: SIMD2(0.42, 0.38)), lamp("key", "Key", "softbox", 50, 22, 1.8, 0, kelvin: 3000), lamp("rim", "Rim", "fresnel650", 150, 40, 2.2, 0.9, kelvin: 2900, beam: 30))),
+            .init(setup("office", walter, haze: 0.55, camera: camera(2.8, wb: 3600, lens: 25, aspect: .academy), look: "harbour"), .suspicious, frame: all(frame(4.6, -24, raise: -0.6, lens: 25, eyes: SIMD2(0.62, 0.34)), lamp("key", "Key", "fresnel650", 96, 18, 2, 0.2, beam: 22), lamp("back", "Back|a lamp", "fresnel650", 170, 50, 2.4, 0.4, kelvin: 5600, beam: 34))),
         ]
     }()
 
@@ -86,28 +86,34 @@ extension Curriculum {
         ]))
     )
 
-    private static func salt(_ who: [(String, String, Float, Float, Float)], hour: Double, nd: Double, without: Set<String> = []) -> Setup {
-        var s = setup("desert", who, hour: hour, haze: 0.12, camera: camera(5.6, wb: 5600, ei: 400, nd: nd, lens: 32, aspect: .academy), look: "postcard")
-        s.state.struck = without
-        return s
+    /// The room of the captain in “D.O.A.”, seen from behind his table.
+    private static func station(_ who: [(String, String, Float, Float, Float)]) -> Setup {
+        setup("interview", who, hour: 23, haze: 0.35, camera: camera(2.8, wb: 3600, lens: 28, aspect: .academy), look: "nitrate")
     }
+    private static let beforeTheTable: Change = all(shine("key", "panel", -1.3, 2.2, -0.9, at: SIMD3(0.15, 1.55, 0.75), 0, kelvin: 3400), stand(0.35, 1.45, -1.9, at: SIMD3(0.1, 1.2, 1), lens: 28))
+
+    /// The place beside the engine in “The General”, as our courtyard plays it.
+    private static func beside(_ who: [(String, String, Float, Float, Float)]) -> Setup {
+        setup("yard", who, hour: 13, haze: 0.1, camera: camera(5.6, wb: 5600, ei: 400, nd: 4, lens: 35, aspect: .academy), look: "nitrate")
+    }
+    private static let besideTheEngine: Change = stand(-1.5, 1.45, 2.2, at: SIMD3(1.2, 1.15, -1.6), lens: 35)
 
     private static let diRhyme: Lesson = .init(
         id: "di.rhyme", role: "director", title: "First and last", principle: "The first picture asks something, and the last one answers it. When both share a place or a frame, we see at one glance how far we have come. Often it is enough to show the same picture with one thing missing.",
-        steps: ["Look at the first picture of the film.", "Choose the last one that answers it."], activity: .spot(SpotLesson(rounds: [
-            .init(question: "Salt Road begins like this. How does it end?", first: .init(salt([("a", "ruth", 1.35, -1.75, -20)], hour: 15.5, nd: 6), frame: stand(0.2, 1.5, 3.6, at: SIMD3(1.9, 1.2, -2.6), lens: 32)), caption: "First picture", pictures: [
-                .init(salt([("a", "ruth", -0.9, 0.2, 40)], hour: 18.1, nd: 2), .amused, frame: all(frame(2, 12, lens: 65), lamp("key", "Key", "softbox", 40, 20, 1.8, 0, kelvin: 3000))),
-                .init(salt([], hour: 15.5, nd: 6, without: ["covered car"]), frame: stand(0.2, 1.5, 3.6, at: SIMD3(1.9, 1.2, -2.6), lens: 32)),
-                .init(salt([], hour: 17.6, nd: 3), frame: stand(1.5, 1.3, 1.5, at: SIMD3(-6, 2.2, -9), lens: 32)),
+        steps: ["Look at the first picture.", "Choose the last one that answers it."], activity: .spot(SpotLesson(rounds: [
+            .init(question: "“D.O.A.”: a man tells the captain that he has been murdered. What is the last picture?", first: .init(station([("a", "julian", 0.15, 0.75, 180)]), .sad, frame: beforeTheTable), caption: "First picture", pictures: [
+                .init(station([("a", "julian", 0.15, 0.75, 180)]), .sad, frame: all(lamp("key", "Key", "panel", 40, 30, 1.6, 0.1, kelvin: 3400), frame(1.9, 14, lens: 65))),
+                .init(station([]), frame: beforeTheTable),
+                .init(station([("a", "otis", -0.55, 0.55, 150)]), .suspicious, frame: all(lamp("key", "Key", "panel", 45, 30, 1.6, 0, kelvin: 3400), frame(3.4, -20, lens: 40))),
             ], options: [
-                .init(title: "She smiles by the fire", detail: "", isRight: false, why: "A pleasant picture. It could end any film, so it does not end this one."), .init(title: "The same road, and nothing on it", detail: "", isRight: true, why: "The same frame. The car is gone, and so is she. We do the rest."), .init(title: "The mountains at sunset", detail: "", isRight: false, why: "Beautiful and new. A new picture begins something, and you wanted to stop.")
+                .init(title: "His face, very near", detail: "", isRight: false, why: "Strong, but we have looked at that face for the whole film. It answers nothing new."), .init(title: "The same table, and nobody before it", detail: "", isRight: true, why: "The same frame. He has told his story to the end, and the captain has three words written under it: dead on arrival. We do the rest."), .init(title: "The captain, alone", detail: "", isRight: false, why: "Now it is his story. It never was.")
             ]),
-            .init(question: "The Last Reel begins with Harlan behind his desk. And at the end?", first: .init(setup("office", [("a", "walter", 0.55, -1.75, 0)], haze: 0.4, camera: camera(2, lens: 32, aspect: .academy), look: "ember"), frame: all(lamp("key", "Key", "panel", 50, 30, 1.7, -0.1, kelvin: 3300), stand(0.4, 1.45, 2.4, at: SIMD3(0.45, 1.3, -1.6), lens: 32))), caption: "First picture", pictures: [
-                .init(setup("office", [("a", "ines", 0.55, -1.75, 0)], haze: 0.4, camera: camera(2, lens: 32, aspect: .academy), look: "ember"), frame: all(lamp("key", "Key", "panel", 50, 30, 1.7, -0.1, kelvin: 3300), stand(0.4, 1.45, 2.4, at: SIMD3(0.45, 1.3, -1.6), lens: 32))),
-                .init(setup("alley", [("a", "walter", 0.2, -3.4, 0)], haze: 0.4, wet: 0.9, camera: camera(2, lens: 40, aspect: .academy), look: "ember"), .sad, frame: all(lamp("key", "Key", "tube", 40, 25, 1.6, 0, kelvin: 3000), frame(3, 15, lens: 40))),
-                .init(setup("office", [("a", "walter", 0.55, -1.75, 0)], haze: 0.4, camera: camera(2, lens: 75, aspect: .academy), look: "ember"), .sad, frame: all(lamp("key", "Key", "panel", 50, 30, 1.7, 0.1, kelvin: 3300), frame(1.8, 15, lens: 75))),
+            .init(question: "“The General”: Annabelle has left him alone beside his engine. And at the end?", first: .init(beside([("a", "navid", 1.15, -1.55, -30)]), .sad, frame: besideTheEngine), caption: "First picture", pictures: [
+                .init(beside([("a", "navid", 1.0, -1.5, 50), ("b", "ruth", 1.55, -1.45, -65)]), .tender, frame: besideTheEngine),
+                .init(beside([("a", "navid", 1.15, -1.55, -30)]), .amused, frame: frame(1.9, 12, lens: 65)),
+                .init(beside([]), frame: besideTheEngine),
             ], options: [
-                .init(title: "The same desk. Now Vera stands behind it.", detail: "", isRight: true, why: "One frame, another person. She has taken his place, and his secret with it."), .init(title: "He walks away through the alley", detail: "", isRight: false, why: "He leaves, but we never learn what he leaves behind."), .init(title: "His face, very close", detail: "", isRight: false, why: "Strong, but it answers a question about him. The first picture was about the place.")
+                .init(title: "The same place, and now she is beside him", detail: "", isRight: true, why: "One frame, and one person more. In the film he kisses her there, and greets the soldiers who go past with his free hand."), .init(title: "He smiles, very near", detail: "", isRight: false, why: "Buster Keaton is famous for not doing that. And we would not know why he is happy."), .init(title: "The place, empty", detail: "", isRight: false, why: "Then the war has won. This film knows a better ending.")
             ]),
             .init(question: "In the edit you find a better ending. What do you look at next?", pictures: [], options: [
                 .init(title: "The credits", detail: "", isRight: false, why: "Nobody leaves early because of those."), .init(title: "The first picture", detail: "", isRight: true, why: "They are a pair. A new answer wants its question asked again."), .init(title: "Nothing. The ending works.", detail: "", isRight: false, why: "It answers a question that your film does not ask any more.")
@@ -117,14 +123,14 @@ extension Curriculum {
 
     private static let diPlan: Lesson = .init(
         id: "di.plan", role: "director", title: "Break the scene into shots", principle: "Before you ask how a shot looks, ask what it is for. One shows where everybody stands. One stays with the person it happens to. One shows the thing nobody mentions. Whatever is left is a wish, and wishes cost hours.",
-        steps: ["You have the office for seven hours.", "The scene happens to Harlan: he comes first.", "Leave out what tells us nothing new."],
-        activity: .board(BoardLesson(prompt: "Seven hours in Harlan’s office", unit: "h", cards: [
-            .init(id: "wide", title: "Wide: the desk between them", detail: "Where everybody stands", size: 2, tint: 1), .init(id: "harlan", title: "Close on Harlan, whole scene", detail: "It happens to him", size: 2, tint: 2), .init(id: "vera", title: "Close on Vera, whole scene", detail: "She does it", size: 1.5, tint: 2), .init(id: "coat", title: "Insert: the coat on the hook", detail: "Nobody mentions it", size: 0.5, tint: 3),
-            .init(id: "crane", title: "Crane, down through the ceiling fan", detail: "Very elegant", size: 3, tint: 5), .init(id: "clock", title: "Insert: the clock", detail: "It is late. We know.", size: 0.5, tint: 5),
+        steps: ["You have the office for seven hours.", "Thornby laughs at Harold’s book. The scene happens to Harold: he comes first.", "Leave out what tells us nothing new."],
+        activity: .board(BoardLesson(prompt: "Seven hours in the publisher’s office", unit: "h", cards: [
+            .init(id: "wide", title: "Wide: the desk between them", detail: "Where everybody stands", size: 2, tint: 1), .init(id: "harold", title: "Close on Harold, whole scene", detail: "It happens to him", size: 2, tint: 2), .init(id: "thornby", title: "Close on Thornby, whole scene", detail: "He does it", size: 1.5, tint: 2), .init(id: "flower", title: "Insert: the flower in Harold’s buttonhole", detail: "Nobody mentions it", size: 0.5, tint: 3),
+            .init(id: "crane", title: "Crane, down through the ceiling fan", detail: "Very elegant", size: 3, tint: 5), .init(id: "clock", title: "Insert: the clock", detail: "It is the middle of the day. We know.", size: 0.5, tint: 5),
         ].shuffledForPlay(), slots: [.init(id: "shoot", title: "We shoot", capacity: 7), .init(id: "wish", title: "Only a wish", capacity: 20)], demands: [
-            .init(text: "Start wide, so the light is set for all of it", rule: .before("wide", "harlan")), .init(text: "His close-up while he is fresh, then hers", rule: .order(["harlan", "vera"])), .init(text: "Show the thing nobody mentions", rule: .inSlot("coat", ["shoot"])),
+            .init(text: "Start wide, so the light is set for all of it", rule: .before("wide", "harold")), .init(text: "Harold while he is fresh, then Thornby", rule: .order(["harold", "thornby"])), .init(text: "Show the thing nobody mentions", rule: .inSlot("flower", ["shoot"])),
             .init(text: "The crane talks about the director", rule: .inSlot("crane", ["wish"])), .init(text: "The clock says what we know", rule: .inSlot("clock", ["wish"])), .init(text: "Seven hours, no more", rule: .capacity), .init(text: "Every idea placed", rule: .placeAll),
-        ], solution: ["shoot": ["wide", "harlan", "vera", "coat"], "wish": ["crane", "clock"]]))
+        ], solution: ["shoot": ["wide", "harold", "thornby", "flower"], "wish": ["crane", "clock"]]))
     )
 
     private static let diBrief: Lesson = .init(
@@ -136,15 +142,15 @@ extension Curriculum {
             .init(question: "The composer wants to know what you hear.", pictures: [], options: [
                 .init(title: "“When she lies, I want to be the only one who notices.”", detail: "", isRight: true, why: "It says where the music stands, and on whose side. The notes are not your business."), .init(title: "“Like the one with the violin. You know.”", detail: "", isRight: false, why: "At best you will get a copy of somebody else’s film."), .init(title: "“Eight bars, D minor, piano.”", detail: "", isRight: false, why: "You ordered notes. You could have had an idea.")
             ]),
-            .init(question: "The designer is standing in the empty apartment with a list. What do you say?", pictures: [], options: [
-                .init(title: "“A sofa, two chairs, a lamp.”", detail: "", isRight: false, why: "That is a shop, not a mother."), .init(title: "“Make it look real.”", detail: "", isRight: false, why: "Everything looks real. The question is whose."), .init(title: "“She stopped buying things in the year he left.”", detail: "", isRight: true, why: "One sentence, and every object in the room has a date.")
+            .init(question: "The designer is standing in Haji Agha’s empty room with a list. What do you say?", pictures: [], options: [
+                .init(title: "“A sofa, two chairs, a lamp.”", detail: "", isRight: false, why: "That is a shop, not a father."), .init(title: "“Make it look real.”", detail: "", isRight: false, why: "Everything looks real. The question is whose."), .init(title: "“He is rich, and every guest has to see it at once.”", detail: "", isRight: true, why: "One sentence, and every object in the room has a reason.")
             ]),
         ]))
     )
 
     private static let diLamp: Lesson = stage(
         "di.lamp", "director", "The lamp has died", "On every shoot something breaks, and the day does not wait. Look at what is already there. A desk lamp, a window or a fire can carry a scene, if the actor goes to it. What you find in ten minutes of trouble is often better than the plan.",
-        steps: ["The big lamp is dead. There is no other one.", "Move Harlan to the light that is still there.", "Open the iris. Raise the sensitivity only as far as you must."],
+        steps: ["The big lamp is dead. There is no other one.", "Move Walter to the light that is still there.", "Open the iris. Raise the sensitivity only as far as you must."],
         tools: [.blocking, .practicals, .iris, .sensitivity], goals: [Goal("We can read his face", .faceStops("a"), -1.6...0.8), Goal("In frame", .inFrame("a"), 1...1), Goal("In focus", .softness("a"), 0...3), Goal("Sensitivity 1600 or less", .sensitivity, 100...1600)],
         start: setup("office", [("a", "walter", 1.9, 0.5, -30)], haze: 0.35, camera: camera(5.6, lens: 32), practicals: ["desk": .init(dimmer: 0.4)]),
         prepare: all(set { s in
@@ -163,10 +169,10 @@ extension Curriculum {
     private static let opWhy: Lesson = .init(
         id: "op.why", role: "operator", title: "Why does it move?", principle: "A move needs a reason: somebody walks, somebody looks, somebody has just understood. Then nobody notices the camera. Without a reason we stop watching the scene and start watching you.",
         steps: ["Read the moment.", "Choose the move, or the courage not to make one."], activity: .spot(SpotLesson(rounds: [
-            .init(question: "Vera gets up and goes to the window. When do you start to move?", pictures: [], options: [
+            .init(question: "Hildy gets up and goes to the window. When do you start to move?", pictures: [], options: [
                 .init(title: "Just before, so that it looks smooth", detail: "", isRight: false, why: "Now the camera knew it before she did. We feel the plan."), .init(title: "With her, as her weight shifts", detail: "", isRight: true, why: "Her move covers yours. Nobody will know that there was one."), .init(title: "When she is there", detail: "", isRight: false, why: "Late. We watch the camera looking for her.")
             ]),
-            .init(question: "Nobody moves. Harlan has just understood that she knows.", pictures: [], options: [
+            .init(question: "Nobody moves. Walter has just understood that she means it.", pictures: [], options: [
                 .init(title: "Shake the camera a little", detail: "", isRight: false, why: "That is nervousness, and it is yours."), .init(title: "Go once round him", detail: "", isRight: false, why: "He stands still, and we get dizzy. That was not the news."), .init(title: "Push in, so slowly that nobody sees it begin", detail: "", isRight: true, why: "The thought grows, and the picture grows with it.")
             ]),
             .init(question: "You have thought of a beautiful crane shot. The scene is about a man who says nothing.", pictures: [], options: [
@@ -177,8 +183,8 @@ extension Curriculum {
 
     private static let opMoment: Lesson = .init(
         id: "op.moment", role: "operator", title: "One frame, one story", principle: "Before you roll film, learn to press once. There is one instant when a face has heard something and has not hidden it yet. A photographer waits for it with a finger on the button, and does not shoot at anything else.",
-        steps: ["Vera talks, and Harlan listens.", "Press at the instant he has heard the last word.", "One press for each blow. Your best picture hangs in the review."],
-        activity: .cue(CueLesson(scene: "reel1", prompt: "Photograph Harlan as the words land", button: "Shoot", moments: .hearing("a", lag: 0.1), tolerance: 0.35, sound: "shutter"))
+        steps: ["Hildy talks, and Walter listens.", "Press at the instant he has heard the last word.", "One press for each blow. Your best picture hangs in the review."],
+        activity: .cue(CueLesson(scene: "ring1", prompt: "Photograph Walter as the words land", button: "Shoot", moments: .hearing("a", lag: 0.1), tolerance: 0.35, sound: "shutter"))
     )
 
     // MARK: Cast
@@ -190,7 +196,7 @@ extension Curriculum {
     private static let caAgainst: Lesson = .init(
         id: "ca.against", role: "casting", title: "Against the face", principle: "Cast the face everyone expects, and the audience is ahead of you. Cast against it, and they have to look twice. It is a tool and not a law: sometimes the expected face hides the surprise best.",
         steps: ["Read what the part needs us to believe.", "Ask whom nobody would suspect.", "Choose."], activity: .spot(SpotLesson(rounds: [
-            casting("She has buried a car, and somebody in it. When we find out, we must not want to believe it.", ["ines", "julian", "ruth"], right: "ruth", why: "We would lend her our keys. That is why it works."),
+            casting("She is the murderer. When we find out, we must not want to believe it.", ["ines", "julian", "ruth"], right: "ruth", why: "We would lend her our keys. That is why it works."),
             casting("The kindest man in the village. He must not be only kind.", ["julian", "otis", "theo"], right: "julian", why: "He is dangerous when he is polite, so his kindness looks like a decision he takes every morning."),
             casting("The joker who has to bring the bad news. With type, or against it?", ["mara", "sam", "ines"], right: "sam", why: "With it, this time. We are already laughing when it hits us."),
         ]))
@@ -242,27 +248,27 @@ extension Curriculum {
 
     private static let edLeave: Lesson = .init(
         id: "ed.leave", role: "editor", title: "Leave it out", principle: "Nobody needs the stairs. Between a decision and its result we can jump over an hour, a street or ten years, and the audience builds the bridge without being asked. They love you for it: you have trusted them.",
-        steps: ["Harlan has to get from his office to the alley.", "Keep the decision and the arrival.", "You have nine seconds."],
-        activity: .board(BoardLesson(prompt: "From the office to the alley", unit: "s", cards: [
-            .init(id: "coat", title: "He takes the coat from its hook", detail: "The decision", size: 3, tint: 1), .init(id: "keys", title: "He looks for his keys", detail: "", size: 6, tint: 0), .init(id: "stairs", title: "Down the stairs", detail: "Three floors", size: 5, tint: 0), .init(id: "tram", title: "In the tram", detail: "", size: 9, tint: 0),
-            .init(id: "puddle", title: "A shoe lands in a puddle", detail: "He is outside. He is there.", size: 2, tint: 2), .init(id: "vera", title: "Vera, already waiting", detail: "The result", size: 4, tint: 3),
+        steps: ["“D.O.A.”: Bigelow has to get from his hotel in San Francisco to an office in Los Angeles.", "Keep the decision and the arrival.", "You have nine seconds."],
+        activity: .board(BoardLesson(prompt: "From one city to the other", unit: "s", cards: [
+            .init(id: "coat", title: "He puts down the telephone and takes his coat", detail: "The decision", size: 3, tint: 1), .init(id: "keys", title: "He looks for his keys", detail: "", size: 6, tint: 0), .init(id: "stairs", title: "Down the stairs", detail: "Three floors", size: 5, tint: 0), .init(id: "way", title: "The whole journey", detail: "He looks out of a window", size: 9, tint: 0),
+            .init(id: "door", title: "A door with a name on the glass", detail: "He is there.", size: 2, tint: 2), .init(id: "desk", title: "A stranger looks up from his desk", detail: "The result", size: 4, tint: 3),
         ].shuffledForPlay(), slots: [.init(id: "film", title: "In the film", capacity: 9), .init(id: "floor", title: "On the floor", capacity: 60)], demands: [
-            .init(text: "Decision, shoe, Vera: in that order", rule: .order(["coat", "puddle", "vera"])), .init(text: "The arrival is on screen", rule: .inSlot("vera", ["film"])), .init(text: "Keys: only if he cannot find them", rule: .inSlot("keys", ["floor"])),
-            .init(text: "Nobody needs the stairs", rule: .inSlot("stairs", ["floor"])), .init(text: "Nor the tram", rule: .inSlot("tram", ["floor"])), .init(text: "Nine seconds", rule: .capacity), .init(text: "Every shot placed", rule: .placeAll),
-        ], solution: ["film": ["coat", "puddle", "vera"], "floor": ["keys", "stairs", "tram"]]))
+            .init(text: "Decision, door, face: in that order", rule: .order(["coat", "door", "desk"])), .init(text: "The arrival is on screen", rule: .inSlot("door", ["film"])), .init(text: "Keys: only if he cannot find them", rule: .inSlot("keys", ["floor"])),
+            .init(text: "Nobody needs the stairs", rule: .inSlot("stairs", ["floor"])), .init(text: "Nor the journey", rule: .inSlot("way", ["floor"])), .init(text: "Nine seconds", rule: .capacity), .init(text: "Every shot placed", rule: .placeAll),
+        ], solution: ["film": ["coat", "door", "desk"], "floor": ["keys", "stairs", "way"]]))
     )
 
     private static let edHold: Lesson = .init(
         id: "ed.hold", role: "editor", title: "Hold it", principle: "A pause is where the actor does the real work, and a nervous editor cuts it away. Stay on the silent face until you can hardly bear it. Then cut, just before the next word.",
-        steps: ["Three silences in this scene. Do not touch them.", "Cut at the end of each one, not at its start.", "The last one ends the scene. Let it."],
-        activity: .cue(CueLesson(scene: "inventory1", prompt: "Hold every silence, then cut", button: "Cut", moments: .silences(lead: 0.2), tolerance: 0.4, sound: "hold"))
+        steps: ["A man has reported a murder, and it is his own. Do not touch the silences.", "Cut at the end of each one, not at its start.", "The last one ends the scene. Let it."],
+        activity: .cue(CueLesson(scene: "murder1", prompt: "Hold every silence, then cut", button: "Cut", moments: .silences(lead: 0.2), tolerance: 0.4, sound: "hold"))
     )
 
     private static let edNotes: Lesson = .init(
         id: "ed.notes", role: "editor", title: "The night they watch it", principle: "Show the rough cut to people who owe you nothing. They are always right that something is wrong, and nearly always wrong about how to repair it. When three of them stumble over the same stair, mend the stair.",
         steps: ["Six people have said something about your film.", "What many tripped over has to be mended.", "Behind a cure, look for the illness. Taste is only taste."],
         activity: .board(BoardLesson(prompt: "Sort the notes after the screening", unit: "", cards: [
-            .init(id: "lost", title: "Five people asked who Vera was", detail: "", size: 1, tint: 1), .init(id: "cough", title: "In minute six, everybody coughed", detail: "", size: 1, tint: 1), .init(id: "fire", title: "“Start with the fire instead”", detail: "", size: 1, tint: 2),
+            .init(id: "lost", title: "Five people asked who that woman was", detail: "", size: 1, tint: 1), .init(id: "cough", title: "In minute six, everybody coughed", detail: "", size: 1, tint: 1), .init(id: "fire", title: "“Start with the murder instead”", detail: "", size: 1, tint: 2),
             .init(id: "cut", title: "“Cut the second scene”", detail: "", size: 1, tint: 2), .init(id: "blue", title: "“I would have made it bluer”", detail: "", size: 1, tint: 4), .init(id: "cousin", title: "“My cousin acts, you know”", detail: "", size: 1, tint: 4),
         ].shuffledForPlay(), slots: [.init(id: "mend", title: "Mend it", capacity: 9), .init(id: "ask", title: "Ask what is behind it", capacity: 9), .init(id: "thank", title: "Say thank you", capacity: 9)], demands: [
             .init(text: "Many stumbled in one place", rule: .inSlot("lost", ["mend"])), .init(text: "A cough is a note too", rule: .inSlot("cough", ["mend"])), .init(text: "A cure for something. For what?", rule: .inSlot("fire", ["ask"])),
@@ -295,7 +301,7 @@ extension Curriculum {
     )
 
     private static let clEyes: Lesson = stage(
-        "cl.eyes", "colorist", "In whose memory?", "Colour can belong to somebody. This is not how the room was. It is how Danny remembers it: warmer, softer, a little washed out by the years. But refine, do not disguise: if her face is gone, no colour will bring it back.",
+        "cl.eyes", "colorist", "In whose memory?", "Colour can belong to somebody. This is not how the room was. It is how a son remembers it: warmer, softer, a little washed out by the years. But refine, do not disguise: if her face is gone, no colour will bring it back.",
         steps: ["The room is only a room.", "Load Postcard, and let it speak at half strength or a little more.", "Take contrast out until the blacks turn milky, and keep her skin alive."],
         tools: [.grade], goals: [Goal("Postcard, half or more", .look("postcard"), 0.45...0.85), Goal("Soft contrast", .gradeContrast, 0.72...0.93), Goal("Warm, as he remembers it", .pictureWarmth, 0.05...0.4), Goal("Skin still alive", .pictureSaturation, 0.06...0.5)],
         start: Setup(state: setup("living", [("a", "ruth", -0.9, -0.4, -30)], hour: 10, haze: 0.2, camera: camera(4, wb: 5200, nd: 1, lens: 50)).state, grade: Grade(look: "neutral", lookStrength: 0.2)),
@@ -312,8 +318,8 @@ extension Curriculum {
         id: "pr.lose", role: "producer", title: "You cannot have it all", principle: "A producer who says yes to everything has said no to the film. Pay for what cannot be faked. For the rest, find another way: a glow and a siren are a fire. And something always has to go. Choose it yourself, before the money does.",
         steps: ["You have 40,000 left, and wishes for 121,000.", "Pay for faces, food and weather.", "Ask of the big things: can we hear it instead?"],
         activity: .board(BoardLesson(prompt: "The last 40,000", unit: "k", cards: [
-            .init(id: "walter", title: "Two more days with Walter", detail: "", size: 14, tint: 1), .init(id: "food", title: "Hot food for the night shoot", detail: "", size: 8, tint: 1), .init(id: "rain", title: "Rain in the alley", detail: "", size: 12, tint: 2),
-            .init(id: "fire", title: "A cinema that burns", detail: "", size: 60, tint: 5), .init(id: "crowd", title: "A street full of people", detail: "", size: 18, tint: 3), .init(id: "crane", title: "A crane for the last shot", detail: "", size: 9, tint: 4),
+            .init(id: "walter", title: "Two more days with the lead", detail: "", size: 14, tint: 1), .init(id: "food", title: "Hot food for the night shoot", detail: "", size: 8, tint: 1), .init(id: "rain", title: "Rain in the alley", detail: "", size: 12, tint: 2),
+            .init(id: "fire", title: "A bridge that burns", detail: "", size: 60, tint: 5), .init(id: "crowd", title: "A street full of people", detail: "", size: 18, tint: 3), .init(id: "crane", title: "A crane for the last shot", detail: "", size: 9, tint: 4),
         ].shuffledForPlay(), slots: [.init(id: "pay", title: "Pay for it", capacity: 40), .init(id: "way", title: "Find another way", capacity: 200), .init(id: "cut", title: "Do without", capacity: 200)], demands: [
             .init(text: "Nobody can fake his face", rule: .inSlot("walter", ["pay"])), .init(text: "Cold food makes bad scenes", rule: .inSlot("food", ["pay"])), .init(text: "The alley is rain and light", rule: .inSlot("rain", ["pay"])), .init(text: "A fire can be a glow and a siren", rule: .inSlot("fire", ["way"])),
             .init(text: "A crowd can stand behind the wall, on the soundtrack", rule: .inSlot("crowd", ["way"])), .init(text: "The last shot needs a face, not a crane", rule: .inSlot("crane", ["cut"])), .init(text: "40,000, no more", rule: .capacity), .init(text: "Every wish answered", rule: .placeAll),
@@ -345,8 +351,8 @@ extension Curriculum {
             .init(question: "The first review says: “Slow and cold.”", pictures: [], options: [
                 .init(title: "Write to the paper", detail: "", isRight: false, why: "Two people will read your letter. One of them is the critic."), .init(title: "Never read a review again", detail: "", isRight: false, why: "Then you miss the one that sees what you could not."), .init(title: "Ask: did they see what I made, and not like it?", detail: "", isRight: true, why: "Then the film arrived, and that is all it can do. If they saw another film, you have learned something.")
             ]),
-            .init(question: "Someone says that the reel is really her father. You never thought of that.", pictures: [], options: [
-                .init(title: "“Tell me about him.”", detail: "", isRight: true, why: "The film has room for her. There is no higher praise, and you did not even plan it."), .init(title: "“No, it stands for cinema.”", detail: "", isRight: false, why: "You have just made your film smaller."), .init(title: "“Yes, that was the idea.”", detail: "", isRight: false, why: "It was not. And she will tell it to others.")
+            .init(question: "Someone says that the stolen engine is really her father. You never thought of that.", pictures: [], options: [
+                .init(title: "“Tell me about him.”", detail: "", isRight: true, why: "The film has room for her. There is no higher praise, and you did not even plan it."), .init(title: "“No, it stands for freedom.”", detail: "", isRight: false, why: "You have just made your film smaller."), .init(title: "“Yes, that was the idea.”", detail: "", isRight: false, why: "It was not. And she will tell it to others.")
             ]),
             .init(question: "At three in the morning you find a better ending.", pictures: [], options: [
                 .init(title: "Call the cinemas", detail: "", isRight: false, why: "A film is not finished. At some point somebody takes it away from you, and that is a mercy."), .init(title: "Write it on page one of the next film", detail: "", isRight: true, why: "That is where the endings go that arrive too late."), .init(title: "Explain it to the audience tomorrow", detail: "", isRight: false, why: "Then they will have seen one film and heard about a better one.")

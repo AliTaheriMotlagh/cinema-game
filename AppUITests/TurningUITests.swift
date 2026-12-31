@@ -13,11 +13,11 @@ final class TurningUITests: XCTestCase {
 
     func testTurningOnTheTitle() { turn("title", waitingFor: "name", []) }
     func testTurningInALesson() { turn("lesson", waitingFor: "back", ["-openLesson", "op.closeup", "-walkOn"]) }
-    func testTurningOnTheSet() { turn("set", waitingFor: "gestures", ["-openFloor", "reel1", "-walkOn"], patience: 90) }
+    func testTurningOnTheSet() { turn("set", waitingFor: "gestures", ["-openFloor", "murder1", "-walkOn"], patience: 90) }
     /// The film is held at its first shots, because it is short and soon arrives at its credits. A film that stands still is
     /// also the harder case: nothing but the turn itself asks for a new picture.
     func testTurningAtThePremiere() {
-        turn("premiere", waitingFor: "screen", ["-openFilm", "inventory", "-openPremiere"], patience: 200) {
+        turn("premiere", waitingFor: "screen", ["-openFilm", "murder", "-openPremiere"], patience: 200) {
             _ = self.look("premiere, the first shot", until: 0.05)
             self.element("screen").tap()
             self.element("play").tap()

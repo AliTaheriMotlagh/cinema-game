@@ -134,8 +134,8 @@ extension Curriculum {
 
     private static let grDolly: Lesson = .init(
         id: "gr.dolly", role: "grip", title: "The invisible push", principle: "A slow push says: come closer, something is changing. If the audience notices the track, it was too fast, or it started before the thought did.",
-        steps: ["Push when each line of Danny’s lands.", "Lean in gently, on the last word, not before."],
-        activity: .cue(CueLesson(scene: "inventory1", prompt: "Lean into the push as Danny starts to speak", button: "Push", moments: .lines("b", lead: 0), tolerance: 0.6, sound: "track"))
+        steps: ["Johnny teases his sister, and every time he comes a little nearer. Push as each of his lines begins.", "Lean in gently, with the first word and not before."],
+        activity: .cue(CueLesson(scene: "cemetery1", prompt: "Lean into the push as Johnny starts to speak", button: "Push", moments: .lines("b", lead: 0), tolerance: 0.6, sound: "track"))
     )
 
     // MARK: Art, costume, make-up
@@ -153,8 +153,8 @@ extension Curriculum {
     )
 
     private static let sdEvidence: Lesson = stage(
-        "sd.evidence", "props", "Every object testifies", "Set dressing is biography. Remove anything that could belong to anybody. Harlan is a projectionist hiding from a fire: what stays on his shelf, and what never would?",
-        steps: ["Strike the wine: he does not drink any more.", "Strike the moving boxes: he is not leaving.", "Keep the projector. It is the whole story."],
+        "sd.evidence", "props", "Every object testifies", "Set dressing is biography. Remove anything that could belong to anybody. This is the room of the director in “Haji Agha”, who has no idea for his next film: what stays on his shelf, and what never would?",
+        steps: ["Strike the wine: nobody will give him money for a film if he pours it out here.", "Strike the moving boxes: he is not leaving.", "Keep the projector. It is what he lives for."],
         tools: [.dressing], goals: [Goal("Bottles gone", .struck("bottles"), 1...1), Goal("Boxes gone", .struck("boxes"), 1...1), Goal("Projector stays", .struck("projector"), 0...0), Goal("Books stay", .struck("books"), 0...0)],
         start: setup("office", office, haze: 0.2, camera: camera(4, lens: 28)), prepare: all(lamp("key", "Key", "softbox", -35, 5, 3, 0.6, kelvin: 3400), frame(9, 8, lens: 25)), solve: set { $0.state.struck = ["bottles", "boxes"] }
     )
@@ -176,14 +176,14 @@ extension Curriculum {
 
     private static let coDays: Lesson = .init(
         id: "co.days", role: "costume", title: "Story days", principle: "Scenes are shot out of order, but clothes live in order. Break the script into story days, and give every change a reason the audience could guess.",
-        steps: ["Put each outfit in the right story day.", "The tear in the coat happens in the alley, and it stays torn."],
-        activity: .board(BoardLesson(prompt: "Dress Harlan through the story", unit: "", cards: [
-            .init(id: "clean", title: "Pressed jacket", detail: "He still hopes", size: 1, tint: 1), .init(id: "coat", title: "Coat, reel hidden inside", detail: "The night of the fire", size: 1, tint: 2),
-            .init(id: "torn", title: "Same coat, torn sleeve", detail: "After the alley", size: 1, tint: 2), .init(id: "shirt", title: "Yesterday’s shirt", detail: "He slept in the office", size: 1, tint: 3),
-        ].shuffledForPlay(), slots: [.init(id: "d1", title: "Day 1: the fire", capacity: 2), .init(id: "d2", title: "Day 2: the office", capacity: 2), .init(id: "d3", title: "Day 3: after the alley", capacity: 2)], demands: [
-            .init(text: "Coat first seen at the fire", rule: .inSlot("coat", ["d1"])), .init(text: "The tear comes after the coat", rule: .before("coat", "torn")), .init(text: "Torn coat on day three", rule: .inSlot("torn", ["d3"])),
-            .init(text: "He slept here: day two", rule: .inSlot("shirt", ["d2"])), .init(text: "Pressed before slept-in", rule: .before("clean", "shirt")), .init(text: "All outfits placed", rule: .placeAll),
-        ], solution: ["d1": ["clean", "coat"], "d2": ["shirt"], "d3": ["torn"]]))
+        steps: ["Put each outfit in the right part of the story.", "Whatever gets dirty on the way stays dirty."],
+        activity: .board(BoardLesson(prompt: "Dress Johnnie through “The General”", unit: "", cards: [
+            .init(id: "sunday", title: "His best suit", detail: "He visits Annabelle", size: 1, tint: 1), .init(id: "work", title: "Clean work clothes", detail: "He is proud of his engine", size: 1, tint: 2),
+            .init(id: "soot", title: "The same clothes, black with soot", detail: "He has fed the fire alone", size: 1, tint: 2), .init(id: "enemy", title: "A stolen uniform", detail: "The enemy must not know him", size: 1, tint: 3), .init(id: "officer", title: "The uniform of an officer", detail: "At last", size: 1, tint: 4),
+        ].shuffledForPlay(), slots: [.init(id: "d1", title: "Before the chase", capacity: 2), .init(id: "d2", title: "Behind the enemy’s lines", capacity: 2), .init(id: "d3", title: "Home again", capacity: 2)], demands: [
+            .init(text: "For Annabelle he dresses up", rule: .inSlot("sunday", ["d1"])), .init(text: "Clean before black", rule: .before("work", "soot")), .init(text: "The soot comes with the chase", rule: .inSlot("soot", ["d2"])),
+            .init(text: "Nobody hides in his own clothes", rule: .order(["soot", "enemy"])), .init(text: "The officer comes last", rule: .inSlot("officer", ["d3"])), .init(text: "All outfits placed", rule: .placeAll),
+        ], solution: ["d1": ["sunday", "work"], "d2": ["soot", "enemy"], "d3": ["officer"]]))
     )
 
     // MARK: Stunts, effects, compositing
@@ -214,8 +214,8 @@ extension Curriculum {
 
     private static let fxCue: Lesson = .init(
         id: "fx.cue", role: "sfx", title: "On the word", principle: "An effect a beat late is a mistake; a beat early is a spoiler. Fire on the word, and rehearse the word, not the clock.",
-        steps: ["Listen to June.", "Trigger the gust as each of her lines begins."],
-        activity: .cue(CueLesson(scene: "salt1", prompt: "Wind gust on each of June’s lines", button: "Fire", moments: .lines("a", lead: 0), tolerance: 0.5, sound: "gust"))
+        steps: ["Wind over the graves. Listen to Barbra.", "Trigger the gust as each of her lines begins."],
+        activity: .cue(CueLesson(scene: "cemetery1", prompt: "A gust on each of Barbra’s lines", button: "Fire", moments: .lines("a", lead: 0), tolerance: 0.5, sound: "gust"))
     )
 
     private static let vxKey: Lesson = stage(
@@ -242,20 +242,20 @@ extension Curriculum {
 
     private static let edCut: Lesson = .init(
         id: "ed.cut", role: "editor", title: "Cut on the thought", principle: "Do not cut when someone stops talking. Cut when the other person understands. The best cuts land just before the next line, on the breath in.",
-        steps: ["Watch Vera and Harlan talk.", "Tap Cut about a third of a second before each of Harlan’s lines.", "Feel the breath, not the word."],
-        activity: .cue(CueLesson(scene: "reel1", prompt: "Cut to Harlan just before he speaks", button: "Cut", moments: .lines("a", lead: 0.3), tolerance: 0.45, sound: "cut"))
+        steps: ["Watch Hildy and Walter talk.", "Tap Cut about a third of a second before each of Walter’s lines.", "Feel the breath, not the word."],
+        activity: .cue(CueLesson(scene: "ring1", prompt: "Cut to Walter just before he speaks", button: "Cut", moments: .lines("a", lead: 0.3), tolerance: 0.45, sound: "cut"))
     )
 
     private static let edShape: Lesson = .init(
         id: "ed.shape", role: "editor", title: "Wide, close, closer", principle: "Start a scene far away and earn the close-up. Spend it too early and there is nowhere left to go.",
         steps: ["Build the scene from the shots in the bin.", "Hold the closest shot for the line that changes everything."],
-        activity: .board(BoardLesson(prompt: "Assemble the apartment scene", unit: "s", cards: [
-            .init(id: "wide", title: "Wide: the room in boxes", detail: "Where are we?", size: 5, tint: 0), .init(id: "two", title: "Two-shot over the list", detail: "The clock is yours", size: 8, tint: 1), .init(id: "danny", title: "Close on Danny", detail: "Is the tape on the list?", size: 6, tint: 2),
-            .init(id: "nell", title: "Close on Nell", detail: "I erased it", size: 7, tint: 3), .init(id: "hands", title: "Extreme close: hands, the list", detail: "Paper folds", size: 3, tint: 4), .init(id: "out", title: "Wide: neither moves", detail: "It was full", size: 5, tint: 0),
+        activity: .board(BoardLesson(prompt: "Assemble the scene in the cemetery", unit: "s", cards: [
+            .init(id: "wide", title: "Wide: a hill with graves", detail: "Where are we?", size: 5, tint: 0), .init(id: "two", title: "Two-shot at the grave", detail: "“Church was this morning, huh?”", size: 8, tint: 1), .init(id: "johnny", title: "Close on Johnny", detail: "“They’re coming to get you, Barbra.”", size: 6, tint: 2),
+            .init(id: "barbra", title: "Close on Barbra", detail: "“Stop it!”", size: 7, tint: 3), .init(id: "eyes", title: "Extreme close: her eyes", detail: "“There comes one of them now.”", size: 3, tint: 4), .init(id: "out", title: "Wide: a man between the stones", detail: "He is quite near", size: 5, tint: 0),
         ].shuffledForPlay(), slots: [.init(id: "cut", title: "The scene", capacity: 40)], demands: [
-            .init(text: "Show the place first", rule: .before("wide", "two")), .init(text: "Two-shot before singles", rule: .before("two", "danny")), .init(text: "Question before answer", rule: .before("danny", "nell")),
-            .init(text: "The hands follow the confession", rule: .before("nell", "hands")), .init(text: "End wide", rule: .order(["hands", "out"])), .init(text: "Use every shot", rule: .placeAll),
-        ], solution: ["cut": ["wide", "two", "danny", "nell", "hands", "out"]]))
+            .init(text: "Show the place first", rule: .before("wide", "two")), .init(text: "Two-shot before singles", rule: .before("two", "johnny")), .init(text: "First he teases, then she scolds", rule: .before("johnny", "barbra")),
+            .init(text: "Her eyes only when the joke is over", rule: .before("barbra", "eyes")), .init(text: "End wide", rule: .order(["eyes", "out"])), .init(text: "Use every shot", rule: .placeAll),
+        ], solution: ["cut": ["wide", "two", "johnny", "barbra", "eyes", "out"]]))
     )
 
     private static let clBalance: Lesson = stage(
@@ -277,9 +277,9 @@ extension Curriculum {
     private static let mkTrailer: Lesson = .init(
         id: "mk.trailer", role: "marketing", title: "Ask, do not answer", principle: "A trailer is not a short film. It is a question that costs one ticket to answer. Give the world, the trouble and the face. Never the ending.",
         steps: ["Build a trailer of at most 60 seconds.", "Leave the ending in the bin."],
-        activity: .board(BoardLesson(prompt: "Cut the trailer", unit: "s", cards: [
-            .init(id: "world", title: "Office at night, blinds", detail: "The world", size: 12, tint: 1), .init(id: "trouble", title: "“Reel five was never in the fire.”", detail: "The trouble", size: 14, tint: 2), .init(id: "montage", title: "Alley, coat, lamp, running", detail: "The rhythm", size: 18, tint: 3),
-            .init(id: "title", title: "Title card and date", detail: "The ask", size: 8, tint: 4), .init(id: "ending", title: "The reel, playing", detail: "The ending", size: 15, tint: 5),
+        activity: .board(BoardLesson(prompt: "Cut the trailer of D.O.A.", unit: "s", cards: [
+            .init(id: "world", title: "San Francisco at night, a bar, loud music", detail: "The world", size: 12, tint: 1), .init(id: "trouble", title: "“I want to report a murder.”", detail: "The trouble", size: 14, tint: 2), .init(id: "montage", title: "Stairs, a gun, a crowded street, running", detail: "The rhythm", size: 18, tint: 3),
+            .init(id: "title", title: "Title card and date", detail: "The ask", size: 8, tint: 4), .init(id: "ending", title: "Who did it, and why", detail: "The ending", size: 15, tint: 5),
         ].shuffledForPlay(), slots: [.init(id: "trailer", title: "Trailer", capacity: 60), .init(id: "bin", title: "Leave out", capacity: 100)], demands: [
             .init(text: "World, then trouble", rule: .before("world", "trouble")), .init(text: "Trouble, then speed", rule: .before("trouble", "montage")), .init(text: "Title last", rule: .order(["montage", "title"])),
             .init(text: "Never the ending", rule: .inSlot("ending", ["bin"])), .init(text: "A minute at most", rule: .capacity), .init(text: "Title is in", rule: .inSlot("title", ["trailer"])),

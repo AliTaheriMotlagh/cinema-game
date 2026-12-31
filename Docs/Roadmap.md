@@ -7,9 +7,8 @@ and test, and the words that Persian uses are in [Handover.md](Handover.md); how
 The parts are in the order in which they would help a player most. **1 comes first**: it is short, and the rest stands on it.
 
 **One rule stands above all of it since 31 December 2026: no invented stories and no invented lines.** What is played, said and shown comes from real
-films that nobody has to be asked for, with their own words. A real scene may be changed on purpose, and then the game says so. The five
-films to practise on (*The Last Reel*, *Inventory*, *Salt Road*, *Dead Man, With Notes* and *The Reading Chair*) are older than this rule; the lessons
-still stand on them, and they go one by one (part 4).
+films that nobody has to be asked for, with their own words. A real scene may be changed on purpose, and then the game says so. Since 2.3 every lesson,
+every working day and every day of directing stands on a real scene as well, and the invented films of before are offered to nobody.
 
 ## 1. See it on a real phone and a real Mac
 
@@ -109,11 +108,11 @@ Six more places were designed before the new rule, and their models and surfaces
 **A street that joins them all.** The doors of all sets in one studio street, so that one walks from film to film without a menu. The halls exist
 (`HallBuilder`), and `FloorHost` can change the set; what is missing is the street and a door that loads the next hall while one opens it.
 
-## 4. The last invented films go, and decisions change real ones
+## 4. Decisions change real films
 
-- **Lessons, days, the title and the camera test stand on five invented films.** Give each of them a real scene that teaches the same: who uses them is
-  found with `grep -rn "reelOffice\|reelAlley\|inventoryRoom\|saltDay\|saltDusk\|notesStage\|chairNight\|chairMorning"`. The numbers of a lesson (where the lamps
-  stand, which answer is right) are measured on its scene, so every one of them has to be solved again, and the tests say when that is done.
+The invented films are gone since 2.3 (`Story.retired`). What is left of them is a place: the picture behind the title, the camera test and the face in the dubbing room
+use the office and the alley of an old script, without a word of it.
+
 - **Decisions that change the film.** The wish: decisions on the set change the people, the film and its end, as in the great interactive dramas. The
   stories for it are written already, by life: the bridge of *The General* could fall only once; the cloak of the Phantom was
   painted red by hand; nobody put a copyright notice on *Night of the Living Dead*, and everybody could show it without paying. The player stands in the place of the ones who decided:

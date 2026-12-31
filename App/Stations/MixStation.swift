@@ -147,7 +147,7 @@ struct MixStation: View {
         switch mix.preview {
         case .mix:
             sound = Task {
-                guard let (film, index) = try? await game.rehearsal(of: "reel1"), let plan = try? await Soundtrack.plan(film, company: game.company, only: index) else { return }
+                guard let (film, index) = try? await game.rehearsal(of: "murder1"), let plan = try? await Soundtrack.plan(film, company: game.company, only: index) else { return }
                 let stems = await Soundtrack.stems(plan)
                 let (levelled, maps) = await Task.detached { () -> ([Audio], [LevelMap]) in
                     let all = zip(stems, Self.base).map { Loudness.normalized($0, to: $1 + Self.headroom) }
@@ -361,7 +361,7 @@ struct MixPicture: View {
 
     /// The film as one line for each head: grey until they know, bright from then on. We sit in the first row.
     private func secret(_ context: GraphicsContext, _ size: CGSize) {
-        let names = [say("We"), say("Vera"), say("Harlan admits it")], minutes = controls[0].range.upperBound, left = px(8), width = size.width - left * 2
+        let names = [say("We"), say("Haji Agha"), say("He forgives them")], minutes = controls[0].range.upperBound, left = px(8), width = size.width - left * 2
         let row = (size.height - px(20)) / 3, tall = min(row * 0.46, px(34))
         func x(_ minute: Double) -> CGFloat { left + width * minute / minutes }
         // Between our knowing and hers lies the suspense.

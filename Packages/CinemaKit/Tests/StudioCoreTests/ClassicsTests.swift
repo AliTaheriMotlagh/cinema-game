@@ -42,7 +42,9 @@ import Wording
         // Whatever the list of films offers comes out of a real film, and the film it comes from is the one it learns from.
         #expect(Story.films.count >= 12 && Story.films.allSatisfy { $0.source != nil && $0.homage?.film == $0.source?.film })
         #expect(Story.films.count { $0.source?.film.isIranian == true } >= 3 && Set(Story.films.compactMap(\.source?.film.id)).count >= 8)
-        #expect(Story.practice.allSatisfy { $0.source == nil })
+        // Nothing is offered that somebody made up, and a film that was begun with one of the old scripts still opens.
+        #expect(Story.all.allSatisfy { $0.source != nil } && ScriptScene.onSet.allSatisfy { $0.source != nil })
+        for id in ["reel", "inventory", "salt", "notes", "chair", "lamp"] { #expect(Story.named(id).id == id && Story.of("\(id)1").id == id && !Story.all.contains { $0.id == id }) }
         #expect(Set(Story.all.map(\.id)).count == Story.all.count && Set(Story.all.flatMap(\.scenes).map(\.id)).count == Story.all.flatMap(\.scenes).count)
     }
 
@@ -88,7 +90,7 @@ import Wording
 }
 
 @Suite("Shot their way", .serialized) struct TheirWayTests {
-    @Test("The crew keeps the rule that the film was made by", arguments: Story.all.filter { $0.theirRule != nil }.map(\.id))
+    @Test("The crew keeps the rule that the film was made by", arguments: ["salt", "inventory", "sides"])
     func rules(id: String) throws {
         let bench = try StageBench(), story = Story.named(id), rule = try #require(story.theirRule)
         var film = FilmProject(story: story) { try? bench.content.manifest($0) }

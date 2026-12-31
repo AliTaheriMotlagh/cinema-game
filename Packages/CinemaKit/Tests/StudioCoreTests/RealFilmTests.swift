@@ -98,6 +98,11 @@ import Wording
         #expect(own.print == nil && own.shown == own.grade)
     }
 
+    @Test("Every real film has music of its own until the composer comes")
+    func music() {
+        #expect(Set(Story.films.map(\.music)).count == Story.films.count)
+    }
+
     @Test("Whatever somebody is given to do, men and women can do it")
     func motions() throws {
         let library = try String(contentsOf: StageBench(quality: .light).content.folder.appending(path: "clips.json"), encoding: .utf8)

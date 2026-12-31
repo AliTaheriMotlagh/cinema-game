@@ -1,7 +1,7 @@
 /// Days after the shoot, when the film is made for the second time.
 extension Shift {
     static let cutting: [Shift] = [
-        Shift(role: "editor", title: "The scene he loves", scene: "inventory1", beats: [
+        Shift(role: "editor", title: "The scene he loves", scene: "park1", beats: [
             call("The director, beside you in the dark", "“That one stays.” It is the lake at dawn: two days, three crew members with a cold, the most beautiful shot of his life. The film stops for forty seconds, and does not start again.", "Do not argue about the shot. Let him watch what the film does without it.", [
                 .init("“Let us watch it twice. Once with, once without. No talking.”", "The second time he sits forward at the place where the lake was. He says nothing. Then: “Damn.”", -3, 0, 7, 13),
                 .init("Leave it in. It is his film.", "It is his film, and forty seconds of it are his holiday.", 3, 0, 1, -11, later: "At every screening, at the lake, somebody goes out to telephone."),
@@ -19,17 +19,17 @@ extension Shift {
                 .init("Tell the director at once", "He knows it now, and he knows it from you. The next time the producer asks somebody else.", -2, -6, 1, 1),
             ]),
         ]),
-        Shift(role: "sounddesign", title: "The last day of the mix", scene: "reel2", beats: [
+        Shift(role: "sounddesign", title: "The last day of the mix", scene: "murder1", beats: [
             call("The director, a hand on your shoulder", "“Louder. Everything a bit louder.” The meter is already leaning on the end stop. The explosion no longer has any effect on anybody.", "Loud is only loud after quiet. If you want them to jump, take something away first.", [
                 .init("Take out two seconds before it. Even the wind.", "He jumps in his seat. “Now it is loud enough!” You have not touched the explosion.", -1, 0, 7, 13),
                 .init("Louder", "It is louder.", 2, 0, 0, -9, later: "The cinema turned the whole film down after the first show. Now you cannot hear the whispering."),
                 .init("“More is not possible.”", "You show him the meter. He does not care about the meter.", 1, 0, -6, -1),
             ]),
             work("sd.unseen", "Somebody has been playing with the faders. Let us hear who is behind the door.", seconds: 100),
-            call("One line. Reel five, 11 minutes 20.", "“I kept it for you.” Between a passing tram and a rustling coat you can only guess it. Without that line nobody understands the ending. The mix closes at eight.", "If they do not understand a line, they stop watching and start asking each other.", [
-                .init("Search all the takes for the same words with a clean ending", "Take two has “kept it”, take five “for you”. You put them together under the tram. It is her, all of it.", -5, 0, 5, 12),
-                .init("Ask her to record it again, tonight", "She comes in her pyjamas. It is clear, and it is not quite in the same room.", -6, -4, 0, 5),
-                .init("“They will understand it from the picture.”", "They understand that she says something.", 5, 0, -2, -13, later: "The question that you were asked most often: “What does she say at the end?”"),
+            call("One line. Reel one, 4 minutes 10.", "“I was.” Between a chair and a cough you can only guess it. Without that line nobody understands the film. The mix closes at eight.", "If they do not understand a line, they stop watching and start asking each other.", [
+                .init("Search all the takes for the same words with a clean ending", "Take two has a clean “I”, take five a clean “was”. You put them together under the chair. It is him, all of it.", -5, 0, 5, 12),
+                .init("Ask him to record it again, tonight", "He comes in his pyjamas. It is clear, and it is not quite in the same room.", -6, -4, 0, 5),
+                .init("“They will understand it from the picture.”", "They understand that he says something.", 5, 0, -2, -13, later: "The question that you were asked most often: “And who was murdered?”"),
             ]),
             call("The composer, and beside him the sound of rain", "His most beautiful passage. Your best rain. Both of them at full length, over the same ninety seconds. Both of them are looking at the director.", "Two good things at the same time are one bad thing. Decide who is telling this moment.", [
                 .init("“Rain first. Then the music takes over when she closes the door.”", "They look at each other. The door becomes the best moment in the reel.", -2, 0, 9, 11),
@@ -37,7 +37,7 @@ extension Shift {
                 .init("Your rain. You were here first.", "You win. He takes his violin off the next reel as well.", 1, 0, -10, 1),
             ]),
         ]),
-        Shift(role: "foley", title: "Two hours, and a hum", scene: "reel2", beats: [
+        Shift(role: "foley", title: "Two hours, and a hum", scene: "enlist1", beats: [
             call("The playback", "Two hours of steps, coat and keys. All of it with a hum underneath. It was the lamp over the sand pit. The mix wants the reel tonight.", "Listen to the empty room for a minute before you begin. It is the cheapest minute of the day.", [
                 .init("Lamp off, and do the steps again. The coat can stay, the rain covers it.", "You know every step by now. The second time takes forty minutes, and it is better.", -3, 0, 5, 11),
                 .init("Filter it, and deliver", "The hum has gone, and the leather with it. He walks on cardboard.", 5, 0, -4, -10, later: "The mixer sent it back with one word: “Socks?”"),
@@ -55,7 +55,7 @@ extension Shift {
                 .init("“You should have told me that earlier.”", "They should. It is still eleven frames.", -3, 0, -7, -5),
             ]),
         ]),
-        Shift(role: "composer", title: "In love with the wrong music", scene: "chair1", beats: [
+        Shift(role: "composer", title: "In love with the wrong music", scene: "uniform1", beats: [
             call("The director, eyes closed", "“That is it. Just like that.” It is not yours. It is a famous piece that the editor put under the scene three months ago. He has heard it two hundred times.", "He does not love the notes. He loves what they do to him at one particular place. Find the place.", [
                 .init("“Where exactly does it get you?”", "“There. When it stops.” So it is not the violins. You write him a different piece that stops in the same place.", -2, 0, 7, 13),
                 .init("Write something very similar", "It is similar. The lawyers think so too.", 2, -11, -3, -6, later: "The title of the famous piece is now in your credits. It was cheaper than the trial."),
@@ -73,7 +73,7 @@ extension Shift {
                 .init("Very quietly, only one note", "One note, for thirty seconds. It is a compromise, and it sounds like one.", 0, 0, 1, -2),
             ]),
         ]),
-        Shift(role: "archive", title: "The picture nobody owns", scene: "salt1", beats: [
+        Shift(role: "archive", title: "The picture nobody owns", scene: "subject1", beats: [
             call("A photograph, at last", "This is the one that the film was missing. On the back: “Agency, 1961”. The agency closed in 1970. Nobody answers. They lock the picture on Friday.", "“I could not find anybody” is only worth something if you can show how hard you looked.", [
                 .init("Write down every step of the search, and set some money aside", "Eleven letters, four telephone calls, one file. The insurance accepts it. The picture is in.", -4, -2, 4, 11, later: "Her grandson came forward after the broadcast. You had the file, the money and an apology ready. He sent more pictures."),
                 .init("Put it in. Nobody will come forward.", "Nobody does, for eleven weeks.", 4, -11, -4, 7, later: "On the day before the festival a court stopped the film for one photograph."),
@@ -91,7 +91,7 @@ extension Shift {
                 .init("“Legally there is no problem.”", "Legally there is none.", 3, 0, -10, 2, later: "She came to the screening, and sat by the door."),
             ]),
         ]),
-        Shift(role: "colorist", title: "Tuesday and Friday", scene: "salt1", beats: [
+        Shift(role: "colorist", title: "Tuesday and Friday", scene: "uniform1", beats: [
             call("Two halves of one conversation", "She was shot on Tuesday, under cloud. He was shot on Friday, in the sun. In the scene they are looking at each other, and there are eleven cuts.", "Match the faces first, then the ground they stand on. The sky can be whatever it likes.", [
                 .init("Bring both to the middle: skin first, then shadows, and then a soft sun for her", "You flick back and forth a hundred times. At some point it is a single afternoon.", -4, 0, 5, 13),
                 .init("Make everything as grey as Tuesday", "It matches. He looks as if he had caught her cold.", 1, 0, 0, -5),

@@ -40,7 +40,7 @@ struct FollowStation: View {
         init(session: FollowSession, base: CameraState, people: People) {
             self.session = session
             gain = pow(session.camera.exposure.tStop / base.exposure.tStop, 2)
-            let start = session.ideal(at: 0, people: people)
+            let start = session.ideal(at: session.span.lowerBound, people: people)
             (x, y) = (start.x, start.y)
             opening = (session, start.x, start.y)
             microphone = session.microphone
@@ -88,6 +88,10 @@ struct FollowStation: View {
         .task { await prepare() }
         .onChange(of: isLive) { if isLive { start() } }
         .onChange(of: player == nil) { if isLive { start() } }
+        .onChange(of: player?.time) {
+            // Some lessons need only a part of a scene.
+            if let player, let hand, player.isPlaying, case let end = hand.session.span.upperBound, end < player.duration, player.time >= end { wrap() }
+        }
         .takesABreak(whilePlaying: { player?.isPlaying == true }, pause: { player?.pause(); hand?.reset() }, again: { if isLive { start() } })
         .onDisappear { player?.stop() }
     }
@@ -126,7 +130,7 @@ struct FollowStation: View {
             var film = rehearsed
             let work = film.scenes[index], call = try game.company.call(work)
             guard let play = work.performance else { return }
-            let opening = call.people(work.state, play, at: 0)
+            let first = follow.start(in: play), opening = call.people(work.state, play, at: first)
             follow.dress(&film.scenes[index].state, opening)
             let hand = Hand(session: FollowSession(lesson: follow, performance: play, base: work.state.camera, people: opening), base: work.state.camera, people: opening)
             let made = FilmPlayer(game: game, film: film, only: index)
@@ -136,7 +140,7 @@ struct FollowStation: View {
             guard !Task.isCancelled else { return }
             floor.monitor.peaking = if case .focus = follow.control { true } else { false }
             self.hand = hand
-            made.seek(0)
+            made.seek(first)
             player = made
         } catch { problem = say("The scene could not be set up. \(error.localizedDescription)") }
     }
@@ -145,7 +149,7 @@ struct FollowStation: View {
         guard let player, let hand, !hand.isRecording else { return }
         game.sound.play(Foley.clap(), gain: 0.7)
         hand.start()
-        player.play(from: 0)
+        player.play(from: hand.session.span.lowerBound)
     }
 
     private func hint() {
@@ -158,7 +162,7 @@ struct FollowStation: View {
     private func wrap() {
         guard let hand, let player else { return }
         player.pause()
-        hand.session.close(at: player.duration)
+        hand.session.close()
         finish(Take(score: Scoring.helped(hand.session.score, helps: helps), notes: Review.follow(follow.control, samples: hand.session.samples, helps: helps), picture: nil))
     }
 }
@@ -332,7 +336,7 @@ struct BoomPad: View {
             GeometryReader { g in
                 let place = CGPoint(x: x * g.size.width, y: level(y) * g.size.height)
                 ZStack(alignment: .topLeading) {
-                    HStack { Text(say("Nell")); Spacer(); Text(say("Danny")) }.font(.label(13)).foregroundStyle(Theme.dim).padding(.horizontal, px(10)).frame(maxHeight: .infinity, alignment: .bottom).padding(.bottom, px(4))
+                    HStack { Text(say("Walter")); Spacer(); Text(say("Hildy")) }.font(.label(13)).foregroundStyle(Theme.dim).padding(.horizontal, px(10)).frame(maxHeight: .infinity, alignment: .bottom).padding(.bottom, px(4))
                     if let ideal { Circle().stroke(Theme.good, lineWidth: 3).frame(width: px(40), height: px(40)).offset(x: ideal.x * g.size.width - px(20), y: level(ideal.y) * g.size.height - px(20)) }
                     Image(systemName: "mic.fill").font(.symbol(17)).foregroundStyle(Theme.black).frame(width: px(38), height: px(38)).background(.white, in: .circle).offset(x: place.x - px(19), y: place.y - px(19))
                 }

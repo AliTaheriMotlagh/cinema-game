@@ -26,7 +26,7 @@ light, camera, getting the set ready and calling the roll, matching the last tak
 the monitor, and a way into the film builder.
 
 Seven kinds of lesson, 113 lessons for 31 jobs, the director's road with five shooting days, a working day for each of the
-31 jobs, twelve stories from eight real films and five to practise on, ten jobs in the film builder with a call to answer after each, premiere,
+31 jobs, twelve stories from eight real films, ten jobs in the film builder with a call to answer after each, premiere,
 reviews, credits, export and sharing. All of it in English and in Persian, with one switch on the first screen. The actors and the crew speak both
 languages, with voices that the game brings along and makes on the device (`SoundLab/Speech`, `Content/voices`).
 
@@ -36,8 +36,8 @@ word for word, with the cards of the silent ones, the places of the camera and t
 compared with `Docs/Transcripts` by a test. Each film hangs on the projector in several prints (as it was, black and white, the baths of the
 twenties, two and three strips, in colour), each with its reason, and the screen says which colours are ours. `CutGame` stops the film at its cuts and
 asks what comes next. Which films, and why they are free, is in [Films.md](Films.md); how another one gets in, in
-[Architecture.md](Architecture.md). Sixteen invented scripts of 1.5 and 2.0 gave way to them (`Story.retired`): nobody is offered them any more, and only a
-film that a player had saved with one of them still opens.
+[Architecture.md](Architecture.md). The invented scripts of 2.0 and before gave way to them (`Story.retired`), the last five in 2.3, when the lessons, the working days and the days of directing moved
+to real scenes: nobody is offered them any more, and only a film that a player had saved with one of them still opens.
 
 **Walk into the scene** (`StudioCore/Inside`, `App/Floor/InsideDesk.swift`, the job `set.inside`). The actors play the scene round the player, again and again. On
 the desk lie seven stations: light, camera, lens, hour, colours, acting and cuts, each with several ways and the reason for every one. Four needles say what it
@@ -161,7 +161,7 @@ The road map has the details and a design for each of these. In short:
 1. **On the real phone:** the screens beside the walkable set, microphone, haptics, half an hour without a cable.
 2. **More jobs on the walkable set:** focus puller, dolly grip, sound mixer, wardrobe. Eleven are there.
 3. **More real films, and the places they need:** more of the eight, one that was made in colour, famous silent ones, and a street that joins all sets.
-4. **The last invented films go,** and decisions change real ones: the lessons still stand on five stories of our own.
+4. **Decisions change real films:** the bridge that can fall only once, the cloak that somebody paints red by hand, the notice that nobody put on the film.
 5. **Walk into the scene, what comes next:** carrying a lamp by hand, another way to play it, two takes side by side, match the shot.
 6. **More for a film of one's own:** more than two people in a scene, several ideas for one scene, genres.
 7. **Voices:** the voices of the films themselves, a better Persian accent, real male voices, and more to do with the player's own voice.

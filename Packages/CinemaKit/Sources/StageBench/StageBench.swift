@@ -105,12 +105,12 @@ public final class StageBench {
         public var presence: Double
     }
 
-    /// A continuous lesson as a perfect hand plays it, photographed at a few moments.
+    /// A continuous lesson as a perfect hand plays it, photographed at a few moments, in seconds after its beginning.
     public func take(_ follow: FollowLesson, at times: [Double], width: Int = 480) throws -> [Moment] {
-        let (call, work, play, opening) = try lit(follow.scene, dress: follow.dress), base = work.state.camera
-        var session = FollowSession(lesson: follow, performance: play, base: base, people: opening)
+        let (call, work, play, _) = try lit(follow.scene, dress: follow.dress), base = work.state.camera, first = follow.start(in: play)
+        var session = FollowSession(lesson: follow, performance: play, base: base, people: call.people(work.state, play, at: first))
         let gain = pow(session.camera.exposure.tStop / base.exposure.tStop, 2)
-        return try times.filter { $0 < play.duration }.map { t -> Moment in
+        return try times.map { first + $0 }.filter { $0 < session.span.upperBound }.map { t -> Moment in
             let poses = call.poses(work.state, play, at: t), people = call.people(work.state, poses), hand = session.ideal(at: t, people: people)
             session.play(time: t, x: hand.x, y: hand.y, people: people)
             var camera = session.camera

@@ -123,10 +123,10 @@ import Testing
         let bench = try StageBench()
         for lesson in Curriculum.all {
             guard case let .follow(follow) = lesson.activity else { continue }
-            let (call, work, play) = try bench.scene(follow.scene)
+            let (call, work, play) = try bench.scene(follow.scene), first = follow.start(in: play)
             func run(_ hand: (inout FollowSession, Double, People) -> (Double, Double)) -> Int {
-                var session = FollowSession(lesson: follow, performance: play, base: work.state.camera, people: call.people(work.state, play, at: 0))
-                for t in stride(from: 0.2, to: play.duration, by: 0.2) {
+                var session = FollowSession(lesson: follow, performance: play, base: work.state.camera, people: call.people(work.state, play, at: first))
+                for t in stride(from: first + 0.2, to: session.span.upperBound, by: 0.2) {
                     let people = call.people(work.state, play, at: t), (x, y) = hand(&session, t, people)
                     session.play(time: t, x: x, y: y, people: people)
                 }

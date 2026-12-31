@@ -11,14 +11,14 @@ extension Curriculum {
 
     private static let idSort: Lesson = .init(
         id: "id.sort", role: "story", title: "What do you actually have?", principle: "A subject is a word. An idea is something you saw or heard that will not leave you alone. A premise starts with “what if”. A theme is what the film turns out to mean, and it is the last thing you need to know.",
-        steps: ["These cards come from two notebooks.", "Put each one where it belongs.", "If you can see it or hear it, it is an idea."],
+        steps: ["These cards come from real films.", "Put each one where it belongs.", "If you can see it or hear it, it is an idea."],
         activity: .board(BoardLesson(prompt: "Sort the notebook", unit: "", cards: [
-            .init(id: "grief", title: "Grief", detail: "Everybody nods", size: 1, tint: 0), .init(id: "tape", title: "An answering machine blinks", detail: "Nobody presses play", size: 1, tint: 1), .init(id: "rent", title: "A man pays rent for a room", detail: "Its window faces a wall", size: 1, tint: 1),
-            .init(id: "voice", title: "What if the last tape of her voice is gone?", detail: "", size: 1, tint: 2), .init(id: "reel", title: "What if one reel did not burn?", detail: "", size: 1, tint: 2), .init(id: "keep", title: "We keep things so that we need not keep people", detail: "", size: 1, tint: 3),
+            .init(id: "fear", title: "Fear", detail: "Everybody nods", size: 1, tint: 0), .init(id: "climber", title: "A man climbs up the wall of a house", detail: "Harold Lloyd saw one, and “Safety Last!” began", size: 1, tint: 1), .init(id: "engine", title: "An engine drives off, and its driver does not notice", detail: "He sits on the rod between the wheels", size: 1, tint: 1),
+            .init(id: "murder", title: "What if a man had to report his own murder?", detail: "", size: 1, tint: 2), .init(id: "dead", title: "What if the dead got up, and we were shut in?", detail: "", size: 1, tint: 2), .init(id: "people", title: "The people inside are more dangerous than the ones outside", detail: "", size: 1, tint: 3),
         ].shuffledForPlay(), slots: [.init(id: "subject", title: "Subject", capacity: 9), .init(id: "idea", title: "Idea", capacity: 9), .init(id: "premise", title: "Premise", capacity: 9), .init(id: "theme", title: "Theme", capacity: 9)], demands: [
-            .init(text: "A subject fits in one word", rule: .inSlot("grief", ["subject"])), .init(text: "An idea can be seen or heard", rule: .inSlot("tape", ["idea"])), .init(text: "Odd is good: a strange fact is an idea", rule: .inSlot("rent", ["idea"])),
-            .init(text: "A premise asks “what if”", rule: .inSlot("voice", ["premise"])), .init(text: "Both questions belong together", rule: .together(["voice", "reel"])), .init(text: "You can argue with a theme", rule: .inSlot("keep", ["theme"])), .init(text: "Every card filed", rule: .placeAll),
-        ], solution: ["subject": ["grief"], "idea": ["tape", "rent"], "premise": ["voice", "reel"], "theme": ["keep"]]))
+            .init(text: "A subject fits in one word", rule: .inSlot("fear", ["subject"])), .init(text: "An idea can be seen or heard", rule: .inSlot("climber", ["idea"])), .init(text: "Odd is good: a strange picture is an idea", rule: .inSlot("engine", ["idea"])),
+            .init(text: "A premise asks “what if”", rule: .inSlot("murder", ["premise"])), .init(text: "Both questions belong together", rule: .together(["murder", "dead"])), .init(text: "You can argue with a theme", rule: .inSlot("people", ["theme"])), .init(text: "Every card filed", rule: .placeAll),
+        ], solution: ["subject": ["fear"], "idea": ["climber", "engine"], "premise": ["murder", "dead"], "theme": ["people"]]))
     )
 
     private static let idSecond: Lesson = .init(
@@ -39,26 +39,26 @@ extension Curriculum {
 
     private static let idKeep: Lesson = .init(
         id: "id.keep", role: "story", title: "What would kill it?", principle: "Give an idea time before you give it a shape. Take things away, one by one, in your head. What you can change without pain was only the first coat it wore. What hurts is the film.",
-        steps: ["Two strangers on a salt road: that is all you have.", "Sort what the film dies without from what could be anything.", "Try it: put them on a ferry at night. What is still true?"],
-        activity: .board(BoardLesson(prompt: "Find the heart of Salt Road", unit: "", cards: [
-            .init(id: "stuck", title: "Two strangers who cannot leave", detail: "", size: 1, tint: 1), .init(id: "hidden", title: "Something is covered, and both have seen it", detail: "", size: 1, tint: 1), .init(id: "ask", title: "Neither of them asks", detail: "", size: 1, tint: 1),
-            .init(id: "desert", title: "It is a desert", detail: "", size: 1, tint: 3), .init(id: "car", title: "The covered thing is a car", detail: "", size: 1, tint: 3), .init(id: "name", title: "She is called June", detail: "", size: 1, tint: 3),
+        steps: ["Strangers shut themselves in for a night: that is all you have.", "Sort what the film dies without from what could be anything.", "Try it: put them into a shopping centre. What is still true?"],
+        activity: .board(BoardLesson(prompt: "Find the heart of Night of the Living Dead", unit: "", cards: [
+            .init(id: "stuck", title: "Strangers who cannot get out", detail: "", size: 1, tint: 1), .init(id: "outside", title: "Outside is something that nobody can talk to", detail: "", size: 1, tint: 1), .init(id: "quarrel", title: "They cannot agree what to do", detail: "", size: 1, tint: 1),
+            .init(id: "farm", title: "It is a farmhouse", detail: "", size: 1, tint: 3), .init(id: "colour", title: "It is in black and white", detail: "", size: 1, tint: 3), .init(id: "name", title: "She is called Barbra", detail: "", size: 1, tint: 3),
         ].shuffledForPlay(), slots: [.init(id: "heart", title: "Without it, no film", capacity: 9), .init(id: "coat", title: "Could be anything", capacity: 9)], demands: [
-            .init(text: "Free people would just walk away", rule: .inSlot("stuck", ["heart"])), .init(text: "There must be something not to ask about", rule: .inSlot("hidden", ["heart"])), .init(text: "The silence is what we watch", rule: .inSlot("ask", ["heart"])),
-            .init(text: "A ferry would do as well", rule: .inSlot("desert", ["coat"])), .init(text: "It could be a piano", rule: .inSlot("car", ["coat"])), .init(text: "Every card placed", rule: .placeAll),
-        ], solution: ["heart": ["stuck", "hidden", "ask"], "coat": ["desert", "car", "name"]]))
+            .init(text: "Free people would just walk away", rule: .inSlot("stuck", ["heart"])), .init(text: "With somebody who talks one could make peace", rule: .inSlot("outside", ["heart"])), .init(text: "The quarrel is what we watch", rule: .inSlot("quarrel", ["heart"])),
+            .init(text: "Ten years later George A. Romero took a shopping centre", rule: .inSlot("farm", ["coat"])), .init(text: "That one was in colour", rule: .inSlot("colour", ["coat"])), .init(text: "Every card placed", rule: .placeAll),
+        ], solution: ["heart": ["stuck", "outside", "quarrel"], "coat": ["farm", "colour", "name"]]))
     )
 
     private static let idPitch: Lesson = .init(
         id: "id.pitch", role: "story", title: "Thirty seconds in a lift", principle: "If you can say it before the doors open, you know what it is. Somebody, what they hide or want, who pushes, and what it may cost. Then stop talking. The best answer to a pitch is a question.",
-        steps: ["Build the pitch for The Last Reel.", "Start with a person.", "Keep the ending, and the big words, for yourself."],
-        activity: .board(BoardLesson(prompt: "Pitch The Last Reel", unit: "s", cards: [
-            .init(id: "who", title: "Harlan showed films for forty years", detail: "A person", size: 5, tint: 1), .init(id: "secret", title: "He has the one reel that did not burn", detail: "What he hides", size: 6, tint: 2), .init(id: "push", title: "An investigator has counted the reels", detail: "Who pushes", size: 6, tint: 3), .init(id: "cost", title: "If he shows it, the past comes with it", detail: "What it costs", size: 7, tint: 4),
-            .init(id: "theme", title: "“It is about memory, guilt and cinema”", detail: "Big words", size: 8, tint: 0), .init(id: "end", title: "How it ends", detail: "And why", size: 9, tint: 0),
+        steps: ["Build the pitch for The General.", "Start with a person.", "Keep the ending, and the big words, for yourself."],
+        activity: .board(BoardLesson(prompt: "Pitch The General", unit: "s", cards: [
+            .init(id: "who", title: "Johnnie loves his engine, and Annabelle", detail: "A person", size: 5, tint: 1), .init(id: "want", title: "He may not be a soldier, and she takes him for a coward", detail: "What he wants", size: 6, tint: 2), .init(id: "push", title: "Spies steal the engine, with her on the train", detail: "Who pushes", size: 6, tint: 3), .init(id: "cost", title: "He goes after them, alone, into the enemy’s country", detail: "What it costs", size: 7, tint: 4),
+            .init(id: "theme", title: "“It is about love, duty and machines”", detail: "Big words", size: 8, tint: 0), .init(id: "end", title: "How it ends", detail: "And why", size: 9, tint: 0),
         ].shuffledForPlay(), slots: [.init(id: "lift", title: "In the lift", capacity: 30), .init(id: "later", title: "Keep for later", capacity: 60)], demands: [
-            .init(text: "Person, secret, pressure, cost: in that order", rule: .order(["who", "secret", "push", "cost"])), .init(text: "Say what it may cost before the doors open", rule: .inSlot("cost", ["lift"])), .init(text: "Never tell the ending", rule: .inSlot("end", ["later"])),
+            .init(text: "Person, wish, pressure, cost: in that order", rule: .order(["who", "want", "push", "cost"])), .init(text: "Say what it may cost before the doors open", rule: .inSlot("cost", ["lift"])), .init(text: "Never tell the ending", rule: .inSlot("end", ["later"])),
             .init(text: "If you must explain it, it was not there", rule: .inSlot("theme", ["later"])), .init(text: "Thirty seconds, no more", rule: .capacity), .init(text: "Every card used", rule: .placeAll),
-        ], solution: ["lift": ["who", "secret", "push", "cost"], "later": ["theme", "end"]]))
+        ], solution: ["lift": ["who", "want", "push", "cost"], "later": ["theme", "end"]]))
     )
 
     // MARK: Writing
@@ -70,28 +70,28 @@ extension Curriculum {
     private static let wrChoice: Lesson = .init(
         id: "wr.choice", role: "writer", title: "What they do when it costs", principle: "People are not what they say, nor what they believe about themselves. They are what they do when it costs something. Put a choice in front of them, stand back, and do not explain it afterwards.",
         steps: ["Read what we have been told about somebody.", "Choose the scene that lets us find out."], activity: .spot(SpotLesson(rounds: [
-            .init(question: "Cole says he is harmless. Which scene lets us find out?", pictures: [], options: [
-                .init(title: "He tells June about his childhood", detail: "", isRight: false, why: "An explanation. We learn what he wants her to think."), .init(title: "He finds her keys in the sand while her back is turned", detail: "", isRight: true, why: "He has to decide, and we watch him do it. Whatever he does, we will know him."),
-                .init(title: "A friend says that Cole would not hurt a fly", detail: "", isRight: false, why: "Somebody else’s opinion, and an old one.")
+            .init(question: "“The General”: everybody takes Johnnie for a coward. Which scene lets us find out?", pictures: [], options: [
+                .init(title: "He tells Annabelle how brave he is", detail: "", isRight: false, why: "An explanation. We learn what he wants her to think."), .init(title: "His engine is stolen, and he runs after it on foot", detail: "", isRight: true, why: "He waves to the others, turns round, and is alone. He runs on. Now nobody has to tell us anything about him."),
+                .init(title: "A friend says that Johnnie fears nothing", detail: "", isRight: false, why: "Somebody else’s opinion, and an old one.")
             ]),
-            .init(question: "Nell says she is fair, and she believes it. Show us more.", pictures: [], options: [
-                .init(title: "She writes “tape” on the list, and crosses it out", detail: "", isRight: true, why: "What she says, what she believes and what she does are now three things. The gap between them is a character."), .init(title: "“I have always tried to be fair”", detail: "", isRight: false, why: "The same news twice."), .init(title: "As a girl, she shares an apple", detail: "", isRight: false, why: "A reason for what she is, instead of a look at it.")
+            .init(question: "“Girl Shy”: Harold writes a book about how to win women. Show us more.", pictures: [], options: [
+                .init(title: "A girl speaks to him, and he cannot get a word out", detail: "", isRight: true, why: "What he writes, what he believes and what he does are now three things. The gap between them is a character."), .init(title: "“I know everything about women”", detail: "", isRight: false, why: "The same news twice."), .init(title: "As a child, he is laughed at", detail: "", isRight: false, why: "A reason for what he is, instead of a look at it.")
             ]),
-            .init(question: "Harlan did something bad. How do we stay with him?", pictures: [], options: [
-                .init(title: "Give him a dog", detail: "", isRight: false, why: "Now we are being asked to like him, and we notice."), .init(title: "Keep it from us until the end", detail: "", isRight: false, why: "Then we were never with him. We were only behind him."), .init(title: "Show what he was trying to save that night", detail: "", isRight: true, why: "We can understand a man without taking his side. That holds longer than liking him.")
+            .init(question: "“The Phantom of the Opera”: he has done terrible things. How do we stay with him?", pictures: [], options: [
+                .init(title: "Give him a dog", detail: "", isRight: false, why: "Now we are being asked to like him, and we notice."), .init(title: "Keep it from us until the end", detail: "", isRight: false, why: "Then we were never with him. We were only behind him."), .init(title: "Show him at his organ, when she listens to him", detail: "", isRight: true, why: "We can understand a man without taking his side. That holds longer than liking him.")
             ]),
         ]))
     )
 
     private static let wrSecret: Lesson = .init(
-        id: "wr.secret", role: "writer", title: "Who knows it first?", principle: "Show us the reel in his coat early, and every polite word becomes frightening: that is suspense. Show it late, and we jump once: that is surprise. The facts are the same. You only decide who knows them, and when.",
-        steps: ["The film lasts ten minutes.", "Let us wonder for a moment, then show us the reel long before Vera finds out.", "Let her know for a while, and let him go on lying."],
-        activity: .mix(MixLesson(prompt: "Who knows about the reel, and when?", controls: [
-            .init(id: "we", title: "We see the reel", range: 0...10, start: 9, unit: "min"), .init(id: "vera", title: "Vera finds out", range: 0...10, start: 3, unit: "min"), .init(id: "harlan", title: "Harlan admits it", range: 0...10, start: 4, unit: "min"),
+        id: "wr.secret", role: "writer", title: "Who knows it first?", principle: "Somebody is being filmed and does not know it. Show us the camera early, and we hold our breath whenever he turns his head: that is suspense. Show it late, and we laugh once: that is surprise. The facts are the same. You only decide who knows them, and when.",
+        steps: ["Haji Agha hates the cinema, and they film him in secret. Think of the film as ten minutes long.", "Let us wonder for a moment, then show us the camera long before he finds out.", "Let him see himself on the screen, and give him time to be angry."],
+        activity: .mix(MixLesson(prompt: "Who knows about the camera, and when?", controls: [
+            .init(id: "we", title: "We see the camera", range: 0...10, start: 9, unit: "min"), .init(id: "haji", title: "Haji Agha sees himself on the screen", range: 0...10, start: 3, unit: "min"), .init(id: "peace", title: "He forgives them", range: 0...10, start: 4, unit: "min"),
         ], preview: .none, model: { v in
             [
-                .init(label: "A question to begin with", value: v[0], target: 0.8...2.2, unit: "min"), .init(label: "Suspense: we know, she does not", value: max(0, v[1] - v[0]), target: 3...5.5, unit: "min"),
-                .init(label: "She knows, and he still lies", value: max(0, v[2] - v[1]), target: 1...2.6, unit: "min"), .init(label: "Time to feel it", value: 10 - v[2], target: 0.8...2, unit: "min"),
+                .init(label: "A question to begin with", value: v[0], target: 0.8...2.2, unit: "min"), .init(label: "Suspense: we know, he does not", value: max(0, v[1] - v[0]), target: 3...5.5, unit: "min"),
+                .init(label: "He knows, and is still angry", value: max(0, v[2] - v[1]), target: 1...2.6, unit: "min"), .init(label: "Time to feel it", value: 10 - v[2], target: 0.8...2, unit: "min"),
             ]
         }, solution: [1.5, 6, 8.2]))
     )
@@ -99,11 +99,11 @@ extension Curriculum {
     private static let wrLast: Lesson = .init(
         id: "wr.last", role: "writer", title: "The line you love", principle: "A scene talks until something has changed, and then it stops. If a line explains the one before it, cut it. If you keep a line because it is beautiful, cut it sooner. Silence is also written.",
         steps: ["Read the end of the scene.", "Choose what the audience needs, not what the writer enjoys."], activity: .spot(SpotLesson(rounds: [
-            .init(question: "Danny has just said: “It was full.” How does the scene end?", pictures: [], options: [
-                .init(title: "“Full of her voice, Nell. Full of her.”", detail: "", isRight: false, why: "He explains what we had just felt, and takes it away from us."), .init(title: "Nobody speaks. He closes the box.", detail: "", isRight: true, why: "The pause does the work, and an actor will thank you for it."), .init(title: "“I am sorry. I never meant to…”", detail: "", isRight: false, why: "It lets her off, and us with her.")
+            .init(question: "“Girl Shy”: Mary has just said “I’m afraid I did.” What comes next?", pictures: [], options: [
+                .init(title: "“You have broken my heart, Harold.”", detail: "", isRight: false, why: "She explains what we had just felt, and takes it away from us."), .init(title: "Nobody speaks. He turns to the tree.", detail: "", isRight: true, why: "The pause does the work, and an actor will thank you for it."), .init(title: "“I am sorry. I never meant to…”", detail: "", isRight: false, why: "It lets him off, and us with him.")
             ]),
-            .init(question: "June and Cole meet again after a year. Which exchange?", pictures: [], options: [
-                .init(title: "“Hi.” “Hi.” “You okay?” “Yeah. You?”", detail: "", isRight: false, why: "That is how people talk, which is why nobody films it."), .init(title: "“The years lie on us like lead, June.”", detail: "", isRight: false, why: "That is the writer talking. She would laugh at him."), .init(title: "“You cut your hair.” “In March.”", detail: "", isRight: true, why: "Two small facts, and between them a year in which he was not there.")
+            .init(question: "Two people meet again after a year. Which exchange?", pictures: [], options: [
+                .init(title: "“Hi.” “Hi.” “You okay?” “Yeah. You?”", detail: "", isRight: false, why: "That is how people talk, which is why nobody films it."), .init(title: "“The years lie on us like lead.”", detail: "", isRight: false, why: "That is the writer talking. She would laugh at him."), .init(title: "“You cut your hair.” “In March.”", detail: "", isRight: true, why: "Two small facts, and between them a year in which he was not there.")
             ]),
             .init(question: "You waited two days for a sunset scene. It is lovely, and it changes nothing.", pictures: [], options: [
                 .init(title: "Keep it. It is the best thing in the film.", detail: "", isRight: false, why: "It is the best thing in some other film."), .init(title: "Keep it, but shorter", detail: "", isRight: false, why: "Then it changes nothing, faster."), .init(title: "Cut it", detail: "", isRight: true, why: "A scene has to leave the story somewhere else. Save one second of it for the poster.")
@@ -114,13 +114,13 @@ extension Curriculum {
     private static let wrShape: Lesson = .init(
         id: "wr.shape", role: "writer", title: "Tell it out of order", principle: "What happened has an order. Telling it has another, and that one is yours. Start late, go back, end where you began. Only one thing is fixed: every step has to make us want the next one.",
         steps: ["The oldest event does not have to come first.", "Make a circle: the last picture answers the first."],
-        activity: .board(BoardLesson(prompt: "Tell Salt Road as a circle", unit: "", cards: [
-            .init(id: "road", title: "The road, empty", detail: "First light", size: 1, tint: 0), .init(id: "walk", title: "A man walks out of the heat", detail: "June sees him first", size: 1, tint: 1), .init(id: "question", title: "“Then who covered it?”", detail: "She does not answer", size: 1, tint: 2),
-            .init(id: "fire", title: "The fire", detail: "“It is a long story”", size: 1, tint: 3), .init(id: "cover", title: "Somebody covers the car", detail: "Two nights earlier", size: 1, tint: 4), .init(id: "back", title: "The same road. She is walking.", detail: "He is driving", size: 1, tint: 5),
+        activity: .board(BoardLesson(prompt: "Tell D.O.A. as a circle", unit: "", cards: [
+            .init(id: "report", title: "“I want to report a murder”", detail: "“Who was murdered?” “I was.”", size: 1, tint: 0), .init(id: "holiday", title: "Bigelow goes on holiday", detail: "Some days earlier", size: 1, tint: 1), .init(id: "drink", title: "Somebody changes his glass in a bar", detail: "He does not see it", size: 1, tint: 2),
+            .init(id: "doctor", title: "The doctors find the poison", detail: "Nothing helps against it", size: 1, tint: 3), .init(id: "hunt", title: "He looks for his murderer", detail: "While he can still run", size: 1, tint: 4), .init(id: "back", title: "The same room. He has told it all.", detail: "The captain has listened", size: 1, tint: 5),
         ].shuffledForPlay(), slots: [.init(id: "one", title: "Opening", capacity: 2), .init(id: "two", title: "Middle", capacity: 2), .init(id: "three", title: "End", capacity: 2)], demands: [
-            .init(text: "Open on the empty road", rule: .inSlot("road", ["one"])), .init(text: "He arrives before anything is asked", rule: .before("walk", "question")), .init(text: "The question brings us to the fire", rule: .before("question", "fire")),
-            .init(text: "What happened first is told late", rule: .before("fire", "cover")), .init(text: "The last picture answers the first", rule: .inSlot("back", ["three"])), .init(text: "Two steps in each part", rule: .capacity), .init(text: "Every card used", rule: .placeAll),
-        ], solution: ["one": ["road", "walk"], "two": ["question", "fire"], "three": ["cover", "back"]]))
+            .init(text: "Open on the report", rule: .inSlot("report", ["one"])), .init(text: "What happened first is told second", rule: .order(["report", "holiday"])), .init(text: "The glass comes before the doctors", rule: .before("drink", "doctor")),
+            .init(text: "Only the doctors send him on the hunt", rule: .before("doctor", "hunt")), .init(text: "The last picture answers the first", rule: .inSlot("back", ["three"])), .init(text: "Two steps in each part", rule: .capacity), .init(text: "Every card used", rule: .placeAll),
+        ], solution: ["one": ["report", "holiday"], "two": ["drink", "doctor"], "three": ["hunt", "back"]]))
     )
 
     private static let wrRule: Lesson = .init(
@@ -150,7 +150,7 @@ extension Curriculum {
             ]),
             .init(question: "You know nothing about her. Which line has no place in a documentary?", pictures: [found], options: [
                 .init(title: "“I do not know who she is.”", detail: "", isRight: false, why: "True, and it makes us curious. This one may stay."), .init(title: "“This was taken on the day she disappeared.”", detail: "", isRight: true, why: "A fine line in a fiction. Told as fact it is a lie, and the photograph makes it easy to believe."),
-                .init(title: "“I have given her a name. I call her Ada.”", detail: "", isRight: false, why: "You tell us that you are inventing, so we can come along. This one may stay.")
+                .init(title: "“I have given her a name. I call her Mina.”", detail: "", isRight: false, why: "You tell us that you are inventing, so we can come along. This one may stay.")
             ]),
             .init(question: "It turns out the picture was made to sell the car. What now?", pictures: [found], options: [
                 .init(title: "Crop the car and say nothing", detail: "", isRight: false, why: "You hid where it comes from, and that was the interesting part."), .init(title: "Throw it away. It is only an advertisement.", detail: "", isRight: false, why: "A picture outlives the reason it was made."), .init(title: "Put it next to the car as it is today", detail: "", isRight: true, why: "It was made for one sentence, and you place it in another. That is directing.")

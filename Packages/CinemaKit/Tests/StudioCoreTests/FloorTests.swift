@@ -172,7 +172,8 @@ import Wording
 
     @Test("Care is worth something, and whoever has none gets home as well", arguments: FloorTask.ready.map(\.id))
     func care(_ task: String) throws {
-        let good = try #require(Self.work(task, in: "reel1").verdict), bad = try #require(Self.work(task, in: "reel1", skill: 0).verdict, "The day never ended")
+        // The scene of a real film may be long, and a director shoots it four times.
+        let good = try #require(Self.work(task, in: "ring1", for: 1200).verdict), bad = try #require(Self.work(task, in: "ring1", skill: 0, for: 1200).verdict, "The day never ended")
         #expect(good.score > bad.score + 5, "\(good.score) with care, \(bad.score) without")
         #expect(good.remark != bad.remark)
     }
@@ -262,7 +263,7 @@ import Wording
 
     @Test("What was shot on the set becomes a scene of a film")
     func intoTheFilm() throws {
-        let bench = try Self.openBench(), story = try #require(Story.all.first { $0.scenes.contains { $0.id == "chair2" } }), index = try #require(story.scenes.firstIndex { $0.id == "chair2" })
+        let bench = try Self.openBench(), story = Story.of("chair2"), index = try #require(story.scenes.firstIndex { $0.id == "chair2" })
         var film = FilmProject(story: story) { try? bench.content.manifest($0) }
         let others = film.scenes
         let footage = try #require(Self.work("set.direct", in: "chair2").day.kept)
@@ -358,7 +359,7 @@ import Wording
     func lampInTheFilm() throws {
         let bench = try Self.openBench(), footage = try #require(Self.work("set.lamp", in: "reel1").day.kept)
         #expect(footage.jobs == [.lighting] && footage.angles.isEmpty)
-        let story = try #require(Story.all.first { $0.scenes.first?.id == "reel1" }), film = FilmProject(story: story) { try? bench.content.manifest($0) }
+        let story = Story.of("reel1"), film = FilmProject(story: story) { try? bench.content.manifest($0) }
         let work = try bench.call(footage.take.work(from: film.scenes[0])).assemble(footage, into: film.scenes[0], isForFilm: true)
         #expect(work.isLitByPlayer && work.state.lights.contains { $0.id == "key.player" && $0.isOn })
         #expect(!work.shots.isEmpty && !work.cuts.isEmpty)

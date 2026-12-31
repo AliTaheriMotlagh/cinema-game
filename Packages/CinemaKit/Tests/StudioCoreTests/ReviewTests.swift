@@ -102,10 +102,23 @@ import Testing
         #expect(session.samples.count == 61)
         session.play(time: 1, x: 0, people: [:], keeps: false)
         #expect(session.samples.count == 61)
-        session.close(at: 10)
+        session.close()
         #expect(session.samples.count == 300)
-        session.close(at: 10)
+        session.close()
         #expect(session.samples.count == 300)
+    }
+
+    @Test("A take that begins in the middle of a scene counts from there")
+    func opening() {
+        var track = ActorTrack(start: .zero, facing: 0, posture: .stand, isFemale: true)
+        track.lines = [2, 6].map { .init(time: $0, duration: 1, text: "Go.", visemes: [], index: 0) }
+        let play = Performance(duration: 10, tracks: ["a": track]), lesson = FollowLesson(scene: "ring1", prompt: "", control: .pan("a", x: 0.5), opens: 1, camera: { camera, _ in camera })
+        var session = FollowSession(lesson: lesson, performance: play, base: CameraState(focalLength: 50), people: [:])
+        #expect(abs(session.span.lowerBound - 5.3) < 1e-6 && session.span.upperBound == 10)
+        session.play(time: 5.3, x: 0, people: [:])
+        #expect(session.samples.count == 1)
+        session.close()
+        #expect((140 ... 141).contains(session.samples.count))
     }
 }
 

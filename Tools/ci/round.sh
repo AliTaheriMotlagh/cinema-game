@@ -172,13 +172,13 @@ for phase in $left; do
         grep -E "error:|^FAIL|^ok " "$out/stills.log" >> "$out/summary.txt"
         for f in "$out"/stills/*.png; do sips -s format jpeg -s formatOptions 82 "$f" --out "${f%.png}.jpg" > /dev/null 2>&1 && rm "$f"; done;;
     films)
-        # Every cut of every film as the company makes it, large enough for a cover, and those with a rule once more by their rule.
-        mkdir -p "$out/films" "$out/rules"
-        ( cd Packages/CinemaKit && swift build -c release --product stageshot && .build/release/stageshot film "$OLDPWD/$out/films" --width 1280 && for one in salt:apart inventory:still calls:still sides:threeCuts; do .build/release/stageshot film "$OLDPWD/$out/rules" ${one%:*} --rule ${one#*:} --width 960 || exit 1; done ) > "$out/films.log" 2>&1 && passed films || failed films
+        # Every cut of every film as the company makes it, large enough for a cover.
+        mkdir -p "$out/films"
+        ( cd Packages/CinemaKit && swift build -c release --product stageshot && .build/release/stageshot film "$OLDPWD/$out/films" --width 1280 ) > "$out/films.log" 2>&1 && passed films || failed films
         grep "error:" "$out/films.log" | tee -a "$out/summary.txt"
-        for f in "$out"/films/*.png "$out"/rules/*.png; do sips -s format jpeg -s formatOptions 84 "$f" --out "${f%.png}.jpg" > /dev/null 2>&1 && rm "$f"; done;;
+        for f in "$out"/films/*.png; do sips -s format jpeg -s formatOptions 84 "$f" --out "${f%.png}.jpg" > /dev/null 2>&1 && rm "$f"; done;;
     job-*)
-        # One job on the set, played by a machine and photographed every few seconds: "job-match-reel1".
+        # One job on the set, played by a machine and photographed every few seconds: "job-match-murder1".
         IFS=- read -r _ what where <<< "$phase"; mkdir -p "$out/$phase"
         ( cd Packages/CinemaKit && swift build -c release --product stageshot && .build/release/stageshot day "$where" "$OLDPWD/$out/$phase" --task "set.$what" --every 6 ) > "$out/$phase.log" 2>&1 && passed "$phase" || failed "$phase"
         grep -E "error:|VERDICT" "$out/$phase.log" | tee -a "$out/summary.txt"
@@ -267,7 +267,7 @@ print(json.dumps({'version': plistlib.load(open('build/Build/Products/Release/Ro
     tour-*-on-*)
         IFS=- read -r _ what spoken held _ kind <<< "$phase"; switches=(-$held YES)
         # A job by its name walks through that job: "tour-match-fa-lying-on-small".
-        case $what in inside) switches+=(-openFloor "${scene:-subject1}" -haste 2);; films | quiet | floor) ;; *) switches+=(-bot "set.$what" -openFloor "${scene:-reel1}"); what=floor;; esac
+        case $what in inside) switches+=(-openFloor "${scene:-subject1}" -haste 2);; films | quiet | floor) ;; *) switches+=(-bot "set.$what" -openFloor "${scene:-murder1}"); what=floor;; esac
         case $kind in
         mac) switches=("${switches[@]:2}"); tour "$phase" Release "$what" mac;;
         small) tour "$phase" Release-iphonesimulator "$what" "iPhone 1[6-9]e" "iPhone SE";;

@@ -33,7 +33,7 @@ it on a live set, then make a whole film with every job at once.
   the film, and what came of it is told after the wrap.
 - **Direct:** the director's road runs through twelve chapters and ends on the floor: five shooting days with a scene, two
   actors, a clock and things that go wrong. Give every line a verb, choose the angle, watch the take, print it or go again.
-- **Make a film:** twelve scenes of real films and five scripts to practise on, and ten jobs, from casting to release. The
+- **Make a film:** twelve scenes of real films, and ten jobs, from casting to release. The
   company does every job you leave open. Decide whose scene it is, and give the film a rule of its own: one lens, a camera that
   never moves, two people who never share a picture, no music, or three cuts a scene. After every job of
   yours somebody telephones, and wants a decision. Before you shoot, put two cameras in front of your own scene: change the
