@@ -18,6 +18,8 @@ public struct Progress: Codable, Hashable, Sendable {
     public var isMuted: Bool?
     /// Whose body the player has on the set.
     public var body: String?
+    /// They have walked and looked round on a set with their own hands, and nobody has to show them any more.
+    public var walks: Bool?
     /// The famous films that the player has seen.
     public var seen: Set<String>?
 

@@ -26,7 +26,7 @@ struct FloorInstruments: View {
 }
 
 /// The place where the renderer lays the little picture in, with the frame round it.
-private struct LivePicture: View {
+struct LivePicture: View {
     var host: FloorHost
     var stands: Bool
 
@@ -60,7 +60,7 @@ private struct LivePicture: View {
 
 /// A needle on its scale: green is where it belongs. When it may stand anywhere there is no green. The value moves with every
 /// picture, so it is drawn and not laid out.
-private struct NeedleScale: View {
+struct NeedleScale: View {
     @Environment(Stage.self) private var stage
     var host: FloorHost
     var needle: FloorHost.Needle

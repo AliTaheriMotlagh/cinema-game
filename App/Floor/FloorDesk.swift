@@ -121,7 +121,7 @@ struct KeyCap: View {
 }
 
 /// What one can say or decide.
-private struct Answers: View {
+struct Answers: View {
     @Environment(\.room) private var room
     var host: FloorHost
 

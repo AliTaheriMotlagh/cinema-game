@@ -227,6 +227,8 @@ import Wording
         var me = try Visitor("subject1")
         let eyes = try #require(me.day.world.people["b"]?.eyes), before = try (camera: me.day.world.camera, look: #require(me.day.world.look))
         #expect(me.game?.board.isRunning == true && me.game?.board.open == nil && me.game?.board.changed.isEmpty == true && me.day.world.isFeedWanted)
+        // From here on everybody knows what is wanted, and nobody says anything any more.
+        for _ in 0 ..< 30 where me.game?.board.isHeard == false || me.day.world.isPerforming { me.wait(1) }
         // A station opens and closes with the same key.
         me.pick("station.camera", wait: 0.1)
         #expect(me.game?.board.open == .camera && me.game?.board.ways.count ?? 0 > 5 && me.game?.board.way?.isFilm == true)
@@ -359,6 +361,127 @@ import Wording
         me.pick("enough", wait: 0.5)
         let verdict = try #require(me.verdict)
         #expect(me.day.game == nil && verdict.score < 60 && verdict.by == "frank")
+    }
+
+    /// Taps on the face of somebody who works there, from the other end of the room or right before them.
+    private func speak(to person: String, _ me: inout Visitor) {
+        me.day.act(.talk(person))
+        for _ in 0 ..< 60 where me.day.talk == nil { me.wait(0.5) }
+        #expect(me.day.talk == person && me.day.world.choices.last?.id == "bye" && me.day.world.distance(to: person) < 1.9, "\(person) does not talk, \(me.day.world.distance(to: person)) m away")
+    }
+
+    @Test("Whoever talks to somebody in the middle of a scene gets an answer to every question, and has the desk back afterwards", arguments: CrewMember.all.map(\.id))
+    func talking(_ person: String) throws {
+        var me = try Visitor("subject1")
+        me.wait(14)
+        #expect(me.game?.board.isHeard == true)
+        me.pick("station.light", "way.light.side", wait: 0.5)
+        let board = try #require(me.game?.board), silent = me.lines.count
+        speak(to: person, &me)
+        for _ in 0 ..< 20 where me.lines.count == silent { me.wait(0.3) }
+        #expect(me.lines.count == silent + 1, "\(person) does not greet anybody")
+        // Nobody can listen to two people at once, so the scene waits, and so does whoever has the wishes.
+        let still = try #require(me.day.world.living).share, said = me.lines.count
+        me.wait(2)
+        #expect(try #require(me.day.world.living).share == still, "The scene goes on while \(person) talks")
+        #expect(me.lines.count == said)
+        if let tip = me.day.world.choices.firstIndex(where: { $0.id == "tip" }) {
+            for _ in 0 ..< 3 {
+                let before = me.lines.count
+                me.day.act(.choose(tip))
+                me.wait(1)
+                #expect(me.lines.count == before + 1 && me.day.talk == person && me.day.world.choices.count > tip, "\(person) says nothing")
+            }
+        }
+        me.day.act(.choose(me.day.world.choices.count - 1))
+        me.wait(1)
+        #expect(me.day.talk == nil && me.day.world.choices.isEmpty && me.game?.board.open == board.open && me.game?.board.wish == board.wish && me.game?.version[.light] == "side")
+        // And everything on the desk works as before.
+        me.pick("way.light.below", "station.camera", "way.camera.low", wait: 0.5)
+        #expect(me.game?.version[.light] == "below" && me.game?.version[.camera] == "low" && me.game?.board.open == .camera)
+        #expect(try #require(me.day.world.living).share != still, "The scene does not go on")
+    }
+
+    @Test("Whoever asks for another job in the middle of a scene has it at once", arguments: FloorTask.ready.filter { $0 != .inside }.map(\.id))
+    func otherJobs(_ id: String) throws {
+        var me = try Visitor("uniform1")
+        me.wait(14)
+        me.pick("station.camera", "way.camera.low", "way.print.meadow", "everywhere", wait: 0.5)
+        let task = try #require(FloorTask.named(id))
+        speak(to: task.giver, &me)
+        let i = try #require(me.day.world.choices.firstIndex { $0.id == "task.\(id)" }, "\(task.giver) does not offer \(id): \(me.day.world.choices.map(\.id))")
+        me.day.act(.choose(i))
+        me.wait(3)
+        #expect(me.day.game?.task == task && me.day.talk == nil && me.day.world.living == nil && me.day.world.look == nil && me.day.world.tape.allSatisfy { !$0.id.hasPrefix("place.") })
+        #expect(!me.day.world.title.isEmpty || !me.day.world.choices.isEmpty || me.day.world.isPerforming || me.day.world.goal != nil, "\(id) begins, and nobody says what there is to do")
+    }
+
+    @Test("There is always a next step: watch, begin where somebody says, choose, and show it when the needle is in the green")
+    func steps() throws {
+        var me = try Visitor("subject1")
+        let asked = try #require(me.game).wishes
+        #expect(asked.map(\.kind).prefix(2) == [.lonely, .strong])
+        #expect(me.game?.board.step == .watch && me.game?.board.help == nil && me.game?.board.wished == nil)
+        // Nobody asks for anything as long as somebody learns to walk.
+        me.day.change { $0.isTaught = true }
+        me.wait(25)
+        #expect(me.game?.board.isHeard == false && me.game?.board.step == .watch)
+        me.day.change { $0.isTaught = false }
+        me.wait(3)
+        // The first question shows where to begin, and the picture stays with whoever it is about.
+        #expect(me.game?.board.isHeard == true && me.game?.board.step == .begin(.camera) && me.game?.board.wished == "a" && me.game?.board.about == "a")
+        me.pick("station.camera")
+        #expect(me.game?.board.step == .choose)
+        me.pick("way.camera.low")
+        #expect(me.game?.board.step == .show(isThere: false))
+        me.pick("close")
+        #expect(me.game?.board.step == .begin(.camera))
+        me.pick("way.camera.far")
+        #expect(me.game?.board.step == .show(isThere: true), "\(me.day.world.gauges)")
+        me.pick("show")
+        #expect(me.game?.board.wish == 2 && me.game?.board.step == .watch && me.game?.board.open == nil && me.game?.version[.camera] == "far")
+        // The next one begins with the film again, and asks for the way itself.
+        for _ in 0 ..< 20 where me.game?.board.isHeard == false { me.wait(1) }
+        #expect(me.game?.version.isFilm == true && me.game?.board.about == asked[1].about && me.game?.board.step == .think && me.game?.board.help == nil)
+        for _ in 0 ..< 20 where me.day.world.isPerforming { me.wait(1) }
+        let count = me.lines.count
+        me.pick("tip")
+        #expect(me.lines.count == count + 1 && me.lines.last == asked[1].kind.tip.said && me.game?.board.step == .begin(.camera))
+        // When all is done there are the crosses, and then there is only the way out.
+        for wish in 2 ... 4 {
+            for _ in 0 ..< 20 where me.game?.board.isHeard == false { me.wait(1) }
+            #expect(me.game?.board.wish == wish)
+            me.pick("skip", wait: 1)
+        }
+        for _ in 0 ..< 20 where me.game?.board.isHeard == false { me.wait(1) }
+        #expect(me.game?.board.wish == nil && me.game?.board.step == .walk)
+        for step in [InsideStep.watch, .begin(.hour), .think, .choose, .show(isThere: true), .show(isThere: false), .show(isThere: nil), .walk, .leave] { #expect(step.words.count > 8) }
+    }
+
+    @Test("What the needles say in the picture is what the director says", arguments: films)
+    func agreeing(_ id: String) throws {
+        let inside = try Self.open(id), troupe = try Self.troupe(inside)
+        for wish in inside.questions(played: troupe) where !wish.kind.targets.isEmpty {
+            /// For how many of twelve moments the needles stand in the green.
+            func green(_ version: Version) throws -> Int {
+                let settled = inside.settled(version)
+                return try Self.moments(inside, 12).count { moment in
+                    let felt = inside.impression(inside.setup(version, at: moment.time, people: moment.people), settled, people: moment.people, about: wish.about)
+                    return wish.kind.targets.allSatisfy { $1.contains(felt[$0]) }
+                }
+            }
+            let right = [inside.solution(to: wish)] + inside.ways(to: wish, played: troupe).single
+            for version in right {
+                let count = try green(version)
+                #expect(count > 6, "\(id) \(wish.id) with \(version.changed.map { "\($0) \(version[$0])" }) is right, and in the green for \(count) of 12 moments")
+            }
+            for station in [Variation.Station.camera, .light, .lens, .hour] {
+                for way in inside.variations(station).dropFirst() {
+                    let version = Self.version(station, way.way, about: wish.about), count = try green(version)
+                    if !right.contains(version) { #expect(count < 9, "\(id) \(wish.id) with \(way.id) is wrong, and in the green for \(count) of 12 moments") }
+                }
+            }
+        }
     }
 
     @Test("In a silent film one hears what its cards say, and in every other one what is said")

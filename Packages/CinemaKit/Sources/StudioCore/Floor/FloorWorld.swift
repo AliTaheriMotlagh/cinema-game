@@ -8,6 +8,8 @@ import Wording
 public enum FloorAct: Hashable, Sendable {
     /// The one button that does whatever makes sense here: talk, pick up, sit down, clap.
     case use
+    /// Speaks to somebody, as when their face is tapped. Whoever stands too far away for that goes over to them first.
+    case talk(String)
     /// One of the things on offer, from the top.
     case choose(Int)
     /// Something with the arms, by the name of the motion.
@@ -274,6 +276,8 @@ public struct FloorWorld: Sendable {
     public internal(set) var inScene: [String] = []
 
     // What the player is told
+    /// Somebody shows them right now how one walks here. Until they know, nobody asks them for anything.
+    public var isTaught = false
     public var title = ""
     public var hint = ""
     public var goal: FloorGoal?

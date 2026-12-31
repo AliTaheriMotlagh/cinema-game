@@ -13,6 +13,7 @@ enum Tour {
     enum Kind: String, CaseIterable { case short = "tour", cutting = "cuttingTour", full = "fullTour", days = "dayTour", own = "ownTour", house = "houseTour", voices = "voiceTour", menus = "menuTour", floor = "floorTour", films = "filmTour", inside = "insideTour" }
 
     static func run(_ game: Game, _ kind: Kind) async {
+        if let lies = LaunchPlan.current.lies { Device.turn(lies: lies) }
         try? await Task.sleep(for: .seconds(3))
         if kind != .short, kind != .full { game.setName("Ada Reel") }
         switch kind {

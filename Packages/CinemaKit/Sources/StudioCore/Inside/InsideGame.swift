@@ -44,6 +44,12 @@ public struct InsideBoard: Hashable, Sendable {
     /// The number of the wish in hand, from 1. Nil when there is none.
     public var wish: Int?
     public var wishes = 0
+    /// Whom it is about.
+    public var wished: String?
+    /// What there is to do now.
+    public var step = InsideStep.watch
+    /// Where to begin, for whoever may know it.
+    public var help: Variation.Station?
     /// Nobody answers while the director speaks.
     public var isHeard = false
     public var found = 0
@@ -76,6 +82,40 @@ public struct InsideBoard: Hashable, Sendable {
         case .compare: return changed.isEmpty ? nil : "compare"
         case .show: return wish == nil ? isHeard ? "enough" : nil : isHeard ? "show" : nil
         case .pause: return "reel.pause"
+        }
+    }
+}
+
+/// The next thing that somebody does who walks about in a scene and changes it. There is always one, and it is always said, so nobody has to
+/// ask themselves what they should do now.
+public enum InsideStep: Hashable, Sendable {
+    /// They play, and nobody wants anything yet.
+    case watch
+    /// Something is wanted, and this is where to begin.
+    case begin(Variation.Station)
+    /// Something is wanted. Where to begin is the question.
+    case think
+    /// Something lies open, and nothing has been tried yet.
+    case choose
+    /// Something is different now, and somebody wants to see it. Whether it is there one can read from the needles, if there are any for it.
+    case show(isThere: Bool?)
+    /// Nobody wants anything any more, but the camera of the film has stood in more places than one.
+    case walk
+    /// All of it has been seen.
+    case leave
+
+    /// It in one sentence, for somebody who has never done this.
+    public var words: String {
+        switch self {
+        case .watch: "Watch them for a moment. Frank is about to ask you for something.".said
+        case let .begin(station): say("Begin here: \(station.name)")
+        case .think: "What would you change? Touch one of the keys.".said
+        case .choose: "Choose one, and look at the picture.".said
+        case .show(isThere: true?): "The needle is in the green. Show it to Frank.".said
+        case .show(isThere: false?): "Not there yet. Try another one.".said
+        case .show(isThere: nil): "Do you feel it? Then show it to Frank.".said
+        case .walk: "Follow the yellow arrow. The film camera stood there.".said
+        case .leave: "You have seen it all.".said
         }
     }
 }
@@ -137,6 +177,8 @@ public struct InsideGame: FloorGame {
     /// Which wish is in hand, how often somebody has shown something for it, and what came of the ones before.
     private(set) var wish = 0
     private var tries = 0
+    /// Somebody has told the player where to begin.
+    private var isTipped = false
     private(set) var results: [Double] = []
     private var tried: Set<String> = []
     private var hasAsked = false
@@ -260,7 +302,7 @@ public struct InsideGame: FloorGame {
     /// Whoever has the wishes comes along, and stands beside the player.
     private func bringFrank(beside here: SIMD2<Float>, facing: Float, _ world: inout FloorWorld) {
         let across = SIMD2(cos(facing), -sin(facing)), back = SIMD2(sin(facing), cos(facing)) * -0.25
-        guard let place = [1.15, -1.15, 1.5, -1.5].map({ here + across * Float($0) + back }).first(where: { world.isClear($0) }) else { return }
+        guard let place = [1.4, -1.4, 1.75, -1.75, 1.15, -1.15].map({ here + across * Float($0) + back }).first(where: { world.isClear($0) }) else { return }
         world.floor.put("frank", at: place, facing: facing)
         world.floor.now("frank", [.look(.actor(FloorWorld.player))])
     }
@@ -293,16 +335,49 @@ public struct InsideGame: FloorGame {
 
     /// The next thing that somebody should feel.
     private mutating func ask(_ world: inout FloorWorld) {
-        tries = 0
+        (tries, isTipped) = (0, false)
         (asksAt, hasAsked) = (.infinity, true)
         guard let current else {
             (world.title, world.hint) = ("", "")
             world.perform([.line("frank", (spots.contains { $0.looks == 0 } ? "That was all from me. Now look for the crosses on the floor. The camera of the film stood there." : "That was all from me. Stay for as long as you like.").said, .warm)])
             return
         }
+        // Every question begins with the film as it is, or nobody knows any more what did it. And while somebody is wanted small, or lonely, the
+        // picture stays with them, so that one sees at once what each hand does to them.
+        isComparing = false
+        let isFirst = wish == 0
+        change(&world) {
+            if !isFirst { $0 = Version() }
+            if $0.about == nil, !current.kind.targets.isEmpty { $0.about = current.about }
+        }
         world.perform([.line("frank", current.ask.said, .neutral)])
         world.title = current.title(name(current.about))
         world.hint = ""
+    }
+
+    /// Where to begin, for whoever asks for it.
+    private mutating func tip(_ world: inout FloorWorld) {
+        guard let current, hasAsked else { return }
+        isTipped = true
+        world.stopPerforming()
+        world.perform([.line("frank", current.kind.tip.said, .warm)])
+    }
+
+    /// The first question of a scene shows where to begin. Later one asks for that, or has shown the wrong thing twice.
+    private var help: Variation.Station? {
+        guard let current, hasAsked, wish == 0 || isTipped || tries > 1 else { return nil }
+        let wanted = scene.solution(to: current)
+        return [Variation.Station.camera, .light, .hour, .cuts].first { wanted[$0] != Version.film && version[$0] != wanted[$0] }
+    }
+
+    private var step: InsideStep {
+        guard hasAsked else { return .watch }
+        guard let current else { return spots.contains { $0.looks == 0 } ? .walk : .leave }
+        let targets = current.kind.targets, isThere = targets.isEmpty ? nil : !version.isFilm && targets.allSatisfy { $1.contains(feeling[$0]) }
+        if isThere == true { return .show(isThere: true) }
+        if open == nil, let help { return .begin(help) }
+        if !version.isFilm { return .show(isThere: isThere) }
+        return open == nil ? .think : .choose
     }
 
     /// The player shows what they have, and somebody says what it does to them.
@@ -315,6 +390,7 @@ public struct InsideGame: FloorGame {
         world.floor.now("frank", [.look(.actor(FloorWorld.player))])
         guard answer.isMet else {
             world.perform([.line("frank", answer.words, .suspicious)] + (tries > 1 ? [.line("frank", current.kind.tip.said, .warm)] : []))
+            isTipped = isTipped || tries > 1
             return
         }
         world.floor.now("frank", [.gesture("gestic_presentation_left_01", 2)])
@@ -325,7 +401,7 @@ public struct InsideGame: FloorGame {
     private mutating func close(with share: Double, _ world: inout FloorWorld) {
         results.append(share)
         wish += 1
-        hasAsked = false
+        (hasAsked, open) = (false, nil)
         (world.title, world.hint) = ("", "")
     }
 
@@ -391,6 +467,7 @@ public struct InsideGame: FloorGame {
             isComparing = false
             change(&world) { $0 = Version() }
         case "show": show(&world)
+        case "tip": tip(&world)
         case "skip": if current != nil { world.stopPerforming(); close(with: 0.1, &world) }
         case "close": (open, card) = (nil, nil)
         case "enough": verdict = judged()
@@ -470,14 +547,18 @@ public struct InsideGame: FloorGame {
 
     public mutating func step(_ dt: Float, _ world: inout FloorWorld) {
         guard var living = world.living else { return }
-        // First they play for a moment, and whoever cannot wait gets the wish when they touch something.
-        if !hasAsked, !world.isPerforming, visit == nil { if asksAt == .infinity { asksAt = world.time + (results.isEmpty ? 6 : 2.5) } else if world.time >= asksAt { ask(&world) } }
+        // First they play for a moment, and whoever cannot wait gets the wish when they touch something. Nobody asks for anything while somebody learns
+        // to walk, or talks to somebody else.
+        let isTalking = !world.choices.isEmpty
+        if !hasAsked, !world.isPerforming, visit == nil {
+            if world.isTaught || isTalking { asksAt = world.time + 1.5 } else if asksAt == .infinity { asksAt = world.time + (results.isEmpty ? 6 : 2.5) } else if world.time >= asksAt { ask(&world) }
+        }
         // What they have said stays there to be read when they are done.
         if hasAsked, let current, world.hint.isEmpty, !world.isPerforming { world.hint = current.ask.said }
         if visit != nil, !world.isInFinder { stepBack(&world); living = world.living ?? living }
         (living.isRunning, living.isSlow) = (isRunning, isSlow)
-        // Nobody can listen to two people at once: while the director speaks, the scene holds its breath.
-        for sound in living.step(dt, isHeld: world.isPerforming && visit == nil) {
+        // Nobody can listen to two people at once: while the director speaks, or anybody else to the player, the scene holds its breath.
+        for sound in living.step(dt, isHeld: (world.isPerforming || isTalking) && visit == nil) {
             switch sound {
             case let .voice(part, beat, from): world.happenings.append(.line(part: part, beat: beat, from: from))
             case let .hush(part): world.happenings.append(.hush(part: part))
@@ -523,7 +604,7 @@ public struct InsideGame: FloorGame {
         world.unseen = unseen
         isInPicture = !unseen.contains(FloorWorld.player) && world.sees(world.place, FilmFrame(camera)) && (world.people[FloorWorld.player].map { !scene.isCovered(camera.position, $0.eyes) } ?? false)
         // What it does to somebody who looks at it.
-        let about = scene.subject(version, at: time), felt = scene.impression(setup, settled, people: people, about: about), share = isNew || dt == 0 ? 1 : 1 - exp(-Double(dt) / 0.22), targets = visit == nil && !isComparing ? current?.kind.targets ?? [:] : [:]
+        let about = scene.subject(version, at: time), felt = scene.impression(setup, settled, people: people, about: about), share = isNew || dt == 0 ? 1 : 1 - exp(-Double(dt) / 0.22), targets = visit == nil && hasAsked ? current?.kind.targets ?? [:] : [:]
         for needle in Impression.Needle.allCases { feeling[needle] += (felt[needle] - feeling[needle]) * share }
         world.gauges = Impression.Needle.allCases.map { FloorGauge($0.rawValue, $0.name, feeling[$0], good: targets[$0] ?? 0 ... 1, text: $0.word(feeling[$0]).said) }
     }
@@ -620,7 +701,8 @@ public struct InsideGame: FloorGame {
         (out.isRunning, out.isSlow, out.isComparing, out.isEverywhere, out.isInPicture) = (isRunning, isSlow, isComparing, isEverywhere, isInPicture)
         out.isVisiting = visit != nil
         out.wish = current == nil ? nil : wish + 1
-        (out.wishes, out.isHeard) = (wishes.count, hasAsked)
+        (out.wishes, out.isHeard, out.wished) = (wishes.count, hasAsked, hasAsked ? current?.about : nil)
+        (out.step, out.help) = (step, help)
         (out.found, out.places) = (spots.count { $0.looks > 0 }, spots.count)
         let range = scene.work.range, long = max(0.1, range.upperBound - range.lowerBound)
         out.cuts = cuts.map { ($0 - range.lowerBound) / long }

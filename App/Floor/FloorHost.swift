@@ -28,6 +28,8 @@ final class FloorHost {
     struct Needle: Hashable, Identifiable {
         var id: String
         var label: String
+        /// It matters for what is wanted right now where it stands.
+        var isWanted: Bool
     }
 
     /// A job that is over, for the card with the player's face on it.
@@ -83,6 +85,8 @@ final class FloorHost {
     var request: Request?
     /// What the player does today. Nil is for a look round.
     var job: FloorTask?
+    /// Somebody has sent them here for it, so nobody asks them what they would like to do.
+    let isSent: Bool
 
     // What is drawn over the picture sixty times a second reads the day itself.
     @ObservationIgnored private(set) var day: SetDay?
@@ -101,6 +105,8 @@ final class FloorHost {
     var pane: CGRect { panes[glass.height > glass.width] ?? .zero }
     /// What the frame of a phone takes from the glass on either side, with the cut-out for its camera in it.
     @ObservationIgnored var margin: CGFloat = 0
+    /// What lies on the glass of a phone, so that no name and no arrow is written over it.
+    @ObservationIgnored var papers: [String: CGRect] = [:]
 
     let scene: ScriptScene
     let story: Story
@@ -132,7 +138,8 @@ final class FloorHost {
         self.game = game
         story = .of(scene.id)
         cast = game.progress.body ?? "theo"
-        first = game.progress.knowsTheSet ? nil : FirstSteps()
+        first = game.progress.knowsTheSet ? nil : FirstSteps(walks: game.progress.walks == true)
+        isSent = job != nil
         self.job = job ?? Self.offered(for: scene, of: story, game.progress)
     }
 
@@ -189,6 +196,7 @@ final class FloorHost {
             game.sound.hush(person)
         }
         caption = nil
+        task = job
         day?.begin(with: job.id)
         eye = Companion(behind: day?.world.player?.walker.facing ?? 0)
         LaunchPlan.log("floor begins \(job.id)")
@@ -324,6 +332,8 @@ final class FloorHost {
         if let far = life.step(dt, world) { game.sound.play(far.noise.audio(.shared, seed: UInt64(steps + 1)), at: far.place, gain: far.gain) }
         if bot == nil, hands.walk != .zero { first?.walk(metres: simd_length(me.walker.velocity) * dt) }
         if day?.talk != nil { first?.talk() }
+        if let lesson { first?.show(lesson, for: Double(dt)) }
+        if first?.walks == true, game.progress.walks != true { game.change { $0.walks = true } }
     }
 
     private func photograph(_ size: CGSize, after dt: Float) -> StageFrame? {
@@ -427,14 +437,15 @@ final class FloorHost {
         set(\.hasTools, world.choices.first?.id.hasPrefix("tool.") == true)
         set(\.canLook, day?.canLook ?? false)
         set(\.wheel, world.wheel)
-        set(\.needles, world.gauges.map { Needle(id: $0.id, label: $0.label.said) })
+        set(\.needles, world.gauges.map { Needle(id: $0.id, label: $0.label.said, isWanted: $0.good != 0 ... 1) })
         set(\.isFeedWanted, world.isFeedWanted && !world.isInFinder && hasLanded)
         set(\.isTalking, day?.talk != nil)
         set(\.task, day?.game?.task)
         set(\.canFollow, !world.isInFinder && world.goal.map { world.distance(to: $0.place) > $0.radius } == true)
         // Nobody learns to walk in the middle of a talk or a take, or while something lies open on the desk. At work it is enough to know how to get there.
-        let isFree = hasLanded && request == nil && bot == nil && world.choices.isEmpty && world.line == nil && !world.isRolling && !world.isInFinder && board?.open == nil
+        let isFree = hasLanded && request == nil && bot == nil && world.choices.isEmpty && world.line == nil && !world.isRolling && !world.isInFinder && board?.open == nil && (day?.game is InsideGame ? caption == nil && !world.isPerforming : true)
         set(\.lesson, isFree ? first?.step.flatMap { $0 == .talk && day?.game != nil ? nil : $0 } : nil)
+        if world.isTaught != (lesson != nil) { day?.change { $0.isTaught = !$0.isTaught } }
         set(\.chosen, day?.game?.play.flatMap { play in play.chosen.flatMap { play.ways.firstIndex(of: $0) } })
         // The desk is there as soon as the eye has come down to whoever stands behind it.
         set(\.board, hasLanded ? (day?.game as? InsideGame)?.board : nil)
@@ -529,7 +540,7 @@ final class FloorHost {
     /// player is there.
     func arrow(in size: CGSize) -> CGPoint? {
         guard let world = day?.world, let goal = world.goal else { return nil }
-        let inset = px(54), side = max(inset, margin + px(16)), low = size.height - inset
+        let inset = px(54), side = max(inset, margin + px(16)), low = min(size.height - inset, (papers["lower"].map { $0.minY - glass.minY - px(12) }) ?? .infinity)
         var at = CGPoint(x: size.width / 2, y: low), isSeen = false
         if let hit = project(goal.place + SIMD3(0, 0.35, 0)) {
             at = CGPoint(x: hit.point.x * size.width, y: hit.point.y * size.height)
@@ -567,8 +578,8 @@ final class FloorHost {
         return out.sorted { $0.depth < $1.depth }
     }
 
-    /// Speaks to somebody who is near enough, and goes over to everybody else.
-    func approach(_ person: String) { if day?.prompt?.id == "talk.\(person)" { act(.use) } else { go(to: person) } }
+    /// Does with somebody whatever there is to do with them right now, and otherwise speaks to them. Whoever is far away is gone over to first.
+    func approach(_ person: String) { if day?.prompt?.id.hasSuffix(".\(person)") == true { act(.use) } else { act(.talk(person)) } }
 
     /// A tap on the picture: a person is spoken to, the floor is walked to, and the arrow is followed.
     func tap(_ place: CGPoint, in size: CGSize) {

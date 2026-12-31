@@ -183,29 +183,33 @@ struct FloorMarks: View {
 
     /// The nearest ones first. A name that would lie on another one, or on what the screen says, stays away.
     private func names(_ world: FloorWorld, _ day: SetDay, _ place: (SIMD3<Float>) -> (CGPoint, Double)?, _ size: CGSize, _ context: inout GraphicsContext) {
-        var taken: [CGRect] = [CGRect(x: 0, y: 0, width: size.width, height: px(host.title.isEmpty && host.hint.isEmpty ? 26 : 96))]
+        var taken: [CGRect] = host.papers.isEmpty ? [CGRect(x: 0, y: 0, width: size.width, height: px(host.title.isEmpty && host.hint.isEmpty ? 26 : 96))] : host.papers.values.map { $0.offsetBy(dx: -host.glass.minX, dy: -host.glass.minY).insetBy(dx: -px(6), dy: -px(6)) }
         if host.isFeedWanted, host.pane.width > 1 { taken.append(host.pane.offsetBy(dx: -host.glass.minX, dy: -host.glass.minY).insetBy(dx: -px(8), dy: -px(8))) }
         // Nor on the player's own back.
         if let me = world.people[FloorWorld.player], let (top, _) = place(me.headTop), let (low, _) = place(me.hips) {
             let high = low.y - top.y, half = high * 0.3
             taken.append(CGRect(x: (top.x + low.x) / 2 - half, y: top.y, width: half * 2, height: max(high, 1)))
         }
-        var all: [(id: String, at: CGPoint, depth: Double)] = []
+        var all: [(id: String, at: CGPoint, depth: Double, isPart: Bool)] = []
         let eye = SIMD2(host.camera.position.x, host.camera.position.z)
+        // Whoever plays in the scene goes by the name of their part. Everything that is wanted there is wanted from somebody with a name.
+        for actor in world.living?.actors ?? [] where !actor.isExtra { if let head = world.people[actor.id]?.headTop, let (at, depth) = place(head + SIMD3(0, 0.12, 0)), depth < 9 { all.append((actor.id, at, depth, true)) } }
         for person in world.floor.people where person.id != FloorWorld.player && person.id != day.talk {
             // Whoever stands between the eye and the player has dissolved, and their name goes with them.
             guard Companion.hidden(by: person.place, from: eye, to: world.place) < 0.5 else { continue }
             guard let head = world.people[person.id]?.headTop, let (at, depth) = place(head + SIMD3(0, 0.14, 0)), depth < 7 else { continue }
-            all.append((person.id, at, depth))
+            all.append((person.id, at, depth, false))
         }
-        for one in all.sorted(by: { $0.depth < $1.depth }) {
-            let name = context.resolve(Text(host.name(of: one.id)).font(.label(15)).foregroundStyle(.white)), high = name.measure(in: size)
-            let job = context.resolve(Text(CrewMember.named(one.id)?.job.said ?? say("Actor")).font(.label(11)).foregroundStyle(.white.opacity(0.7))), low = job.measure(in: size)
+        for one in all.sorted(by: { ($0.isPart ? 0 : 1, $0.depth) < ($1.isPart ? 0 : 1, $1.depth) }) {
+            let isWished = one.isPart && host.board?.wished == one.id
+            let name = context.resolve(Text(one.isPart ? host.story.character(one.id).said : host.name(of: one.id)).font(.label(isWished ? 16 : 15)).foregroundStyle(isWished ? Theme.lamp : .white)), high = name.measure(in: size)
+            // In a scene there is a Director already, and one of them is enough.
+            let job = context.resolve(Text(world.living != nil ? "" : CrewMember.named(one.id)?.job.said ?? say("Actor")).font(.label(11)).foregroundStyle(.white.opacity(0.7))), low = job.measure(in: size)
             let width = max(high.width, low.width), box = CGRect(x: one.at.x - width / 2, y: one.at.y - high.height, width: width, height: high.height + low.height)
             guard !taken.contains(where: { $0.intersects(box) }) else { continue }
             taken.append(box)
             var layer = context
-            layer.opacity = min(1, max(0, (7 - one.depth) / 2.5))
+            layer.opacity = one.isPart ? 1 : min(1, max(0, (7 - one.depth) / 2.5))
             layer.addFilter(.shadow(color: .black, radius: px(3)))
             layer.draw(name, at: one.at, anchor: .bottom)
             layer.draw(job, at: CGPoint(x: one.at.x, y: one.at.y + px(1)), anchor: .top)

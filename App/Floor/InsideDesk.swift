@@ -96,7 +96,7 @@ struct InsideDesk: View {
 }
 
 /// The scene as a strip: how far it is, where the picture jumps, and the buttons of a tape machine.
-private struct SceneTape: View {
+struct SceneTape: View {
     @Environment(Stage.self) private var stage
     @Environment(\.room) private var room
     var host: FloorHost
@@ -200,7 +200,7 @@ struct WaysPanel: View {
 }
 
 /// A page out of the director's book: why the film looks from here, or what somebody in the scene wants.
-private struct ReasonPaper: View {
+struct ReasonPaper: View {
     var card: InsideBoard.Card
 
     var body: some View {

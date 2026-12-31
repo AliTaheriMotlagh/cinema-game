@@ -35,6 +35,7 @@ import Wording
 ///     -houseTour           walks along the shelves of the rental house
 ///     -floorTour           plays a scene on the walkable set
 ///     -insideTour          walks about in scenes of real films and changes them
+///     -lying YES           any of these tours with the phone on its side, and with -standing YES upright
 ///     -heat 2              behaves as on a hot device: 0 is cool, 1 fair, 2 serious, 3 critical
 ///     -hush YES            plays every sound without a speaker, for tests at night
 ///     -log                 prints the frame rate, the recorded voices the loudness of mixes, and words that Persian lacks
@@ -42,7 +43,7 @@ import Wording
 /// macOS reads the command line in pairs and takes what is left over for a file to open, and then no window comes. So on
 /// a Mac a switch in front of another one gets a value: -freshStart YES -openLesson op.closeup.
 struct LaunchPlan {
-    var startsFresh = false, opensCareer = false, opensHouse = false, opensFilms = false, opensPremiere = false, skipsBrief = false, exportsDraft = false, logs = false, opensOwnPlan = false, opensCameras = false, isHushed = false, isTaped = false, opensDub = false, opensClassics = false
+    var startsFresh = false, opensCareer = false, opensHouse = false, opensFilms = false, opensPremiere = false, skipsBrief = false, exportsDraft = false, logs = false, opensOwnPlan = false, opensCameras = false, isHushed = false, lies: Bool?, isTaped = false, opensDub = false, opensClassics = false
     var role: String?, lesson: String?, shift: String?, film: String?, cuts: String?, item: String?, assembly: String?
     var rental: RentalGame?
     var voice: VoiceGame?
@@ -74,6 +75,7 @@ struct LaunchPlan {
         opensOwnPlan = arguments.contains("-ownPlan")
         isHushed = arguments.contains("-hush")
         isTaped = arguments.contains("-tape")
+        lies = arguments.contains("-lying") ? true : arguments.contains("-standing") ? false : nil
         tour = Tour.Kind.allCases.first { arguments.contains("-" + $0.rawValue) }
         logs = tour != nil || arguments.contains("-log")
         opensHouse = arguments.contains("-openHouse")

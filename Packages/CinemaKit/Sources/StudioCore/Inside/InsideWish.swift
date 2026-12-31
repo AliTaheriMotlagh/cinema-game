@@ -43,7 +43,7 @@ public struct InsideWish: Hashable, Identifiable, Sendable {
         }
 
         /// Where to begin, for whoever has tried a few times.
-        var tip: String {
+        public var tip: String {
             switch self {
             case .small: "Begin with the camera. How high does it stand, and how much room is there round them?"
             case .strong: "Begin with the camera. How high does it stand?"

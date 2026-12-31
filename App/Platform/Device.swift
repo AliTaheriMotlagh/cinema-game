@@ -77,6 +77,13 @@ nonisolated enum Device {
         #endif
     }
 
+    /// Lays the device on its side, or stands it up, for tours: nobody can take hold of a simulator.
+    @MainActor static func turn(lies: Bool) {
+        #if os(iOS)
+        for case let scene as UIWindowScene in UIApplication.shared.connectedScenes { scene.requestGeometryUpdate(.iOS(interfaceOrientations: lies ? .landscapeRight : .portrait)) }
+        #endif
+    }
+
     /// How warm the machine is, and what helps it to stay cool.
     @MainActor static func climate(screenRate: Int) -> Climate {
         let heat: Climate.Heat = switch LaunchPlan.current.heat ?? ProcessInfo.processInfo.thermalState {

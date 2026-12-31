@@ -28,8 +28,10 @@ struct CallSheet: View {
         HStack(alignment: .center, spacing: px(22)) {
             Scrolled { Paper(colour: Theme.paper(.direction)) { page } }.frame(maxWidth: px(540)).readByRemote()
             VStack(alignment: .leading, spacing: px(10)) {
-                question
-                Scrolled { jobs }
+                if host.isSent { Scrolled { way } } else {
+                    question
+                    Scrolled { jobs }
+                }
                 start.frame(maxWidth: .infinity)
             }
             .frame(maxWidth: px(420)).remoteRegion(fills: false)
@@ -42,11 +44,13 @@ struct CallSheet: View {
             ScrollView {
                 VStack(spacing: px(18)) {
                     Paper(colour: Theme.paper(.direction)) { page }.readByRemote()
-                    VStack(alignment: .leading, spacing: px(8)) {
-                        question
-                        jobs
+                    if host.isSent { way } else {
+                        VStack(alignment: .leading, spacing: px(8)) {
+                            question
+                            jobs
+                        }
+                        .remoteRegion(fills: false)
                     }
-                    .remoteRegion(fills: false)
                 }
                 .frame(maxWidth: px(540)).padding(.top, px(64)).padding(.bottom, px(96)).padding(.horizontal, px(18)).frame(maxWidth: .infinity, minHeight: room.height)
             }
@@ -88,7 +92,7 @@ struct CallSheet: View {
                     ForEach(CrewMember.all) { member in row(member.name.said, member.job.said) }
                 }
             }
-            Text(say("Your call: now. Nora meets you at the door.")).font(.script(14, bold: true)).padding(.top, px(2))
+            if !host.isSent { Text(say("Your call: now. Nora meets you at the door.")).font(.script(14, bold: true)).padding(.top, px(2)) }
         }
     }
 
@@ -104,6 +108,25 @@ struct CallSheet: View {
     }
 
     // MARK: What to do there
+
+    /// Whoever was sent into a scene needs no list of jobs. They want to know how it goes, and it goes in three steps.
+    private var way: some View {
+        VStack(alignment: .leading, spacing: px(14)) {
+            Text(say("You are inside the film")).font(.title(22)).shadow(color: .black, radius: 4).accessibilityAddTraits(.isHeader)
+            step("bubble.left.fill", "Frank says what people should feel.")
+            step("slider.horizontal.3", "You change the light, the camera or the colours, and see at once what that does.")
+            step("eye.fill", "You show it to Frank. That is all.")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading).accessibilityElement(children: .contain).accessibilityIdentifier("way")
+    }
+
+    private func step(_ symbol: String, _ text: String) -> some View {
+        HStack(spacing: px(13)) {
+            Image(systemName: symbol).font(.symbol(17, .semibold)).foregroundStyle(Theme.ink).frame(width: px(40), height: px(40)).background(Theme.lamp, in: .circle).accessibilityHidden(true)
+            Text(text.said).font(.label(16)).shadow(color: .black, radius: 3).fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityElement(children: .combine)
+    }
 
     private var question: some View { Text(say("What do you do today?")).font(.title(22)).shadow(color: .black, radius: 4).accessibilityAddTraits(.isHeader) }
 

@@ -63,8 +63,10 @@ struct FloorScreen: View {
 
     private var isCovered: Bool { host.request.map { [.mirror, .pause, .wrap].contains($0) } ?? false }
 
-    /// Everything along the edges of the picture.
-    @ViewBuilder private var edges: some View {
+    /// Everything along the edges of the picture. In a scene a small glass has a layout of its own, because there is more on that desk than on any other.
+    @ViewBuilder private var edges: some View { if host.task == .inside, InsidePhone.isWanted(in: room) { InsidePhone(host: host) } else { usual } }
+
+    @ViewBuilder private var usual: some View {
         if host.isRolling { Rectangle().stroke(Theme.record.opacity(0.85), lineWidth: px(3)).ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true) }
         VStack(spacing: px(8)) {
             top

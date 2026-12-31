@@ -18,6 +18,8 @@ public struct SetDay: Sendable {
     public private(set) var kept: FloorPrint?
     /// Whom the player is talking to.
     public private(set) var talk: String?
+    /// Whom they are walking over to for that.
+    private var meets: String?
     public private(set) var prompt: FloorPrompt?
     /// The scene for whoever wants to walk into it. It takes a moment to shoot it from every side, so somebody may do that before.
     public var inside: InsideScene?
@@ -168,6 +170,7 @@ public struct SetDay: Sendable {
         if game?.act(act, on: prompt, &world) == true { finishIfOver(); return }
         switch act {
         case .use: if let prompt { use(prompt) }
+        case let .talk(person): meet(person)
         case let .gesture(motion): wave(motion)
         case let .walk(place): walk(to: place)
         case .finder: if canLook { world.isInFinder.toggle() }
@@ -176,8 +179,22 @@ public struct SetDay: Sendable {
         }
     }
 
+    /// Speaks to somebody at once when they are near enough, and otherwise as soon as one is there.
+    private mutating func meet(_ person: String) {
+        guard let there = world.floor[person], person != FloorWorld.player, person != talk, !world.isInFinder, game?.isBusy != true, world.player?.walker.isBusy == false else { return }
+        if talk != nil { closeTalk() }
+        guard world.distance(to: person) >= Self.earshot else { openTalk(person); return }
+        let gap = world.place - there.place
+        walk(to: there.place + gap / simd_length(gap) * 1.15)
+        meets = person
+    }
+
+    /// From how far away one speaks to somebody.
+    private static let earshot: Float = 1.9
+
     private mutating func walk(to place: SIMD2<Float>) {
         guard world.player?.walker.isBusy == false else { return }
+        meets = nil
         if talk != nil { closeTalk() }
         world.floor.command(FloorWorld.player, [.go(world.floor.ground.nearest(place), pace: 0.95)])
     }
@@ -231,7 +248,7 @@ public struct SetDay: Sendable {
 
     private mutating func openTalk(_ id: String) {
         guard let there = world.floor[id] else { return }
-        talk = id
+        (talk, meets) = (id, nil)
         world.stopPerforming()
         let me = world.place, angle = Walker.angle(from: there.place, to: me)
         world.floor.command(FloorWorld.player, [.look(.actor(id)), .face(Walker.angle(from: me, to: there.place))])
@@ -270,7 +287,8 @@ public struct SetDay: Sendable {
         talk = nil
         world.choices = []
         if !keepsLooking {
-            world.floor.sendHome(id)
+            // Whoever has the wishes stays beside the player as long as they walk about in the scene.
+            if game is InsideGame, id == game?.task.giver { world.floor.command(id, [.look(.actor(FloorWorld.player))]) } else { world.floor.sendHome(id) }
             world.floor.now(FloorWorld.player, [.look(ahead)])
         }
     }
@@ -304,7 +322,7 @@ public struct SetDay: Sendable {
     public mutating func start(_ id: String) {
         guard var new = Self.make(id)?(self) else { return }
         stopTask()
-        kept = nil
+        (kept, meets) = (nil, nil)
         new.begin(&world)
         game = new
     }
@@ -351,6 +369,13 @@ public struct SetDay: Sendable {
         (world.lead, world.yaw, world.pitch, world.turned) = (lead, yaw, pitch, turned)
         // Two people who talk stand still, and whoever walks off has said good-bye.
         if let talk, world.distance(to: talk) > 2.6 { closeTalk() }
+        // Whoever was on the way to somebody is there, or has gone somewhere else.
+        if let person = meets, let me = world.player {
+            if simd_length(lead.go) > 0.1 || game?.isBusy == true { meets = nil } else if me.isIdle {
+                meets = nil
+                if world.distance(to: person) < Self.earshot { openTalk(person) }
+            }
+        }
         world.step(dt)
         game?.step(dt, &world)
         finishIfOver()
@@ -395,7 +420,9 @@ public struct SetDay: Sendable {
 
     private func everyday() -> [FloorPrompt] {
         var out: [FloorPrompt] = []
-        for person in world.floor.people where person.id != FloorWorld.player && world.distance(to: person.id) < 1.9 {
+        // In the middle of a scene there is enough to do already, and one goes up to somebody to talk to them.
+        let near: Float = game is InsideGame ? 1.25 : Self.earshot
+        for person in world.floor.people where person.id != FloorWorld.player && world.distance(to: person.id) < near {
             out.append(FloorPrompt("talk.\(person.id)", "Talk to", called(person.id), at: world.over(person.place, 1.5)))
         }
         for seat in world.plan.seats {
