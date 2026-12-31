@@ -1,2 +1,7 @@
 63e060a Version 2.1: twelve scenes from eight real films, word for word, and a way to walk into each of them
 try-InsideStandingInPersian-on-pad on iPad Pro 11-inch (M5), iOS-26-5
+Test Case '-[RollCreditsUITests.InsideUITests testInsideStandingInPersian]' passed (200.544 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 200.544 (200.549) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 200.544 (200.552) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 200.544 (200.554) seconds
+PASS try-InsideStandingInPersian-on-pad (345 s)

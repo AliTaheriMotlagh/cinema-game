@@ -745,3 +745,58 @@ Test Case '-[RollCreditsUITests.InsideUITests testInsideStandingInPersian]' star
     t =   180.92s Tap "showFrank" Any
     t =   180.92s     Wait for com.rollcredits.game to idle
     t =   180.93s     Find the "showFrank" Any
+    t =   181.04s     Check for interrupting elements affecting "showFrank" Button
+    t =   181.27s         Wait for com.apple.springboard to idle
+    t =   181.36s     Synthesize event
+    t =   181.89s     Wait for com.rollcredits.game to idle
+    t =   181.93s Waiting 10.0s for "caption" Any to exist
+    t =   182.99s     Checking `Expect predicate `existsNoRetry == 1` for object "caption" Any`
+    t =   182.99s         Checking existence of `"caption" Any`
+    t =   183.85s Find the Target Application 'com.rollcredits.game'
+    t =   184.50s Added attachment named 'standing fa 07 what Frank says'
+    t =   184.66s Find the Target Application 'com.rollcredits.game'
+    t =   184.70s Find the Target Application 'com.rollcredits.game'
+    t =   185.21s Find the Target Application 'com.rollcredits.game'
+    t =   185.73s Find the Target Application 'com.rollcredits.game'
+    t =   186.27s Find the Target Application 'com.rollcredits.game'
+    t =   186.82s Find the Target Application 'com.rollcredits.game'
+    t =   187.31s Find the Target Application 'com.rollcredits.game'
+    t =   187.80s Find the Target Application 'com.rollcredits.game'
+    t =   188.27s Find the Target Application 'com.rollcredits.game'
+    t =   188.79s Find the Target Application 'com.rollcredits.game'
+    t =   189.29s Find the Target Application 'com.rollcredits.game'
+    t =   189.79s Find the Target Application 'com.rollcredits.game'
+    t =   190.32s Find the Target Application 'com.rollcredits.game'
+    t =   191.07s Find the Target Application 'com.rollcredits.game'
+    t =   191.58s Find the Target Application 'com.rollcredits.game'
+    t =   192.14s Find the Target Application 'com.rollcredits.game'
+    t =   192.65s Find the Target Application 'com.rollcredits.game'
+    t =   193.16s Find the Target Application 'com.rollcredits.game'
+    t =   193.65s Find the Target Application 'com.rollcredits.game'
+    t =   194.16s Find the Target Application 'com.rollcredits.game'
+    t =   194.67s Find the Target Application 'com.rollcredits.game'
+    t =   195.19s Find the Target Application 'com.rollcredits.game'
+    t =   195.69s Find the Target Application 'com.rollcredits.game'
+    t =   196.20s Find the Target Application 'com.rollcredits.game'
+    t =   196.70s Find the Target Application 'com.rollcredits.game'
+    t =   197.23s Find the Target Application 'com.rollcredits.game'
+    t =   197.78s Find the Target Application 'com.rollcredits.game'
+    t =   198.29s Find the Target Application 'com.rollcredits.game'
+    t =   198.56s Tear Down
+Test Case '-[RollCreditsUITests.InsideUITests testInsideStandingInPersian]' passed (200.544 seconds).
+Test Suite 'InsideUITests' passed at 2026-12-31 20:05:05.761.
+	 Executed 1 test, with 0 failures (0 unexpected) in 200.544 (200.549) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-31 20:05:05.763.
+	 Executed 1 test, with 0 failures (0 unexpected) in 200.544 (200.552) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 20:05:05.764.
+	 Executed 1 test, with 0 failures (0 unexpected) in 200.544 (200.554) seconds
+2026-12-31 20:05:08.572 xcodebuild[41448:391492] [MT] IDETestOperationsObserverDebug: 228.148 elapsed -- Testing started completed.
+2026-12-31 20:05:08.572 xcodebuild[41448:391492] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 20:05:08.572 xcodebuild[41448:391492] [MT] IDETestOperationsObserverDebug: 228.148 sec, +228.148 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/4-try-InsideStandingInPersian-on-pad.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
