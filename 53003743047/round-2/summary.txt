@@ -1,0 +1,33 @@
+5ee4352 Four more long sums are taken in short steps, so that every compiler builds the scene desk
+FAIL ios (330 s)
+AppUITests/InsideUITests.swift:102:82: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:11:17: error: cannot override with a stored property 'name'
+AppUITests/InsideUITests.swift:11:17: error: overriding property must be as accessible as its enclosing type
+AppUITests/InsideUITests.swift:111:84: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:113:104: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:121:76: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:127:52: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:130:75: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:135:73: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:140:77: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:155:82: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:157:80: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:161:20: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:201:42: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:207:78: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:211:91: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:54:128: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:59:85: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:62:52: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:64:80: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:67:126: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:71:86: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:76:78: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:82:82: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:89:67: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:95:56: error: ambiguous use of 'name'
+AppUITests/InsideUITests.swift:99:80: error: ambiguous use of 'name'
+error: The file “RollCreditsUITests.abi.json” couldn’t be opened because there is no such file. (in target 'RollCreditsUITests' from project 'RollCredits')
+error: The file “RollCreditsUITests.swiftdoc” couldn’t be opened because there is no such file. (in target 'RollCreditsUITests' from project 'RollCredits')
+error: The file “RollCreditsUITests.swiftmodule” couldn’t be opened because there is no such file. (in target 'RollCreditsUITests' from project 'RollCredits')
+error: The file “RollCreditsUITests.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'RollCreditsUITests' from project 'RollCredits')
