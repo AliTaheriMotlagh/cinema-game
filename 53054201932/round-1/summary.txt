@@ -15,3 +15,5 @@ macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'fl
 ↳ /// A scene that somebody walks into and changes. Whatever the desk offers is there to be seen, does what the words under it say,
 ↳ /// and answers the questions of the director in more than one way.
 ✘ Test run with 353 tests in 63 suites failed after 368.405 seconds with 1 issue.
+PASS mac (361 s)
+Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:48:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
