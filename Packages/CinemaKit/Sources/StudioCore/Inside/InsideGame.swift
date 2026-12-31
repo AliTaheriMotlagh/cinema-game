@@ -97,7 +97,7 @@ public enum InsideStep: Hashable, Sendable {
     case think
     /// Something lies open, and nothing has been tried yet.
     case choose
-    /// Something is different now, and somebody wants to see it. Whether it is there one can read from the needles, if there are any for it.
+    /// Something is different now, and somebody wants to see it. Whether it is there is what the director would say, if there are needles for it.
     case show(isThere: Bool?)
     /// Nobody wants anything any more, but the camera of the film has stood in more places than one.
     case walk
@@ -111,7 +111,7 @@ public enum InsideStep: Hashable, Sendable {
         case let .begin(station): say("Begin here: \(station.name)")
         case .think: "What would you change? Touch one of the keys.".said
         case .choose: "Choose one, and look at the picture.".said
-        case .show(isThere: true?): "The needle is in the green. Show it to Frank.".said
+        case .show(isThere: true?): "That is it. Show it to Frank.".said
         case .show(isThere: false?): "Not there yet. Try another one.".said
         case .show(isThere: nil): "Do you feel it? Then show it to Frank.".said
         case .walk: "Follow the yellow arrow. The film camera stood there.".said
@@ -177,6 +177,8 @@ public struct InsideGame: FloorGame {
     /// Which wish is in hand, how often somebody has shown something for it, and what came of the ones before.
     private(set) var wish = 0
     private var tries = 0
+    /// The director would be content with what there is now. The needles speak only of whoever is in the picture at this moment.
+    private var isMet = false
     /// Somebody has told the player where to begin.
     private var isTipped = false
     private(set) var results: [Double] = []
@@ -382,7 +384,7 @@ public struct InsideGame: FloorGame {
     private var step: InsideStep {
         guard hasAsked else { return .watch }
         guard let current else { return spots.contains { $0.looks == 0 } ? .walk : .leave }
-        let targets = current.kind.targets, isThere = targets.isEmpty ? nil : !version.isFilm && targets.allSatisfy { $1.contains(feeling[$0]) }
+        let isThere = current.kind.targets.isEmpty ? nil : isMet
         if isThere == true { return .show(isThere: true) }
         if open == nil, let help { return .begin(help) }
         if !version.isFilm { return .show(isThere: isThere) }
@@ -503,6 +505,7 @@ public struct InsideGame: FloorGame {
         if world.isPerforming, hasAsked { world.stopPerforming() }
         change(&version)
         cuts = scene.jumps(shown)
+        isMet = !version.isFilm && current.map { scene.answer($0, version, at: moments).isMet } == true
         picture = scene.subject(shown, at: time) == before ? scene.picture(shown, at: time) : -1
     }
 

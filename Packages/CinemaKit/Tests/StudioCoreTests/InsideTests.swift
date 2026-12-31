@@ -491,16 +491,20 @@ import Wording
         for _ in 0 ..< 30 where me.game?.board.isHeard != true { me.wait(1) }
         for way in ["light.front", "camera.low", "lens.wide", "hour.morning", "cuts.never"] { me.pick("way.\(way)") }
         me.pick("close")
+        // First what is needed, and then whatever stands in the way.
         var led: [Variation.Station] = []
         for _ in 0 ..< 8 {
-            guard case let .begin(station)? = me.game?.board.step, !led.contains(station) else { break }
+            guard case let .begin(station)? = me.game?.board.step else { break }
+            #expect(me.game?.version[station] != wanted[station], "\(station) is as it should be")
             led.append(station)
-            me.pick("station.\(station.rawValue)")
             me.pick("way.\(station.rawValue).\(wanted[station])")
             me.pick("close")
         }
         #expect(led.first == .camera && led.count > 1, "led to \(led)")
         #expect(me.game?.board.step == .show(isThere: true), "led to \(led), and then \(String(describing: me.game?.board.step))")
+        // What the desk calls right is right for the director as well.
+        me.pick("show")
+        #expect(me.game?.board.wish == 2)
     }
 
     @Test("In a silent film one hears what its cards say, and in every other one what is said")
