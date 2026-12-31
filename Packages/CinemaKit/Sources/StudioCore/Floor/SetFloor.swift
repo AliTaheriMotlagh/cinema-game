@@ -98,6 +98,8 @@ public struct SetFloor: Sendable {
         /// How much narrower they have made themselves to get past it, in metres.
         fileprivate var slim: Float = 0
         fileprivate var dice: Dice
+        /// Where they stood before they sat down.
+        fileprivate var front: SIMD2<Float>?
 
         public var place: SIMD2<Float> { walker.place }
         /// Nothing left to do, and standing or sitting quietly.
@@ -126,8 +128,16 @@ public struct SetFloor: Sendable {
         /// Sideways, with the belly in.
         fileprivate static let slimmest: Float = 0.4
 
-        fileprivate mutating func sit(on seat: Seat, at time: Double, troupe: Troupe) { walker.sit(on: seat.place, facing: seat.facing, at: time, troupe: troupe, into: &track) }
-        fileprivate mutating func standUp(at time: Double, troupe: Troupe) { walker.standUp(at: time, troupe: troupe, into: &track) }
+        fileprivate mutating func sit(on seat: Seat, at time: Double, troupe: Troupe) {
+            front = seat.front
+            walker.sit(on: seat.place, facing: seat.facing, at: time, troupe: troupe, into: &track)
+        }
+
+        /// Up from the chair, and back to where they came from when a table leaves no room before it.
+        fileprivate mutating func standUp(at time: Double, ground: Ground, troupe: Troupe) {
+            let before = place + SIMD2(sin(walker.facing), cos(walker.facing)) * 0.4
+            walker.standUp(at: time, to: ground.isFree(before, radius: 0.15) ? nil : front, troupe: troupe, into: &track)
+        }
 
         /// How they look to the renderer.
         public var state: ActorState {
@@ -376,7 +386,7 @@ public struct SetFloor: Sendable {
                 if isNew { people[i].sit(on: seat, at: time, troupe: troupe) }
                 if people[i].walker.isBusy { return .init() }
             case .stand:
-                if isNew { people[i].standUp(at: time, troupe: troupe) }
+                if isNew { people[i].standUp(at: time, ground: ground, troupe: troupe) }
                 if people[i].walker.isBusy { return .init() }
             case let .wait(seconds):
                 if time - began < seconds { return .init() }

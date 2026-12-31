@@ -21,20 +21,25 @@ public struct CrewCall: Sendable {
         troupe.poses(state.actors, performance: performance, time: time)
     }
 
+    /// Whoever has a part. The crew frames and lights them, and nobody in the background.
     public func people(_ state: StageState, _ poses: [String: BodyPose]) -> People {
         var out: People = [:]
-        for actor in state.actors { if let pose = poses[actor.id], let rig = troupe.rigs[actor.cast] { out[actor.id] = rig.landmarks(pose) } }
+        for actor in state.actors where !actor.isExtra { if let pose = poses[actor.id], let rig = troupe.rigs[actor.cast] { out[actor.id] = rig.landmarks(pose) } }
         return out
     }
 
     public func people(_ state: StageState, _ performance: Performance, at time: Double) -> People { people(state, poses(state, performance, at: time)) }
 
-    /// Plays the script. Recorded lines set their own length.
+    /// Plays the script. Recorded lines set their own length, and in a silent film the cards do.
     public func rehearse(_ work: SceneWork, recordings: [Int: PerformanceBuilder.Recording] = [:]) -> Performance {
-        let builder = PerformanceBuilder(
-            actors: work.state.actors, isFemale: Dictionary(CastMember.all.map { ($0.id, $0.isFemale) }, uniquingKeysWith: { a, _ in a }), recordings: recordings, intensity: Float(work.intensity)
+        let cues = work.cues(manifest: manifest), staging = Staging.of(work.script.id)
+        var builder = PerformanceBuilder(
+            actors: work.state.actors, isFemale: Dictionary(CastMember.all.map { ($0.id, $0.isFemale) }, uniquingKeysWith: { a, _ in a }), recordings: work.isSilent ? work.cardLengths(cues) : recordings,
+            intensity: Float(work.intensity)
         )
-        return builder.build(work.cues(manifest: manifest))
+        (builder.marks, builder.rests) = (work.script.marks, staging.rests)
+        builder.extras = Dictionary(uniqueKeysWithValues: staging.extras.map { ($0.id, $0.acts) })
+        return builder.build(cues)
     }
 
     /// The moment a gaffer lights for: everyone has reached their last mark.
@@ -72,6 +77,7 @@ public struct CrewCall: Sendable {
             AutoCrew.light(&work.state, people: people, manifest: manifest, mood: work.script.mood, isDaylit: isDaylit, isFrugal: work.page != nil)
             if let stops = read(), stops > (manifest.isExterior ? -0.4 : 0.5) { work.state.camera.exposure = AutoCrew.expose(work.state.camera.exposure, faceStops: stops, target: manifest.isExterior && work.script.mood == .warm ? -0.6 : 0) }
         }
+        if let wish = work.script.original?.brightness, let stops = read() { work.state.camera.exposure = AutoCrew.expose(work.state.camera.exposure, faceStops: stops, target: wish) }
         // The camera of the film comes last: it sees the same light with other numbers.
         work.loadCamera()
         work.isLitByPlayer = false
@@ -97,10 +103,14 @@ public struct CrewCall: Sendable {
         for angle in AutoCrew.Angle.allCases where !work.shots.contains(where: { $0.angle == angle && !$0.isPlayers }) {
             work.shots.append(AutoCrew.shoot(angle, state: state, performance: play, manifest: manifest, rule: work.rule) { all[min(count, Int(($0 / step).rounded()))] })
         }
+        // A scene from a real film is shot from where its camera stood as well, unless the film is made by a rule of its own.
+        guard work.rule == nil, let original = work.script.original, !work.shots.contains(where: { $0.id.hasPrefix(Original.mark) }) else { return }
+        work.shots += AutoCrew.shoot(original, state: state, performance: play)
     }
 
-    /// The crew's own edit. A camera that cannot follow anybody may lose them, so then somebody looks at every picture first.
+    /// The crew's own edit: as the film was cut, where a scene comes from one. A camera that cannot follow anybody may lose them, so then somebody looks at every picture first.
     public func cut(_ work: SceneWork) -> [Cut] {
+        if let original = work.script.original, case let cuts = AutoCrew.edit(like: original, work), !cuts.isEmpty { return cuts }
         guard work.rule == .still, let play = work.performance else { return AutoCrew.edit(work) }
         return AutoCrew.edit(work) { people(work.state, play, at: $0) }
     }

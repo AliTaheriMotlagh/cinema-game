@@ -20,6 +20,8 @@ nonisolated enum Route: Hashable, Codable {
     case dub(UUID)
     case call(UUID, FilmProject.Job)
     case premiere(UUID)
+    /// A scene of a real film, to be watched with an editor's eyes. By its story.
+    case cuts(String)
     /// The script of a player's own film, one page of it, and the plan for shooting it.
     case script(UUID)
     case page(UUID, String)

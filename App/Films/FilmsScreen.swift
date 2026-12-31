@@ -26,11 +26,11 @@ struct FilmsScreen: View {
                     }
                     Button { beginOwn() } label: { OwnCover() }.buttonStyle(Press()).accessibilityIdentifier("ownFilm")
                     VStack(alignment: .leading, spacing: px(3)) {
-                        Text(say("Or take a script that is ready")).font(.title(24)).accessibilityAddTraits(.isHeader)
-                        Text(say("Each of them does what a famous scene has done, with people and words of its own.")).font(.label(15)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
+                        Text(say("Or make a scene of a famous film")).font(.title(24)).accessibilityAddTraits(.isHeader)
+                        Text(say("Real scenes from real films. Every word is said there, and you can make each of them again: as it was, or better.")).font(.label(15)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
                     }
-                    scripts("After Iranian films", Story.all.filter { $0.homage?.film.isIranian == true })
-                    scripts("After films of the world", Story.all.filter { $0.homage?.film.isIranian != true })
+                    scripts("Iranian cinema", Story.films.filter { $0.source?.film.isIranian == true })
+                    scripts("Cinema of the world", Story.films.filter { $0.source?.film.isIranian != true })
                 }
                 .padding(.horizontal, px(20)).padding(.top, px(20)).padding(.bottom, px(40))
             }
@@ -98,7 +98,7 @@ private struct ScriptCover: View {
                 Text(story.logline.said).font(.script(13.5)).fixedSize(horizontal: false, vertical: true)
                 if !room.isShallow { Text(story.scenes.count == 1 ? say("1 scene. \(names).") : say("\(story.scenes.count) scenes. \(names).")).font(.script(12)).opacity(0.7) }
                 Spacer(minLength: 0)
-                if let film = story.homage?.film { Text(say("After “\(film.title)”, \(film.year)")).font(.label(13)).opacity(0.8).fixedSize(horizontal: false, vertical: true) }
+                if let film = story.homage?.film { Text(film.credit).font(.label(13)).opacity(0.8).fixedSize(horizontal: false, vertical: true) }
             }
             .padding(px(12)).frame(maxWidth: .infinity, minHeight: px(room.isShallow ? 96 : 138), alignment: .topLeading)
         }

@@ -42,7 +42,7 @@ import Wording
 /// a Mac a switch in front of another one gets a value: -freshStart YES -openLesson op.closeup.
 struct LaunchPlan {
     var startsFresh = false, opensCareer = false, opensHouse = false, opensFilms = false, opensPremiere = false, skipsBrief = false, exportsDraft = false, logs = false, opensOwnPlan = false, opensCameras = false, isHushed = false, isTaped = false, opensDub = false, opensClassics = false
-    var role: String?, lesson: String?, shift: String?, film: String?, item: String?, assembly: String?
+    var role: String?, lesson: String?, shift: String?, film: String?, cuts: String?, item: String?, assembly: String?
     var rental: RentalGame?
     var voice: VoiceGame?
     var menu: String?
@@ -92,6 +92,7 @@ struct LaunchPlan {
         lesson = value("-openLesson")
         shift = value("-openShift")
         film = value("-openFilm")
+        cuts = value("-openCuts")
         language = value("-language").flatMap(Language.init)
         job = value("-openJob").flatMap(FilmProject.Job.init)
     }
@@ -102,5 +103,5 @@ struct LaunchPlan {
     /// Prints every English word that a player of the Persian game gets to see.
     static func watchWords() { if current.logs { Wording.whenMissing { FileHandle.standardOutput.write(Data("unsaid \($0)\n".utf8)) } } }
 
-    var goesSomewhere: Bool { opensOwnPlan || opensCareer || opensClassics || opensFilms || opensHouse || item != nil || assembly != nil || rental != nil || voice != nil || menu != nil || floor != nil || opensSets || opensVoices || role != nil || lesson != nil || shift != nil || film != nil }
+    var goesSomewhere: Bool { opensOwnPlan || opensCareer || opensClassics || opensFilms || opensHouse || item != nil || assembly != nil || rental != nil || voice != nil || menu != nil || floor != nil || opensSets || opensVoices || role != nil || lesson != nil || shift != nil || film != nil || cuts != nil }
 }

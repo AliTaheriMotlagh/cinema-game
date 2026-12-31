@@ -68,7 +68,10 @@ struct CastingJob: View {
             Text(member.name.said).font(.label(19)).foregroundStyle(.white)
             Text(member.note.said).font(.label(14)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
             ActionButton(title: "Audition", symbol: "play.fill", action: call).accessibilityIdentifier("audition")
-            if !room.isShallow, bench.film.tongue != nil {
+            if bench.film.script.source?.isSilent == true {
+                Choices(options: [(false, "Silent, with cards"), (true, "With voices")], selection: Binding(get: { !bench.film.isSilent }, set: { bench.film.hear($0) })).accessibilityIdentifier("silent")
+            }
+            if !room.isShallow, bench.film.tongue != nil, !bench.film.isSilent {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(say("What do they speak?")).font(.label(14)).foregroundStyle(Theme.dim)
                     tongues

@@ -3,11 +3,12 @@ import Foundation
 import Metal
 import StageEngine
 import StageModel
+import StudioCore
 import simd
 
 /// Looks at a set from anywhere, before a scene is written for it.
 ///   stageshot place cafe OUT.jpg --from 0.4,1.5,4.4 --to 0,1.2,-1 --lens 24 --hour 21 --stop 2.8 --iso 800 --nd 0 --wb 3400
-///             [--content DIR] [--off neon,street] [--who theo:-1.2,0.4,90 mara:0.6,-2.2,0,sit] [--lamps softbox:x,y,z,x,y,z,dimmer,kelvin …]
+///             [--do a=listen_door@1.2 b=claphands_01@0.8] [--content DIR] [--off neon,street] [--who theo:-1.2,0.4,90 mara:0.6,-2.2,0,sit] [--lamps softbox:x,y,z,x,y,z,dimmer,kelvin …]
 enum Places {
     private static func numbers(_ text: String?) -> [Float]? { text.map { $0.split(separator: ",").compactMap { Float($0) } } }
     private static func point(_ name: String, _ usual: SIMD3<Float>) -> SIMD3<Float> { numbers(option(name)).flatMap { $0.count == 3 ? SIMD3($0[0], $0[1], $0[2]) : nil } ?? usual }
@@ -42,7 +43,15 @@ enum Places {
         for pair in (option("dim") ?? "").split(separator: ",") { let p = pair.split(separator: "="); state.practicals[String(p[0])] = PracticalSetting(dimmer: Double(p.last ?? "1") ?? 1) }
         state.struck = Set((option("struck") ?? "").split(separator: ",").map(String.init))
         let renderer = try StageRenderer(content: content, quality: .fine), troupe = try Troupe(content: content.folder, cast: actors.map(\.cast))
-        let performance = Performance.waiting(actors, isFemale: { ["mara", "ines", "ruth"].contains($0) })
+        var performance = Performance.waiting(actors, isFemale: { id in CastMember.all.contains { $0.id == id && $0.isFemale } })
+        // "a=listen_door@1.2": what somebody is doing, and how far into it they are.
+        for text in list("do") {
+            let parts = text.split(separator: "="), motion = parts.last?.split(separator: "@") ?? []
+            guard parts.count == 2, let id = parts.first.map(String.init), var track = performance.tracks[id], let name = motion.first else { continue }
+            let clip = (track.isFemale ? "f_" : "m_") + name, offset = (motion.count > 1 ? Double(motion[1]) ?? 0 : 0) - 2
+            if track.posture == .sit { track.gestures = [.init(time: 0, duration: 4, clip: clip, offset: offset)] } else { track.clips = [.init(time: 0, clip: clip, offset: offset)] }
+            performance.tracks[id] = track
+        }
         var frame = StageFrame(state: state, poses: troupe.poses(actors, performance: performance, time: 2), time: 2)
         frame.grade = Grade(look: option("look") ?? "ember", lookStrength: 1)
         let width = Int(option("width") ?? "") ?? 1280

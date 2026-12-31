@@ -119,7 +119,7 @@ final class Exporter {
             switch film.moment(at: Double(n) / 24) {
             case .title: "title"
             // Where a piece was taken out, the picture jumps, and nothing may be smeared across the jump.
-            case let .scene(index, time, shot, _): "\(index) \(shot) \(film.scenes[index].pieceStart(at: time))"
+            case let .scene(index, time, shot, _): film.card(at: Double(n) / 24).map { "card" + $0.words } ?? "\(index) \(shot) \(film.scenes[index].pieceStart(at: time))"
             case .black: "black"
             case .credits, .end: "credits"
             }
@@ -206,9 +206,10 @@ private final class Lab {
             // Every frame in its own order: pieces that end in the middle of a group could not be joined without a gap.
             AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: rate, AVVideoAllowFrameReorderingKey: false] as [String: Any],
         ]
-        // The picture is drawn at its own shape, then laid into the 16:9 file with black above and below.
-        let picture = Int((Double(width) / aspect / 2).rounded()) * 2, device = game.renderer.device
-        let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: width, height: picture, mipmapped: false)
+        // The picture is drawn at its own shape, then laid into the 16:9 file with black above and below, or beside an old, narrow one.
+        let isNarrow = aspect < Double(width) / Double(height), across = isNarrow ? Int((Double(height) * aspect / 2).rounded()) * 2 : width
+        let picture = isNarrow ? height : Int((Double(width) / aspect / 2).rounded()) * 2, device = game.renderer.device
+        let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: across, height: picture, mipmapped: false)
         descriptor.usage = [.renderTarget, .shaderRead]
         descriptor.storageMode = .private
         var made: CVMetalTextureCache?
@@ -261,6 +262,7 @@ private final class Lab {
 
     private func draw(_ moment: FilmProject.Moment, at time: Double, isFirst: Bool, into pixels: CVPixelBuffer) throws {
         guard case let .scene(index, at, shotID, _) = moment else { titles.draw(moment, into: pixels); return }
+        if let card = film.card(at: time) { titles.draw(card, into: pixels); return }
         let work = film.scenes[index], renderer = game.renderer
         guard let shot = work.shot(shotID), let play = work.performance else { return }
         let first = shot.take.camera(at: at), open = first.exposure.exposureTime
@@ -295,7 +297,7 @@ private final class Lab {
         var wrapped: CVMetalTexture?
         CVMetalTextureCacheCreateTextureFromImage(nil, cache, pixels, nil, .bgra8Unorm, width, height, 0, &wrapped)
         guard let wrapped, let texture = CVMetalTextureGetTexture(wrapped) else { throw CocoaError(.fileWriteUnknown) }
-        try game.renderer.lay(target, into: texture, at: MTLOrigin(x: 0, y: (height - target.height) / 2, z: 0))
+        try game.renderer.lay(target, into: texture, at: MTLOrigin(x: (width - target.width) / 2, y: (height - target.height) / 2, z: 0))
     }
 }
 
@@ -378,7 +380,7 @@ struct TitleCards {
     private var unit: CGFloat { CGFloat(height) / 1080 }
 
     /// Opens a video frame for drawing on.
-    private func paint(on pixels: CVPixelBuffer, _ work: (CGContext) -> Void) {
+    fileprivate func paint(on pixels: CVPixelBuffer, _ work: (CGContext) -> Void) {
         CVPixelBufferLockBaseAddress(pixels, [])
         defer { CVPixelBufferUnlockBaseAddress(pixels, []) }
         let info = CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
@@ -415,6 +417,7 @@ struct TitleCards {
         }
     }
 
+    func draw(_ card: TitleCard, into pixels: CVPixelBuffer) { paint(on: pixels) { draw(card, on: $0) } }
     func draw(_ moment: FilmProject.Moment, into pixels: CVPixelBuffer) { paint(on: pixels) { draw(moment, on: $0) } }
 
     private func draw(_ moment: FilmProject.Moment, on context: CGContext) {

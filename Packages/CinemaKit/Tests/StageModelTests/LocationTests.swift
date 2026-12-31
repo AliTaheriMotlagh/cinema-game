@@ -91,7 +91,7 @@ struct LocationTests {
     }
 
     @Test func `A lamp that is carried out of the set takes its light along`() throws {
-        for id in ["office", "living", "alley", "desert", "stage", "cafe", "interview", "ward", "school", "yard", "roof"] {
+        for id in ["office", "living", "alley", "desert", "stage", "cafe", "interview", "ward", "school", "yard", "bureau", "roof"] {
             let set = try Self.store(id).manifest
             var things: [String: Set<String>] = [:]
             for instance in set.instances { if let lamp = set.materials[set.meshes[instance.mesh].material].practical { things[lamp, default: []].insert(instance.item) } }

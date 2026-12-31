@@ -57,6 +57,9 @@ public struct ActorState: Codable, Hashable, Identifiable, Sendable {
     public var id: String
     /// Which cast member plays it.
     public var cast: String
+    /// Somebody in the background, with work of their own and without a part.
+    public var isExtra: Bool { id.hasPrefix(Self.extra) }
+    public static let extra = "extra."
     public var position: SIMD3<Float>
     public var facing: Float
     public var posture: Mark.Posture
@@ -127,6 +130,8 @@ public struct StageState: Codable, Hashable, Sendable {
         self.struck = struck
     }
 
+    /// Everybody with a part. Whoever only works in the background is not among them.
+    public var players: [ActorState] { actors.filter { !$0.isExtra } }
     public func actor(_ id: String) -> ActorState? { actors.first { $0.id == id } }
 
     public mutating func updateLight(_ id: String, _ change: (inout FilmLight) -> Void) {

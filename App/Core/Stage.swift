@@ -195,7 +195,7 @@ final class Stage {
         guard let troupe else { return }
         let poses = poses()
         var out: People = [:]
-        for actor in setup.state.actors { if let p = poses[actor.id], let rig = troupe.rigs[actor.cast] { out[actor.id] = rig.landmarks(p) } }
+        for actor in setup.state.players { if let p = poses[actor.id], let rig = troupe.rigs[actor.cast] { out[actor.id] = rig.landmarks(p) } }
         livePeople = out
     }
 
@@ -436,7 +436,7 @@ final class Stage {
         let play = performance ?? .waiting(setup.state.actors, isFemale: { CastMember.named($0).isFemale }, emotion: emotion)
         let poses = troupe.poses(setup.state.actors, performance: play, time: time)
         var people: People = [:]
-        for actor in setup.state.actors { if let p = poses[actor.id], let rig = troupe.rigs[actor.cast] { people[actor.id] = rig.landmarks(p) } }
+        for actor in setup.state.players { if let p = poses[actor.id], let rig = troupe.rigs[actor.cast] { people[actor.id] = rig.landmarks(p) } }
         prepare?(&setup, people)
         var frame = StageFrame(state: setup.state, poses: poses, time: time)
         frame.grade = setup.grade

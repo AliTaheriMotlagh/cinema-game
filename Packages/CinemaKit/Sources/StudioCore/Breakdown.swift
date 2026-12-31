@@ -50,7 +50,7 @@ public struct Breakdown: Hashable, Identifiable, Sendable {
             }
             return Breakdown(
                 id: scene.index, heading: scene.heading,
-                people: work.state.actors.map { actor in
+                people: work.state.players.map { actor in
                     Person(id: actor.id, name: film.script.character(page.character(actor.id)), member: actor.cast, clothes: page.clothes?[page.character(actor.id)] ?? "", dye: actor.wardrobe == .one ? nil : actor.wardrobe)
                 },
                 objects: page.objects ?? "", paint: work.state.paint.filter { $0.value != .one }.sorted { $0.key < $1.key }.map { Paint(id: $0.key, colour: $0.value) }, things: things

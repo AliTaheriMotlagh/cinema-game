@@ -42,7 +42,7 @@ struct FilmScreen: View {
         let wide = px(room.isShallow ? 112 : isTight ? 130 : 190)
         return VStack(alignment: .leading, spacing: px(room.isShallow ? 8 : 12)) {
             Poster(film: film).frame(width: wide, height: wide * 1.5)
-            TextField(say("Title|of a film"), text: $title).font(.title(22)).fieldInABox().focused($isNaming).submitLabel(.done).autocorrectionDisabled()
+            TextField(say("Title|of a film"), text: $title).font(.title(min(22, max(12, 450 / Double(max(title.count, 1)))))).fieldInABox().focused($isNaming).submitLabel(.done).autocorrectionDisabled()
                 .frame(width: px(230)).frame(minHeight: px(44)).inkWhenLit(isNaming).comesLast().accessibilityIdentifier("filmTitle")
                 .onSubmit { rename(film) }.onChange(of: isNaming) { if !isNaming { rename(film) } }
             ActionButton(title: film.premiere == nil ? say("Premiere") : say("Watch the film"), symbol: "play.fill") { game.path.append(.premiere(id)) }.accessibilityIdentifier("premiere")
@@ -136,7 +136,7 @@ private struct Teacher: View {
             Button { game.path.append(.classic(homage.film.id)); Haptics.click() } label: {
                 HStack(spacing: px(10)) {
                     VStack(alignment: .leading, spacing: px(3)) {
-                        Text(say("After “\(homage.film.title)”, \(homage.film.year)")).font(.label(16)).fixedSize(horizontal: false, vertical: true)
+                        Text(film.script.source == nil ? say("After “\(homage.film.title)”, \(homage.film.year)") : homage.film.credit).font(.label(16)).fixedSize(horizontal: false, vertical: true)
                         Text(homage.how.said).font(.script(13.5)).opacity(0.85).fixedSize(horizontal: false, vertical: true)
                     }
                     Spacer(minLength: px(6))
@@ -145,6 +145,10 @@ private struct Teacher: View {
                 .multilineTextAlignment(.leading).contentShape(.rect)
             }
             .buttonStyle(Press()).accessibilityElement(children: .combine).accessibilityIdentifier("teacher")
+            if let source = film.script.source {
+                Text("\(source.writers.said) \(source.freedom.said)").font(.label(12.5)).opacity(0.7).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("source")
+                QuietButton(title: "Where does the film cut?", symbol: "scissors") { game.path.append(.cuts(film.story)) }.accessibilityIdentifier("cuts")
+            }
             if let rule = film.script.theirRule {
                 Breaker(title: say("Shoot it their way: \(rule.name)"), isOn: Binding(get: { film.rule == rule }, set: { isOn in
                     var new = film

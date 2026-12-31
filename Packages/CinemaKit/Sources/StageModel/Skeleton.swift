@@ -250,7 +250,7 @@ public final class ActorRig: Sendable {
     }
 
     public func pose(
-        blends: [Blend], over gestures: [Blend] = [], library: ClipLibrary, position: SIMD3<Float>, facing: Float, look: Look?, reaches: [Reach] = [], morphs: [Float]
+        blends: [Blend], over gestures: [Blend] = [], library: ClipLibrary, position: SIMD3<Float>, facing: Float, lean: Float = 0, look: Look?, reaches: [Reach] = [], morphs: [Float]
     ) -> BodyPose {
         var root = SIMD3<Float>.zero
         var local: [simd_quatf]?
@@ -293,6 +293,10 @@ public final class ActorRig: Sendable {
         }
         for i in 0 ..< count { resolve(i) }
 
+        // Whoever leans forward bends a little in every joint of the back.
+        if abs(lean) > 0.001 {
+            for (bone, share) in [(spine, Float(0.55)), (chest, 0.35), (neck, 0.1)] { turnOver(bone, by: simd_quatf(angle: lean * share, axis: turn.act(SIMD3(1, 0, 0))), positions: &positions, rotations: &rotations) }
+        }
         if let look {
             aim(bones: [(spine, 0.12), (chest, 0.14), (neck, 0.35), (head, 1)], look: look, positions: &positions, rotations: &rotations)
             for eye in [leftEye, rightEye] {
@@ -363,7 +367,11 @@ public final class ActorRig: Sendable {
     /// Turns a bone and everything that hangs from it.
     private func swing(_ bone: Int, from a: SIMD3<Float>, to b: SIMD3<Float>, positions: inout [SIMD3<Float>], rotations: inout [simd_quatf]) {
         guard simd_length(a) > 1e-5, simd_length(b) > 1e-5 else { return }
-        let q = Self.turn(from: simd_normalize(a), to: simd_normalize(b), limit: .pi, weight: 1), pivot = positions[bone]
+        turnOver(bone, by: Self.turn(from: simd_normalize(a), to: simd_normalize(b), limit: .pi, weight: 1), positions: &positions, rotations: &rotations)
+    }
+
+    private func turnOver(_ bone: Int, by q: simd_quatf, positions: inout [SIMD3<Float>], rotations: inout [simd_quatf]) {
+        let pivot = positions[bone]
         for i in bone ..< manifest.bones.count where i == bone || isDescendant(i, of: bone) {
             positions[i] = pivot + q.act(positions[i] - pivot)
             rotations[i] = q * rotations[i]
@@ -379,12 +387,7 @@ public final class ActorRig: Sendable {
             let wanted = simd_normalize(look.target - eyeLevel)
             let limit: Float = index == head ? 0.75 : 0.5
             let q = Self.turn(from: forward, to: wanted, limit: limit, weight: share * look.headWeight)
-            // Turn this bone and everything that hangs from it.
-            let pivot = positions[index]
-            for i in index ..< manifest.bones.count where i == index || isDescendant(i, of: index) {
-                positions[i] = pivot + q.act(positions[i] - pivot)
-                rotations[i] = q * rotations[i]
-            }
+            turnOver(index, by: q, positions: &positions, rotations: &rotations)
         }
     }
 

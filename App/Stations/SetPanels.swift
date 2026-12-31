@@ -271,8 +271,8 @@ struct BlockingPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: px(8)) {
-            if stage.setup.state.actors.count > 1 {
-                Choices(options: stage.setup.state.actors.map { ($0.id, CastMember.named($0.cast).name) }, selection: Binding(get: { picked ?? "a" }, set: { picked = $0 }))
+            if stage.setup.state.players.count > 1 {
+                Choices(options: stage.setup.state.players.map { ($0.id, CastMember.named($0.cast).name) }, selection: Binding(get: { picked ?? "a" }, set: { picked = $0 }))
                 if let a = stage.people["a"], let b = stage.people["b"] {
                     Text(say("\(DistanceFormat.metres(Double(simd_distance(SIMD2(a.feet.x, a.feet.z), SIMD2(b.feet.x, b.feet.z))))) apart")).font(.gear(20)).foregroundStyle(.white).accessibilityIdentifier("apart")
                 }

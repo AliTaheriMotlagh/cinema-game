@@ -53,16 +53,19 @@ public struct ScriptScene: Codable, Hashable, Identifiable, Sendable {
     public func mark(_ part: String, in manifest: SetManifest) -> Mark? { marks[part].flatMap(manifest.mark) }
 
     public func actors(cast: [String: String], manifest: SetManifest, wardrobe: [String: RGB] = [:]) -> [ActorState] {
-        marks.keys.sorted().compactMap { part in
+        let staging = Staging.of(id), extras = staging.extras.compactMap { one in
+            manifest.mark(one.mark).map { ActorState(id: one.id, cast: one.cast, position: $0.position, facing: $0.facing, posture: $0.posture) }
+        }
+        return marks.keys.sorted().compactMap { part in
             guard let mark = mark(part, in: manifest), let member = cast[character(part)] else { return nil }
             var state = ActorState(id: part, cast: member, position: mark.position, facing: mark.facing, posture: mark.posture, wardrobe: wardrobe[character(part)] ?? .one)
             // Partners face each other whatever the mark says. A chair looks where it looks.
-            if mark.posture == .stand, let other = marks.keys.first(where: { $0 != part }), let there = self.mark(other, in: manifest) {
+            if mark.posture == .stand, !staging.averted.contains(part), let other = marks.keys.first(where: { $0 != part }), let there = self.mark(other, in: manifest) {
                 let d = there.position - mark.position
                 state.facing = atan2(d.x, d.z)
             }
             return state
-        }
+        } + extras
     }
 
     /// The scene as it stands on the page.
@@ -125,7 +128,11 @@ public struct Story: Codable, Hashable, Identifiable, Sendable {
         }
     }
 
-    public static let all: [Story] = [
+    /// Every story that can be made into a film: those that real films tell, and the few that the lessons were written on.
+    public static let all: [Story] = practice + films
+
+    /// Scenes written for the lessons and for a day on the set. They are exercises and are never offered as famous films.
+    public static let practice: [Story] = [
         Story(id: "reel", title: "The Last Reel", logline: "A retired projectionist hides the only copy of a film that could reopen a case.", genre: "Noir",
               parts: ["a": "Harlan, 60, projectionist", "b": "Vera, investigator"], scenes: [reelOffice, reelAlley], look: "ember"),
         Story(id: "inventory", title: "Inventory", logline: "A brother and sister divide their mother’s things. One item is not on the list.", genre: "Drama",
@@ -136,9 +143,13 @@ public struct Story: Codable, Hashable, Identifiable, Sendable {
               parts: ["a": "Pip, plays the corpse", "b": "Baum, directs"], scenes: [notesStage], look: "meadow"),
         Story(id: "chair", title: "The Reading Chair", logline: "She moved in in September. He died in March. They cannot agree about a chair.", genre: "Ghost story",
               parts: ["a": "Ada, the new tenant", "b": "Mister Linden, the old one"], scenes: [chairNight, chairMorning], look: "harbour"),
-    ] + away + after
+    ]
 
-    public static func named(_ id: String) -> Story { all.first { $0.id == id } ?? all[0] }
+    /// Scripts that the game used to offer. Nobody finds them any more, but a film that somebody has begun with one of them
+    /// still opens.
+    static let retired: [Story] = away + after
+
+    public static func named(_ id: String) -> Story { all.first { $0.id == id } ?? retired.first { $0.id == id } ?? all[0] }
 
     static func l(_ part: String, _ text: String, _ e: Emotion) -> ScriptScene.Beat { .init(part: part, kind: .line(text), emotion: e) }
     static func p(_ part: String, _ seconds: Double, _ e: Emotion) -> ScriptScene.Beat { .init(part: part, kind: .pause(seconds), emotion: e) }
@@ -227,10 +238,14 @@ public struct Story: Codable, Hashable, Identifiable, Sendable {
 }
 
 public extension ScriptScene {
-    static func named(_ id: String) -> ScriptScene { Story.all.flatMap(\.scenes).first { $0.id == id } ?? Story.reelOffice }
+    static func named(_ id: String) -> ScriptScene { byID[id] ?? Story.reelOffice }
+    private static let byID = Dictionary((Story.all + Story.retired).flatMap(\.scenes).map { ($0.id, $0) }) { a, _ in a }
 
     /// Parts as first cast, for lessons and quick starts.
     static let defaultCast: [String: [String: String]] = [
+        "subject1": ["a": "kian", "b": "navid"], "suitor1": ["a": "yusef", "b": "navid"], "lesson1": ["a": "kian", "b": "laleh"], "enlist1": ["a": "otis", "b": "navid"], "uniform1": ["a": "ruth", "b": "navid"],
+        "author1": ["a": "walter", "b": "theo"], "park1": ["a": "ruth", "b": "theo"], "murder1": ["a": "otis", "b": "julian"], "ring1": ["a": "julian", "b": "ines"], "thousand1": ["a": "walter", "b": "theo"], "rooftop1": ["a": "ruth", "b": "julian"],
+        "cemetery1": ["a": "ruth", "b": "sam"],
         "reel1": ["a": "walter", "b": "ines"], "reel2": ["a": "walter", "b": "ines"], "inventory1": ["a": "mara", "b": "sam"],
         "salt1": ["a": "ruth", "b": "otis"], "salt2": ["a": "ruth", "b": "otis"], "notes1": ["a": "sam", "b": "otis"], "chair1": ["a": "mara", "b": "walter"], "chair2": ["a": "mara", "b": "walter"],
         "cafe1": ["a": "ruth", "b": "theo"], "cafe2": ["a": "ruth", "b": "theo"], "inter1": ["a": "ines", "b": "julian"], "inter2": ["a": "ines", "b": "julian"], "ward1": ["a": "walter", "b": "mara"],

@@ -86,7 +86,7 @@ import AVFoundation
         let theme = kit.theme()
         #expect(abs(Loudness.integrated(theme) + 19.5) < 1.5 && theme.peak < 0.6)
         for effect in SoundKit.Effect.allCases { #expect(kit.effect(effect).peak > 0.01, "\(effect)") }
-        for set in ["office", "living", "alley", "desert", "stage", "cafe", "interview", "ward", "school", "yard", "roof"] {
+        for set in ["office", "living", "alley", "desert", "stage", "cafe", "interview", "ward", "school", "yard", "bureau", "roof"] {
             let level = Loudness.integrated(kit.bed(set: set, isNight: true))
             #expect(level > -52 && level < -26, "\(set) reads \(level)")
         }

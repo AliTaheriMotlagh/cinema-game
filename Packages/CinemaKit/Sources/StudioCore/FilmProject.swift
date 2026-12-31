@@ -72,6 +72,8 @@ public struct SceneWork: Codable, Hashable, Identifiable, Sendable {
     public var page: ScriptScene?
     /// The language the actors speak. Nil is English, as in every film from before they had a choice.
     public var tongue: Language?
+    /// Whether the actors of a silent film are heard all the same. Nil leaves the words on cards. See Originals.swift.
+    public var hasVoices: Bool?
 
     public init(scene: String, state: StageState) {
         self.scene = scene
@@ -221,14 +223,15 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
         own = story.isOwn ? story : nil
         cast = story.faces ?? ScriptScene.defaultCast[story.scenes[0].id] ?? ["a": "walter", "b": "ines"]
         wardrobe = [:]
-        grade = Grade(look: story.look, lookStrength: 0.85)
+        grade = Grade(look: story.look, lookStrength: story.source == nil ? 0.85 : 1)
         music = story.music
         mix = MixSettings()
         done = []
         campaign = .festival
         scenes = []
         scenes = story.scenes.compactMap { page in manifests(page.set).map { scene(page, manifest: $0) } }
-        if !story.isOwn { for i in scenes.indices { scenes[i].tongue = Wording.language } }
+        // A real film speaks its own language until somebody has it dubbed.
+        if !story.isOwn { for i in scenes.indices { scenes[i].tongue = story.source?.language ?? Wording.language } }
     }
 
     /// The language of the film, or nil when the player wrote the lines: then they decide.
@@ -270,7 +273,7 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
     public mutating func insert(_ work: SceneWork, at index: Int, from footage: FloorPrint) {
         guard scenes.indices.contains(index) else { return }
         scenes[index] = work
-        for actor in work.state.actors { cast[work.script.character(actor.id)] = actor.cast }
+        for actor in work.state.actors where !actor.isExtra { cast[work.script.character(actor.id)] = actor.cast }
         if let part = footage.take.part { acted = (acted ?? []).union([work.script.character(part)]) }
         done.formUnion(footage.jobs)
         premiere = nil
@@ -320,9 +323,9 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
         return t < creditsLength ? .credits(t) : .end
     }
 
-    /// The words spoken at a film time, in lines short enough to read.
+    /// The words spoken at a film time, in lines short enough to read. In a silent film they stand on cards.
     public func subtitle(at time: Double) -> [String] {
-        guard case let .scene(index, t, _, _) = moment(at: time), let lines = scenes[index].performance?.lines, let i = lines.lastIndex(where: { $0.line.time <= t }) else { return [] }
+        guard case let .scene(index, t, _, _) = moment(at: time), !scenes[index].isSilent, let lines = scenes[index].performance?.lines, let i = lines.lastIndex(where: { $0.line.time <= t }) else { return [] }
         let line = lines[i].line, end = min(line.time + max(line.duration, 1) + 0.5, i + 1 < lines.count ? lines[i + 1].line.time : .infinity)
         guard t < end else { return [] }
         let text = line.text.said, words = text.split(separator: " ")
@@ -337,7 +340,7 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
 
     /// What the people in a scene are called in the story, by part. On a set that is what everybody calls them.
     public func names(in work: SceneWork) -> [String: String] {
-        Dictionary(uniqueKeysWithValues: work.state.actors.map { ($0.id, script.character(work.script.character($0.id))) })
+        Dictionary(uniqueKeysWithValues: work.state.actors.filter { !$0.isExtra }.map { ($0.id, script.character(work.script.character($0.id))) })
     }
 
     /// Two columns for the end titles: the job, and who did it.
@@ -359,7 +362,7 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
 public extension AutoCrew {
     /// Lens, stop and filters a camera team would load for a scene.
     static func stock(for scene: ScriptScene, manifest: SetManifest? = nil) -> CameraState {
-        var c = CameraState(focalLength: 40, whiteBalance: 3600, aspect: .scope)
+        var c = CameraState(focalLength: 40, whiteBalance: 3600, aspect: scene.source?.aspect ?? .scope)
         c.exposure = ExposureSettings(tStop: 2.8, exposureIndex: 800, neutralDensity: 0)
         let family = scene.set.setFamily, isDay = (6 ... 17.3).contains(scene.hour), isOutside = scene.set.isOpenAirSet
         if let manifest, !isOutside, isDay, let light = daylight(in: manifest) {

@@ -49,8 +49,14 @@ public extension Classic {
     /// One film for every day, in an order that nobody can guess. After five months it begins again.
     static func ofTheDay(_ day: Date = Date(), in calendar: Calendar = .current) -> Classic {
         let days = calendar.dateComponents([.day], from: Date(timeIntervalSinceReferenceDate: 0), to: day).day ?? 0
-        return all[((days * 58) % all.count + all.count) % all.count]
+        return all[((days * stride) % all.count + all.count) % all.count]
     }
+
+    /// Far enough from one evening to the next that neighbours on the shelf do not follow each other, and without a common factor, so that every film gets its turn.
+    private static let stride: Int = {
+        func common(_ a: Int, _ b: Int) -> Int { b == 0 ? a : common(b, a % b) }
+        return (58...).first { common($0, all.count) == 1 } ?? 1
+    }()
 }
 
 /// What one place in the game has learnt from a film.

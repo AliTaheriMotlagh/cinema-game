@@ -84,6 +84,7 @@ public struct FloorPlan: Sendable {
         "ward": [Shelf(1.24, 0.425, 0.34, turn: 1.3), Shelf(1.24, 0.425, 1.58, turn: 1.9), Shelf(1.05, 0.636, -3.65, turn: 0.4)],
         "yard": [Shelf(2.3, 0.434, -1.85, turn: 0.4), Shelf(3.45, 0.434, -1.85, turn: -0.3), Shelf(1.23, 0.341, 0.4, turn: 0.2)],
         "school": [Shelf(2.52, 0.725, -0.2, turn: 1.3), Shelf(2.3, 0.725, -0.72, turn: 1.8), Shelf(-0.75, 0.884, 1.05, turn: 0.4)],
+        "bureau": [Shelf(0.34, 0.785, -0.66, turn: 0.4), Shelf(-0.45, 0.785, -0.7, turn: -0.3)],
         "roof": [Shelf(-5.62, 0.47, -0.62, turn: 0.5), Shelf(-3.3, 0.321, 0.72, turn: 0.2)],
     ]
 
@@ -306,10 +307,10 @@ public struct FloorPlan: Sendable {
     static let furniture: [String: [Seat]] = [
         "office": [
             Seat("lounge", SIMD3(-1.62, -0.05, 1.12), facing: 2.3), Seat("sofa", SIMD3(2.72, -0.03, 1.35), facing: -.pi / 2), Seat("sofa.window", SIMD3(2.72, -0.03, 0.55), facing: -.pi / 2),
-            Seat("desk", SIMD3(1.32, 0, -1.95), facing: -0.35),
+            Seat("chair", SIMD3(1.32, 0, -1.95), facing: -0.35),
         ],
         "living": [
-            Seat("armchair", SIMD3(-1.72, -0.04, 0.93), facing: 1.05), Seat("sofa", SIMD3(0, -0.03, -2.3), facing: 0), Seat("sofa.right", SIMD3(0.72, -0.03, -2.3), facing: 0),
+            Seat("armchair", SIMD3(-1.72, -0.04, 0.93), facing: 1.05), Seat("sofa.left", SIMD3(0, -0.03, -2.3), facing: 0), Seat("sofa.right", SIMD3(0.72, -0.03, -2.3), facing: 0),
             Seat("dining.1", SIMD3(1.05, 0, 1.45), facing: 1.45), Seat("dining.2", SIMD3(2.85, 0, 1.85), facing: -1.8),
         ],
         "stage": [Seat("chair", SIMD3(-3.94, 0, 2.62), facing: 2.6)],
@@ -325,6 +326,9 @@ public struct FloorPlan: Sendable {
         "yard": [Seat("bench", SIMD3(2.06, -0.02, -2.3), facing: -.pi / 2), Seat("front", SIMD3(2.75, -0.02, -1.78), facing: 0)],
         "school": [
             Seat("pupil", SIMD3(0.2, 0.01, -0.35), facing: .pi / 2, from: SIMD2(0.12, 0.28)), Seat("teacher", SIMD3(3.26, -0.01, 0.73), facing: -2.1, from: SIMD2(2.8, 1.12)), Seat("last", SIMD3(-1.31, 0.01, 1.05), facing: .pi / 2, from: SIMD2(-1.38, 0.4)),
+        ],
+        "bureau": [
+            Seat("desk", SIMD3(-0.26, 0, -1.22), facing: 0.24, from: SIMD2(-0.3, -1.72)), Seat("guest", SIMD3(0.30, 0, -1.22), facing: -0.24, from: SIMD2(0.30, -1.72)), Seat("typist", SIMD3(-1.87, 0, -0.72), facing: .pi, from: SIMD2(-1.35, -0.55)),
         ],
         "roof": [Seat("chair.left", SIMD3(2.33, -0.01, 0.92), facing: -2.62), Seat("chair.right", SIMD3(3.5, -0.01, 0.75), facing: -0.35)],
     ]

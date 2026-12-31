@@ -167,7 +167,7 @@ struct DirectionJob: View {
     private var places: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: px(12)) {
-                if bench.work.state.actors.count > 1 { eyes }
+                if bench.work.state.players.count > 1 { eyes }
                 BlockingPanel()
                 Fader(title: "How big they play it", value: $intensity, range: 0.5 ... 1.6, label: { $0 < 0.8 ? say("A whisper") : $0 < 1.2 ? say("As written") : $0 < 1.4 ? say("Big") : say("To the back row") })
                 if bench.work.hasPlayersShots, hasNews {
@@ -183,7 +183,7 @@ struct DirectionJob: View {
     private var eyes: some View {
         VStack(alignment: .leading, spacing: px(5)) {
             Text(say("Whose scene is it?")).font(.label(15))
-            Choices(options: bench.work.state.actors.map { ($0.id, bench.names[$0.id] ?? "") } + [(SceneWork.nobody, "Nobody’s")], selection: Binding(
+            Choices(options: bench.work.state.players.map { ($0.id, bench.names[$0.id] ?? "") } + [(SceneWork.nobody, "Nobody’s")], selection: Binding(
                 get: { bench.work.eyes ?? SceneWork.nobody }, set: { bench.film.tell(bench.scene, through: $0) }
             ))
             Text(bench.work.eyes == nil ? say("We watch from outside, and take no side.") : say("We stay with this face, most of all when the other one is talking.")).font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)

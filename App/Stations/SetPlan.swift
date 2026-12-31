@@ -110,7 +110,7 @@ struct SetPlan: View {
         } else if let i = stage.setup.state.actors.firstIndex(where: { $0.id == id }) {
             stage.setup.state.actors[i].position = SIMD3(spot.x, 0, spot.y)
             // People turn to whoever they are talking to.
-            if stage.setup.state.actors.count == 2 {
+            if stage.setup.state.players.count == 2, i < 2 {
                 for k in 0 ..< 2 {
                     let d = stage.setup.state.actors[1 - k].position - stage.setup.state.actors[k].position
                     if simd_length(d) > 0.05 { stage.setup.state.actors[k].facing = atan2(d.x, d.z) }

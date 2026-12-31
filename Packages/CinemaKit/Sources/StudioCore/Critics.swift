@@ -38,7 +38,19 @@ public enum Critics {
     public static func fit(_ member: CastMember, story: String, part: String) -> Double {
         // Whoever wrote the part has already said whose face it is.
         if story == "own" { return 0.85 }
-        let (age, warmth, menace, stillness) = switch (story, part) {
+        let (age, warmth, menace, stillness) = needs[story]?[part] ?? practice(story, part)
+        let years = Double(max(member.playingAge.lowerBound - age, age - member.playingAge.upperBound, 0))
+        let distances: [Double] = [abs(member.warmth - warmth), abs(member.menace - menace), abs(member.stillness - stillness)]
+        let temper = distances.reduce(0, +) / 3, byAge: Double = max(0, 1 - years / 25), byTemper: Double = max(0, 1 - temper * 2.2)
+        return byAge * 0.5 + byTemper * 0.5
+    }
+
+    /// What a part needs: how old they are, how warm, how dangerous and how still.
+    typealias Need = (age: Int, warmth: Double, menace: Double, stillness: Double)
+
+    /// The parts of the practice scenes, and of the scripts that the game used to offer.
+    private static func practice(_ story: String, _ part: String) -> Need {
+        switch (story, part) {
         case ("reel", "a"): (60, 0.45, 0.6, 0.9)
         case ("reel", _): (34, 0.35, 0.7, 0.7)
         case ("inventory", "a"): (35, 0.5, 0.45, 0.9)
@@ -82,10 +94,6 @@ public enum Critics {
         case ("window", _): (32, 0.45, 0.55, 0.9)
         default: (40, 0.7, 0.55, 0.55)
         }
-        let years = Double(max(member.playingAge.lowerBound - age, age - member.playingAge.upperBound, 0))
-        let distances: [Double] = [abs(member.warmth - warmth), abs(member.menace - menace), abs(member.stillness - stillness)]
-        let temper = distances.reduce(0, +) / 3, byAge: Double = max(0, 1 - years / 25), byTemper: Double = max(0, 1 - temper * 2.2)
-        return byAge * 0.5 + byTemper * 0.5
     }
 
     struct CameraMarks { var framing = 0.0, focus = 0.0, steadiness = 0.0, count = 0.0 }
@@ -185,8 +193,8 @@ public enum Critics {
         var soundScore = 0.45, soundNote = "There is no soundtrack to speak of."
         if let s = sound {
             let balance = s.voiceOverMusic.map { Composition.falloff($0, inside: 8 ... 22, softness: 12) } ?? (s.voices > -80 ? 0.8 : 0.4)
-            soundScore = 0.35 + 0.65 * balance
-            soundNote = (s.voiceOverMusic ?? 15) < 6 ? "The music sits on top of the words." : (s.voiceOverMusic ?? 15) > 24 ? "The music is so shy it may have left." : "Every word lands, and the room is alive under it."
+            soundScore = film.isSilent ? (s.music > -80 ? 0.95 : 0.4) : 0.35 + 0.65 * balance
+            soundNote = film.isSilent ? (s.music > -80 ? "The music carries the film." : "A silent film was never shown in silence. Give it music.") : (s.voiceOverMusic ?? 15) < 6 ? "The music sits on top of the words." : (s.voiceOverMusic ?? 15) > 24 ? "The music is so shy it may have left." : "Every word lands, and the room is alive under it."
         }
         let story = film.script
         let look = film.grade.lookStrength * (film.grade.look == story.look ? 1 : 0.85)

@@ -49,6 +49,8 @@ final class Company {
     /// Records every line of a scene as it is played now. A film that was cut to its lines already gets them at the
     /// length they had: `isNew` leaves the actors their own time.
     func record(_ work: SceneWork, manifest: SetManifest, isNew: Bool = false) async -> [Int: VoiceBooth.Recording] {
+        // Nobody is heard in a silent film.
+        guard !work.isSilent else { return [:] }
         var out: [Int: VoiceBooth.Recording] = [:]
         let played = isNew ? [:] : Dictionary((work.performance?.lines ?? []).map { ($0.line.index, $0.line.duration) }) { a, _ in a }
         for (index, cue) in work.cues(manifest: manifest).enumerated() {

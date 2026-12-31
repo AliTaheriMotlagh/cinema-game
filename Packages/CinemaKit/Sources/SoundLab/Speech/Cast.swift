@@ -12,6 +12,10 @@ public extension Timbre {
         "sam": Timbre(english: ["M2": 0.8, "F2": 0.2], Build(length: 0.98, pitch: -4), persian: ["parisa": 0.6, "mana": 0.4], Build(length: 1.1, pitch: -7), pace: 1.1, range: 1.15),
         "julian": Timbre(english: ["M2": 1.2, "F2": -0.2], Build(length: 1.02, pitch: -6, edge: 0.5), persian: ["parisa": 1], Build(length: 1.16, pitch: -10, edge: 0.5), pace: 0.95, range: 0.85),
         "otis": Timbre(english: ["M2": 1.25, "F2": -0.25], Build(length: 1.07, pitch: -7.5, breath: 1), persian: ["parisa": 0.7, "mana": 0.3], Build(length: 1.2, pitch: -11, breath: 1), pace: 0.96, range: 0.95),
+        "kian": Timbre(english: ["M2": 1.05, "F2": -0.05], Build(length: 1.0, pitch: -4.5, grain: 0.05), persian: ["parisa": 0.75, "mana": 0.25], Build(length: 1.12, pitch: -7.5, grain: 0.05), pace: 1.06, range: 1.15),
+        "navid": Timbre(english: ["M2": 0.9, "F2": 0.1], Build(length: 0.99, pitch: -3.5), persian: ["parisa": 0.55, "mana": 0.45], Build(length: 1.1, pitch: -6.5), pace: 1.08, range: 1.1),
+        "yusef": Timbre(english: ["M2": 1.2, "F2": -0.2], Build(length: 1.06, pitch: -7, grain: 0.1), persian: ["parisa": 0.9, "mana": 0.1], Build(length: 1.19, pitch: -10.5, grain: 0.1), pace: 0.92, range: 1),
+        "laleh": Timbre(english: ["F2": 0.85, "M2": 0.15], Build(length: 0.97, pitch: -1.5), persian: ["mana": 0.4, "parisa": 0.6], Build(length: 0.98, pitch: 0), pace: 1.05, range: 1.1),
         // Sixty years old, forty of them on a stage.
         "walter": Timbre(english: ["M2": 1.15, "F2": -0.15], Build(length: 1.04, pitch: -7, edge: -0.5, grain: 0.12), persian: ["parisa": 1], Build(length: 1.18, pitch: -11, edge: -0.5, grain: 0.12), pace: 0.9, range: 0.8),
         // Nobody in particular, close to the ear: the voices as they are, because they are at their best then.

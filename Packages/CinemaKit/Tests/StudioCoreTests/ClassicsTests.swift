@@ -39,7 +39,10 @@ import Wording
     @Test("The stories learn from Iranian films and from those of the world")
     func stories() {
         #expect(Story.all.allSatisfy { $0.homage != nil })
-        #expect(Story.all.count { $0.homage?.film.isIranian == true } >= 7)
+        // Whatever the list of films offers comes out of a real film, and the film it comes from is the one it learns from.
+        #expect(Story.films.count >= 12 && Story.films.allSatisfy { $0.source != nil && $0.homage?.film == $0.source?.film })
+        #expect(Story.films.count { $0.source?.film.isIranian == true } >= 3 && Set(Story.films.compactMap(\.source?.film.id)).count >= 8)
+        #expect(Story.practice.allSatisfy { $0.source == nil })
         #expect(Set(Story.all.map(\.id)).count == Story.all.count && Set(Story.all.flatMap(\.scenes).map(\.id)).count == Story.all.flatMap(\.scenes).count)
     }
 

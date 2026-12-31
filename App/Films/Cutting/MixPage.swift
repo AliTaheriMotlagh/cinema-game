@@ -28,6 +28,7 @@ extension Reel.Stem {
 
 /// What the mix is like just now, in words.
 struct MixCheck: View {
+    @Environment(Bench.self) private var bench
     var desk: SceneDesk
 
     var body: some View {
@@ -35,7 +36,7 @@ struct MixCheck: View {
             VStack(alignment: .leading, spacing: px(9)) {
                 Text(say("Is it right?")).font(.label(13)).foregroundStyle(Theme.dim)
                 if let report = desk.report {
-                    ForEach(MixAdvice.of(report)) { advice in
+                    ForEach(MixAdvice.of(report, isSilent: bench.film.isSilent)) { advice in
                         Label { Text(advice.text.said).font(.label(14)).fixedSize(horizontal: false, vertical: true) } icon: {
                             Image(systemName: advice.isGood ? "checkmark.circle.fill" : "exclamationmark.triangle.fill").font(.symbol(15)).foregroundStyle(advice.isGood ? Theme.good : Theme.lamp)
                         }

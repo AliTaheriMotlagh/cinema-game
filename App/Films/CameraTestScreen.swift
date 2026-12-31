@@ -135,7 +135,7 @@ struct CameraTestScreen: View {
         }
     }
 
-    private var angles: [AutoCrew.Angle] { (work?.state.actors.count ?? 0) > 1 ? [.master, .closeA, .closeB, .overA, .overB] : [.master, .closeA, .insert] }
+    private var angles: [AutoCrew.Angle] { (work?.state.players.count ?? 0) > 1 ? [.master, .closeA, .closeB, .overA, .overB] : [.master, .closeA, .insert] }
 
     // MARK: The desk
 

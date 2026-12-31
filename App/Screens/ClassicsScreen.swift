@@ -287,7 +287,7 @@ private struct PlaceCard: View {
             return [Door(id: "lesson.\(id)", title: lesson.title, symbol: "graduationcap.fill") { game.path.append(.lesson(id)) }]
         case let .scene(id):
             guard let story = Story.all.first(where: { $0.scenes.contains { $0.id == id } }) else { return [] }
-            return [
+            return (story.source == nil ? [] : [Door(id: "cuts.\(id)", title: "Where does the film cut?", symbol: "scissors") { game.path.append(.cuts(story.id)) }]) + [
                 Door(id: "film.\(story.id)", title: say("Film it: \(story.title)"), symbol: "film") { game.path = [.films, .film(game.begin(story).id)] },
                 Door(id: "set.\(id)", title: "Walk on this set", symbol: "figure.walk") { game.path = [.sets, .floor(id)] },
             ]

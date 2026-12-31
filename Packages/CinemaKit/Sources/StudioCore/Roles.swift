@@ -94,6 +94,10 @@ public struct CastMember: Identifiable, Hashable, Sendable {
         CastMember(id: "walter", name: "Walter Brandt", isFemale: false, note: "Forty years on stage. Says less than you wrote, and it is better.", playingAge: 52...68, warmth: 0.5, menace: 0.7, comedy: 0.3, stillness: 0.9, dayRate: 1900),
         CastMember(id: "julian", name: "Julian Cross", isFemale: false, note: "Controlled, elegant, dangerous when polite.", playingAge: 30...44, warmth: 0.4, menace: 0.85, comedy: 0.4, stillness: 0.8, dayRate: 1500),
         CastMember(id: "otis", name: "Otis Falk", isFemale: false, note: "A big presence with a gentle voice.", playingAge: 35...50, warmth: 0.75, menace: 0.5, comedy: 0.8, stillness: 0.55, dayRate: 1100),
+        CastMember(id: "kian", name: "Kian Ravan", isFemale: false, note: "Plays people who think too much. His whole face takes part.", playingAge: 30...48, warmth: 0.6, menace: 0.35, comedy: 0.8, stillness: 0.4, dayRate: 1000),
+        CastMember(id: "navid", name: "Navid Mehr", isFemale: false, note: "Always has an idea, and looks as if it were yours.", playingAge: 23...35, warmth: 0.75, menace: 0.3, comedy: 0.7, stillness: 0.4, dayRate: 850),
+        CastMember(id: "yusef", name: "Yusef Daryan", isFemale: false, note: "Dignity from the cap to the shoes. The funnier it gets, the less he smiles.", playingAge: 40...62, warmth: 0.45, menace: 0.65, comedy: 0.75, stillness: 0.7, dayRate: 1300),
+        CastMember(id: "laleh", name: "Laleh Arman", isFemale: true, note: "Quick, modern, and nobody’s daughter until she says so.", playingAge: 22...36, warmth: 0.7, menace: 0.35, comedy: 0.6, stillness: 0.55, dayRate: 1000),
         CastMember(id: "sam", name: "Sam Ferro", isFemale: false, note: "Restless, funny, never the same take twice.", playingAge: 22...32, warmth: 0.7, menace: 0.3, comedy: 0.9, stillness: 0.2, dayRate: 800),
     ]
 

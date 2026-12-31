@@ -159,7 +159,9 @@ public struct MixAdvice: Hashable, Sendable, Identifiable {
     public var isGood: Bool
     public var text: String
 
-    public static func of(_ report: Reel.Report) -> [MixAdvice] {
+    public static func of(_ report: Reel.Report, isSilent: Bool = false) -> [MixAdvice] {
+        // A silent film has a piano in the room, and nothing that anybody could cover.
+        if isSilent { return [report.music > -80 ? .init(id: "music", isGood: true, text: "The music carries the film.") : .init(id: "music", isGood: false, text: "A silent film was never shown in silence. Give it music.")] }
         var out: [MixAdvice] = []
         if let over = report.voiceOverMusic {
             out.append(over < 8 ? .init(id: "music", isGood: false, text: "The music covers the words. Turn it down, or let it step back further.")

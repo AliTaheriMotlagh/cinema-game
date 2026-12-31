@@ -10,7 +10,7 @@ enum Tour {
     private static let samples = ["op.closeup", "dp.nd", "gf.three", "pd.palette", "vx.key", "cl.balance", "di.block", "op.pan", "fp.rack", "so.boom", "op.zolly", "gr.dolly", "ac.clap", "fo.steps", "ad.day", "pr.budget", "sd.mix", "cm.score", "st.fall", "wr.subtext", "sc.continuity", "ca.read", "di.eyes", "di.rhyme", "ed.join", "ar.caption", "wr.secret", "ac.small", "id.pitch", "op.moment", "ed.hold"]
 
     /// Named like the switch on the command line that asks for it.
-    enum Kind: String, CaseIterable { case short = "tour", cutting = "cuttingTour", full = "fullTour", days = "dayTour", own = "ownTour", house = "houseTour", voices = "voiceTour", menus = "menuTour", floor = "floorTour" }
+    enum Kind: String, CaseIterable { case short = "tour", cutting = "cuttingTour", full = "fullTour", days = "dayTour", own = "ownTour", house = "houseTour", voices = "voiceTour", menus = "menuTour", floor = "floorTour", films = "filmTour" }
 
     static func run(_ game: Game, _ kind: Kind) async {
         try? await Task.sleep(for: .seconds(3))
@@ -35,6 +35,7 @@ enum Tour {
         case .voices: await voices(game)
         case .menus: await menus(game)
         case .floor: await floor(game)
+        case .films: await films(game)
         }
         LaunchPlan.log("tour over")
     }
@@ -49,6 +50,27 @@ enum Tour {
         game.path = [.sets, .floor(LaunchPlan.current.floor ?? "reel1")]
         await until(500) { isOver }
         game.guide = nil
+        game.path = []
+        try? await Task.sleep(for: .seconds(1))
+    }
+
+    /// The real films: the list, the shelf, one that is silent and one that speaks, and a game with the cuts of each.
+    private static func films(_ game: Game) async {
+        await visit(game, "60-films", [.films], seconds: 3)
+        await visit(game, "61-shelf", [.classics, .classic("haji")], seconds: 2)
+        for story in ["subject", "murder"] {
+            var isOver = false
+            game.guide = { await stop("cuts-\(story)-\($0)", seconds: 0.3); isOver = $0 == "verdict" }
+            game.path = [.films, .cuts(story)]
+            await until(300) { isOver }
+            game.guide = nil
+            let id = game.begin(.named(story)).id
+            await visit(game, "62-board-\(story)", [.films, .film(id)], seconds: 2)
+            game.path = [.films, .film(id), .premiere(id)]
+            await until(150) { game.stage.clock != nil }
+            await stop("63-\(story)-early", seconds: story == "subject" ? 8.5 : 14)
+            await stop("63-\(story)-late", seconds: story == "subject" ? 5 : 9)
+        }
         game.path = []
         try? await Task.sleep(for: .seconds(1))
     }

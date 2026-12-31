@@ -91,7 +91,8 @@ import Wording
         let bench = try StageBench(), film = try bench.film(.named(id))
         #expect(film.isShot)
         for scene in film.scenes {
-            #expect(scene.shots.count == AutoCrew.Angle.allCases.count)
+            // Every angle of the crew, and every place where the camera stood when the film was made.
+            #expect(scene.shots.count == AutoCrew.Angle.allCases.count + (scene.script.original?.views.count ?? 0))
             #expect(scene.cuts.count >= 3, "\(scene.scene) has \(scene.cuts.count) cuts")
             #expect(scene.cuts.allSatisfy { scene.shot($0.shot) != nil && scene.range.contains($0.time) })
         }

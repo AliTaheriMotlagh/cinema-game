@@ -69,7 +69,7 @@ public final class Troupe: Sendable {
             ActorRig.Blend(clip: $0.clip, time: time - $0.time + $0.offset, weight: $0.weight(at: time))
         }
         return rig.pose(
-            blends: blends, over: gestures, library: library, position: place.position, facing: place.facing, look: look,
+            blends: blends, over: gestures, library: library, position: place.position, facing: place.facing, lean: track.lean(at: time) * (1 - place.stride), look: look,
             reaches: grasps(track, time: time, position: place.position, facing: place.facing), morphs: track.face(at: time, seed: seed)
         )
     }

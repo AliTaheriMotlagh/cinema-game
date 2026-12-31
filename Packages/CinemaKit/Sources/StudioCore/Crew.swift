@@ -183,6 +183,11 @@ public enum AutoCrew {
             aimed.aim(at: face.eyes)
             let looksRight = simd_dot(outward, aimed.orientation.act(SIMD3<Float>(1, 0, 0))) < 0
             Operator.compose(&c, on: face.eyes, at: SIMD2(looksRight ? 0.38 : 0.62, isOver ? 0.36 : 0.38))
+            // A wall behind the shoulder has pushed the camera aside: a shorter lens gets the shoulder back into the picture.
+            while isOver, lens == nil, c.focalLength > 30, let x = CameraGeometry(c).project(back.eyes)?.frame.x, x < -0.12 || x > 1.12 {
+                c.focalLength -= 2
+                Operator.compose(&c, on: face.eyes, at: SIMD2(looksRight ? 0.38 : 0.62, 0.36))
+            }
             c.focusDistance = Operator.focusDistance(c, to: face.eyes)
         }
         return c

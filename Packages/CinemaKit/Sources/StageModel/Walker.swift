@@ -162,10 +162,16 @@ public struct Walker: Sendable {
         begin(Lead(clip: clip, began: time, length: troupe.library.duration(clip), from: position, facing: facing, turn: 1, shift: seat - end, then: .sitting), into: &track)
     }
 
-    public mutating func standUp(at time: Double, troupe: Troupe, into track: inout ActorTrack) {
+    /// Gets up. Who sits behind a table has no room in front of them: they get up `to` the place they came from.
+    public mutating func standUp(at time: Double, to place: SIMD2<Float>? = nil, troupe: Troupe, into track: inout ActorTrack) {
         guard posture == .sitting, lead == nil else { return }
         let clip = "\(isFemale ? "f_" : "m_")sit_stand_up_chair_01"
-        begin(Lead(clip: clip, began: time, length: troupe.library.duration(clip), from: position, facing: facing, turn: 1, shift: SIMD3(0, floor - position.y, 0), then: .standing), into: &track)
+        var shift = SIMD3<Float>(0, floor - position.y, 0)
+        if let place {
+            let way = troupe.library.way(clip, at: 100), end = position + simd_quatf(angle: facing, axis: SIMD3(0, 1, 0)).act(SIMD3(way.x, 0, way.y))
+            (shift.x, shift.z) = (place.x - end.x, place.y - end.z)
+        }
+        begin(Lead(clip: clip, began: time, length: troupe.library.duration(clip), from: position, facing: facing, turn: 1, shift: shift, then: .standing), into: &track)
     }
 
     private mutating func begin(_ next: Lead, into track: inout ActorTrack) {

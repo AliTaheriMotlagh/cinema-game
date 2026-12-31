@@ -107,6 +107,7 @@ public extension ScriptScene {
     /// recorded lines stay with their words.
     func cues(manifest: SetManifest, reading: Reading) -> [SceneCue] {
         var stands = marks.compactMapValues(manifest.mark)
+        let acts = Staging.of(id).acts
         return beats.enumerated().compactMap { i, beat in
             let note = reading[i], verb = note.verb ?? beat.emotion
             var cue: SceneCue
@@ -122,6 +123,7 @@ public extension ScriptScene {
             case .lookAway: cue = SceneCue(beat.part, .look(.away), verb)
             }
             cue.hold = note.isCut ? 0 : note.hold
+            cue.act = note.isCut ? nil : acts[i]
             return cue
         }
     }

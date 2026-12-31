@@ -322,7 +322,7 @@ public enum Ambience {
             hum(50, gain: 0.0024)
             rain(0.55)
             sprinkle(every: 9, seed: 5) { dice in (car(seconds: 4.5, seed: UInt64(dice.next() * 999)), dice.pick(0.12 ... 0.26)) }
-        case "living":
+        case "living", "bureau":
             pour(.lowPass(260), .lowPass(240), gain: 0.032, seed: 11)
             for i in stride(from: 0.0, to: seconds - 0.2, by: 1) { out.add(tick(Int(i).isMultiple(of: 2)), at: i, gain: 0.07) }
             sprinkle(every: 2.8, seed: 14) { dice in (bird(seed: UInt64(dice.next() * 9999)), dice.pick(0.014 ... 0.04)) }

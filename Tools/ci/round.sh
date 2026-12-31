@@ -174,7 +174,7 @@ for phase in $left; do
     scenes)
         # The sets at work, for the board: only those that have no photograph yet.
         mkdir -p "$out/scenes"
-        ( cd Packages/CinemaKit && swift build -c release --product stageshot && for scene in $(sed -n 's/.*id: "\([a-z]*[0-9]\)", set:.*/\1/p' Sources/StudioCore/Stories*.swift); do [ -f "../../Content/scenes/$scene.jpg" ] || .build/release/stageshot scenes "$OLDPWD/$out/scenes" --only $scene || exit 1; done ) > "$out/scenes.log" 2>&1 && passed scenes || failed scenes
+        ( cd Packages/CinemaKit && swift build -c release --product stageshot && for scene in $(sed -n 's/.*id: "\([a-z]*[0-9]\)", set:.*/\1/p' Sources/StudioCore/Stories*.swift Sources/StudioCore/Film{Stories,Scenes}.swift); do [ -f "../../Content/scenes/$scene.jpg" ] || .build/release/stageshot scenes "$OLDPWD/$out/scenes" --only $scene || exit 1; done ) > "$out/scenes.log" 2>&1 && passed scenes || failed scenes
         grep "error:" "$out/scenes.log" | tee -a "$out/summary.txt"
         for f in "$out"/scenes/*.png; do sips -s format jpeg -s formatOptions 84 "$f" --out "${f%.png}.jpg" > /dev/null 2>&1 && rm "$f"; done;;
     pictures)

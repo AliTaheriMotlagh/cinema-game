@@ -25,8 +25,8 @@ final class CrewRoom {
             await game.whenPresent()
         }
         for i in list {
-            let names = film.scenes[i].state.actors.map { CastMember.named($0.cast).firstName }.joined(separator: say(" and "))
-            await step(film.scenes[i].state.actors.count == 1 ? say("\(names) rehearses") : say("\(names) rehearse"))
+            let names = film.scenes[i].state.players.map { CastMember.named($0.cast).firstName }.joined(separator: say(" and "))
+            await step(film.scenes[i].state.players.count == 1 ? say("\(names) rehearses") : say("\(names) rehearse"))
             if film.scenes[i].performance == nil { film.scenes[i].performance = try await game.company.rehearse(film.scenes[i]) }
             try Task.checkCancellation()
             guard need != .performance else { continue }

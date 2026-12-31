@@ -85,7 +85,7 @@ public extension FilmProject {
             }
         case .apart:
             var seen = 0, both = 0
-            for (i, work) in scenes.enumerated() where work.state.actors.count > 1 {
+            for (i, work) in scenes.enumerated() where work.state.players.count > 1 {
                 for t in stride(from: work.range.lowerBound + 0.1, to: work.range.upperBound, by: 0.25) where !work.isOut(t) {
                     guard let cut = work.cut(at: t), let camera = work.shot(cut.shot)?.take.camera(at: t) else { continue }
                     seen += 1
@@ -146,7 +146,7 @@ public extension Critics {
         let total = faces.values.reduce(0, +)
 
         var marks: [(score: Double, weight: Double, good: String, poor: String)] = []
-        if work.state.actors.count > 1 {
+        if work.state.players.count > 1 {
             let share = total > 0 ? (faces[work.eyes ?? "a"] ?? 0) / total : 0
             // Even on somebody's side we want to see what they see.
             let held = total == 0 ? 0.35 : Composition.falloff(share, inside: work.eyes == nil ? 0.36 ... 0.64 : 0.5 ... 0.84, softness: 0.4)

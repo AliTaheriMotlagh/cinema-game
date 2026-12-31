@@ -50,7 +50,7 @@ struct PremiereScreen: View {
     private func screening(_ player: FilmPlayer) -> some View {
         ZStack {
             StageView().ignoresSafeArea().accessibilityHidden(true)
-            Marquee(film: film, moment: player.moment, credits: film.credits(player: game.playerName, earned: game.progress.earned), subtitle: film.showsSubtitles ? film.subtitle(at: player.time) : [])
+            Marquee(film: film, moment: player.moment, credits: film.credits(player: game.playerName, earned: game.progress.earned), subtitle: film.showsSubtitles ? film.subtitle(at: player.time) : [], card: film.card(at: player.time))
             #if !os(tvOS)
             Color.clear.contentShape(.rect).onTapGesture { withAnimation(.easeOut(duration: 0.2)) { showsControls.toggle() } }
                 .accessibilityElement().accessibilityLabel(say("The film")).accessibilityHint(say("Shows the controls")).accessibilityAddTraits(.isButton).accessibilityIdentifier("screen")
@@ -133,6 +133,7 @@ struct Marquee: View {
     var moment: FilmProject.Moment
     var credits: [(role: Role, name: String)]
     var subtitle: [String] = []
+    var card: TitleCard?
 
     var body: some View {
         GeometryReader { g in
@@ -161,6 +162,7 @@ struct Marquee: View {
                     }
                     .frame(height: h).clipped()
                 case .black, .end: Color.black
+                case .scene where card != nil: if let card { SilentCard(card: card, unit: unit) }
                 case .scene:
                     VStack(spacing: 6 * unit) { ForEach(subtitle, id: \.self) { Text($0) } }
                         .font(.card(.label, 44 * unit)).shadow(color: .black, radius: 3 * unit).shadow(color: .black.opacity(0.8), radius: 9 * unit)

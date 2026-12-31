@@ -19,10 +19,30 @@ public struct Staging: Hashable, Sendable {
     public var moves: [Move]
     /// What the director tells each part before the first take: a want, and something in the way of it.
     public var wants: [String: String]
+    /// What the bodies do in the film while a line or a silence is played, by the number of the beat.
+    public var acts: [Int: Act] = [:]
+    /// Parts who begin as their mark looks, even when that is a wall. Everybody else looks at their partner.
+    public var averted: Set<String> = []
+    /// How somebody sits or stands at a mark for as long as they stay there: both arms on the table.
+    public var rests: [String: Act] = [:]
+    public var extras: [Extra] = []
+
+    /// Somebody who is in the room, has work of their own and never says a word.
+    public struct Extra: Hashable, Sendable {
+        public var id: String
+        public var cast: String
+        public var mark: String
+        /// Who that is, for the lists and for whoever asks.
+        public var role: String
+        /// What they do, from the beat on with which it begins.
+        public var acts: [Int: Act]
+
+        init(_ id: String, _ role: String, played cast: String, at mark: String, _ acts: [Int: Act]) { (self.id, self.role, self.cast, self.mark, self.acts) = (ActorState.extra + id, role, cast, mark, acts) }
+    }
 
     public func move(of part: String, after beat: Int) -> Move? { moves.first { $0.part == part && $0.after == beat } }
 
-    public static func of(_ scene: String) -> Staging { all[scene] ?? Staging(moves: [], wants: [:]) }
+    public static func of(_ scene: String) -> Staging { all[scene] ?? films[scene] ?? Staging(moves: [], wants: [:]) }
 
     static let all: [String: Staging] = [
         "reel1": Staging(moves: [
@@ -36,7 +56,7 @@ public struct Staging: Hashable, Sendable {
             "b": "You are Vera. He is afraid. You want him to stay until it is over.",
         ]),
         "inventory1": Staging(moves: [
-            Move(after: 0, "a", "table"), Move(after: 2, "b", "window"), Move(after: 4, "a", "sofa", sits: "sofa"), Move(after: 6, "b", "centre"),
+            Move(after: 0, "a", "table"), Move(after: 2, "b", "window"), Move(after: 4, "a", "sofa", sits: "sofa.left"), Move(after: 6, "b", "centre"),
         ], wants: [
             "a": "You are Nell. You want to be through with the list before you start to cry.",
             "b": "You are Danny. There is one thing you want, and it is not on the list.",

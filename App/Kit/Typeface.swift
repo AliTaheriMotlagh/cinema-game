@@ -20,6 +20,12 @@ nonisolated enum Typeface {
         CTFontManagerRegisterFontURLs(files as CFArray, .process, true, nil)
     }
 
+    /// What the cards of a silent film are set in: Persian as somebody wrote it by hand on glass, Latin in letters of the twenties.
+    static func card(_ language: Language, _ size: CGFloat) -> CTFont {
+        let face = language == .persian ? pick("NotoNastaliqUrdu", "Lalezar-Regular") : pick("Futura-Medium", "HelveticaNeue-Medium")
+        return CTFontCreateWithName((face ?? "Helvetica-Bold") as CFString, size, nil)
+    }
+
     /// The name of the face, or nil where a platform does not ship one.
     var name: String? {
         if Wording.language == .persian {

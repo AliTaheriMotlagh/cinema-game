@@ -145,7 +145,7 @@ public struct CallGame: FloorGame {
         "office": [("reel", "the film reel"), ("phone", "the telephone")], "alley": [("umbrella", "the umbrella"), ("torch", "the torch")], "living": [("book", "the book"), ("vase", "the vase")],
         "desert": [("canteen", "the canteen"), ("hat", "the hat")], "stage": [("candle", "the candle"), ("letter", "the letter")],
         "cafe": [("news", "the newspaper"), ("tray", "the tray")], "interview": [("phone", "the telephone"), ("photo", "the photograph")], "ward": [("hat", "the hat"), ("news", "the newspaper")],
-        "yard": [("book", "the book"), ("candle", "the candle")], "school": [("letter", "the letter"), ("book", "the book")], "roof": [("torch", "the torch"), ("hat", "the hat")],
+        "yard": [("book", "the book"), ("candle", "the candle")], "school": [("letter", "the letter"), ("book", "the book")], "roof": [("torch", "the torch"), ("hat", "the hat")], "bureau": [("letter", "the letter"), ("reel", "the film reel")],
     ]
 
     /// On the floor of the scene, or on the cloth that lies there.
@@ -196,21 +196,25 @@ public struct CallGame: FloorGame {
             let middle: SIMD2<Float> = Self.middle(marks.map(\.place))
             world.floor.command(fault.person, [.go(place, pace: 0.9), .face(Walker.angle(from: place, to: middle))])
         case .mark:
-            guard let mark = marks.shuffled(using: &world.dice).first else { return nil }
+            // Whoever has no mark stands somewhere, and not in the light. Behind a table there may be only one way to the mark, and
+            // nobody may stand in that.
+            let copy = world
+            func stray(_ mark: TapeMark) -> SIMD2<Float>? {
+                let others: [SIMD2<Float>] = marks.filter { $0.id != mark.id }.map(\.place), still = others.map { Walker.Obstacle(at: $0, radius: 0.24) } + Self.cameras(copy.frames(isWholeShot: true))
+                return (0 ..< 12).lazy.map { step -> SIMD2<Float> in
+                    let angle = Float(step) / 12 * 2 * .pi
+                    return mark.place + SIMD2<Float>(sin(angle), cos(angle)) * 0.95
+                }
+                .first { place in
+                    copy.isClear(place) && !others.contains { simd_distance($0, place) < 0.8 } && copy.reaches(mark.place, others: still + [Walker.Obstacle(at: place, radius: 0.24)])
+                }
+            }
+            guard let (mark, place) = marks.shuffled(using: &world.dice).lazy.compactMap({ mark in stray(mark).map { (mark, $0) } }).first else { return nil }
             let part = String(mark.id.dropFirst(5))
             fault.person = run.parts[part] ?? ""
             fault.at = world.over(mark.place)
             world.tape.removeAll { $0.id == mark.id }
-            // Whoever has no mark stands somewhere, and not in the light.
-            let others: [SIMD2<Float>] = marks.filter { $0.id != mark.id }.map(\.place)
-            for step in 0 ..< 12 {
-                let angle = Float(step) / 12 * 2 * .pi
-                let way = SIMD2<Float>(sin(angle), cos(angle))
-                let place: SIMD2<Float> = mark.place + way * 0.95
-                guard world.isClear(place), !others.contains(where: { simd_distance($0, place) < 0.8 }) else { continue }
-                world.floor.tell(fault.person, [.go(place, pace: 0.75)])
-                break
-            }
+            world.floor.tell(fault.person, [.go(place, pace: 0.75)])
         case .box:
             // The tape of an actor who has lost it is gone already, so every mark that is left may be the one with a box on its way.
             guard let mark = marks.first, let place = spot(&world, isSeen: nil, near: mark.place) else { return nil }

@@ -314,7 +314,7 @@ public struct LampGame: FloorGame {
                     guard cost < best?.cost ?? .infinity else { continue }
                     // Nobody puts a stand down to the centimetre, and right at the edge of the picture that would be needed.
                     if isAtTheEdge(place, height: height, world) { cost += 1.2 }
-                    guard cost < best?.cost ?? .infinity, objection(place, post: post, height: height, world) == nil, world.isOpen(post), isRoomy(post, world), !isShaded(place, by: eyes, world), world.reaches(post) else { continue }
+                    guard cost < best?.cost ?? .infinity, objection(place, post: post, height: height, world) == nil, world.isOpen(post), isRoomy(post, world), !isShaded(place, by: eyes, world), Self.isInRoom(place, eyes, world), world.reaches(post) else { continue }
                     best = (place, height, post, cost)
                 }
             }
@@ -342,6 +342,9 @@ public struct LampGame: FloorGame {
             return simd_distance(gap, way * share) < 0.34
         }
     }
+
+    /// A lamp behind a wall of the set lights the wall.
+    private static func isInRoom(_ place: SIMD2<Float>, _ eyes: SIMD2<Float>, _ world: FloorWorld) -> Bool { world.floor.ground.sight(from: eyes, to: place, margin: 0) > 0.98 }
 
     static func highest(_ world: FloorWorld) -> Float { world.manifest.hall.map { $0.roomHigh.y - 0.28 } ?? 3.2 }
 

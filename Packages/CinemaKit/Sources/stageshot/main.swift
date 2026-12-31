@@ -135,7 +135,14 @@ if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "film" {
                 let shot = scene.shot(cut.shot)!
                 print(String(format: "  %5.1f %@ face %.1f ratio %.1f", cut.time, shot.name, shot.faceStops ?? .nan, shot.contrast ?? .nan))
                 let time = film.start(ofScene: i) + cut.time - scene.range.lowerBound + 0.9
-                if let image = try bench.frame(film, at: time, width: Int(option("width") ?? "") ?? 720) { try write(image, to: "\(folder)/film_\(scene.scene)_\(String(format: "%02d", k)).png") }
+                if option("every") == nil, let image = try bench.frame(film, at: time, width: Int(option("width") ?? "") ?? 720) { try write(image, to: "\(folder)/film_\(scene.scene)_\(String(format: "%02d", k)).png") }
+            }
+        }
+        // --every 1.5: a picture every so many seconds, named by the time on the stage.
+        if let every = option("every").flatMap(Double.init) {
+            for t in stride(from: 0.5, to: film.picturesLength, by: every) {
+                guard case let .scene(index, stage, _, _) = film.moment(at: FilmProject.titleLength + t), film.card(at: FilmProject.titleLength + t) == nil, let image = try bench.frame(film, at: FilmProject.titleLength + t, width: Int(option("width") ?? "") ?? 480) else { continue }
+                try write(image, to: "\(folder)/\(film.scenes[index].scene)_\(String(format: "%05.1f", stage)).jpg")
             }
         }
         let report = try bench.judge(film)

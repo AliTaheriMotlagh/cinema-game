@@ -89,6 +89,7 @@ public final class SoundKit: @unchecked Sendable {
         case "cafe": "office-\(isNight ? "night" : "day")"
         case "school": "living-\(isNight ? "night" : "day")"
         case "yard": "desert-day"
+        case "bureau": "living-\(isNight ? "night" : "day")"
         case "roof": "alley"
         default: "stage"
         }
