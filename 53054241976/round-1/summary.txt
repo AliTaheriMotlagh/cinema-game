@@ -1,0 +1,3 @@
+e6c482f A walk through one thing on a television and on a Vision Pro [skip ci]
+PASS tv (470 s)
+Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:48:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
