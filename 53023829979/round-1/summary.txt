@@ -1,3 +1,5 @@
 ae3051a Merge the last repairs of 2.1 into 2.2 [skip ci]
 swiftlint: 1 warnings, 0 errors. swiftformat would change 1 files.
 FAIL lint (16 s)
+PASS mac (447 s)
+Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:48:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
