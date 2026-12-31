@@ -427,3 +427,124 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testFamousFilms]' started.
     t =   218.01s         Find the Target Application 'com.rollcredits.game'
     t =   218.06s         Find the Target Application 'com.rollcredits.game'
     t =   218.12s         Find the Target Application 'com.rollcredits.game'
+    t =   219.28s     Wait for com.rollcredits.game to idle
+    t =   220.86s Checking existence of `"classic.cherry" Any`
+    t =   221.77s Press Target Application 'com.rollcredits.game'[0.50, 0.75] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.50, 0.25] with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   221.77s     Wait for com.rollcredits.game to idle
+    t =   221.78s     Find the Target Application 'com.rollcredits.game'
+    t =   221.95s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   222.09s     Synthesize event
+    t =   222.11s         Find the Target Application 'com.rollcredits.game'
+    t =   222.19s         Find the Target Application 'com.rollcredits.game'
+    t =   222.25s         Find the Target Application 'com.rollcredits.game'
+    t =   222.33s         Find the Target Application 'com.rollcredits.game'
+    t =   222.45s         Find the Target Application 'com.rollcredits.game'
+    t =   223.56s     Wait for com.rollcredits.game to idle
+    t =   225.15s Checking existence of `"classic.cherry" Any`
+    t =   225.69s Find the "classic.cherry" Any
+    t =   225.89s Press Target Application 'com.rollcredits.game'[0.21, 0.75] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.21, 0.25] with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   225.89s     Wait for com.rollcredits.game to idle
+    t =   225.90s     Find the Target Application 'com.rollcredits.game'
+    t =   226.04s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   226.16s     Synthesize event
+    t =   226.17s         Find the Target Application 'com.rollcredits.game'
+    t =   226.31s         Find the Target Application 'com.rollcredits.game'
+    t =   226.44s         Find the Target Application 'com.rollcredits.game'
+    t =   226.57s         Find the Target Application 'com.rollcredits.game'
+    t =   226.67s         Find the Target Application 'com.rollcredits.game'
+    t =   227.87s     Wait for com.rollcredits.game to idle
+    t =   229.41s Checking existence of `"classic.cherry" Button`
+    t =   229.70s Find the "classic.cherry" Button
+    t =   229.83s Press Target Application 'com.rollcredits.game'[0.21, 0.73] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.21, 0.27] with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   229.83s     Wait for com.rollcredits.game to idle
+    t =   229.84s     Find the Target Application 'com.rollcredits.game'
+    t =   229.92s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   230.02s     Synthesize event
+    t =   230.03s         Find the Target Application 'com.rollcredits.game'
+    t =   230.09s         Find the Target Application 'com.rollcredits.game'
+    t =   230.17s         Find the Target Application 'com.rollcredits.game'
+    t =   230.23s         Find the Target Application 'com.rollcredits.game'
+    t =   230.42s         Find the Target Application 'com.rollcredits.game'
+    t =   231.58s     Wait for com.rollcredits.game to idle
+    t =   233.21s Checking existence of `"classic.cherry" Button`
+    t =   233.89s Find the "classic.cherry" Button
+    t =   234.05s Press Target Application 'com.rollcredits.game'[0.21, 0.36] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.21, 0.64] with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   234.06s     Wait for com.rollcredits.game to idle
+    t =   234.06s     Find the Target Application 'com.rollcredits.game'
+    t =   234.42s     Check for interrupting elements affecting "Roll Credits" Application
+    t =   234.55s     Synthesize event
+    t =   234.55s         Find the Target Application 'com.rollcredits.game'
+    t =   234.65s         Find the Target Application 'com.rollcredits.game'
+    t =   234.75s         Find the Target Application 'com.rollcredits.game'
+    t =   234.87s         Find the Target Application 'com.rollcredits.game'
+    t =   235.00s         Find the Target Application 'com.rollcredits.game'
+    t =   235.96s     Wait for com.rollcredits.game to idle
+    t =   237.64s Checking existence of `"classic.cherry" Button`
+    t =   237.93s Find the "classic.cherry" Button
+    t =   238.08s Find the "classic.cherry" Button
+    t =   238.26s Waiting 20.0s for "classic.cherry" Button to exist
+    t =   239.30s     Checking `Expect predicate `existsNoRetry == 1` for object "classic.cherry" Button`
+    t =   239.30s         Checking existence of `"classic.cherry" Button`
+    t =   239.70s Find the "classic.cherry" Button
+    t =   240.23s Find the "classic.cherry" Button
+    t =   240.78s Find the "classic.cherry" Button
+    t =   241.03s Tap "classic.cherry" Any
+    t =   241.03s     Wait for com.rollcredits.game to idle
+    t =   241.04s     Find the "classic.cherry" Any
+    t =   241.33s     Check for interrupting elements affecting "classic.cherry" Button
+    t =   241.50s     Synthesize event
+    t =   241.85s     Wait for com.rollcredits.game to idle
+    t =   241.87s Find the Target Application 'com.rollcredits.game'
+    t =   241.98s Checking existence of `"go.film.salt" Any`
+    t =   242.19s Find the "go.film.salt" Any
+    t =   242.45s Find the "go.film.salt" Button
+    t =   242.67s Waiting 20.0s for "go.film.salt" Button to exist
+    t =   243.70s     Checking `Expect predicate `existsNoRetry == 1` for object "go.film.salt" Button`
+    t =   243.70s         Checking existence of `"go.film.salt" Button`
+    t =   243.86s Find the "go.film.salt" Button
+    t =   244.34s Find the "go.film.salt" Button
+    t =   244.62s Find the "go.film.salt" Button
+    t =   244.88s Tap "go.film.salt" Any
+    t =   244.88s     Wait for com.rollcredits.game to idle
+    t =   244.89s     Find the "go.film.salt" Any
+    t =   245.04s     Check for interrupting elements affecting "go.film.salt" Button
+    t =   245.15s     Synthesize event
+    t =   245.46s     Wait for com.rollcredits.game to idle
+    t =   245.66s Waiting 30.0s for "teacher" Any to exist
+    t =   246.70s     Checking `Expect predicate `existsNoRetry == 1` for object "teacher" Any`
+    t =   246.70s         Checking existence of `"teacher" Any`
+    t =   248.15s Find the Target Application 'com.rollcredits.game'
+    t =   248.38s Checking existence of `"theirWay" Any`
+    t =   248.46s Find the "theirWay" Any
+    t =   248.52s Find the "theirWay" Switch
+    t =   248.62s Waiting 20.0s for "theirWay" Switch to exist
+    t =   249.65s     Checking `Expect predicate `existsNoRetry == 1` for object "theirWay" Switch`
+    t =   249.65s         Checking existence of `"theirWay" Switch`
+    t =   249.72s Find the "theirWay" Switch
+    t =   250.04s Find the "theirWay" Switch
+    t =   250.09s Find the "theirWay" Switch
+    t =   250.17s Tap "theirWay" Any
+    t =   250.17s     Wait for com.rollcredits.game to idle
+    t =   250.18s     Find the "theirWay" Any
+    t =   250.28s     Check for interrupting elements affecting "theirWay" Switch
+    t =   250.41s     Synthesize event
+    t =   250.72s     Wait for com.rollcredits.game to idle
+    t =   250.98s Added attachment named 'Shot their way'
+    t =   251.01s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFamousFilms]' passed (252.360 seconds).
+Test Suite 'RollCreditsUITests' passed at 2026-12-31 22:39:53.669.
+	 Executed 1 test, with 0 failures (0 unexpected) in 252.360 (252.364) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-31 22:39:53.669.
+	 Executed 1 test, with 0 failures (0 unexpected) in 252.360 (252.364) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 22:39:53.670.
+	 Executed 1 test, with 0 failures (0 unexpected) in 252.360 (252.366) seconds
+2026-12-31 22:39:55.915 xcodebuild[68089:178721] [MT] IDETestOperationsObserverDebug: 297.742 elapsed -- Testing started completed.
+2026-12-31 22:39:55.915 xcodebuild[68089:178721] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 22:39:55.915 xcodebuild[68089:178721] [MT] IDETestOperationsObserverDebug: 297.742 sec, +297.742 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-testFamousFilms.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
