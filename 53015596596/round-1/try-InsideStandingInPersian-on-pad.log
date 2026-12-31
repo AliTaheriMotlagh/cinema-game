@@ -786,3 +786,36 @@ standing fa, 07 what Frank says: station.print (157.5, 1093.0, 125.0, 77.0) lies
 standing fa, 07 what Frank says: station.cuts (26.0, 1093.0, 125.5, 77.0) lies on scissors (74.5, 1108.0, 29.0, 21.5)
     t =   240.16s     Tear Down
     t =   240.17s         Tear Down
+Test Case '-[RollCreditsUITests.InsideUITests testInsideStandingInPersian]' exceeded execution time allowance of 15 minutes. The test may have hung; check Xcode's test report for additional diagnostics. If the test requires additional time, use -[XCTestCase executionTimeAllowance] or one of xcodebuild's command-line overrides.
+
+
+*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/work/cinema-game/cinema-game/out/1-try-InsideStandingInPersian-on-pad.xcresult
+
+2026-12-31 18:56:43.048389+0000 RollCreditsUITests-Runner[48433:141831] [Default] Running tests...
+2026-12-31 18:56:43.164665+0000 RollCreditsUITests-Runner[48433:141831] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+2026-12-31 18:56:43.170328+0000 RollCreditsUITests-Runner[48433:141982] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+2026-12-31 18:56:45.208730+0000 RollCreditsUITests-Runner[48433:141979] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2026-12-31 18:56:45.298.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-31 18:56:45.299.
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-31 18:56:45.299.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 18:56:45.299.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+2026-12-31 18:56:45.759 xcodebuild[31735:91573] [MT] IDETestOperationsObserverDebug: 1002.150 elapsed -- Testing started completed.
+2026-12-31 18:56:45.759 xcodebuild[31735:91573] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 18:56:45.759 xcodebuild[31735:91573] [MT] IDETestOperationsObserverDebug: 1002.150 sec, +1002.150 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-InsideStandingInPersian-on-pad.xcresult
+
+Failing tests:
+	InsideUITests.testInsideStandingInPersian()
+	InsideUITests.testInsideStandingInPersian()
+
+** TEST FAILED **
+
+Testing started
