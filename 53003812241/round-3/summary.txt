@@ -1,0 +1,13 @@
+1fbb385 An upright phone desk can be looked at: a phone may stand for the runs that ask for it [skip ci]
+built for macOS (223 s)
+tour-quiet-en-lying-on-mac on mac
+3 pictures
+heard back on the first screen: -120 dB, and it should be quiet
+heard behind the list of the films: -120 dB, and it should be quiet
+heard the first screen: -20 dB, and it should be heard
+heard with the music on again: -38 dB, and it should be heard
+problem: with the music off: -39 dB, and it should be quiet
+frames: 27 a second on average, 7 at worst
+graphics memory: 212 MB at most
+Tools/tour.sh: line 99: 79019 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
+FAIL tour-quiet-en-lying-on-mac (270 s)
