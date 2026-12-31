@@ -1,0 +1,14 @@
+15402 779376 100.0   00:37 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
+  815   6272   0.3   10:12 /usr/libexec/sysmond
+ 1008  40864   0.2   10:01 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd1530281851
+   93  21264   0.2   11:03 /usr/sbin/systemstats
+  420  40016   0.1   10:52 /System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod
+  164  20032   0.1   11:02 /usr/libexec/trustd
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    91065.
+Pages active:                                 112732.
+Pages inactive:                               107249.
+Pages speculative:                              9568.
+Pages throttled:                                   0.
+Pages wired down:                              86908.
+Pages purgeable:                                 139.
