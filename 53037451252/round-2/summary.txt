@@ -11,3 +11,5 @@ PASS tour-focus-fa-lying-on-mac (135 s)
 FAIL tour-focus-fa-lying-on-small (0 s)
 FAIL tour-focus-en-lying-on-pro (0 s)
 PASS mac (7 s)
+PASS ios (356 s)
+Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:48:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
