@@ -25,3 +25,9 @@ Tools/tour.sh: line 103: 28409 Terminated: 15          "$app/Contents/MacOS/Roll
 PASS tour-looks-fa-lying-on-mac (63 s)
 PASS ios (409 s)
 Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:48:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+tour-match-fa-lying-on-small on iPhone 17e, iOS-26-5
+8 pictures
+voices reel1: 6 lines, 4.8 1.9 3.2 1.7 2.6 1.8 seconds, 6 with lips
+frames: 20 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-match-fa-lying-on-small (494 s)
