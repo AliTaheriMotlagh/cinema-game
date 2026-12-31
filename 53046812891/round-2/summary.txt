@@ -16,3 +16,4 @@ frames: 31 a second on average, 1 at worst
 graphics memory: 278 MB at most
 Tools/tour.sh: line 103: 72268 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
 PASS tour-decisions-fa-lying-on-mac (94 s)
+PASS ios (161 s)
