@@ -113,10 +113,13 @@ Six more places were designed before the new rule, and their models and surfaces
 The invented films are gone since 2.3 (`Story.retired`). What is left of them is a place: the picture behind the title, the camera test and the face in the dubbing room
 use the office and the alley of an old script, without a word of it.
 
-- **Decisions that change the film.** The wish: decisions on the set change the people, the film and its end, as in the great interactive dramas. The
-  stories for it are written already, by life: the bridge of *The General* could fall only once; the cloak of the Phantom was
-  painted red by hand; nobody put a copyright notice on *Night of the Living Dead*, and everybody could show it without paying. The player stands in the place of the ones who decided:
-  a clock of 8 to 12 seconds, two or three answers, what happened then, and what would have happened. Every fact with a source, and every "what if" named as one.
+**What is there since 2.6:** eighteen decisions behind the eight films (`StudioCore/Crossroads.swift`, `CrossroadScreen`), each with three ways, what they did, what came
+of it, a lesson and a source. What nobody did is called a guess. There is no clock on them: whoever has to read first cannot be hurried.
+
+- **More of them.** Every new film brings its own. Facts that were read and not used yet: the cloak of the Phantom that was coloured by hand; the balcony of *The Phantom* that still stood in
+  1965; the Oregon forest that caught fire while *The General* was shot, and the soldiers who put it out with their coats.
+- **Decisions that change the film.** The wish: decisions on the set change the people, the film and its end, as in the great interactive dramas. So the next step is to
+  *play* the other way: the end of a scene in two versions, both made of the words that the film has, and the audience of the premiere answers to it.
 - **How to build it.** Data and pure functions in `StudioCore`: a node has a set, people, a job or none, and choices with their effects; a state
   holds trust, money, days, the film and what was said. The tests walk through all of it: every node can be reached, every ending too, no
   way ends nowhere, and every decision comes back later. `SetDay` can play a node as it is.

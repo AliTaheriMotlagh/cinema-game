@@ -30,6 +30,13 @@ Their words, pictures and cuts are those of the film, and why nobody has to be a
 | D.O.A. (مرده هنگام ورود) | 1950 | Rudolph Maté | “D.O.A.: I Want to Report a Murder” | An American film of 1950. Its copyright was not renewed in time, and so it ended after twenty-eight years. |
 | Night of the Living Dead (شب مردگان زنده) | 1968 | George A. Romero | “Night of the Living Dead: The Cemetery” | An American film of 1968. The cinemas got it without a copyright notice, and by the law of that time it was free from the first evening. |
 
+## What was decided while they were made
+
+Eighteen decisions behind these eight films can be made in the game (`Crossroads.swift`). They were read on 31 December 2026 and 1 January 2027 at these places, and each decision names its own:
+silentfilm.org and the catalog of the American Film Institute (*Safety Last!*), the American Society of Cinematographers (*The Phantom*), the Oregon Encyclopedia and Turner Classic Movies
+(*The General*, *His Girl Friday*), Mental Floss (*Night of the Living Dead*) and the pages of the films in the English Wikipedia. Where the sources do not agree, the game says "it is said"
+or leaves it out. What would have come of the other ways nobody knows, and the game calls it a guess.
+
 ## Iranian films
 
 | Film | Year | Director | In the game |

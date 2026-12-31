@@ -48,6 +48,12 @@ A small glass, and an iPad that stands, have a desk of their own (`App/Floor/Ins
 do next along the lower edge, and the key to begin with glows. The key that glows leads on until the wish is met, also after somebody has changed everything
 (`InsideGame.help`). A phone keeps the game on its side, so the upright form of this desk is for an iPad and its narrow windows.
 
+**What would you have done?** (`Crossroads.swift`, `CrossroadScreen.swift`, new in 2.6). Eighteen things that really had to be decided while the eight films were made. The player stands in the
+place of Keaton or Ohanian, takes one of three ways, and then reads what they did, what came of it, what can be learnt from it and where it was read. `Way.Kind` keeps apart what they
+did, what they tried first, and what is only a guess; the screen says which is which. There are no points, only how often somebody went the same way. The doors are on the shelf, on the card of a film
+and on the board of a film that is being made. `-openCrossroads general` opens one, and `tour-decisions-fa-standing-on-pro` photographs all of them. Whoever adds one reads the facts at a source first
+and names it.
+
 **The famous films** (`Classics.swift`, `ClassicFilms.swift`, `ClassicLessons.swift`, `ClassicScenes.swift`, `App/Screens/ClassicsScreen.swift`) are
 new in 2.0. A `Classic` is a film with its title, year, director and a sentence on why people still talk about it. A `Homage` ties one
 place in the game to one film: what the film does there, and what to look out for. Every scene, lesson, working day, decision,
@@ -161,7 +167,7 @@ The road map has the details and a design for each of these. In short:
 1. **On the real phone:** the screens beside the walkable set, microphone, haptics, half an hour without a cable.
 2. **More jobs on the walkable set:** sound mixer, wardrobe. Thirteen are there.
 3. **More real films, and the places they need:** more of the eight, one that was made in colour, famous silent ones, and a street that joins all sets.
-4. **Decisions change real films:** the bridge that can fall only once, the cloak that somebody paints red by hand, the notice that nobody put on the film.
+4. **Decisions change real films:** eighteen real ones can be made since 2.6. Next: playing the way that nobody took.
 5. **Walk into the scene, what comes next:** carrying a lamp by hand, another way to play it, two takes side by side, match the shot.
 6. **More for a film of one's own:** more than two people in a scene, several ideas for one scene, genres.
 7. **Voices:** the voices of the films themselves, a better Persian accent, real male voices, and more to do with the player's own voice.
@@ -224,7 +230,7 @@ On GitHub, the `Workshop` workflow runs any list of these phases on one Mac and 
 `workshop-results`, which it makes when it is not there: `ios mac tv vision devices archive package lint shots stills pictures play-small play-pad play-mac play-tv
 play-vision tour-small tour-pro tour-large tour-pad tour-mac tour-tv tour-vision tour-days tour-fa tour-fa-small tour-fa-pad
 tour-fa-mac tour-fa-days tour-fa-tv tour-fa-vision tour-own tour-fa-own tour-fa-own-pad tour-own-mac tour-own-tv tour-own-vision voices install pack`. It works on the branch it was started on.
-One long walk has a name that says it all: `tour-inside-fa-lying-on-small` is what to walk through (`inside`, `films`, `quiet`), the language, `lying` or `standing`, and
+One long walk has a name that says it all: `tour-inside-fa-lying-on-small` is what to walk through (`inside`, `films`, `quiet`, `decisions`), the language, `lying` or `standing`, and
 `small`, `pro`, `pad` or `mac`. One run by touch alone is `try-` and its name: `try-testBothLanguages`, `try-InsideLyingInPersian`. `-on-pad` behind it tries it on an iPad. A
 `standing` phone is a copy that may stand, for the upright desk on the narrowest glass. Say `image: macos-26` when a Mac with the newest Xcode does not come: that one starts at once, and has the same compiler as `Check`.
 In a commit message `[again lint]` asks

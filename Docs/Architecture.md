@@ -69,6 +69,9 @@ the film cuts there. The crew shoots a scene in this way when nobody else does. 
 test, so nobody can put a better sentence into the mouth of a film. In a silent film nobody is heard: the words stand on cards
 (`TitleCard`), in the language of the film, until the player asks for voices. `CutGame` stops the film at its cuts and asks for the next picture.
 
+**A real decision is a fact with a source.** A `Crossroad` belongs to a `Classic` and holds who had to decide, the question, three ways and a lesson. The first way is the one they
+took, `order` mixes them for the screen, and `Way.Kind` says whether something was done, tried or never tried. Only the last kind may guess.
+
 **One film, several prints.** A `FilmPrint` is a look and the reason for it: black and white, the yellow and blue baths of the twenties, two
 strips, three strips, and the colours of our set. Only the first of them is the film (`isOriginal`), and beside every other one the
 screen says that the colours are ours. A print changes what hangs on the projector (`FilmProject.shown`). It does not change the film,

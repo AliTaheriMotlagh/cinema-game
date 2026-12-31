@@ -54,6 +54,7 @@ struct RootView: View {
         case let .call(id, job): if game.film(id) != nil { CallScreen(film: id, job: job) }
         case let .premiere(id): if let film = game.film(id) { PremiereScreen(film: film) }
         case let .cuts(id): CutGameScreen(story: .named(id))
+        case let .crossroads(id): if let film = Classic.named(id) { CrossroadScreen(film: film).id(id) }
         case let .script(id): if let film = game.film(id), film.isOwn { ScriptScreen(film: film) }
         case let .page(id, scene): if let film = game.film(id), film.isOwn { PageScreen(film: film, scene: scene) }
         case let .location(id, key): if let film = game.film(id), let place = film.own?.locations?.first(where: { $0.key == key }) { LocationScreen(film: id, place: place) }
@@ -120,6 +121,8 @@ struct RootView: View {
             game.path = [.voices]
         } else if plan.opensHouse {
             game.path = [.house]
+        } else if let film = plan.crossroads {
+            game.path = [.classics, .crossroads(film)]
         } else if plan.opensClassics {
             game.path = [.classics]
         } else if plan.opensCareer {

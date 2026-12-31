@@ -47,6 +47,7 @@ struct ClassicsScreen: View {
                     let films = found
                     if game.look == ClassicsLook() {
                         Button { open(.ofTheDay()) } label: { Tonight(film: .ofTheDay()) }.buttonStyle(Press()).accessibilityIdentifier("tonight").comesFirst(game.marks[game.path] == nil)
+                        CrossroadCard(film: game.progress.nextCrossroads, isForAll: true)
                         row("Iranian films", Classic.iranian)
                         row("Films of the world", Classic.world)
                     } else if films.isEmpty {
@@ -204,6 +205,7 @@ struct ClassicScreen: View {
                 layout {
                     front.frame(maxWidth: isBeside ? px(room.isShallow ? 230 : 330) : .infinity, alignment: .leading)
                     VStack(alignment: .leading, spacing: px(12)) {
+                        if !Crossroad.of(film.id).isEmpty { CrossroadCard(film: film).padding(.bottom, px(4)) }
                         Text(say("What to learn from it")).font(.label(16)).foregroundStyle(Theme.dim).accessibilityAddTraits(.isHeader)
                         ForEach(film.places, id: \.self) { place in if let homage = Homage.of(place) { PlaceCard(place: place, homage: homage) } }
                     }

@@ -10,7 +10,7 @@ enum Tour {
     private static let samples = ["op.closeup", "dp.nd", "gf.three", "pd.palette", "vx.key", "cl.balance", "di.block", "op.pan", "fp.rack", "so.boom", "op.zolly", "gr.dolly", "ac.clap", "fo.steps", "ad.day", "pr.budget", "sd.mix", "cm.score", "st.fall", "wr.subtext", "sc.continuity", "ca.read", "di.eyes", "di.rhyme", "ed.join", "ar.caption", "wr.secret", "ac.small", "id.pitch", "op.moment", "ed.hold"]
 
     /// Named like the switch on the command line that asks for it.
-    enum Kind: String, CaseIterable { case short = "tour", cutting = "cuttingTour", full = "fullTour", days = "dayTour", own = "ownTour", house = "houseTour", voices = "voiceTour", menus = "menuTour", floor = "floorTour", films = "filmTour", inside = "insideTour", quiet = "quietTour" }
+    enum Kind: String, CaseIterable { case short = "tour", cutting = "cuttingTour", full = "fullTour", days = "dayTour", own = "ownTour", house = "houseTour", voices = "voiceTour", menus = "menuTour", floor = "floorTour", films = "filmTour", inside = "insideTour", quiet = "quietTour", decisions = "decisionTour" }
 
     static func run(_ game: Game, _ kind: Kind) async {
         if let lies = LaunchPlan.current.lies { Device.turn(lies: lies) }
@@ -39,6 +39,7 @@ enum Tour {
         case .films: await films(game)
         case .inside: await inside(game)
         case .quiet: await quiet(game)
+        case .decisions: await decisions(game)
         }
         LaunchPlan.log("tour over")
     }
@@ -119,6 +120,24 @@ enum Tour {
             await stop("63-\(story)-early", seconds: story == "subject" ? 2 : 4)
             await stop("63-\(story)-late", seconds: story == "subject" ? 5 : 9)
         }
+        game.path = []
+        try? await Task.sleep(for: .seconds(1))
+    }
+
+    /// The doors to the decisions behind the films, and every one of them: question, what they did, and the page at the end.
+    private static func decisions(_ game: Game) async {
+        await visit(game, "70-shelf", [.classics], seconds: 2)
+        await visit(game, "70-card", [.classics, .classic("general")], seconds: 2)
+        await visit(game, "70-board", [.films, .film(game.begin(.named("ring")).id)], seconds: 2)
+        for film in Crossroad.films {
+            var isOver = false
+            game.guide = { await stop("71-\(film.id)-\($0)", seconds: 0.5); isOver = $0 == "over" }
+            game.path = [.classics, .crossroads(film.id)]
+            await until(200) { isOver }
+            if !isOver { LaunchPlan.log("problem: the decisions of \(film.id) never came to their end") }
+            game.guide = nil
+        }
+        await visit(game, "72-shelf", [.classics], seconds: 2)
         game.path = []
         try? await Task.sleep(for: .seconds(1))
     }

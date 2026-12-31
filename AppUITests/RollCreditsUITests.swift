@@ -264,6 +264,29 @@ final class RollCreditsUITests: XCTestCase {
     }
 
     /// From the title to the shelf of famous films, to one of them, and from there into the lesson that it teaches.
+    /// Somebody stands in the place of those who made a film, decides, and reads what they did. Then the next film waits.
+    func testDecisions() {
+        launch("-openClassics")
+        reach("crossroads")
+        let films = Crossroad.films
+        for (i, one) in Crossroad.of(films[0].id).enumerated() {
+            XCTAssertTrue(element("crossroad").waitForExistence(timeout: 20), "Nobody asks anything")
+            for way in one.ways.indices { XCTAssertTrue(element("way.\(way)").exists, "Way \(way) is missing") }
+            keep("Decision \(i + 1)")
+            reach("way.\(i == 0 ? 0 : 1)")
+            XCTAssertTrue(element("whatTheyDid").waitForExistence(timeout: 20), "Nobody says what they did")
+            keep("What they did \(i + 1)")
+            reach("goOn")
+        }
+        XCTAssertTrue(element("crossroadsOver").waitForExistence(timeout: 20), "It has no end")
+        keep("All decided")
+        reach("nextCrossroads")
+        XCTAssertTrue(element("crossroad").waitForExistence(timeout: 20), "The next film does not come")
+        // The way back is as long as it was: one step, to the shelf.
+        wayOut().tap()
+        XCTAssertTrue(element("tonight").waitForExistence(timeout: 20), "The way back does not lead to the shelf")
+    }
+
     func testFamousFilms() throws {
         launch()
         let name = element("name")

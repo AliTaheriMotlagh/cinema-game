@@ -21,6 +21,8 @@ it on a live set, then make a whole film with every job at once.
   The General to Night of the Living Dead. Every word is the word of the film, a silent film has its cards, and the company shoots
   and cuts each scene the way the film did, until you do it in your own way. Watch them as they were, or in colour, and read why they looked as
   they did. A game stops the film at its cuts and asks what comes next.
+- **What would you have done?** Eighteen things that really had to be decided while these films were made: drop a real train into the river, once, or film a small one?
+  Decide, and read what they did, what came of it and where it was read.
 - **Walk into a scene:** the actors play it round you, as often as you like. Move the light under a face, look up at somebody, let the rain
   come, take the colour away, cut on the one who listens. Four needles show what it does to whoever watches, every choice says why, and
   a director asks you for a feeling and never for a button. On the floor lie crosses where the camera of the film stood.

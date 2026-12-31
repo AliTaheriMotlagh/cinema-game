@@ -22,6 +22,8 @@ nonisolated enum Route: Hashable, Codable {
     case premiere(UUID)
     /// A scene of a real film, to be watched with an editor's eyes. By its story.
     case cuts(String)
+    /// What had to be decided while a famous film was made. By the film.
+    case crossroads(String)
     /// The script of a player's own film, one page of it, and the plan for shooting it.
     case script(UUID)
     case page(UUID, String)

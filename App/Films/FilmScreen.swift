@@ -150,6 +150,7 @@ private struct Teacher: View {
                 Flow(spacing: px(8)) {
                     if CallSheet.hasBothHands, let scene = film.script.scenes.first { QuietButton(title: FloorTask.inside.title, symbol: FloorTask.inside.symbol) { game.path.append(.inside(scene.id)) }.accessibilityIdentifier("inside") }
                     QuietButton(title: "Where does the film cut?", symbol: "scissors") { game.path.append(.cuts(film.story)) }.accessibilityIdentifier("cuts")
+                    if !Crossroad.of(homage.film.id).isEmpty { QuietButton(title: "What would you have done?", symbol: "arrow.triangle.branch") { game.path.append(.crossroads(homage.film.id)) }.accessibilityIdentifier("crossroads") }
                 }
             }
             if let rule = film.script.theirRule {
