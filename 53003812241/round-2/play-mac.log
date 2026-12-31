@@ -911,3 +911,81 @@ Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' star
     t =     3.62s     Synthesize event
     t =     3.98s     Wait for com.rollcredits.game to idle
     t =     3.99s Waiting 40.0s for "option.1" Any to exist
+    t =     4.99s     Checking `Expect predicate `existsNoRetry == 1` for object "option.1" Any`
+    t =     4.99s         Checking existence of `"option.1" Any`
+    t =     5.01s Click "option.1" Any
+    t =     5.01s     Wait for com.rollcredits.game to idle
+    t =     5.01s     Find the "option.1" Any
+    t =     5.03s     Check for interrupting elements affecting "option.1" Button
+    t =     5.05s     Synthesize event
+    t =     5.40s     Wait for com.rollcredits.game to idle
+    t =     5.40s Waiting 40.0s for "advance" Any to exist
+    t =     6.43s     Checking `Expect predicate `existsNoRetry == 1` for object "advance" Any`
+    t =     6.43s         Checking existence of `"advance" Any`
+    t =     6.48s Click "advance" Any
+    t =     6.48s     Wait for com.rollcredits.game to idle
+    t =     6.48s     Find the "advance" Any
+    t =     6.50s     Check for interrupting elements affecting "advance" Button
+    t =     6.52s     Synthesize event
+    t =     6.87s     Wait for com.rollcredits.game to idle
+    t =     7.05s Waiting 40.0s for "option.1" Any to exist
+    t =     8.06s     Checking `Expect predicate `existsNoRetry == 1` for object "option.1" Any`
+    t =     8.06s         Checking existence of `"option.1" Any`
+    t =     8.08s Click "option.1" Any
+    t =     8.08s     Wait for com.rollcredits.game to idle
+    t =     8.08s     Find the "option.1" Any
+    t =     8.10s     Check for interrupting elements affecting "option.1" Button
+    t =     8.11s     Synthesize event
+    t =     8.45s     Wait for com.rollcredits.game to idle
+    t =     8.46s Waiting 40.0s for "advance" Any to exist
+    t =     9.48s     Checking `Expect predicate `existsNoRetry == 1` for object "advance" Any`
+    t =     9.48s         Checking existence of `"advance" Any`
+    t =     9.51s Click "advance" Any
+    t =     9.51s     Wait for com.rollcredits.game to idle
+    t =     9.51s     Find the "advance" Any
+    t =     9.52s     Check for interrupting elements affecting "advance" Button
+    t =     9.54s     Synthesize event
+    t =     9.93s     Wait for com.rollcredits.game to idle
+    t =     9.93s Waiting 40.0s for "option.0" Any to exist
+    t =    10.93s     Checking `Expect predicate `existsNoRetry == 1` for object "option.0" Any`
+    t =    10.93s         Checking existence of `"option.0" Any`
+    t =    10.96s Click "option.0" Any
+    t =    10.96s     Wait for com.rollcredits.game to idle
+    t =    10.96s     Find the "option.0" Any
+    t =    10.98s     Check for interrupting elements affecting "option.0" Button
+    t =    10.99s     Synthesize event
+    t =    11.34s     Wait for com.rollcredits.game to idle
+    t =    11.34s Waiting 40.0s for "advance" Any to exist
+    t =    12.35s     Checking `Expect predicate `existsNoRetry == 1` for object "advance" Any`
+    t =    12.35s         Checking existence of `"advance" Any`
+    t =    12.39s Click "advance" Any
+    t =    12.39s     Wait for com.rollcredits.game to idle
+    t =    12.39s     Find the "advance" Any
+    t =    12.40s     Check for interrupting elements affecting "advance" Button
+    t =    12.42s     Synthesize event
+    t =    12.81s     Wait for com.rollcredits.game to idle
+    t =    12.81s Waiting 20.0s for "score" Any to exist
+    t =    13.85s     Checking `Expect predicate `existsNoRetry == 1` for object "score" Any`
+    t =    13.85s         Checking existence of `"score" Any`
+    t =    13.89s Find the "score" Any
+    t =    13.91s Find the "score" StaticText
+    t =    13.92s Find the Target Application 'com.rollcredits.game'
+    t =    14.04s Added attachment named 'Questions answered'
+    t =    14.04s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' passed (14.268 seconds).
+Test Suite 'OtherDevicesUITests' passed at 2026-12-31 17:22:20.476.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 112.501 (112.505) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-31 17:22:20.477.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 112.501 (112.507) seconds
+Test Suite 'All tests' passed at 2026-12-31 17:22:20.478.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 112.501 (112.508) seconds
+2026-12-31 17:22:20.920 xcodebuild[45091:114559] [MT] IDETestOperationsObserverDebug: 115.088 elapsed -- Testing started completed.
+2026-12-31 17:22:20.920 xcodebuild[45091:114559] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 17:22:20.921 xcodebuild[45091:114559] [MT] IDETestOperationsObserverDebug: 115.088 sec, +115.088 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/2-play-mac.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
