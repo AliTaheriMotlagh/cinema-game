@@ -4,3 +4,4 @@ AppUITests/InsideUITests.swift:22: error: -[RollCreditsUITests.InsideUITests tes
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
 FAIL try-InsideLyingInPersian (1363 s)
+try-InsideStandingInEnglish on iPhone 17e, iOS-26-5
