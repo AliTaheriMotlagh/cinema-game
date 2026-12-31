@@ -1,0 +1,8 @@
+3 pictures
+problem: back on the first screen: nothing on the tape, and it should be quiet
+problem: behind the list of the films: nothing on the tape, and it should be quiet
+problem: the first screen: nothing on the tape, and it should be heard
+problem: with the music off: nothing on the tape, and it should be quiet
+problem: with the music on again: nothing on the tape, and it should be heard
+frames: 25 a second on average, 0 at worst
+graphics memory: 0 MB at most

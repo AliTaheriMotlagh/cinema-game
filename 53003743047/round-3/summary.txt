@@ -24,3 +24,13 @@ Test Case '-[RollCreditsUITests.InsideUITests testInsideStandingInPersian]' fail
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
 FAIL try-InsideStandingInPersian (392 s)
+tour-quiet-en-lying-on-small on iPhone 17e, iOS-26-5
+3 pictures
+problem: back on the first screen: nothing on the tape, and it should be quiet
+problem: behind the list of the films: nothing on the tape, and it should be quiet
+problem: the first screen: nothing on the tape, and it should be heard
+problem: with the music off: nothing on the tape, and it should be quiet
+problem: with the music on again: nothing on the tape, and it should be heard
+frames: 25 a second on average, 0 at worst
+graphics memory: 0 MB at most
+FAIL tour-quiet-en-lying-on-small (186 s)
