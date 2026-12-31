@@ -1,0 +1,14 @@
+14369 248000 100.0   00:03 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
+ 1021  40624   0.6   07:54 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd2462122390
+ 1823   1984   0.3   07:12 /bin/bash
+14547    800   0.0   00:00 (provjobd24621223)
+14546   1456   0.0   00:00 head
+14545   1440   0.0   00:00 sort
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                   130115.
+Pages active:                                  88888.
+Pages inactive:                                92138.
+Pages speculative:                              1513.
+Pages throttled:                                   0.
+Pages wired down:                              88144.
+Pages purgeable:                                 164.
