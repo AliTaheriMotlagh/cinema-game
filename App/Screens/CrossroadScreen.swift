@@ -136,7 +136,7 @@ struct CrossroadScreen: View {
             Text(say("None of them knew at that time whether it was right. They decided, and then they made it right.")).font(.label(16)).foregroundStyle(.white.opacity(0.85)).lineSpacing(px(2)).fixedSize(horizontal: false, vertical: true)
             Flow(spacing: px(9)) {
                 let next = game.progress.nextCrossroads
-                if next != film { ActionButton(title: say("Next: \(next.title)"), symbol: "arrow.forward") { go(on: next) }.accessibilityIdentifier("nextCrossroads").comesFirst() }
+                if next != film { ActionButton(title: say("On to “\(next.title.said)”"), symbol: "arrow.forward") { go(on: next) }.accessibilityIdentifier("nextCrossroads").comesFirst() }
                 if let scene, CallSheet.hasBothHands { QuietButton(title: FloorTask.inside.title, symbol: FloorTask.inside.symbol) { game.path.append(.inside(scene)) }.accessibilityIdentifier("inside") }
             }
         }
