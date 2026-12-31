@@ -72,7 +72,7 @@ struct PremiereScreen: View {
                 QuietButton(title: "To the reviews", symbol: "newspaper") { finish() }.accessibilityIdentifier("toReviews")
             }
             Spacer()
-            if showsPrints { PrintPanel(film: $film).monitorPanel(10).transition(.opacity) }
+            if showsPrints { PrintPanel(film: $film).monitorPanel(10).background(.black.opacity(0.65), in: .rect(cornerRadius: px(10))).transition(.opacity) }
             HStack(spacing: px(12)) {
                 MonitorButton(symbol: player.isPlaying ? "pause.fill" : "play.fill", label: player.isPlaying ? say("Pause") : say("Play")) { player.isPlaying ? player.pause() : player.play() }.accessibilityIdentifier("play")
                 #if !os(tvOS)
