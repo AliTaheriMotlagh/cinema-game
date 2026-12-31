@@ -1,14 +1,14 @@
-44473 2433760 275.2   02:58 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
-  999  28848   2.8   39:32 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd3327711706
-  496 174208   1.8   40:15 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
-  114  40256   1.2   40:37 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
-  124   8480   0.4   40:37 /System/Library/PrivateFrameworks/CoreDuetContext.framework/Resources/contextstored
-  333  19488   0.2   40:29 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter
+52334 1346544  51.2   02:46 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+  452   8384   0.8   44:32 /System/Library/PrivateFrameworks/GeoServices.framework/Versions/A/XPCServices/com.apple.geod.xpc/Contents/MacOS/com.apple.geod
+56763   1280   0.0   00:00 head
+56762   1280   0.0   00:00 sort
+56761   1792   0.0   00:00 ps
+55142  16448   0.0   00:54 /System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Resources/backgroundtaskmanagementd
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                     4615.
-Pages active:                                 175284.
-Pages inactive:                               174467.
-Pages speculative:                               606.
+Pages free:                                    27549.
+Pages active:                                 158371.
+Pages inactive:                               155011.
+Pages speculative:                              3566.
 Pages throttled:                                   0.
-Pages wired down:                              90948.
-Pages purgeable:                                1183.
+Pages wired down:                             100555.
+Pages purgeable:                                2040.
