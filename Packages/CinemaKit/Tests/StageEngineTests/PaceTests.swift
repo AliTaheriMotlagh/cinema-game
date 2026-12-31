@@ -170,76 +170,78 @@ private struct Graphics {
     }
 }
 
-@Suite("Lost pictures", .serialized) struct LostPictureTests {
-    /// How far two pictures are apart on average, 0...1.
-    private func distance(_ a: CGImage, _ b: CGImage) throws -> Double {
-        func levels(_ image: CGImage) throws -> [UInt8] {
-            var bytes = [UInt8](repeating: 0, count: 160 * 90)
-            let page = try #require(bytes.withUnsafeMutableBytes { CGContext(data: $0.baseAddress, width: 160, height: 90, bitsPerComponent: 8, bytesPerRow: 160, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue) })
-            page.draw(image, in: CGRect(x: 0, y: 0, width: 160, height: 90))
-            let data = try #require(page.data)
-            return Array(UnsafeRawBufferPointer(start: data, count: 160 * 90))
+extension ChipTests {
+    @Suite("Lost pictures", .serialized) struct LostPictureTests {
+        /// How far two pictures are apart on average, 0...1.
+        private func distance(_ a: CGImage, _ b: CGImage) throws -> Double {
+            func levels(_ image: CGImage) throws -> [UInt8] {
+                var bytes = [UInt8](repeating: 0, count: 160 * 90)
+                let page = try #require(bytes.withUnsafeMutableBytes { CGContext(data: $0.baseAddress, width: 160, height: 90, bitsPerComponent: 8, bytesPerRow: 160, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue) })
+                page.draw(image, in: CGRect(x: 0, y: 0, width: 160, height: 90))
+                let data = try #require(page.data)
+                return Array(UnsafeRawBufferPointer(start: data, count: 160 * 90))
+            }
+            let (first, second) = try (levels(a), levels(b))
+            return zip(first, second).reduce(0) { $0 + abs(Double($1.0) - Double($1.1)) } / Double(first.count) / 255
         }
-        let (first, second) = try (levels(a), levels(b))
-        return zip(first, second).reduce(0) { $0 + abs(Double($1.0) - Double($1.1)) } / Double(first.count) / 255
-    }
 
-    /// The sky, the shadows of the lamps and the bounce light are drawn once. If that one picture is the one the phone takes
-    /// away, everything after it has to come out right all the same.
-    @Test("A picture that the phone takes away does not spoil the ones after it", arguments: ["alley", "office"])
-    func recovers(set: String) throws {
-        // A solved lesson brings a set with people in it and lamps that throw their shadows.
-        let lesson = try #require(Curriculum.all.compactMap { lesson -> StageLesson? in
-            guard case let .stage(stage) = lesson.activity, stage.start.state.set == set, stage.tools.contains(.lights) else { return nil }
-            return stage
-        }.first)
-        let right = try StageBench(quality: .light), lost = try StageBench(quality: .light)
-        func picture(_ bench: StageBench) throws -> CGImage {
-            let (setup, _, poses) = try bench.open(lesson, solved: true)
-            #expect(!setup.state.lights.isEmpty)
-            var frame = StageFrame(state: setup.state, poses: poses, time: 1)
-            frame.grade = setup.grade
-            return try bench.renderer.still(frame, width: 320, height: 180, warmUp: 24)
+        /// The sky, the shadows of the lamps and the bounce light are drawn once. If that one picture is the one the phone takes
+        /// away, everything after it has to come out right all the same.
+        @Test("A picture that the phone takes away does not spoil the ones after it", arguments: ["alley", "office"])
+        func recovers(set: String) throws {
+            // A solved lesson brings a set with people in it and lamps that throw their shadows.
+            let lesson = try #require(Curriculum.all.compactMap { lesson -> StageLesson? in
+                guard case let .stage(stage) = lesson.activity, stage.start.state.set == set, stage.tools.contains(.lights) else { return nil }
+                return stage
+            }.first)
+            let right = try StageBench(quality: .light), lost = try StageBench(quality: .light)
+            func picture(_ bench: StageBench) throws -> CGImage {
+                let (setup, _, poses) = try bench.open(lesson, solved: true)
+                #expect(!setup.state.lights.isEmpty)
+                var frame = StageFrame(state: setup.state, poses: poses, time: 1)
+                frame.grade = setup.grade
+                return try bench.renderer.still(frame, width: 320, height: 180, warmUp: 24)
+            }
+            lost.renderer.losesNext = true
+            let (whole, mended) = try (picture(right), picture(lost))
+            #expect(lost.renderer.failure != nil, "No picture was lost")
+            let apart = try distance(whole, mended)
+            #expect(apart < 0.012, "The pictures are \(apart) apart")
         }
-        lost.renderer.losesNext = true
-        let (whole, mended) = try (picture(right), picture(lost))
-        #expect(lost.renderer.failure != nil, "No picture was lost")
-        let apart = try distance(whole, mended)
-        #expect(apart < 0.012, "The pictures are \(apart) apart")
-    }
 
-    /// Whoever goes to another app and comes back finds the picture they left, and meanwhile the game holds next to nothing.
-    @Test("A renderer that has rested draws the same picture again")
-    func rests() throws {
-        let lesson = try #require(Curriculum.all.compactMap { lesson -> StageLesson? in
-            guard case let .stage(stage) = lesson.activity, stage.tools.contains(.lights) else { return nil }
-            return stage
-        }.first)
-        let bench = try StageBench(quality: .light), renderer = bench.renderer
-        func picture() throws -> CGImage {
-            let (setup, _, poses) = try bench.open(lesson, solved: true)
-            var frame = StageFrame(state: setup.state, poses: poses, time: 1)
-            frame.grade = setup.grade
-            return try renderer.still(frame, width: 320, height: 180, warmUp: 24)
+        /// Whoever goes to another app and comes back finds the picture they left, and meanwhile the game holds next to nothing.
+        @Test("A renderer that has rested draws the same picture again")
+        func rests() throws {
+            let lesson = try #require(Curriculum.all.compactMap { lesson -> StageLesson? in
+                guard case let .stage(stage) = lesson.activity, stage.tools.contains(.lights) else { return nil }
+                return stage
+            }.first)
+            let bench = try StageBench(quality: .light), renderer = bench.renderer
+            func picture() throws -> CGImage {
+                let (setup, _, poses) = try bench.open(lesson, solved: true)
+                var frame = StageFrame(state: setup.state, poses: poses, time: 1)
+                frame.grade = setup.grade
+                return try renderer.still(frame, width: 320, height: 180, warmUp: 24)
+            }
+            let empty = renderer.device.currentAllocatedSize, first = try picture(), full = renderer.device.currentAllocatedSize
+            renderer.rest()
+            let left = renderer.device.currentAllocatedSize
+            #expect(renderer.isResting)
+            #expect(left - empty < (full - empty) / 4, "\(empty >> 20) MB at first, \(full >> 20) with a picture, \(left >> 20) at rest")
+            #expect(throws: StageError.self) { _ = try picture() }
+            renderer.wake()
+            let apart = try distance(first, picture())
+            #expect(apart < 0.012, "The pictures are \(apart) apart")
         }
-        let empty = renderer.device.currentAllocatedSize, first = try picture(), full = renderer.device.currentAllocatedSize
-        renderer.rest()
-        let left = renderer.device.currentAllocatedSize
-        #expect(renderer.isResting)
-        #expect(left - empty < (full - empty) / 4, "\(empty >> 20) MB at first, \(full >> 20) with a picture, \(left >> 20) at rest")
-        #expect(throws: StageError.self) { _ = try picture() }
-        renderer.wake()
-        let apart = try distance(first, picture())
-        #expect(apart < 0.012, "The pictures are \(apart) apart")
-    }
 
-    /// Two players can be called back at the same moment, and a phone may send the game away twice before it has drawn anything.
-    @Test("Resting twice is resting once")
-    func restsTwice() throws {
-        let renderer = try StageBench(quality: .light).renderer
-        renderer.rest()
-        renderer.rest()
-        renderer.wake()
-        #expect(!renderer.isResting)
+        /// Two players can be called back at the same moment, and a phone may send the game away twice before it has drawn anything.
+        @Test("Resting twice is resting once")
+        func restsTwice() throws {
+            let renderer = try StageBench(quality: .light).renderer
+            renderer.rest()
+            renderer.rest()
+            renderer.wake()
+            #expect(!renderer.isResting)
+        }
     }
 }
