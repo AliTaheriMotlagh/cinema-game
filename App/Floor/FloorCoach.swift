@@ -5,6 +5,7 @@ import Wording
 /// Shows a newcomer with which hand one walks, turns the head and talks, until each of them has been done once. On glass a
 /// thumb of light does it first, everywhere else the keys, sticks and pinches are named.
 struct FloorCoach: View {
+    @Environment(\.room) private var room
     var host: FloorHost
     var step: FirstSteps.Step
     /// Drawn over the picture, where the thumb belongs. Otherwise it is a line above the words that somebody says.
@@ -15,7 +16,7 @@ struct FloorCoach: View {
     var body: some View {
         if isThumb == isOnGlass {
             Group {
-                if isThumb { GhostThumb(isWalking: step == .walk) } else if let control = FloorControl.all(for: host.hands.kind).first(where: { $0.step == step }) {
+                if isThumb { GhostThumb(isWalking: step == .walk, isBesideNeedles: host.board != nil && InsideDesk.isAside(in: room)) } else if let control = FloorControl.all(for: host.hands.kind).first(where: { $0.step == step }) {
                     ControlCaps(control: control, isLarge: true).reads().padding(.horizontal, px(16)).padding(.vertical, px(9)).background(.black.opacity(0.62), in: .rect(cornerRadius: px(9))).overlay(RoundedRectangle(cornerRadius: px(9)).stroke(Theme.lamp.opacity(0.6)))
                 }
             }
@@ -28,6 +29,8 @@ struct FloorCoach: View {
 private struct GhostThumb: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var isWalking: Bool
+    /// On a tablet that lies the needles hang where the right thumb would be shown.
+    var isBesideNeedles: Bool
 
     var body: some View {
         GeometryReader { g in
@@ -50,7 +53,7 @@ private struct GhostThumb: View {
                         .padding(.horizontal, px(12)).padding(.vertical, px(6)).background(.black.opacity(0.5), in: .rect(cornerRadius: px(8))).frame(width: min(px(200), g.size.width * 0.43)).reads()
                 }
             }
-            .position(x: g.size.width * (isWalking ? 0.23 : 0.73), y: g.size.height * 0.58)
+            .position(x: g.size.width * (isWalking ? 0.23 : isBesideNeedles ? 0.62 : 0.73), y: g.size.height * (isBesideNeedles ? 0.55 : 0.58))
         }
     }
 }

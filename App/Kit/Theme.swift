@@ -179,7 +179,9 @@ struct Flow: Layout {
 
     func placeSubviews(in bounds: CGRect, proposal _: ProposedViewSize, subviews: Subviews, cache _: inout ()) {
         for (view, place) in zip(subviews, arrange(subviews, width: bounds.width).places) {
-            view.place(at: CGPoint(x: bounds.minX + place.minX, y: bounds.minY + place.minY), proposal: ProposedViewSize(place.size))
+            // What fits is asked for nothing: measured to the point, a word can still lose its end where a screen is scaled.
+            let isWhole = place.width < bounds.width
+            view.place(at: CGPoint(x: bounds.minX + place.minX, y: bounds.minY + place.minY), proposal: isWhole ? .unspecified : ProposedViewSize(place.size))
         }
     }
 

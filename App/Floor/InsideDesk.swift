@@ -30,6 +30,7 @@ struct InsideDesk: View {
             }
         }
         .reads().animation(.snappy(duration: 0.25), value: board.open).animation(.snappy(duration: 0.25), value: board.card).animation(.easeOut(duration: 0.2), value: board.isVisiting)
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { host.desk = $0 }.onDisappear { host.desk = nil }
         .accessibilityElement(children: .contain).accessibilityIdentifier("insideDesk")
     }
 
