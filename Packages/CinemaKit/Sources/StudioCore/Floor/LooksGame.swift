@@ -119,6 +119,9 @@ public struct LooksGame: FloorGame {
 
     init(_ film: SceneWork, story: Story, cast: String) { (run, self.cast) = (SceneRun(film, story: story, player: .camera), cast) }
 
+    /// The ones in the cast who have no hair that could come loose.
+    private static let shorn: Set<String> = ["otis", "yusef", "julian", "kian"]
+
     public var isBusy: Bool { phase != .notes }
     public var ownsFinder: Bool { phase == .look || phase == .check }
     public func interest(_: FloorWorld) -> String? { phase == .brief ? ScenePlay.actor(part) : nil }
@@ -147,7 +150,9 @@ public struct LooksGame: FloorGame {
 
     /// What is wrong this time.
     private mutating func lay(_ world: inout FloorWorld) {
-        let kinds = ([.shine, .strand, .crumb, .lint] as [Trouble]).shuffled(using: &world.dice).prefix(round == 0 ? 3 : 4)
+        // Nothing falls into a forehead from a bald head, from under a cap or out of a very short cut.
+        let isShort = run.film.state.actors.first { $0.id == part }.map { Self.shorn.contains($0.cast) } ?? false
+        let kinds = ([.shine, .strand, .crumb, .lint] as [Trouble]).shuffled(using: &world.dice).filter { $0 != .strand || !isShort }.prefix(round == 0 ? 3 : 4)
         spots = kinds.map { Spot(trouble: $0, side: world.pick([Float(1), -1])) } + [Spot(trouble: .mole, side: world.pick([Float(1), -1]))]
         // A crumb and a mole on one side of a small face would be taken for one thing.
         if let i = spots.firstIndex(where: { $0.trouble == .crumb }), let mole = spots.last { spots[i].side = -mole.side }

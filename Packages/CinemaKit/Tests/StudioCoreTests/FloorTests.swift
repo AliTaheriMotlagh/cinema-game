@@ -112,7 +112,7 @@ import Wording
     }
 
     @Test("The finder says what is wrong with a picture, one thing at a time", arguments: ["ring1", "suitor1", "cemetery1"])
-    func finder(_ scene: String) throws {
+    func finding(in scene: String) throws {
         var day = try Self.openBench().day(scene, cast: "theo", seed: 3)
         day.start("set.finder")
         let game = try #require(day.game as? FinderGame), shot = try #require(game.shots.first), face = shot.face.eyes
@@ -123,7 +123,7 @@ import Wording
             let way = simd_quatf(angle: turn, axis: SIMD3(0, 1, 0)).act((shot.camera.position - face) * SIMD3(far, 1, far))
             mine.position = face + way + SIMD3(0, up, 0)
             mine.focalLength *= lens
-            Operator.compose(&mine, on: face, at: shot.face.framed(by: shot.camera)?.eyes ?? SIMD2(0.5, 0.4))
+            Operator.compose(&mine, on: face, at: shot.face.framed(by: shot.camera)?.eyes ?? SIMD2<Double>(0.5, 0.4))
             return FinderGame.advice(FinderGame.gap(mine, shot))
         }
         #expect(FinderGame.gap(shot.camera, shot).alike > 0.99)

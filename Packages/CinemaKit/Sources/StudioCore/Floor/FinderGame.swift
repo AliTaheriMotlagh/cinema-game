@@ -12,7 +12,7 @@ public struct FinderGame: FloorGame {
     enum Tool: String { case lens, high }
 
     /// One picture of the film, and from where one gets it.
-    struct Shot: Sendable {
+    public struct Shot: Sendable {
         /// The piece of the play that the film shows from there.
         var from: Double
         var to: Double
@@ -20,20 +20,20 @@ public struct FinderGame: FloorGame {
         var why: String?
         /// The moment of the play at which everybody stands still.
         var moment: Double
-        var camera: CameraState
+        public internal(set) var camera: CameraState
         /// Where somebody stands who holds a finder there.
         var feet: SIMD2<Float>
         /// How far before the body the finder is held for it, in metres. Over a table one has to stretch one's arms.
         var reach: Float
         var people: People
         /// The one that it is about.
-        var face: Landmarks
+        public internal(set) var face: Landmarks
         /// Things by which one sees whether two pictures are the same: the people, and the room behind them.
         var points: [SIMD3<Float>]
     }
 
     /// How far a picture is from the one of the film, and in what.
-    struct Gap: Equatable, Sendable {
+    public struct Gap: Equatable, Sendable {
         /// Between the two places, over the floor, in shares of the way to the face.
         var place: Float
         /// The same in metres.
@@ -51,7 +51,7 @@ public struct FinderGame: FloorGame {
         /// How large the face is, in shares of what it is in the film.
         var size: Double
         /// How much of it is the same, from 0 to 1.
-        var alike: Double
+        public internal(set) var alike: Double
     }
 
     public let task = FloorTask.named("set.finder")!
@@ -60,7 +60,7 @@ public struct FinderGame: FloorGame {
     private let cast: String
     public private(set) var verdict: FloorVerdict?
     private(set) var phase = Phase.look
-    private(set) var shots: [Shot] = []
+    public private(set) var shots: [Shot] = []
     private(set) var shot = 0
     private var results: [(gap: Gap, tries: Int)] = []
     private var tries = 0
@@ -142,7 +142,7 @@ public struct FinderGame: FloorGame {
         return bodies + walls
     }
 
-    static func gap(_ mine: CameraState, _ shot: Shot) -> Gap {
+    public static func gap(_ mine: CameraState, _ shot: Shot) -> Gap {
         func flat(_ p: SIMD3<Float>) -> SIMD2<Float> { SIMD2(p.x, p.z) }
         let theirs = shot.camera, face = flat(shot.face.eyes), a = flat(theirs.position) - face, b = flat(mine.position) - face, far = max(0.6, simd_length(a)), off = simd_distance(a, b)
         let view = CameraGeometry(mine), film = CameraGeometry(theirs), seen = shot.face.framed(by: mine), wanted = shot.face.framed(by: theirs), wide = theirs.aspect.rawValue
@@ -163,7 +163,7 @@ public struct FinderGame: FloorGame {
     }
 
     /// What somebody would say who sees both pictures: the one thing to do next.
-    static func advice(_ gap: Gap) -> String {
+    public static func advice(_ gap: Gap) -> String {
         guard gap.aim != nil else { return "They are not even in your picture. Turn round to them." }
         if abs(gap.round) > 0.16 {
             return gap.round > 0 ? "Look at what stands behind them. In the film it is something else. Go round them, to your left." : "Look at what stands behind them. In the film it is something else. Go round them, to your right."

@@ -58,9 +58,12 @@ struct DollyMove: Sendable {
 
     /// With what it begins, and where it has to be when.
     func cue(_ script: ScriptScene) -> String {
-        let first = line(from, script).map { say("Begin with “\($0)”.") } ?? (0 ..< from).reversed().lazy.compactMap { line($0, script) }.first.map { say("Begin as soon as “\($0)” is said.") } ?? "Begin with the first word.".said
-        return first + " " + say("Be on the second mark at “\(line(to, script) ?? "")”.")
+        let first = line(from, script).map { say("Begin with “\(Self.bare($0))”.") } ?? (0 ..< from).reversed().lazy.compactMap { line($0, script) }.first.map { say("Begin as soon as “\(Self.bare($0))” is said.") } ?? "Begin with the first word.".said
+        return first + " " + say("Be on the second mark at “\(Self.bare(line(to, script) ?? ""))”.")
     }
+
+    /// The words without the full stop, because the sentence round them has one of its own.
+    private static func bare(_ words: String) -> String { words.last == "." && !words.hasSuffix("..") ? String(words.dropLast()) : words }
 
     /// About how long there is for it.
     func seconds(_ script: ScriptScene) -> Double {
