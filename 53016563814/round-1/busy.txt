@@ -1,14 +1,14 @@
-54910 1175392  91.1   00:48 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
-  117   9728   8.8   28:59 /usr/libexec/diskarbitrationd
-    1  18192   7.2   29:04 /sbin/launchd
-  189  14320   3.3   28:58 /System/Library/Frameworks/Security.framework/Versions/A/XPCServices/authd.xpc/Contents/MacOS/authd
-  162  18576   1.6   28:59 /usr/libexec/trustd
-  267  20016   1.5   28:55 /usr/libexec/storagekitd
+54910 1407168  91.1   04:58 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+  311 198000  90.5   33:03 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+  114  58464  65.0   33:09 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+  124  20096  12.5   33:09 /System/Library/PrivateFrameworks/CoreDuetContext.framework/Resources/contextstored
+ 1008  33136   3.5   32:04 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd2567315316
+    1  18144   0.4   33:14 /sbin/launchd
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                     5787.
-Pages active:                                 135817.
-Pages inactive:                               134938.
-Pages speculative:                               417.
+Pages free:                                     9506.
+Pages active:                                 149132.
+Pages inactive:                               145640.
+Pages speculative:                              3125.
 Pages throttled:                                   0.
-Pages wired down:                             125135.
-Pages purgeable:                                 557.
+Pages wired down:                              94995.
+Pages purgeable:                                2266.
