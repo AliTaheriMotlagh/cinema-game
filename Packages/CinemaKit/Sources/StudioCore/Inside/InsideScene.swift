@@ -449,7 +449,11 @@ public struct InsideScene: Sendable {
         }
         /// The best of several places. The first ones are liked more.
         func best(_ tries: [(azimuth: Double, elevation: Double)], _ make: (Double, Double) -> (lamp: FilmLight, cost: Float)) -> FilmLight {
-            tries.enumerated().map { i, place in (make(place.azimuth, place.elevation), Float(i) * 0.06) }.min { $0.0.cost + $0.1 < $1.0.cost + $1.1 }!.0.lamp
+            let all = tries.enumerated().map { i, place -> (lamp: FilmLight, cost: Float) in
+                let one = make(place.azimuth, place.elevation)
+                return (one.lamp, one.cost + Float(i) * 0.06)
+            }
+            return all.min { $0.cost < $1.cost }!.lamp
         }
         let round: [Double] = [0, 12, -12, 24, -24, 36, -36]
         switch way {
