@@ -43,6 +43,9 @@ film that a player had saved with one of them still opens.
 the desk lie seven stations: light, camera, lens, hour, colours, acting and cuts, each with several ways and the reason for every one. Four needles say what it
 does to whoever watches. Frank asks for a feeling, one after the other, and there is always more than one way to it. Crosses on the floor show where the camera of
 the film stood; whoever steps on one looks through it and reads why. One key changes between the film and one's own version.
+A small glass has a desk of its own (`App/Floor/InsidePhone.swift`): it shows one thing at a time, what is wanted at the top, the picture beside it, what to
+do next along the lower edge, and the key to begin with glows. The key that glows leads on until the wish is met, also after somebody has changed everything
+(`InsideGame.help`). A phone keeps the game on its side, so the upright form of this desk is for a narrow window on an iPad.
 
 **The famous films** (`Classics.swift`, `ClassicFilms.swift`, `ClassicLessons.swift`, `ClassicScenes.swift`, `App/Screens/ClassicsScreen.swift`) are
 new in 2.0. A `Classic` is a film with its title, year, director and a sentence on why people still talk about it. A `Homage` ties one
@@ -207,14 +210,18 @@ The road map has the details and a design for each of these. In short:
 |---|---|---|
 | Engine, lessons, films | `cd Packages/CinemaKit && swift build -c release --build-tests && swift test -c release --skip-build` | 4 min on an M1, then 30 s |
 | Screens by touch | `xcodebuild test -project RollCredits.xcodeproj -scheme RollCredits -destination 'platform=iOS Simulator,name=iPhone 17e'` | 10 min |
-| Every screen as a picture | `Tools/tour.sh <simulator> <RollCredits.app> <folder>`, with `full` for every lesson, `days` for the shooting days, `own` for a film of one's own, `house`, `voices`, `menus` or `floor`, and `fa` for Persian | 6 to 20 min |
+| Every screen as a picture | `Tools/tour.sh <simulator> <RollCredits.app> <folder>`, with `full` for every lesson, `days` for the shooting days, `own` for a film of one's own, `house`, `voices`, `menus`, `floor`, `films` or `inside`, `quiet` to measure on the tape that the game is silent when it should be, and `fa` for Persian | 6 to 20 min |
 | Large stills | `cd Packages/CinemaKit && swift run -c release stageshot living living.png --width 1920 --samples 16` | seconds |
 | Style | `swiftlint --strict && swiftformat --lint .` | seconds |
 
 On GitHub, the `Workshop` workflow runs any list of these phases on one Mac and puts logs and pictures on the branch
 `workshop-results`, which it makes when it is not there: `ios mac tv vision devices archive package lint shots stills pictures play-small play-pad play-mac play-tv
 play-vision tour-small tour-pro tour-large tour-pad tour-mac tour-tv tour-vision tour-days tour-fa tour-fa-small tour-fa-pad
-tour-fa-mac tour-fa-days tour-fa-tv tour-fa-vision tour-own tour-fa-own tour-fa-own-pad tour-own-mac tour-own-tv tour-own-vision voices install pack`. It works on the branch it was started on. In a commit message `[again lint]` asks
+tour-fa-mac tour-fa-days tour-fa-tv tour-fa-vision tour-own tour-fa-own tour-fa-own-pad tour-own-mac tour-own-tv tour-own-vision voices install pack`. It works on the branch it was started on.
+One long walk has a name that says it all: `tour-inside-fa-lying-on-small` is what to walk through (`inside`, `films`, `quiet`), the language, `lying` or `standing`, and
+`small`, `pro`, `pad` or `mac`. One run by touch alone is `try-` and its name: `try-testBothLanguages`, `try-InsideLyingInPersian`. A `standing` phone is a copy that may
+stand, for the upright desk. Say `image: macos-26` when a Mac with the newest Xcode does not come: that one starts at once, and has the same compiler as `Check`.
+In a commit message `[again lint]` asks
 for a phase once more, `[follow next]` sends the Mac to another branch, and `[enough]` sends it home.
 Never merge into a branch while a Mac works on it. Its copy has no history, so it reads the messages of the whole other side, finds an old
 `[enough]` among them and goes home.

@@ -371,11 +371,12 @@ public struct InsideGame: FloorGame {
         world.perform([.line("frank", current.kind.tip.said, .warm)])
     }
 
-    /// The first question of a scene shows where to begin. Later one asks for that, or has shown the wrong thing twice.
+    /// The first question of a scene shows where to begin. Later one asks for that, or has shown the wrong thing twice. Whoever has all that is needed
+    /// and still is not there has changed something else as well, and that is where to go.
     private var help: Variation.Station? {
         guard let current, hasAsked, wish == 0 || isTipped || tries > 1 else { return nil }
         let wanted = scene.solution(to: current)
-        return [Variation.Station.camera, .light, .hour, .cuts].first { wanted[$0] != Version.film && version[$0] != wanted[$0] }
+        return [Variation.Station.camera, .light, .hour, .cuts].first { wanted[$0] != Version.film && version[$0] != wanted[$0] } ?? [.cuts, .lens, .light, .hour, .camera, .print].first { version[$0] != wanted[$0] }
     }
 
     private var step: InsideStep {

@@ -253,12 +253,7 @@ final class SoundStage {
                 strikeUp(whole)
             } else {
                 guard isPrepared, band.isPlaying else { return }
-                for step in stride(from: 1.0, to: 0, by: -0.05) {
-                    band.volume = Self.bandLevel * Float(step * step)
-                    try? await Task.sleep(for: .milliseconds(60))
-                    guard !Task.isCancelled else { return }
-                }
-                band.stop()
+                await leave(band, in: .milliseconds(800))
             }
         }
     }
@@ -292,15 +287,20 @@ final class SoundStage {
     private func leaveBed() {
         bedTask?.cancel()
         guard isPrepared, bed.isPlaying else { return }
-        bedTask = Task {
-            let level = bed.volume
-            for step in stride(from: 1.0, to: 0, by: -0.125) {
-                bed.volume = level * Float(step * step)
-                try? await Task.sleep(for: .milliseconds(40))
-                guard !Task.isCancelled, isPrepared else { return }
-            }
-            bed.stop()
+        bedTask = Task { await leave(bed, in: .milliseconds(320)) }
+    }
+
+    /// Turns a player down to nothing and stops it. It goes by the clock, because a busy phone would make every step a long one.
+    private func leave(_ node: AVAudioPlayerNode, in time: Duration) async {
+        let level = node.volume, began = ContinuousClock.now
+        while true {
+            let rest = 1 - (ContinuousClock.now - began) / time
+            guard rest > 0 else { break }
+            node.volume = level * Float(rest * rest)
+            try? await Task.sleep(for: .milliseconds(40))
+            guard !Task.isCancelled, isPrepared else { return }
         }
+        node.stop()
     }
 
     private func loop(_ buffer: AVAudioPCMBuffer, on node: AVAudioPlayerNode, gain: Float) {

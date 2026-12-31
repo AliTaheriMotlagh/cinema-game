@@ -484,6 +484,25 @@ import Wording
         }
     }
 
+    @Test("Whoever has changed everything is led back, one hand after the other")
+    func lostOne() throws {
+        var me = try Visitor("subject1")
+        let wanted = try Self.open("subject1").solution(to: #require(me.game).wishes[0])
+        for _ in 0 ..< 30 where me.game?.board.isHeard != true { me.wait(1) }
+        for way in ["light.front", "camera.low", "lens.wide", "hour.morning", "cuts.never"] { me.pick("way.\(way)") }
+        me.pick("close")
+        var led: [Variation.Station] = []
+        for _ in 0 ..< 8 {
+            guard case let .begin(station)? = me.game?.board.step, !led.contains(station) else { break }
+            led.append(station)
+            me.pick("station.\(station.rawValue)")
+            me.pick("way.\(station.rawValue).\(wanted[station])")
+            me.pick("close")
+        }
+        #expect(led.first == .camera && led.count > 1, "led to \(led)")
+        #expect(me.game?.board.step == .show(isThere: true), "led to \(led), and then \(String(describing: me.game?.board.step))")
+    }
+
     @Test("In a silent film one hears what its cards say, and in every other one what is said")
     func words() throws {
         for id in ["subject1", "ring1"] {

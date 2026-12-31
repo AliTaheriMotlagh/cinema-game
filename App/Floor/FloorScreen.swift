@@ -16,13 +16,14 @@ struct FloorScreen: View {
     var body: some View {
         ZStack {
             StageView().onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { host.glass = $0 }.ignoresSafeArea().accessibilityHidden(true).environment(\.isCovered, !isIn || isCovered)
+            if isIn { FloorMarks(host: host).ignoresSafeArea().opacity(host.request == .screening ? 0 : 1) }
+            // Only the set goes dark while everybody walks back to where they began. The desk stays in the player's hands.
+            Color.black.opacity(host.isBlinking ? 1 : 0).ignoresSafeArea().allowsHitTesting(false)
             if isIn {
-                FloorMarks(host: host).ignoresSafeArea().opacity(host.request == .screening ? 0 : 1)
                 if host.request == .screening { FloorDailies(host: host) } else { floor }
             } else {
                 CallSheet(host: host, walkIn: walkIn).reads().transition(.opacity)
             }
-            Color.black.opacity(host.isBlinking ? 1 : 0).ignoresSafeArea().allowsHitTesting(false)
         }
         .keepsItsSides()
         .cinema()

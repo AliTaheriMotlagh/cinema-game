@@ -6,7 +6,7 @@ import XCTest
 /// a narrow window on an iPad, and `Tools/ci/round.sh` lets a phone stand to try it.
 @MainActor
 final class InsideUITests: XCTestCase {
-    private struct Thing { var id: String, label: String, place: CGRect }
+    private struct Thing { var id: String, label: String, value: String, place: CGRect }
 
     private var app: XCUIApplication!
     private var tour = ""
@@ -51,7 +51,7 @@ final class InsideUITests: XCTestCase {
         push(from: 0.8, 0.5, by: CGVector(dx: -110, dy: 0), for: 0.1)
 
         // Somebody wants something, and one of the keys is the one to begin with.
-        let first = try XCTUnwrap(seen(within: 60) { all in all["floorTitle"].flatMap { _ in self.glowing(all) } }, "Nothing says where to begin")
+        XCTAssertNotNil(seen(within: 60) { all in all["floorTitle"].flatMap { _ in self.glowing(all) } }, "Nothing says where to begin")
         try page("04 what is wanted")
         for id in ["light", "camera", "lens", "hour", "print", "cuts"] { XCTAssertTrue(element("station.\(id)").isHittable, "\(tour): \(id) is out of reach") }
 
@@ -83,8 +83,8 @@ final class InsideUITests: XCTestCase {
         element("back").tap()
         XCTAssertTrue(element("station.light").waitForExistence(timeout: 10), "\(tour): there is no way back from the large picture")
 
-        // Where to begin is still the same, and one of its ways is what is wanted.
-        try fulfil(first)
+        // Everything is changed now, and the key that glows leads back to what is wanted, one after the other.
+        try fulfil()
         guard isWhole else { return }
 
         // Somebody to talk to in the middle of it, and the desk is there again afterwards.
@@ -143,24 +143,33 @@ final class InsideUITests: XCTestCase {
         try page("15 the card at the door", isWhole: false)
     }
 
-    /// Tries the ways of a station until the director has felt it.
-    private func fulfil(_ station: String) throws {
-        element(station).tap()
-        XCTAssertTrue(element("closeStation").waitForExistence(timeout: 10))
-        let kind = station.replacingOccurrences(of: "station.", with: "way.") + "."
-        var tried: Set<String> = []
-        for _ in 0 ..< 12 {
-            // What lies further along the row comes onto the glass as soon as its neighbour is chosen.
-            guard let way = try things().first(where: { $0.id.hasPrefix(kind) && !$0.id.hasSuffix(".film") && !tried.contains($0.id) && app.frame.contains($0.place) }) else { break }
+    /// Goes from one glowing key to the next and tries its ways, until there is something to show, and the director has felt it.
+    private func fulfil() throws {
+        let wanted = try XCTUnwrap(seen(within: 20) { $0["floorTitle"]?.value }, "\(tour): nobody wants anything")
+        var tried: Set<String> = [], keys: [String] = []
+        for _ in 0 ..< 40 {
+            let next = seen(within: 20) { all in self.glowing(all) ?? all["showFrank"]?.id }
+            guard let key = next else { return XCTFail("\(tour): after \(keys) no key glows, and there is nothing to show") }
+            if key == "showFrank" {
+                element(key).tap()
+                XCTAssertTrue(element("caption").waitForExistence(timeout: 10), "\(tour): Frank says nothing")
+                try page("07 what Frank says")
+                XCTAssertNotNil(seen(within: 60) { all in all["floorTitle"].flatMap { $0.value == wanted ? nil : $0 } }, "\(tour): nothing comes after \(wanted)")
+                return
+            }
+            if keys.last != key { keys.append(key) }
+            element(key).tap()
+            XCTAssertTrue(element("closeStation").waitForExistence(timeout: 10), "\(tour): \(key) does not open")
+            // What lies further along the row comes onto the glass as soon as its neighbour is chosen. The film's own way is the last one to try.
+            let kind = key.replacingOccurrences(of: "station.", with: "way.") + ".", ways = try things().filter { $0.id.hasPrefix(kind) && !tried.contains($0.id) && app.frame.contains($0.place) }
+            guard let way = ways.first(where: { !$0.id.hasSuffix(".film") }) ?? ways.first else { return XCTFail("\(tour): none of \(tried.sorted()) is what was wanted") }
             tried.insert(way.id)
             element(way.id).tap()
             XCTAssertTrue(element("showFrank").waitForExistence(timeout: 10), "\(tour): nothing to show after \(way.id)")
-            element("showFrank").tap()
-            XCTAssertTrue(element("caption").waitForExistence(timeout: 10), "\(tour): Frank says nothing about \(way.id)")
-            if tried.count == 1 { try page("07 what Frank says") }
-            if element("closeStation").waitForNonExistence(timeout: 2) { return }
+            element("closeStation").tap()
+            XCTAssertTrue(element("closeStation").waitForNonExistence(timeout: 10), "\(tour): \(key) does not close")
         }
-        XCTFail("\(tour): none of \(tried.sorted()) is what was wanted")
+        XCTFail("\(tour): led from \(keys) to nowhere")
     }
 
     // MARK: Looking
@@ -175,7 +184,7 @@ final class InsideUITests: XCTestCase {
     private func things() throws -> [Thing] {
         var out: [Thing] = []
         func look(_ one: any XCUIElementSnapshot) {
-            if !one.identifier.isEmpty, one.frame.width > 1 { out.append(Thing(id: one.identifier, label: one.label, place: one.frame)) }
+            if !one.identifier.isEmpty, one.frame.width > 1 { out.append(Thing(id: one.identifier, label: one.label, value: one.value as? String ?? "", place: one.frame)) }
             one.children.forEach(look)
         }
         try look(app.snapshot())
@@ -195,13 +204,26 @@ final class InsideUITests: XCTestCase {
     /// The key that the next step names.
     private func glowing(_ all: [String: Thing]) -> String? { all["nextStep"].flatMap { step in all.values.first { $0.id.hasPrefix("station.") && step.label.contains($0.label) }?.id } }
 
+    /// Keeps a picture of the glass, and says whether there is nothing at all on it.
+    private func keep(_ title: String) -> Bool {
+        let shot = XCUIScreen.main.screenshot(), kept = XCTAttachment(screenshot: shot)
+        (kept.name, kept.lifetime) = ("\(tour) \(title)", .keepAlways)
+        add(kept)
+        guard let picture = shot.image.cgImage else { return true }
+        var levels = [UInt8](repeating: 0, count: 64 * 64)
+        levels.withUnsafeMutableBytes { bytes in
+            let page = CGContext(data: bytes.baseAddress, width: 64, height: 64, bitsPerComponent: 8, bytesPerRow: 64, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue)
+            page?.draw(picture, in: CGRect(x: 0, y: 0, width: 64, height: 64))
+        }
+        return levels.allSatisfy { $0 < 6 }
+    }
+
     /// Keeps a picture of a page, and says what lies on something else there or hangs over the edge.
     private func page(_ title: String, isWhole: Bool = true) throws {
         // What has just been touched is still on its way.
         Thread.sleep(forTimeInterval: 0.8)
-        let all = try things(), shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        (shot.name, shot.lifetime) = ("\(tour) \(title)", .keepAlways)
-        add(shot)
+        let all = try things()
+        if keep(title) { faults.append("\(tour), \(title): the glass is black") }
         guard isWhole else { return }
         let glass = app.frame.insetBy(dx: -1, dy: -1)
         // These hold others, lie in the picture on purpose, or run on inside a list.
