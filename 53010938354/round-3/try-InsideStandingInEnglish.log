@@ -1146,3 +1146,407 @@ Test Case '-[RollCreditsUITests.InsideUITests testInsideStandingInEnglish]' star
     t =   305.23s Checking existence of `"answer.bye" Any`
     t =   305.41s Checking existence of `"answer.bye" Any`
     t =   305.71s Checking existence of `"answer.bye" Any`
+    t =   306.10s Checking existence of `"answer.bye" Any`
+    t =   307.12s Find the Target Application 'com.rollcredits.game'
+    t =   307.75s Added attachment named 'standing en 08 a talk'
+    t =   307.96s Find the Target Application 'com.rollcredits.game'
+    t =   308.12s Checking existence of `"answer.tip" Any`
+    t =   308.20s Tap "answer.tip" Any
+    t =   308.20s     Wait for com.rollcredits.game to idle
+    t =   308.21s     Find the "answer.tip" Any
+    t =   308.30s     Check for interrupting elements affecting "answer.tip" Button
+    t =   308.55s     Synthesize event
+    t =   309.10s     Wait for com.rollcredits.game to idle
+    t =   309.14s Waiting 10.0s for "caption" Any to exist
+    t =   310.16s     Checking `Expect predicate `existsNoRetry == 1` for object "caption" Any`
+    t =   310.17s         Checking existence of `"caption" Any`
+    t =   310.36s Tap "answer.bye" Any
+    t =   310.36s     Wait for com.rollcredits.game to idle
+    t =   310.41s     Find the "answer.bye" Any
+    t =   311.06s     Check for interrupting elements affecting "answer.bye" Button
+    t =   311.30s     Synthesize event
+    t =   311.66s     Wait for com.rollcredits.game to idle
+    t =   311.67s Waiting 20.0s for "station.light" Any to exist
+    t =   312.72s     Checking `Expect predicate `existsNoRetry == 1` for object "station.light" Any`
+    t =   312.72s         Checking existence of `"station.light" Any`
+    t =   313.11s Waiting 30.0s for "floorTitle" Any to exist
+    t =   314.21s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   314.21s         Checking existence of `"floorTitle" Any`
+    t =   314.35s Find the "floorTitle" Any
+    t =   314.61s Tap "floorTitle" Any
+    t =   314.61s     Wait for com.rollcredits.game to idle
+    t =   314.68s     Find the "floorTitle" Any
+    t =   314.81s     Check for interrupting elements affecting "floorTitle" Button
+    t =   315.45s     Synthesize event
+    t =   316.04s     Wait for com.rollcredits.game to idle
+    t =   316.06s Waiting 5.0s for "skipWish" Any to exist
+    t =   317.09s     Checking `Expect predicate `existsNoRetry == 1` for object "skipWish" Any`
+    t =   317.09s         Checking existence of `"skipWish" Any`
+    t =   318.14s Find the Target Application 'com.rollcredits.game'
+    t =   318.89s Added attachment named 'standing en 09 all that was said'
+    t =   319.23s Find the Target Application 'com.rollcredits.game'
+    t =   319.39s Tap "tip" Any
+    t =   319.39s     Wait for com.rollcredits.game to idle
+    t =   319.41s     Find the "tip" Any
+    t =   319.63s     Check for interrupting elements affecting "tip" Button
+    t =   319.82s     Synthesize event
+    t =   320.19s     Wait for com.rollcredits.game to idle
+    t =   320.24s Waiting 10.0s for "caption" Any to exist
+    t =   321.30s     Checking `Expect predicate `existsNoRetry == 1` for object "caption" Any`
+    t =   321.31s         Checking existence of `"caption" Any`
+    t =   322.34s Find the Target Application 'com.rollcredits.game'
+    t =   322.92s Added attachment named 'standing en 10 a hint'
+    t =   323.07s Find the Target Application 'com.rollcredits.game'
+    t =   323.20s Find the Target Application 'com.rollcredits.game'
+    t =   323.70s Find the Target Application 'com.rollcredits.game'
+    t =   323.85s Waiting 30.0s for "floorTitle" Any to exist
+    t =   324.90s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   324.90s         Checking existence of `"floorTitle" Any`
+    t =   325.62s Find the "floorTitle" Any
+    t =   325.74s Tap "floorTitle" Any
+    t =   325.74s     Wait for com.rollcredits.game to idle
+    t =   325.76s     Find the "floorTitle" Any
+    t =   326.01s     Check for interrupting elements affecting "floorTitle" Button
+    t =   326.26s     Synthesize event
+    t =   326.62s     Wait for com.rollcredits.game to idle
+    t =   326.62s Waiting 5.0s for "skipWish" Any to exist
+    t =   327.69s     Checking `Expect predicate `existsNoRetry == 1` for object "skipWish" Any`
+    t =   327.69s         Checking existence of `"skipWish" Any`
+    t =   327.81s Tap "skipWish" Any
+    t =   327.81s     Wait for com.rollcredits.game to idle
+    t =   327.81s     Find the "skipWish" Any
+    t =   328.04s     Check for interrupting elements affecting "skipWish" Button
+    t =   328.28s     Synthesize event
+    t =   328.63s     Wait for com.rollcredits.game to idle
+    t =   329.68s Waiting 30.0s for "floorTitle" Any to exist
+    t =   330.71s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   330.72s         Checking existence of `"floorTitle" Any`
+    t =   331.09s         Capturing element debug description
+    t =   331.68s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   331.68s         Checking existence of `"floorTitle" Any`
+    t =   332.08s         Capturing element debug description
+    t =   332.72s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   332.73s         Checking existence of `"floorTitle" Any`
+    t =   333.03s         Capturing element debug description
+    t =   333.72s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   333.72s         Checking existence of `"floorTitle" Any`
+    t =   333.98s         Capturing element debug description
+    t =   334.73s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   334.74s         Checking existence of `"floorTitle" Any`
+    t =   335.05s         Capturing element debug description
+    t =   335.76s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   335.76s         Checking existence of `"floorTitle" Any`
+    t =   336.36s         Capturing element debug description
+    t =   336.69s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   336.69s         Checking existence of `"floorTitle" Any`
+    t =   336.88s         Capturing element debug description
+    t =   337.69s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   337.69s         Checking existence of `"floorTitle" Any`
+    t =   337.93s         Capturing element debug description
+    t =   338.75s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   338.76s         Checking existence of `"floorTitle" Any`
+    t =   338.93s Find the "floorTitle" Any
+    t =   339.00s Tap "floorTitle" Any
+    t =   339.00s     Wait for com.rollcredits.game to idle
+    t =   339.01s     Find the "floorTitle" Any
+    t =   339.18s     Check for interrupting elements affecting "floorTitle" Button
+    t =   339.58s     Synthesize event
+    t =   340.00s     Wait for com.rollcredits.game to idle
+    t =   340.01s Waiting 5.0s for "skipWish" Any to exist
+    t =   341.03s     Checking `Expect predicate `existsNoRetry == 1` for object "skipWish" Any`
+    t =   341.03s         Checking existence of `"skipWish" Any`
+    t =   341.13s Tap "skipWish" Any
+    t =   341.13s     Wait for com.rollcredits.game to idle
+    t =   341.14s     Find the "skipWish" Any
+    t =   341.24s     Check for interrupting elements affecting "skipWish" Button
+    t =   341.84s     Synthesize event
+    t =   342.17s     Wait for com.rollcredits.game to idle
+    t =   343.19s Waiting 30.0s for "floorTitle" Any to exist
+    t =   344.26s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   344.26s         Checking existence of `"floorTitle" Any`
+    t =   344.55s         Capturing element debug description
+    t =   345.21s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   345.21s         Checking existence of `"floorTitle" Any`
+    t =   345.52s         Capturing element debug description
+    t =   346.24s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   346.24s         Checking existence of `"floorTitle" Any`
+    t =   346.43s         Capturing element debug description
+    t =   347.29s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   347.29s         Checking existence of `"floorTitle" Any`
+    t =   347.51s         Capturing element debug description
+    t =   348.25s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   348.25s         Checking existence of `"floorTitle" Any`
+    t =   348.56s         Capturing element debug description
+    t =   349.25s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   349.26s         Checking existence of `"floorTitle" Any`
+    t =   349.98s         Capturing element debug description
+    t =   350.28s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   350.28s         Checking existence of `"floorTitle" Any`
+    t =   351.02s         Capturing element debug description
+    t =   351.23s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   351.23s         Checking existence of `"floorTitle" Any`
+    t =   351.94s         Capturing element debug description
+    t =   352.25s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   352.25s         Checking existence of `"floorTitle" Any`
+    t =   352.54s         Capturing element debug description
+    t =   353.19s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   353.19s         Checking existence of `"floorTitle" Any`
+    t =   353.31s Find the "floorTitle" Any
+    t =   353.58s Tap "floorTitle" Any
+    t =   353.58s     Wait for com.rollcredits.game to idle
+    t =   353.61s     Find the "floorTitle" Any
+    t =   353.92s     Check for interrupting elements affecting "floorTitle" Button
+    t =   354.45s     Synthesize event
+    t =   355.05s     Wait for com.rollcredits.game to idle
+    t =   355.12s Waiting 5.0s for "skipWish" Any to exist
+    t =   356.16s     Checking `Expect predicate `existsNoRetry == 1` for object "skipWish" Any`
+    t =   356.16s         Checking existence of `"skipWish" Any`
+    t =   356.28s Tap "skipWish" Any
+    t =   356.28s     Wait for com.rollcredits.game to idle
+    t =   356.28s     Find the "skipWish" Any
+    t =   356.40s     Check for interrupting elements affecting "skipWish" Button
+    t =   356.58s     Synthesize event
+    t =   356.91s     Wait for com.rollcredits.game to idle
+    t =   357.93s Waiting 30.0s for "floorTitle" Any to exist
+    t =   358.96s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   358.97s         Checking existence of `"floorTitle" Any`
+    t =   359.55s         Capturing element debug description
+    t =   359.99s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   360.01s         Checking existence of `"floorTitle" Any`
+    t =   360.70s         Capturing element debug description
+    t =   361.00s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   361.01s         Checking existence of `"floorTitle" Any`
+    t =   361.57s         Capturing element debug description
+    t =   361.99s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   361.99s         Checking existence of `"floorTitle" Any`
+    t =   362.47s         Capturing element debug description
+    t =   362.99s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   362.99s         Checking existence of `"floorTitle" Any`
+    t =   363.31s         Capturing element debug description
+    t =   363.94s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   363.94s         Checking existence of `"floorTitle" Any`
+    t =   364.20s         Capturing element debug description
+    t =   364.94s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   364.94s         Checking existence of `"floorTitle" Any`
+    t =   365.23s         Capturing element debug description
+    t =   365.97s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   365.97s         Checking existence of `"floorTitle" Any`
+    t =   366.54s         Capturing element debug description
+    t =   366.98s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   366.99s         Checking existence of `"floorTitle" Any`
+    t =   367.40s         Capturing element debug description
+    t =   367.94s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   367.94s         Checking existence of `"floorTitle" Any`
+    t =   368.19s         Capturing element debug description
+    t =   368.94s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   368.94s         Checking existence of `"floorTitle" Any`
+    t =   369.13s Find the "floorTitle" Any
+    t =   369.22s Waiting 30.0s for "floorTitle" Any to exist
+    t =   370.24s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   370.25s         Checking existence of `"floorTitle" Any`
+    t =   370.37s Find the "floorTitle" Any
+    t =   370.52s Waiting 30.0s for "floorTitle" Any to exist
+    t =   371.55s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   371.55s         Checking existence of `"floorTitle" Any`
+    t =   371.74s Find the "floorTitle" Any
+    t =   371.90s Waiting 30.0s for "floorTitle" Any to exist
+    t =   372.96s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   372.96s         Checking existence of `"floorTitle" Any`
+    t =   373.36s Find the "floorTitle" Any
+    t =   373.48s Find the Target Application 'com.rollcredits.game'
+    t =   374.48s Find the Target Application 'com.rollcredits.game'
+    t =   375.18s Added attachment named 'standing en 11 the way to a cross'
+    t =   375.34s Find the Target Application 'com.rollcredits.game'
+    t =   375.53s Checking existence of `"reason" Any`
+    t =   375.99s Checking existence of `"follow" Any`
+    t =   376.10s Tap "follow" Any
+    t =   376.11s     Wait for com.rollcredits.game to idle
+    t =   376.12s     Find the "follow" Any
+    t =   376.27s     Check for interrupting elements affecting "follow" Button
+    t =   376.57s     Synthesize event
+    t =   377.08s     Wait for com.rollcredits.game to idle
+    t =   377.12s Waiting 5.0s for "reason" Any to exist
+    t =   378.19s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   378.19s         Checking existence of `"reason" Any`
+    t =   379.10s         Capturing element debug description
+    t =   379.20s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   379.20s         Checking existence of `"reason" Any`
+    t =   379.58s         Capturing element debug description
+    t =   380.12s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   380.12s         Checking existence of `"reason" Any`
+    t =   380.65s         Capturing element debug description
+    t =   381.15s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   381.16s         Checking existence of `"reason" Any`
+    t =   381.60s         Capturing element debug description
+    t =   382.12s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   382.12s         Checking existence of `"reason" Any`
+    t =   382.42s         Capturing element debug description
+    t =   382.42s     Checking existence of `"reason" Any`
+    t =   382.89s Collecting debug information to assist test failure triage
+    t =   382.89s     Requesting snapshot of accessibility hierarchy for app with pid 51510
+    t =   383.03s Checking existence of `"reason" Any`
+    t =   383.39s Checking existence of `"follow" Any`
+    t =   383.69s Checking existence of `"use" Any`
+    t =   383.84s Tap "use" Any
+    t =   383.85s     Wait for com.rollcredits.game to idle
+    t =   383.86s     Find the "use" Any
+    t =   384.03s     Check for interrupting elements affecting "use" Button
+    t =   384.29s     Synthesize event
+    t =   384.73s     Wait for com.rollcredits.game to idle
+    t =   385.00s Waiting 5.0s for "reason" Any to exist
+    t =   386.03s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   386.03s         Checking existence of `"reason" Any`
+    t =   386.25s Checking existence of `"reason" Any`
+    t =   386.54s Checking existence of `"reason" Any`
+    t =   386.76s Checking existence of `"reason" Any`
+    t =   386.92s Checking existence of `"reason" Any`
+    t =   387.06s Checking existence of `"reason" Any`
+    t =   387.13s Checking existence of `"reason" Any`
+    t =   387.21s Checking existence of `"reason" Any`
+    t =   387.33s Checking existence of `"reason" Any`
+    t =   387.37s Checking existence of `"reason" Any`
+    t =   387.54s Checking existence of `"reason" Any`
+    t =   387.67s Checking existence of `"reason" Any`
+    t =   388.55s Find the Target Application 'com.rollcredits.game'
+    t =   389.20s Added attachment named 'standing en 12 from a place of the film'
+    t =   389.33s Find the Target Application 'com.rollcredits.game'
+    t =   389.44s Tap "use" Any
+    t =   389.44s     Wait for com.rollcredits.game to idle
+    t =   389.45s     Find the "use" Any
+    t =   389.53s     Check for interrupting elements affecting "use" Button
+    t =   390.06s     Synthesize event
+    t =   390.45s     Wait for com.rollcredits.game to idle
+    t =   390.48s Waiting 30.0s for "enough" Any to exist
+    t =   391.57s     Checking `Expect predicate `existsNoRetry == 1` for object "enough" Any`
+    t =   391.58s         Checking existence of `"enough" Any`
+    t =   392.54s Find the Target Application 'com.rollcredits.game'
+    t =   393.44s Added attachment named 'standing en 13 enough'
+    t =   393.56s Find the Target Application 'com.rollcredits.game'
+    t =   393.83s Tap "back" Any
+    t =   393.83s     Wait for com.rollcredits.game to idle
+    t =   393.86s     Find the "back" Any
+    t =   394.06s     Check for interrupting elements affecting "back" Button
+    t =   394.45s     Synthesize event
+    t =   394.92s     Wait for com.rollcredits.game to idle
+    t =   395.41s Waiting 10.0s for "goOn" Any to exist
+    t =   396.46s     Checking `Expect predicate `existsNoRetry == 1` for object "goOn" Any`
+    t =   396.46s         Checking existence of `"goOn" Any`
+    t =   397.43s Find the Target Application 'com.rollcredits.game'
+    t =   397.87s Added attachment named 'standing en 14 a break'
+    t =   397.97s Tap "goOn" Any
+    t =   397.97s     Wait for com.rollcredits.game to idle
+    t =   397.97s     Find the "goOn" Any
+    t =   398.12s     Check for interrupting elements affecting "goOn" Button
+    t =   398.30s     Synthesize event
+    t =   398.67s     Wait for com.rollcredits.game to idle
+    t =   398.69s Waiting 10.0s for "enough" Any to exist
+    t =   399.73s     Checking `Expect predicate `existsNoRetry == 1` for object "enough" Any`
+    t =   399.74s         Checking existence of `"enough" Any`
+    t =   400.19s Tap "enough" Any
+    t =   400.19s     Wait for com.rollcredits.game to idle
+    t =   400.23s     Find the "enough" Any
+    t =   400.68s     Check for interrupting elements affecting "enough" Button
+    t =   400.94s     Synthesize event
+    t =   401.38s     Wait for com.rollcredits.game to idle
+    t =   402.89s Waiting 30.0s for "crewPass" Any to exist
+    t =   403.95s     Checking `Expect predicate `existsNoRetry == 1` for object "crewPass" Any`
+    t =   403.95s         Checking existence of `"crewPass" Any`
+    t =   405.94s Find the Target Application 'com.rollcredits.game'
+    t =   406.83s Added attachment named 'standing en 15 the card at the door'
+    t =   407.01s Tear Down
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:22: error: -[RollCreditsUITests.InsideUITests testInsideStandingInEnglish] : XCTAssertTrue failed - standing en, 02 how to walk: coach.walk (10.666666984558105, 386.0, 158.3333282470703, 185.0) lies on chevron.up (83.0, 385.99999999999994, 13.666666984558105, 8.0)
+standing en, 02 how to walk: coach.walk (10.666666984558105, 386.0, 158.3333282470703, 185.0) lies on hand.point.up.left.fill (86.66666666666666, 459.3333333333333, 23.666667938232422, 25.666667938232422)
+standing en, 03 how to look round: coach.look (207.6666717529297, 424.5833435058594, 154.3333282470703, 155.41665649414062) lies on hand.point.up.left.fill (208.921144633596, 424.5833333333333, 151.49552203307064, 53.5)
+standing en, 04 what is wanted: floorTitle (77.0, 66.0, 280.0, 38.33333333333333) lies on chevron.down (345.66666666666663, 70.66666666666666, 10.0, 6.0)
+standing en, 04 what is wanted: use (176.0, 645.3333333333333, 202.0, 42.0) lies on viewfinder (191.66666666666666, 659.3333333333333, 13.666666984558105, 14.0)
+standing en, 04 what is wanted: station.light (22.0, 731.0, 53.33333333333333, 62.0) lies on lightbulb.fill (42.666666666666664, 742.3333333333334, 12.0, 21.0)
+standing en, 04 what is wanted: station.camera (80.33333333333333, 731.0, 53.66666666666667, 62.0) lies on video.fill (96.66666666666666, 745.6666666666666, 22.0, 14.666666984558105)
+standing en, 04 what is wanted: station.lens (139.0, 731.0, 53.66666666666666, 62.0) lies on camera.aperture (156.66666666666666, 744.0, 18.33333396911624, 18.33333396911621)
+standing en, 04 what is wanted: station.hour (197.66666666666666, 731.0, 53.33333333333334, 59.66666666666663) lies on cloud.sun.fill (211.0, 743.3333333333334, 27.33333396911621, 19.33333396911621)
+standing en, 04 what is wanted: station.print (256.0, 731.0, 53.666666666666686, 62.0) lies on paintpalette.fill (272.0, 744.0, 21.666667938232422, 18.0)
+standing en, 04 what is wanted: station.cuts (314.66666666666663, 731.0, 53.333333333333314, 62.0) lies on scissors (328.99999999999994, 744.0, 24.666667938232422, 18.33333396911621)
+standing en, 05 light: floorTitle (77.0, 66.0, 280.3333333333333, 38.33333333333333) lies on chevron.down (345.99999999999994, 70.66666666666666, 10.0, 6.0)
+standing en, 06 light changed: floorTitle (77.0, 66.0, 280.3333333333333, 38.33333333333333) lies on chevron.down (345.99999999999994, 70.66666666666666, 10.0, 6.0)
+standing en, 06 light changed: chevron.compact.left (24.333333333333336, 558.0, 6.0, 17.999999999999886) lies on chevron.compact.right (24.33333396911621, 558.0, 341.6666564941406, 18.0)
+standing en, 06 light changed: compare (22.0, 751.0, 105.66666666666666, 42.0) lies on film (37.666666666666664, 765.6666666666667, 16.333333969116218, 13.0)
+standing en, 06 light changed: showFrank (236.66666666666666, 751.0, 131.66666666666666, 42.0) lies on eye.fill (252.0, 766.0, 18.666667938232422, 12.0)
+standing en, 05 camera: floorTitle (77.0, 66.0, 280.0, 38.33333333333333) lies on chevron.down (345.66666666666663, 70.66666666666666, 10.0, 6.0)
+standing en, 05 camera: compare (22.0, 751.0, 105.66666666666666, 42.0) lies on film (37.666666666666664, 765.6666666666667, 16.333333969116218, 13.0)
+standing en, 05 camera: showFrank (236.33333333333331, 751.0, 131.66666666666669, 42.0) lies on eye.fill (251.66666666666666, 766.0, 18.666667938232393, 12.0)
+standing en, 06 camera changed: floorTitle (77.0, 66.0, 280.0, 38.33333333333333) lies on chevron.down (345.66666666666663, 70.66666666666666, 10.0, 6.0)
+standing en, 06 camera changed: compare (22.0, 751.0, 105.66666666666666, 42.0) lies on film (37.666666666666664, 765.6666666666667, 16.333333969116218, 13.0)
+standing en, 06 camera changed: showFrank (236.33333333333331, 751.0, 131.66666666666669, 42.0) lies on eye.fill (251.66666666666666, 766.0, 18.666667938232393, 12.0)
+standing en, 05 lens: floorTitle (77.0, 66.0, 280.3333333333333, 38.33333333333333) lies on chevron.down (345.99999999999994, 70.66666666666666, 10.0, 6.0)
+standing en, 05 lens: compare (22.0, 751.0, 105.66666666666666, 42.0) lies on film (37.666666666666664, 765.6666666666667, 16.333333969116218, 13.0)
+standing en, 05 lens: showFrank (236.66666666666666, 751.0, 131.66666666666666, 42.0) lies on eye.fill (252.0, 766.0, 18.666667938232422, 12.0)
+standing en, 06 lens changed: floorTitle (77.0, 66.0, 280.0, 38.33333333333333) lies on chevron.down (345.66666666666663, 70.66666666666666, 10.0, 6.0)
+standing en, 06 lens changed: chevron.compact.left (24.333333333333336, 558.0, 6.0, 17.999999999999886) lies on chevron.compact.right (24.33333396911621, 558.0, 341.33331298828125, 18.0)
+standing en, 06 lens changed: compare (22.0, 751.0, 105.66666666666666, 42.0) lies on film (37.666666666666664, 765.6666666666667, 16.333333969116218, 13.0)
+standing en, 06 lens changed: showFrank (236.33333333333331, 751.0, 131.66666666666669, 42.0) lies on eye.fill (251.66666666666666, 766.0, 18.666667938232393, 12.0)
+standing en, 05 hour: floorTitle (77.0, 66.0, 280.0, 38.33333333333333) lies on chevron.down (345.66666666666663, 70.66666666666666, 10.0, 6.0)
+standing en, 05 hour: compare (22.0, 751.0, 105.66666666666666, 42.0) lies on film (37.666666666666664, 765.6666666666667, 16.333333969116218, 13.0)
+standing en, 05 hour: showFrank (236.33333333333331, 751.0, 131.66666666666669, 42.0) lies on eye.fill (251.66666666666666, 766.0, 18.666667938232393, 12.0)
+standing en, 06 hour changed: floorTitle (77.0, 66.0, 280.0, 38.33333333333333) lies on chevron.down (345.66666666666663, 70.66666666666666, 10.0, 6.0)
+standing en, 06 hour changed: chevron.compact.left (24.333333333333336, 558.0, 6.0, 17.999999999999886) lies on chevron.compact.right (24.33333396911621, 558.0, 341.33331298828125, 18.0)
+standing en, 06 hour changed: compare (22.0, 751.0, 105.66666666666666, 42.0) lies on film (37.666666666666664, 765.6666666666667, 16.333333969116218, 13.0)
+standing en, 06 hour changed: showFrank (236.33333333333331, 751.0, 131.66666666666669, 42.0) lies on eye.fill (251.66666666666666, 766.0, 18.666667938232393, 12.0)
+standing en, 05 print: square hangs over the edge, (561.6666666666666, 561.0, 12.0, 12.0) on (0.0, 0.0, 390.0, 844.0)
+standing en, 05 print: floorTitle (77.0, 66.0, 280.0, 38.33333333333333) lies on chevron.down (345.66666666666663, 70.66666666666666, 10.0, 6.0)
+standing en, 05 print: compare (22.0, 751.0, 105.66666666666666, 42.0) lies on film (37.666666666666664, 765.6666666666667, 16.333333969116218, 13.0)
+standing en, 05 print: showFrank (236.33333333333331, 751.0, 131.66666666666669, 42.0) lies on eye.fill (251.66666666666666, 766.0, 18.666667938232393, 12.0)
+standing en, 06 print changed: square hangs over the edge, (555.6666666666666, 561.0, 12.0, 12.0) on (0.0, 0.0, 390.0, 844.0)
+standing en, 06 print changed: floorTitle (77.0, 66.0, 280.0, 38.33333333333333) lies on chevron.down (345.66666666666663, 70.66666666666666, 10.0, 6.0)
+standing en, 06 print changed: compare (22.0, 751.0, 105.66666666666666, 42.0) lies on film (37.666666666666664, 765.6666666666667, 16.333333969116218, 13.0)
+standing en, 06 print changed: showFrank (236.33333333333331, 751.0, 131.66666666666669, 42.0) lies on eye.fill (251.66666666666666, 766.0, 18.666667938232393, 12.0)
+standing en, 05 cuts: floorTitle (77.0, 66.0, 280.0, 38.33333333333333) lies on chevron.down (345.66666666666663, 70.66666666666666, 10.0, 6.0)
+standing en, 05 cuts: compare (22.0, 751.0, 105.66666666666666, 42.0) lies on film (37.666666666666664, 765.6666666666667, 16.333333969116218, 13.0)
+standing en, 05 cuts: showFrank (236.33333333333331, 751.0, 131.66666666666669, 42.0) lies on eye.fill (251.66666666666666, 766.0, 18.666667938232393, 12.0)
+standing en, 06 cuts changed: floorTitle (77.0, 66.0, 280.0, 38.33333333333333) lies on chevron.down (345.66666666666663, 70.66666666666666, 10.0, 6.0)
+standing en, 06 cuts changed: chevron.compact.left (24.333333333333336, 558.0, 6.0, 17.999999999999886) lies on chevron.compact.right (24.33333396911621, 558.0, 341.33331298828125, 18.0)
+standing en, 06 cuts changed: compare (22.0, 751.0, 105.66666666666666, 42.0) lies on film (37.666666666666664, 765.6666666666667, 16.333333969116218, 13.0)
+standing en, 06 cuts changed: showFrank (236.33333333333331, 751.0, 131.66666666666669, 42.0) lies on eye.fill (251.66666666666666, 766.0, 18.666667938232393, 12.0)
+standing en, 07 the large picture: compare (22.0, 751.0, 105.66666666666666, 42.0) lies on film (37.666666666666664, 765.6666666666666, 16.333333969116218, 13.0)
+standing en, 07 what Frank says: use (176.0, 628.0, 202.0, 42.0) lies on viewfinder (191.66666666666666, 642.0, 13.666666984558105, 14.0)
+standing en, 07 what Frank says: station.light (22.0, 731.0, 53.66666666666666, 62.0) lies on lightbulb.fill (42.666666666666664, 742.3333333333334, 12.0, 21.0)
+standing en, 07 what Frank says: station.camera (80.66666666666666, 731.0, 53.33333333333334, 62.0) lies on video.fill (96.99999999999999, 745.6666666666666, 22.000000000000014, 14.666666984558105)
+standing en, 07 what Frank says: station.lens (139.0, 731.0, 53.66666666666666, 62.0) lies on camera.aperture (156.66666666666666, 744.0, 18.33333396911624, 18.33333396911621)
+standing en, 07 what Frank says: station.hour (197.66666666666666, 731.0, 53.33333333333334, 59.66666666666663) lies on cloud.sun.fill (211.0, 743.3333333333334, 27.33333396911621, 19.33333396911621)
+standing en, 07 what Frank says: station.print (256.0, 731.0, 53.666666666666686, 62.0) lies on paintpalette.fill (272.0, 744.0, 21.666667938232422, 18.0)
+standing en, 07 what Frank says: station.cuts (314.66666666666663, 731.0, 53.333333333333314, 62.0) lies on scissors (328.99999999999994, 744.0, 24.666667938232422, 18.33333396911621)
+standing en, 09 all that was said: floorTitle (77.0, 66.0, 280.0, 38.33333333333333) lies on chevron.up (345.66666666666663, 70.66666666666666, 10.0, 6.0)
+standing en, 09 all that was said: tip (77.0, 151.0, 137.33333333333331, 42.0) lies on lightbulb.fill (92.66666666666666, 163.66666666666669, 9.666666984558105, 16.666667938232393)
+standing en, 09 all that was said: skipWish (77.0, 200.0, 135.66666666666666, 42.0) lies on forward.end.fill (92.66666666666666, 215.33333333333334, 13.666666984558105, 11.333333969116211)
+standing en, 09 all that was said: use (243.0, 621.0, 135.0, 42.0) lies on bubble.left.fill (258.6666666666667, 634.6666666666666, 15.666666984558105, 14.666666984558105)
+standing en, 09 all that was said: tip (230.66666666666666, 680.0, 137.33333333333334, 42.0) lies on lightbulb.fill (246.33333333333331, 692.6666666666666, 9.666666984558105, 16.666667938232422)
+standing en, 09 all that was said: station.light (22.0, 731.0, 53.33333333333333, 62.0) lies on lightbulb.fill (42.666666666666664, 742.3333333333334, 12.0, 21.0)
+standing en, 09 all that was said: station.camera (80.33333333333333, 731.0, 53.66666666666667, 62.0) lies on video.fill (96.66666666666666, 745.6666666666666, 22.0, 14.666666984558105)
+standing en, 09 all that was said: station.lens (139.0, 731.0, 53.66666666666666, 62.0) lies on camera.aperture (156.66666666666666, 744.0, 18.33333396911624, 18.33333396911621)
+standing en, 09 all that was said: station.hour (197.66666666666666, 731.0, 53.33333333333334, 59.66666666666663) lies on cloud.sun.fill (211.0, 743.3333333333334, 27.33333396911621, 19.33333396911621)
+standing en, 09 all that was said: station.print (256.0, 731.0, 53.666666666666686, 62.0) lies on paintpalette.fill (272.0, 744.0, 21.666667938232422, 18.0)
+standing en, 09 all that was said: station.cuts (314.66666666666663, 731.0, 53.333333333333314, 62.0) lies on scissors (328.99999999999994, 744.0, 24.666667938232422, 18.33333396911621)
+standing en, 10 a hint: use (243.0, 645.3333333333333, 135.0, 42.0) lies on bubble.left.fill (258.6666666666667, 658.9999999999999, 15.666666984558105, 14.666666984558105)
+standing en, 10 a hint: station.light (22.0, 731.0, 53.66666666666666, 62.0) lies on lightbulb.fill (42.666666666666664, 742.3333333333334, 12.0, 21.0)
+standing en, 10 a hint: station.camera (80.66666666666666, 731.0, 53.33333333333334, 62.0) lies on video.fill (96.99999999999999, 745.6666666666666, 22.000000000000014, 14.666666984558105)
+standing en, 10 a hint: station.lens (139.0, 731.0, 53.66666666666666, 62.0) lies on camera.aperture (156.66666666666666, 744.0, 18.33333396911624, 18.33333396911621)
+standing en, 10 a hint: station.hour (197.66666666666666, 731.0, 53.33333333333334, 59.66666666666663) lies on cloud.sun.fill (211.0, 743.3333333333334, 27.33333396911621, 19.33333396911621)
+standing en, 10 a hint: station.print (256.0, 731.0, 53.666666666666686, 62.0) lies on paintpalette.fill (272.0, 744.0, 21.666667938232422, 18.0)
+standing en, 10 a hint: station.cuts (314.66666666666663, 731.0, 53.333333333333314, 62.0) lies on scissors (328.99999999999994, 744.0, 24.666667938232422, 18.33333396911621)
+standing en, 11 the way to a cross: use (243.33333333333331, 621.0, 135.0, 42.0) lies on bubble.left.fill (259.0, 634.6666666666666, 15.666666984558105, 14.666666984558105)
+standing en, 11 the way to a cross: follow (252.0, 680.0, 116.33333333333331, 42.0) lies on figure.walk (267.33333333333337, 692.6666666666666, 10.666666984558049, 16.666667938232422)
+standing en, 11 the way to a cross: station.light (22.0, 731.0, 53.33333333333333, 62.0) lies on lightbulb.fill (42.666666666666664, 742.3333333333334, 12.0, 21.0)
+standing en, 11 the way to a cross: station.camera (80.33333333333333, 731.0, 53.66666666666667, 62.0) lies on video.fill (96.66666666666666, 745.6666666666666, 22.0, 14.666666984558105)
+standing en, 11 the way to a cross: station.lens (139.0, 731.0, 53.66666666666666, 62.0) lies on camera.aperture (156.66666666666666, 744.0, 18.33333396911624, 18.33333396911621)
+standing en, 11 the way to a cross: station.hour (197.66666666666666, 731.0, 53.33333333333334, 59.66666666666663) lies on cloud.sun.fill (211.0, 743.3333333333334, 27.33333396911621, 19.33333396911621)
+standing en, 11 the way to a cross: station.print (256.0, 731.0, 53.666666666666686, 62.0) lies on paintpalette.fill (272.0, 744.0, 21.666667938232422, 18.0)
+standing en, 11 the way to a cross: station.cuts (314.66666666666663, 731.0, 53.666666666666686, 62.0) lies on scissors (328.99999999999994, 744.0, 24.666667938232422, 18.33333396911621)
+standing en, 12 from a place of the film: use (84.33333333333333, 760.0, 221.33333333333331, 42.0) lies on arrow.uturn.backward (100.0, 774.3333333333334, 13.333333969116211, 13.333333969116211)
+standing en, 13 enough: use (150.0, 680.0, 102.66666666666666, 42.0) lies on viewfinder (165.66666666666666, 694.0, 13.666666984558105, 14.0)
+standing en, 13 enough: enough (262.66666666666663, 680.0, 105.33333333333331, 42.0) lies on checkmark (278.3333333333333, 695.0, 12.333333969116211, 12.0)
+standing en, 13 enough: station.light (22.0, 731.0, 53.66666666666666, 62.0) lies on lightbulb.fill (42.666666666666664, 742.3333333333334, 12.0, 21.0)
+standing en, 13 enough: station.camera (80.66666666666666, 731.0, 53.33333333333334, 62.0) lies on video.fill (96.99999999999999, 745.6666666666666, 22.000000000000014, 14.666666984558105)
+standing en, 13 enough: station.lens (139.0, 731.0, 53.66666666666666, 62.0) lies on camera.aperture (156.66666666666666, 744.0, 18.33333396911624, 18.33333396911621)
+standing en, 13 enough: station.hour (197.66666666666666, 731.0, 53.33333333333334, 59.66666666666663) lies on cloud.sun.fill (211.0, 743.3333333333334, 27.33333396911621, 19.33333396911621)
+standing en, 13 enough: station.print (256.0, 731.0, 53.666666666666686, 62.0) lies on paintpalette.fill (272.0, 744.0, 21.666667938232422, 18.0)
+standing en, 13 enough: station.cuts (314.66666666666663, 731.0, 53.333333333333314, 62.0) lies on scissors (328.99999999999994, 744.0, 24.666667938232422, 18.33333396911621)
+    t =   408.56s     Tear Down
+    t =   408.56s         Tear Down
