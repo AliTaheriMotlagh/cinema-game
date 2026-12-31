@@ -51,6 +51,8 @@ final class Stage {
     @ObservationIgnored var pilot: ((Double, People) -> (CameraState, Bool))?
     /// An outside clock, such as a playing soundtrack. Nil means the stage keeps its own time.
     @ObservationIgnored var clock: (() -> Double)?
+    /// The film that stands on the stage, if it is one. Whoever leaves the stage touches nothing of the next one.
+    @ObservationIgnored weak var film: FilmPlayer?
     @ObservationIgnored var onTick: ((Double, People) -> Void)?
     @ObservationIgnored private(set) var livePeople: People = [:]
     @ObservationIgnored var showsFlicker = false
@@ -116,6 +118,7 @@ final class Stage {
         isPlaying = performance == nil
         pilot = nil
         clock = nil
+        film = nil
         onTick = nil
         viewer = nil
         hidesGear = false

@@ -119,13 +119,17 @@ final class FilmPlayer {
         show()
     }
 
+    /// Leaves the stage. When the next film stands on it already, its camera and its clock stay as they are.
     func stop() {
         pause()
+        guard game.stage.film === self else { return }
         game.stage.pilot = nil
         game.stage.clock = nil
     }
 
     private func advance() {
+        // The next film has come on while this screen was still going away.
+        if let film = game.stage.film, film !== self { pause(); return }
         time = head.tick()
         let isOver = time >= duration
         if isOver { time = duration }
@@ -168,6 +172,7 @@ final class FilmPlayer {
         let work = film.scenes[index], stage = game.stage
         let (insets, monitor, tick, allowsCamera) = (stage.insets, stage.monitor, stage.onTick, stage.allowsCamera)
         stage.open(Setup(state: work.state, grade: film.shown), performance: work.performance)
+        stage.film = self
         stage.hidesGear = true
         stage.insets = insets
         stage.monitor = monitor
