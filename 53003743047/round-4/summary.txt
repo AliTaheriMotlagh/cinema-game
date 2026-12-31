@@ -12,3 +12,7 @@ Test Case '-[RollCreditsUITests.InsideUITests testInsideStandingInEnglish]' fail
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
 FAIL try-InsideStandingInEnglish (538 s)
 try-InsideLyingInEnglish on iPhone 17e, iOS-26-5
+AppUITests/InsideUITests.swift:22: error: -[RollCreditsUITests.InsideUITests testInsideLyingInEnglish] : XCTAssertTrue failed - lying en, 02 how to walk: coach.walk (123.0, 111.0, 193.0, 185.0) lies on chevron.up (212.66666666666666, 110.99999999999999, 13.666666984558105, 8.0)
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+FAIL try-InsideLyingInEnglish (1105 s)
