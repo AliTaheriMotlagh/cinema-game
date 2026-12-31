@@ -615,3 +615,29 @@ Test Case '-[RollCreditsUITests.InsideUITests testInsideStandingInPersian]' star
 Test Case '-[RollCreditsUITests.InsideUITests testInsideStandingInPersian]' failed (145.158 seconds).
 2026-12-31 18:47:25.954866+0000 RollCreditsUITests-Runner[65479:452756] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
 2026-12-31 18:47:25.956950+0000 RollCreditsUITests-Runner[65479:459798] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-31 18:47:48.286364+0000 RollCreditsUITests-Runner[69827:465163] [Default] Running tests...
+2026-12-31 18:47:48.444936+0000 RollCreditsUITests-Runner[69827:465382] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+2026-12-31 18:47:50.481759+0000 RollCreditsUITests-Runner[69827:465382] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2026-12-31 18:47:50.531.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-31 18:47:50.531.
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-31 18:47:50.532.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 18:47:50.532.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+2026-12-31 18:47:50.924 xcodebuild[62408:443988] [MT] IDETestOperationsObserverDebug: 224.651 elapsed -- Testing started completed.
+2026-12-31 18:47:50.924 xcodebuild[62408:443988] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 18:47:50.924 xcodebuild[62408:443988] [MT] IDETestOperationsObserverDebug: 224.651 sec, +224.651 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/4-try-InsideStandingInPersian.xcresult
+
+Failing tests:
+	InsideUITests.testInsideStandingInPersian()
+
+** TEST FAILED **
+
+Testing started
