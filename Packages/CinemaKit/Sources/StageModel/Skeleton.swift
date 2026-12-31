@@ -161,6 +161,8 @@ public final class ActorRig: Sendable {
     let leftArm: [Int], rightArm: [Int], upper: [Bool]
     /// Every joint of the fingers, from the palm outwards, and how far it bends round something as thick as a pole.
     let leftFingers: [(bone: Int, bend: Float)], rightFingers: [(bone: Int, bend: Float)]
+    /// Cheek, corner of the mouth, brow and shoulder of both sides, and the middle between the brows.
+    let leftFace: [Int], rightFace: [Int], brow: Int
 
     public init(manifest: ActorManifest, clipBones: [String]) {
         self.manifest = manifest
@@ -201,6 +203,9 @@ public final class ActorRig: Sendable {
         }
         leftFingers = fingers("L")
         rightFingers = fingers("R")
+        leftFace = ["LCheek", "LMouthCorner", "LInnerEyebrow", "L UpperArm"].map(bone)
+        rightFace = ["RCheek", "RMouthCorner", "RInnerEyebrow", "R UpperArm"].map(bone)
+        brow = bone("MMiddleEyebrow")
         let first = bone("Spine1")
         var above = [Bool](repeating: false, count: manifest.bones.count)
         for (i, bone) in manifest.bones.enumerated() { above[i] = i == first || (bone.parent >= 0 && above[bone.parent]) }
@@ -421,13 +426,20 @@ public final class ActorRig: Sendable {
         let base = pose.positions[head]
         let eyes = (pose.positions[leftEye] + pose.positions[rightEye]) / 2
         let top = manifest.height - restPositions[head].y
-        return Landmarks(
+        func side(_ bones: [Int]) -> Landmarks.Face.Side {
+            // These bones lie in the skin, but the one of the arm lies in the joint, and over it are muscle and cloth.
+            let arm = pose.positions[bones[3]], neck = pose.positions[neck], cloth: Float = manifest.source.contains("Female") ? 0.056 : 0.072
+            return .init(cheek: pose.positions[bones[0]], mouth: pose.positions[bones[1]], brow: pose.positions[bones[2]], shoulder: simd_mix(neck, arm, SIMD3(0.75, 1, 0.75)) + SIMD3(0, cloth, 0))
+        }
+        var out = Landmarks(
             headTop: base + turn.act(SIMD3(0, top, 0)), eyes: eyes, chin: base + turn.act(SIMD3(0, -0.02, 0.07)),
             mouth: base + turn.act(SIMD3(0, 0.025, 0.1)), nose: base + turn.act(SIMD3(0, 0.07, 0.115)),
             chest: pose.positions[chest], hips: pose.positions[pelvis],
             feet: (pose.positions[leftFoot] + pose.positions[rightFoot]) / 2 - SIMD3(0, 0.09, 0),
             facing: simd_normalize(turn.act(SIMD3(0, 0, 1))), leftHand: pose.positions[leftHand], rightHand: pose.positions[rightHand]
         )
+        out.face = Landmarks.Face(brow: pose.positions[brow], left: side(leftFace), right: side(rightFace))
+        return out
     }
 }
 
@@ -445,6 +457,17 @@ public struct Landmarks: Hashable, Sendable {
     public var facing: SIMD3<Float>
     public var leftHand: SIMD3<Float>
     public var rightHand: SIMD3<Float>
+    /// What one sees of somebody from near by. Only a real body has it.
+    public var face: Face?
+
+    /// Places on the skin, to a few millimetres.
+    public struct Face: Hashable, Sendable {
+        public struct Side: Hashable, Sendable { public var cheek: SIMD3<Float>, mouth: SIMD3<Float>, brow: SIMD3<Float>, shoulder: SIMD3<Float> }
+
+        public var brow: SIMD3<Float>
+        public var left: Side
+        public var right: Side
+    }
 
     /// Somebody who stands straight, with both hands down.
     public init(standing height: Float, at feet: SIMD3<Float>, facing: SIMD3<Float>) {

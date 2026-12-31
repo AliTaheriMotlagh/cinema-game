@@ -319,6 +319,7 @@ public struct SetDay: Sendable {
         case "set.direct": { DirectGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.call": { CallGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.match": { MatchGame($0.film, story: $0.story, cast: $0.cast, surfaces: $0.surfaces) }
+        case "set.looks": { LooksGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.run": { RunGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.inside": { day in InsideGame(day.film, story: day.story, cast: day.cast, scene: day.inside ?? InsideScene(film: day.film, story: day.story, manifest: day.world.manifest, call: CrewCall(troupe: day.world.floor.troupe, manifest: day.world.manifest))) }
         default: nil

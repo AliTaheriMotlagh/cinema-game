@@ -7,6 +7,7 @@ extension EquipmentModel {
     static let propShelf: [(item: String, models: [String])] = [
         ("prop", [
             "cup", "mug", "tin", "bottle", "canteen", "book", "letter", "hat", "phone", "clock", "radio", "reel", "photo", "news", "torch", "candle", "script", "mobile", "tray", "cable", "taped", "umbrella", "vase",
+            "strand", "crumb", "lint", "mole", "puff", "tissue", "comb", "roller",
         ]),
         ("table", ["folding"]),
     ]
@@ -45,6 +46,8 @@ extension Bench {
         case "taped": cable(isTaped: true)
         case "umbrella": umbrella()
         case "vase": vase()
+        case "strand", "crumb", "lint", "mole": onSkin(model)
+        case "puff", "tissue", "comb", "roller": fromTheCase(model)
         default: part("cup", out: .zero, anchor: v(0, 0.1, 0)) { $0.paperCup() }
         }
     }
@@ -88,6 +91,51 @@ extension Bench {
         }
         // Three cups, each with a band of its own, so that nobody has to lift a lid.
         for (i, band) in [Sculpt.Finish.black, .wood, .yellow].enumerated() { part("cup.\(i + 1)", out: v(0, 0.1, 0)) { s in s.at(v(-0.11 + 0.11 * Float(i), 0.014, 0)) { $0.paperCup(band: band) } } }
+    }
+
+    // MARK: From the make-up case
+
+    /// What a lens finds on somebody from near by. It lies in the plane of the skin, which is towards +z.
+    private mutating func onSkin(_ model: String) {
+        part(model, out: .zero, anchor: .zero) { s in
+            switch model {
+            // Five hairs that hang together, and spread out below.
+            case "strand":
+                for i in 0 ..< 5 {
+                    let q = Float(i) - 2
+                    s.pipe(.black, [v(q * 0.0004, 0.004, -0.006), v(q * 0.0007 + 0.001, -0.02, 0.005), v(q * 0.0014 + 0.004, -0.05, 0.008), v(q * 0.0026 + 0.003, -0.078 - abs(q) * 0.004, 0.004)], 0.00042, sides: 5)
+                }
+            case "crumb":
+                for (x, y, r) in [(Float(0), Float(0), Float(0.0024)), (0.0055, -0.0035, 0.0016), (-0.0035, -0.0065, 0.0019), (0.003, 0.0045, 0.0011)] { s.ball(.wood, v(x, y, 0.0004), r, squash: v(1, 0.8, 0.8)) }
+            case "lint":
+                for i in 0 ..< 7 {
+                    let a = Float(i) * 0.9, r = 0.008 + 0.0035 * sin(Float(i) * 2.3)
+                    s.pipe(.white, [v(-cos(a) * r, 0.0015, -sin(a) * r), v(sin(a) * 0.003, 0.0065, cos(a) * 0.002), v(cos(a + 0.5) * r, 0.002, sin(a + 0.5) * r)], 0.0006, sides: 5)
+                }
+            default: s.ball(.wood, v(0, 0, 0), 0.0021, squash: v(1, 1, 0.55))
+            }
+        }
+    }
+
+    /// What helps against it.
+    private mutating func fromTheCase(_ model: String) {
+        part(model, out: .zero, anchor: .zero) { s in
+            switch model {
+            case "puff":
+                s.turned(.white, from: .zero, along: v(0, 0, 1), [(0, 0), (0, 0.03), (0.006, 0.034), (0.014, 0.033), (0.018, 0.028), (0.018, 0)], sides: 30)
+                s.block(.red, v(0, 0, 0.019), v(0.062, 0.012, 0.0015), round: 0.0005)
+            case "tissue":
+                s.at(v(0, 0, 0.004), turned: 0.3, about: v(0, 0, 1)) { $0.block(.white, .zero, v(0.075, 0.09, 0.0015), round: 0.0006) }
+                s.at(v(0.004, 0.006, 0.009), turned: -0.25, about: v(0, 0, 1)) { $0.block(.white, .zero, v(0.07, 0.08, 0.0015), round: 0.0006) }
+            case "comb":
+                s.block(.black, v(0, 0.024, 0.004), v(0.13, 0.012, 0.0035), round: 0.0015)
+                for i in 0 ..< 26 { s.block(.black, v(-0.0625 + 0.005 * Float(i), 0.008, 0.004), v(0.0018, 0.024, 0.0022), round: 0.0006) }
+            default:
+                s.turned(.white, from: v(-0.05, 0, 0.024), along: v(1, 0, 0), [(0, 0), (0, 0.022), (0.1, 0.022), (0.1, 0)], sides: 28)
+                s.pipe(.steel, [v(0.052, 0, 0.024), v(0.066, 0, 0.024), v(0.068, 0, 0.05), v(0, 0, 0.066)], 0.0025, sides: 8)
+                s.turned(.red, from: v(0, 0, 0.064), along: v(0, 0, 1), [(0, 0), (0, 0.011), (0.09, 0.013), (0.095, 0.01), (0.095, 0)], sides: 18)
+            }
+        }
     }
 
     // MARK: Paper

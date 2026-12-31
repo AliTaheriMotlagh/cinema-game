@@ -19,7 +19,7 @@ public struct FloorTask: Identifiable, Hashable, Sendable {
     /// What whoever does it is called on the call sheet.
     public var job: String { CrewMember.all.first { $0.role == role }?.job ?? Role.named(role).title }
     /// It needs a hand for the feet and one for the eyes at the same time, which the remote of a television has not got.
-    public var needsBothHands: Bool { ["set.boom", "set.frame", "set.lamp", "set.match", "set.direct", "set.inside"].contains(id) }
+    public var needsBothHands: Bool { ["set.boom", "set.frame", "set.lamp", "set.match", "set.looks", "set.direct", "set.inside"].contains(id) }
 
     /// What can be played.
     public static let ready: [FloorTask] = all.filter { SetDay.isReady($0.id) }
@@ -56,6 +56,10 @@ public struct FloorTask: Identifiable, Hashable, Sendable {
         "set.match": [
             "Look at the photograph, then at the set, and at the photograph again. Your eye finds what jumps.", "First the people: which hand, which sleeve. Then what they have touched, and in the end what stands behind them.",
             "Put a thing down where its edge meets another edge in the photograph.", "What is right stays where it is. Never tidy up on a set.",
+        ],
+        "set.looks": [
+            "Always in the same order: hair, skin, mouth, shoulders. Then nothing is forgotten.", "Powder takes the shine away, and too much of it looks like chalk. Two light touches are better than one heavy one.",
+            "What belongs to somebody stays: a mole, a scar, a line. It was in the last picture as well.", "Talk calmly, and never about the scene or the time. They go to the camera with what you leave them.",
         ],
         "set.direct": [
             "Tell people what they want. Nobody can play a feeling.", "First a wide one, so that everybody knows where they are. Then a face for each of them.", "Stay on one side of the line between the two.",
