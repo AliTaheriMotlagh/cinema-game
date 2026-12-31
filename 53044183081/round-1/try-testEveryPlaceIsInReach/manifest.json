@@ -1,0 +1,62 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "8AF95227-4B96-4997-A46B-5242E3D0DCCC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The last scripts_0_09220F3C-BCC9-47A2-A75D-A7D1D9DF3D86.png",
+        "timestamp" : 1798757109.62
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "E1F12EFF-D84D-4888-962F-91284645916E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The end of the board_0_09241D9E-BEF1-4138-A310-758745C55BC1.png",
+        "timestamp" : 1798757039.056
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "6648796C-81D6-4FE8-A131-07EE0D97BF4A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The board after scene 18_0_435A59FA-BD6A-419C-80F4-805753E6C36B.png",
+        "timestamp" : 1798757033.037
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "394C50FC-B634-4A2C-AA6C-479D0F454C36.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The board after scene 12_0_45A004E0-2149-4D15-AAE7-296875747B4A.png",
+        "timestamp" : 1798756999.214
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "F9914848-7852-4324-B16D-54D1AC4554AC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The board after scene 6_0_DD685AC6-2E9E-4FF9-B396-99EBC192B9E7.png",
+        "timestamp" : 1798756978.34
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "55C1648C-C234-4747-A0D7-78AA1AA14D61.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The board of sets_0_BE5B0E34-E07E-4260-8685-215FBC760624.png",
+        "timestamp" : 1798756952.014
+      }
+    ],
+    "testIdentifier" : "RollCreditsUITests/testEveryPlaceIsInReach()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/RollCreditsUITests/testEveryPlaceIsInReach"
+  }
+]

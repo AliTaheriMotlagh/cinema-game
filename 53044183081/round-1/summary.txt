@@ -14,3 +14,8 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testFamousFilms]' passed (252
 	 Executed 1 test, with 0 failures (0 unexpected) in 252.360 (252.366) seconds
 PASS try-testFamousFilms (392 s)
 try-testEveryPlaceIsInReach on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryPlaceIsInReach]' passed (190.030 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 190.030 (190.037) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 190.030 (190.040) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 190.030 (190.043) seconds
+PASS try-testEveryPlaceIsInReach (323 s)
