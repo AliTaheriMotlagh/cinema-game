@@ -36,3 +36,17 @@ error: The file “RollCredits.swiftdoc” couldn’t be opened because there is
 error: The file “RollCredits.swiftmodule” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
 error: The file “RollCredits.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
 FAIL tour-decisions-fa-lying-on-mac (36 s)
+FAIL ios (288 s)
+App/Core/Stage.swift:268:14: error: binary operator '+=' cannot be applied to two 'Int' operands
+App/Core/Stage.swift:268:22: error: binary operator '-' cannot be applied to operands of type 'SIMD2<Float>' and 'Int'
+App/Core/Stage.swift:268:32: error: cannot convert value of type 'Float' to expected argument type 'Int'
+App/Core/Stage.swift:269:12: error: no exact matches in call to global function 'simd_length'
+App/Core/Stage.swift:270:38: error: value of type 'Int' has no member 'x'
+App/Core/Stage.swift:271:68: error: value of type 'Int' has no member 'y'
+App/Core/Stage.swift:79:37: error: invalid redeclaration of 'turn'
+Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:48:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+error: The file “RollCredits.abi.json” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftdoc” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftmodule” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: The file “RollCredits.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'RollCredits' from project 'RollCredits')
+error: the following command failed with exit code 1 but produced no further output
