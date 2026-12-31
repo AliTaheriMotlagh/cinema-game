@@ -176,6 +176,8 @@ public struct FocusGame: FloorGame {
         let isThere = simd_distance(world.place, spot) < 0.5
         world.goal = isThere ? nil : FloorGoal(world.over(spot), radius: 0.4, "Beside the camera")
         if isThere, world.title != "Turn the ring" {
+            // Where the lens looks, there the eyes look too.
+            world.happenings.append(.look(yaw: world.camera.yaw, pitch: -0.04))
             world.title = "Turn the ring"
             world.hint = say("Until the eyes of \(name(first.part)) are sharp.")
         }
