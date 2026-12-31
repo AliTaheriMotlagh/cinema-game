@@ -8,7 +8,7 @@ import Wording
 public struct Variation: Hashable, Identifiable, Sendable {
     /// What can be changed about a scene, by whoever does it on a set.
     public enum Station: String, Codable, CaseIterable, Identifiable, Sendable {
-        case light, camera, lens, hour, print, acting, cuts
+        case light, camera, lens, move, hour, print, acting, cuts
 
         public var id: String { rawValue }
 
@@ -17,6 +17,7 @@ public struct Variation: Hashable, Identifiable, Sendable {
             case .light: "Light"
             case .camera: "Camera|the machine"
             case .lens: "Lens"
+            case .move: "Movement|of a camera"
             case .hour: "Hour and air"
             case .print: "Colour|of a film"
             case .acting: "Acting"
@@ -30,6 +31,7 @@ public struct Variation: Hashable, Identifiable, Sendable {
             case .light: "Where does the light come from?"
             case .camera: "Where do we look from?"
             case .lens: "How much of the room comes along?"
+            case .move: "What does the camera do meanwhile?"
             case .hour: "When is it, and what is in the air?"
             case .print: "What does the audience see of the colours?"
             case .acting: "How much do they show?"
@@ -42,6 +44,7 @@ public struct Variation: Hashable, Identifiable, Sendable {
             case .light: "lightbulb.fill"
             case .camera: "video.fill"
             case .lens: "camera.aperture"
+            case .move: "move.3d"
             case .hour: "cloud.sun.fill"
             case .print: "paintpalette.fill"
             case .acting: "theatermasks.fill"
@@ -88,6 +91,17 @@ public struct Variation: Hashable, Identifiable, Sendable {
     static let lens: [Variation] = [
         Variation(.lens, "wide", "Wide, from near", "The face is as large as before, and behind it there is suddenly the whole room. A wide lens lets near things grow and far things run away. A step towards you becomes a jump."),
         Variation(.lens, "long", "Long, from far", "The face is as large as before, but the room has gone. A long lens brings the wall up close and makes it soft. One person is left, and nothing else to look at."),
+    ]
+
+    // MARK: Movement
+
+    static let move: [Variation] = [
+        Variation(.move, "push", "Slowly closer", "The camera comes a little nearer with every second, and so slowly that nobody notices it. They only notice that it is getting serious. Often it begins when somebody has an idea."),
+        Variation(.move, "pull", "Slowly away", "The camera rolls backwards, and the room grows round somebody. They have not moved at all, and still they are more alone with every second. Many films end like this."),
+        Variation(.move, "vertigo", "Dolly zoom", "The camera rolls in, and the lens opens just as fast. The face stays as large as it was, and the wall behind it runs away. It became famous in “Vertigo”, and it means that somebody loses the ground under their feet."),
+        Variation(.move, "circle", "Round them", "The camera rolls round somebody in an arc. Whatever stands behind them glides past, and they stay in the middle. For this moment the world turns round them."),
+        Variation(.move, "hand", "On the shoulder", "Somebody carries the camera, and it breathes with them. Nothing is quite steady, so it looks as if it had really happened and somebody had just been there. News and war films look like this."),
+        Variation(.move, "whip", "Whip pan", "The camera tears round, and for a moment everything is a smear. When it stops, we look at somebody else. The cut hides in the smear, and the scene gets fast and a little mad."),
     ]
 
     // MARK: Hour and air

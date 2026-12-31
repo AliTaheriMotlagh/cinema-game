@@ -211,7 +211,8 @@ struct ClassicScreen: View {
                     }
                     .frame(maxWidth: px(700), alignment: .leading)
                 }
-                .padding(.leading, px(74)).padding(.trailing, px(20)).padding(.top, px(20)).padding(.bottom, px(34)).frame(maxWidth: px(1160)).frame(maxWidth: .infinity)
+                // An upright phone has its two buttons over the page and not beside it.
+                .padding(.leading, px(room.isNarrow ? 20 : 74)).padding(.trailing, px(20)).padding(.top, px(room.isNarrow ? 62 : 20)).padding(.bottom, px(34)).frame(maxWidth: px(1160)).frame(maxWidth: .infinity)
             }
             BackButton().inCorner()
         }

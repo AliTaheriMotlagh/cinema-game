@@ -147,10 +147,14 @@ struct InsidePhone: View {
 
     /// Everything that somebody can change, by its name.
     private func keys(_ board: InsideBoard) -> some View {
-        HStack(alignment: .top, spacing: px(5)) {
-            ForEach(board.stations, id: \.self) { station in StationKey(host: host, station: station, isChanged: board.changed.contains(station), isWanted: board.step == .begin(station)) }
+        func row(_ stations: some RandomAccessCollection<Variation.Station>) -> some View {
+            HStack(alignment: .top, spacing: px(5)) {
+                ForEach(Array(stations), id: \.self) { station in StationKey(host: host, station: station, isChanged: board.changed.contains(station), isWanted: board.step == .begin(station)) }
+            }
         }
-        .reads()
+        let half = (board.stations.count + 1) / 2
+        // Upright, eight keys side by side would be narrower than a thumb.
+        return Group { if room.isTall { VStack(spacing: px(8)) { row(board.stations.prefix(half)); row(board.stations.dropFirst(half)) } } else { row(board.stations) } }.reads()
     }
 
     /// The film from one of its own places, and why it looks from there.

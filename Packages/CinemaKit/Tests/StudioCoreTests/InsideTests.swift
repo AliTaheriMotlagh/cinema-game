@@ -98,6 +98,41 @@ import Wording
         }
     }
 
+    @Test("A camera that moves keeps the face in the picture, and it moves without a jump", arguments: films)
+    func moves(_ id: String) throws {
+        let inside = try Self.open(id), range = inside.work.range, times = Array(stride(from: range.lowerBound + 0.05, to: range.upperBound, by: 0.1))
+        let play = try #require(inside.work.performance), call = try Self.openBench().call(inside.work), marks = call.people(inside.work.state, play, at: range.lowerBound)
+        // Everybody stands still, so that only the camera moves.
+        func camera(_ way: String, _ time: Double) -> CameraState { inside.setup(Self.version(.move, way), at: time, people: marks, marks: marks).camera }
+        for way in inside.variations(.move).dropFirst() {
+            var largest: Float = 0, lost = 0, widest = 1.0, before: (camera: CameraState, picture: Int)?
+            for time in times {
+                let film = camera(Version.film, time), now = camera(way.way, time), picture = inside.picture(Version(), at: time), about = inside.subject(Version(), at: inside.piece(Version(), at: time).lowerBound + 0.02)
+                largest = max(largest, simd_distance(film.position, now.position) + abs(film.yaw - now.yaw))
+                if let before, before.picture == picture { #expect(simd_distance(before.camera.position, now.position) < 0.3, "\(id) \(way.way) jumps at \(time)") }
+                before = (now, picture)
+                guard way.way != "whip", let face = marks[about], let then = face.framed(by: film), (0.05 ... 0.95).contains(then.eyes.x), (0.05 ... 0.92).contains(then.eyes.y) else { continue }
+                if let seen = face.framed(by: now), (0.02 ... 0.98).contains(seen.eyes.x), (0.02 ... 0.96).contains(seen.eyes.y) {
+                    if way.way == "vertigo" { #expect((0.8 ... 1.25).contains(seen.headHeight / then.headHeight), "\(id): the face goes from \(then.headHeight) to \(seen.headHeight) at \(time)") }
+                } else { lost += 1 }
+                widest = min(widest, now.focalLength / film.focalLength)
+            }
+            #expect(lost == 0, "\(id) \(way.way) loses the face \(lost) times")
+            #expect(largest > (way.way == "hand" ? 0.01 : 0.12), "\(id) \(way.way): nothing moves, only \(largest)")
+            #expect((widest < 0.8) == (way.way == "vertigo"), "\(id) \(way.way): the lens goes to \(widest)")
+        }
+    }
+
+    @Test("Smaller and bigger are the same words at the same moments, and other faces", arguments: all)
+    func acting(_ id: String) throws {
+        let inside = try Self.open(id), film = try #require(inside.play(Version())), small = try #require(inside.play(Self.version(.acting, "smaller"))), big = try #require(inside.play(Self.version(.acting, "bigger")))
+        func strength(_ play: Performance) -> Float { play.tracks.values.flatMap(\.moods).reduce(0) { $0 + $1.strength } }
+        #expect(film == inside.work.performance && strength(small) < strength(film) * 0.6 && strength(big) > strength(film) * 1.4)
+        for other in [small, big] { #expect(other.duration == film.duration && other.lines.map(\.line.time) == film.lines.map(\.line.time)) }
+        let kept = try inside.kept(Keepsake(version: Self.version(.acting, "bigger")), troupe: Self.troupe(inside))
+        #expect(kept.performance == big && kept.intensity > inside.work.intensity * 1.4 && Self.version(.acting, "bigger").jobs == [.direction])
+    }
+
     @Test("Every lamp that somebody chooses stands on the set, and on the side that its name says", arguments: all)
     func lamps(_ id: String) throws {
         let inside = try Self.open(id), hall = inside.manifest.hall, low = hall?.roomLow ?? inside.manifest.low, high = hall?.roomHigh ?? inside.manifest.high
@@ -230,7 +265,7 @@ import Wording
         near[.light] = "side"
         tall[.hour] = "night"
         slow[.cuts] = "speaker"
-        let all = [near, tall, slow, version(.camera, "shoulder"), version(.camera, "eyes"), version(.lens, "wide"), version(.cuts, "fast"), version(.cuts, "never"), version(.light, "below"), Version(about: "a")]
+        let all = [near, tall, slow, version(.camera, "shoulder"), version(.camera, "eyes"), version(.lens, "wide"), version(.cuts, "fast"), version(.cuts, "never"), version(.light, "below"), Version(about: "a")] + ["push", "vertigo", "circle", "hand", "whip"].map { version(.move, $0) }
         return all.filter { one in Variation.Station.allCases.allSatisfy { inside.variation($0, one[$0]) != nil } }
     }
 

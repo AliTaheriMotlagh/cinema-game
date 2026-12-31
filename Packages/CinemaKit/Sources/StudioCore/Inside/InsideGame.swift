@@ -157,6 +157,8 @@ public struct InsideGame: FloorGame {
     /// The scene as the player wants to have it.
     public private(set) var version = Version()
     private var open: Variation.Station?
+    /// How big they play it right now.
+    private var played = Version.film
     private var isComparing = false, isEverywhere = false, isInPicture = false, isRunning = true, isSlow = false
     private var card: (card: InsideBoard.Card, at: SIMD2<Float>, until: Double)?
     private var cuts: [Double] = []
@@ -196,7 +198,7 @@ public struct InsideGame: FloorGame {
         (self.film, self.cast, self.scene) = (film, cast, scene)
     }
 
-    private var stations: [Variation.Station] { [Variation.Station.light, .camera, .lens, .hour, .print, .cuts].filter { scene.variations($0).count > 1 } }
+    private var stations: [Variation.Station] { [Variation.Station.light, .camera, .lens, .move, .hour, .print, .acting, .cuts].filter { scene.variations($0).count > 1 } }
     private var current: InsideWish? { wishes.indices.contains(wish) ? wishes[wish] : nil }
     /// What there is to take home: the scene as it is now, or the last way that the director liked when the player has gone back to the film.
     public var keepsake: Keepsake? {
@@ -389,7 +391,7 @@ public struct InsideGame: FloorGame {
     private var help: Variation.Station? {
         guard let current, hasAsked, wish == 0 || isTipped || tries > 1 else { return nil }
         let wanted = scene.solution(to: current)
-        return [Variation.Station.camera, .light, .hour, .cuts].first { wanted[$0] != Version.film && version[$0] != wanted[$0] } ?? [.cuts, .lens, .light, .hour, .camera, .print].first { version[$0] != wanted[$0] }
+        return [Variation.Station.camera, .light, .hour, .cuts].first { wanted[$0] != Version.film && version[$0] != wanted[$0] } ?? [.cuts, .move, .lens, .light, .hour, .camera, .acting, .print].first { version[$0] != wanted[$0] }
     }
 
     private var step: InsideStep {
@@ -581,6 +583,7 @@ public struct InsideGame: FloorGame {
         if hasAsked, let current, world.hint.isEmpty, !world.isPerforming { world.hint = current.ask.said }
         if visit != nil, !world.isInFinder { stepBack(&world); living = world.living ?? living }
         (living.isRunning, living.isSlow) = (isRunning, isSlow)
+        if played != shown[.acting], let play = scene.play(shown) { (living.play, played) = (play, shown[.acting]) }
         // Nobody can listen to two people at once: while the director speaks, or anybody else to the player, the scene holds its breath.
         for sound in living.step(dt, isHeld: (world.isPerforming || isTalking) && visit == nil) {
             switch sound {
@@ -616,7 +619,7 @@ public struct InsideGame: FloorGame {
         let setup = scene.setup(version, at: time, people: people, marks: marks, exposure: irises[key])
         let now = scene.picture(version, at: time), isCut = isNew || now != picture || dt == 0
         picture = now
-        var camera = isCut ? setup.camera : Self.glide(world.camera, to: setup.camera, 1 - exp(-dt / 0.17))
+        var camera = isCut || scene.isWhipping(version, at: time) ? setup.camera : Self.glide(world.camera, to: setup.camera, 1 - exp(-dt / 0.17))
         camera.support = .sticks
         world.camera = camera
         world.lamps = isNew || dt == 0 ? setup.state.lights : Self.glide(world.lamps, to: setup.state.lights, 1 - exp(-dt / 0.14))

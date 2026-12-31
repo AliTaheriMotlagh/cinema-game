@@ -23,6 +23,8 @@ public struct InsideScene: Sendable {
     /// Whom the film looks at the longest.
     private let main: String
     let props: Props
+    /// The same scene, played smaller and bigger. Every word comes at the same moment, so one can go from one to the other in the middle of a sentence.
+    private let plays: [String: Performance]
     /// Where those stand who belong to the picture and have no words.
     private let bystanders: [SIMD3<Float>]
 
@@ -30,6 +32,7 @@ public struct InsideScene: Sendable {
     /// is all through the play.
     public init(_ film: SceneWork, story: Story, state: StageState, manifest: SetManifest, home: People, moments: [People] = [], grade: Grade? = nil) {
         (work, self.story, self.manifest, self.home) = (film, story, manifest, home)
+        plays = Self.levels.compactMapValues { level in film.performance.map { Self.played($0, level) } }
         var state = state
         state.set = manifest.id
         self.film = state
@@ -70,6 +73,19 @@ public struct InsideScene: Sendable {
         }
         return (each.min() ?? 0) * 0.7 + each.reduce(0, +) / Float(max(1, each.count)) * 0.3
     }
+
+    /// How big they play it, next to how it is in the film.
+    static let levels: [String: Double] = ["smaller": 0.4, "bigger": 1.6]
+
+    /// The same feelings, smaller or bigger, at the same moments.
+    private static func played(_ play: Performance, _ level: Double) -> Performance {
+        var out = play
+        for part in out.tracks.keys { for i in out.tracks[part]!.moods.indices { out.tracks[part]!.moods[i].strength *= Float(level) } }
+        return out
+    }
+
+    /// What the actors do in this version.
+    public func play(_ version: Version) -> Performance? { plays[version[.acting]] ?? work.performance }
 
     /// The people with a part, by the order of the page.
     public var parts: [String] { home.keys.sorted() }
@@ -141,6 +157,7 @@ public struct InsideScene: Sendable {
         case .light: Variation.light
         case .camera: Variation.camera.filter { parts.count > 1 || !["shoulder", "eyes"].contains($0.way) }
         case .lens: Variation.lens
+        case .move: Variation.move
         case .hour: Variation.hour.filter(isNews)
         case .print: story.prints.dropFirst().map { Variation(.print, $0.id, $0.name, $0.why) }
         case .acting: Variation.acting
@@ -170,6 +187,7 @@ public struct InsideScene: Sendable {
         case .light: Variation(.light, Version.film, "As our crew lit it", Self.reasons[isSunny ? .day : work.script.mood, isSunny])
         case .camera: Variation(.camera, Version.film, "As in the film", "Here stood the camera of the film. Walk over to it, look through it, and ask yourself what you would lose from anywhere else.")
         case .lens: Variation(.lens, Version.film, "The lens of the film", "Most of the time a film takes a lens that nobody notices. The room looks as large as it is, and the people look as they do from across a table.")
+        case .move: Variation(.move, Version.film, "It stands still", "The camera stays on its legs and lets the actors do the moving. That says something too: stay here, and look.")
         case .hour: Variation(.hour, Version.film, "The hour of the film", "The script says when it is. Somebody has thought about that: light tells the time before anybody says a word.")
         case .print: story.prints.first.map { Variation(.print, Version.film, $0.name, $0.why) } ?? Variation(.print, Version.film, "The look of the film", "The colours that the film was given in the end.")
         case .acting: Variation(.acting, Version.film, "As our actors play it", "They do something to each other with every line. What you see in their faces is only what is left of it.")
@@ -212,7 +230,7 @@ public struct InsideScene: Sendable {
         air(version[.hour], &state)
         if let exposure { state.camera.exposure = exposure }
         if version[.light] != Version.film { light(version, on: marks ?? people, &state) }
-        state.camera = camera(version, at: time, people: people, stock: state.camera)
+        state.camera = moved(camera(version, at: time, people: people, stock: state.camera), version, at: time, people: people, marks: marks)
         var look = grade
         if version[.print] != Version.film { (look.look, look.lookStrength) = (version[.print], 1) }
         return Setup(state: state, grade: look)
@@ -675,7 +693,7 @@ public struct InsideScene: Sendable {
     }
 
     /// Where a camera has room: in the set, or in the hall before it, where the fourth wall has been rolled away.
-    private func fitted(_ place: SIMD3<Float>) -> SIMD3<Float> {
+    func fitted(_ place: SIMD3<Float>) -> SIMD3<Float> {
         guard let hall = manifest.hall, place.z > manifest.high.z - 0.35 else {
             let low = manifest.low + SIMD3(0.35, 0.22, 0.35), high = manifest.high - SIMD3(0.35, 0.12, 0.35)
             return simd_clamp(place, simd_min(low, high), high)

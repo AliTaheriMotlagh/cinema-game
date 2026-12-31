@@ -15,7 +15,7 @@ public struct Keepsake: Hashable, Sendable {
 public extension Version {
     /// The jobs of a film that somebody has done who made it like this.
     var jobs: Set<FilmProject.Job> {
-        let all: [(Variation.Station, FilmProject.Job)] = [(.light, .lighting), (.hour, .lighting), (.camera, .camera), (.lens, .camera), (.cuts, .editing), (.print, .colour)]
+        let all: [(Variation.Station, FilmProject.Job)] = [(.light, .lighting), (.hour, .lighting), (.camera, .camera), (.lens, .camera), (.move, .camera), (.acting, .direction), (.cuts, .editing), (.print, .colour)]
         return Set(all.filter { self[$0.0] != Self.film }.map(\.1)).union(about == nil ? [] : [.editing])
     }
 }
@@ -41,16 +41,19 @@ public extension InsideScene {
             (out.state.lights, out.state.atmosphere, out.state.practicals, out.isLitByPlayer) = (lit.lights, lit.atmosphere, lit.practicals, true)
             out.expose(lit.camera.exposure, whiteBalance: lit.camera.whiteBalance)
         }
-        guard version.about != nil || [.camera, .lens, .cuts].contains(where: { version[$0] != Version.film }) else { return out }
+        if version[.acting] != Version.film, let other = self.play(version) { (out.performance, out.intensity) = (other, work.intensity * (Self.levels[version[.acting]] ?? 1)) }
+        guard version.about != nil || [.camera, .lens, .move, .cuts].contains(where: { version[$0] != Version.film }) else { return out }
         let step = 0.1, count = Int((play.duration / step).rounded(.up)) + 1, stock = out.state.camera, list = views(version)
         let everybody = (0 ... count).map { people(troupe, at: Double($0) * step) }
         var shots: [Shot] = [], cuts: [Cut] = []
         for view in list.map(\.view).reduce(into: [View]()) { if !$0.contains($1) { $0.append($1) } } {
             let mine = list.indices.filter { list[$0].view == view }, at = list[mine[0]].at, aims = everybody.enumerated().map { camera(version, at: Double($0) * step, cut: at, people: $1, stock: stock) }
             let parts = mine.map { Int(list[$0].from / step) ..< Int(($0 + 1 < list.count ? list[$0 + 1].from : play.duration) / step) + 1 }
-            // Whoever looks out of somebody’s eyes goes where these eyes go. Every other camera stands on its legs.
-            for one in version[.camera] == "eyes" ? [follow(aims, parts)] : stand(aims, on: view.about, everybody, parts, isOver: version[.camera] == "shoulder") {
-                let shot = Shot(id: "\(Self.mine)\(shots.count + 1)", name: name(version, view), angle: angle(version, view), take: Self.shoot(one, each: step, for: play.duration), isPlayers: true)
+            let spans = mine.map { list[$0].from ... max(list[$0].from, $0 + 1 < list.count ? list[$0 + 1].from : work.range.upperBound) }
+            // Whoever looks out of somebody’s eyes goes where these eyes go. Every other camera stands on its legs, and then it does what it is asked to do there.
+            for legs in version[.camera] == "eyes" ? [follow(aims, parts)] : stand(aims, on: view.about, everybody, parts, isOver: version[.camera] == "shoulder") {
+                let one = roll(legs, version, parts, spans, each: step, everybody)
+                let shot = Shot(id: "\(Self.mine)\(shots.count + 1)", name: name(version, view), angle: angle(version, view), take: Self.shoot(one, each: step, for: play.duration) { shaken($0, version, at: $1, in: spans.first { [time = $1] in $0.contains(time) }) }, isPlayers: true)
                 shots.append(shot)
                 // Where the picture came from somebody else, the cut is where it was on the set, and not a few frames earlier.
                 cuts += one.cuts.map { from in Cut(time: mine.first { Int(list[$0].from / step) == from }.map { list[$0].from } ?? Double(from) * step, shot: shot.id) }
@@ -223,8 +226,21 @@ public extension InsideScene {
         return out
     }
 
+    /// The same camera with the move that somebody wants, for as long as the film shows it. `spans` is from when until when that is.
+    private func roll(_ way: Way, _ version: Version, _ parts: [Range<Int>], _ spans: [ClosedRange<Double>], each step: Double, _ everybody: [People]) -> Way {
+        guard Self.rails.contains(version[.move]) else { return way }
+        var out = way
+        for (part, span) in zip(parts, spans) {
+            let part = part.clamped(to: 0 ..< min(everybody.count, way.wanted.count))
+            guard let marks = everybody.indices.contains(part.lowerBound) ? everybody[part.lowerBound] : nil else { continue }
+            for i in part { out.wanted[i] = rolled(way.wanted[i], version, at: min(max(Double(i) * step, span.lowerBound), span.upperBound), in: span, people: everybody[i], marks: marks) }
+            out.jumps.formUnion([part.lowerBound, part.upperBound])
+        }
+        return out
+    }
+
     /// Hands take a moment for everything.
-    private static func shoot(_ way: Way, each step: Double, for duration: Double) -> CameraTake {
+    private static func shoot(_ way: Way, each step: Double, for duration: Double, by hand: (CameraState, Double) -> CameraState) -> CameraTake {
         let wanted = way.wanted
         guard var now = wanted.first else { return CameraTake(base: CameraState()) }
         now.support = .sticks
@@ -241,7 +257,7 @@ public extension InsideScene {
             (aim.yaw, aim.pitch) = (now.yaw + spin.x * dt, now.pitch + spin.y * dt)
             aim.focusDistance = now.focusDistance + (aim.focusDistance - now.focusDistance) * 0.2
             now = aim
-            take.record(now)
+            take.record(hand(now, Double(i) / CameraTake.sampleRate))
         }
         return take
     }

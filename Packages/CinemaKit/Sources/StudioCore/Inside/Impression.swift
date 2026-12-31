@@ -54,6 +54,9 @@ extension InsideScene {
     /// How a face is hidden by its lamp, and how uneasy that makes somebody.
     private static let lamps: [String: (secret: Double, unease: Double)] = ["front": (0, 0), "side": (0.55, 0.12), "below": (0.3, 0.62), "behind": (0.92, 0.22), "above": (0.62, 0.3)]
 
+    /// How uneasy a camera makes somebody that does not stand still.
+    private static let moves: [String: Double] = ["push": 0.1, "vertigo": 0.45, "circle": 0.08, "hand": 0.2, "whip": 0.22]
+
     /// What the picture does to somebody who looks at it.
     public func impression(_ setup: Setup, _ version: Version, people: People, about: String) -> Impression {
         var out = Impression()
@@ -64,13 +67,16 @@ extension InsideScene {
         // Fifteen degrees are a lot already. Whoever is a dot in a large picture is nobody to be afraid of either.
         let above = Double(atan2(gap.y, max(0.05, simd_length(SIMD2(gap.x, gap.z))))) * 180 / .pi
         out[.strength] = 0.5 - above / 40 - 0.4 * max(0, 1 - out[.nearness] / 0.22)
+        // Whoever plays it small keeps something back, and whoever plays it big nothing at all.
+        let acting = version[.acting] == "smaller" ? 0.16 : version[.acting] == "bigger" ? -0.14 : 0, stir = Self.moves[version[.move]] ?? 0
+        if version[.acting] == "bigger" { out[.strength] += 0.1 }
         let hour = version[.hour], light = Self.lamps[version[.light]], isNight = hour == "night" || hour == Version.film && !(6 ... 18.4).contains(work.script.hour)
         // Whoever turns away keeps something to themselves.
         let turned = Double(simd_dot(simd_normalize(SIMD3(face.facing.x, 0, face.facing.z)), simd_normalize(SIMD3(gap.x, 0, gap.z) + SIMD3(0, 0, 1e-5))))
         let dark: [AutoCrew.Mood: Double] = [.day: 0.08, .warm: 0.14], mood = isSunny && hour == Version.film ? 0.08 : hour == "night" ? 0.42 : hour == "dusk" ? 0.25 : dark[work.script.mood] ?? 0.4
-        out[.secret] = (light?.secret ?? mood) + max(0, 0.35 - turned) * 0.35 + (hour == "fog" ? 0.22 : hour == "smoke" ? 0.1 : 0)
+        out[.secret] = (light?.secret ?? mood) + max(0, 0.35 - turned) * 0.35 + (hour == "fog" ? 0.22 : hour == "smoke" ? 0.1 : 0) + acting
         let tilt = abs(Double(camera.roll)) / 0.24, isBent = camera.focalLength < 25 && out[.nearness] > 0.55, fast = version[.cuts] == "fast"
-        out[.unease] = (light?.unease ?? 0) + tilt * 0.6 + (isBent ? 0.22 : 0) + (fast ? 0.3 : 0) + (isNight ? 0.14 : 0) + (hour == "fog" ? 0.18 : hour == "smoke" ? 0.1 : 0) + max(0, abs(out[.strength] - 0.5) - 0.3) * 0.4
+        out[.unease] = (light?.unease ?? 0) + stir + tilt * 0.6 + (isBent ? 0.22 : 0) + (fast ? 0.3 : 0) + (isNight ? 0.14 : 0) + (hour == "fog" ? 0.18 : hour == "smoke" ? 0.1 : 0) + max(0, abs(out[.strength] - 0.5) - 0.3) * 0.4
         return out
     }
 }

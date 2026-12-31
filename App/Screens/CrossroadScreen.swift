@@ -131,7 +131,7 @@ struct CrossroadScreen: View {
 
     private var ending: some View {
         VStack(alignment: .leading, spacing: px(13)) {
-            Text(same == all.count ? say("You went the same way as they did.") : same == 0 ? say("You would have made another film.") : say("You went the same way \(same) times out of \(all.count).")).font(.title(27))
+            Text(same == all.count ? say("You went the same way as they did.") : same == 0 ? say("You would have made another film.") : say("You went the same way \(same) out of \(all.count) times.")).font(.title(27))
                 .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader).accessibilityIdentifier("crossroadsOver")
             Text(say("None of them knew at that time whether it was right. They decided, and then they made it right.")).font(.label(16)).foregroundStyle(.white.opacity(0.85)).lineSpacing(px(2)).fixedSize(horizontal: false, vertical: true)
             Flow(spacing: px(9)) {

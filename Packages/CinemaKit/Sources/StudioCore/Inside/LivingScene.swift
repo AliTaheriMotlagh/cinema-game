@@ -16,7 +16,8 @@ public struct LivingScene: Sendable {
     }
 
     public let actors: [ActorState]
-    let play: Performance
+    /// What they do. Whoever plays it smaller says the same words at the same moment.
+    var play: Performance
     /// The piece of the play that the film shows.
     let range: ClosedRange<Double>
     /// The clock of the play.
