@@ -1,0 +1,50 @@
+Application, 0x10da61b80, pid: 56256, label: 'Roll Credits' <App element pid: 56256>
+  Window (Main), 0x10da61400, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 56256, elementOrHash.elementID: 4440344576.3>
+    Other, 0x10da63ac0, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 56256, elementOrHash.elementID: 4510738944.4>
+      Other, 0x10da60f00, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 56256, elementOrHash.elementID: 4512924928.5>
+        Other, 0x10da603c0, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 56256, elementOrHash.elementID: 4440343552.6>
+          Other, 0x10da63e80, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 56256, elementOrHash.elementID: 4509603520.7>
+            Other, 0x10da61040, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 56256, elementOrHash.elementID: 5020951296.240>
+            Other, 0x10da62300, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 56256, elementOrHash.elementID: 4510268736.376>
+            Other, 0x10da62e40, {{0.0, 0.0}, {844.0, 390.0}}, identifier: 'set', label: 'The set' <AX element pid: 56256, elementOrHash.elementID: 4510263360.377>
+            Other, 0x10da62800, {{47.0, 0.0}, {750.0, 370.0}} <AX element pid: 56256, elementOrHash.elementID: 4510345280.388>
+            Button, 0x10da621c0, {{59.0, 10.0}, {44.0, 44.0}}, identifier: 'back', label: 'Pause' <AX element pid: 56256, elementOrHash.elementID: 4510264704.379>
+            Button, 0x10da62440, {{124.0, 19.0}, {304.0, 38.3}}, identifier: 'floorTitle', label: 'Frank wants, Leave the Director all alone', value: Wish 1 of 4 <AX element pid: 56256, elementOrHash.elementID: 4510426752.420>
+              StaticText, 0x10da62bc0, {{124.0, 19.0}, {67.7, 15.3}}, label: 'Frank wants' <AX element pid: 56256, elementOrHash.elementID: 4510425408.424>
+              Other, 0x10da61f40, {{198.7, 23.7}, {36.0, 6.0}} <AX element pid: 56256, elementOrHash.elementID: 4510419136.425>
+              Image, 0x10da61900, {{416.7, 23.7}, {10.0, 6.0}}, identifier: 'chevron.down', label: 'Go Down' <AX element pid: 56256, elementOrHash.elementID: 4510422720.426>
+              StaticText, 0x10da630c0, {{124.0, 37.3}, {194.3, 20.0}}, label: 'Leave the Director all alone' <AX element pid: 56256, elementOrHash.elementID: 4510418688.427>
+            Other, 0x10da635c0, {{124.0, 64.3}, {304.0, 41.0}}, identifier: 'needle.strength', label: 'Small or strong', value: As tall as you <AX element pid: 56256, elementOrHash.elementID: 4510423616.421>
+              StaticText, 0x10da60140, {{124.0, 64.3}, {78.0, 14.0}}, label: 'Small or strong' <AX element pid: 56256, elementOrHash.elementID: 4510426304.428>
+            Other, 0x10da617c0, {{124.0, 112.3}, {304.0, 41.0}}, identifier: 'needle.nearness', label: 'Far or near', value: Across a table <AX element pid: 56256, elementOrHash.elementID: 4510432128.422>
+              StaticText, 0x10da60640, {{124.0, 112.3}, {56.7, 14.0}}, label: 'Far or near' <AX element pid: 56256, elementOrHash.elementID: 4510430336.429>
+            Other, 0x10da61e00, {{551.9, 9.2}, {233.8, 132.2}}, identifier: 'livePicture', label: 'What the film camera sees' <AX element pid: 56256, elementOrHash.elementID: 4510345728.393>
+              StaticText, 0x127bf0f00, {{572.5, 17.0}, {38.7, 10.0}}, label: 'Your version' <AX element pid: 56256, elementOrHash.elementID: 4510347072.405>
+            Button, 0x127ba8000, {{552.7, 10.0}, {232.3, 130.7}}, identifier: 'finder', label: 'What the film camera sees' <AX element pid: 56256, elementOrHash.elementID: 4510344384.394>
+            StaticText, 0x127ba8140, {{552.3, 145.7}, {232.7, 65.3}}, identifier: 'sceneWords', label: 'Parviz
+If we could film Haji Agha without his noticing it, and he then sees himself on the screen, I think we shall succeed.' <AX element pid: 56256, elementOrHash.elementID: 4510431680.431>
+            Button, 0x127ba8280, {{638.0, 232.0}, {147.0, 42.0}}, identifier: 'use', label: 'Move this lamp ' <AX element pid: 56256, elementOrHash.elementID: 4510341696.395>
+              Image, 0x127ba83c0, {{653.7, 244.7}, {9.7, 16.7}}, identifier: 'lightbulb.fill', label: 'Lightbulb' <AX element pid: 56256, elementOrHash.elementID: 4510342592.406>
+              StaticText, 0x127ba8500, {{672.0, 244.2}, {99.0, 17.7}}, label: 'Move this lamp ' <AX element pid: 56256, elementOrHash.elementID: 4510342144.407>
+            Button, 0x127ba8640, {{69.0, 291.0}, {53.7, 62.0}}, identifier: 'station.light', label: 'Light', value: As in the film <AX element pid: 56256, elementOrHash.elementID: 4510340352.396>
+              Image, 0x127ba8780, {{89.7, 302.3}, {12.0, 21.0}}, identifier: 'lightbulb.fill', label: 'Lightbulb' <AX element pid: 56256, elementOrHash.elementID: 4510341248.408>
+              StaticText, 0x127ba88c0, {{82.9, 339.0}, {25.7, 14.0}}, label: 'Light' <AX element pid: 56256, elementOrHash.elementID: 4510340800.409>
+            Button, 0x127ba8a00, {{127.7, 291.0}, {53.3, 62.0}}, identifier: 'station.camera', label: 'Camera', value: As in the film <AX element pid: 56256, elementOrHash.elementID: 4510338560.397>
+              Image, 0x127ba8b40, {{144.0, 305.7}, {22.0, 14.7}}, identifier: 'video.fill', label: 'Facetime Video Call' <AX element pid: 56256, elementOrHash.elementID: 4510339904.410>
+              StaticText, 0x127ba8c80, {{134.6, 339.0}, {39.7, 14.0}}, label: 'Camera' <AX element pid: 56256, elementOrHash.elementID: 4510339456.411>
+            Button, 0x127ba8dc0, {{186.0, 291.0}, {53.7, 62.0}}, identifier: 'station.lens', label: 'Lens', value: As in the film <AX element pid: 56256, elementOrHash.elementID: 4510337216.398>
+              Image, 0x127ba8f00, {{203.7, 304.0}, {18.3, 18.3}}, identifier: 'camera.aperture', label: 'camera.aperture' <AX element pid: 56256, elementOrHash.elementID: 4510338112.412>
+              StaticText, 0x127ba9040, {{200.2, 339.0}, {25.0, 14.0}}, label: 'Lens' <AX element pid: 56256, elementOrHash.elementID: 4510337664.413>
+            Button, 0x127ba9180, {{244.7, 291.0}, {53.3, 59.7}}, identifier: 'station.hour', label: 'Hour and air', value: As in the film <AX element pid: 56256, elementOrHash.elementID: 4510335872.399>
+              Image, 0x127ba92c0, {{258.0, 303.3}, {27.3, 19.3}}, identifier: 'cloud.sun.fill', label: 'Partly Cloudy' <AX element pid: 56256, elementOrHash.elementID: 4510336768.414>
+              StaticText, 0x127ba9400, {{245.1, 339.0}, {52.7, 11.7}}, label: 'Hour and air' <AX element pid: 56256, elementOrHash.elementID: 4510336320.415>
+            Button, 0x127ba9540, {{303.0, 291.0}, {53.7, 62.0}}, identifier: 'station.print', label: 'Colour', value: As in the film <AX element pid: 56256, elementOrHash.elementID: 4510422272.400>
+              Image, 0x127ba9680, {{319.0, 304.0}, {21.7, 18.0}}, identifier: 'paintpalette.fill', label: 'paintpalette.fill' <AX element pid: 56256, elementOrHash.elementID: 4510334976.416>
+              StaticText, 0x127ba97c0, {{313.2, 339.0}, {33.0, 14.0}}, label: 'Colour' <AX element pid: 56256, elementOrHash.elementID: 4510429888.417>
+            Button, 0x127ba9900, {{361.7, 291.0}, {53.3, 62.0}}, identifier: 'station.cuts', label: 'Cuts', value: As in the film <AX element pid: 56256, elementOrHash.elementID: 4510432576.401>
+              Image, 0x127ba9a40, {{376.0, 304.0}, {24.7, 18.3}}, identifier: 'scissors', label: 'Cut' <AX element pid: 56256, elementOrHash.elementID: 4510421376.418>
+              StaticText, 0x127ba9b80, {{377.2, 339.0}, {22.3, 14.0}}, label: 'Cuts' <AX element pid: 56256, elementOrHash.elementID: 4510420480.419>
+            StaticText, 0x127ba9cc0, {{429.0, 310.2}, {125.0, 17.7}}, identifier: 'nextStep', label: 'Begin here: Camera' <AX element pid: 56256, elementOrHash.elementID: 4510419584.402>
+  Window, 0x127ba9e00, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 56256, elementOrHash.elementID: 4440371712.18>
+    Other, 0x127ba9f40, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 56256, elementOrHash.elementID: 4510154752.20>
+      Other, 0x127baa080, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 56256, elementOrHash.elementID: 4510156992.22>

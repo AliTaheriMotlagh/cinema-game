@@ -8,3 +8,45 @@ graphics memory: 304 MB at most
 Tools/tour.sh: line 103: 68541 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
 PASS tour-looks-fa-lying-on-mac (349 s)
 play-small on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInEnglish]' passed (167.720 seconds).
+Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInPersian]' passed (413.747 seconds).
+	 Executed 4 tests, with 2 tests skipped and 0 failures (0 unexpected) in 616.595 (616.616) seconds
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAPlaceOfOnesOwnGetsNewThings]' passed (46.213 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileEditingAndFilming]' passed (96.926 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileExporting]' passed (142.605 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileRecording]' passed (38.980 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testBothLanguages]' passed (34.519 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testCameraTest]' passed (78.801 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testClosedWhileAway]' passed (45.777 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testCuttingRoom]' passed (146.010 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testDayOnTheJob]' passed (40.324 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testDubbingRoom]' passed (65.000 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryPlaceIsInReach]' passed (107.283 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryStationFitsBothWays]' passed (121.947 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFamousFilms]' passed (106.103 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFilmBuilderToPremiere]' passed (119.842 seconds).
+AppUITests/RollCreditsUITests.swift:541: error: -[RollCreditsUITests.RollCreditsUITests testFirstDayOnTheSet] : XCTAssertTrue failed - The right thumb does not turn the head
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstDayOnTheSet]' failed (73.276 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstLaunchToFinishedLesson]' passed (101.839 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testOwnFilm]' passed (164.088 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testRoundsOfTheQuickGames]' passed (170.587 seconds).
+AppUITests/RollCreditsUITests.swift:593: error: -[RollCreditsUITests.RollCreditsUITests testSceneOnTheSet] : XCTAssertTrue failed - The day never ended
+Test Case '-[RollCreditsUITests.RollCreditsUITests testSceneOnTheSet]' failed (636.252 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testShootingDay]' passed (121.768 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testSolvedBoard]' passed (32.729 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testWheelLetsThePanelScroll]' passed (38.092 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 192.589 (192.602) seconds
+Test Case '-[RollCreditsUITests.TurningUITests testThePictureKeepsItsPlace]' passed (56.172 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtAShift]' passed (29.976 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheMenu]' passed (26.811 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtThePremiere]' passed (35.320 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheVoices]' passed (25.833 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInALesson]' passed (32.342 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInTheHouse]' passed (26.489 seconds).
+AppUITests/TurningUITests.swift:68: error: -[RollCreditsUITests.TurningUITests testTurningOnTheSet] : XCTAssertTrue failed - set: gestures never appeared
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheSet]' failed (122.873 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheTitle]' passed (41.376 seconds).
+	 Executed 9 tests, with 1 failure (0 unexpected) in 397.191 (397.202) seconds
+	 Executed 12 tests, with 1 failure (0 unexpected) in 589.780 (589.806) seconds
+	 Executed 12 tests, with 1 failure (0 unexpected) in 589.780 (589.807) seconds
+FAIL play-small (4539 s)
