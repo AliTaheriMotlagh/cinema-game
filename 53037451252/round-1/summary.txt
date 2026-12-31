@@ -2,3 +2,4 @@
 swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
 PASS lint (19 s)
 FAIL tour-focus-fa-lying-on-mac (0 s)
+SKIP tour-focus-fa-lying-on-small
