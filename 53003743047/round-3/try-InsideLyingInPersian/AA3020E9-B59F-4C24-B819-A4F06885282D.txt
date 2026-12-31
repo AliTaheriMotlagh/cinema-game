@@ -1,0 +1,39 @@
+Application, 0x11448da40, pid: 47084, label: 'Roll Credits' <App element pid: 47084>
+  Window (Main), 0x11448e080, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 47084, elementOrHash.elementID: 4439869440.3>
+    Other, 0x11448de00, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 47084, elementOrHash.elementID: 4510853632.4>
+      Other, 0x11448d400, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 47084, elementOrHash.elementID: 4510481408.5>
+        Other, 0x11448d540, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 47084, elementOrHash.elementID: 4439868416.6>
+          Other, 0x11448d680, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 47084, elementOrHash.elementID: 4509724032.7>
+            Other, 0x11448e6c0, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 47084, elementOrHash.elementID: 4439922944.8>
+            Other, 0x11448df40, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 47084, elementOrHash.elementID: 4510253056.36>
+            Other, 0x11448f5c0, {{0.0, 0.0}, {844.0, 390.0}}, identifier: 'set', label: 'صحنه' <AX element pid: 47084, elementOrHash.elementID: 4510256640.37>
+            Other, 0x11448f200, {{47.0, 0.0}, {750.0, 370.0}} <AX element pid: 47084, elementOrHash.elementID: 4509588032.73>
+            Button, 0x11448ebc0, {{59.0, 10.0}, {44.0, 44.0}}, identifier: 'back', label: 'برگشت' <AX element pid: 47084, elementOrHash.elementID: 4510254848.39>
+            StaticText, 0x11448c780, {{110.5, 9.5}, {238.0, 87.0}}, identifier: 'caption', label: 'فرانک, رژیسور رو تقریبا هیچ‌وقت نمی‌بینم. تصویرت درباره‌ی کیه؟' <AX element pid: 47084, elementOrHash.elementID: 4510298368.496>
+              StaticText, 0x11448c140, {{307.3, 19.0}, {27.7, 19.0}}, label: 'فرانک' <AX element pid: 47084, elementOrHash.elementID: 4510300160.497>
+              StaticText, 0x11448c280, {{124.0, 40.0}, {211.0, 47.0}}, label: 'رژیسور رو تقریبا هیچ‌وقت نمی‌بینم. تصویرت درباره‌ی کیه؟' <AX element pid: 47084, elementOrHash.elementID: 4510287616.498>
+            Other, 0x11448f700, {{478.6, 9.2}, {307.2, 173.5}}, identifier: 'livePicture', label: 'تصویری که دوربین می‌گیرد' <AX element pid: 47084, elementOrHash.elementID: 4510286720.418>
+              StaticText, 0x11448c3c0, {{499.2, 17.0}, {33.0, 12.7}}, label: 'نسخه‌ی تو' <AX element pid: 47084, elementOrHash.elementID: 4510288512.435>
+              StaticText, 0x11448c640, {{582.0, 152.7}, {100.3, 23.3}}, identifier: 'inPicture', label: 'توی قاب ایستاده‌ای' <AX element pid: 47084, elementOrHash.elementID: 4510289408.494>
+            Button, 0x11448c500, {{479.3, 10.0}, {305.7, 172.0}}, identifier: 'finder', label: 'تصویری که دوربین می‌گیرد' <AX element pid: 47084, elementOrHash.elementID: 4510288064.419>
+            Other, 0x11448f980, {{58.5, 191.5}, {727.0, 171.0}}, identifier: 'ways' <AX element pid: 47084, elementOrHash.elementID: 4510275712.450>
+              Button, 0x11448cb40, {{737.0, 203.0}, {38.0, 38.0}}, identifier: 'closeStation', label: 'بستن' <AX element pid: 47084, elementOrHash.elementID: 4510272576.451>
+              StaticText, 0x11448cdc0, {{611.0, 210.2}, {117.0, 23.7}}, label: 'از کجا نگاه می‌کنیم؟' <AX element pid: 47084, elementOrHash.elementID: 4510273472.452>
+              Button, 0x11448cc80, {{237.0, 201.0}, {80.0, 42.0}}, identifier: 'compare', label: 'مقایسه با خود فیلم' <AX element pid: 47084, elementOrHash.elementID: 4510276160.453>
+                Image, 0x11448ee40, {{285.0, 215.7}, {16.3, 13.0}}, identifier: 'film', label: 'Movie' <AX element pid: 47084, elementOrHash.elementID: 4510273920.458>
+                StaticText, 0x11448cf00, {{251.0, 211.0}, {25.3, 22.0}}, label: 'فیلم' <AX element pid: 47084, elementOrHash.elementID: 4510277056.459>
+              Button, 0x11448d040, {{69.0, 201.0}, {159.0, 42.0}}, identifier: 'showFrank', label: 'به فرانک نشان بده' <AX element pid: 47084, elementOrHash.elementID: 4510278848.454>
+                Image, 0x11448c8c0, {{194.0, 216.0}, {18.7, 12.0}}, identifier: 'eye.fill', label: 'Show' <AX element pid: 47084, elementOrHash.elementID: 4510277952.460>
+                StaticText, 0x11448ea80, {{83.0, 211.0}, {102.7, 22.0}}, label: 'به فرانک نشان بده' <AX element pid: 47084, elementOrHash.elementID: 4510274368.461>
+              ScrollView, 0x11448d180, {{69.0, 250.0}, {706.0, 40.0}} <AX element pid: 47084, elementOrHash.elementID: 4440430592.455>
+                Other, 0x11448ca00, {{53.0, 250.0}, {722.0, 40.0}} <AX element pid: 47084, elementOrHash.elementID: 4552144384.462>
+                  Button, 0x11448f340, {{677.0, 251.0}, {98.0, 38.0}}, identifier: 'way.camera.film', label: 'مثل خود فیلم' <AX element pid: 47084, elementOrHash.elementID: 4510282432.463>
+                  Button, 0x11448ed00, {{592.0, 251.0}, {79.0, 38.0}}, identifier: 'way.camera.low', label: 'نگاه به بالا' <AX element pid: 47084, elementOrHash.elementID: 4510281984.464>
+                  Button, 0x11448e800, {{495.3, 251.0}, {90.7, 38.0}}, identifier: 'way.camera.high', label: 'نگاه به پایین' <AX element pid: 47084, elementOrHash.elementID: 4510284224.465>
+                  Button, 0x11448d7c0, {{402.7, 251.0}, {86.7, 38.0}}, identifier: 'way.camera.near', label: 'خیلی نزدیک' <AX element pid: 47084, elementOrHash.elementID: 4510285120.466>
+                  Button, 0x11448dcc0, {{324.0, 251.0}, {72.7, 38.0}}, identifier: 'way.camera.far', label: 'خیلی دور', Selected <AX element pid: 47084, elementOrHash.elementID: 4510284672.467>
+                  Button, 0x11448db80, {{277.0, 251.0}, {41.0, 38.0}}, identifier: 'way.camera.tilted', label: 'کج' <AX element pid: 47084, elementOrHash.elementID: 4510283328.468>
+                  Button, 0x11448e1c0, {{178.3, 251.0}, {92.7, 38.0}}, identifier: 'way.camera.shoulder', label: 'از پشت شانه' <AX element pid: 47084, elementOrHash.elementID: 4510280640.469>
+                  Button, 0x11448e440, {{53.0, 251.0}, {119.3, 38.0}}, identifier: 'way.camera.eyes', label: 'از چشم نفر روبه‌رو' <AX element pid: 47084, elementOrHash.elementID: 4510277504.470>
+              Image, 0x11448d2c0, {{71.3, 261.0}, {6.0, 18.0}}, identifier: 'chevron.compact.left', label: 'chevron.compact.left' <AX element pid: 47084, elementOrHash.elementID: 4510275264.456>
+              StaticText, 0x11448fac0, {{69.0, 297.0}, {706.0, 41.7}}, identifier: 'wayReason', label: 'یک نفر، وسط یک فضای بزرگ. آدم از اینجا تنها دیده می‌شود، یا خنده‌دار. زمین خوردن از نزدیک دردناک است و همان زمین خوردن از دور مردم را می‌خنداند.' <AX element pid: 47084, elementOrHash.elementID: 4510290304.495>
