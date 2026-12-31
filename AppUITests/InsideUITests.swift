@@ -3,7 +3,7 @@ import XCTest
 
 /// Walks into a scene of a real film with one finger. A small glass shows one thing at a time there, so each of these pages is looked at: nothing lies on
 /// anything else, nothing hangs over the edge, and there is always something that leads on. A phone keeps the game on its side. The upright desk belongs to
-/// a narrow window on an iPad, and `Tools/ci/round.sh` lets a phone stand to try it.
+/// an iPad, and `Tools/ci/round.sh` lets a phone stand to try it on the narrowest glass.
 @MainActor
 final class InsideUITests: XCTestCase {
     private struct Thing { var id: String, label: String, value: String, place: CGRect }
@@ -29,8 +29,7 @@ final class InsideUITests: XCTestCase {
     /// From the call sheet to the card at the door, or only through every page of the desk.
     private func walk(lies: Bool, _ language: String, isWhole: Bool = true) throws {
         tour = "\(lies ? "lying" : "standing") \(language)"
-        // An iPad has the desk of a Mac.
-        try XCTSkipIf(UIDevice.current.userInterfaceIdiom == .pad)
+        try XCTSkipIf(lies && UIDevice.current.userInterfaceIdiom == .pad, "An iPad on its side has the desk of a Mac")
         XCUIDevice.shared.orientation = lies ? .landscapeLeft : .portrait
         app.launchArguments = ["-hush", "YES", "-freshStart", "-log", "-language", language, "-openInside", "subject1"]
         app.launch()

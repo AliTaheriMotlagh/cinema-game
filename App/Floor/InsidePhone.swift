@@ -3,7 +3,7 @@ import StudioCore
 import SwiftUI
 import Wording
 
-/// A scene on a small glass. A phone has no room for everything at once, so it shows one thing at a time: at the top what somebody wants, beside it the
+/// A scene on a small glass, or on one that stands. There is no room for everything at once, so it shows one thing at a time: at the top what somebody wants, beside it the
 /// picture of the film camera, and along the lower edge what one does next. What is there and what is not is decided here, and nowhere else.
 struct InsidePhone: View {
     @Environment(\.room) private var room
@@ -14,7 +14,7 @@ struct InsidePhone: View {
     @State private var low: CGFloat = 0
     @State private var high: CGFloat = 0
 
-    static func isWanted(in room: CGSize) -> Bool { room.isShallow || room.isNarrow }
+    static func isWanted(in room: CGSize) -> Bool { room.isShallow || room.isNarrow || room.isTall }
 
     /// What somebody is doing. Each of these has a glass of its own.
     private enum Page: Hashable { case arriving, learning, talking, visiting, looking, choosing, free }

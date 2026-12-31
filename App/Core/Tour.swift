@@ -63,7 +63,8 @@ enum Tour {
             var isOver = false
             game.guide = { await stop("\(scene)-\($0)", seconds: 0.2); isOver = $0 == "after" }
             game.path = [.sets, .inside(scene)]
-            await until(500) { isOver }
+            await until(1500) { isOver }
+            if !isOver { LaunchPlan.log("problem: the walk through \(scene) never came to its end") }
             game.guide = nil
         }
         game.path = []

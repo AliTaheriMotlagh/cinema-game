@@ -83,15 +83,15 @@ tour() { # phase, products folder, how long, device names
     [ "$id" = mac ] || xcrun simctl shutdown "$id"
     [ "$over" = 0 ] && ! grep -q "CRASHED\|no picture\|^problem" "$out/$phase.txt"
 }
-stand() { # The game keeps a phone on its side. Its upright desk belongs to a narrow window on an iPad, which nobody can pull to size here, so for one test a phone may stand.
+stand() { # The game keeps a phone on its side. Its upright desk belongs to an iPad, so for one test on the narrowest glass a phone may stand.
     plutil -replace UISupportedInterfaceOrientations -json '["UIInterfaceOrientationPortrait"]' App/Info.plist; rm -f "$state/made-Release-iphonesimulator"
 }
 play() { # phase, device names or mac
     local phase=$1 target found signing=CODE_SIGNING_ALLOWED=NO only=(); shift
     [[ $phase = try-* ]] && only=("-only-testing:RollCreditsUITests/RollCreditsUITests/${phase#try-}")
-    [[ $phase = try-Inside* ]] && only=("-only-testing:RollCreditsUITests/InsideUITests/test${phase#try-}")
+    [[ $phase = try-Inside* ]] && phone=${phase#try-} && only=("-only-testing:RollCreditsUITests/InsideUITests/test${phone%-on-pad}")
     [[ $phase = turn-* ]] && only=("-only-testing:RollCreditsUITests/TurningUITests")
-    [[ $phase = try-InsideStanding* ]] && stand
+    [[ $phase = try-InsideStanding* && $phase != *-on-pad ]] && stand
     if [ "$1" = mac ]; then
         # The test runner of a Mac has to be signed, if only by this machine. That also tries the game in its sandbox.
         target="platform=macOS,arch=arm64" signing=CODE_SIGN_IDENTITY=-; say "$phase on mac"
@@ -307,6 +307,7 @@ print(json.dumps({'version': plistlib.load(open('build/Build/Products/Release/Ro
         xcrun simctl shutdown "${found%%|*}" > /dev/null 2>&1;;
     play-small) play play-small "iPhone 1[6-9]e" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
     # One test alone: "try-testBothLanguages".
+    try-*-on-pad) play "$phase" "iPad Pro 11" "iPad Pro" && passed "$phase" || failed "$phase";;
     try-*) play "$phase" "iPhone 1[6-9]e" "iPhone 1[67]$" && passed "$phase" || failed "$phase";;
     play-pad) play play-pad "iPad Pro 11" "iPad Pro" && passed "$phase" || failed "$phase";;
     # A phone only ever lies. An iPad turns, and the picture has to turn with it.

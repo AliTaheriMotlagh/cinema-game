@@ -43,9 +43,9 @@ film that a player had saved with one of them still opens.
 the desk lie seven stations: light, camera, lens, hour, colours, acting and cuts, each with several ways and the reason for every one. Four needles say what it
 does to whoever watches. Frank asks for a feeling, one after the other, and there is always more than one way to it. Crosses on the floor show where the camera of
 the film stood; whoever steps on one looks through it and reads why. One key changes between the film and one's own version.
-A small glass has a desk of its own (`App/Floor/InsidePhone.swift`): it shows one thing at a time, what is wanted at the top, the picture beside it, what to
+A small glass, and an iPad that stands, have a desk of their own (`App/Floor/InsidePhone.swift`): it shows one thing at a time, what is wanted at the top, the picture beside it, what to
 do next along the lower edge, and the key to begin with glows. The key that glows leads on until the wish is met, also after somebody has changed everything
-(`InsideGame.help`). A phone keeps the game on its side, so the upright form of this desk is for a narrow window on an iPad.
+(`InsideGame.help`). A phone keeps the game on its side, so the upright form of this desk is for an iPad and its narrow windows.
 
 **The famous films** (`Classics.swift`, `ClassicFilms.swift`, `ClassicLessons.swift`, `ClassicScenes.swift`, `App/Screens/ClassicsScreen.swift`) are
 new in 2.0. A `Classic` is a film with its title, year, director and a sentence on why people still talk about it. A `Homage` ties one
@@ -219,8 +219,8 @@ On GitHub, the `Workshop` workflow runs any list of these phases on one Mac and 
 play-vision tour-small tour-pro tour-large tour-pad tour-mac tour-tv tour-vision tour-days tour-fa tour-fa-small tour-fa-pad
 tour-fa-mac tour-fa-days tour-fa-tv tour-fa-vision tour-own tour-fa-own tour-fa-own-pad tour-own-mac tour-own-tv tour-own-vision voices install pack`. It works on the branch it was started on.
 One long walk has a name that says it all: `tour-inside-fa-lying-on-small` is what to walk through (`inside`, `films`, `quiet`), the language, `lying` or `standing`, and
-`small`, `pro`, `pad` or `mac`. One run by touch alone is `try-` and its name: `try-testBothLanguages`, `try-InsideLyingInPersian`. A `standing` phone is a copy that may
-stand, for the upright desk. Say `image: macos-26` when a Mac with the newest Xcode does not come: that one starts at once, and has the same compiler as `Check`.
+`small`, `pro`, `pad` or `mac`. One run by touch alone is `try-` and its name: `try-testBothLanguages`, `try-InsideLyingInPersian`. `-on-pad` behind it tries it on an iPad. A
+`standing` phone is a copy that may stand, for the upright desk on the narrowest glass. Say `image: macos-26` when a Mac with the newest Xcode does not come: that one starts at once, and has the same compiler as `Check`.
 In a commit message `[again lint]` asks
 for a phase once more, `[follow next]` sends the Mac to another branch, and `[enough]` sends it home.
 Never merge into a branch while a Mac works on it. Its copy has no history, so it reads the messages of the whole other side, finds an old
