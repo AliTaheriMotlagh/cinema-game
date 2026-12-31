@@ -124,6 +124,9 @@ public enum InsideStep: Hashable, Sendable {
 /// to them. A director says what people should feel, and there is more than one way to get there. On the floor lie crosses where the
 /// camera of the film stood.
 public struct InsideGame: FloorGame {
+    /// So near to a cross somebody stands on it: nothing leads there any more, and looking comes before anybody else within reach.
+    static let cross: Float = 0.7
+
     /// A place of the film camera, with the tape that lies on the floor for it.
     struct Spot: Sendable {
         var place: InsideScene.Place
@@ -585,7 +588,7 @@ public struct InsideGame: FloorGame {
         if let until = card?.until, let at = card?.at, visit == nil, world.time > until || simd_distance(at, world.place) > 3 { card = nil }
         // When nobody wants anything any more, an arrow leads to the next cross.
         let next = current == nil && !world.isPerforming && visit == nil ? nearest(world) : nil
-        world.goal = next.map { FloorGoal(world.over(spots[$0].at), radius: 0.7, "Here stood the film camera") }
+        world.goal = next.map { FloorGoal(world.over(spots[$0].at), radius: Self.cross, "Here stood the film camera") }
         if current == nil, hasAsked, !world.isPerforming { world.title = next == nil ? "" : "Where did the film camera stand?" }
     }
 
@@ -688,7 +691,7 @@ public struct InsideGame: FloorGame {
         let near = spots.indices.map { ($0, simd_distance(spots[$0].at, world.place)) }.filter { $0.1 < 0.95 }.sorted { $0.1 < $1.1 }
         var out = near.map { FloorPrompt("place.\($0.0)", "Look as the film looked", at: world.over(spots[$0.0].at, 1.2)) }
         // Whoever stands on a cross wants to look, even if a lamp or an actor is closer to their hands.
-        if let on = near.first, on.1 < 0.5 { return [out[0]] }
+        if let on = near.first, on.1 < Self.cross { return [out[0]] }
         for part in scene.parts { if let body = world.people[part], world.distance(to: body.chest) < 1.5 { out.append(FloorPrompt("mind.\(part)", "Read the thoughts of", name(part).within, at: body.chest)) } }
         if let lamp = world.lamps.filter({ world.distance(to: $0.position) < 1.2 && $0.position.y > 0.6 }).min(by: { world.distance(to: $0.position) < world.distance(to: $1.position) }) { out.append(FloorPrompt("desk.light", "Move this lamp", at: SIMD3(lamp.position.x, 1.3, lamp.position.z))) }
         return out

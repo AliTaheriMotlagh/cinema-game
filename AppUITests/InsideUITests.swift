@@ -121,8 +121,9 @@ final class InsideUITests: XCTestCase {
         // The camera of the film has stood somewhere, and one looks from there.
         XCTAssertNotNil(seen(within: 40) { $0["follow"] ?? $0["use"] }, "\(tour): nothing leads to a cross")
         try page("11 the way to a cross")
+        // Somebody may stand within reach on the way, so the button that walks there goes first.
         for _ in 0 ..< 12 where !element("reason").exists {
-            if element("use").exists { element("use").tap() } else if element("follow").exists { element("follow").tap() }
+            if element("follow").exists { element("follow").tap() } else if element("use").exists { element("use").tap() }
             _ = element("reason").waitForExistence(timeout: 5)
         }
         XCTAssertTrue(element("reason").exists, "\(tour): the cross is never reached")
