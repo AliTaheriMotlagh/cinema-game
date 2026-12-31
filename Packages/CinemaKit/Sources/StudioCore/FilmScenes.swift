@@ -251,7 +251,7 @@ extension FilmSource {
         "suitor": haji, "lesson": haji, "enlist": general, "uniform": general, "author": girlShy, "park": girlShy,
         "murder": FilmSource(
             "doa", writers: "Written by Russell Rouse and Clarence Greene.", language: .english,
-            freedom: "An American film of 1950. Its copyright was not renewed after twenty-eight years, and it ended there and then.",
+            freedom: "An American film of 1950. Its copyright was not renewed in time, and so it ended after twenty-eight years.",
             witness: "Heard in the film, line by line, and listened to a second time where a word was in doubt."
         ),
         "ring": FilmSource(
