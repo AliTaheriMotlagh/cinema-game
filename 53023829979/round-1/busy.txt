@@ -1,14 +1,14 @@
-13059 177216  99.3    00:02 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
-13061 187600  96.6    00:02 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
-13060 207312  68.9    00:02 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
-97637  18496   0.0    06:59 /System/Library/PrivateFrameworks/PhotoLibraryServices.framework/Versions/A/Support/photolibraryd
-95918  15744   0.0    07:31 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker
-93225   8496   0.0    08:33 /usr/sbin/netbiosd
+15118 1329600  34.2    03:01 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+    1  18992   1.1 01:13:14 /sbin/launchd
+  114  29104   0.4 01:13:10 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+ 1011  29648   0.3 01:12:07 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd4061805504
+   86  19392   0.3 01:13:11 /usr/libexec/logd
+  126   9952   0.2 01:13:10 /usr/libexec/opendirectoryd
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                   124733.
-Pages active:                                 117110.
-Pages inactive:                               114274.
-Pages speculative:                              2542.
+Pages free:                                    27963.
+Pages active:                                 158725.
+Pages inactive:                               156846.
+Pages speculative:                              1702.
 Pages throttled:                                   0.
-Pages wired down:                              85360.
-Pages purgeable:                                 623.
+Pages wired down:                              97344.
+Pages purgeable:                                1869.
