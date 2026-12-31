@@ -43,3 +43,7 @@ frames: 26 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-inside-en-lying-on-small (470 s)
 try-InsideLyingInPersian on iPhone 17e, iOS-26-5
+AppUITests/InsideUITests.swift:22: error: -[RollCreditsUITests.InsideUITests testInsideLyingInPersian] : XCTAssertTrue failed - lying fa, 02 how to walk: coach.walk (123.0, 95.66666412353516, 193.33331298828125, 215.66668701171875) lies on chevron.up (212.66666666666666, 95.66666666666666, 13.666666984558105, 8.0)
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+FAIL try-InsideLyingInPersian (1126 s)

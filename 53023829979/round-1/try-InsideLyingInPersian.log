@@ -1553,3 +1553,33 @@ lying fa, 13 enough: use (603.0, 311.0, 172.0, 42.0) lies on viewfinder (745.666
 lying fa, 13 enough: enough (429.0, 311.0, 166.0, 42.0) lies on checkmark (567.0, 326.0, 12.333333969116211, 12.0)
     t =   460.55s     Tear Down
     t =   460.55s         Tear Down
+Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInPersian]' exceeded execution time allowance of 15 minutes. The test may have hung; check Xcode's test report for additional diagnostics. If the test requires additional time, use -[XCTestCase executionTimeAllowance] or one of xcodebuild's command-line overrides.
+
+
+*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/work/cinema-game/cinema-game/out/1-try-InsideLyingInPersian.xcresult
+
+2026-12-31 20:20:04.216991+0000 RollCreditsUITests-Runner[4847:278604] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-31 20:20:06.068.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-31 20:20:06.069.
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-31 20:20:06.069.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 20:20:06.069.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+2026-12-31 20:20:06.548 xcodebuild[69730:190698] [MT] IDETestOperationsObserverDebug: 949.250 elapsed -- Testing started completed.
+2026-12-31 20:20:06.548 xcodebuild[69730:190698] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 20:20:06.548 xcodebuild[69730:190698] [MT] IDETestOperationsObserverDebug: 949.250 sec, +949.250 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-InsideLyingInPersian.xcresult
+
+Failing tests:
+	InsideUITests.testInsideLyingInPersian()
+	InsideUITests.testInsideLyingInPersian()
+
+** TEST FAILED **
+
+Testing started
