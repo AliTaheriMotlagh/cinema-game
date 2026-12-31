@@ -1,0 +1,2 @@
+5799539 An iPad lies down for its pictures too, although nobody turns it [skip ci]
+try-InsideStandingInPersian-on-pad on iPad Pro 11-inch (M5), iOS-26-5
