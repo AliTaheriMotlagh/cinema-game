@@ -230,12 +230,13 @@ public struct LooksGame: FloorGame {
     private func straighten(_ world: inout FloorWorld) { world.happenings.append(.look(yaw: world.camera.yaw, pitch: Self.level)) }
 
     /// The cross goes where the finger goes, and the lens stays with whoever breathes and moves a little.
-    private mutating func follow(_ world: inout FloorWorld) {
+    private mutating func follow(_ dt: Float, _ world: inout FloorWorld) {
         guard let body = body(world) else { return }
         let view = CameraGeometry(world.camera), away = simd_distance(world.camera.position, body.eyes), wide = view.tangent.x * 2 * away, high = view.tangent.y * 2 * away
         let by = SIMD2(Walker.difference(world.camera.yaw, world.yaw), world.pitch - Self.level)
-        aim += SIMD2(by.x / 1.2 * 0.84 * wide, by.y / 0.58 * 0.84 * high) * -1
-        aim += SIMD2(world.lead.go.x * cos(world.camera.yaw) - world.lead.go.y * sin(world.camera.yaw), -(world.lead.go.x * sin(world.camera.yaw) + world.lead.go.y * cos(world.camera.yaw))) * 0.006
+        let go = world.lead.go, c = cos(world.camera.yaw), n = sin(world.camera.yaw)
+        aim += SIMD2(-by.x / 1.2 * 0.84 * wide, by.y / 0.58 * 0.84 * high)
+        aim += SIMD2(go.x * c - go.y * n, -(go.x * n + go.y * c)) * 0.2 * dt
         aim = simd_clamp(aim, SIMD2(-0.26, -0.32), SIMD2(0.26, 0.14))
         point(&world)
         straighten(&world)
@@ -429,13 +430,13 @@ public struct LooksGame: FloorGame {
         case .brief: if !world.isPerforming, run.isSet(world) || world.time > called + 40 { open(&world) }
         case .look:
             left -= Double(dt)
-            follow(&world)
+            follow(dt, &world)
             world.title = place(world)?.name ?? task.title
             world.gauges = [FloorGauge("time", "Until the first positions".said, max(0, left) / limit, good: 0.25 ... 1, text: say("\(max(0, Int(left.rounded(.up)))) seconds"))]
             if calm == nil, !isAsking, world.time >= asksAt, !world.isPerforming { ask(&world) }
             if left <= 0 { check(&world, isLate: true) }
         case .check:
-            follow(&world)
+            follow(dt, &world)
             if world.time > checked + 3.2, !world.isPerforming { judge(&world) }
         case .notes: break
         case .over: if !world.isPerforming { verdict = final }
