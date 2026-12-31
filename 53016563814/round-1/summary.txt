@@ -21,3 +21,5 @@ frames: 31 a second on average, 7 at worst
 graphics memory: 309 MB at most
 Tools/tour.sh: line 99: 43076 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
 PASS tour-match-en-lying-on-mac (110 s)
+swiftlint: 0 warnings, 0 errors. swiftformat would change 2 files.
+FAIL lint (12 s)

@@ -1,0 +1,27 @@
+diff --git a/Packages/CinemaKit/Sources/StudioCore/Floor/MatchGame.swift b/Packages/CinemaKit/Sources/StudioCore/Floor/MatchGame.swift
+index 8749fb3..b07684d 100644
+--- a/Packages/CinemaKit/Sources/StudioCore/Floor/MatchGame.swift
++++ b/Packages/CinemaKit/Sources/StudioCore/Floor/MatchGame.swift
+@@ -318,8 +318,7 @@ public struct MatchGame: FloorGame {
+         for far in [Float(0.3), 0.26, 0.36, 0.22] {
+             for turn in turns {
+                 let angle: Float = world.camera.yaw + .pi / 2 + turn, to: SIMD2<Float> = place + SIMD2<Float>(sin(angle), cos(angle)) * far
+-                guard let at = rest(at: to, height: thing.position.y, radius: radius, world), surfaces?.sees(at + SIMD3<Float>(0, 0.07, 0), from: world.camera.position) != false else { continue }
+-                guard !all.contains(where: { $0.id != thing.id && Self.isNear($0, to, radius + 0.12) }), let seen = view.project(at) else { continue }
++                guard let at = rest(at: to, height: thing.position.y, radius: radius, world), surfaces?.sees(at + SIMD3<Float>(0, 0.07, 0), from: world.camera.position) != false, !all.contains(where: { $0.id != thing.id && Self.isNear($0, to, radius + 0.12) }), let seen = view.project(at) else { continue }
+                 if (0.04 ... 0.96).contains(seen.frame.x), (0.06 ... 0.94).contains(seen.frame.y) { return at }
+             }
+         }
+diff --git a/Packages/CinemaKit/Sources/StudioCore/Inside/InsideGame.swift b/Packages/CinemaKit/Sources/StudioCore/Inside/InsideGame.swift
+index d13017a..0cd75c2 100644
+--- a/Packages/CinemaKit/Sources/StudioCore/Inside/InsideGame.swift
++++ b/Packages/CinemaKit/Sources/StudioCore/Inside/InsideGame.swift
+@@ -326,7 +326,7 @@ public struct InsideGame: FloorGame {
+             let eye = SIMD2<Float>(place.eye.x, place.eye.z)
+             var free: [SIMD2<Float>] = [ground.nearest(eye)]
+             for i in 0 ..< 12 {
+-                let angle: Float = Float(i) * .pi / 6, way = SIMD2<Float>(sin(angle), cos(angle))
++                let angle = Float(i) * .pi / 6, way = SIMD2<Float>(sin(angle), cos(angle))
+                 for far: Float in [0.45, 0.8, 1.2] { free.append(ground.nearest(eye + way * far)) }
+             }
+             let taken: [SIMD2<Float>] = spots.map(\.at)
