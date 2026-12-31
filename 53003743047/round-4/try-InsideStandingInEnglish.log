@@ -159,3 +159,218 @@ Archiving all locales.
 GenerateDSYMFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app.dSYM /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/RollCredits (in target 'RollCredits' from project 'RollCredits')
     cd /Users/runner/work/cinema-game/cinema-game
     /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/RollCredits -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app.dSYM
+
+CopySwiftLibs /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/RollCredits --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Frameworks --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/PlugIns --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/SystemExtensions --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.Cpk79w/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+Validate /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-validationUtility /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app -shallow-bundle -infoplist-subpath Info.plist
+
+ProcessInfoPlistFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Info.plist /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/empty-RollCreditsUITests.plist (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-infoPlistUtility /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/empty-RollCreditsUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/ProductTypeInfoPlistAdditions.plist -scanforprivacyfile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/CinemaKit_Wording.bundle -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Info.plist
+
+CopySwiftLibs /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/RollCreditsUITests --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Frameworks --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/PlugIns --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.Cpk79w/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+2026-12-31 18:18:41.603160+0000 RollCreditsUITests-Runner[32480:357672] [Default] Running tests...
+objc[32480]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108e74310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1085dc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-31 18:18:48.465.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-31 18:18:48.468.
+Test Suite 'InsideUITests' started at 2026-12-31 18:18:48.468.
+Test Case '-[RollCreditsUITests.InsideUITests testInsideStandingInEnglish]' started.
+    t =     0.00s Start Test at 2026-12-31 18:18:48.472
+    t =     1.12s Set Up
+    t =     1.13s Setting device orientation to Portrait
+    t =     1.15s     Device orientation changed to Portrait
+    t =     1.21s     Wait for com.apple.springboard to idle
+    t =     1.30s Open com.rollcredits.game
+    t =     1.30s     Launch com.rollcredits.game
+2026-12-31 18:18:50.882 xcodebuild[28434:346480] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 18:18:50.882 xcodebuild[28434:346480] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     9.04s         Setting up automation session
+    t =    11.73s         Wait for com.rollcredits.game to idle
+    t =    22.54s Waiting 180.0s for "walkIn" Any to exist
+    t =    23.58s     Checking `Expect predicate `existsNoRetry == 1` for object "walkIn" Any`
+    t =    23.63s         Checking existence of `"walkIn" Any`
+    t =    26.95s Setting device orientation to Portrait
+    t =    27.06s     Wait for com.rollcredits.game to idle
+    t =    27.09s Find the Target Application 'com.rollcredits.game'
+    t =    27.77s Find the Target Application 'com.rollcredits.game'
+    t =    28.39s Waiting 10.0s for "way" Any to exist
+    t =    29.44s     Checking `Expect predicate `existsNoRetry == 1` for object "way" Any`
+    t =    29.44s         Checking existence of `"way" Any`
+    t =    30.46s Checking existence of `"job.set.act" Any`
+    t =    31.87s Find the Target Application 'com.rollcredits.game'
+    t =    32.32s Added attachment named 'standing en 01 call sheet'
+    t =    32.59s Find the Target Application 'com.rollcredits.game'
+    t =    32.65s Tap "walkIn" Any
+    t =    32.65s     Wait for com.rollcredits.game to idle
+    t =    32.66s     Find the "walkIn" Any
+    t =    32.84s     Check for interrupting elements affecting "walkIn" Button
+    t =    32.99s     Synthesize event
+    t =    33.59s     Wait for com.rollcredits.game to idle
+    t =    34.24s Waiting 90.0s for "coach.walk" Any to exist
+    t =    35.34s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.walk" Any`
+    t =    35.34s         Checking existence of `"coach.walk" Any`
+    t =    35.54s         Capturing element debug description
+    t =    36.29s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.walk" Any`
+    t =    36.29s         Checking existence of `"coach.walk" Any`
+    t =    36.45s         Capturing element debug description
+    t =    37.28s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.walk" Any`
+    t =    37.29s         Checking existence of `"coach.walk" Any`
+    t =    37.44s         Capturing element debug description
+    t =    38.28s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.walk" Any`
+    t =    38.28s         Checking existence of `"coach.walk" Any`
+    t =    39.76s         Capturing element debug description
+    t =    40.28s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.walk" Any`
+    t =    40.28s         Checking existence of `"coach.walk" Any`
+    t =    41.03s         Capturing element debug description
+    t =    41.25s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.walk" Any`
+    t =    41.25s         Checking existence of `"coach.walk" Any`
+    t =    41.69s         Capturing element debug description
+    t =    42.33s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.walk" Any`
+    t =    42.33s         Checking existence of `"coach.walk" Any`
+    t =    42.66s         Capturing element debug description
+    t =    43.29s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.walk" Any`
+    t =    43.29s         Checking existence of `"coach.walk" Any`
+    t =    43.47s         Capturing element debug description
+    t =    44.31s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.walk" Any`
+    t =    44.32s         Checking existence of `"coach.walk" Any`
+    t =    45.19s Find the Target Application 'com.rollcredits.game'
+    t =    45.52s Added attachment named 'standing en 02 how to walk'
+    t =    45.64s Find the Target Application 'com.rollcredits.game'
+    t =    45.70s Press Target Application 'com.rollcredits.game'[0.20, 0.62] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.20, 0.62] -> (0.0, -60.0) with velocity of 500.00 pixels per second, and then hold for 1.2 seconds 
+    t =    45.70s     Wait for com.rollcredits.game to idle
+    t =    45.71s     Find the Target Application 'com.rollcredits.game'
+    t =    45.76s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    45.84s     Synthesize event
+    t =    45.87s         Find the Target Application 'com.rollcredits.game'
+    t =    45.90s         Find the Target Application 'com.rollcredits.game'
+    t =    45.96s         Find the Target Application 'com.rollcredits.game'
+    t =    46.01s         Find the Target Application 'com.rollcredits.game'
+    t =    46.09s         Find the Target Application 'com.rollcredits.game'
+    t =    47.81s     Wait for com.rollcredits.game to idle
+    t =    47.83s Waiting 20.0s for "coach.look" Any to exist
+    t =    48.92s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.look" Any`
+    t =    48.92s         Checking existence of `"coach.look" Any`
+    t =    49.80s Find the Target Application 'com.rollcredits.game'
+    t =    50.19s Added attachment named 'standing en 03 how to look round'
+    t =    50.50s Find the Target Application 'com.rollcredits.game'
+    t =    50.56s Press Target Application 'com.rollcredits.game'[0.80, 0.50] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.80, 0.50] -> (-110.0, 0.0) with velocity of 500.00 pixels per second, and then hold for 0.1 seconds 
+    t =    50.56s     Wait for com.rollcredits.game to idle
+    t =    50.62s     Find the Target Application 'com.rollcredits.game'
+    t =    50.68s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    50.75s     Synthesize event
+    t =    50.75s         Find the Target Application 'com.rollcredits.game'
+    t =    50.77s         Find the Target Application 'com.rollcredits.game'
+    t =    50.86s         Find the Target Application 'com.rollcredits.game'
+    t =    50.94s         Find the Target Application 'com.rollcredits.game'
+    t =    51.05s         Find the Target Application 'com.rollcredits.game'
+    t =    51.77s     Wait for com.rollcredits.game to idle
+    t =    51.77s Find the Target Application 'com.rollcredits.game'
+    t =    52.20s Find the Target Application 'com.rollcredits.game'
+    t =    52.63s Find the Target Application 'com.rollcredits.game'
+    t =    53.07s Find the Target Application 'com.rollcredits.game'
+    t =    53.50s Find the Target Application 'com.rollcredits.game'
+    t =    53.93s Find the Target Application 'com.rollcredits.game'
+    t =    54.46s Find the Target Application 'com.rollcredits.game'
+    t =    54.90s Find the Target Application 'com.rollcredits.game'
+    t =    55.50s Find the Target Application 'com.rollcredits.game'
+    t =    55.97s Find the Target Application 'com.rollcredits.game'
+    t =    56.42s Find the Target Application 'com.rollcredits.game'
+    t =    56.87s Find the Target Application 'com.rollcredits.game'
+    t =    57.34s Find the Target Application 'com.rollcredits.game'
+    t =    57.82s Find the Target Application 'com.rollcredits.game'
+    t =    58.27s Find the Target Application 'com.rollcredits.game'
+    t =    58.73s Find the Target Application 'com.rollcredits.game'
+    t =    59.17s Find the Target Application 'com.rollcredits.game'
+    t =    59.66s Find the Target Application 'com.rollcredits.game'
+    t =    60.16s Find the Target Application 'com.rollcredits.game'
+    t =    60.76s Find the Target Application 'com.rollcredits.game'
+    t =    61.40s Find the Target Application 'com.rollcredits.game'
+    t =    61.95s Find the Target Application 'com.rollcredits.game'
+    t =    62.45s Find the Target Application 'com.rollcredits.game'
+    t =    62.95s Find the Target Application 'com.rollcredits.game'
+    t =    63.49s Find the Target Application 'com.rollcredits.game'
+    t =    64.02s Find the Target Application 'com.rollcredits.game'
+    t =    64.53s Find the Target Application 'com.rollcredits.game'
+    t =    65.12s Find the Target Application 'com.rollcredits.game'
+    t =    65.65s Find the Target Application 'com.rollcredits.game'
+    t =    66.17s Find the Target Application 'com.rollcredits.game'
+    t =    66.75s Find the Target Application 'com.rollcredits.game'
+    t =    67.30s Find the Target Application 'com.rollcredits.game'
+    t =    68.33s Find the Target Application 'com.rollcredits.game'
+    t =    68.88s Added attachment named 'standing en 04 what is wanted'
+    t =    68.98s Find the Target Application 'com.rollcredits.game'
+    t =    69.03s Find the "station.light" Any
+    t =    69.57s Find the "station.camera" Any
+    t =    69.96s Find the "station.lens" Any
+    t =    70.16s Find the "station.hour" Any
+    t =    70.37s Find the "station.print" Any
+    t =    70.70s Find the "station.cuts" Any
+    t =    70.96s Tap "station.light" Any
+    t =    70.96s     Wait for com.rollcredits.game to idle
+    t =    71.00s     Find the "station.light" Any
+    t =    71.11s     Check for interrupting elements affecting "station.light" Button
+    t =    71.64s     Synthesize event
+    t =    72.02s     Wait for com.rollcredits.game to idle
+    t =    72.06s Waiting 10.0s for "closeStation" Any to exist
+    t =    73.12s     Checking `Expect predicate `existsNoRetry == 1` for object "closeStation" Any`
+    t =    73.12s         Checking existence of `"closeStation" Any`
+    t =    74.34s Find the Target Application 'com.rollcredits.game'
+    t =    74.85s Added attachment named 'standing en 05 light'
+    t =    74.96s Find the Target Application 'com.rollcredits.game'
+    t =    75.10s Find the Target Application 'com.rollcredits.game'
+    t =    75.32s Find the Target Application 'com.rollcredits.game'
+    t =    75.55s Find the Target Application 'com.rollcredits.game'
+    t =    75.91s Find the Target Application 'com.rollcredits.game'
+    t =    76.00s Find the Target Application 'com.rollcredits.game'
+    t =    76.23s Find the Target Application 'com.rollcredits.game'
+    t =    76.28s Find the Target Application 'com.rollcredits.game'
+    t =    76.43s Tap "way.light.front" Any
+    t =    76.43s     Wait for com.rollcredits.game to idle
+    t =    76.43s     Find the "way.light.front" Any
+    t =    78.32s     Check for interrupting elements affecting "way.light.front" Button
+    t =    78.95s     Synthesize event
+    t =    79.36s     Wait for com.rollcredits.game to idle
+    t =    79.37s Waiting 10.0s for "compare" Any to exist
+    t =    80.45s     Checking `Expect predicate `existsNoRetry == 1` for object "compare" Any`
+    t =    80.46s         Checking existence of `"compare" Any`
+    t =    83.67s Find the Target Application 'com.rollcredits.game'
+    t =    84.03s Added attachment named 'standing en 06 light changed'
+    t =    84.38s Find the Target Application 'com.rollcredits.game'
+    t =    84.56s Find the "showFrank" Any
+    t =    85.66s Find the "compare" Any
+    t =    87.00s Find the "back" Any
+    t =    87.42s Tap "compare" Any
+    t =    87.42s     Wait for com.rollcredits.game to idle
+    t =    87.46s     Find the "compare" Any
+    t =    88.54s     Check for interrupting elements affecting "compare" Button
+    t =    91.67s     Synthesize event
+    t =    92.18s     Wait for com.rollcredits.game to idle
+    t =    92.21s Tap "compare" Any
+    t =    92.21s     Wait for com.rollcredits.game to idle
+    t =    92.25s     Find the "compare" Any
+    t =    93.40s     Check for interrupting elements affecting "compare" Button
+    t =    95.66s     Synthesize event
+    t =    96.55s     Wait for com.rollcredits.game to idle
+    t =    96.57s Tap "closeStation" Any
+    t =    96.57s     Wait for com.rollcredits.game to idle
+    t =    96.58s     Find the "closeStation" Any
+    t =    97.24s     Check for interrupting elements affecting "closeStation" Button
+    t =    97.89s     Synthesize event
+    t =    98.32s     Wait for com.rollcredits.game to idle
+    t =    98.36s Waiting 10.0s for "station.light" Any to exist
+    t =    99.45s     Checking `Expect predicate `existsNoRetry == 1` for object "station.light" Any`
+    t =    99.46s         Checking existence of `"station.light" Any`
+    t =   100.59s Tap "station.camera" Any
+    t =   100.60s     Wait for com.rollcredits.game to idle
+    t =   100.62s     Find the "station.camera" Any
+    t =   102.00s     Check for interrupting elements affecting "station.camera" Button
