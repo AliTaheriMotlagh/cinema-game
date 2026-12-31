@@ -32,3 +32,9 @@ voices murder1: 10 lines, 1.7 0.7 1.3 1.8 0.8 0.8 3.7 1.9 0.8 1.5 seconds, 10 wi
 frames: 20 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-finder-fa-lying-on-small (322 s)
+tour-finder-en-lying-on-pro on iPhone 16 Pro, iOS-26-5
+16 pictures
+voices murder1: 10 lines, 1.7 0.7 1.3 1.8 0.8 0.8 3.7 1.9 0.8 1.5 seconds, 10 with lips
+frames: 22 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-finder-en-lying-on-pro (247 s)
