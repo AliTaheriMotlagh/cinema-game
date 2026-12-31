@@ -13,3 +13,9 @@ voices reel1: 6 lines, 4.8 1.9 3.2 1.7 2.6 1.8 seconds, 6 with lips
 frames: 23 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-match-fa-lying-on-small (355 s)
+tour-looks-fa-lying-on-small on iPhone 17e, iOS-26-5
+12 pictures
+voices reel1: 6 lines, 4.8 1.9 3.2 1.7 2.6 1.8 seconds, 6 with lips
+frames: 23 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-looks-fa-lying-on-small (287 s)
