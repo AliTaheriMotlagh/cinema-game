@@ -1,0 +1,14 @@
+11408 2368480 181.2   02:46 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
+  117  10080   7.6   11:14 /usr/libexec/diskarbitrationd
+    1  18064   6.5   11:18 /sbin/launchd
+  184  14160   3.9   11:12 /System/Library/Frameworks/Security.framework/Versions/A/XPCServices/authd.xpc/Contents/MacOS/authd
+  166  20016   2.6   11:13 /usr/libexec/trustd
+ 1049  43760   2.3   10:03 /Users/runner/actions-runner/cached/bin/Runner.Worker
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     3983.
+Pages active:                                 156261.
+Pages inactive:                               153226.
+Pages speculative:                              2807.
+Pages throttled:                                   0.
+Pages wired down:                              86670.
+Pages purgeable:                                 794.
