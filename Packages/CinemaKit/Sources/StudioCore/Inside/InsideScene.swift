@@ -349,13 +349,18 @@ public struct InsideScene: Sendable {
             // A sun that somebody has in the back all the time helps nobody.
             place = middle
             var best = -Float.infinity
-            for turn in [Float(0), 0.4, -0.4, 0.8, -0.8, 1.2, -1.2] {
-                let to = SIMD3(sin(round + turn) * cos(up), sin(up), cos(round + turn) * cos(up))
-                var reach: Float = 7.5
-                while reach > 2.4, simd_distance(simd_clamp(middle + to * reach, manifest.low + 0.2, simd_max(manifest.high, manifest.low + 4.4) - 0.2), middle + to * reach) > 0.05 { reach -= 0.3 }
+            let low: SIMD3<Float> = manifest.low + 0.2, top: SIMD3<Float> = simd_max(manifest.high, manifest.low + 4.4) - 0.2
+            for turn: Float in [0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2] {
+                let around: Float = round + turn, to = SIMD3<Float>(sin(around) * cos(up), sin(up), cos(around) * cos(up))
+                var reach: Float = 7.5, there: SIMD3<Float> = middle + to * reach
+                while reach > 2.4, simd_distance(simd_clamp(there, low, top), there) > 0.05 {
+                    reach -= 0.3
+                    there = middle + to * reach
+                }
                 // It is there to be seen on somebody, so no wall may stand before it.
-                let lit = home.values.filter { !props.block(middle + to * reach, $0.eyes) }.count, worth = min(reach, 5) * 0.4 + Float(lit) * 1.5 - abs(turn) * 0.7
-                if worth > best { (best, place) = (worth, middle + to * reach) }
+                let lit: Int = home.values.count(where: { !props.block(there, $0.eyes) })
+                let worth: Float = min(reach, 5) * 0.4 + Float(lit) * 1.5 - abs(turn) * 0.7
+                if worth > best { (best, place) = (worth, there) }
             }
             if place == middle { return nil }
         }
@@ -564,7 +569,11 @@ public struct InsideScene: Sendable {
             let gap = face.eyes - other.eyes, near = simd_length(gap), to = gap / max(near, 0.01), aside = simd_normalize(simd_cross(SIMD3(0, 1, 0), to))
             c.focalLength = 32
             // Two people on one sofa are nearer to each other than any lens likes to be, and a door may stand between them.
-            let places = [(Float(0), Float(0)), (0, 0.2), (0, -0.2), (0.3, 0), (0.3, 0.3), (0.3, -0.3), (0.6, 0), (0.6, 0.35), (0.6, -0.35), (0.3, 0.55), (0.3, -0.55), (0.9, 0)].map { other.eyes + to * min(0.08 + $0.0, near - 0.7) + aside * $0.1 }
+            let steps: [SIMD2<Float>] = [[0, 0], [0, 0.2], [0, -0.2], [0.3, 0], [0.3, 0.3], [0.3, -0.3], [0.6, 0], [0.6, 0.35], [0.6, -0.35], [0.3, 0.55], [0.3, -0.55], [0.9, 0]]
+            let places: [SIMD3<Float>] = steps.map { step in
+                let on: SIMD3<Float> = to * min(0.08 + step.x, near - 0.7), beside: SIMD3<Float> = aside * step.y
+                return other.eyes + on + beside
+            }
             // A door is out of the way only when it hides neither side of the face.
             func isFree(_ place: SIMD3<Float>) -> Bool { [Float(0), 0.16, -0.16].allSatisfy { !props.block(place, face.eyes + aside * $0) } }
             c.position = places.first(where: isFree) ?? places.first { !props.block($0, face.eyes) } ?? places[0]

@@ -85,7 +85,7 @@ public struct SetDay: Sendable {
         var out = lamp
         if lamp.fixture == "book" { out.fixture = "softbox" }
         let isSoft = out.fixture == "softbox", radius: Float = isSoft ? 0.6 : max(0.13, Float(max(lamp.kind.width, lamp.kind.height)) * 0.62), depth: Float = isSoft ? 0.84 : 0.3, along = lamp.direction
-        let face = SIMD3<Float>((0 ..< 3).map { radius * max(0, 1 - along[$0] * along[$0]).squareRoot() + 0.05 }), none = SIMD3<Float>.zero
+        let none = SIMD3<Float>.zero, share: SIMD3<Float> = 1 - along * along, across: SIMD3<Float> = simd_max(share, none).squareRoot(), face: SIMD3<Float> = across * radius + 0.05
         // The housing lies behind the glass.
         let low: SIMD3<Float> = hall.roomLow + face + simd_max(along, none) * depth, high: SIMD3<Float> = hall.roomHigh - face - simd_max(-along, none) * depth
         for axis in 0 ..< 3 where low[axis] < high[axis] { out.position[axis] = min(max(from[axis], low[axis]), high[axis]) }

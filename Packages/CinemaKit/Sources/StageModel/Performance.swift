@@ -462,7 +462,10 @@ public extension ActorTrack {
         if var leans { drop(&leans, \.time); self.leans = leans }
         if var path { drop(&path, \.time); self.path = path }
         if var stances { drop(&stances, \.time); self.stances = stances }
-        if let all = grasps, all.count > 8 { grasps = [Grasp.Hand.left, .right].flatMap { hand in all.filter { $0.hand == hand }.suffix(3) }.sorted { $0.time < $1.time } }
+        if let all = grasps, all.count > 8 {
+            let left = all.filter { $0.hand == .left }.suffix(3), right = all.filter { $0.hand == .right }.suffix(3)
+            grasps = (left + right).sorted { $0.time < $1.time }
+        }
     }
 }
 

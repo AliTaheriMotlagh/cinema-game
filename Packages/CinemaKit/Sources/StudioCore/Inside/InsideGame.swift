@@ -301,8 +301,9 @@ public struct InsideGame: FloorGame {
 
     /// Whoever has the wishes comes along, and stands beside the player.
     private func bringFrank(beside here: SIMD2<Float>, facing: Float, _ world: inout FloorWorld) {
-        let across = SIMD2(cos(facing), -sin(facing)), back = SIMD2(sin(facing), cos(facing)) * -0.25
-        guard let place = [1.4, -1.4, 1.75, -1.75, 1.15, -1.15].map({ here + across * Float($0) + back }).first(where: { world.isClear($0) }) else { return }
+        let across = SIMD2<Float>(cos(facing), -sin(facing)), back = SIMD2<Float>(sin(facing), cos(facing)) * -0.25
+        let steps: [Float] = [1.4, -1.4, 1.75, -1.75, 1.15, -1.15], places: [SIMD2<Float>] = steps.map { here + across * $0 + back }
+        guard let place = places.first(where: { world.isClear($0) }) else { return }
         world.floor.put("frank", at: place, facing: facing)
         world.floor.now("frank", [.look(.actor(FloorWorld.player))])
     }
@@ -317,8 +318,15 @@ public struct InsideGame: FloorGame {
         }
         spots = []
         for place in scene.places {
-            let eye = SIMD2(place.eye.x, place.eye.z), round = [SIMD2<Float>.zero] + (0 ..< 12).flatMap { i in [Float(0.45), 0.8, 1.2].map { SIMD2(sin(Float(i) * .pi / 6), cos(Float(i) * .pi / 6)) * $0 } }
-            let free = round.map { ground.nearest(eye + $0) }.filter { one in !spots.contains { simd_distance($0.at, one) < 0.75 } }.sorted { simd_distance($0, eye) < simd_distance($1, eye) }
+            let eye = SIMD2<Float>(place.eye.x, place.eye.z)
+            var free: [SIMD2<Float>] = [ground.nearest(eye)]
+            for i in 0 ..< 12 {
+                let angle: Float = Float(i) * .pi / 6, way = SIMD2<Float>(sin(angle), cos(angle))
+                for far: Float in [0.45, 0.8, 1.2] { free.append(ground.nearest(eye + way * far)) }
+            }
+            let taken: [SIMD2<Float>] = spots.map(\.at)
+            free.removeAll { one in taken.contains { simd_distance($0, one) < 0.75 } }
+            free.sort { simd_distance($0, eye) < simd_distance($1, eye) }
             // Some sets are narrow, and nobody in the scene steps aside. So the way there leads past all the places where somebody plays.
             guard let at = free.first(where: { ground.path(from: here, to: $0, round: bodies) != nil }) else { continue }
             let to = marks.values.map { SIMD2($0.eyes.x, $0.eyes.z) }.min { simd_distance($0, at) < simd_distance($1, at) } ?? at
