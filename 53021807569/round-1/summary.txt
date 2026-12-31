@@ -1,2 +1,7 @@
 5799539 An iPad lies down for its pictures too, although nobody turns it [skip ci]
 PASS ios (475 s)
+tour-inside-en-lying-on-pad on iPad Pro 11-inch (M5), iOS-26-5
+19 pictures
+frames: 26 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-inside-en-lying-on-pad (648 s)
