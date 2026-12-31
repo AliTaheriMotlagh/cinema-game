@@ -1,0 +1,2 @@
+5799539 An iPad lies down for its pictures too, although nobody turns it [skip ci]
+PASS ios (475 s)
