@@ -445,7 +445,7 @@ final class FloorHost {
         // Nobody learns to walk in the middle of a talk or a take, or while something lies open on the desk. At work it is enough to know how to get there.
         let isFree = hasLanded && request == nil && bot == nil && world.choices.isEmpty && world.line == nil && !world.isRolling && !world.isInFinder && board?.open == nil && (day?.game is InsideGame ? caption == nil && !world.isPerforming : true)
         set(\.lesson, isFree ? first?.step.flatMap { $0 == .talk && day?.game != nil ? nil : $0 } : nil)
-        if world.isTaught != (lesson != nil) { day?.change { $0.isTaught = !$0.isTaught } }
+        if world.isTaught != (lesson != nil) { day?.change { $0.isTaught.toggle() } }
         set(\.chosen, day?.game?.play.flatMap { play in play.chosen.flatMap { play.ways.firstIndex(of: $0) } })
         // The desk is there as soon as the eye has come down to whoever stands behind it.
         set(\.board, hasLanded ? (day?.game as? InsideGame)?.board : nil)

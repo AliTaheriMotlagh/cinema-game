@@ -456,18 +456,18 @@ final class SoundStage {
             var sum: Float = 0
             for i in 0 ..< Int(buffer.frameLength) { sum += channel[i] * channel[i] }
             let level = sum / Float(buffer.frameLength)
-            meter.withLock { $0 = (max($0.loudest, level), $0.count + 1) }
+            meter.withLock { $0 = max($0 ?? 0, level) }
         }
         print("tape", url.path)
     }
 
-    /// The loudest moment on the tape since somebody asked last, and how many there were.
-    private nonisolated static let meter = OSAllocatedUnfairLock<(loudest: Float, count: Int)>(initialState: (0, 0))
+    /// The loudest moment on the tape since somebody asked last. Nil when nothing was written down.
+    private nonisolated static let meter = OSAllocatedUnfairLock<Float?>(initialState: nil)
 
     /// How loud it was at most since the last time somebody asked, in decibels below full. Nil when nothing was written down.
     static func heard() -> Double? {
-        let now = meter.withLock { all in defer { all = (0, 0) }; return all }
-        return now.count == 0 ? nil : 10 * log10(max(1e-12, Double(now.loudest)))
+        let loudest = meter.withLock { now in defer { now = nil }; return now }
+        return loudest.map { 10 * log10(max(1e-12, Double($0))) }
     }
 
     /// Where the ears are, and which way they look: radians as for a camera.

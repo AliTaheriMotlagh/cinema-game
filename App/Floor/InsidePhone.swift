@@ -65,7 +65,12 @@ struct InsidePhone: View {
     private var picture: CGSize? {
         guard host.isFeedWanted, page == .free || page == .choosing else { return nil }
         let edge = px(12), free = room.height - low - px(8 + 10 + 10)
-        let width: CGFloat = if room.isTall { page == .free ? room.width * 0.58 : min(room.width - edge * 2, max(px(150), (free - high - px(8)) * 16 / 9)) } else { page == .free ? min(px(250), room.width * 0.31) : min(max(px(180), free * 16 / 9), room.width - edge * 2 - px(44 + 8 + 200 + 8)) }
+        let width: CGFloat = switch (room.isTall, page == .free) {
+        case (true, true): room.width * 0.58
+        case (true, false): min(room.width - edge * 2, max(px(150), (free - high - px(8)) * 16 / 9))
+        case (false, true): min(px(250), room.width * 0.31)
+        case (false, false): min(max(px(180), free * 16 / 9), room.width - edge * 2 - px(44 + 8 + 200 + 8))
+        }
         return CGSize(width: width, height: width * 9 / 16)
     }
 
