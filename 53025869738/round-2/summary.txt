@@ -1,0 +1,3 @@
+4d7ab92 Version 2.3: every lesson, every working day and every day of directing stands on a real scene
+swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
+PASS lint (17 s)
