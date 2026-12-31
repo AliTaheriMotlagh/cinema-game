@@ -1,0 +1,14 @@
+ 7299 580512  24.2   00:38 /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+  400  45376  17.1   05:46 /System/Library/CoreServices/iconservicesagent
+  408 100464   8.3   05:46 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+ 1055  41680   1.1   05:00 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/provjobd4067234912
+  796   9888   0.4   05:20 /usr/libexec/trustd
+  351  55488   0.2   05:48 /usr/libexec/secinitd
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    32581.
+Pages active:                                 123510.
+Pages inactive:                               128217.
+Pages speculative:                              3377.
+Pages throttled:                                   0.
+Pages wired down:                             114241.
+Pages purgeable:                                1275.
