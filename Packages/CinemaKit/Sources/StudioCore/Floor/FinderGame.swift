@@ -28,6 +28,8 @@ public struct FinderGame: FloorGame {
         var people: People
         /// The one that it is about.
         public internal(set) var face: Landmarks
+        /// Whom the focus puller of the film has in focus there.
+        var sharp: SIMD3<Float>
         /// Things by which one sees whether two pictures are the same: the people, and the room behind them.
         var points: [SIMD3<Float>]
     }
@@ -106,18 +108,21 @@ public struct FinderGame: FloorGame {
                 guard let there = face.framed(by: camera), there.isInFront, (0.02 ... 0.98).contains(there.eyes.x), (0.02 ... 0.98).contains(there.eyes.y) else { return nil }
                 return (face, part == about ? 9 : there.headHeight)
             }
-            guard let face = seen.max(by: { $0.size < $1.size })?.face else { return nil }
+            guard let face = seen.max(by: { $0.size < $1.size })?.face, let sharp = seen.map(\.face.eyes).min(by: { blur($0, camera) < blur($1, camera) }) else { return nil }
             let lens = SIMD2(camera.position.x, camera.position.z), back = SIMD2(sin(camera.yaw), cos(camera.yaw))
             /// How far from there the nearest place is where somebody can stand.
             func miss(_ reach: Float) -> Float { simd_distance(lens + back * reach, ground.nearest(lens + back * reach)) }
             let tries = stride(from: reach.lowerBound, through: reach.upperBound, by: 0.06), reach = tries.first { miss($0) < 0.04 } ?? tries.min { miss($0) < miss($1) } ?? reach.lowerBound
             let feet = ground.nearest(lens + back * reach)
             guard miss(reach) < 0.2, heights.contains(Double(camera.position.y - ground.height(at: feet))) else { return nil }
-            return Shot(from: from, to: to, why: reason?.why, moment: moment, camera: camera, feet: feet, reach: reach, people: people, face: face, points: points(camera, people, world.manifest))
+            return Shot(from: from, to: to, why: reason?.why, moment: moment, camera: camera, feet: feet, reach: reach, people: people, face: face, sharp: sharp, points: points(camera, people, world.manifest))
         }
         guard let wide = all.indices.max(by: { count(all[$0]) < count(all[$1]) || count(all[$0]) == count(all[$1]) && $0 > $1 }) else { return [] }
         return [all[wide]] + all.enumerated().filter { $0.offset != wide }.map(\.element).prefix(2)
     }
+
+    /// How far somebody is out of the focus of a camera, in metres.
+    private static func blur(_ eyes: SIMD3<Float>, _ camera: CameraState) -> Double { abs(Operator.focusDistance(camera, to: eyes) - camera.focusDistance) }
 
     /// How many of them one sees in it.
     private static func count(_ shot: Shot) -> Int {
@@ -254,7 +259,7 @@ public struct FinderGame: FloorGame {
         glass.focalLength = Self.lens(at: dials[.lens] ?? 0.4)
         let eye = world.place + SIMD2(-sin(world.yaw), -cos(world.yaw)) * (current?.reach ?? Self.reach.lowerBound)
         glass.position = SIMD3(eye.x, world.floor.ground.height(at: world.place) + Float(Self.height(at: dials[.high] ?? 0.6)), eye.y)
-        if let face = current?.face { glass.focusDistance = Operator.focusDistance(glass, to: face.eyes) }
+        if let sharp = current?.sharp { glass.focusDistance = Operator.focusDistance(glass, to: sharp) }
         return glass
     }
 
