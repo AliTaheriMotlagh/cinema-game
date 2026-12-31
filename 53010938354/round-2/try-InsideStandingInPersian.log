@@ -738,3 +738,28 @@ Test Case '-[RollCreditsUITests.InsideUITests testInsideStandingInPersian]' exce
 
 2026-12-31 19:21:37.361100+0000 RollCreditsUITests-Runner[28958:353408] [Default] Running tests...
 2026-12-31 19:21:37.504624+0000 RollCreditsUITests-Runner[28958:353523] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+2026-12-31 19:21:38.784085+0000 RollCreditsUITests-Runner[28958:353797] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2026-12-31 19:21:38.831.
+Test Suite 'RollCreditsUITests.xctest' started at 2026-12-31 19:21:38.832.
+Test Suite 'RollCreditsUITests.xctest' passed at 2026-12-31 19:21:38.832.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 19:21:38.834.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+2026-12-31 19:21:39.499 xcodebuild[9230:296931] [MT] IDETestOperationsObserverDebug: 976.287 elapsed -- Testing started completed.
+2026-12-31 19:21:39.499 xcodebuild[9230:296931] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 19:21:39.499 xcodebuild[9230:296931] [MT] IDETestOperationsObserverDebug: 976.287 sec, +976.287 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/2-try-InsideStandingInPersian.xcresult
+
+Failing tests:
+	InsideUITests.testInsideStandingInPersian()
+	InsideUITests.testInsideStandingInPersian()
+
+** TEST FAILED **
+
+Testing started
