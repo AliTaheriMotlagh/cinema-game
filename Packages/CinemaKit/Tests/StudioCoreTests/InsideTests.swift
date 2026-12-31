@@ -269,7 +269,6 @@ import Wording
         }
     }
 
-
     @Test("Whoever touches the desk sees it at once, the film is one press away, and in the end all is as it was")
     func desk() throws {
         var me = try Visitor("subject1")
