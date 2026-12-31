@@ -107,6 +107,8 @@ final class FloorHost {
     @ObservationIgnored var margin: CGFloat = 0
     /// What lies on the glass of a phone, so that no name and no arrow is written over it.
     @ObservationIgnored var papers: [String: CGRect] = [:]
+    /// Where the desk of a scene stands on a large screen. No arrow and no words of the set go behind it.
+    @ObservationIgnored var desk: CGRect?
 
     let scene: ScriptScene
     let story: Story
@@ -540,7 +542,7 @@ final class FloorHost {
     /// player is there.
     func arrow(in size: CGSize) -> CGPoint? {
         guard let world = day?.world, let goal = world.goal else { return nil }
-        let inset = px(54), side = max(inset, margin + px(16)), low = min(size.height - inset, (papers["lower"].map { $0.minY - glass.minY - px(12) }) ?? .infinity)
+        let inset = px(54), side = max(inset, margin + px(16)), low = min(size.height - inset, ((papers["lower"] ?? desk).map { $0.minY - glass.minY - px(12) }) ?? .infinity)
         var at = CGPoint(x: size.width / 2, y: low), isSeen = false
         if let hit = project(goal.place + SIMD3(0, 0.35, 0)) {
             at = CGPoint(x: hit.point.x * size.width, y: hit.point.y * size.height)
