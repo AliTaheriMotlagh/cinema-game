@@ -1,0 +1,3 @@
+d5610c8 A screen that goes no longer silences the next one, nor takes its camera [skip ci]
+swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
+PASS lint (20 s)
