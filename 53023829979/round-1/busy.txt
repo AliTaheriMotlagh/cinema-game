@@ -1,14 +1,14 @@
-15118 1329600  34.2    03:01 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
-    1  18992   1.1 01:13:14 /sbin/launchd
-  114  29104   0.4 01:13:10 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
- 1011  29648   0.3 01:12:07 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd4061805504
-   86  19392   0.3 01:13:11 /usr/libexec/logd
-  126   9952   0.2 01:13:10 /usr/libexec/opendirectoryd
+15118 1401632  32.5    07:14 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+ 1011  29856   0.8 01:16:20 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd4061805504
+  479  10672   0.5 01:17:07 /System/Library/PrivateFrameworks/FamilyCircle.framework/Versions/A/Resources/familycircled
+    1  19232   0.2 01:17:27 /sbin/launchd
+ 1034  46048   0.1 01:16:16 /Users/runner/actions-runner/cached/bin/Runner.Worker
+  258   4192   0.1 01:17:20 /usr/libexec/audioclocksyncd
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                    27963.
-Pages active:                                 158725.
-Pages inactive:                               156846.
-Pages speculative:                              1702.
+Pages free:                                     9216.
+Pages active:                                 169043.
+Pages inactive:                               168389.
+Pages speculative:                               484.
 Pages throttled:                                   0.
-Pages wired down:                              97344.
-Pages purgeable:                                1869.
+Pages wired down:                              96272.
+Pages purgeable:                                 594.
