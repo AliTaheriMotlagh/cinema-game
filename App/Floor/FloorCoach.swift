@@ -45,7 +45,7 @@ private struct GhostThumb: View {
                         Image(systemName: "hand.point.up.left.fill").font(.symbol(27)).foregroundStyle(.white).shadow(color: .black.opacity(0.7), radius: 4)
                             .offset(x: px(8) + (isWalking ? 0 : px(CGFloat(44 - 88 * share))), y: px(12) - (isWalking ? px(CGFloat(38 * share)) : 0))
                     }
-                    .frame(width: px(isWalking ? 104 : 150), height: px(104))
+                    .frame(width: px(isWalking ? 104 : 150), height: px(104)).accessibilityHidden(true)
                     Text(say(isWalking ? "Push with your left thumb, and you walk." : "Drag with your right thumb, and you turn your head.")).font(.label(15)).multilineTextAlignment(.center).shadow(color: .black, radius: 3)
                         .padding(.horizontal, px(12)).padding(.vertical, px(6)).background(.black.opacity(0.5), in: .rect(cornerRadius: px(8))).frame(width: min(px(200), g.size.width * 0.43)).reads()
                 }

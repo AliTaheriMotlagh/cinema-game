@@ -37,15 +37,19 @@ if [ "$device" = mac ]; then
     runs() { kill -0 $game 2> /dev/null; }
     stop() { kill $game 2> /dev/null; }
 else
-    # The game keeps a phone on its side. Its upright desk belongs to an iPad, and a copy may stand to show it on the narrowest glass.
-    case " ${more[*]-} " in *" -standing YES "*)
+    # The game keeps a phone on its side. Its upright desk belongs to an iPad, and a copy may stand to show it on the narrowest glass. An iPad stands as long
+    # as nobody turns it, and nobody here has hands, so a copy that only knows how to lie lies down.
+    way=
+    case " ${more[*]-} " in *" -standing YES "*) way='["UIInterfaceOrientationPortrait"]';; *" -lying YES "*) way='["UIInterfaceOrientationLandscapeRight","UIInterfaceOrientationLandscapeLeft"]';; esac
+    if [ -n "$way" ]; then
         copy=$(mktemp -d)/RollCredits.app
         trap 'rm -rf "$(dirname "$copy")"' EXIT
         cp -cR "$app" "$copy" 2> /dev/null || cp -R "$app" "$copy"
-        plutil -replace UISupportedInterfaceOrientations -json '["UIInterfaceOrientationPortrait"]' "$copy/Info.plist"
+        for key in UISupportedInterfaceOrientations "UISupportedInterfaceOrientations~ipad"; do plutil -replace "$key" -json "$way" "$copy/Info.plist"; done
+        plutil -replace UIRequiresFullScreen -bool YES "$copy/Info.plist"
         codesign --force --sign - "$copy" 2> /dev/null
-        app=$copy;;
-    esac
+        app=$copy
+    fi
     # With a team of your own the game has a name of its own.
     id=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist") || exit 1
     xcrun simctl install "$device" "$app" || exit 1

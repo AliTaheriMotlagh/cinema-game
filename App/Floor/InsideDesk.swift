@@ -216,7 +216,7 @@ struct WaysPanel: View {
     @ViewBuilder private func row(@ViewBuilder _ chips: () -> some View) -> some View {
         if room.isShallow || room.isNarrow {
             let chips = chips()
-            ScrollViewReader { place in RowScroll { HStack(spacing: px(6)) { chips } }.onAppear { place.scrollTo(board.way?.id) }.onChange(of: board.way?.id) { withAnimation { place.scrollTo(board.way?.id) } } }
+            ScrollViewReader { place in RowScroll { HStack(spacing: px(6)) { chips } }.onAppear { place.scrollTo(board.way?.id, anchor: .center) }.onChange(of: board.way?.id) { withAnimation { place.scrollTo(board.way?.id, anchor: .center) } } }
         } else { Flow(spacing: px(6)) { chips() } }
     }
 

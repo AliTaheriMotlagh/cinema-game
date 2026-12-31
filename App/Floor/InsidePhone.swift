@@ -392,7 +392,7 @@ private struct StationSheet: View {
                 }
                 .padding(.vertical, 1)
             }
-            .onAppear { place.scrollTo(board.way?.id) }.onChange(of: board.way?.id) { withAnimation { place.scrollTo(board.way?.id) } }
+            .onAppear { place.scrollTo(board.way?.id, anchor: .center) }.onChange(of: board.way?.id) { withAnimation { place.scrollTo(board.way?.id, anchor: .center) } }
         }
     }
 
