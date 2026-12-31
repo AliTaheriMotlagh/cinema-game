@@ -53,6 +53,8 @@ public struct FloorBot: Sendable {
         if lazy > 0.5, let match = game as? MatchGame, match.isSearching, match.found >= 2 { return Hands() }
         if lazy > 0.5, let looks = game as? LooksGame, looks.isLooking, looks.mended >= 1, let i = world.choices.firstIndex(where: { $0.id == "done" }) { return Hands(acts: [.choose(i)]) }
         if lazy > 0.5, let inside = game as? InsideGame, inside.board.wish == nil, inside.board.isHeard, !world.isPerforming { return Hands(acts: [.pick("enough")]) }
+        // One look, and then they think that this must be it.
+        if lazy > 0.5, game is FinderGame, let i = world.choices.firstIndex(where: { $0.id == "done" }), !world.isPerforming { return Hands(acts: [.choose(i)]) }
         // Somebody who dreams turns the ring late, and never far enough.
         if lazy > 0.5, game is DollyGame, world.isRolling { out.wheel = world.time.truncatingRemainder(dividingBy: 1.7) < 0.12 ? max(-0.2, min(0.2, out.wheel)) : 0 }
         if lazy > 0.5, game is FocusGame, world.isRolling { out.wheel *= world.time.truncatingRemainder(dividingBy: 5) < 2.4 ? 0.12 : -0.05 }

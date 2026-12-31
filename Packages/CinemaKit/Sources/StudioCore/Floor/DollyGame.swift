@@ -156,7 +156,9 @@ public struct DollyGame: FloorGame {
         world.wheel = FloorWheel("Push the dolly", share(hands), text: words, chalk: [.init("1", at: share(0)), .init("2", at: share(length))], follower: share(dolly.along))
         // A push has one speed, and everybody can work it out beforehand: the way, and the words.
         let pace = length / move.seconds(run.script), most = pace * 2.5
-        world.gauges = [FloorGauge("push", "How fast it rolls", dolly.speed / most, good: (pace * 0.6 / most) ... (pace * 1.5 / most), text: say("\(max(0, dolly.speed) * 100, digits: 0) cm a second"))]
+        // Before the word is said, and on the second mark, it has to stand.
+        let isStill = watch.cue == nil || abs(left) < 0.12
+        world.gauges = [FloorGauge("push", "How fast it rolls", dolly.speed / most, good: isStill ? 0 ... (pace * 0.35 / most) : (pace * 0.6 / most) ... (pace * 1.5 / most), text: say("\(max(0, dolly.speed) * 100, digits: 0) cm a second"))]
         push(rails, &world)
     }
 

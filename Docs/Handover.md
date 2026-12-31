@@ -21,7 +21,7 @@ one thing at a time: package tests, or one simulator, or one build.
 ## What works
 
 **On set** (`App/Floor`, `StudioCore/Floor`) is a studio to walk about in with a body of one's own, on glass, with keys, a mouse or
-a controller. Thirteen jobs can be done there in twelve real scenes: walking into the scene and changing it, acting, fetching, slate, boom, key
+a controller. Fourteen jobs can be done there in twelve real scenes: walking into the scene and changing it, finding the place of the film's own camera, acting, fetching, slate, boom, key
 light, camera, pulling focus, pushing the dolly, getting the set ready and calling the roll, matching the last take, last looks, and directing. Each has its steps, somebody who shows it, a verdict by the crew, dailies on
 the monitor, and a way into the film builder.
 
@@ -53,6 +53,11 @@ place of Keaton or Ohanian, takes one of three ways, and then reads what they di
 did, what they tried first, and what is only a guess; the screen says which is which. There are no points, only how often somebody went the same way. The doors are on the shelf, on the card of a film
 and on the board of a film that is being made. `-openCrossroads general` opens one, and `tour-decisions-fa-standing-on-pro` photographs all of them. Whoever adds one reads the facts at a source first
 and names it.
+
+**Find the shot** (`FinderGame.swift`, job `set.finder`, new in 2.7). The scene stands still, a picture of the film hangs in the corner, and the player looks for the place, the height and the
+lens of its camera with a finder in the hand. `Gap` measures how far one picture is from the other: where people and walls lie in both of them, and in what they differ. `advice` says the one
+thing to do next, and above all the one that everybody has to learn once: a face can be as large as in the film and the picture still be another one, because the feet stand in the wrong place. It is only asked for
+places that somebody on two feet can reach; over a table the finder is held out. In the end the scene goes on, and one key changes between the film and one's own picture.
 
 **The famous films** (`Classics.swift`, `ClassicFilms.swift`, `ClassicLessons.swift`, `ClassicScenes.swift`, `App/Screens/ClassicsScreen.swift`) are
 new in 2.0. A `Classic` is a film with its title, year, director and a sentence on why people still talk about it. A `Homage` ties one
@@ -165,10 +170,10 @@ renderer does when one of them is not is in `Pace.swift` and `Fineness`.
 The road map has the details and a design for each of these. In short:
 
 1. **On the real phone:** the screens beside the walkable set, microphone, haptics, half an hour without a cable.
-2. **More jobs on the walkable set:** sound mixer, wardrobe. Thirteen are there.
+2. **More jobs on the walkable set:** sound mixer, wardrobe. Fourteen are there.
 3. **More real films, and the places they need:** more of the eight, one that was made in colour, famous silent ones, and a street that joins all sets.
 4. **Decisions change real films:** eighteen real ones can be made since 2.6. Next: playing the way that nobody took.
-5. **Walk into the scene, what comes next:** carrying a lamp by hand, another way to play it, two takes side by side, match the shot.
+5. **Walk into the scene, what comes next:** carrying a lamp by hand, another way to play it, two takes side by side.
 6. **More for a film of one's own:** more than two people in a scene, several ideas for one scene, genres.
 7. **Voices:** the voices of the films themselves, a better Persian accent, real male voices, and more to do with the player's own voice.
 8. Menus for more equipment, a real room from the scanner of a phone, practice without an end.

@@ -25,6 +25,7 @@ public struct SetDay: Sendable {
     public private(set) var prompt: FloorPrompt?
     /// The scene for whoever wants to walk into it. It takes a moment to shoot it from every side, so somebody may do that before.
     public var inside: InsideScene?
+    fileprivate var scene: InsideScene { inside ?? InsideScene(film: film, story: story, manifest: world.manifest, call: CrewCall(troupe: world.floor.troupe, manifest: world.manifest)) }
     /// Where small things can lie on this set. It takes a moment to measure, so somebody does that before.
     public var surfaces: Surfaces?
     /// Whoever comes for the first time is shown round.
@@ -325,7 +326,8 @@ public struct SetDay: Sendable {
         case "set.focus": { FocusGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.dolly": { DollyGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.run": { RunGame($0.film, story: $0.story, cast: $0.cast) }
-        case "set.inside": { day in InsideGame(day.film, story: day.story, cast: day.cast, scene: day.inside ?? InsideScene(film: day.film, story: day.story, manifest: day.world.manifest, call: CrewCall(troupe: day.world.floor.troupe, manifest: day.world.manifest))) }
+        case "set.inside": { InsideGame($0.film, story: $0.story, cast: $0.cast, scene: $0.scene) }
+        case "set.finder": { FinderGame($0.film, story: $0.story, cast: $0.cast, scene: $0.scene) }
         default: nil
         }
     }
@@ -346,7 +348,7 @@ public struct SetDay: Sendable {
         world.stopPerforming()
         (world.title, world.hint, world.goal, world.choices, world.line, world.gauges) = ("", "", nil, [], nil, [])
         (world.isRolling, world.isRedLit, world.isWorkLit, world.isInFinder) = (false, false, true, false)
-        (world.inScene, world.ears, world.isFeedWanted, world.wheel) = ([], nil, false, nil)
+        (world.inScene, world.ears, world.isFeedWanted, world.isFeedBeside, world.wheel) = ([], nil, false, false, nil)
         (world.bound, world.burden, world.finder) = (nil, 1, nil)
         (world.photograph, world.isPhotoUp, world.handled) = (nil, false, nil)
         world.floor.remembersFrom = nil
@@ -366,7 +368,7 @@ public struct SetDay: Sendable {
     /// The version of a scene that can be taken home right now, and after the task the one that is left of it.
     public var keepsake: Keepsake? { (game as? InsideGame)?.keepsake ?? souvenir }
     /// Whether the button of the finder does anything right now.
-    public var canLook: Bool { world.hasCamera && game?.ownsFinder != true && (world.isInFinder || game?.isBusy != true || world.photograph != nil) }
+    public var canLook: Bool { world.hasCamera && game?.ownsFinder != true && (world.isInFinder || game?.isBusy != true || world.photograph != nil || game is FinderGame) }
 
     private mutating func finishIfOver() {
         guard let game, let verdict = game.verdict else { return }

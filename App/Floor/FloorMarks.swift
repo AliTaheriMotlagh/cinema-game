@@ -169,7 +169,7 @@ struct FloorMarks: View {
         var layer = context
         layer.addFilter(.shadow(color: .black.opacity(0.6), radius: px(1.5)))
         layer.stroke(lines, with: .color(.white.opacity(0.8)), lineWidth: px(1.4))
-        guard host.task?.id == "set.frame" || host.hasLens else { return }
+        guard host.task?.id == "set.frame" || host.task?.id == "set.finder" || host.hasLens else { return }
         var thirds = Path()
         let shares: [CGFloat] = [0.3333, 0.6667]
         for share in shares {

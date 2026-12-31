@@ -168,6 +168,11 @@ private struct ToolBelt: View {
         case "tool.tissue": "hands.sparkles.fill"
         case "tool.comb": "comb.fill"
         case "tool.roller": "tshirt.fill"
+        case "tool.lens": "camera.aperture"
+        case "tool.film": "film"
+        case "tool.tip": "lightbulb.fill"
+        case "tool.again": "arrow.counterclockwise"
+        case "tool.next": "arrow.forward"
         case "done": "checkmark"
         default: "arrow.up.and.down.and.arrow.left.and.right"
         }

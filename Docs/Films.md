@@ -123,7 +123,7 @@ or leaves it out. What would have come of the other ways nobody knows, and the g
 | The 400 Blows (چهارصد ضربه) | 1959 | François Truffaut | lesson “Who is already there?” (Casting Director) |
 | Breathless (از نفس افتاده) | 1960 | Jean-Luc Godard | lesson “The thirty-degree rule” (Camera Operator) |
 | The Apartment (آپارتمان) | 1960 | Billy Wilder | lesson “Nobody says it” (Screenwriter) |
-| Psycho (روانی) | 1960 | Alfred Hitchcock | decision in every film: Release |
+| Psycho (روانی) | 1960 | Alfred Hitchcock | decision in every film: Release; job on the set: Find the shot |
 | The Little Shop of Horrors (مغازه‌ی کوچک وحشت) | 1960 | Roger Corman | lesson “Ten hours, no more” (1st Assistant Director) |
 | Lawrence of Arabia (لورنس عربستان) | 1962 | David Lean | lesson “Hold the walk” (Focus Puller) |
 | La Jetée (اسکله) | 1962 | Chris Marker | lesson “A film without a camera” (Archive Researcher) |

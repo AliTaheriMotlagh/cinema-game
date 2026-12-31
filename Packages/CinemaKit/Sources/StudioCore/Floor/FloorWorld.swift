@@ -314,6 +314,8 @@ public struct FloorWorld: Sendable {
     public var handled: Exhibit?
     /// The picture of the film camera is shown beside the view, as on the little monitor that somebody has on their belt.
     public var isFeedWanted = false
+    /// It stays there while somebody looks through a finder of their own, to compare the two.
+    public var isFeedBeside = false
     /// Where the player hears from when they wear headphones: the end of a microphone.
     public var ears: SIMD3<Float>?
     /// What a wheel under the finger turns right now: a lens, a dimmer, the length of a pole.

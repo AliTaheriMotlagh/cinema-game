@@ -226,6 +226,7 @@ struct FloorScreen: View {
             await once("line", if: host.line != nil && host.silence != nil)
             await once("rolling", if: host.isRolling && host.title.isEmpty && host.caption != nil)
             await once("choices", if: !host.choices.isEmpty && host.task != nil && !host.hasLens && host.line == nil)
+            await once("tool.\(host.title).\(host.choices.first { $0.isOn }?.id ?? "")", if: host.hasTools && host.isInFinder, "tool")
             await once("sheet", if: host.sheet != nil && host.request == nil)
             // The monitor takes its own picture, and then everybody goes back.
             if host.request == .screening, seen.insert("dailies").inserted {

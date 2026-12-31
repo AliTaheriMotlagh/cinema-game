@@ -383,11 +383,11 @@ final class FloorHost {
             frame.viewer = camera
             frame.monitor.outsideDim = 1
             if let eyes = world.people[FloorWorld.player]?.eyes, hasLanded { (frame.clearance, frame.followed) = (simd_distance(camera.position, eyes) + 0.1, FloorWorld.player) }
-            if !isWaiting, let live = world.monitor(like: day.film.state) {
-                var feed = StageFrame.Feed(camera: live.camera, struck: live.struck, place: isFeedWanted ? place : nil)
-                (feed.grade, feed.hidden, feed.dressing) = (world.look?.grade ?? .neutral, world.unseen, world.photograph)
-                frame.feed = feed
-            }
+        }
+        if !isWaiting, !world.isInFinder || world.isFeedBeside, let live = world.monitor(like: day.film.state) {
+            var feed = StageFrame.Feed(camera: live.camera, struck: live.struck, place: isFeedWanted ? place : nil)
+            (feed.grade, feed.hidden, feed.dressing) = (world.look?.grade ?? .neutral, world.unseen, world.photograph)
+            frame.feed = feed
         }
         (isFresh, wasInFinder) = (false, world.isInFinder)
         return frame
@@ -449,13 +449,13 @@ final class FloorHost {
         set(\.line, world.line)
         set(\.isRolling, world.isRolling)
         set(\.isInFinder, world.isInFinder)
-        set(\.hasLens, world.isInFinder && world.finder != nil)
         set(\.hasTools, world.choices.first?.id.hasPrefix("tool.") == true)
+        set(\.hasLens, world.isInFinder && world.finder != nil && !hasTools)
         set(\.canLook, day?.canLook ?? false)
         set(\.wheel, world.wheel)
         set(\.needles, world.gauges.map { Needle(id: $0.id, label: $0.label.said, isWanted: $0.good != 0 ... 1) })
         set(\.isPhotograph, world.photograph != nil)
-        set(\.isFeedWanted, world.isFeedWanted && !world.isInFinder && hasLanded)
+        set(\.isFeedWanted, world.isFeedWanted && (!world.isInFinder || world.isFeedBeside) && hasLanded)
         set(\.isTalking, day?.talk != nil)
         set(\.task, day?.game?.task)
         set(\.canFollow, !world.isInFinder && world.goal.map { world.distance(to: $0.place) > $0.radius } == true)

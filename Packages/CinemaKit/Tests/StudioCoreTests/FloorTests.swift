@@ -111,6 +111,33 @@ import Wording
         if ["set.frame", "set.direct", "set.focus", "set.dolly"].contains(one.task) { #expect(out.day.kept?.angles.isEmpty == false) }
     }
 
+    @Test("The finder says what is wrong with a picture, one thing at a time", arguments: ["ring1", "suitor1", "cemetery1"])
+    func finder(_ scene: String) throws {
+        var day = try Self.openBench().day(scene, cast: "theo", seed: 3)
+        day.start("set.finder")
+        let game = try #require(day.game as? FinderGame), shot = try #require(game.shots.first), face = shot.face.eyes
+        #expect(game.shots.count >= 2)
+        /// The advice for a picture that is a little different. `far` is how many times as far away, `turn` how far round the face.
+        func hear(far: Float = 1, turn: Float = 0, up: Float = 0, lens: Double = 1) -> String {
+            var mine = shot.camera
+            let way = simd_quatf(angle: turn, axis: SIMD3(0, 1, 0)).act((shot.camera.position - face) * SIMD3(far, 1, far))
+            mine.position = face + way + SIMD3(0, up, 0)
+            mine.focalLength *= lens
+            Operator.compose(&mine, on: face, at: shot.face.framed(by: shot.camera)?.eyes ?? SIMD2(0.5, 0.4))
+            return FinderGame.advice(FinderGame.gap(mine, shot))
+        }
+        #expect(FinderGame.gap(shot.camera, shot).alike > 0.99)
+        // The face is as large as in the film, and the picture is another one. That is what this job is about.
+        #expect(hear(far: 1.4, lens: 1.4).contains("too large") && hear(far: 0.68, lens: 0.68).contains("too small"))
+        #expect(hear(far: 1.4).contains("stood nearer") && hear(far: 0.68).contains("further away"))
+        #expect(hear(turn: 0.5).contains("to your left") && hear(turn: -0.5).contains("to your right"))
+        #expect(hear(up: 0.35).contains("lower down") && hear(up: -0.35).contains("higher up"))
+        #expect(hear(lens: 1.3).contains("wider one") && hear(lens: 0.75).contains("longer one"))
+        var lost = shot.camera
+        lost.yaw += 2.4
+        #expect(FinderGame.advice(FinderGame.gap(lost, shot)).contains("Turn round"))
+    }
+
     @Test("A dolly comes after the hands, stops where they stop, and runs into the wedge when nobody stops it")
     func mass() {
         var soft = DollyMass(), hard = DollyMass(), fastest = 0.0

@@ -19,7 +19,7 @@ public struct FloorTask: Identifiable, Hashable, Sendable {
     /// What whoever does it is called on the call sheet.
     public var job: String { CrewMember.all.first { $0.role == role }?.job ?? Role.named(role).title }
     /// It needs a hand for the feet and one for the eyes at the same time, which the remote of a television has not got.
-    public var needsBothHands: Bool { ["set.boom", "set.frame", "set.lamp", "set.match", "set.looks", "set.direct", "set.inside"].contains(id) }
+    public var needsBothHands: Bool { ["set.boom", "set.frame", "set.lamp", "set.match", "set.looks", "set.direct", "set.inside", "set.finder"].contains(id) }
 
     /// What can be played.
     public static let ready: [FloorTask] = all.filter { SetDay.isReady($0.id) }
@@ -73,6 +73,10 @@ public struct FloorTask: Identifiable, Hashable, Sendable {
             "Two marks on the floor: where it begins, and where it stops.", "Rails lie level first, and then straight. Wedges do that, and never sandbags.",
             "Listen for the word with which it begins, and lean into the bar. Watch the actor and not the rail.", "One long breath from mark to mark. Stop with your weight before you are there, because she rolls on.",
         ],
+        "set.finder": [
+            "Look at what stands behind the faces, and not at the faces. The wall tells you where the camera was.", "First your feet: round them, and then nearer or further away. The lens comes last.",
+            "The height is where the heads meet the room behind them.", "In the end look only at the four edges of the picture.",
+        ],
         "set.inside": [
             "First ask what somebody should feel. Only then touch something.", "Change one thing at a time. Otherwise you never know what did it.", "Look at the film and at yours, one after the other. The difference is the lesson.",
             "There is more than one door to every feeling: a lamp, a lens, a height, a cut. Try the second one as well.",
@@ -93,6 +97,7 @@ public struct FloorTask: Identifiable, Hashable, Sendable {
         FloorTask(id: "set.inside", title: "Walk into the scene", giver: "frank", role: "director", ask: "May I walk into the scene?", note: "They play round you. Change light, camera and colour, and see why.", symbol: "slider.horizontal.3"),
         FloorTask(id: "set.focus", title: "Pull the focus", giver: "mina", role: "focus", ask: "May I pull focus?", note: "Measure with a tape, and hold two eyes sharp by hand.", symbol: "scope"),
         FloorTask(id: "set.dolly", title: "Push the dolly", giver: "bruno", role: "grip", ask: "Can I push the dolly?", note: "One long breath from mark to mark, and nobody notices it.", symbol: "arrow.up.and.line.horizontal.and.arrow.down"),
+        FloorTask(id: "set.finder", title: "Find the shot", giver: "frank", role: "director", ask: "Where did the film camera stand?", note: "A picture of the film and an empty finder. Find its place, its height and its lens.", symbol: "viewfinder.circle.fill"),
     ]
 
     public static func named(_ id: String) -> FloorTask? { all.first { $0.id == id } }
