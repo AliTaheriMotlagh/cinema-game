@@ -1,0 +1,14 @@
+44473 2433760 275.2   02:58 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
+  999  28848   2.8   39:32 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd3327711706
+  496 174208   1.8   40:15 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+  114  40256   1.2   40:37 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+  124   8480   0.4   40:37 /System/Library/PrivateFrameworks/CoreDuetContext.framework/Resources/contextstored
+  333  19488   0.2   40:29 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4615.
+Pages active:                                 175284.
+Pages inactive:                               174467.
+Pages speculative:                               606.
+Pages throttled:                                   0.
+Pages wired down:                              90948.
+Pages purgeable:                                1183.
