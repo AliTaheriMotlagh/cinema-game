@@ -1,0 +1,12 @@
+diff --git a/Packages/CinemaKit/Tests/StudioCoreTests/InsideTests.swift b/Packages/CinemaKit/Tests/StudioCoreTests/InsideTests.swift
+index b9826db..e4ac82e 100644
+--- a/Packages/CinemaKit/Tests/StudioCoreTests/InsideTests.swift
++++ b/Packages/CinemaKit/Tests/StudioCoreTests/InsideTests.swift
+@@ -269,7 +269,6 @@ import Wording
+         }
+     }
+ 
+-
+     @Test("Whoever touches the desk sees it at once, the film is one press away, and in the end all is as it was")
+     func desk() throws {
+         var me = try Visitor("subject1")
