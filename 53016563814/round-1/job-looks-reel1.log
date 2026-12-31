@@ -1,0 +1,86 @@
+Building for production...
+[0/14] Write sources
+[5/14] Copying fa.json
+[9/14] Copying Shaders
+[10/14] Write swift-version-7974D3F7F03D5E95.txt
+[11/15] Compiling StageShared shared.c
+[13/15] Compiling Wording Language.swift
+[14/16] Compiling FilmScience ColorScience.swift
+[15/18] Compiling StageModel Bounce.swift
+[16/19] Compiling SoundLab Audio.swift
+[17/20] Compiling StageEngine CameraShelf.swift
+[18/20] Compiling StudioCore Breakdown.swift
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StudioCore/Floor/LooksGame.swift:193:74: warning: left side of nil coalescing operator '??' has non-optional type 'CameraState', so the right side is never used
+191 |             var people = run.opening
+192 |             for (part, id) in run.parts { people[part] = world.people[id] ?? people[part] }
+193 |             out = tracking.picture(of: people, world: world, stock: out) ?? out
+    |                                                                          `- warning: left side of nil coalescing operator '??' has non-optional type 'CameraState', so the right side is never used
+194 |         }
+195 |         out.support = .sticks
+[19/21] Compiling StageBench StageBench.swift
+[20/22] Compiling stageshot Days.swift
+[20/22] Write Objects.LinkFileList
+[21/22] Linking stageshot
+Build of product 'stageshot' complete! (287.54s)
+   0.0  prompt: door
+   0.9  prompt: talk.helen
+   1.9  prompt: talk.nora
+   2.8  nora (warm): You must be Sam. I am Nora. I keep the time here.
+   6.9  nora (warm): Have a look round, and talk to whoever you like. Everybody here needs a pair of hands.
+  13.0  [walk(SIMD2<Float>(5.4264283, 10.503084))] talk.nora []
+  13.1  prompt: talk.helen
+  13.2  [use] talk.helen []
+  13.8  [choose(0)]  ["task.set.looks", "tip", "bye"]
+  13.9  title: Last looks
+  13.9  helen (warm): Good that you are here. We look at them the way the lens does: from very near.
+  14.8  helen (warm): Do not touch your face, my dear.
+  14.8  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(-0.6258736, 2.5332873, -0.5679444)))
+  15.6  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(0.04737848, 2.5436323, -2.4658484)))
+  16.4  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(-0.6990118, 2.5332873, -1.0057793)))
+  17.2  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(-0.38730147, 2.5527737, 1.2828112)))
+  17.4  helen (neutral): Take away what does not belong there. But the little mole on the cheek of Harlan stays. It is in every take.
+  18.0  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(2.171877, 2.0552948, -0.3196314)))
+  24.6  nora (determined): Last looks, please!
+  30.1  title: The cheek
+  30.2  title: The forehead
+  30.3  title: The eye
+  30.9  [choose(2)]  ["tool.puff", "tool.tissue", "tool.comb", "tool.roller", "done"]
+  30.9  · noise(StudioCore.FloorWorld.Noise.rustle, at: Optional(SIMD3<Float>(0.5657671, 1.7287734, -1.6413364)))
+  30.9  helen (warm): Now one sees both eyes.
+  31.8  title: The cheek
+  32.1  title: The corner of the mouth
+  32.6  [choose(1)]  ["tool.puff", "tool.tissue", "tool.comb", "tool.roller", "done"]
+  32.6  · noise(StudioCore.FloorWorld.Noise.rustle, at: Optional(SIMD3<Float>(0.5655164, 1.6052468, -1.6434892)))
+  32.9  helen (warm): That was the cake from the break.
+  33.7  title: Last looks
+  33.7  title: The shoulder
+  34.4  [choose(3)]  ["tool.puff", "tool.tissue", "tool.comb", "tool.roller", "done"]
+  34.4  · noise(StudioCore.FloorWorld.Noise.rustle, at: Optional(SIMD3<Float>(0.6910073, 1.4853216, -1.8152602)))
+  35.4  helen (warm): Good. On a large screen that would be as big as a cat.
+  39.6  cast.a (suspicious): Is something wrong with my face?
+  39.9  [choose(1)]  ["calm.scene", "calm.good", "calm.haste"]
+  40.4  [choose(4)]  ["tool.puff", "tool.tissue", "tool.comb", "tool.roller", "done"]
+  40.5  title: What the lens sees
+  40.5  nora (determined): Thank you, Helen’s department. First positions!
+  42.3  cast.a (warm): Thank you. I am breathing.
+  44.5  sheet 100 by helen: Nothing is left that somebody would look at instead of the eyes.
+          Gone|from the picture 1.00 3 of 3
+          A light hand 1.00 Nothing too much
+          What stays 1.00 The mole is there
+          Somebody at ease 1.00 Breathes
+          In time|for the take 1.00 49 seconds left
+  44.5  title: What Helen thinks
+  44.5  prompt: talk.helen
+  44.6  helen (warm): Nothing is left that somebody would look at instead of the eyes.
+  44.9  [choose(0)] talk.helen ["keep", "again.next"]
+  49.1  helen (warm): You see what the lens sees. That is the whole job.
+  52.7  VERDICT 100 by helen: Nothing is left that somebody would look at instead of the eyes.
+          Gone|from the picture 1.00 3 of 3
+          A light hand 1.00 Nothing too much
+          What stays 1.00 The mole is there
+          Somebody at ease 1.00 Breathes
+          In time|for the take 1.00 49 seconds left
+  52.7  title: 
+  52.7  prompt: talk.helen
+strays: 
+reel1: 0.185 ms for a moment of the day
