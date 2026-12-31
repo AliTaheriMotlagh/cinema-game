@@ -1,0 +1,39 @@
+Application, 0x11385c8c0, pid: 58569, label: 'Roll Credits' <App element pid: 58569>
+  Window (Main), 0x11385c140, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 58569, elementOrHash.elementID: 4364371968.3>
+    Other, 0x11385c280, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 58569, elementOrHash.elementID: 4435388928.4>
+      Other, 0x11385c3c0, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 58569, elementOrHash.elementID: 4450174208.5>
+        Other, 0x11385c500, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 58569, elementOrHash.elementID: 4364370944.6>
+          Other, 0x11385c640, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 58569, elementOrHash.elementID: 4434794176.7>
+            Other, 0x11385df40, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 58569, elementOrHash.elementID: 4364409088.8>
+            Other, 0x11385ee40, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 58569, elementOrHash.elementID: 4434794624.36>
+            Other, 0x11385e580, {{0.0, 0.0}, {844.0, 390.0}}, identifier: 'set', label: 'The set' <AX element pid: 58569, elementOrHash.elementID: 4434797760.37>
+            Other, 0x11385e300, {{47.0, 0.0}, {750.0, 370.0}} <AX element pid: 58569, elementOrHash.elementID: 4434808768.73>
+            Button, 0x11385e940, {{59.0, 10.0}, {44.0, 44.0}}, identifier: 'back', label: 'Back' <AX element pid: 58569, elementOrHash.elementID: 4434796416.39>
+            StaticText, 0x11385f5c0, {{110.5, 9.5}, {271.0, 73.7}}, identifier: 'caption', label: 'Frank, I hardly ever see the Director. Whom is your picture about?' <AX element pid: 58569, elementOrHash.elementID: 4434803584.493>
+              StaticText, 0x11385ef80, {{124.0, 19.0}, {32.0, 15.3}}, label: 'Frank' <AX element pid: 58569, elementOrHash.elementID: 4434800448.494>
+              StaticText, 0x11385f0c0, {{124.0, 36.3}, {244.0, 37.3}}, label: 'I hardly ever see the Director. Whom is your picture about?' <AX element pid: 58569, elementOrHash.elementID: 4434800896.495>
+            Other, 0x11385ebc0, {{478.6, 9.2}, {307.2, 173.5}}, identifier: 'livePicture', label: 'What the film camera sees' <AX element pid: 58569, elementOrHash.elementID: 4434826944.413>
+              StaticText, 0x11385f200, {{499.2, 17.0}, {38.7, 10.0}}, label: 'Your version' <AX element pid: 58569, elementOrHash.elementID: 4434824256.429>
+              StaticText, 0x11385f480, {{571.3, 156.0}, {121.3, 20.0}}, identifier: 'inPicture', label: 'You are in the picture' <AX element pid: 58569, elementOrHash.elementID: 4434789696.491>
+            Button, 0x11385f340, {{479.3, 10.0}, {305.7, 172.0}}, identifier: 'finder', label: 'What the film camera sees' <AX element pid: 58569, elementOrHash.elementID: 4434828736.414>
+            Other, 0x11385f840, {{58.5, 191.5}, {727.0, 171.0}}, identifier: 'ways' <AX element pid: 58569, elementOrHash.elementID: 4433804608.444>
+              Button, 0x11385cb40, {{69.0, 203.0}, {38.0, 38.0}}, identifier: 'closeStation', label: 'Close' <AX element pid: 58569, elementOrHash.elementID: 4434815936.445>
+              StaticText, 0x11385cdc0, {{116.0, 212.7}, {162.7, 18.7}}, label: 'Where do we look from?' <AX element pid: 58569, elementOrHash.elementID: 4434811904.446>
+              Button, 0x11385cc80, {{528.7, 201.0}, {105.7, 42.0}}, identifier: 'compare', label: 'Compare with the film' <AX element pid: 58569, elementOrHash.elementID: 4434814144.447>
+                Image, 0x11385d180, {{544.3, 215.7}, {16.3, 13.0}}, identifier: 'film', label: 'Movie' <AX element pid: 58569, elementOrHash.elementID: 4434809664.452>
+                StaticText, 0x11385cf00, {{569.3, 213.2}, {51.0, 17.7}}, label: 'The film' <AX element pid: 58569, elementOrHash.elementID: 4434813696.453>
+              Button, 0x11385d040, {{643.3, 201.0}, {131.7, 42.0}}, identifier: 'showFrank', label: 'Show Frank' <AX element pid: 58569, elementOrHash.elementID: 4434818624.448>
+                Image, 0x11385f700, {{658.7, 216.0}, {18.7, 12.0}}, identifier: 'eye.fill', label: 'Show' <AX element pid: 58569, elementOrHash.elementID: 4434815040.454>
+                StaticText, 0x11385ea80, {{685.7, 213.2}, {75.3, 17.7}}, label: 'Show Frank' <AX element pid: 58569, elementOrHash.elementID: 4434811456.455>
+              ScrollView, 0x11385d2c0, {{69.0, 250.0}, {706.0, 40.0}} <AX element pid: 58569, elementOrHash.elementID: 4364952576.449>
+                Other, 0x11385f980, {{69.0, 250.0}, {924.7, 40.0}} <AX element pid: 58569, elementOrHash.elementID: 4622129664.456>
+                  Button, 0x11385e6c0, {{69.0, 251.0}, {109.0, 38.0}}, identifier: 'way.camera.film', label: 'As in the film' <AX element pid: 58569, elementOrHash.elementID: 4434817728.457>
+                  Button, 0x11385e080, {{184.0, 251.0}, {96.3, 38.0}}, identifier: 'way.camera.low', label: 'Looking up' <AX element pid: 58569, elementOrHash.elementID: 4434812800.458>
+                  Button, 0x11385de00, {{286.3, 251.0}, {114.7, 38.0}}, identifier: 'way.camera.high', label: 'Looking down' <AX element pid: 58569, elementOrHash.elementID: 4434808320.459>
+                  Button, 0x11385d400, {{407.0, 251.0}, {86.0, 38.0}}, identifier: 'way.camera.near', label: 'Very near' <AX element pid: 58569, elementOrHash.elementID: 4434833664.460>
+                  Button, 0x11385d540, {{499.0, 251.0}, {83.3, 38.0}}, identifier: 'way.camera.far', label: 'Far away', Selected <AX element pid: 58569, elementOrHash.elementID: 4434834560.461>
+                  Button, 0x11385d680, {{588.3, 251.0}, {60.3, 38.0}}, identifier: 'way.camera.tilted', label: 'Tilted' <AX element pid: 58569, elementOrHash.elementID: 4434834112.462>
+                  Button, 0x11385d900, {{654.7, 251.0}, {125.7, 38.0}}, identifier: 'way.camera.shoulder', label: 'Over a shoulder' <AX element pid: 58569, elementOrHash.elementID: 4434826496.463>
+                  Button, 0x11385da40, {{786.3, 251.0}, {207.3, 38.0}}, identifier: 'way.camera.eyes', label: 'Through the other one’s eyes' <AX element pid: 58569, elementOrHash.elementID: 4434825600.464>
+              Image, 0x11385c000, {{766.7, 261.0}, {6.0, 18.0}}, identifier: 'chevron.compact.right', label: 'chevron.compact.right' <AX element pid: 58569, elementOrHash.elementID: 4434836352.450>
+              StaticText, 0x11385fac0, {{69.0, 297.0}, {697.3, 33.0}}, identifier: 'wayReason', label: 'One person, and a lot of room. From here somebody looks lonely, or funny. The same fall hurts from near and makes people laugh from afar.' <AX element pid: 58569, elementOrHash.elementID: 4434802240.492>
