@@ -34,7 +34,7 @@ struct TitleScreen: View {
             HStack(spacing: px(8)) {
                 if game.progress.hasSeenWelcome {
                     MonitorButton(symbol: "info", label: "About the game") { game.path = [.notices] }.accessibilityIdentifier("notices").comesLast()
-                    MonitorButton(symbol: game.isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill", label: game.isMuted ? "Music on" : "Music off") { game.isMuted.toggle(); game.sound.theme(isOn: !game.isMuted) }.accessibilityIdentifier("music").comesLast()
+                    MonitorButton(symbol: game.isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill", label: game.isMuted ? "Turn on the music and the sound behind it" : "Turn off the music and the sound behind it") { game.isMuted.toggle(); game.sound.theme(isOn: !game.isMuted) }.accessibilityIdentifier("music").comesLast()
                 }
                 LanguagePicker()
             }

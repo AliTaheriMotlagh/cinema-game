@@ -486,8 +486,6 @@
 "Learn every job on a film. Earn your name at the end of it.": "همه‌ی شغل‌های سینما را یاد بگیر و اسمت را در تیتراژ پایانی ببین.",
 "Learn": "درس‌ها",
 "The whole crew": "همه‌ی عوامل",
-"Music on": "روشن کردن موسیقی",
-"Music off": "خاموش کردن موسیقی",
 "Whose name goes in the credits?": "چه اسمی در تیتراژ بیاید؟",
 "Your name": "اسم تو",
 "Begin": "شروع",
@@ -9085,5 +9083,8 @@
 "Now the one who decides. His face gives the answer before the card comes, and so the film shows him first and the words after him.": "حالا نوبت کسی است که تصمیم می‌گیرد. صورتش پیش از آمدن نوشته جواب را می‌دهد، و برای همین فیلم اول خودش را نشان می‌دهد و بعد حرفش را.",
 "{0} of these films belong to nobody any more. Their scenes are in this game, word for word. The others belong to the people who made them, and the game shows none of their pictures and uses none of their lines or music. The best thing to do with this list is to watch them all.": "{0} تا از این فیلم‌ها دیگر صاحب ندارند. سکانس‌هایشان کلمه‌به‌کلمه در همین بازی است. بقیه مال سازنده‌هایشان هستند؛ بازی نه تصویری از آن‌ها نشان می‌دهد و نه از دیالوگ و موسیقی‌شان استفاده می‌کند. بهترین کاری که با این فهرست می‌شود کرد، دیدن همه‌ی این فیلم‌هاست.",
 "Some of the scenes come from real films, word for word. These films are so old, or were published in such a way, that nobody has to be asked for them. The page of each film says why.": "بعضی از سکانس‌ها کلمه‌به‌کلمه از فیلم‌های واقعی آمده‌اند. این فیلم‌ها آن‌قدر قدیمی‌اند، یا طوری منتشر شده‌اند، که برای استفاده از آن‌ها اجازه‌ی کسی لازم نیست. صفحه‌ی هر فیلم دلیلش را می‌گوید.",
-"All the other famous films that it speaks about belong to the people who made them. The game holds none of their pictures, lines or music. And nobody who made any of these films had anything to do with this game.": "بقیه‌ی فیلم‌های معروفی که بازی از آن‌ها حرف می‌زند مال سازنده‌هایشان هستند و هیچ تصویر، دیالوگ یا موسیقی‌ای از آن‌ها در بازی نیست. سازنده‌های هیچ‌کدام از این فیلم‌ها هم نقشی در این بازی نداشته‌اند."
+"All the other famous films that it speaks about belong to the people who made them. The game holds none of their pictures, lines or music. And nobody who made any of these films had anything to do with this game.": "بقیه‌ی فیلم‌های معروفی که بازی از آن‌ها حرف می‌زند مال سازنده‌هایشان هستند و هیچ تصویر، دیالوگ یا موسیقی‌ای از آن‌ها در بازی نیست. سازنده‌های هیچ‌کدام از این فیلم‌ها هم نقشی در این بازی نداشته‌اند.",
+"Turn off the music and the sound behind it": "خاموش کردن موسیقی و صدای پس‌زمینه",
+"Turn on the music and the sound behind it": "روشن کردن موسیقی و صدای پس‌زمینه",
+"Background sound": "صدای پس‌زمینه"
 }

@@ -56,7 +56,14 @@ final class Game {
     let vault: Vault
     private(set) var progress: StudioCore.Progress
     private(set) var films: [FilmProject]
-    var path: [Route] = [] { didSet { mark(oldValue) } }
+    var path: [Route] = [] {
+        didSet {
+            mark(oldValue)
+            // The rain belongs to the title. Whatever comes next brings its own sound, or none.
+            if oldValue.isEmpty, !path.isEmpty { sound.ambience(set: nil) }
+        }
+    }
+
     /// Which page somebody went to from each place, so that they come back to where they stood. The title forgets it all.
     @ObservationIgnored private(set) var marks: [[Route]: Route] = [:]
     /// What the shelf of famous films shows, until the title is reached.
@@ -124,6 +131,7 @@ final class Game {
         if let place = Self.placeLeft(in: vault, films: films), !LaunchPlan.current.goesSomewhere, LaunchPlan.current.tour == nil {
             (path, sceneInHand) = (place.path, place.scene)
         }
+        sound.isBackdropOff = isMuted
         watchTheDoor()
     }
 
@@ -167,10 +175,15 @@ final class Game {
         save()
     }
 
-    /// The game's own tune can be turned off. Films and lessons keep their sound, because sound is half of them.
+    /// The game's own tune can be turned off, and with it the rain, the traffic or the room behind a screen. Films, lessons and
+    /// voices keep their sound, because sound is half of them.
     var isMuted: Bool {
         get { progress.isMuted ?? false }
-        set { progress.isMuted = newValue; save() }
+        set {
+            progress.isMuted = newValue
+            sound.isBackdropOff = newValue
+            save()
+        }
     }
 
     /// Changes something the player has chosen for themselves.

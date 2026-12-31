@@ -41,6 +41,17 @@ final class SoundStage {
     private var bedPlace: (set: String, isNight: Bool, gain: Float)?
     private var looped: (audios: [Audio], gains: [Float])?
     private var isBandOn = false
+    /// The player wants neither the tune nor the rain behind it. Voices, films and whatever belongs to a task are heard all the same.
+    var isBackdropOff = false {
+        didSet {
+            guard isBackdropOff != oldValue else { return }
+            if isBackdropOff {
+                theme(isOn: false)
+                leaveBed()
+            } else if let bedPlace { ambience(set: bedPlace.set, isNight: bedPlace.isNight, gain: bedPlace.gain) }
+        }
+    }
+
     /// The game lies behind another one, and the sound belongs to whoever is in front.
     private var isResting = false
     private var watchers: [any NSObjectProtocol] = []
@@ -226,6 +237,7 @@ final class SoundStage {
 
     /// The game's own tune, once, behind the first screen. Turned off, it takes its time to leave.
     func theme(isOn: Bool) {
+        guard !isOn || !isBackdropOff else { return }
         isBandOn = isOn
         bandTask?.cancel()
         bandTask = Task {
@@ -259,22 +271,34 @@ final class SoundStage {
         startPlayer(band)
     }
 
-    /// The sound of a place, looping quietly.
+    /// The sound of a place, looping quietly. Unless a film is on, it keeps quiet when the phone does.
     func ambience(set: String?, isNight: Bool = false, gain: Float = 0.8) {
-        bedTask?.cancel()
         bedPlace = set.map { ($0, isNight, gain) }
-        guard let set else {
-            if isPrepared { bed.stop() }
-            return
-        }
+        guard let set, !isBackdropOff else { return leaveBed() }
+        bedTask?.cancel()
         let key = "\(set)\(isNight)"
         bedTask = Task {
             if beds[key] == nil {
                 let audio = await Task.detached(priority: .utility) { [kit] in kit.bed(set: set, isNight: isNight) }.value
                 beds = [key: buffer(audio)].compactMapValues { $0 }
             }
-            guard !Task.isCancelled, let b = beds[key], prepare() else { return }
+            guard !Task.isCancelled, let b = beds[key], prepare(isShow: playing != nil || looped != nil) else { return }
             loop(b, on: bed, gain: gain)
+        }
+    }
+
+    /// Rain does not break off. It goes in a third of a second.
+    private func leaveBed() {
+        bedTask?.cancel()
+        guard isPrepared, bed.isPlaying else { return }
+        bedTask = Task {
+            let level = bed.volume
+            for step in stride(from: 1.0, to: 0, by: -0.125) {
+                bed.volume = level * Float(step * step)
+                try? await Task.sleep(for: .milliseconds(40))
+                guard !Task.isCancelled, isPrepared else { return }
+            }
+            bed.stop()
         }
     }
 
