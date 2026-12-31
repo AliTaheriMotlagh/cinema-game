@@ -23,3 +23,12 @@ Tools/tour.sh: line 99: 43076 Terminated: 15          "$app/Contents/MacOS/RollC
 PASS tour-match-en-lying-on-mac (110 s)
 swiftlint: 0 warnings, 0 errors. swiftformat would change 2 files.
 FAIL lint (12 s)
+PASS package (625 s)
+Packages/CinemaKit/Sources/StudioCore/Floor/LooksGame.swift:193:74: warning: left side of nil coalescing operator '??' has non-optional type 'CameraState', so the right side is never used
+    |                                                                          `- warning: left side of nil coalescing operator '??' has non-optional type 'CameraState', so the right side is never used
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 341 tests in 62 suites passed after 428.327 seconds.
