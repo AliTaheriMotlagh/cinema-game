@@ -5,7 +5,7 @@ import XCTest
 /// anything else, nothing hangs over the edge, and there is always something that leads on. A phone keeps the game on its side. The upright desk belongs to
 /// an iPad, and `Tools/ci/round.sh` lets a phone stand to try it on the narrowest glass.
 @MainActor
-final class InsideUITests: XCTestCase {
+final class InsideUITests: GameTestCase {
     private struct Thing { var id: String, label: String, value: String, place: CGRect, isPicture: Bool }
 
     private var app: XCUIApplication!
@@ -39,7 +39,7 @@ final class InsideUITests: XCTestCase {
         try XCTSkipIf(lies && UIDevice.current.userInterfaceIdiom == .pad, "An iPad on its side has the desk of a Mac")
         XCUIDevice.shared.orientation = lies ? .landscapeLeft : .portrait
         app.launchArguments = ["-hush", "YES", "-freshStart", "-log", "-language", language, "-openInside", "subject1"]
-        app.launch()
+        start(app)
         XCTAssertTrue(element("walkIn").waitForExistence(timeout: 180), "The studio was never lit")
         XCUIDevice.shared.orientation = lies ? .landscapeLeft : .portrait
         try XCTSkipIf(!lies && app.frame.width > app.frame.height, "This phone does not stand")

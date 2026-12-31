@@ -3,7 +3,7 @@ import XCTest
 
 /// Whatever a player does with the device in their hands, the picture has to be there again afterwards.
 @MainActor
-final class TurningUITests: XCTestCase {
+final class TurningUITests: GameTestCase {
     private var app: XCUIApplication!
 
     override func setUp() async throws {
@@ -36,7 +36,7 @@ final class TurningUITests: XCTestCase {
         for lesson in ["op.closeup", "dp.balance"] {
             XCUIDevice.shared.orientation = .landscapeLeft
             app.launchArguments = ["-hush", "YES", "-freshStart", "-log", "-openLesson", lesson, "-walkOn"]
-            app.launch()
+            start(app)
             let picture = element("picturePlace")
             XCTAssertTrue(picture.waitForExistence(timeout: 60), "\(lesson): no picture")
             for way in [UIDeviceOrientation.portrait, .landscapeRight, .portrait, .landscapeLeft] {
@@ -64,7 +64,7 @@ final class TurningUITests: XCTestCase {
     private func turn(_ name: String, waitingFor id: String, _ arguments: [String], patience: TimeInterval = 40, first: () -> Void = {}) {
         XCUIDevice.shared.orientation = .landscapeLeft
         app.launchArguments = ["-hush", "YES", "-freshStart", "-log"] + arguments
-        app.launch()
+        start(app)
         XCTAssertTrue(element(id).waitForExistence(timeout: patience), "\(name): \(id) never appeared")
         Thread.sleep(forTimeInterval: 3)
         first()

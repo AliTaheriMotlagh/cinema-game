@@ -4,7 +4,7 @@ import XCTest
 
 /// Plays the game the way a person does: by touch, on the real screens.
 @MainActor
-final class RollCreditsUITests: XCTestCase {
+final class RollCreditsUITests: GameTestCase {
     private var app: XCUIApplication!
 
     override func setUp() async throws {
@@ -14,7 +14,7 @@ final class RollCreditsUITests: XCTestCase {
 
     private func launch(_ arguments: String...) {
         app.launchArguments = ["-hush", "YES", "-freshStart"] + arguments
-        app.launch()
+        start(app)
     }
 
     private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
@@ -751,20 +751,20 @@ final class RollCreditsUITests: XCTestCase {
     func testClosedWhileAway() {
         let player = ["-hush", "YES", "-vault", "away-\(UUID().uuidString)"]
         app.launchArguments = player + ["-openFilm", "inventory", "-openJob", "casting"]
-        app.launch()
+        start(app)
         tap("cast.ruth", timeout: 60)
         XCUIDevice.shared.press(.home)
         Thread.sleep(forTimeInterval: 3)
         app.terminate()
         app.launchArguments = player
-        app.launch()
+        start(app)
         XCTAssertTrue(element("cast.ruth").waitForExistence(timeout: 60), "The game begins somewhere else")
         keep("The same screen after a new start")
         tap("jobDone")
         XCTAssertTrue(element("job.casting").waitForExistence(timeout: 20))
         XCTAssertTrue(element("job.casting").label.contains("Ruth Amsel"), "The work is lost: \(element("job.casting").label)")
         app.terminate()
-        app.launch()
+        start(app)
         XCTAssertTrue(element("onSet").waitForExistence(timeout: 40), "It should begin on the title")
     }
 
