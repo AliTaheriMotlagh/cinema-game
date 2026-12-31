@@ -612,3 +612,125 @@ Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInEnglish]' started
     t =   219.78s Waiting 10.0s for "closeStation" Any to exist
     t =   220.82s     Checking `Expect predicate `existsNoRetry == 1` for object "closeStation" Any`
     t =   220.86s         Checking existence of `"closeStation" Any`
+    t =   221.54s Find the Target Application 'com.rollcredits.game'
+    t =   221.68s Find the Target Application 'com.rollcredits.game'
+    t =   221.76s Find the Target Application 'com.rollcredits.game'
+    t =   221.82s Find the Target Application 'com.rollcredits.game'
+    t =   221.93s Find the Target Application 'com.rollcredits.game'
+    t =   222.06s Find the Target Application 'com.rollcredits.game'
+    t =   222.18s Tap "way.cuts.never" Any
+    t =   222.18s     Wait for com.rollcredits.game to idle
+    t =   222.21s     Find the "way.cuts.never" Any
+    t =   222.63s     Check for interrupting elements affecting "way.cuts.never" Button
+    t =   223.07s     Synthesize event
+    t =   223.51s     Wait for com.rollcredits.game to idle
+    t =   223.55s Waiting 10.0s for "showFrank" Any to exist
+    t =   224.57s     Checking `Expect predicate `existsNoRetry == 1` for object "showFrank" Any`
+    t =   224.57s         Checking existence of `"showFrank" Any`
+    t =   225.27s Tap "closeStation" Any
+    t =   225.27s     Wait for com.rollcredits.game to idle
+    t =   225.28s     Find the "closeStation" Any
+    t =   225.66s     Check for interrupting elements affecting "closeStation" Button
+    t =   225.90s     Synthesize event
+    t =   226.38s     Wait for com.rollcredits.game to idle
+    t =   226.39s Waiting 10.0s for "closeStation" Any to not exist
+    t =   227.40s     Checking `Expect predicate `existsNoRetry == 0` for object "closeStation" Any`
+    t =   227.41s         Checking existence of `"closeStation" Any`
+    t =   228.14s Find the Target Application 'com.rollcredits.game'
+    t =   228.90s Tap "station.cuts" Any
+    t =   228.90s     Wait for com.rollcredits.game to idle
+    t =   228.98s     Find the "station.cuts" Any
+    t =   229.57s     Check for interrupting elements affecting "station.cuts" Button
+    t =   231.06s     Synthesize event
+    t =   231.77s     Wait for com.rollcredits.game to idle
+    t =   231.78s Waiting 10.0s for "closeStation" Any to exist
+    t =   232.79s     Checking `Expect predicate `existsNoRetry == 1` for object "closeStation" Any`
+    t =   232.82s         Checking existence of `"closeStation" Any`
+    t =   233.49s Find the Target Application 'com.rollcredits.game'
+    t =   233.83s Find the Target Application 'com.rollcredits.game'
+    t =   234.01s Find the Target Application 'com.rollcredits.game'
+    t =   234.43s Find the Target Application 'com.rollcredits.game'
+    t =   234.67s Find the Target Application 'com.rollcredits.game'
+    t =   234.73s Tap "way.cuts.speaker" Any
+    t =   234.73s     Wait for com.rollcredits.game to idle
+    t =   234.74s     Find the "way.cuts.speaker" Any
+    t =   235.37s     Check for interrupting elements affecting "way.cuts.speaker" Button
+    t =   235.80s     Synthesize event
+    t =   236.17s     Wait for com.rollcredits.game to idle
+    t =   236.19s Waiting 10.0s for "showFrank" Any to exist
+    t =   237.26s     Checking `Expect predicate `existsNoRetry == 1` for object "showFrank" Any`
+    t =   237.26s         Checking existence of `"showFrank" Any`
+    t =   238.12s Tap "closeStation" Any
+    t =   238.12s     Wait for com.rollcredits.game to idle
+    t =   238.21s     Find the "closeStation" Any
+    t =   238.63s     Check for interrupting elements affecting "closeStation" Button
+    t =   239.16s     Synthesize event
+    t =   239.57s     Wait for com.rollcredits.game to idle
+    t =   239.58s Waiting 10.0s for "closeStation" Any to not exist
+    t =   240.61s     Checking `Expect predicate `existsNoRetry == 0` for object "closeStation" Any`
+    t =   240.62s         Checking existence of `"closeStation" Any`
+    t =   241.81s Find the Target Application 'com.rollcredits.game'
+    t =   241.98s Tap "showFrank" Any
+    t =   241.98s     Wait for com.rollcredits.game to idle
+    t =   242.00s     Find the "showFrank" Any
+    t =   242.34s     Check for interrupting elements affecting "showFrank" Button
+    t =   242.83s     Synthesize event
+    t =   243.54s     Wait for com.rollcredits.game to idle
+    t =   243.58s Waiting 10.0s for "caption" Any to exist
+    t =   244.58s     Checking `Expect predicate `existsNoRetry == 1` for object "caption" Any`
+    t =   244.59s         Checking existence of `"caption" Any`
+    t =   245.81s Find the Target Application 'com.rollcredits.game'
+    t =   246.47s Added attachment named 'lying en 07 what Frank says'
+    t =   246.63s Find the Target Application 'com.rollcredits.game'
+    t =   246.67s Find the Target Application 'com.rollcredits.game'
+    t =   247.16s Find the Target Application 'com.rollcredits.game'
+    t =   247.68s Find the Target Application 'com.rollcredits.game'
+    t =   248.18s Find the Target Application 'com.rollcredits.game'
+    t =   248.70s Find the Target Application 'com.rollcredits.game'
+    t =   249.18s Find the Target Application 'com.rollcredits.game'
+    t =   249.74s Find the Target Application 'com.rollcredits.game'
+    t =   250.24s Find the Target Application 'com.rollcredits.game'
+    t =   250.90s Find the Target Application 'com.rollcredits.game'
+    t =   251.54s Find the Target Application 'com.rollcredits.game'
+    t =   252.22s Find the Target Application 'com.rollcredits.game'
+    t =   252.86s Find the Target Application 'com.rollcredits.game'
+    t =   253.44s Find the Target Application 'com.rollcredits.game'
+    t =   253.97s Find the Target Application 'com.rollcredits.game'
+    t =   254.59s Find the Target Application 'com.rollcredits.game'
+    t =   255.16s Find the Target Application 'com.rollcredits.game'
+    t =   255.77s Find the Target Application 'com.rollcredits.game'
+    t =   256.33s Find the Target Application 'com.rollcredits.game'
+    t =   256.98s Find the Target Application 'com.rollcredits.game'
+    t =   257.61s Find the Target Application 'com.rollcredits.game'
+    t =   257.91s Tear Down
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:22: error: -[RollCreditsUITests.InsideUITests testInsideLyingInEnglish] : XCTAssertTrue failed - lying en, 02 how to walk: coach.walk (123.0, 111.0, 193.0, 185.0) lies on chevron.up (212.66666666666666, 110.99999999999999, 13.666666984558105, 8.0)
+lying en, 02 how to walk: coach.walk (123.0, 111.0, 193.0, 185.0) lies on hand.point.up.left.fill (216.33333333333334, 179.33333333333331, 23.666667938232422, 25.666667938232422)
+lying en, 03 how to look round: coach.look (494.6666564941406, 158.25, 199.99996948242188, 137.75) lies on hand.point.up.left.fill (518.921144633596, 158.25, 151.49552203307064, 53.5)
+lying en, 04 what is wanted: floorTitle (124.0, 19.0, 304.0, 38.33333333333333) lies on chevron.down (416.66666666666663, 23.666666666666664, 10.0, 6.0)
+lying en, 04 what is wanted: use (583.0, 232.0, 202.0, 42.0) lies on viewfinder (598.6666666666666, 246.0, 13.666666984558105, 14.0)
+lying en, 04 what is wanted: station.light (69.0, 291.0, 53.66666666666666, 62.0) lies on lightbulb.fill (89.66666666666666, 302.3333333333333, 12.0, 21.0)
+lying en, 04 what is wanted: station.camera (127.66666666666666, 291.0, 53.33333333333334, 62.0) lies on video.fill (144.0, 305.6666666666667, 22.0, 14.666666984558105)
+lying en, 04 what is wanted: station.lens (186.0, 291.0, 53.66666666666666, 62.0) lies on camera.aperture (203.66666666666666, 304.0, 18.33333396911624, 18.33333396911621)
+lying en, 04 what is wanted: station.hour (244.66666666666666, 291.0, 53.33333333333334, 59.66666666666663) lies on cloud.sun.fill (258.0, 303.3333333333333, 27.33333396911621, 19.33333396911621)
+lying en, 04 what is wanted: station.print (303.0, 291.0, 53.666666666666686, 62.0) lies on paintpalette.fill (319.0, 304.0, 21.666667938232422, 18.0)
+lying en, 04 what is wanted: station.cuts (361.66666666666663, 291.0, 53.333333333333314, 62.0) lies on scissors (375.99999999999994, 304.0, 24.666667938232422, 18.33333396911621)
+lying en, 05 light: floorTitle (124.0, 19.0, 244.0, 38.33333333333333) lies on chevron.down (356.66666666666663, 23.666666666666664, 10.0, 6.0)
+lying en, 06 light changed: floorTitle (124.0, 19.0, 244.0, 38.33333333333333) lies on chevron.down (356.66666666666663, 23.666666666666664, 10.0, 6.0)
+lying en, 06 light changed: compare (528.6666666666666, 201.0, 105.66666666666663, 42.0) lies on film (544.3333333333333, 215.66666666666666, 16.33333396911621, 13.0)
+lying en, 06 light changed: showFrank (643.3333333333333, 201.0, 131.66666666666663, 42.0) lies on eye.fill (658.6666666666666, 216.0, 18.666667938232422, 12.0)
+lying en, 05 cuts: floorTitle (124.0, 19.0, 244.0, 38.33333333333333) lies on chevron.down (356.66666666666663, 23.666666666666664, 10.0, 6.0)
+lying en, 05 cuts: compare (528.6666666666666, 201.0, 105.66666666666663, 42.0) lies on film (544.3333333333333, 215.66666666666666, 16.33333396911621, 13.0)
+lying en, 05 cuts: showFrank (643.3333333333333, 201.0, 131.66666666666663, 42.0) lies on eye.fill (658.6666666666666, 216.0, 18.666667938232422, 12.0)
+lying en, 06 cuts changed: floorTitle (124.0, 19.0, 244.0, 38.33333333333333) lies on chevron.down (356.66666666666663, 23.666666666666664, 10.0, 6.0)
+lying en, 06 cuts changed: compare (528.6666666666666, 201.0, 105.66666666666663, 42.0) lies on film (544.3333333333333, 215.66666666666666, 16.33333396911621, 13.0)
+lying en, 06 cuts changed: showFrank (643.3333333333333, 201.0, 131.66666666666663, 42.0) lies on eye.fill (658.6666666666666, 216.0, 18.666667938232422, 12.0)
+lying en, 07 the large picture: compare (112.0, 311.0, 105.66666666666666, 42.0) lies on film (127.66666666666666, 325.6666666666667, 16.33333396911624, 12.999999999999943)
+lying en, 07 what Frank says: use (583.0, 232.0, 202.0, 42.0) lies on viewfinder (598.6666666666666, 246.0, 13.666666984558105, 14.0)
+lying en, 07 what Frank says: station.light (69.0, 291.0, 53.66666666666666, 62.0) lies on lightbulb.fill (89.66666666666666, 302.3333333333333, 12.0, 21.0)
+lying en, 07 what Frank says: station.camera (127.66666666666666, 291.0, 53.33333333333334, 62.0) lies on video.fill (144.0, 305.6666666666667, 22.0, 14.666666984558105)
+lying en, 07 what Frank says: station.lens (186.0, 291.0, 53.66666666666666, 62.0) lies on camera.aperture (203.66666666666666, 304.0, 18.33333396911624, 18.33333396911621)
+lying en, 07 what Frank says: station.hour (244.66666666666666, 291.0, 53.33333333333334, 59.66666666666663) lies on cloud.sun.fill (258.0, 303.3333333333333, 27.33333396911621, 19.33333396911621)
+lying en, 07 what Frank says: station.print (303.0, 291.0, 53.666666666666686, 62.0) lies on paintpalette.fill (319.0, 304.0, 21.666667938232422, 18.0)
+lying en, 07 what Frank says: station.cuts (361.66666666666663, 291.0, 53.333333333333314, 62.0) lies on scissors (375.99999999999994, 304.0, 24.666667938232422, 18.33333396911621)
+    t =   261.88s     Tear Down
+    t =   261.89s         Tear Down
