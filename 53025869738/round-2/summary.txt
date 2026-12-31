@@ -50,3 +50,25 @@ macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'fl
 ✘ Suite "On set" failed after 290.649 seconds with 2 issues.
 ↳ /// A machine works on the walkable set the way a player does: it walks, looks, turns and presses.
 ✘ Test run with 345 tests in 62 suites failed after 290.651 seconds with 17 issues.
+built for iOS Simulator (251 s)
+tour-fa on iPhone 16 Pro, iOS-26-5
+501 pictures
+mix 36 s, -16.6 LUFS, peak -1.0 dB, voices over music 0.0 dB
+mix 43 s, -17.9 LUFS, peak -1.0 dB, voices over music 0.0 dB
+mix 50 s, -16.2 LUFS, peak -1.0 dB, voices over music 0.0 dB
+mix 53 s, -16.8 LUFS, peak -1.0 dB, voices over music 0.0 dB
+mix 53 s, -17.8 LUFS, peak -1.0 dB, voices over music 0.0 dB
+mix 64 s, -16.3 LUFS, peak -1.0 dB, voices over music 0.0 dB
+mix 69 s, -16.8 LUFS, peak -1.0 dB, voices over music 0.0 dB
+mix 73 s, -16.2 LUFS, peak -1.0 dB, voices over music 10.0 dB
+voices cemetery1: 16 lines, 2.0 2.8 2.2 14.6 3.3 0.5 0.9 1.3 1.3 1.4 1.4 2.1 3.0 0.6 1.8 0.5 seconds, 16 with lips
+voices cemetery1: 16 lines, 2.0 2.8 2.2 14.6 3.3 0.5 0.9 1.3 1.5 1.4 1.3 2.1 3.4 0.6 1.8 0.5 seconds, 16 with lips
+voices murder1: 10 lines, 1.2 0.9 1.5 1.7 0.9 0.5 3.7 1.9 0.8 1.5 seconds, 10 with lips
+voices murder1: 10 lines, 1.7 0.7 1.3 1.8 0.8 0.8 3.7 1.9 0.8 1.5 seconds, 10 with lips
+voices ring1: 20 lines, 5.2 2.3 1.0 3.1 5.5 0.3 0.7 3.6 0.9 3.0 0.7 0.8 2.0 2.5 3.6 1.0 1.5 3.2 10.7 2.0 seconds, 20 with lips
+unsaid Ada Reel
+unsaid T11
+unsaid T4 ⅔
+frames: 23 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-fa (3321 s)
