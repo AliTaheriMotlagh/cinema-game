@@ -2,3 +2,4 @@ cfaf1d0 Haji Agha: whole heads in the picture, light on his face, no hairline of
 1 of 1 textures
 PASS textures (2 s)
 PASS films-secret+screen+cure (236 s)
+PASS look-cinema (7 s)
