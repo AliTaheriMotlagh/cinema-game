@@ -29,3 +29,4 @@ PASS tour-inside-fa-lying-on-mac (98 s)
 PASS ios (468 s)
 Packages/CinemaKit/Sources/StudioCore/EyeTraining.swift:49:49: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
 Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:50:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+try-testEye on iPhone 17e, iOS-26-5
