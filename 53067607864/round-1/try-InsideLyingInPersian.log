@@ -1359,3 +1359,267 @@ error: lying fa, 06 beside: besideReasons (97.0, 361.6000061035156, 670.0, 217.6
     t =   388.41s         Capturing element debug description
     t =   388.50s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
     t =   388.50s         Checking existence of `"floorTitle" Any`
+    t =   389.23s         Capturing element debug description
+    t =   389.55s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   389.55s         Checking existence of `"floorTitle" Any`
+    t =   390.80s         Capturing element debug description
+    t =   391.56s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   391.56s         Checking existence of `"floorTitle" Any`
+    t =   392.37s         Capturing element debug description
+    t =   392.48s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   392.48s         Checking existence of `"floorTitle" Any`
+    t =   393.30s         Capturing element debug description
+    t =   393.50s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   393.50s         Checking existence of `"floorTitle" Any`
+    t =   394.43s         Capturing element debug description
+    t =   394.52s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   394.52s         Checking existence of `"floorTitle" Any`
+    t =   395.41s         Capturing element debug description
+    t =   395.50s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   395.50s         Checking existence of `"floorTitle" Any`
+    t =   396.16s         Capturing element debug description
+    t =   396.50s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   396.51s         Checking existence of `"floorTitle" Any`
+    t =   396.99s         Capturing element debug description
+    t =   397.48s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   397.50s         Checking existence of `"floorTitle" Any`
+    t =   398.17s         Capturing element debug description
+    t =   398.48s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   398.48s         Checking existence of `"floorTitle" Any`
+    t =   399.34s         Capturing element debug description
+    t =   399.55s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   399.55s         Checking existence of `"floorTitle" Any`
+    t =   399.94s         Capturing element debug description
+    t =   400.47s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   400.47s         Checking existence of `"floorTitle" Any`
+    t =   400.95s         Capturing element debug description
+    t =   401.48s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   401.51s         Checking existence of `"floorTitle" Any`
+    t =   402.00s         Capturing element debug description
+    t =   402.48s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   402.48s         Checking existence of `"floorTitle" Any`
+    t =   402.81s         Capturing element debug description
+    t =   403.52s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   403.52s         Checking existence of `"floorTitle" Any`
+    t =   403.82s         Capturing element debug description
+    t =   404.57s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   404.57s         Checking existence of `"floorTitle" Any`
+    t =   404.78s Find the "floorTitle" Any
+    t =   404.94s Tap "floorTitle" Any
+    t =   404.94s     Wait for com.rollcredits.game to idle
+    t =   404.95s     Find the "floorTitle" Any
+    t =   405.06s     Check for interrupting elements affecting "floorTitle" Button
+    t =   405.50s     Synthesize event
+    t =   405.87s     Wait for com.rollcredits.game to idle
+    t =   405.90s Waiting 5.0s for "skipWish" Any to exist
+    t =   406.97s     Checking `Expect predicate `existsNoRetry == 1` for object "skipWish" Any`
+    t =   406.98s         Checking existence of `"skipWish" Any`
+    t =   407.14s Tap "skipWish" Any
+    t =   407.14s     Wait for com.rollcredits.game to idle
+    t =   407.15s     Find the "skipWish" Any
+    t =   407.29s     Check for interrupting elements affecting "skipWish" Button
+    t =   407.44s     Synthesize event
+    t =   407.84s     Wait for com.rollcredits.game to idle
+    t =   408.94s Waiting 30.0s for "floorTitle" Any to exist
+    t =   410.00s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   410.00s         Checking existence of `"floorTitle" Any`
+    t =   410.34s         Capturing element debug description
+    t =   410.97s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   410.97s         Checking existence of `"floorTitle" Any`
+    t =   411.79s         Capturing element debug description
+    t =   411.99s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   411.99s         Checking existence of `"floorTitle" Any`
+    t =   412.27s         Capturing element debug description
+    t =   412.98s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   412.98s         Checking existence of `"floorTitle" Any`
+    t =   413.16s         Capturing element debug description
+    t =   414.01s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   414.02s         Checking existence of `"floorTitle" Any`
+    t =   414.23s         Capturing element debug description
+    t =   414.97s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   414.97s         Checking existence of `"floorTitle" Any`
+    t =   415.23s         Capturing element debug description
+    t =   415.97s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   415.97s         Checking existence of `"floorTitle" Any`
+    t =   416.35s         Capturing element debug description
+    t =   417.00s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   417.00s         Checking existence of `"floorTitle" Any`
+    t =   417.42s         Capturing element debug description
+    t =   417.95s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   417.95s         Checking existence of `"floorTitle" Any`
+    t =   418.22s         Capturing element debug description
+    t =   419.02s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   419.02s         Checking existence of `"floorTitle" Any`
+    t =   419.75s         Capturing element debug description
+    t =   419.97s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   419.98s         Checking existence of `"floorTitle" Any`
+    t =   420.12s Find the "floorTitle" Any
+    t =   420.23s Waiting 30.0s for "floorTitle" Any to exist
+    t =   421.23s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   421.23s         Checking existence of `"floorTitle" Any`
+    t =   421.30s Find the "floorTitle" Any
+    t =   421.34s Waiting 30.0s for "floorTitle" Any to exist
+    t =   422.42s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   422.42s         Checking existence of `"floorTitle" Any`
+    t =   422.62s Find the "floorTitle" Any
+    t =   422.71s Waiting 30.0s for "floorTitle" Any to exist
+    t =   423.80s     Checking `Expect predicate `existsNoRetry == 1` for object "floorTitle" Any`
+    t =   423.80s         Checking existence of `"floorTitle" Any`
+    t =   424.49s Find the "floorTitle" Any
+    t =   424.63s Find the Target Application 'com.rollcredits.game'
+    t =   425.61s Find the Target Application 'com.rollcredits.game'
+    t =   426.09s Added attachment named 'lying fa 11 the way to a cross'
+    t =   426.27s Find the Target Application 'com.rollcredits.game'
+    t =   426.31s Checking existence of `"reason" Any`
+    t =   426.48s Checking existence of `"follow" Any`
+    t =   426.66s Tap "follow" Any
+    t =   426.66s     Wait for com.rollcredits.game to idle
+    t =   426.75s     Find the "follow" Any
+    t =   426.91s     Check for interrupting elements affecting "follow" Button
+    t =   427.41s     Synthesize event
+    t =   427.99s     Wait for com.rollcredits.game to idle
+    t =   428.13s Waiting 5.0s for "reason" Any to exist
+    t =   429.15s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   429.15s         Checking existence of `"reason" Any`
+    t =   429.57s         Capturing element debug description
+    t =   430.21s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   430.21s         Checking existence of `"reason" Any`
+    t =   430.64s         Capturing element debug description
+    t =   431.16s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   431.16s         Checking existence of `"reason" Any`
+    t =   431.65s         Capturing element debug description
+    t =   432.18s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   432.18s         Checking existence of `"reason" Any`
+    t =   432.47s         Capturing element debug description
+    t =   433.16s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   433.16s         Checking existence of `"reason" Any`
+    t =   433.48s         Capturing element debug description
+    t =   433.48s     Checking existence of `"reason" Any`
+    t =   433.82s Collecting debug information to assist test failure triage
+    t =   433.82s     Requesting snapshot of accessibility hierarchy for app with pid 84724
+    t =   433.98s Checking existence of `"reason" Any`
+    t =   434.46s Checking existence of `"follow" Any`
+    t =   435.11s Checking existence of `"use" Any`
+    t =   435.55s Tap "use" Any
+    t =   435.55s     Wait for com.rollcredits.game to idle
+    t =   435.57s     Find the "use" Any
+    t =   435.85s     Check for interrupting elements affecting "use" Button
+    t =   436.11s     Synthesize event
+    t =   436.60s     Wait for com.rollcredits.game to idle
+    t =   436.89s Waiting 5.0s for "reason" Any to exist
+    t =   437.97s     Checking `Expect predicate `existsNoRetry == 1` for object "reason" Any`
+    t =   437.97s         Checking existence of `"reason" Any`
+    t =   438.09s Checking existence of `"reason" Any`
+    t =   438.34s Checking existence of `"reason" Any`
+    t =   438.49s Checking existence of `"reason" Any`
+    t =   438.70s Checking existence of `"reason" Any`
+    t =   438.77s Checking existence of `"reason" Any`
+    t =   438.87s Checking existence of `"reason" Any`
+    t =   438.91s Checking existence of `"reason" Any`
+    t =   439.04s Checking existence of `"reason" Any`
+    t =   439.17s Checking existence of `"reason" Any`
+    t =   439.24s Checking existence of `"reason" Any`
+    t =   439.35s Checking existence of `"reason" Any`
+    t =   440.22s Find the Target Application 'com.rollcredits.game'
+    t =   440.76s Added attachment named 'lying fa 12 from a place of the film'
+    t =   440.96s Find the Target Application 'com.rollcredits.game'
+    t =   441.07s Tap "use" Any
+    t =   441.07s     Wait for com.rollcredits.game to idle
+    t =   441.08s     Find the "use" Any
+    t =   441.21s     Check for interrupting elements affecting "use" Button
+    t =   441.37s     Synthesize event
+    t =   441.88s     Wait for com.rollcredits.game to idle
+    t =   441.89s Waiting 30.0s for "enough" Any to exist
+    t =   442.92s     Checking `Expect predicate `existsNoRetry == 1` for object "enough" Any`
+    t =   442.93s         Checking existence of `"enough" Any`
+    t =   444.44s Find the Target Application 'com.rollcredits.game'
+    t =   445.06s Added attachment named 'lying fa 13 enough'
+    t =   445.37s Find the Target Application 'com.rollcredits.game'
+    t =   445.42s Tap "back" Any
+    t =   445.42s     Wait for com.rollcredits.game to idle
+    t =   445.43s     Find the "back" Any
+    t =   445.65s     Check for interrupting elements affecting "back" Button
+    t =   445.91s     Synthesize event
+    t =   446.35s     Wait for com.rollcredits.game to idle
+    t =   446.57s Waiting 10.0s for "goOn" Any to exist
+    t =   447.63s     Checking `Expect predicate `existsNoRetry == 1` for object "goOn" Any`
+    t =   447.63s         Checking existence of `"goOn" Any`
+    t =   448.53s Find the Target Application 'com.rollcredits.game'
+    t =   448.90s Added attachment named 'lying fa 14 a break'
+    t =   449.04s Tap "goOn" Any
+    t =   449.04s     Wait for com.rollcredits.game to idle
+    t =   449.05s     Find the "goOn" Any
+    t =   449.14s     Check for interrupting elements affecting "goOn" Button
+    t =   449.37s     Synthesize event
+    t =   449.85s     Wait for com.rollcredits.game to idle
+    t =   449.89s Waiting 10.0s for "enough" Any to exist
+    t =   450.97s     Checking `Expect predicate `existsNoRetry == 1` for object "enough" Any`
+    t =   450.97s         Checking existence of `"enough" Any`
+    t =   451.65s Tap "enough" Any
+    t =   451.65s     Wait for com.rollcredits.game to idle
+    t =   451.67s     Find the "enough" Any
+    t =   451.86s     Check for interrupting elements affecting "enough" Button
+    t =   452.08s     Synthesize event
+    t =   452.58s     Wait for com.rollcredits.game to idle
+    t =   453.69s Waiting 30.0s for "crewPass" Any to exist
+    t =   454.75s     Checking `Expect predicate `existsNoRetry == 1` for object "crewPass" Any`
+    t =   454.75s         Checking existence of `"crewPass" Any`
+    t =   456.79s Find the Target Application 'com.rollcredits.game'
+    t =   457.70s Added attachment named 'lying fa 15 the card at the door'
+    t =   457.85s Find the "keepVersion" Any
+    t =   458.30s Find the "keepVersion" Any
+    t =   458.55s Find the "keepVersion" Any
+    t =   458.84s Find the "keepVersion" Any
+    t =   459.15s Tap "keepVersion" Any
+    t =   459.15s     Wait for com.rollcredits.game to idle
+    t =   459.18s     Find the "keepVersion" Any
+    t =   459.34s     Check for interrupting elements affecting "keepVersion" Button
+    t =   459.60s     Synthesize event
+    t =   459.97s     Wait for com.rollcredits.game to idle
+    t =   460.00s Waiting 90.0s for "openMine" Any to exist
+    t =   461.04s     Checking `Expect predicate `existsNoRetry == 1` for object "openMine" Any`
+    t =   461.05s         Checking existence of `"openMine" Any`
+    t =   462.07s Find the Target Application 'com.rollcredits.game'
+    t =   462.72s Added attachment named 'lying fa 16 taken home'
+    t =   462.83s Tap "openMine" Any
+    t =   462.83s     Wait for com.rollcredits.game to idle
+    t =   462.84s     Find the "openMine" Any
+    t =   463.11s     Check for interrupting elements affecting "openMine" Button
+    t =   463.31s     Synthesize event
+    t =   463.67s     Wait for com.rollcredits.game to idle
+    t =   464.89s Waiting 30.0s for "openMine" Any to not exist
+    t =   465.89s     Checking `Expect predicate `existsNoRetry == 0` for object "openMine" Any`
+    t =   465.90s         Checking existence of `"openMine" Any`
+    t =   472.16s Find the Target Application 'com.rollcredits.game'
+    t =   472.66s Added attachment named 'lying fa 17 a film of one's own'
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:29: error: -[RollCreditsUITests.InsideUITests testInsideLyingInPersian] : XCTAssertTrue failed - lying fa: 4 things lie on something else or hang over the edge
+    t =   474.11s Tear Down
+Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInPersian]' failed (477.638 seconds).
+2027-01-01 02:11:02.268243+0000 RollCreditsUITests-Runner[83896:226233] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2027-01-01 02:11:02.274789+0000 RollCreditsUITests-Runner[83896:239740] [Default] Received confirmation that IDE processed remaining outgoing messages
+2027-01-01 02:11:41.939895+0000 RollCreditsUITests-Runner[95572:258187] [Default] Running tests...
+2027-01-01 02:11:42.180430+0000 RollCreditsUITests-Runner[95572:258343] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+2027-01-01 02:11:44.402714+0000 RollCreditsUITests-Runner[95572:258345] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2027-01-01 02:11:44.532.
+Test Suite 'RollCreditsUITests.xctest' started at 2027-01-01 02:11:44.533.
+Test Suite 'RollCreditsUITests.xctest' passed at 2027-01-01 02:11:44.534.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' passed at 2027-01-01 02:11:44.534.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+2027-01-01 02:11:45.053 xcodebuild[81403:219068] [MT] IDETestOperationsObserverDebug: 561.035 elapsed -- Testing started completed.
+2027-01-01 02:11:45.053 xcodebuild[81403:219068] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 02:11:45.053 xcodebuild[81403:219068] [MT] IDETestOperationsObserverDebug: 561.035 sec, +561.035 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-InsideLyingInPersian.xcresult
+
+Failing tests:
+	InsideUITests.testInsideLyingInPersian()
+
+** TEST FAILED **
+
+Testing started

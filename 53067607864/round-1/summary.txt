@@ -52,3 +52,12 @@ frames: 0 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-eye-en-lying-on-pro (161 s)
 try-InsideLyingInPersian on iPhone 17e, iOS-26-5
+error: lying fa, 06 beside: besideReasons hangs over the edge, (97.0, 361.6000061035156, 670.0, 217.66665649414062) on (0.0, 0.0, 844.0, 390.0)
+error: lying fa, 06 beside: besideChange.light hangs over the edge, (97.0, 391.6000061035156, 663.6666259765625, 65.66665649414062) on (0.0, 0.0, 844.0, 390.0)
+error: lying fa, 06 beside: besideReasons (97.0, 361.6000061035156, 670.0, 217.66665649414062) lies on besideChange.light (97.0, 391.6000061035156, 663.6666259765625, 65.66665649414062)
+error: lying fa, 06 beside: besideReasons (97.0, 361.6000061035156, 670.0, 217.66665649414062) lies on chevron.compact.down (399.6666564941406, 350.6666564941406, 45.0, 16.333343505859375)
+AppUITests/InsideUITests.swift:29: error: -[RollCreditsUITests.InsideUITests testInsideLyingInPersian] : XCTAssertTrue failed - lying fa: 4 things lie on something else or hang over the edge
+Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInPersian]' failed (477.638 seconds).
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+FAIL try-InsideLyingInPersian (681 s)
