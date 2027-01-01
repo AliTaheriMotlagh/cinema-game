@@ -30,3 +30,6 @@ macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'fl
 ✘ Suite "On set" failed after 652.047 seconds with 7 issues.
 ↳ /// A machine works on the walkable set the way a player does: it walks, looks, turns and presses.
 ✘ Test run with 371 tests in 65 suites failed after 652.050 seconds with 7 issues.
+PASS mac (306 s)
+Packages/CinemaKit/Sources/StageModel/Stairs.swift:30:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+Packages/CinemaKit/Sources/StageModel/Stairs.swift:36:5: warning: 'public' modifier is redundant for instance method declared in a public extension

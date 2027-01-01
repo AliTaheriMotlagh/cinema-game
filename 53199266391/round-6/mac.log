@@ -1,0 +1,8 @@
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageModel/Stairs.swift:30:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+    public func height(at p: SIMD2<Float>) -> Float {
+    ^~~~~~~
+    
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageModel/Stairs.swift:36:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+    public func slope(at p: SIMD2<Float>, along way: SIMD2<Float>, over width: Float) -> Float {
+    ^~~~~~~
+    
