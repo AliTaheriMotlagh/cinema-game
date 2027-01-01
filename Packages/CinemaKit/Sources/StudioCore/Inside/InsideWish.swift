@@ -206,7 +206,7 @@ public struct InsideWish: Hashable, Identifiable, Sendable {
             InsideWish(.stranger, "b", "As long as he wears the mask, nobody knows who he is. Let me wonder with her."),
         ],
         "oath1": [
-            InsideWish(.doubt, "b", "“I shall prove to you the depth of my love.” I want to feel that he does not quite believe it himself."),
+            InsideWish(.small, "b", "A whole opera trembles before him, and he cannot keep one girl. Make him as small as he feels."),
             InsideWish(.lonely, "b", "He leans against a stone, because there is nobody else to lean against. Show me how large this vault is."),
             InsideWish(.listener, "a", "He gives her the world back and takes a man away from her. I want to see her while he says it."),
             InsideWish(.wrong, "a", "She swears it, and we know that she will break her word. Let me feel it now."),
