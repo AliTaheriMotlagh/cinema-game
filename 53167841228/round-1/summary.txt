@@ -1,0 +1,2 @@
+3a6307d Only a scene that asks for it is lit for the cameras of its film [skip ci]
+PASS mac (483 s)
