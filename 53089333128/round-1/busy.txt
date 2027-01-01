@@ -1,0 +1,14 @@
+ 3347 1597472 100.0   02:43 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
+ 7605  34864  52.3   00:03 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+ 7602  35056  38.6   00:03 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+ 6815  35280  23.7   00:33 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+  114  58128  19.0   05:58 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+ 7587  34928   7.4   00:05 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4360.
+Pages active:                                 166554.
+Pages inactive:                               163371.
+Pages speculative:                              2987.
+Pages throttled:                                   0.
+Pages wired down:                              84585.
+Pages purgeable:                                2022.
