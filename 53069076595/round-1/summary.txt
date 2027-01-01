@@ -49,3 +49,4 @@ tour-inside-en-lying-on-pro on iPhone 16 Pro, iOS-26-5
 frames: 22 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-inside-en-lying-on-pro (597 s)
+turn-pad on iPad Pro 11-inch (M5), iOS-26-5
