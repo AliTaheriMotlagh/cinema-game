@@ -21,7 +21,7 @@ final class FloorHost {
 
     /// Something that lies over the set or takes its place.
     enum Request: String {
-        case gestures, mirror, screening, pause, wrap
+        case gestures, mirror, screening, pause, wrap, beside
     }
 
     /// An instrument in the player's hands. Its value moves with every picture, so whoever draws it reads the day.
@@ -310,7 +310,7 @@ final class FloorHost {
         guard day != nil else { return nil }
         let wish = hands.read(dt)
         // The call sheet, the mirror and the pause stop the clock of the set.
-        if isWaiting || request == .mirror || request == .pause { return photograph(size, after: dt) }
+        if isWaiting || [.mirror, .pause, .beside].contains(request) { return photograph(size, after: dt) }
         arrived += Double(dt)
         let isAway = request == .wrap
         if isShown, wish.turn != .zero || !wish.presses.isEmpty || hands.walk != .zero { takeOver() } else if !isAway {
@@ -519,6 +519,14 @@ final class FloorHost {
             weigh()
             if film != nil { Haptics.success() }
         }
+    }
+
+    /// Time stands still on the set while somebody looks at both of them.
+    func layBeside() {
+        guard day?.beside != nil else { return }
+        takeOver()
+        Haptics.click()
+        request = .beside
     }
 
     /// Whether there is something to take home, or it is there already.

@@ -133,7 +133,7 @@ struct InsidePhone: View {
                 if room.isTall {
                     VStack(spacing: px(9)) { next(board); keys(board) }
                 } else {
-                    HStack(alignment: .center, spacing: px(14)) { keys(board).frame(maxWidth: px(430)); next(board) }
+                    HStack(alignment: .center, spacing: px(14)) { keys(board).frame(maxWidth: px(470)); next(board) }
                 }
             }
             .panel()
@@ -169,7 +169,7 @@ struct InsidePhone: View {
             if let words = host.caption ?? host.overheard { SceneWords(caption: words).frame(maxWidth: px(520)) }
             VStack(spacing: px(8)) {
                 SceneTape(host: host, board: board)
-                if !board.changed.isEmpty { HStack(spacing: px(10)) { CompareKey(host: host, board: board); Spacer(minLength: 0); KeepKey(host: host) }.reads() }
+                if !board.changed.isEmpty { HStack(spacing: px(10)) { CompareKey(host: host, board: board); BesideKey(host: host); Spacer(minLength: 0); KeepKey(host: host) }.reads() }
             }
             .panel()
         }
@@ -262,7 +262,7 @@ private struct StationKey: View {
                 Image(systemName: station.symbol).font(.symbol(18, .medium)).foregroundStyle(isWanted ? Theme.black : .white).frame(maxWidth: .infinity).frame(height: px(44))
                     .background(isWanted ? AnyShapeStyle(Theme.lamp) : AnyShapeStyle(Theme.key), in: .rect(cornerRadius: px(9))).overlay(RoundedRectangle(cornerRadius: px(9)).stroke(isChanged ? Theme.lamp : Theme.line, lineWidth: isChanged ? px(1.5) : 1))
                     .overlay { if isWanted { RoundedRectangle(cornerRadius: px(11)).stroke(Theme.lamp, lineWidth: px(2.5)).padding(-px(4)).opacity(isBright ? 0.95 : 0.15) } }
-                Text(station.name.said).font(.label(12)).foregroundStyle(isWanted || isChanged ? Theme.lamp : .white.opacity(0.85)).lineLimit(1).minimumScaleFactor(0.65)
+                Text(station.short.said).font(.label(12)).foregroundStyle(isWanted || isChanged ? Theme.lamp : .white.opacity(0.85)).lineLimit(1).minimumScaleFactor(0.65)
             }
             .contentShape(.rect)
         }
@@ -371,6 +371,7 @@ private struct StationSheet: View {
             Text(InsideStep.choose.words).font(.label(14)).foregroundStyle(Theme.lamp).lineLimit(2).minimumScaleFactor(0.8).multilineTextAlignment(.leading).accessibilityIdentifier("nextStep")
         } else if !board.changed.isEmpty {
             CompareKey(host: host, board: board)
+            BesideKey(host: host)
             if room.isTall { Spacer(minLength: 0) }
             if board.wish != nil, board.isHeard {
                 let isThere = if case let .show(isThere) = board.step { isThere } else { Bool?.none }

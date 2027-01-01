@@ -131,7 +131,8 @@ between the film and one's own version. Still open:
 
 - **By hand.** Carry a lamp round the face and see the shadow go; take the camera to a place of one's own and keep it as a version.
 - **Another way to play it.** Smaller and bigger are there since 2.8 (`InsideScene.play`). Louder and faster change the clock of the scene, and everything that hangs on it.
-- **Two takes side by side.** The film left, one's own version right, in the same moment of the same `Performance`. Now they can be switched, not compared.
+- **Two takes side by side, moving.** Since 2.8 the film and one's own version lie beside each other at any moment of the scene (`Beside.swift`, `FloorBeside`), as two
+  still pictures. Two that move need two sets of lamps in one picture, which the renderer cannot do yet, or a file made of both.
 - **Moves.** Six are there since 2.8 (`InsideMove.swift`): slowly closer and away, dolly zoom, round somebody, on the shoulder, whip pan. Still open: one long take that goes from one to
   the other without a cut.
 - **What the film itself did**, one sentence for each station of each scene, after looking at the original again.

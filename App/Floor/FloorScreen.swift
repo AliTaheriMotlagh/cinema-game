@@ -58,11 +58,12 @@ struct FloorScreen: View {
         if let step = host.lesson { FloorCoach(host: host, step: step, isOnGlass: true).transition(.opacity).id(step) }
         if host.request == .gestures { GesturePalette(host: host).transition(.scale(scale: 0.9).combined(with: .opacity)) }
         if host.request == .mirror { FloorMirror(host: host).transition(.opacity) }
+        if host.request == .beside { FloorBeside(host: host).transition(.opacity) }
         if host.request == .pause { FloorPause(host: host, goHome: goHome).transition(.opacity) }
         if host.request == .wrap, let wrap = host.wrap { FloorWrap(host: host, wrap: wrap).transition(.opacity) }
     }
 
-    private var isCovered: Bool { host.request.map { [.mirror, .pause, .wrap].contains($0) } ?? false }
+    private var isCovered: Bool { host.request.map { [.mirror, .pause, .wrap, .beside].contains($0) } ?? false }
 
     /// Everything along the edges of the picture. In a scene a small glass has a layout of its own, because there is more on that desk than on any other.
     @ViewBuilder private var edges: some View { if host.task == .inside, InsidePhone.isWanted(in: room) { InsidePhone(host: host) } else { usual } }
@@ -286,6 +287,11 @@ private extension FloorScreen {
         // One way of one's own, seen as large as the glass, and taken home.
         host.pick("way.camera.low")
         host.pick("close")
+        await rest(0.5)
+        host.layBeside()
+        await rest(2.5)
+        await guide("06-beside")
+        host.closeRequest()
         host.take(.finder)
         await rest(0.8)
         await guide("07-finder")

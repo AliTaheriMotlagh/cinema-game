@@ -223,8 +223,8 @@ extension InsideScene {
     }
 
     /// Everybody with a part at a moment of the play.
-    func people(_ troupe: Troupe, at time: Double) -> People {
-        guard let play = work.performance else { return [:] }
+    func people(_ troupe: Troupe, at time: Double, play: Performance? = nil) -> People {
+        guard let play = play ?? work.performance else { return [:] }
         let poses = troupe.poses(film.actors, performance: play, time: time)
         var out: People = [:]
         for actor in film.actors where !actor.isExtra { if let pose = poses[actor.id], let rig = troupe.rigs[actor.cast] { out[actor.id] = rig.landmarks(pose) } }

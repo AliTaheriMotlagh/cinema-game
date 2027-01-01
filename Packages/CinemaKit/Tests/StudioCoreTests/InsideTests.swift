@@ -663,6 +663,30 @@ import Wording
         #expect(again.nextInside().id == "ring1" && again.nextInside(after: "ring1").id != "ring1")
     }
 
+    @Test("The film and somebody's own version lie beside each other at the same moment", arguments: films)
+    func beside(_ id: String) throws {
+        let scene = try Self.open(id), troupe = try Self.troupe(scene)
+        var mine = Version()
+        (mine[.light], mine[.camera], mine[.acting]) = ("below", "low", "bigger")
+        let pair = try #require(Beside(scene, troupe, Keepsake(version: mine)))
+        // Nobody lights against the sun, so in a sunny place another hour comes along with the lamp, and that is said too.
+        #expect(pair.changes.map(\.station) == (scene.isSunny ? [Variation.Station.light, .camera, .hour, .acting] : [.light, .camera, .acting]))
+        var lines = 0
+        for share in [0, 0.2, 0.5, 0.8, 1] {
+            let film = try #require(pair.side(isMine: false, at: share)), other = try #require(pair.side(isMine: true, at: share))
+            #expect(film.time == other.time)
+            #expect(film.setup.state.lights != other.setup.state.lights && film.setup.camera != other.setup.camera && film.play != other.play)
+            #expect(film.setup.grade == other.setup.grade && film.setup.state.actors.count == other.setup.state.actors.count)
+            lines += Beside.shifts(film, other).count
+        }
+        #expect(lines >= 3, "Nobody hears what a light from below does")
+        // Whoever looks out of somebody's eyes does not see them.
+        mine = Version()
+        mine[.camera] = "eyes"
+        let eyes = try #require(Beside(scene, troupe, Keepsake(version: mine))?.side(isMine: true, at: 0.5))
+        if scene.parts.count > 1 { #expect(eyes.setup.state.actors.filter { scene.parts.contains($0.id) }.count == 1) }
+    }
+
     @Test("A version of a scene can be written down")
     func writing() throws {
         var version = Version(about: "b")

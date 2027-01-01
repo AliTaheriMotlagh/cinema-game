@@ -208,6 +208,11 @@ public struct InsideGame: FloorGame {
         let settled = scene.settled(version)
         return Keepsake(version: version, exposure: irises["\(settled[.hour])/\(settled[.light])"])
     }
+    /// The film and that version, to be laid beside each other, and the share of the scene that is over.
+    public func beside(_ world: FloorWorld) -> (pair: Beside, share: Double)? {
+        guard let mine = keepsake, let pair = Beside(scene, world.floor.troupe, mine) else { return nil }
+        return (pair, world.living?.share ?? 0)
+    }
     /// What is on the screen right now.
     private var shown: Version { isComparing || visit != nil ? Version() : version }
     private func name(_ part: String) -> String { scene.story.character(part).said }

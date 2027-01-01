@@ -59,10 +59,10 @@ final class InsideUITests: GameTestCase {
         // Somebody wants something, and one of the keys is the one to begin with.
         XCTAssertNotNil(seen(within: 60) { all in all["floorTitle"].flatMap { _ in self.glowing(all) } }, "Nothing says where to begin")
         try page("04 what is wanted")
-        for id in ["light", "camera", "lens", "hour", "print", "cuts"] { XCTAssertTrue(element("station.\(id)").isHittable, "\(tour): \(id) is out of reach") }
+        for id in ["light", "camera", "lens", "move", "hour", "print", "acting", "cuts"] { XCTAssertTrue(element("station.\(id)").isHittable, "\(tour): \(id) is out of reach") }
 
         // Every key opens its page, a way of it is chosen, and one can compare, show it and go back from there.
-        for id in ["light", "camera", "lens", "hour", "print", "cuts"] where isWhole || ["light", "cuts"].contains(id) {
+        for id in ["light", "camera", "lens", "move", "hour", "print", "acting", "cuts"] where isWhole || ["light", "cuts"].contains(id) {
             element("station.\(id)").tap()
             XCTAssertTrue(element("closeStation").waitForExistence(timeout: 10), "\(tour): \(id) does not open")
             try page("05 \(id)")
@@ -75,6 +75,16 @@ final class InsideUITests: GameTestCase {
             XCTAssertTrue(element("showFrank").isHittable && element("compare").isHittable && element("back").isHittable, "\(tour): there is no way on from \(id)")
             element("compare").tap()
             element("compare").tap()
+            if id == "light" {
+                // The film and one's own version at the same moment.
+                element("beside").tap()
+                XCTAssertTrue(element("besideMine").waitForExistence(timeout: 15), "\(tour): the two pictures do not lie beside each other")
+                XCTAssertTrue(element("besideChange.light").waitForExistence(timeout: 15), "\(tour): nobody says what has been changed")
+                Thread.sleep(forTimeInterval: 2)
+                try page("06 beside")
+                element("closeBeside").tap()
+                XCTAssertTrue(element("closeStation").waitForExistence(timeout: 10), "\(tour): there is no way back from the two pictures")
+            }
             element("closeStation").tap()
             XCTAssertTrue(element("station.\(id)").waitForExistence(timeout: 10), "\(tour): the keys do not come back")
         }

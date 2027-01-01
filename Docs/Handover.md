@@ -42,7 +42,8 @@ to real scenes: nobody is offered them any more, and only a film that a player h
 **Walk into the scene** (`StudioCore/Inside`, `App/Floor/InsideDesk.swift`, the job `set.inside`). The actors play the scene round the player, again and again. On
 the desk lie eight stations: light, camera, lens, movement, hour, colours, acting and cuts (movement and acting since 2.8; `InsideMove.swift`), each with several ways and the reason for every one. Four needles say what it
 does to whoever watches. Frank asks for a feeling, one after the other, and there is always more than one way to it. Crosses on the floor show where the camera of
-the film stood; whoever steps on one looks through it and reads why. One key changes between the film and one's own version.
+the film stood; whoever steps on one looks through it and reads why. One key changes between the film and one's own version,
+and the one beside it lays both next to each other at the same moment, with what has been changed and what it does (2.8; `Beside.swift`, `FloorBeside`).
 Another one, "Keep it as a film", makes a film of one's own out of the version (2.2; `InsideKeep.swift`, `KeepKey`): it stands among the films, and can be cut, dubbed and shown.
 A small glass, and an iPad that stands, have a desk of their own (`App/Floor/InsidePhone.swift`): it shows one thing at a time, what is wanted at the top, the picture beside it, what to
 do next along the lower edge, and the key to begin with glows. The key that glows leads on until the wish is met, also after somebody has changed everything

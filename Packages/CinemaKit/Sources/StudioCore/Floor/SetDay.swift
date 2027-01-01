@@ -367,6 +367,8 @@ public struct SetDay: Sendable {
     public var footage: FloorPrint? { game?.footage }
     /// The version of a scene that can be taken home right now, and after the task the one that is left of it.
     public var keepsake: Keepsake? { (game as? InsideGame)?.keepsake ?? souvenir }
+    /// The film and that version at the same moment, while somebody is in the scene.
+    public var beside: (pair: Beside, share: Double)? { (game as? InsideGame)?.beside(world) }
     /// Whether the button of the finder does anything right now.
     public var canLook: Bool { world.hasCamera && game?.ownsFinder != true && (world.isInFinder || game?.isBusy != true || world.photograph != nil || game is FinderGame) }
 

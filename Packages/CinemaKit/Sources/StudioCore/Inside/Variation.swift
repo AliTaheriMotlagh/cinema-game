@@ -25,6 +25,16 @@ public struct Variation: Hashable, Identifiable, Sendable {
             }
         }
 
+        /// Under a key there is room for one short word.
+        public var short: String {
+            switch self {
+            case .move: "Moves|of a camera"
+            case .hour: "Hour|on a key"
+            case .acting: "Acting|on a key"
+            default: name
+            }
+        }
+
         /// What one asks oneself there.
         public var question: String {
             switch self {

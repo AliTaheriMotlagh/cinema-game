@@ -46,7 +46,7 @@ struct InsideDesk: View {
                             .background(isOpen ? AnyShapeStyle(.white) : AnyShapeStyle(Theme.key), in: .rect(cornerRadius: px(8))).overlay(RoundedRectangle(cornerRadius: px(8)).stroke(isChanged ? Theme.lamp : Theme.line, lineWidth: isChanged ? px(1.5) : 1))
                             .overlay(alignment: .topLeading) { if board.open == nil, let cap = host.hands.cap(at: i) { Text(cap).font(.gear(11)).foregroundStyle(.white.opacity(0.7)).padding(px(4)).accessibilityHidden(true) } }
                         // On a phone that lies the keys have to do without their names.
-                        if !room.isShallow { Text(station.name.said).font(.label(11)).foregroundStyle(isOpen ? .white : isChanged ? Theme.lamp : Theme.dim).lineLimit(1).minimumScaleFactor(0.7) }
+                        if !room.isShallow { Text(station.short.said).font(.label(11.5)).foregroundStyle(isOpen ? .white : isChanged ? Theme.lamp : Theme.dim).lineLimit(1).minimumScaleFactor(0.7) }
                     }
                     .frame(maxWidth: px(room.isTall ? .infinity : 66)).contentShape(.rect)
                 }
@@ -68,6 +68,7 @@ struct InsideDesk: View {
                     .overlay(RoundedRectangle(cornerRadius: px(8)).stroke(Theme.line)).contentShape(.rect)
                 }
                 .buttonStyle(Press()).accessibilityLabel(say("Compare with the film")).accessibilityAddTraits(board.isComparing ? .isSelected : []).accessibilityIdentifier("compare")
+                BesideKey(host: host)
             }
             KeepKey(host: host, isShort: true)
         }
