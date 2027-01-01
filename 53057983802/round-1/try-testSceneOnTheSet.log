@@ -580,3 +580,59 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testSceneOnTheSet]' started.
     t =   177.87s         Capturing element debug description
     t =   178.17s     Checking `Expect predicate `existsNoRetry == 1` for object "backToSet" Any`
     t =   178.17s         Checking existence of `"backToSet" Any`
+    t =   178.56s         Capturing element debug description
+    t =   179.12s     Checking `Expect predicate `existsNoRetry == 1` for object "backToSet" Any`
+    t =   179.12s         Checking existence of `"backToSet" Any`
+    t =   181.02s         Capturing element debug description
+    t =   181.18s     Checking `Expect predicate `existsNoRetry == 1` for object "backToSet" Any`
+    t =   181.19s         Checking existence of `"backToSet" Any`
+    t =   185.87s Added attachment named 'On the monitor'
+    t =   185.88s Waiting 20.0s for "backToSet" Any to exist
+    t =   186.90s     Checking `Expect predicate `existsNoRetry == 1` for object "backToSet" Any`
+    t =   186.90s         Checking existence of `"backToSet" Any`
+    t =   187.01s Tap "backToSet" Any
+    t =   187.01s     Wait for com.rollcredits.game to idle
+    t =   187.02s     Find the "backToSet" Any
+    t =   187.10s     Check for interrupting elements affecting "backToSet" Button
+    t =   187.44s     Synthesize event
+    t =   187.78s     Wait for com.rollcredits.game to idle
+    t =   188.05s Waiting 20.0s for "putIntoFilm" Any to exist
+    t =   189.09s     Checking `Expect predicate `existsNoRetry == 1` for object "putIntoFilm" Any`
+    t =   189.10s         Checking existence of `"putIntoFilm" Any`
+    t =   189.57s Tap "putIntoFilm" Any
+    t =   189.57s     Wait for com.rollcredits.game to idle
+    t =   189.58s     Find the "putIntoFilm" Any
+    t =   189.83s     Check for interrupting elements affecting "putIntoFilm" Button
+    t =   190.16s     Synthesize event
+    t =   190.53s     Wait for com.rollcredits.game to idle
+    t =   191.27s Waiting 300.0s for "openFilm" Any to exist
+    t =   192.30s     Checking `Expect predicate `existsNoRetry == 1` for object "openFilm" Any`
+    t =   192.30s         Checking existence of `"openFilm" Any`
+    t =   192.64s Tap "openFilm" Any
+    t =   192.64s     Wait for com.rollcredits.game to idle
+    t =   192.66s     Find the "openFilm" Any
+    t =   192.83s     Check for interrupting elements affecting "openFilm" Button
+    t =   192.99s     Synthesize event
+    t =   193.33s     Wait for com.rollcredits.game to idle
+    t =   193.69s Waiting 30.0s for "job.casting" Any to exist
+    t =   194.73s     Checking `Expect predicate `existsNoRetry == 1` for object "job.casting" Any`
+    t =   194.73s         Checking existence of `"job.casting" Any`
+    t =   195.15s Added attachment named 'In the film'
+    t =   195.16s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testSceneOnTheSet]' passed (196.719 seconds).
+Test Suite 'RollCreditsUITests' passed at 2027-01-01 00:21:12.680.
+	 Executed 1 test, with 0 failures (0 unexpected) in 196.719 (196.725) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2027-01-01 00:21:12.681.
+	 Executed 1 test, with 0 failures (0 unexpected) in 196.719 (196.726) seconds
+Test Suite 'Selected tests' passed at 2027-01-01 00:21:12.681.
+	 Executed 1 test, with 0 failures (0 unexpected) in 196.719 (196.727) seconds
+2027-01-01 00:21:14.998 xcodebuild[39601:110986] [MT] IDETestOperationsObserverDebug: 291.480 elapsed -- Testing started completed.
+2027-01-01 00:21:14.998 xcodebuild[39601:110986] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 00:21:14.998 xcodebuild[39601:110986] [MT] IDETestOperationsObserverDebug: 291.480 sec, +291.480 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-testSceneOnTheSet.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

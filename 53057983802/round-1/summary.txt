@@ -10,3 +10,8 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstDayOnTheSet]' failed
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
 FAIL try-testFirstDayOnTheSet (498 s)
 try-testSceneOnTheSet on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.RollCreditsUITests testSceneOnTheSet]' passed (196.719 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 196.719 (196.725) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 196.719 (196.726) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 196.719 (196.727) seconds
+PASS try-testSceneOnTheSet (399 s)
