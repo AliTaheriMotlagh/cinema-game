@@ -68,8 +68,12 @@ struct EyeScreen: View {
         return layout {
             TwoPictures(film: now.film, other: now.other, name: say("Changed"), size: CGSize(width: isWide ? (room.width - px(48)) * 0.6 : room.width - px(28), height: isWide ? room.height - px(90) : room.height * 0.44), single: $single)
                 .frame(maxWidth: .infinity)
-            ScrollViewReader { page in
-                PanelScroll { answers(now) }.onChange(of: picked) { if picked != nil { withAnimation(.easeOut(duration: 0.25)) { page.scrollTo("reason", anchor: .bottom) } } }
+            // The way on is always there, however long the reason is.
+            VStack(alignment: .leading, spacing: px(8)) {
+                PanelScroll { answers(now) }
+                if picked != nil {
+                    ActionButton(title: place + 1 < EyeTraining.length ? say("The next pictures") : say("How did I do?"), symbol: "arrow.forward", action: goOn).accessibilityIdentifier("goOn").comesFirst()
+                }
             }
             .frame(maxWidth: isWide ? room.width * 0.38 : px(640)).id(place)
         }
@@ -79,7 +83,8 @@ struct EyeScreen: View {
     private func answers(_ now: Ready) -> some View {
         VStack(alignment: .leading, spacing: px(8)) {
             if picked == nil { Text(say("Tap the pictures to see them large.")).font(.label(13)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true) }
-            ForEach(Array(now.question.ways.enumerated()), id: \.element.id) { i, way in
+            // On a phone the wrong answers make room for the reason.
+            ForEach(Array(now.question.ways.enumerated()).filter { picked == nil || !room.isShallow || [picked, now.question.answer].contains($0.element) }, id: \.element.id) { i, way in
                 Button { answer(way) } label: {
                     HStack(spacing: px(10)) {
                         Image(systemName: way.station.symbol).font(.symbol(15, .medium)).frame(width: px(24)).foregroundStyle(Theme.lamp)
@@ -96,9 +101,8 @@ struct EyeScreen: View {
                 VStack(alignment: .leading, spacing: px(9)) {
                     Text(now.question.answer.why.said).font(.label(15.5)).lineSpacing(px(2)).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("reason")
                     ForEach(now.shifts) { ShiftLine(shift: $0) }
-                    ActionButton(title: place + 1 < EyeTraining.length ? say("The next pictures") : say("How did I do?"), symbol: "arrow.forward", action: goOn).accessibilityIdentifier("goOn").comesFirst()
                 }
-                .padding(.top, px(4)).id("reason")
+                .padding(.top, px(4)).readByRemote()
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

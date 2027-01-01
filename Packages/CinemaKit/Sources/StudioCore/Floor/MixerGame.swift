@@ -98,10 +98,14 @@ public struct MixerGame: FloorGame {
         let cart = world.plan.equipment.first { $0.item == "recorder" }.map { SIMD2($0.position.x, $0.position.z) } ?? world.plan.village.place
         let middle = run.opening.values.reduce(SIMD2<Float>.zero) { $0 + SIMD2($1.hips.x, $1.hips.z) } / Float(max(1, run.opening.count)), away = simd_normalize(cart - middle + SIMD2(0, 1e-4))
         let frames = world.frames(isWholeShot: true), base = atan2(away.x, away.y)
-        var tries: [SIMD2<Float>] = []
-        for far in [Float(0.62), 0.85, 1.15] { for turn in [Float(0), 0.5, -0.5, 1, -1, 1.6, -1.6, 2.3, -2.3, .pi] { tries.append(cart + SIMD2(sin(base + turn), cos(base + turn)) * far) } }
-        let free = tries.filter { world.isClear($0) && world.reaches($0) }
-        return free.first { place in !frames.contains { world.sees(place, $0, margin: 0.04) } } ?? free.first ?? world.floor.ground.nearest(cart)
+        /// Where there is room to stand, so far from the recorder.
+        func around(_ distances: [Float]) -> [SIMD2<Float>] {
+            distances.flatMap { far in [Float(0), 0.5, -0.5, 1, -1, 1.6, -1.6, 2.3, -2.3, .pi].map { cart + SIMD2(sin(base + $0), cos(base + $0)) * far } }.filter { world.isClear($0) && world.reaches($0) }
+        }
+        func isUnseen(_ place: SIMD2<Float>) -> Bool { !frames.contains { world.sees(place, $0, margin: 0.04) } }
+        // In the open one picture can take in the recorder and whoever sits at it. Headphones have a long cable.
+        let near = around([0.62, 0.85, 1.15])
+        return near.first(where: isUnseen) ?? around([1.7, 2.3, 3, 3.8]).first(where: isUnseen) ?? near.first ?? world.floor.ground.nearest(cart)
     }
 
     private func isAtCart(_ world: FloorWorld) -> Bool { spot.map { simd_distance($0, world.place) < 0.7 } ?? false }

@@ -614,7 +614,8 @@ import Wording
                 #expect(count > 6, "\(id) \(wish.id) with \(version.changed.map { "\($0) \(version[$0])" }) is right, and in the green for \(count) of 12 moments")
             }
             for station in [Variation.Station.camera, .light, .lens, .hour] {
-                for way in inside.variations(station).dropFirst() {
+                // What a lamp in somebody's hand does is decided by where they stand, so it is on no list of answers.
+                for way in inside.variations(station).dropFirst() where way.way != Variation.hand {
                     let version = Self.version(station, way.way, about: wish.about), count = try green(version)
                     if !right.contains(version) { #expect(count < 9, "\(id) \(wish.id) with \(way.id) is wrong, and in the green for \(count) of 12 moments") }
                 }
