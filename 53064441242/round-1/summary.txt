@@ -17,3 +17,8 @@ unsaid Ada Reel
 frames: 25 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-eye-fa-lying-on-tv (688 s)
+tour-inside-fa-lying-on-tv on Apple TV 4K (3rd generation), tvOS-26-5
+24 pictures
+frames: 25 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-inside-fa-lying-on-tv (133 s)
