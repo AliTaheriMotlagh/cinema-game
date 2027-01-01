@@ -21,3 +21,8 @@ Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInPersian]' passed 
 	 Executed 1 test, with 0 failures (0 unexpected) in 498.981 (498.990) seconds
 PASS try-InsideLyingInPersian (658 s)
 try-testEye on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEye]' passed (112.535 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 112.535 (112.538) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 112.535 (112.539) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 112.535 (112.540) seconds
+PASS try-testEye (240 s)
