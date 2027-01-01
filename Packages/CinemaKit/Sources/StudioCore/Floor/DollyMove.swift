@@ -32,7 +32,7 @@ struct DollyMove: Sendable {
         "mask1": .init("a", 2, 5, "He plays, and he looks at his keys. We go to the one who looks at him, and we arrive when she makes up her mind."),
         "oath1": .init("b", 1, 3, "He gives her the world back, and he takes it away again in the next sentence. Be near him when he changes."),
         "rooftop1": .init("a", 3, 5, "Fear makes a face small. Come to it slowly, as if somebody were listening."),
-        "arrival1": .init("b", 5, 8, "He stands still, and the other one talks. Come nearer to the one who stands still, until the wolves howl."),
+        "arrival1": .init("b", 15, 17, "He stands high on the stairs, and we look up at him. Come nearer from below: with every step he grows, and we get smaller."),
         "cemetery1": .init("a", 4, 8, "He is playing, and she is not. With every step nearer it is less of a joke."),
     ]
 
@@ -64,9 +64,15 @@ struct DollyMove: Sendable {
 
     /// With what it begins, and where it has to be when.
     func cue(_ script: ScriptScene) -> String {
+        // Somebody's first step can be seen from far away, and it is nearer than the last word may be.
+        if script.beats.indices.contains(from), case .walk = script.beats[from].kind {
+            return say("Begin when \(Story.of(script.id).character(script.beats[from].part)) starts to walk.") + " " + arrival(script)
+        }
         let first = line(from, script).map { say("Begin with “\(Self.bare($0))”.") } ?? (0 ..< from).reversed().lazy.compactMap { line($0, script) }.first.map { say("Begin as soon as “\(Self.bare($0))” is said.") } ?? "Begin with the first word.".said
-        return first + " " + say("Be on the second mark at “\(Self.bare(line(to, script) ?? ""))”.")
+        return first + " " + arrival(script)
     }
+
+    private func arrival(_ script: ScriptScene) -> String { say("Be on the second mark at “\(Self.bare(line(to, script) ?? ""))”.") }
 
     /// The words without the full stop, because the sentence round them has one of its own.
     private static func bare(_ words: String) -> String { words.last == "." && !words.hasSuffix("..") ? String(words.dropLast()) : words }
