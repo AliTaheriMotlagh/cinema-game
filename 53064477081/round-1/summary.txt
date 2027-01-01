@@ -35,3 +35,4 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testEye]' passed (159.783 sec
 	 Executed 1 test, with 0 failures (0 unexpected) in 159.783 (159.788) seconds
 	 Executed 1 test, with 0 failures (0 unexpected) in 159.783 (159.837) seconds
 PASS try-testEye (541 s)
+try-testInsideLyingInPersian on iPhone 17e, iOS-26-5
