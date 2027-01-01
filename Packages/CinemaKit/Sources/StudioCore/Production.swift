@@ -162,6 +162,7 @@ public extension FilmProject {
         case "ring": ScoreSettings(tempo: 124, minor: 0.1, tension: 0.05, density: 0.5, seed: 149)
         case "thousand": ScoreSettings(tempo: 104, minor: 0.15, tension: 0.15, density: 0.4, seed: 151)
         case "rooftop": ScoreSettings(tempo: 60, minor: 0.85, tension: 0.4, density: 0.3, seed: 157)
+        case "arrival": ScoreSettings(tempo: 50, minor: 0.95, tension: 0.5, density: 0.18, seed: 197)
         case "cemetery": ScoreSettings(tempo: 54, minor: 0.95, tension: 0.65, density: 0.15, seed: 163)
         // Scripts that are offered to nobody any more.
         case "inventory": ScoreSettings(tempo: 62, minor: 0.3, tension: 0.05, density: 0.35, seed: 4)

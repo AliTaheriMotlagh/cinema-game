@@ -67,7 +67,7 @@ struct SoundPanel: View {
     var body: some View {
         switch picked {
         case let .line(i): if let line = bench.work.performance?.lines.first(where: { $0.line.index == i }) { voice(line.actor, line.line) } else { idle }
-        case let .noise(id): if let noise = bench.work.sound?.effects.first(where: { $0.id == id }) { self.noise(noise) } else { idle }
+        case let .noise(id): if let noise = bench.work.effects.first(where: { $0.id == id }) { self.noise(noise) } else { idle }
         case .steps: steps
         case .room: air
         default: idle
@@ -102,7 +102,7 @@ struct SoundPanel: View {
     @ViewBuilder private func noise(_ noise: SceneSound.Noise) -> some View {
         PanelHead(title: SoundThing.named(noise.sound).name.said, note: room.isShallow ? nil : say("Push it along the timeline until it falls on the right moment."))
         PlayHere(desk: desk, from: bench.work.filmTime(of: noise.time), lasts: desk.lengths[noise.sound] ?? 1)
-        loudness("gain\(noise.id)", Binding { bench.work.sound?.effects.first { $0.id == noise.id }?.gain ?? 0 } set: { new in change(noise, as: "gain\(noise.id)") { $0.gain = new } })
+        loudness("gain\(noise.id)", Binding { bench.work.effects.first { $0.id == noise.id }?.gain ?? 0 } set: { new in change(noise, as: "gain\(noise.id)") { $0.gain = new } })
         Nudger(title: "Its place", reading: say("\(bench.work.filmTime(of: noise.time), digits: 2) seconds"), id: "shift", less: "Earlier|in time", more: "Later|in time") { way in
             let range = bench.work.range
             change(noise, as: "move\(noise.id)") { $0.time = min(max($0.time + way / 24, range.lowerBound), range.upperBound) }

@@ -37,7 +37,7 @@ public struct CrewCall: Sendable {
             actors: work.state.actors, isFemale: Dictionary(CastMember.all.map { ($0.id, $0.isFemale) }, uniquingKeysWith: { a, _ in a }), recordings: work.isSilent ? work.cardLengths(cues) : recordings,
             intensity: Float(work.intensity)
         )
-        (builder.marks, builder.rests) = (work.script.marks, staging.rests)
+        (builder.marks, builder.rests, builder.treads) = (work.script.marks, staging.rests, manifest.treads)
         builder.extras = Dictionary(uniqueKeysWithValues: staging.extras.map { ($0.id, $0.acts) })
         return builder.build(cues)
     }

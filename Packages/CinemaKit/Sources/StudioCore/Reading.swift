@@ -119,7 +119,7 @@ public extension ScriptScene {
                 guard var mark = manifest.mark(name) else { return nil }
                 if !staging.backs.contains(name), let other = stands.first(where: { $0.key != beat.part })?.value { mark.turnRound(to: other) }
                 stands[beat.part] = mark
-                cue = SceneCue(beat.part, .walk(to: mark, gait: .normal, overlaps: false), verb)
+                cue = SceneCue(beat.part, .walk(to: mark, gait: staging.gaits[i] ?? .normal, overlaps: staging.together.contains(i)), verb)
             case .lookAway: cue = SceneCue(beat.part, .look(.away), verb)
             }
             cue.hold = note.isCut ? 0 : note.hold

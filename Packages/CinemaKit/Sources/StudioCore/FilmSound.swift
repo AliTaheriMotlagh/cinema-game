@@ -103,7 +103,7 @@ public struct FilmSound: Sendable {
                 reel.place(room.apply(kit.footstep(surface, seed: step.seed), tail: 0.5), on: .foley, at: scene.start + work.filmTime(of: step.time), gain: gain)
             }
         }
-        for noise in work.sound?.effects ?? [] where range.contains(noise.time) {
+        for noise in work.effects where range.contains(noise.time) {
             let audio = kit.thing(noise.sound)
             reel.place(SoundThing.named(noise.sound).isInside ? room.apply(audio, tail: 0.5) : audio, on: .foley, at: scene.start + work.filmTime(of: noise.time), gain: noise.gain)
         }

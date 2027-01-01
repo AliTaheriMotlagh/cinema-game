@@ -21,17 +21,17 @@ one thing at a time: package tests, or one simulator, or one build.
 ## What works
 
 **On set** (`App/Floor`, `StudioCore/Floor`) is a studio to walk about in with a body of one's own, on glass, with keys, a mouse or
-a controller. Fifteen jobs can be done there in seventeen real scenes: walking into the scene and changing it, finding the place of the film's own camera, acting, fetching, slate, boom, key
+a controller. Fifteen jobs can be done there in eighteen real scenes: walking into the scene and changing it, finding the place of the film's own camera, acting, fetching, slate, boom, key
 light, camera, pulling focus, pushing the dolly, getting the set ready and calling the roll, matching the last take, last looks, and directing. Each has its steps, somebody who shows it, a verdict by the crew, dailies on
 the monitor, and a way into the film builder.
 
 Seven kinds of lesson, 113 lessons for 31 jobs, the director's road with five shooting days, a working day for each of the
-31 jobs, seventeen stories from eight real films, ten jobs in the film builder with a call to answer after each, premiere,
+31 jobs, eighteen stories from nine real films, ten jobs in the film builder with a call to answer after each, premiere,
 reviews, credits, export and sharing. All of it in English and in Persian, with one switch on the first screen. The actors and the crew speak both
 languages, with voices that the game brings along and makes on the device (`SoundLab/Speech`, `Content/voices`).
 
 **Real films** (`FilmStories.swift`, `FilmScenes.swift`, `Originals.swift`, `Prints.swift`, `CutGame.swift`) are new since 31 December 2026, and they are what the
-owner of the game wants above all: no invented story, no invented line. Seventeen scenes from eight films that nobody has to be asked for are played
+owner of the game wants above all: no invented story, no invented line. Eighteen scenes from nine films that nobody has to be asked for are played
 word for word, with the cards of the silent ones, the places of the camera and the cuts of the film, and for many cuts a sentence on why. The words are
 compared with `Docs/Transcripts` by a test. Each film hangs on the projector in several prints (as it was, black and white, the baths of the
 twenties, two and three strips, in colour), each with its reason, and the screen says which colours are ours. `CutGame` stops the film at its cuts and
@@ -57,7 +57,7 @@ A small glass, and an iPad that stands, have a desk of their own (`App/Floor/Ins
 do next along the lower edge, and the key to begin with glows. The key that glows leads on until the wish is met, also after somebody has changed everything
 (`InsideGame.help`). A phone keeps the game on its side, so the upright form of this desk is for an iPad and its narrow windows.
 
-**What would you have done?** (`Crossroads.swift`, `CrossroadScreen.swift`, new in 2.6). Eighteen things that really had to be decided while the eight films were made. The player stands in the
+**What would you have done?** (`Crossroads.swift`, `CrossroadScreen.swift`, new in 2.6). Nineteen things that really had to be decided while the nine films were made. The player stands in the
 place of Keaton or Ohanian, takes one of three ways, and then reads what they did, what came of it, what can be learnt from it and where it was read. `Way.Kind` keeps apart what they
 did, what they tried first, and what is only a guess; the screen says which is which. There are no points, only how often somebody went the same way. The doors are on the shelf, on the card of a film
 and on the board of a film that is being made. `-openCrossroads general` opens one, and `tour-decisions-fa-standing-on-pro` photographs all of them. Whoever adds one reads the facts at a source first
@@ -144,6 +144,7 @@ What was run, and where, is in the table below. Up to 1.1 GitHub's Macs did all 
 | iPhone 17e and iPhone 16 Pro, iOS 26.5 in the simulator (version 2.9) | the recorder, the eye practice, the decisions and the walk into a scene with moves, acting, the lamp in one's own hand and both versions beside each other, photographed step by step in both languages | looked at. Repaired: strips of scenes that ran into each other on the board, reasons that began below the glass, and a way on that was hidden under a long reason |
 | iPad Pro 11, iPadOS 26.5 in the simulator (version 2.9) | the tests that turn the device, the set among them; the eye practice and a walk into a scene standing in Persian, the recorder, the finder and the decisions lying | all pass, looked at |
 | Mac (version 3.0) | all 363 package tests, with the three new scenes of *Haji Agha* in every job they can have; each of their shots photographed and laid beside the film; a lamp, a camera on rails and a walk into the new scenes photographed step by step in both languages | all pass, looked at. The crew’s light came from the wrong side in the last scene and was turned round. Repaired as well: beside the open door of the hall the picture grew nearly black, because the eye settled for the day outside, and a premiere stood still in the dark when another film had just been left |
+| Mac, and iPhone 17e in the simulator (version 3.1) | all 367 package tests, with the two scenes in the vault of the Phantom in every job they can have; each shot of both photographed and laid beside the film; on the phone the film, a walk into the second scene and the lamp at the organ photographed step by step, in Persian and English | all pass, looked at. The crew’s light came over his shoulder and left the mask dark, and was brought round; light got into two mouths from the inside; a wish of the director could not be met often enough, and asks for something else now |
 | Apple TV 4K and Apple Vision Pro, 26.5 in the simulator (version 2.8) | every kind of screen and the decisions photographed, the TV and a walk into a scene in Persian, Vision Pro in both languages | looked at. Repaired: the caption under the keys and a row of keys over the column beside it (TV), a label in the wrong order in Persian, and strips that ran into each other (Vision Pro). By remote and by pinch nobody has played the new parts |
 | Mac | 5 runs with a mouse and the menu bar, the own film among them. The Persian game and the English own film photographed | all pass, 50 frames a second |
 | iPad Pro 11 | the same 8 runs by touch as on the iPhone, and the Persian own film photographed, standing up | 7 passed, and the one through both languages failed as on the iPhone |

@@ -237,14 +237,17 @@ public struct ActorTrack: Codable, Hashable, Sendable {
         public var to: SIMD3<Float>
         public var finalFacing: Float
         public var gait: Gait
+        /// The stairs on the way.
+        public var climb: Climb?
 
-        public init(start: Double, end: Double, from: SIMD3<Float>, to: SIMD3<Float>, finalFacing: Float, gait: Gait) {
+        public init(start: Double, end: Double, from: SIMD3<Float>, to: SIMD3<Float>, finalFacing: Float, gait: Gait, climb: Climb? = nil) {
             self.start = start
             self.end = end
             self.from = from
             self.to = to
             self.finalFacing = finalFacing
             self.gait = gait
+            self.climb = climb
         }
     }
 
@@ -310,6 +313,8 @@ public struct ActorTrack: Codable, Hashable, Sendable {
     /// When somebody sat down and stood up. Without it `posture` holds for the whole scene.
     public var stances: [Stance]?
     public var changes: [Change]?
+    /// The steps of the set, so that feet stand on them.
+    public var treads: [Tread]?
     /// How this character walks when nobody is in a hurry, such as "cool" or "drunk".
     public var manner: String?
 
@@ -319,6 +324,8 @@ public struct ActorTrack: Codable, Hashable, Sendable {
         self.posture = posture
         self.isFemale = isFemale
     }
+
+    func move(at time: Double) -> Move? { moves.last { $0.start <= time && time < $0.end } }
 
     /// Where the actor stands and faces, how far they have walked in the current move, and how much they are walking.
     public func place(at time: Double) -> (position: SIMD3<Float>, facing: Float, walked: Double, stride: Float, gait: Gait) {
@@ -348,6 +355,13 @@ public struct ActorTrack: Codable, Hashable, Sendable {
                 var direction = Self.mixAngle(facing, heading, turnIn * turnIn * (3 - 2 * turnIn))
                 direction = Self.mixAngle(direction, move.finalFacing, turnOut * turnOut * (3 - 2 * turnOut))
                 let edge = Float(min(1, min(time - move.start, move.end - time) / 0.28))
+                if let climb = move.climb, let treads {
+                    let a = SIMD2(move.from.x, move.from.z), way = SIMD2(move.to.x, move.to.z) - a, long = Double(simd_length(way))
+                    let gone = climb.distance(progress * climb.effort(long)), at = a + way * Float(gone / long)
+                    // Whoever stands in the middle of a step stands on that one, and not on the mean of two.
+                    let height = treads.slope(at: at, along: way, over: Float(min(climb.run, 2 * min(gone, long - gone))))
+                    return (SIMD3(at.x, height, at.y), direction, gone, edge, move.gait)
+                }
                 return (move.from + (move.to - move.from) * Float(progress), direction, progress * distance, edge, move.gait)
             }
             position = move.to
@@ -442,7 +456,7 @@ public extension ActorTrack {
         out.moods = kept(moods, \.time).map { Mood(time: max(0, $0.time - start), emotion: $0.emotion, strength: $0.strength) }
         out.gazes = kept(gazes, \.time).map { Gaze(time: max(0, $0.time - start), target: $0.target) }
         out.lines = lines.filter { $0.time + $0.duration > start && $0.time < end }.map { Line(time: $0.time - start, duration: $0.duration, text: $0.text, visemes: $0.visemes, index: $0.index) }
-        out.moves = moves.filter { $0.end > start && $0.start < end }.map { Move(start: $0.start - start, end: $0.end - start, from: $0.from, to: $0.to, finalFacing: $0.finalFacing, gait: $0.gait) }
+        out.moves = moves.filter { $0.end > start && $0.start < end }.map { Move(start: $0.start - start, end: $0.end - start, from: $0.from, to: $0.to, finalFacing: $0.finalFacing, gait: $0.gait, climb: $0.climb) }
         if let leans { out.leans = kept(leans, \.time).map { Lean(time: max(0, $0.time - start), angle: $0.angle, fade: $0.fade) } }
         out.gestures = gestures?.filter { $0.time + $0.duration > start && $0.time < end }.map { Gesture(time: $0.time - start, duration: $0.duration, clip: $0.clip, offset: $0.offset) }
         if let grasps {
@@ -602,6 +616,8 @@ public struct PerformanceBuilder: Sendable {
     public var marks: [String: String] = [:]
     /// What people do who have no part in the scene, from the cue on with which it begins. Nobody talks to them.
     public var extras: [String: [Int: Act]] = [:]
+    /// The steps of the set.
+    public var treads: [Tread]?
 
     public struct Recording: Hashable, Sendable {
         public var duration: Double
@@ -626,6 +642,7 @@ public struct PerformanceBuilder: Sendable {
             var track = ActorTrack(
                 start: actor.position, facing: actor.facing, posture: actor.posture, isFemale: isFemale[actor.cast] ?? false
             )
+            track.treads = treads
             let opening = cues.first { $0.actor == actor.id }?.emotion ?? .neutral, isExtra = extras[actor.id] != nil
             track.moods = [.init(time: 0, emotion: opening, strength: intensity * 0.7)]
             track.clips = [cue(at: 0, for: actor.id, opening, .idle, in: track, keeping: keeps[actor.id])]
@@ -685,11 +702,12 @@ public struct PerformanceBuilder: Sendable {
                 clock += seconds + item.hold
             case let .walk(mark, gait, overlaps):
                 let from = track.place(at: clock).position
-                let distance = Double(simd_distance(from, mark.position))
+                let climb = treads.flatMap { Climb(from: from, to: mark.position, over: $0) }
+                let distance = climb.map { $0.effort(Double(simd_distance(SIMD2(from.x, from.z), SIMD2(mark.position.x, mark.position.z)))) } ?? Double(simd_distance(from, mark.position))
                 let start = max(clock, track.moves.last?.end ?? 0)
                 let duration = max(0.7, distance / Self.speed(gait) + 0.35)
                 track.moves.append(.init(
-                    start: start, end: start + duration, from: from, to: mark.position, finalFacing: mark.facing, gait: gait
+                    start: start, end: start + duration, from: from, to: mark.position, finalFacing: mark.facing, gait: gait, climb: climb
                 ))
                 // The head of whoever sits down is lower from then on, and everybody looks there.
                 if track.posture != mark.posture { track.stances = (track.stances ?? [.init(time: 0, posture: track.posture)]) + [.init(time: mark.posture == .sit ? start + duration : start, posture: mark.posture)] }

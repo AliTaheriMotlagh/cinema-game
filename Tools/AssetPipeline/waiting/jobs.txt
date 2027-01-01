@@ -1,4 +1,0 @@
-felix_head_surface.png levels-data ASTC6x6 11
-felix_opacity_base.png levels-color ASTC6x6 11
-felix_opacity_surface.png levels-data ASTC6x6 10
-magnus_head_surface.png levels-data ASTC6x6 11

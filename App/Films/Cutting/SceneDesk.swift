@@ -67,7 +67,7 @@ final class SceneDesk {
         switch stem {
         case .voices: return cut + [work.sound?.lines ?? [:], game.company.tape.edition, work.tongue ?? .english] as [AnyHashable]
         case .room: return cut + [work.sound?.room ?? "", work.sound?.roomGain ?? 0] as [AnyHashable]
-        case .foley: return cut + [work.sound?.effects ?? [], work.sound?.hasSteps ?? true, work.sound?.stepsGain ?? 0] as [AnyHashable]
+        case .foley: return cut + [work.effects, work.sound?.hasSteps ?? true, work.sound?.stepsGain ?? 0] as [AnyHashable]
         case .music: return cut + [work.cue ?? MusicCue(start: -1, end: -1), film.music, film.rule ?? .oneLens, hearsMusic] as [AnyHashable]
         }
     }
@@ -110,7 +110,7 @@ final class SceneDesk {
                 levels[stem] = track.1
             }
         }
-        let noises = Set((scenes.sound?.effects ?? []).map(\.sound)).subtracting(lengths.keys)
+        let noises = Set(scenes.effects.map(\.sound)).subtracting(lengths.keys)
         if !noises.isEmpty {
             let new = await Task.detached(priority: .userInitiated) { Dictionary(uniqueKeysWithValues: noises.map { ($0, SoundKit.shared.thing($0).duration) }) }.value
             lengths.merge(new) { $1 }

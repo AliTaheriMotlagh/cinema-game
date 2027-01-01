@@ -411,7 +411,7 @@ class Builder:
         (folder / f"{name}.bin").write_bytes(blob)
         layout = self.layout
         # Which way the set looks, and on which day of the year, where the sun has to stand somewhere.
-        sky = {key: getattr(layout, key) for key in ("facing", "sun") if hasattr(layout, key)}
+        sky = {key: getattr(layout, key) for key in ("facing", "sun", "treads") if hasattr(layout, key)}
         kit.write_json(folder / f"{name}.json", {
             "id": name, "name": layout.name, "note": layout.note, "isExterior": layout.is_exterior, "low": layout.low, "high": layout.high,
             "reflectionCentre": layout.centre, "materials": self.materials, "meshes": self.meshes, "instances": self.instances,

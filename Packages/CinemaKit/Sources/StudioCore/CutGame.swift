@@ -28,7 +28,7 @@ public enum CutGame {
         func name(_ view: Int) -> String { "\(Original.mark)\(view)" }
         var out: [CutQuestion] = []
         for cut in original.cuts {
-            guard let why = cut.why, let stage = original.time(of: cut.at, in: play), work.range.contains(stage) else { continue }
+            guard let why = cut.why, let stage = cut.at.time(in: play), work.range.contains(stage) else { continue }
             let answer = name(cut.view), now = work.cuts.last { $0.time < stage - 0.01 }?.shot ?? work.cuts.first?.shot ?? answer
             guard now != answer, work.shot(answer) != nil, work.shot(now) != nil else { continue }
             // The others come in the order in which they lie on the shelf, so that nobody can read the answer from its place.

@@ -53,7 +53,7 @@ listens). A free set where the player puts up whatever is in the rental house. A
 
 ## 3. More real films, and the places they need
 
-Seventeen scenes from eight films are in the game ([Films.md](Films.md)). How another one gets in is in [Architecture.md](Architecture.md), "Adding a scene
+Eighteen scenes from nine films are in the game ([Films.md](Films.md)). How another one gets in is in [Architecture.md](Architecture.md), "Adding a scene
 of a real film"; the proof that it is free comes first. Look for many kinds: silent and sound, comedy and horror, Iran and the world.
 
 - **More of the films that are here already**, so that somebody can walk through a whole film: *Haji Agha* has six scenes since 3.0, and the fakir
@@ -65,7 +65,8 @@ of a real film"; the proof that it is free comes first. Look for many kinds: sil
   *It*, *The Mark of Zorro*, *Greed*. In the United States they are free. A film from Germany or France has to be free there too, seventy years
   after the last of its makers has died, so Lang, Dreyer and the French ones wait.
 - **Early sound:** *The Jazz Singer* (1927), *Anna Christie*, *All Quiet on the Western Front*, *Animal Crackers* (all 1930). With every new year one more year of
-  films becomes free in the United States: 1931 on 1 January 2027 (*Dracula*, *Frankenstein*, *The Public Enemy*).
+  films becomes free in the United States: 1931 on 1 January 2027. *Dracula* is here since 3.2, with Renfield’s arrival. Its supper (“I never drink … wine”) needs a room with a
+  fireplace. What Dracula and Van Helsing say to each other is in the play of 1927 as well: prove that the play is free before taking it. *Frankenstein* and *The Public Enemy* are still to come.
 - **Later films without a copyright:** *Meet John Doe*, *The Stranger*, *The Hitch-Hiker*, *Carnival of Souls*, *House on Haunted Hill*, *The Little Shop of
   Horrors*. Doubtful, and not taken: *Charade*, *Detour*, *My Man Godfrey*, *Scarlet Street*.
 - **Open films** under a licence that allows it: *Sintel*, *Tears of Steel*, *Elephants Dream* (CC BY). *The House Is Black* (1963) is old enough by the
@@ -74,7 +75,7 @@ of a real film"; the proof that it is free comes first. Look for many kinds: sil
   makers could be asked. Until then the game names them, says what can be learnt from them, and holds nothing of them.
 
 **Places that these films need** and that are not there yet, each about half a day: a train and its engine, a shop, a street of the twenties, a cemetery, a
-living room of 1968, a cellar with water. The cinema hall and Haji Agha’s house are there since 3.0, the vault of the Phantom since 3.1, and they show how a place is built
+living room of 1968, a cellar with water. The cinema hall and Haji Agha’s house are there since 3.0, the vault of the Phantom since 3.1, the hall of Castle Dracula since 3.2, and they show how a place is built
 without new models: out of plain shapes, and of things borrowed from the places that are cooked already. Some scenes stand in a place that is not the one of the film: *Annabelle* and *Under the
 Tree* in the courtyard, *The Cemetery* in the desert. The game says so in the action of the scene, and they move when their place is built.
 
@@ -114,7 +115,7 @@ Six more places were designed before the new rule, and their models and surfaces
 The invented films are gone since 2.3 (`Story.retired`). What is left of them is a place: the picture behind the title, the camera test and the face in the dubbing room
 use the office and the alley of an old script, without a word of it.
 
-**What is there since 2.6:** eighteen decisions behind the eight films (`StudioCore/Crossroads.swift`, `CrossroadScreen`), each with three ways, what they did, what came
+**What is there since 2.6:** nineteen decisions behind the nine films (`StudioCore/Crossroads.swift`, `CrossroadScreen`), each with three ways, what they did, what came
 of it, a lesson and a source. What nobody did is called a guess. There is no clock on them: whoever has to read first cannot be hurried.
 
 - **More of them.** Every new film brings its own. Worth looking up, and to be read at a source first: the cloak of the Phantom that was coloured by hand, and the forest that caught fire

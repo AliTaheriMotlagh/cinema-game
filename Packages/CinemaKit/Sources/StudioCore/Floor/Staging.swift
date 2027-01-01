@@ -31,6 +31,21 @@ public struct Staging: Hashable, Sendable {
     /// The face that a part shows from the beginning, if whoever plays it has more than one.
     public var wears: [String: String] = [:]
     public var extras: [Extra] = []
+    /// How fast somebody walks, by the number of the beat, when it is not as everybody does.
+    public var gaits: [Int: ActorTrack.Gait] = [:]
+    /// Walks during which the next beat begins.
+    public var together: Set<Int> = []
+    /// What is heard in the film besides words and steps.
+    public var noises: [Noise] = []
+
+    public struct Noise: Hashable, Sendable {
+        public var sound: String
+        public var at: Original.Moment
+        /// Louder or softer than it was recorded, in dB.
+        public var gain: Double
+
+        init(_ sound: String, _ at: Original.Moment, gain: Double = 0) { (self.sound, self.at, self.gain) = (sound, at, gain) }
+    }
 
     /// Somebody who is in the room, has work of their own and never says a word.
     public struct Extra: Hashable, Sendable {

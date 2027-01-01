@@ -230,7 +230,8 @@ something changes that a player would notice. `Site/tested.json` says what was s
 
 `Content/` holds compiled assets: meshes and set manifests, ASTC textures and one file of animation clips.
 `Tools/AssetPipeline` makes them from the sources named in `manifest.json` with Blender: `cook_actor.py`, then `cook_hair.py`
-and `cook_mouths.py` for people (`cook_all_actors.sh` runs all three), `cook_set.py` for sets, `paint_backings.py` and
+and `cook_mouths.py` for people (`cook_all_actors.sh` runs all three; without `astcenc` the hair waits as pictures in every size, and the phase `textures`
+puts them together), `cook_set.py` for sets, `paint_backings.py` and
 `hang_backings.py` for the views beyond them. The layouts of the sets are in `set_layouts.py` and `places.py`.
 `Tools/Icon/make_icon.py` draws the icons. `Content/gear` holds a photograph of every model (`Tools/gear.sh`), and
 `Content/voices` the networks and word lists of the voices (`Tools/Voices`); where they come from is in `THIRD_PARTY.md`.
@@ -245,12 +246,14 @@ and `cook_mouths.py` for people (`cook_all_actors.sh` runs all three), `cook_set
    `b.borrow("living", "dining chairs", x, z, yaw=78, only=[0])`. A surface needs its source only once: what lies in `Content/textures` is used as it is.
    Three things that no picture shows and that stop a whole day on the set: the item `floor` lies under all of the room, also where a stage stands on it, because
    the studio is built round that; what spans the room (an arch, a rib) is laid in pieces, because a lens and a lamp are kept away from the box round each mesh; and a chair has the
-   name of its mark (`FloorPlan.furniture`), or nobody can sit down on it.
+   name of its mark (`FloorPlan.furniture`), or nobody can sit down on it. Stairs are told step by step in `treads` of the layout (see the castle): then whoever
+   walks there takes them one foot at a time (`Stairs.swift`). A mark on stairs lies in the middle of a step.
 2. **Cook it:** `Blender --background --factory-startup --disable-autoexec --python Tools/AssetPipeline/cook_set.py -- <cache> <content> <id>`. It
    takes about six seconds, with the light that the walls throw back. It runs on any computer. Only a new texture needs a Mac: elsewhere its picture goes
    to `Tools/AssetPipeline/waiting`, and the phase `textures` of the workshop gives back what belongs into `Content/textures`.
 3. **Look at it:** `stageshot place <id> x.jpg --hour 21 --who theo:0.5,0,90` with people in it, `stageshot ground <id>.hall x.png` for where
-   a body fits, `stageshot floor <id> <folder>` for the studio round it. The phase `look-<id>` of the workshop does all of it.
+   a body fits, `stageshot floor <id> <folder>` for the studio round it. The phase `look-<id>` of the workshop does all of it, and
+   `people-<id>-<actor>.<mark>+…` puts people in it and photographs their heads from near by.
 4. **Tell the game what it is:** room tone, echo and steps in `SoundLab` (`Ambience`, `Room`, `Foley`, `SoundKit`), chairs in
    `FloorPlan.furniture` and flat tops in `FloorPlan.surfaces`, both measured in the cooked set. A place in the open needs a plan of its
    own in `FloorPlan`, because no hall stands round it.
@@ -279,6 +282,8 @@ and `cook_mouths.py` for people (`cook_all_actors.sh` runs all three), `cook_set
    body in it whatever is said, and `wander` keeps hands moving on keys. Somebody can have a second face: an actor with the same body and another
    head, named in `Act.faces`. `Act(wears:)` shows it from that beat on, and `Staging.wears` from the beginning. Put the cut on the same moment.
    Everybody turns to the other one at their mark. Where the film wants a back, the mark goes into `Staging.backs`.
+   `gaits` says who walks slowly, `together` during which walk the next beat begins, and `noises` what is heard in the film besides words and steps.
+   Something that an actor always has in the right hand belongs to the costume: `CARRIES` in `costumes.py` says where the hand holds it, and where its flame is.
 5. **Compare.** `stageshot film <folder> <story>` shoots it. Lay its pictures beside those of the film, shot by shot. The crew lights from
    the side where there is more room. When the faces are dark from where the film stood, `isLitForViews` brings the light round to its cameras.
 6. **Its looks and its lesson:** a reason in `Prints.swift` for the way it looked, and a homage in `ClassicScenes.swift`.

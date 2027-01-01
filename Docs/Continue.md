@@ -50,7 +50,7 @@ that is not finished, in order, with a design for each part), `Docs/Architecture
 11. *More scenarios, more sets, more locations.* Half of it is done in 1.5: six new places, and 43 things for
     places of one's own. More places are written down in the road map, point 3.
 12. *Everything comes from real films: story, words, scenes. No line that a machine has made up. Every film that makes no trouble with
-    the law, and real scenes changed on purpose are welcome too.* Done since 2.3: twelve scenes from eight films, word for word, fifteen since 3.0 and seventeen since 3.1,
+    the law, and real scenes changed on purpose are welcome too.* Done since 2.3: twelve scenes from eight films, word for word, fifteen since 3.0 seventeen since 3.1 and eighteen from nine films since 3.2,
     and all lessons and working days stand on them. More scenes are wished for (point 3). **Nothing new is invented.**
 13. *The films in colour as well, and like in GTA: walk into the scenes, play, change things, see the different states, learn and understand
     why.* Done for all scenes: several prints of each film, and "Walk into the scene" (`StudioCore/Inside`). What comes next is in point 5.

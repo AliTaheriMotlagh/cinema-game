@@ -37,6 +37,17 @@ public struct Original: Hashable, Sendable {
         case after(Int, Double = 0)
         /// Half way through a line. In a silent film the card hides the picture then, and nobody sees the cut.
         case during(Int)
+
+        /// When this is in a performance. Nil when the line it hangs on was cut.
+        func time(in play: Performance) -> Double? {
+            func line(_ beat: Int) -> ActorTrack.Line? { play.lines.first { $0.line.index == beat }?.line }
+            return switch self {
+            case .opening: 0
+            case let .before(beat, lead): line(beat).map { max(0, $0.time - lead) }
+            case let .after(beat, later): line(beat).map { min(play.duration, $0.time + $0.duration + later) }
+            case let .during(beat): line(beat).map { $0.time + $0.duration / 2 }
+            }
+        }
     }
 
     /// A place where the camera stood.
@@ -79,17 +90,6 @@ public struct Original: Hashable, Sendable {
 
     init(from: Double, to: Double, views: [View], cuts: [Cut], cards: [Int: Double] = [:], brightness: Double? = nil, isLitForViews: Bool = false) {
         (self.from, self.to, self.views, self.cuts, self.cards, self.brightness, self.isLitForViews) = (from, to, views, cuts, cards, brightness, isLitForViews)
-    }
-
-    /// When something happens in a performance. Nil when the line it hangs on was cut.
-    func time(of moment: Moment, in play: Performance) -> Double? {
-        func line(_ beat: Int) -> ActorTrack.Line? { play.lines.first { $0.line.index == beat }?.line }
-        return switch moment {
-        case .opening: 0
-        case let .before(beat, lead): line(beat).map { max(0, $0.time - lead) }
-        case let .after(beat, later): line(beat).map { min(play.duration, $0.time + $0.duration + later) }
-        case let .during(beat): line(beat).map { $0.time + $0.duration / 2 }
-        }
     }
 }
 
@@ -199,7 +199,7 @@ internal extension AutoCrew {
         guard let play = work.performance else { return [] }
         var cuts: [Cut] = []
         for cut in original.cuts {
-            guard let time = original.time(of: cut.at, in: play), work.shot("\(Original.mark)\(cut.view)") != nil else { continue }
+            guard let time = cut.at.time(in: play), work.shot("\(Original.mark)\(cut.view)") != nil else { continue }
             let at = min(max(time, work.range.lowerBound), work.range.upperBound)
             if let last = cuts.last, at - last.time < 0.3 { cuts.removeLast() }
             if cuts.last?.shot != "\(Original.mark)\(cut.view)" { cuts.append(Cut(time: at, shot: "\(Original.mark)\(cut.view)")) }
