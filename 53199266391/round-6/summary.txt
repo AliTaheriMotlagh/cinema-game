@@ -1,2 +1,32 @@
 302550c [again scenes package mac tour-inside.arrival1-fa-lying-on-mac tour-dolly.arrival1-fa-lying-on-mac] up the stairs of the castle [skip ci]
 PASS scenes (202 s)
+FAIL package (724 s)
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✘ Test "A machine that knows its lines plays every part of every scene" recorded an issue with 1 argument one → (scene: "arrival1", part: "b") at FloorTests.swift:95:90: Expectation failed: (out → Outcome(day: StudioCore.SetDay(world: StudioCore.FloorWorld(manifest: StageModel.SetManifest(id: "castle.hall", name: "Castle Dracula, 1931", note: "A broad stair, a web as large as a sail, and moonlight that comes through a window in stripes.", isExterior: false, low: SIMD3<Float>(-4.2, 0.2, -5.0), high: SIMD3<Float>(4.2, 5.2, 5.8), reflectionCentre: SIMD3<Float>(0.3, 1.6, -0.9), materials: [StageModel.SetManifest.Material(name: "castle floor", model: "standard", base: Optional("painted_stone_blocks"), normal: Optional("concrete_wall_008_nor"), surface: Optional("concrete_wall_008_arm"), tint: [0.46, 0.43, 0.4], emissive: nil, roughness: 0.9, metallic: 0.0, specular: nil, opacity: nil, cutoff:
+↳ The day never ended
+✘ Test "A machine that knows its lines plays every part of every scene" with 36 test cases failed after 174.379 seconds with 1 issue.
+✘ Test "A machine that knows the trade finishes every job" recorded an issue with 1 argument one → (task: "set.dolly", scene: "arrival1") at FloorTests.swift:107:9: Expectation failed: (verdict.score → 0) >= 75
+↳ 0: []
+✘ Test "A machine that knows the trade finishes every job" recorded an issue with 1 argument one → (task: "set.dolly", scene: "arrival1") at FloorTests.swift:112:87: Expectation failed: (out.day.kept?.angles.isEmpty → nil) == false
+✘ Test "A machine that knows the trade finishes every job" with 64 test cases failed after 173.539 seconds with 2 issues.
+✘ Test "Whoever plays with one finger gets through every real scene, in either part" recorded an issue with 2 arguments scene → "arrival1", part → "b" at FloorTests.swift:131:25: Expectation failed: (verdict → nil).score → nil → nil
+↳ arrival1 as b never comes to an end: , ["verb.suspicious", "verb.amused", "verb.afraid"]
+✘ Test "Whoever plays with one finger gets through every real scene, in either part" with 36 test cases failed after 34.094 seconds with 1 issue.
+↳ /// Says the line when it is asked for, goes where the scene wants somebody, and touches nothing else.
+✘ Test "Every scene has a word with which the camera begins, somebody to go to, and room on the floor for the rails" recorded an issue with 1 argument scene → "arrival1" at FloorTests.swift:185:50: Expectation failed: found → nil
+↳ No rails after 90.00000469386578 seconds: 
+✘ Test "Every scene has a word with which the camera begins, somebody to go to, and room on the floor for the rails" with 18 test cases failed after 13.876 seconds with 1 issue.
+✘ Test "Everybody has a place on the set, and there is a way to it" recorded an issue with 1 argument set → "castle" at FloorTests.swift:314:17: Expectation failed: (ground.isFree(place, radius: Ground.shoulder - 0.03) → true) && (ground.path(from: inside, to: place) != nil → false)
+↳ Nobody gets to the mark web
+✘ Test "Everybody has a place on the set, and there is a way to it" with 12 test cases failed after 5.853 seconds with 1 issue.
+✘ Test "No lamp shuts in whoever has to walk" recorded an issue with 1 argument id → "arrival1" at FloorTests.swift:348:13: Expectation failed: ends.contains { ground.path(from: inside, to: $0, round: world.floor.obstacles) != nil }
+↳ Nobody gets to web, and [] stand in the way
+✘ Test "No lamp shuts in whoever has to walk" with 18 test cases failed after 8.418 seconds with 1 issue.
+↳ /// The lamps of the crew stand on legs, and the camera has its place. The parts still come to their marks past all of that.
+✘ Suite "On set" failed after 652.047 seconds with 7 issues.
+↳ /// A machine works on the walkable set the way a player does: it walks, looks, turns and presses.
+✘ Test run with 371 tests in 65 suites failed after 652.050 seconds with 7 issues.
