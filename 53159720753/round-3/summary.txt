@@ -1,1 +1,8 @@
 ecc9118 A lamp finds its place in the yard with the pool, and a walk may name its scene [skip ci]
+PASS package (820 s)
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 362 tests in 64 suites passed after 588.084 seconds.
