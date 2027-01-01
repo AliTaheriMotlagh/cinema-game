@@ -55,7 +55,7 @@ public struct Prop: Hashable, Identifiable, Sendable {
     private static let byID = Dictionary(uniqueKeysWithValues: all.map { ($0.id, $0) })
 
     public static let all: [Prop] = [
-        Prop("sofa", "Sofa", .seats, "living", "sofa", with: ["sofa cushions"], size: SIMD3(1.85, 0.94, 0.78), albedo: SIMD3(0.21, 0.18, 0.15)),
+        Prop("sofa", "Sofa", .seats, "living", "sofa", with: ["sofa cushions"], size: SIMD3(1.85, 1.04, 0.78), albedo: SIMD3(0.21, 0.18, 0.15)),
         Prop("leatherSofa", "Leather sofa", .seats, "office", "sofa", size: SIMD3(1.81, 0.93, 0.82), albedo: SIMD3(0.013, 0.01, 0.01)),
         Prop("armchair", "Armchair", .seats, "living", "armchair", size: SIMD3(0.85, 1.07, 0.77), albedo: SIMD3(0.21, 0.2, 0.19)),
         Prop("loungeChair", "Reading chair", .seats, "office", "lounge chair", size: SIMD3(1.01, 1.17, 1.19), albedo: SIMD3(0.17, 0.11, 0.08)),
@@ -66,7 +66,7 @@ public struct Prop: Hashable, Identifiable, Sendable {
         Prop("schoolChair", "School chair", .seats, "school", "chairs", size: SIMD3(0.54, 0.96, 0.64), albedo: SIMD3(0.1, 0.09, 0.1)),
         Prop("plasticChair", "Plastic chair", .seats, "ward", "chairs", size: SIMD3(0.6, 0.82, 0.58), albedo: SIMD3(0.42, 0.4, 0.38)),
         Prop("woodenBed", "Wooden bed with cushions", .seats, "yard", "wooden bed", with: ["rug", "cushions"], looks: -90, size: SIMD3(1.76, 0.86, 2.3), top: 0.43, albedo: SIMD3(0.13, 0.05, 0.03)),
-        Prop("divan", "Divan with cushions", .seats, "parlour", "divan", with: ["cushions"], looks: 90, size: SIMD3(2.06, 0.38, 0.85), top: 0.41, albedo: SIMD3(0.12, 0.05, 0.035)),
+        Prop("divan", "Divan with cushions", .seats, "parlour", "divan", with: ["cushions"], looks: 90, size: SIMD3(2.06, 0.82, 0.85), top: 0.41, albedo: SIMD3(0.12, 0.05, 0.035)),
         Prop("pianoStool", "Piano stool", .seats, "cinema", "piano stool", size: SIMD3(0.35, 0.52, 0.35), albedo: SIMD3(0.022, 0.018, 0.016)),
 
         Prop("coffeeTable", "Coffee table", .tables, "living", "coffee table", size: SIMD3(1.23, 0.42, 0.78), top: 0.415, albedo: SIMD3(0.14, 0.22, 0.18)),
