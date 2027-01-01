@@ -1,0 +1,14 @@
+ 1993  48464   2.5   04:03 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build
+  148   3568   0.1   05:50 /usr/sbin/notifyd
+   86  20016   0.1   05:50 /usr/libexec/logd
+ 7171      0   0.0   00:00 head
+ 7170    176   0.0   00:00 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver
+ 7169   1408   0.0   00:00 sort
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                   143453.
+Pages active:                                  66628.
+Pages inactive:                               112142.
+Pages speculative:                              2444.
+Pages throttled:                                   0.
+Pages wired down:                              84913.
+Pages purgeable:                                2853.
