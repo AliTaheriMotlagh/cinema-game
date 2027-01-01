@@ -1,0 +1,14 @@
+ 3464 1520544  98.8   02:34 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
+ 7244  26640  38.8   00:01 /System/Library/PrivateFrameworks/IntelligencePlatformCompute.framework/Versions/A/XPCServices/IntelligencePlatformComputeService.xpc/Contents/MacOS/IntelligencePlatformComputeService
+ 1299  56736  29.0   04:34 /System/Library/PrivateFrameworks/WorkflowKit.framework/XPCServices/BackgroundShortcutRunner.xpc/Contents/MacOS/BackgroundShortcutRunner
+  384  75040  21.3   06:14 /System/Library/CoreServices/iconservicesagent
+  337  27216  18.9   06:16 /System/Library/PrivateFrameworks/BiomeStreams.framework/Support/BiomeAgent
+ 7245  19760  13.6   00:00 /usr/libexec/biomesyncd
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     3587.
+Pages active:                                 164232.
+Pages inactive:                               158172.
+Pages speculative:                              5830.
+Pages throttled:                                   0.
+Pages wired down:                              84700.
+Pages purgeable:                                2851.
