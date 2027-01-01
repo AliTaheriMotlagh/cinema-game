@@ -6,3 +6,9 @@ voices cemetery1: 16 lines, 2.0 2.8 2.2 14.6 3.3 0.5 0.9 1.3 1.3 1.4 1.4 2.1 3.0
 frames: 6 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-eye-fa-standing-on-pad (331 s)
+tour-mixer-fa-lying-on-pad on iPad Pro 11-inch (M5), iOS-26-5
+17 pictures
+voices murder1: 10 lines, 1.7 0.7 1.3 1.8 0.8 0.8 3.7 1.9 0.8 1.5 seconds, 10 with lips
+frames: 24 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-mixer-fa-lying-on-pad (305 s)
