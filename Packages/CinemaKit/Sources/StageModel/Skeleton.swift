@@ -182,7 +182,7 @@ public final class ActorRig: Sendable {
     /// Shoulder, elbow and hand of both arms, and everything above the hips.
     let leftArm: [Int], rightArm: [Int], upper: [Bool]
     /// Hip, knee, ankle and ball of both legs.
-    let legs: [[Int]]
+    public let legs: [[Int]]
     /// Every joint of the fingers, from the palm outwards, and how far it bends round something as thick as a pole.
     let leftFingers: [(bone: Int, bend: Float)], rightFingers: [(bone: Int, bend: Float)]
     /// Cheek, corner of the mouth, brow and shoulder of both sides, and the middle between the brows.

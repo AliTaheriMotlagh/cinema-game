@@ -183,7 +183,7 @@ public struct LampGame: FloorGame {
         for ring in [Float(0.9), 1.2, 1.6] {
             for step in 0 ..< 16 {
                 let angle = there.walker.facing + Float(step) / 16 * 2 * .pi, place = there.place + SIMD2(sin(angle), cos(angle)) * ring
-                guard world.isClear(place, radius: 0.34), world.reaches(place) else { continue }
+                guard world.isClear(place, radius: 0.34), world.floor.ground.isLevel(place), world.reaches(place) else { continue }
                 let cost: Float = simd_distance(place, world.place) * 0.4 + ring
                 if cost < best?.cost ?? .infinity { best = (place, cost) }
             }
@@ -266,7 +266,7 @@ public struct LampGame: FloorGame {
     private func objection(_ place: SIMD2<Float>, post: SIMD2<Float>, height: Float?, _ world: FloorWorld) -> (who: String, words: String)? {
         guard let face = self.face(world) else { return nil }
         if simd_distance(place, SIMD2(face.eyes.x, face.eyes.z)) < Self.nearest { return ("viktor", "Not so near. The skin burns, and nobody looks into that.") }
-        if !world.isOpen(place, radius: 0.2) { return ("viktor", "There it does not stand. It needs room for three legs.") }
+        if !world.isOpen(place, radius: 0.2) || !world.floor.ground.isLevel(place) { return ("viktor", "There it does not stand. It needs room for three legs.") }
         return complaint(place, post: post, height: height, world)
     }
 

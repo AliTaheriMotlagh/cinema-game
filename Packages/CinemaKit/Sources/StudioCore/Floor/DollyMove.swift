@@ -121,6 +121,8 @@ package struct DollyWay: Sendable {
                 return min(least, simd_distance(p, walk.a + way * t))
             }
         }
+        // Rails lie on a level floor, and not on stairs.
+        func isOpen(_ p: SIMD2<Float>, _ radius: Float) -> Bool { world.isOpen(p, radius: radius) && world.floor.ground.isLevel(p, reach: radius) }
         var best: (way: DollyWay, cost: Float)?
         for step in 0 ..< 48 {
             let angle = Float(step) / 48 * 2 * .pi, out = SIMD2(sin(angle), cos(angle)), turned = abs(Walker.difference(front, angle))
@@ -131,13 +133,13 @@ package struct DollyWay: Sendable {
                 var free: Float = 0
                 while free < 2.1 {
                     let p = to + out * free
-                    guard world.isOpen(p, radius: Rails.side), gap(p) > 0.62 else { break }
+                    guard isOpen(p, Rails.side), gap(p) > 0.62 else { break }
                     free += 0.1
                 }
-                guard (0 ... 4).allSatisfy({ i in let p = to - out * (Float(i) * 0.15); return world.isOpen(p, radius: Rails.side) && gap(p) > 0.5 }) else { continue }
+                guard (0 ... 4).allSatisfy({ i in let p = to - out * (Float(i) * 0.15); return isOpen(p, Rails.side) && gap(p) > 0.5 }) else { continue }
                 // Behind the first mark there are the end of the rails and somebody's feet.
                 var room = free
-                while room < free + 1.6, world.isOpen(to + out * room, radius: 0.27) { room += 0.1 }
+                while room < free + 1.6, isOpen(to + out * room, 0.27) { room += 0.1 }
                 let length = min(free - Rails.half, room - Rails.feet - 0.25, 1.8)
                 guard length >= 0.8 else { continue }
                 let from = to + out * length, high = max(world.floor.ground.height(at: from), world.floor.ground.height(at: to))
