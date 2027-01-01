@@ -82,7 +82,7 @@ struct PremiereScreen: View {
                 #else
                 ProgressView(value: min(player.time, player.duration), total: max(player.duration, 1)).tint(.white)
                 #endif
-                Text("\(clock(player.time)) / \(clock(player.duration))").font(.gear(17)).monospacedDigit()
+                Text("\(clock(player.time)) / \(clock(player.duration))").font(.gear(17)).monospacedDigit().accessibilityIdentifier("filmTime")
                 if !film.script.prints.isEmpty { MonitorButton(symbol: "paintpalette", label: "Colours", isOn: showsPrints) { withAnimation(.easeOut(duration: 0.2)) { showsPrints.toggle() } }.accessibilityIdentifier("prints") }
                 MonitorButton(symbol: "captions.bubble", label: "Subtitles", isOn: film.showsSubtitles) { film.hasSubtitles = !film.showsSubtitles; game.store(film) }.accessibilityIdentifier("subtitles")
             }
@@ -126,6 +126,7 @@ struct PremiereScreen: View {
     /// The tour hangs up every print of a real film, one after the other.
     private func demonstrate(_ guide: (String) async -> Void) async {
         try? await Task.sleep(for: .seconds(FilmProject.titleLength + 2))
+        if player?.isPlaying != true || player?.time == 0 { LaunchPlan.log("problem: the lights are down, and the film stands still") }
         (showsControls, showsPrints) = (true, true)
         for print in film.script.prints {
             film.project(print)

@@ -15,6 +15,8 @@ struct LightingPlan {
     var groundColor = SIMD3<Float>.zero
     /// Sunlight above the atmosphere, in thousands of lux, for painting the sky.
     var skySun: Float = 0
+    /// Round a hall: whatever is brighter than this, in cd/m², is the day outside the door.
+    var outside: Float?
     var night = SIMD4<Float>.zero
 
     /// How a white wall across the street looks in open shade, and how far the lights in its windows have come on.
@@ -75,6 +77,7 @@ struct LightingBuilder {
         let blue = altitude > 0 ? mix(9500, 6700, cloud) : 11000
         let sky = SIMD3<Float>(ColorScience.lampColor(kelvin: blue)) * Float(max(skyLux, 0.6) / .pi)
         plan.skyColor = sky
+        plan.outside = manifest.hall == nil ? nil : max(0.3 * simd_dot(sky, SIMD3(0.2126, 0.7152, 0.0722)), 400)
         let sunLux = SunModel.sunIlluminance(altitude: altitude) * pow(1 - cloud, 2.2)
         plan.groundColor = (sky + SIMD3<Float>(repeating: Float(sunLux * max(0, sin(altitude * .pi / 180)) / .pi))) * 0.2
 

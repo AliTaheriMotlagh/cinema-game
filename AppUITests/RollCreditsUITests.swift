@@ -883,6 +883,8 @@ final class RollCreditsUITests: GameTestCase {
         Thread.sleep(forTimeInterval: 7)
         keep("The film")
         screen.tap()
+        XCTAssertTrue(element("filmTime").waitForExistence(timeout: 15), "No controls")
+        XCTAssertFalse(element("filmTime").label.hasPrefix("0:00"), "The film stands still: \(element("filmTime").label)")
         tap("toReviews")
         XCTAssertTrue(element("reviews").waitForExistence(timeout: 120), "No reviews")
         keep("Reviews")

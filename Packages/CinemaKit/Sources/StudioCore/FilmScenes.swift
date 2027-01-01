@@ -14,7 +14,7 @@ public extension Story {
         Story(id: "lesson", title: "Haji Agha: The Film School", logline: "A teacher explains what cinema is good for. A pupil has a question about nuts.", genre: "Silent comedy",
               parts: ["a": "The teacher", "b": "A pupil, who has thought about it"], scenes: [lessonRoom], look: "nitrate"),
         Story(id: "screen", title: "Haji Agha: In the Cinema", logline: "The man who hates the cinema sits in one. Up there on the screen is somebody whom he knows.", genre: "Silent comedy",
-              parts: ["a": "Haji Agha, who sees himself", "b": "Somebody in the hall"], scenes: [screenHall], look: "nitrate"),
+              parts: ["a": "Haji Agha, who sees himself", "b": "The voice in the hall"], scenes: [screenHall], look: "nitrate"),
         Story(id: "cure", title: "Haji Agha: The Cure", logline: "The man who hated the cinema makes a speech. Then he learns what else has been kept from him.", genre: "Silent comedy",
               parts: ["a": "Haji Agha, who is cured", "b": "The Director, who has his film"], scenes: [cureRoom], look: "nitrate"),
         Story(id: "enlist", title: "The General: The Recruiting Office", logline: "1861. An engine driver wants to be a soldier, and nobody tells him why he may not.", genre: "Silent comedy",

@@ -155,6 +155,8 @@ final class FilmPlayer {
             if case let .scene(index, t, _, _) = moment { stageTime = t; openIfNeeded(index) }
         }
         game.stage.clock = { [weak self] in self?.liveStageTime ?? 0 }
+        // Also while the titles run and no scene stands there yet, or the film would take the stage for that of the one before, and stop.
+        game.stage.film = self
     }
 
     private var liveStageTime: Double {

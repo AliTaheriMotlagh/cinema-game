@@ -46,4 +46,28 @@ public struct ScopeImage: Sendable {
         self.log = log
         self.graded = graded
     }
+
+    /// Moves the walk-round exposure part of the way towards a comfortable average. An eye in a dark hall looks at what is
+    /// lit, so the brightest tenth of the picture has a say as well. Whoever works in a hall looks at their work: the day outside the door, which
+    /// is brighter than `outside` in cd/m², counts a tenth, or a player with the door beside them would work in the dark.
+    public func adapted(_ exposure: Float, limit: Float, focus: (low: SIMD2<Double>, high: SIMD2<Double>)? = nil, outside: Float? = nil) -> Float {
+        var levels: [(level: Double, weight: Double)] = []
+        levels.reserveCapacity(log.count / 16 + 1)
+        let day = outside.map { log2(Double($0 * exposure)) } ?? .infinity
+        for i in stride(from: 0, to: log.count, by: 16) {
+            if let focus {
+                let at = SIMD2((Double(i / 4 % Self.width) + 0.5) / Double(Self.width), (Double(i / 4 / Self.width) + 0.5) / Double(max(1, height)))
+                guard at.x > focus.low.x, at.y > focus.low.y, at.x < focus.high.x, at.y < focus.high.y else { continue }
+            }
+            let level = log2(max(ColorScience.logDecode(Double(log[i + 1]) / 255), 0.002))
+            levels.append((level, focus == nil && level > day ? 0.1 : 1))
+        }
+        guard !levels.isEmpty else { return exposure }
+        let whole = levels.reduce(0) { $0 + $1.weight }, mean = levels.reduce(0) { $0 + $1.level * $1.weight } / whole
+        levels.sort { $0.level < $1.level }
+        var left = whole * 0.1
+        let bright = levels.last { left -= $0.weight; return left <= 0 }?.level ?? mean
+        let stops = min(max(min(log2(0.13) - mean, log2(1.2) - bright), -3), 3)
+        return min(max(exposure * Float(pow(2, stops * 0.12)), 1e-6), limit)
+    }
 }
