@@ -1,0 +1,14 @@
+57424 384336  90.3   00:14 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
+57423 281552  90.3   00:14 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
+  114  59184   3.9   35:00 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+  474 183456   2.0   34:44 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+50235  65872   1.4   04:04 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build
+  126  19024   1.4   35:00 /usr/libexec/opendirectoryd
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                   127555.
+Pages active:                                  92379.
+Pages inactive:                                88609.
+Pages speculative:                              4050.
+Pages throttled:                                   0.
+Pages wired down:                              89419.
+Pages purgeable:                                2241.
