@@ -40,3 +40,44 @@ Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheTitle]' passed (8
 	 Executed 9 tests, with 0 failures (0 unexpected) in 498.793 (498.855) seconds
 PASS turn-pad (825 s)
 play-small on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInEnglish]' passed (165.443 seconds).
+Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInPersian]' passed (489.297 seconds).
+	 Executed 4 tests, with 2 tests skipped and 0 failures (0 unexpected) in 685.492 (685.506) seconds
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAPlaceOfOnesOwnGetsNewThings]' passed (43.759 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileEditingAndFilming]' passed (83.064 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileExporting]' passed (104.115 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileRecording]' passed (37.716 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testBothLanguages]' passed (35.747 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testCameraTest]' passed (65.453 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testClosedWhileAway]' passed (32.260 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testCuttingRoom]' passed (98.477 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testDayOnTheJob]' passed (38.969 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testDecisions]' passed (33.180 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testDubbingRoom]' passed (54.404 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryPlaceIsInReach]' passed (135.260 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryStationFitsBothWays]' passed (119.479 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEye]' passed (88.596 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFamousFilms]' passed (108.671 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFilmBuilderToPremiere]' passed (80.822 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstDayOnTheSet]' passed (182.124 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstLaunchToFinishedLesson]' passed (203.616 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testOwnFilm]' passed (84.824 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testRoundsOfTheQuickGames]' passed (137.423 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testSceneOnTheSet]' passed (148.750 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testShootingDay]' passed (118.674 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testSolvedBoard]' passed (35.681 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testWheelLetsThePanelScroll]' passed (29.517 seconds).
+	 Executed 24 tests, with 0 failures (0 unexpected) in 2100.582 (2100.644) seconds
+Test Case '-[RollCreditsUITests.TurningUITests testThePictureKeepsItsPlace]' passed (53.906 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtAShift]' passed (30.511 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheMenu]' passed (29.876 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtThePremiere]' passed (32.198 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheVoices]' passed (24.000 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInALesson]' passed (25.732 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInTheHouse]' passed (24.316 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheSet]' passed (50.171 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheTitle]' passed (28.203 seconds).
+	 Executed 9 tests, with 0 failures (0 unexpected) in 298.913 (298.926) seconds
+	 Executed 37 tests, with 2 tests skipped and 0 failures (0 unexpected) in 3084.987 (3085.079) seconds
+	 Executed 37 tests, with 2 tests skipped and 0 failures (0 unexpected) in 3084.987 (3085.081) seconds
+PASS play-small (3232 s)
