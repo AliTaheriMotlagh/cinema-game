@@ -120,7 +120,7 @@ public struct LooksGame: FloorGame {
     init(_ film: SceneWork, story: Story, cast: String) { (run, self.cast) = (SceneRun(film, story: story, player: .camera), cast) }
 
     /// The ones in the cast who have no hair that could come loose.
-    private static let shorn: Set<String> = ["otis", "yusef", "julian", "kian", "anton", "bare"]
+    private static let shorn: Set<String> = ["otis", "yusef", "julian", "kian", "anton", "bare", "magnus"]
 
     public var isBusy: Bool { phase != .notes }
     public var ownsFinder: Bool { phase == .look || phase == .check }

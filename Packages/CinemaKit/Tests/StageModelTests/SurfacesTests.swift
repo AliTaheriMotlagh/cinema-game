@@ -4,7 +4,7 @@ import Testing
 
 /// Where a small thing can lie on a set. A thing that hangs in the air, or in a wall, would be seen by everybody.
 struct SurfacesTests {
-    static let sets = ["office", "living", "alley", "desert", "stage", "cafe", "interview", "ward", "yard", "school", "roof", "bureau", "parlour", "cinema", "vault"]
+    static let sets = ["office", "living", "alley", "desert", "stage", "cafe", "interview", "ward", "yard", "school", "roof", "bureau", "parlour", "cinema", "vault", "castle"]
 
     @Test(arguments: sets)
     func `Whatever is offered as a place carries something, and has air over it`(_ id: String) throws {
@@ -17,7 +17,7 @@ struct SurfacesTests {
             #expect(!surfaces.holds(at, radius: 0.08, height: place.y + 0.1), "\(id): a thing hangs in the air over \(place)")
         }
         // A desert and a courtyard have little to put things on. A room has.
-        if ["office", "living", "cafe", "school", "bureau", "parlour", "cinema", "vault"].contains(id) { #expect(places.count > 8, "\(id) has only \(places.count) places") }
+        if ["office", "living", "cafe", "school", "bureau", "parlour", "cinema", "vault", "castle"].contains(id) { #expect(places.count > 8, "\(id) has only \(places.count) places") }
     }
 
     /// The studio is built round the item "floor". A stage that stands on half of it hides the rest from nobody's eyes, and the walls of the hall would go right through the room.

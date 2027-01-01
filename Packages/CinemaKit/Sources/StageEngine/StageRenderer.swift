@@ -612,7 +612,13 @@ public final class StageRenderer {
         let interest = state.actors.isEmpty
             ? (set.manifest.low + set.manifest.high) / 2
             : state.actors.reduce(SIMD3<Float>.zero) { $0 + (frame.poses[$1.id]?.positions.first ?? $1.position) } / Float(state.actors.count)
-        return LightingBuilder(state: state, manifest: set.manifest, exposure: exposure, interest: interest, received: received).build()
+        let flames = try state.actors.compactMap { actor -> Flame? in
+            guard let pose = frame.poses[actor.id] else { return nil }
+            let manifest = try content.actor(pose.cast ?? actor.cast).manifest
+            guard let place = manifest.flame(in: pose) else { return nil }
+            return Flame(id: "flame.\(actor.id)", position: place, lumens: manifest.carries?.lumens ?? 0)
+        }
+        return LightingBuilder(state: state, manifest: set.manifest, exposure: exposure, interest: interest, received: received, flames: flames).build()
     }
 
     /// A view of things that are in their places already.

@@ -101,7 +101,7 @@ public struct MatchGame: FloorGame {
         "interview": ["phone", "clock", "mug", "news", "book", "photo", "hat"], "ward": ["clock", "news", "book", "vase", "letter", "mug", "hat"], "yard": ["candle", "book", "news", "tin", "letter", "bottle", "hat"],
         "school": ["clock", "book", "letter", "news", "mug", "candle", "hat"], "roof": ["candle", "letter", "torch", "book", "canteen", "bottle", "hat"], "bureau": ["clock", "letter", "book", "photo", "mug", "news", "bottle"],
         "parlour": ["book", "letter", "candle", "clock", "news", "photo", "mug"], "cinema": ["news", "hat", "book", "bottle", "letter", "candle", "mug"],
-        "vault": ["letter", "candle", "book", "hat", "bottle", "vase", "photo"],
+        "vault": ["letter", "candle", "book", "hat", "bottle", "vase", "photo"], "castle": ["candle", "letter", "book", "hat", "vase", "bottle", "photo"],
     ]
 
     /// A place where something could lie: on a piece of furniture, or on the floor.
