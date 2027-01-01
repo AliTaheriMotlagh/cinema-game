@@ -53,7 +53,7 @@ public extension InsideScene {
         let everybody = (0 ... count).map { people(troupe, at: Double($0) * step) }
         var shots: [Shot] = [], cuts: [Cut] = []
         let pieces = version[.move] == Version.film ? [] : pieces(version)
-        for view in list.map(\.view).reduce(into: [View]()) { if !$0.contains($1) { $0.append($1) } } {
+        for view in list.map(\.view).reduce(into: [View](), { if !$0.contains($1) { $0.append($1) } }) {
             let mine = list.indices.filter { list[$0].view == view }, at = list[mine[0]].at, aims = everybody.enumerated().map { camera(version, at: Double($0) * step, cut: at, people: $1, stock: stock) }
             let parts = mine.map { Int(list[$0].from / step) ..< Int(($0 + 1 < list.count ? list[$0 + 1].from : play.duration) / step) + 1 }
             let spans = mine.map { list[$0].from ... max(list[$0].from, $0 + 1 < list.count ? list[$0 + 1].from : work.range.upperBound) }

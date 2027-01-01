@@ -46,7 +46,7 @@ public struct EyeTraining: Hashable, Sendable {
         struct Seen { var way: Variation; var side: Beside.Side }
         // There are many kinds of light, of places for a camera and of prints, but only two lenses: nothing to tell apart at the end.
         let isLast = i == Self.length - 1, stations = Self.stations.shuffled(using: &dice)
-        for station in isLast ? stations.filter { $0 != .lens && $0 != .hour } + [.lens, .hour] : stations {
+        for station in isLast ? stations.filter({ $0 != .lens && $0 != .hour }) + [.lens, .hour] : stations {
             for share in shares {
                 guard let film = Beside.side(scene, troupe, Keepsake(version: Version()), at: share), Self.hasFace(film, scene) else { continue }
                 /// The ways of a station that somebody can see here, each with its picture.
