@@ -1,14 +1,14 @@
-96327 1627504 165.5   02:58 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
-  311  18128   1.2   54:45 /usr/libexec/secd
-  840  19760   1.0   54:00 /System/Library/CoreServices/WiFiAgent.app/Contents/MacOS/WiFiAgent
- 1971   2256   0.8   53:01 /bin/bash
- 1034  62432   0.1   53:49 /Users/runner/actions-runner/cached/bin/Runner.Worker
- 1014  19104   0.1   53:51 /opt/hca/hosted-compute-agent
+96327 1708560  64.8   07:05 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+    1  18688  36.6   59:02 /sbin/launchd
+  328  39856   6.5   58:52 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter
+  164  27088   4.6   58:58 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+ 1018  32496   2.0   57:58 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd3705185499
+ 1034  64832   1.2   57:56 /Users/runner/actions-runner/cached/bin/Runner.Worker
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                    11125.
-Pages active:                                 143260.
-Pages inactive:                               151073.
-Pages speculative:                              2324.
+Pages free:                                    16570.
+Pages active:                                 146500.
+Pages inactive:                               145409.
+Pages speculative:                               885.
 Pages throttled:                                   0.
-Pages wired down:                              93143.
-Pages purgeable:                                1878.
+Pages wired down:                              92739.
+Pages purgeable:                                1563.
