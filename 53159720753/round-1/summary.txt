@@ -1,1 +1,48 @@
 cfaf1d0 Haji Agha: whole heads in the picture, light on his face, no hairline of sun in the corners, and he alone on the screen [skip ci]
+FAIL package (1219 s)
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✘ Test "What the actors are given to do is noticed" recorded an issue with 1 argument scene → "screen1" at TellingTests.swift:216:9: Expectation failed: (page.score >= 0.5 && flat.score < 0.4 → false) && (!page.note.isEmpty → <not evaluated>)
+↳ screen1: page (score: 0.5939393939393939, note: "They agree about everything, which is no use to us."), flat (score: 0.5333333333333333, note: "They agree about everything, which is no use to us.")
+✘ Test "Watching with an editor's eyes: every film asks, and the crew's own cut has the answers" recorded an issue with 1 argument id → "screen" at RealFilmTests.swift:53:70: Expectation failed: ((Metric.faceStops(part).value(reading) ?? -9) → -9.0) > -4.2
+↳ screen a: -9.0
+✘ Test "Watching with an editor's eyes: every film asks, and the crew's own cut has the answers" recorded an issue with 1 argument id → "screen" at RealFilmTests.swift:53:70: Expectation failed: ((Metric.faceStops(part).value(reading) ?? -9) → -9.0) > -4.2
+↳ screen b: -9.0
+✘ Test "What the actors are given to do is noticed" with 15 test cases failed after 61.187 seconds with 1 issue.
+✘ Test "Watching with an editor's eyes: every film asks, and the crew's own cut has the answers" with 15 test cases failed after 61.206 seconds with 2 issues.
+✘ Suite "Whose film is it" failed after 67.065 seconds with 1 issue.
+✘ Suite "Real films" failed after 67.068 seconds with 2 issues.
+↳ /// The films on the list are real ones, and nobody has written a word into them.
+✘ Test "Every story can be finished without the player, and the critics watch it" recorded an issue with 1 argument id → "screen" at FilmTests.swift:109:9: Expectation failed: try #require(report.crafts.first { $0.name == "Camera" }?.score) >= 75
+✘ Test "Every story can be finished without the player, and the critics watch it" with 15 test cases failed after 144.812 seconds with 1 issue.
+✘ Suite "The crew makes a film" failed after 153.304 seconds with 1 issue.
+✘ Test "Every set renders a picture with something in it" recorded an issue with 1 argument id → "cinema" at StageEngineTests.swift:74:10: Caught error: Asset not found: painted_on_the_screen.ktx
+✘ Test "Every set renders a picture with something in it" with 14 test cases failed after 9.533 seconds with 1 issue.
+✘ Suite "Renderer" failed after 18.075 seconds with 1 issue.
+✘ Suite "The graphics chip" failed after 179.987 seconds with 1 issue.
+↳ /// Whatever draws stands in one row. Side by side they would count each other's memory, and wait for the same chip anyway.
+✘ Test "What the needles say in the picture is what the director says" recorded an issue with 1 argument id → "secret1" at InsideTests.swift:614:17: Expectation failed: (count → 4) > 6
+↳ secret1 strong.b with ["camera eyes"] is right, and in the green for 4 of 12 moments
+✘ Test "What the needles say in the picture is what the director says" with 15 test cases failed after 5.421 seconds with 1 issue.
+✘ Suite "Inside a scene" failed after 256.596 seconds with 1 issue.
+↳ /// A scene that somebody walks into and changes. Whatever the desk offers is there to be seen, does what the words under it say,
+↳ /// and answers the questions of the director in more than one way.
+✘ Test "A machine that knows the trade finishes every job" recorded an issue with 1 argument one → (task: "set.lamp", scene: "uniform1") at FloorTests.swift:106:83: Expectation failed: (out → Outcome(day: StudioCore.SetDay(world: StudioCore.FloorWorld(manifest: StageModel.SetManifest(id: "yard", name: "Courtyard house", note: "Brick arches round a pool, a window of coloured glass, and a tree that keeps its fruit in winter.", isExterior: true, low: SIMD3<Float>(-4.2, 0.2, -5.4), high: SIMD3<Float>(4.2, 7.0, 9.7), reflectionCentre: SIMD3<Float>(0.0, 1.5, -1.5), materials: [StageModel.SetManifest.Material(name: "square_brick_paving", model: "ground", base: Optional("square_brick_paving_diff"), normal: Optional("square_brick_paving_nor"), surface: Optional("square_brick_paving_arm"), tint: [1.35, 1.1, 0.86], emissive: nil, roughness: 1.0, metallic: 1.0, specular: nil, opacity: nil, cutoff: n
+↳ The day never ended
+✘ Test "A machine that knows the trade finishes every job" recorded an issue with 1 argument one → (task: "set.frame", scene: "screen1") at FloorTests.swift:103:6: Caught error: Asset not found: painted_on_the_screen.ktx
+✘ Test "A machine that knows the trade finishes every job" recorded an issue with 1 argument one → (task: "set.direct", scene: "screen1") at FloorTests.swift:103:6: Caught error: Asset not found: painted_on_the_screen.ktx
+✘ Test "A machine that knows the trade finishes every job" recorded an issue with 1 argument one → (task: "set.dolly", scene: "screen1") at FloorTests.swift:107:9: Expectation failed: (verdict.score → 0) >= 75
+↳ 0: []
+✘ Test "A machine that knows the trade finishes every job" recorded an issue with 1 argument one → (task: "set.dolly", scene: "screen1") at FloorTests.swift:112:87: Expectation failed: (out.day.kept?.angles.isEmpty → nil) == false
+✘ Test "A machine that knows the trade finishes every job" with 53 test cases failed after 217.671 seconds with 5 issues.
+✘ Test "Every scene has a word with which the camera begins, somebody to go to, and room on the floor for the rails" recorded an issue with 1 argument scene → "screen1" at FloorTests.swift:185:50: Expectation failed: found → nil
+↳ No rails after 90.00000469386578 seconds: 
+✘ Test "Every scene has a word with which the camera begins, somebody to go to, and room on the floor for the rails" recorded an issue with 1 argument scene → "cure1" at FloorTests.swift:185:50: Expectation failed: found → nil
+↳ No rails after 90.00000469386578 seconds: 
+✘ Test "Every scene has a word with which the camera begins, somebody to go to, and room on the floor for the rails" with 15 test cases failed after 22.741 seconds with 2 issues.
+✘ Suite "On set" failed after 740.953 seconds with 7 issues.
+↳ /// A machine works on the walkable set the way a player does: it walks, looks, turns and presses.
+✘ Test run with 362 tests in 64 suites failed after 740.958 seconds with 13 issues.
