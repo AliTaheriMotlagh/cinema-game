@@ -23,8 +23,9 @@ struct InsideDesk: View {
             // Whoever looks through the camera of the film has nothing to change there.
             if !board.isVisiting {
                 VStack(spacing: px(8)) {
-                    SceneTape(host: host, board: board)
-                    if isFull { EmptyView() } else if room.isTall { VStack(spacing: px(9)) { keys; ends } } else { HStack(alignment: .center, spacing: px(12)) { keys; Spacer(minLength: 0); ends } }
+                    // Lying, the film and one's own version stand beside the strip, so that eight keys have room for their names.
+                    if room.isTall { SceneTape(host: host, board: board) } else { HStack(spacing: px(12)) { SceneTape(host: host, board: board); if !isFull { extras.fixedSize() } } }
+                    if isFull { EmptyView() } else if room.isTall { VStack(spacing: px(9)) { keys; HStack(spacing: px(9)) { extras; Spacer(minLength: 0); finish } } } else { HStack(alignment: .center, spacing: px(12)) { keys; Spacer(minLength: 0); finish.fixedSize() } }
                 }
                 .padding(.horizontal, px(11)).padding(.vertical, px(9)).background(.black.opacity(0.62), in: .rect(cornerRadius: px(10))).overlay(RoundedRectangle(cornerRadius: px(10)).stroke(Theme.line))
             }
@@ -54,8 +55,8 @@ struct InsideDesk: View {
         }
     }
 
-    /// The film as it was, and what the director hears of all this.
-    private var ends: some View {
+    /// The film as it was, and one's own version to take home.
+    private var extras: some View {
         HStack(spacing: px(9)) {
             if !board.changed.isEmpty || board.about != nil {
                 Button { host.pick("compare") } label: {
@@ -69,7 +70,12 @@ struct InsideDesk: View {
                 .buttonStyle(Press()).accessibilityLabel(say("Compare with the film")).accessibilityAddTraits(board.isComparing ? .isSelected : []).accessibilityIdentifier("compare")
             }
             KeepKey(host: host, isShort: true)
-            if room.isTall { Spacer(minLength: 0) }
+        }
+    }
+
+    /// What the director hears of all this.
+    private var finish: some View {
+        HStack(spacing: px(9)) {
             if let wish = board.wish {
                 Button { host.pick("skip") } label: { Image(systemName: "forward.end.fill").font(.symbol(14, .semibold)).foregroundStyle(Theme.dim).frame(width: px(36), height: px(42)).contentShape(.rect) }
                     .buttonStyle(Press()).disabled(!board.isHeard).accessibilityLabel(say("Another wish")).accessibilityIdentifier("skipWish")
@@ -78,7 +84,6 @@ struct InsideDesk: View {
                 main(say("I have seen enough"), "checkmark", dots: board.wishes + 1) { host.pick("enough") }.disabled(!board.isHeard).accessibilityIdentifier("enough")
             }
         }
-        .fixedSize(horizontal: !room.isTall, vertical: false)
     }
 
     /// The button that goes on, with a light for every wish.

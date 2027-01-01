@@ -229,7 +229,13 @@ public struct ActingGame: FloorGame {
         run.advance(dt, &world)
         guard let play = run.play else { return }
         show(play, &world)
-        guard play.state != .playing else { return }
+        guard play.state != .playing else {
+            // Nobody has a hand free for a button while they play: whoever has come to the chair that the scene wants sits down.
+            if let seat = play.wantedAt?.seat, let me = world.player, me.isIdle, me.walker.posture == .standing, simd_length(world.lead.go) < 0.2, simd_distance(world.place, seat.front) < 0.6 {
+                world.floor.command(FloorWorld.player, [.go(seat.front, pace: 0.7), .face(seat.facing), .sit(seat)])
+            }
+            return
+        }
         (world.choices, world.line, world.goal, world.title) = ([], nil, nil, "")
         let isRolling = world.isRolling
         if isRolling, play.state == .dried, dries < 2 {

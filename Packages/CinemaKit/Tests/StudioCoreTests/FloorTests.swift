@@ -111,6 +111,26 @@ import Wording
         if ["set.frame", "set.direct", "set.focus", "set.dolly"].contains(one.task) { #expect(out.day.kept?.angles.isEmpty == false) }
     }
 
+    /// Says the line when it is asked for, goes where the scene wants somebody, and touches nothing else.
+    @Test("Whoever plays with one finger gets through every real scene, in either part", arguments: Story.all.filter { $0.source != nil }.flatMap(\.scenes).map(\.id), ["a", "b"])
+    func playing(_ scene: String, as part: String) throws {
+        var day = try Self.openBench().day(scene, cast: "theo", seed: 3), look = SIMD2<Float>.zero, verdict: FloorVerdict?
+        day.begin(with: "set.act")
+        for i in 0 ..< 240 * 30 where verdict == nil {
+            for thing in day.step(1.0 / 30, lead: .init(), yaw: look.x, pitch: look.y) {
+                if case let .look(yaw, pitch) = thing { look = SIMD2(yaw, pitch) }
+                if case let .verdict(one, _) = thing { verdict = one }
+            }
+            guard i % 12 == 0 else { continue }
+            let ids = day.world.choices.map(\.id), goal = day.world.goal.flatMap { day.world.distance(to: $0.place) > $0.radius ? SIMD2($0.place.x, $0.place.z) : nil }
+            if let goal { day.act(.walk(goal)) } else if ids.first?.hasPrefix("verb.") == true { day.act(.choose(min(1, ids.count - 1))) } else if let next = ["part.\(part)", "roll", "keep"].lazy.compactMap({ ids.firstIndex(of: $0) }).first {
+                day.act(.choose(next))
+            } else if day.world.title == "To your chair" { day.act(.use) }
+        }
+        let score = try #require(verdict?.score, "\(scene) as \(part) never comes to an end: \(day.world.title), \(day.world.choices.map(\.id))")
+        #expect(score > 60, "\(scene) as \(part): \(score)")
+    }
+
     @Test("The finder says what is wrong with a picture, one thing at a time", arguments: ["ring1", "suitor1", "cemetery1"])
     func finding(in scene: String) throws {
         var day = try Self.openBench().day(scene, cast: "theo", seed: 3)
