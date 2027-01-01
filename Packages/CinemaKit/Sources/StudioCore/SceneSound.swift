@@ -46,7 +46,6 @@ public struct SceneSound: Codable, Hashable, Sendable {
 
     public init() {}
 
-    public var isUntouched: Bool { self == SceneSound() }
 }
 
 /// Where the music of a scene begins and ends, in moments of the performance.
@@ -76,19 +75,32 @@ public extension SceneWork {
     static let shiftReach = -1.5 ... 1.5
     static let gainReach = -18.0 ... 12.0
 
+    /// The noises under the picture: those of the player, or those that are heard in the film.
+    var effects: [SceneSound.Noise] { sound?.effects ?? untouched.effects }
+
+    /// The sound as it is before anybody has changed it.
+    private var untouched: SceneSound {
+        var out = SceneSound()
+        guard let performance else { return out }
+        out.effects = Staging.of(script.id).noises.enumerated().compactMap { i, noise in
+            noise.at.time(in: performance).map { SceneSound.Noise(id: "film.\(i)", sound: noise.sound, time: $0, gain: noise.gain) }
+        }
+        return out
+    }
+
     func lineWork(_ line: Int) -> SceneSound.LineWork { sound?.lines[line] ?? .init() }
 
     mutating func change(line: Int, _ change: (inout SceneSound.LineWork) -> Void) {
-        var all = sound ?? SceneSound(), one = all.lines[line] ?? .init()
+        var all = sound ?? untouched, one = all.lines[line] ?? .init()
         change(&one)
         all.lines[line] = one == .init() ? nil : one
-        sound = all.isUntouched ? nil : all
+        sound = all == untouched ? nil : all
     }
 
     mutating func changeSound(_ change: (inout SceneSound) -> Void) {
-        var all = sound ?? SceneSound()
+        var all = sound ?? untouched
         change(&all)
-        sound = all.isUntouched ? nil : all
+        sound = all == untouched ? nil : all
     }
 
     /// Lays a noise under a moment of the performance.
@@ -163,6 +175,7 @@ public struct SoundThing: Hashable, Identifiable, Sendable {
         .init(id: "thunder", name: "Thunder", kind: .outside, symbol: "cloud.bolt.rain", isInside: false),
         .init(id: "gust", name: "A gust of wind", kind: .outside, symbol: "wind", isInside: false),
         .init(id: "plane", name: "A plane passes", kind: .outside, symbol: "airplane", isInside: false),
+        .init(id: "howl", name: "Wolves, far away", kind: .outside, symbol: "moon.stars", isInside: false),
         .init(id: "step", name: "One step", kind: .people, symbol: "shoeprints.fill"),
         .init(id: "breath", name: "A breath", kind: .people, symbol: "lungs"),
         .init(id: "applause", name: "Applause", kind: .people, symbol: "hands.clap", isInside: false),

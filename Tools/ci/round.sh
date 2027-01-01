@@ -214,7 +214,7 @@ for phase in $left; do
             all=$((all + 1)); flags=(--compression_format="$quality" --file_format=KTX --compression_quality=Production --disable_annotation --wrap_mode=Repeat)
             if [[ "$kind" == levels-* ]]; then
                 # Hair comes in every size that it needs, because a picture that is simply made smaller loses its thin strands.
-                sizes=() name="${file%.png}"; [ "$kind" = levels-color ] && flags+=(--gamma_in=sRGB --gamma_out=sRGB --srgb_format)
+                sizes=() name="${file%.png}"; flags+=(--alpha_mode=Preserve); [ "$kind" = levels-color ] && flags+=(--gamma_in=sRGB --gamma_out=sRGB --srgb_format) || flags+=(--channel_weighting=Linear)
                 for ((n = 0; n < size; n++)); do
                     xcrun TextureConverter "${flags[@]}" --output="$out/$name.$n.ktx" "Tools/AssetPipeline/waiting/$name.$n.png" >> "$out/textures.log" 2>&1 && sizes+=("$out/$name.$n.ktx")
                 done

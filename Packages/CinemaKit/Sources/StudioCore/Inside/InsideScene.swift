@@ -140,7 +140,7 @@ public struct InsideScene: Sendable {
         guard let original = work.script.original, let play = work.performance else { return [] }
         var visits: [Int: [Visit]] = [:], order: [Int] = []
         for cut in original.cuts {
-            guard let why = cut.why, let stage = original.time(of: cut.at, in: play), let i = work.cuts.lastIndex(where: { $0.shot == "\(Original.mark)\(cut.view)" && abs($0.time - stage) < 0.5 }) else { continue }
+            guard let why = cut.why, let stage = cut.at.time(in: play), let i = work.cuts.lastIndex(where: { $0.shot == "\(Original.mark)\(cut.view)" && abs($0.time - stage) < 0.5 }) else { continue }
             let from = work.cuts[i].time, end = i + 1 < work.cuts.count ? work.cuts[i + 1].time : work.range.upperBound
             if visits[cut.view] == nil { order.append(cut.view) }
             // Nobody stands there for a minute.

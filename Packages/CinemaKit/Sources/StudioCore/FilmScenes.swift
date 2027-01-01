@@ -37,6 +37,8 @@ public extension Story {
               parts: ["a": "Christine Daaé, singer", "b": "The Phantom, who lets her go"], scenes: [oathVault], look: "nitrate"),
         Story(id: "rooftop", title: "The Phantom of the Opera: On the Roof", logline: "High above Paris she tells him what lives under the opera house. They are not alone.", genre: "Horror",
               parts: ["a": "Christine Daaé, singer", "b": "Raoul, who loves her"], scenes: [rooftopNight], look: "cloak"),
+        Story(id: "arrival", title: "Dracula: The Arrival", logline: "He has come a long way to sell somebody a house. His client comes down the stairs with a candle, and outside the wolves howl.", genre: "Horror",
+              parts: ["a": "Renfield, who sells houses", "b": "Count Dracula, who buys one"], scenes: [arrivalHall], look: "nitrate"),
         Story(id: "cemetery", title: "Night of the Living Dead: The Cemetery", logline: "A brother frightens his sister at their father’s grave, as he did when they were small. A man walks between the stones.", genre: "Horror",
               parts: ["a": "Barbra", "b": "Johnny, her brother"], scenes: [cemeteryHill], look: "nitrate"),
     ]
@@ -321,6 +323,33 @@ private extension Story {
         ]
     )
 
+    static let arrivalHall = ScriptScene(
+        id: "arrival1", set: "castle", heading: "INT. HALL OF CASTLE DRACULA — NIGHT", action: "RENFIELD comes into a hall that nobody has swept for centuries. Moonlight falls through a tall window, and a web as large as a sail hangs across the stairs. Somebody in evening dress comes down with a candle. Later he goes up again, right through the web, and the web is still whole behind him.",
+        hour: 23, mood: .night, marks: ["a": "door", "b": "landing"], beats: [
+            w("b", "stairs", .determined),
+            w("a", "moonlight", .nervous),
+            p("a", 1.2, .afraid),
+            l("b", "I am Dracula.", .determined),
+            p("a", 1.4, .nervous),
+            l("a", "Oh. It’s really good to see you. I don’t know what happened to the driver and my luggage, and … well, and with all this, I thought I was in the wrong place.", .nervous),
+            p("b", 1.8, .suspicious),
+            l("b", "I bid you welcome.", .warm),
+            p("b", 2.6, .tender),
+            w("b", "landing", .determined),
+            l("b", "Listen to them. Children of the night. What music they make.", .tender),
+            p("a", 2.4, .afraid),
+            w("b", "web", .determined),
+            p("a", 1.6, .suspicious),
+            w("b", "flight", .determined),
+            w("a", "landing", .nervous),
+            p("a", 2.6, .nervous),
+            l("b", "The spider spinning his web for the unwary fly. The blood is the life, Mr. Renfield.", .suspicious),
+            p("a", 1.4, .afraid),
+            l("a", "Why, er … yes.", .nervous),
+            p("b", 2.4, .amused),
+        ]
+    )
+
     static let cemeteryHill = ScriptScene(
         id: "cemetery1", set: "desert", heading: "EXT. CEMETERY — EVENING", action: "BARBRA has prayed. JOHNNY stands under the tree, bored, and wants to go home. Far behind them a man walks slowly.",
         hour: 17.2, mood: .day, marks: ["a": "stone", "b": "tree"], beats: [
@@ -360,9 +389,14 @@ extension FilmSource {
         ),
         "thousand": FilmSource(
             "safetylast", writers: "Written by Hal Roach, Sam Taylor and Tim Whelan. H. M. Walker wrote the cards.", language: .english,
-            freedom: "An American film of 1923. In the United States everything that came out before 1931 is free.", witness: "Read from the cards of the film and compared with the text on Wikisource.", isSilent: true
+            freedom: "An American film of 1923. In the United States everything that came out before 1932 is free.", witness: "Read from the cards of the film and compared with the text on Wikisource.", isSilent: true
         ),
         "mask": phantom, "oath": phantom, "rooftop": phantom,
+        "arrival": FilmSource(
+            "dracula", writers: "Written by Garrett Fort after the novel by Bram Stoker, who died in 1912, and after the play by Hamilton Deane and John L. Balderston.", language: .english,
+            freedom: "An American film of 1931. In the United States everything that came out before 1932 is free. The novel is of 1897. The play never leaves England, so nothing of this scene comes from it.",
+            witness: "Seen in the film, second by second, and read on Wikiquote."
+        ),
         "cemetery": FilmSource(
             "livingdead", writers: "Written by John Russo and George A. Romero.", language: .english,
             freedom: "An American film of 1968. The cinemas got it without a copyright notice, and by the law of that time it was free from the first evening.", witness: "Heard in the film and compared with the text on Wikisource."
@@ -371,15 +405,15 @@ extension FilmSource {
 
     private static let general = FilmSource(
         "general", writers: "Written by Buster Keaton and Clyde Bruckman, with Al Boasberg and Charles Smith.", language: .english,
-        freedom: "An American film of 1926. In the United States everything that came out before 1931 is free.", witness: "Read from the cards of the film and compared with the text on Wikisource.", isSilent: true
+        freedom: "An American film of 1926. In the United States everything that came out before 1932 is free.", witness: "Read from the cards of the film and compared with the text on Wikisource.", isSilent: true
     )
     private static let phantom = FilmSource(
         "phantom", writers: "Made from the novel by Gaston Leroux, who died in 1927.", language: .english,
-        freedom: "An American film of 1925, in the version of 1929. In the United States everything that came out before 1931 is free.", witness: "Read from the cards of the film and compared with the text on Wikisource.", isSilent: true
+        freedom: "An American film of 1925, in the version of 1929. In the United States everything that came out before 1932 is free.", witness: "Read from the cards of the film and compared with the text on Wikisource.", isSilent: true
     )
     private static let girlShy = FilmSource(
         "girlshy", writers: "Written by Sam Taylor, Ted Wilde and Tim Whelan. Thomas J. Gray wrote the cards.", language: .english,
-        freedom: "An American film of 1924. In the United States everything that came out before 1931 is free.", witness: "Read from the cards of the film and compared with the text on Wikisource.", isSilent: true
+        freedom: "An American film of 1924. In the United States everything that came out before 1932 is free.", witness: "Read from the cards of the film and compared with the text on Wikisource.", isSilent: true
     )
 }
 
@@ -391,7 +425,7 @@ extension Critics {
         "author": ["a": (56, 0.45, 0.6, 0.6), "b": (26, 0.8, 0.2, 0.4)], "park": ["a": (26, 0.8, 0.2, 0.5), "b": (26, 0.8, 0.2, 0.4)],
         "murder": ["a": (45, 0.45, 0.6, 0.7), "b": (36, 0.45, 0.6, 0.7)], "ring": ["a": (36, 0.6, 0.6, 0.4), "b": (32, 0.55, 0.5, 0.5)],
         "thousand": ["a": (54, 0.45, 0.65, 0.6), "b": (26, 0.8, 0.2, 0.4)], "mask": ["a": (27, 0.75, 0.2, 0.5), "b": (46, 0.3, 0.95, 0.85)], "oath": ["a": (27, 0.75, 0.2, 0.5), "b": (46, 0.35, 0.9, 0.85)],
-        "rooftop": ["a": (27, 0.75, 0.2, 0.5), "b": (32, 0.65, 0.35, 0.6)], "cemetery": ["a": (25, 0.75, 0.2, 0.5), "b": (26, 0.6, 0.4, 0.3)],
+        "rooftop": ["a": (27, 0.75, 0.2, 0.5), "b": (32, 0.65, 0.35, 0.6)], "arrival": ["a": (29, 0.75, 0.25, 0.45), "b": (45, 0.3, 0.95, 0.9)], "cemetery": ["a": (25, 0.75, 0.2, 0.5), "b": (26, 0.6, 0.4, 0.3)],
     ]
 }
 
@@ -517,6 +551,23 @@ extension Staging {
             "b": "You are Raoul. You are not sure whether you believe her. You want to take her away in any case.",
         ], acts: [0: Act("idle_look_around_01"), 1: Act("idle_nervous_01"), 9: Act(left: SIMD3(0.12, 1.25, 0.42), right: SIMD3(-0.12, 1.22, 0.42))], extras: [
             Extra("phantom", "The Phantom, who hears it all", played: "erik", at: "tank", lamp: -38, [0: Act("idle_breathe_03", looks: SIMD3(3.5, 1.5, -1.7))]),
+        ]),
+        "arrival1": Staging(moves: [], wants: [
+            "a": "You are Renfield. You have been on the road for days, your coach has gone, and here is a human being at last. You want everything to be all right, so you talk.",
+            "b": "You are Dracula. You have waited for this man for a long time, and you have all night. You want him to come up those stairs of his own will.",
+        ], acts: [
+            3: Act("idle_breathe_03"), 6: Act("idle_breathe_03"),
+            // The cape goes up with the arm.
+            7: Act("idle_breathe_03", left: SIMD3(0.66, 1.3, 0.22)), 8: Act("idle_breathe_03", looks: SIMD3(4.4, 3.4, -1.0)),
+            10: Act("idle_breathe_03", left: SIMD3(0.6, 1.36, 0.26), looks: SIMD3(4.4, 3.9, -1.2)), 11: Act("idle_look_around_01", looks: SIMD3(4.4, 2.6, -1.3)),
+            // His hand finds the web before his eyes do.
+            16: Act(left: SIMD3(0.06, 1.42, 0.5), looks: SIMD3(0.1, 2.95, -4.28)), 17: Act("idle_breathe_03"), 20: Act("idle_breathe_03"),
+        ], rests: [
+            "stairs": Act("idle_breathe_03"), "web": Act("idle_breathe_03"),
+            // He holds the light up and waits.
+            "flight": Act("idle_breathe_03", right: SIMD3(-0.28, 1.4, 0.4)),
+        ], gaits: [0: .slow, 9: .slow, 12: .slow, 14: .slow], together: [0, 14], noises: [
+            .init("howl", .after(7, 0.5), gain: -4), .init("howl", .after(10, 0.3), gain: -7),
         ]),
         "cemetery1": Staging(moves: [], wants: [
             "a": "You are Barbra. You have always been afraid here. You want him to stop, and you want to go home.",
@@ -686,6 +737,31 @@ extension Original {
             Cut(.after(3, 3), 1, film: 3132, why: "The same picture as before. It frightens us now, because we know who is listening."), Cut(.during(5), 0, film: 3148),
             Cut(.after(8, 0.3), 2, film: 3184, why: "They have made their plan, and he has heard it. The film needs no word for that."), Cut(.after(8, 2), 1, film: 3190), Cut(.after(8, 4), 0, film: 3280),
         ], cards: [1: 7, 3: 4, 5: 7.5, 7: 16, 8: 8], brightness: 1.8),
+        "arrival1": Original(from: 582, to: 700, views: [
+            View("The hall", .master, from: SIMD3(0.45, 1.75, 4.9), to: SIMD3(0.2, 1.75, -1.6), lens: 25),
+            View("Dracula with his candle", .closeB, from: SIMD3(0.55, 1.95, 0.5), to: SIMD3(0.02, 2.36, -1.95), lens: 42),
+            View("Renfield, from above", .closeA, from: SIMD3(0.42, 2.75, -1.35), to: SIMD3(0.95, 1.45, 0.72), lens: 34),
+            View("Dracula and his cape", .closeB, from: SIMD3(0.75, 1.65, 1.2), to: SIMD3(0.2, 2.05, -1.95), lens: 35),
+            View("Both on the stairs", .overA, from: SIMD3(1.75, 1.85, 2.7), to: SIMD3(0.55, 1.85, -1.8), lens: 31),
+            View("Dracula before the web", .closeB, from: SIMD3(0.75, 2.3, -1.5), to: SIMD3(0.22, 2.84, -3.72), lens: 31),
+            View("The web", .insert, from: SIMD3(0.6, 2.35, -0.75), to: SIMD3(-0.1, 2.65, -4.3), lens: 34),
+            View("Dracula on the second stairs", .closeB, from: SIMD3(-0.25, 2.85, -3.78), to: SIMD3(-2.45, 3.32, -4.58), lens: 36),
+            View("Renfield behind the web", .closeA, from: SIMD3(-1.15, 2.95, -4.85), to: SIMD3(0.1, 2.88, -3.72), lens: 34),
+            View("The spider", .insert, from: SIMD3(0.45, 3.2, -3.75), to: SIMD3(0.25, 3.345, -4.25), lens: 50),
+        ], cuts: [
+            Cut(.opening, 0, film: 582),
+            Cut(.before(3, 1.15), 2, film: 599),
+            Cut(.before(3, 0.3), 1, film: 601, why: "We look down on the one and up to the other. Nobody has said a word yet, and it is clear who is at home here."),
+            Cut(.after(3, 0.3), 2, film: 603.5, why: "Renfield talks and talks, and the film never cuts away from him. We are supposed to like him, because soon we shall be sorry for him."),
+            Cut(.before(7, 1.2), 3, film: 617, why: "Four words, and a whole arm goes with them. The cape belongs to the sentence, so the picture has to be wide enough for it."),
+            Cut(.after(7, 0.7), 1, film: 622, why: "Wolves howl, and the film does not show us any. It shows somebody who listens to them as others listen to an orchestra."),
+            Cut(.before(10, 3.1), 4, film: 634), Cut(.before(10, 0.4), 5, film: 641),
+            Cut(.after(10, 0.3), 2, film: 650.5, why: "The same sound, and the other face. He hears wolves and nothing else."),
+            Cut(.after(10, 2.6), 6, film: 655, why: "He goes through the web, and it does not tear. No trick is shown and no music plays. Whoever was not looking thinks that they have made a mistake, and so does Renfield."),
+            Cut(.after(10, 4.5), 2, film: 660), Cut(.after(10, 7.0), 7, film: 670), Cut(.after(10, 10.2), 8, film: 674),
+            Cut(.before(17, 1.5), 9, film: 687, why: "First we see the spider, and then he speaks of it. So we know at once who of the two is the fly."),
+            Cut(.before(17, 0.3), 7, film: 690), Cut(.after(17, 0.3), 8, film: 697), Cut(.after(19, 0.6), 7, film: 700),
+        ], brightness: 0),
         "cemetery1": Original(from: 327, to: 396, views: [
             View("Johnny under the tree", .closeB, from: SIMD3(2.35, 1.4, 1.0), to: SIMD3(4.0, 1.42, 0.6), lens: 40),
             View("Barbra", .closeA, from: SIMD3(4.0, 1.55, 1.3), to: SIMD3(2.9, 1.45, 0.45), lens: 42),

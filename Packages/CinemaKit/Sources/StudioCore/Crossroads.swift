@@ -170,6 +170,18 @@ public extension Crossroad {
     ]
 
     private static let talkies: [Crossroad] = [
+        // MARK: Dracula
+
+        Crossroad(
+            "dracula.night", "You are a producer at Universal, 1930.",
+            "A silent film went round the whole world: one cut other cards in, and it spoke another language. Now Dracula speaks English, and you want to sell him in Cuba, in Mexico and in Spain as well. There is little money for it. What do you do?",
+            [took("Shoot it a second time, at night, on the same sets", "By day Tod Browning worked there, and by night George Melford with actors who spoke Spanish. Melford looked at what the others had shot during the day and composed his pictures accordingly. His film is nearly half an hour longer. It was forgotten, found again, and some historians like it better than the first."),
+             perhaps("Put somebody else’s voice on Dracula’s lips", "Perhaps it would have been the cheapest way, and a strange one: half of this count is his voice. A little later the studios went over to it all the same, because films with a second cast did not earn enough."),
+             perhaps("Take the voices out and put cards between the pictures", "Perhaps nobody would have been surprised. There was such a Dracula, silent and with cards, for the cinemas that had no loudspeakers yet. But then the wolves are gone, and so are the three words.")],
+            lesson: "Two crews had the same script, the same rooms and the same marks on the floor, and they made two films. What makes a film is not what stands on the set. It is where you stand, and for how long.",
+            source: "https://en.wikipedia.org/wiki/Dracula_(1931_Spanish-language_film)"
+        ),
+
         // MARK: Haji Agha
 
         Crossroad(

@@ -5,11 +5,13 @@ except where it says otherwise.
 
 ## The films that can be played
 
-Twelve scenes of the game come from eight real films. Their words, their cards and the way they were cut are those of the film. The
+Eighteen scenes of the game come from nine real films. Their words, their cards and the way they were cut are those of the film. The
 pictures are not: they are made on the device, with actors, sets and clothes of our own. Nobody has to be asked for these films:
 
 - Safety Last! (1923), Girl Shy (1924), The Phantom of the Opera (1925, in the version of 1929) and The General (1926) came out
-  before 1931 and are free in the United States.
+  before 1932 and are free in the United States.
+- Dracula (1931) is free there since 1 January 2027. The novel by Bram Stoker is of 1897. The play by Hamilton Deane and John L. Balderston
+  (1924 and 1927) has no scene outside of England, so the scene in the castle takes nothing from it.
 - His Girl Friday (1940) and D.O.A. (1950) lost their copyright after twenty-eight years, because nobody renewed it. The play
   behind His Girl Friday, The Front Page (1928), has been free since the end of 2023.
 - Night of the Living Dead (1968) was shown without a copyright notice, and by the law of that time it was free from the first evening.

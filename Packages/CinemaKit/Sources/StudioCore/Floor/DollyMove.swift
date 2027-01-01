@@ -32,6 +32,7 @@ struct DollyMove: Sendable {
         "mask1": .init("a", 2, 5, "He plays, and he looks at his keys. We go to the one who looks at him, and we arrive when she makes up her mind."),
         "oath1": .init("b", 1, 3, "He gives her the world back, and he takes it away again in the next sentence. Be near him when he changes."),
         "rooftop1": .init("a", 3, 5, "Fear makes a face small. Come to it slowly, as if somebody were listening."),
+        "arrival1": .init("b", 3, 8, "He stands still, and the other one talks. Come nearer to the one who stands still, until the wolves howl."),
         "cemetery1": .init("a", 4, 8, "He is playing, and she is not. With every step nearer it is less of a joke."),
     ]
 

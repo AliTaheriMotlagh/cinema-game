@@ -273,6 +273,7 @@ public enum Foley {
         case "gust": gust(seed: seed)
         case "plane": plane(seed: seed)
         case "breath": breath()
+        case "howl": Ambience.howl(seed: seed + 6)
         case "track": track()
         case "step": footstep(surface, seed: seed)
         default: thump()

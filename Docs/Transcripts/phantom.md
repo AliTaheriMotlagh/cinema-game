@@ -2,7 +2,7 @@
 
 Silent, with cards. Read from "The Phantom of the Opera (1925) reissue 1929" on Wikimedia Commons and compared with the text on Wikisource. Only the scenes of the game.
 
-Status: In the United States everything that came out before 1931 is free.
+Status: In the United States everything that came out before 1932 is free.
 
 - `36:48` Since first I saw your face, this music has been singing to me of you and of—love triumphant!
 - `37:07` Yet listen—there sound an ominous undercurrent of warning!

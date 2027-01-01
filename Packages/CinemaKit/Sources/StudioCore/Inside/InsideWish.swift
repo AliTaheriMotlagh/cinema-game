@@ -211,6 +211,12 @@ public struct InsideWish: Hashable, Identifiable, Sendable {
             InsideWish(.listener, "a", "He gives her the world back and takes a man away from her. I want to see her while he says it."),
             InsideWish(.wrong, "a", "She swears it, and we know that she will break her word. Let me feel it now."),
         ],
+        "arrival1": [
+            InsideWish(.monster, "b", "He says three words, and nobody in the hall is to breathe. Show him to me as Renfield sees him from down there."),
+            InsideWish(.small, "a", "Look at this hall, and at this little man with a hat in his hand. I want to be afraid for him."),
+            InsideWish(.listener, "b", "Renfield talks without a stop. I want to see the one who listens to him, and what he has in mind."),
+            InsideWish(.wrong, "a", "He is glad that somebody is at home. We know better. Let me feel it now."),
+        ],
         "rooftop1": [
             InsideWish(.small, "a", "They think that they are alone up here. Let me feel that somebody looks down on them."),
             InsideWish(.thought, "a", "“I have seen the Phantom!” She whispers it. I want to be near enough to hear a whisper."),
