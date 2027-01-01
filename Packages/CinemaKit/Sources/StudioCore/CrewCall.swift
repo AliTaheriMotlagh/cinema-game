@@ -112,14 +112,14 @@ public struct CrewCall: Sendable {
             work.state.lights.append(Gaffer.lamp("auto.\(extra.id)", "Small lamp", "pocket", on: person, azimuth: azimuth, elevation: 24, distance: 2.6, stops: -0.7, camera: work.state.camera, beam: 34))
         }
         // Nobody saw the colour of the light in a black and white film. Whoever wants to see one of them in colour wants to see skin.
-        if work.script.source != nil {
+        // Far from white a meter reads a little wrong, so it is read once more after the first correction.
+        for _ in 0 ..< (work.script.source != nil ? 2 : 0) {
             let reading = StageReading(state: work.state, people: people, meters: meter(Setup(state: work.state), poses, people))
             let shifts = people.keys.sorted().compactMap { Metric.warmth($0).value(reading) }
-            if let warmest = shifts.max() {
-                // Between the two of them, and nobody turns orange because the other one stands at a window.
-                let mean = shifts.reduce(0, +) / Double(shifts.count), wanted = min(work.script.mood == .warm ? 16.0 : 6, 24 - (warmest - mean))
-                work.state.camera.whiteBalance = AutoCrew.balance(work.state.camera.whiteBalance, warmth: mean, target: wanted)
-            }
+            guard let warmest = shifts.max() else { break }
+            // Between the two of them, and nobody turns orange because the other one stands at a window.
+            let mean = shifts.reduce(0, +) / Double(shifts.count), wanted = min(work.script.mood == .warm ? 16.0 : 6, 24 - (warmest - mean))
+            work.state.camera.whiteBalance = AutoCrew.balance(work.state.camera.whiteBalance, warmth: mean, target: wanted)
         }
         // The camera of the film comes last: it sees the same light with other numbers.
         work.loadCamera()

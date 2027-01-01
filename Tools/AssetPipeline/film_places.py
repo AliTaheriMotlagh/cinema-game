@@ -546,7 +546,8 @@ class Vault:
 
         # The room: a floor below, a floor above, two steps between them, walls up to where the vault springs, and the vault.
         arch = lambda x: spring + rise * math.sqrt(max(0.0, 1 - (x / 3.2) ** 2))
-        b.quads(flags, [[(x0 - e, 0, z1 + e), (x1 + e, 0, z1 + e), (x1 + e, 0, 0.3), (x0 - e, 0, 0.3)]], item="floor", tile=2.4)
+        # The floor lies under the upper one as well: whoever builds the studio round this room goes by it.
+        b.quads(flags, [[(x0 - e, 0, z1 + e), (x1 + e, 0, z1 + e), (x1 + e, 0, 0.3), (x0 - e, 0, 0.3)], [(x0 - e, 0, 0.3), (x1 + e, 0, 0.3), (x1 + e, 0, z0 - e), (x0 - e, 0, z0 - e)]], item="floor", tile=2.4)
         b.boxes(flags, [(((x0 + x1) / 2, up / 2, (z0 - 1.0 + 0.1) / 2), (x1 - x0 + 2 * e, up, 0.1 - z0 + 1.0)), (((x0 + x1) / 2, up / 4, 0.325), (x1 - x0 + 2 * e, up / 2, 0.47))], item="tiers", tile=2.4)
         b.boxes(trim, [(((x0 + x1) / 2, up - 0.02, 0.09), (x1 - x0, 0.045, 0.07)), (((x0 + x1) / 2, up / 2 - 0.02, 0.55), (x1 - x0, 0.045, 0.07))], item="tiers", tile=1.2)
         door = (-2.5, -1.5, up - 0.1, 2.32)
@@ -606,7 +607,10 @@ class Vault:
             a, c, d, f = inner[k], inner[k + 1], outer[k + 1], outer[k]
             quads += [[(*a, z - thick / 2), (*c, z - thick / 2), (*c, z + thick / 2), (*a, z + thick / 2)]]
             quads += [[(*f, z + thick / 2), (*a, z + thick / 2), (*c, z + thick / 2), (*d, z + thick / 2)], [(*a, z - thick / 2), (*f, z - thick / 2), (*d, z - thick / 2), (*c, z - thick / 2)]]
-        b.quads(material, quads, item="ribs", tile=1.4)
+        # Two legs and the arch in pieces, so that what stands in the way of a lens or a lamp is the stone and not the air below it.
+        last = len(inner) - 2
+        for low, high in [(0, 1), *((k, min(k + 4, last)) for k in range(1, last, 4)), (last, last + 1)]:
+            b.quads(material, quads[low * 3:high * 3], item="ribs", tile=1.4)
 
     @staticmethod
     def door(b, lib, trim, stone, heavy, satin, iron, door, z0):

@@ -297,7 +297,7 @@ public enum AutoCrew {
         // Lamps that stand beside a window have its colour, or nearly.
         // Where nothing but flames give light, the lamps burn warmer too, or one face would be orange and the other one blue.
         let isCandlelit = !manifest.isExterior && !manifest.practicals.isEmpty && manifest.practicals.allSatisfy { !$0.isWindow && $0.kelvin < 2500 }
-        let kelvin: Double = isCandlelit ? 3200 : mood == .day ? 5600 : isDaylit ? 5000 : mood == .warm ? 3000 : 3400
+        let kelvin: Double = isCandlelit ? 3000 : mood == .day ? 5600 : isDaylit ? 5000 : mood == .warm ? 3000 : 3400
         var lights: [FilmLight] = []
         let middle = people["b"].map { (a.eyes + $0.eyes) / 2 } ?? a.eyes
         let toRoom = (manifest.low + manifest.high) / 2 - middle
