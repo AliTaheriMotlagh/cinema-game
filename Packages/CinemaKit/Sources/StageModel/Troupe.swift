@@ -11,7 +11,8 @@ public final class Troupe: Sendable {
         let library = try ClipLibrary(folder: content)
         self.library = library
         var rigs: [String: ActorRig] = [:]
-        for id in Set(cast) {
+        // Whoever has a second face may show it at any time.
+        for id in Set(cast + cast.flatMap { Act.faces[$0] ?? [] }) {
             let data = try Data(contentsOf: content.appending(path: "actors/\(id).json"))
             rigs[id] = try ActorRig(manifest: JSONDecoder().decode(ActorManifest.self, from: data), clipBones: library.bones)
         }

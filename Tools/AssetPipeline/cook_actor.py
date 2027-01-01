@@ -167,8 +167,10 @@ def main():
         # Only the corners of the head look at its picture.
         of_head = np.zeros(len(vertex), bool)
         of_head[triangles[material == head_index].reshape(-1)] = True
+        before = world.copy()
         costumes.ALL[actor](head_color, body_color, uv[of_head], vertex[of_head], world)
-    for piece in costumes.SEWN[actor](world) if actor in costumes.SEWN else []:
+        costumes.turn(world, normal, vertex, triangles, np.linalg.norm(world - before, axis=1) > 2e-3)
+    for piece in costumes.SEWN[actor](world, vertex[triangles[material == head_index]]) if actor in costumes.SEWN else []:
         points, normals, uvs, faces = (np.asarray(piece[k], t) for k, t in (("points", np.float32), ("normals", np.float32), ("uvs", np.float32), ("faces", np.int32)))
         along, turned = kit.tangents(points, normals, uvs, faces)
         triangles, material = np.concatenate([triangles, faces + len(vertex)]), np.concatenate([material, np.full(len(faces), head_index if piece.get("picture") == "head" else body_index, material.dtype)])
