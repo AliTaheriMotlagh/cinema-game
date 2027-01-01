@@ -1,3 +1,8 @@
 42732ec What was looked at for 2.9, and time enough for a slow Mac to finish the whole check [skip ci]
 PASS ios (229 s)
 try-testFirstDayOnTheSet on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstDayOnTheSet]' passed (197.648 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 197.648 (197.655) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 197.648 (197.658) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 197.648 (197.659) seconds
+PASS try-testFirstDayOnTheSet (397 s)

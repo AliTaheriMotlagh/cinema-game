@@ -592,3 +592,70 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstDayOnTheSet]' starte
     t =   177.08s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
     t =   177.08s         Checking existence of `"myTurn" Any`
     t =   177.21s         Capturing element debug description
+    t =   178.04s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   178.04s         Checking existence of `"myTurn" Any`
+    t =   178.19s         Capturing element debug description
+    t =   179.06s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   179.07s         Checking existence of `"myTurn" Any`
+    t =   180.14s         Capturing element debug description
+    t =   181.00s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   181.00s         Checking existence of `"myTurn" Any`
+    t =   181.18s         Capturing element debug description
+    t =   182.01s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   182.01s         Checking existence of `"myTurn" Any`
+    t =   182.12s         Capturing element debug description
+    t =   183.05s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   183.05s         Checking existence of `"myTurn" Any`
+    t =   183.19s         Capturing element debug description
+    t =   184.03s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   184.03s         Checking existence of `"myTurn" Any`
+    t =   184.63s Added attachment named 'Shown how it is done'
+    t =   184.64s Waiting 20.0s for "stay" Any to exist
+    t =   185.69s     Checking `Expect predicate `existsNoRetry == 1` for object "stay" Any`
+    t =   185.69s         Checking existence of `"stay" Any`
+    t =   185.84s Tap "stay" Any
+    t =   185.84s     Wait for com.rollcredits.game to idle
+    t =   185.84s     Find the "stay" Any
+    t =   186.20s     Check for interrupting elements affecting "stay" Button
+    t =   186.60s     Synthesize event
+    t =   186.97s     Wait for com.rollcredits.game to idle
+    t =   187.01s Waiting 20.0s for "back" Any to exist
+    t =   188.07s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =   188.07s         Checking existence of `"back" Any`
+    t =   188.22s Tap "back" Any
+    t =   188.22s     Wait for com.rollcredits.game to idle
+    t =   188.22s     Find the "back" Any
+    t =   188.37s     Check for interrupting elements affecting "back" Button
+    t =   188.50s     Synthesize event
+    t =   188.85s     Wait for com.rollcredits.game to idle
+    t =   188.86s Waiting 20.0s for "goHome" Any to exist
+    t =   189.91s     Checking `Expect predicate `existsNoRetry == 1` for object "goHome" Any`
+    t =   189.91s         Checking existence of `"goHome" Any`
+    t =   193.38s Tap "goHome" Any
+    t =   193.38s     Wait for com.rollcredits.game to idle
+    t =   193.39s     Find the "goHome" Any
+    t =   193.62s     Check for interrupting elements affecting "goHome" Button
+    t =   193.82s     Synthesize event
+    t =   194.20s     Wait for com.rollcredits.game to idle
+    t =   194.44s Waiting 20.0s for Any (First Match) to exist
+    t =   195.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   195.44s         Checking existence of `Any (First Match)`
+    t =   195.75s Added attachment named 'The board'
+    t =   195.76s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstDayOnTheSet]' passed (197.648 seconds).
+Test Suite 'RollCreditsUITests' passed at 2027-01-01 02:39:08.554.
+	 Executed 1 test, with 0 failures (0 unexpected) in 197.648 (197.655) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2027-01-01 02:39:08.556.
+	 Executed 1 test, with 0 failures (0 unexpected) in 197.648 (197.658) seconds
+Test Suite 'Selected tests' passed at 2027-01-01 02:39:08.556.
+	 Executed 1 test, with 0 failures (0 unexpected) in 197.648 (197.659) seconds
+2027-01-01 02:39:12.340 xcodebuild[6433:284036] [MT] IDETestOperationsObserverDebug: 235.088 elapsed -- Testing started completed.
+2027-01-01 02:39:12.340 xcodebuild[6433:284036] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 02:39:12.340 xcodebuild[6433:284036] [MT] IDETestOperationsObserverDebug: 235.088 sec, +235.088 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/2-try-testFirstDayOnTheSet.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
