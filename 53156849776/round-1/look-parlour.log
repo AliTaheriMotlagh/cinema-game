@@ -1,0 +1,21 @@
+Building for production...
+[0/2] Write swift-version-7974D3F7F03D5E95.txt
+Build of product 'stageshot' complete! (0.20s)
+parlour village.1 front room 1.85134 
+parlour village.2 front room 1.7149394 
+parlour mirror front room 0.6299988 
+parlour left front room 0.4151571 
+parlour right front room 0.437281 
+parlour divan front room 0.1654354 
+parlour one moment of the floor takes 0.01 ms
+parlour nine poses take 0.03 ms
+parlour.hall 36 ms, 308 by 380 cells
+left → right -0.2 -1.2, 1.2 -0.6, 0.9 0.5, -0.0 0.4 0.2 ms
+right → window 1.2 0.0, 0.7 -1.0, -1.1 -1.8 0.1 ms
+window → stair 0.1 -1.5 0.0 ms
+stair → divan 1.2 -0.4, 0.7 0.5, -1.5 0.8 0.2 ms
+divan → table 0.6 0.6 0.0 ms
+table → gramophone 1.5 -0.1 0.0 ms
+gramophone → door 1.5 1.4, 2.0 1.8 0.0 ms
+door → centre -0.2 1.1 0.0 ms
+centre → mirror 1.3 -0.3, 2.0 -1.0 0.1 ms
