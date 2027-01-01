@@ -1,2 +1,7 @@
 ecc9118 A lamp finds its place in the yard with the pool, and a walk may name its scene [skip ci]
 PASS ios (606 s)
+tour-inside.secret1-fa-lying-on-small on iPhone 17e, iOS-26-5
+24 pictures
+frames: 25 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-inside.secret1-fa-lying-on-small (528 s)
