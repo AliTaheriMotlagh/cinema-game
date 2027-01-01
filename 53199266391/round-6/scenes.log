@@ -1,0 +1,30 @@
+[0/1] Planning build
+Building for production...
+[0/3] Write sources
+[1/3] Write swift-version-7974D3F7F03D5E95.txt
+[2/4] Copying fa.json
+[4/5] Compiling StageModel Bounce.swift
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageModel/Stairs.swift:30:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+ 28 | public extension [Tread] {
+ 29 |     /// How high the floor is.
+ 30 |     public func height(at p: SIMD2<Float>) -> Float {
+    |     `- warning: 'public' modifier is redundant for instance method declared in a public extension
+ 31 |         reduce(0) { $1.low.x <= p.x && p.x <= $1.high.x && $1.low.y <= p.y && p.y <= $1.high.y ? Swift.max($0, $1.height) : $0 }
+ 32 |     }
+
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageModel/Stairs.swift:36:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+ 34 |     /// The same without its edges: the mean height of so many metres of a way. Over the depth of a step that is the straight slope on which a
+ 35 |     /// body goes up, while its feet go from step to step.
+ 36 |     public func slope(at p: SIMD2<Float>, along way: SIMD2<Float>, over width: Float) -> Float {
+    |     `- warning: 'public' modifier is redundant for instance method declared in a public extension
+ 37 |         guard width > 0.005, simd_length(way) > 1e-4 else { return height(at: p) }
+ 38 |         let half = simd_normalize(way) * width / 2, a = p - half, b = p + half
+[4/7] Write sources
+[6/9] Compiling StageEngine CameraShelf.swift
+[7/9] Compiling StudioCore Breakdown.swift
+[8/10] Compiling StageBench StageBench.swift
+[9/11] Compiling stageshot Days.swift
+[9/11] Write Objects.LinkFileList
+[10/11] Linking stageshot
+Build of product 'stageshot' complete! (187.40s)
+arrival1: at 200.00001043081284 s
