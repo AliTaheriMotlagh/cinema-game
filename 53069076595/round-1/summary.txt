@@ -1,3 +1,6 @@
 f1f70a6 Inside a scene the lamp can be carried: it goes where the player goes, keeps its strength, and the picture shows at once where the shadow falls [skip ci]
 swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
 PASS lint (21 s)
+PASS mac (347 s)
+Packages/CinemaKit/Sources/StudioCore/EyeTraining.swift:49:49: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:56:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
