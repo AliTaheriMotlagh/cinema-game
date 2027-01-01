@@ -23,9 +23,19 @@ struct RowScroll<Content: View>: View {
     private var isMoreLeft: Bool { width > 0 && frame.minX < -px(10) }
     private var isMoreRight: Bool { width > 0 && frame.maxX > width + px(10) }
 
+    /// A Mac with a mouse lays a bar beside a page as soon as the page is long enough, and every row on it gets narrower. In Persian the
+    /// beginning of a row is on the right, and there it was cut off. So a row of another width begins anew.
+    private var beginning: CGFloat {
+        #if os(macOS)
+        width
+        #else
+        0
+        #endif
+    }
+
     var body: some View {
         ScrollView(.horizontal) { content.onGeometryChange(for: CGRect.self) { $0.frame(in: .named("row")) } action: { frame = $0 } }
-            .scrollIndicators(.never).scrollBounceBehavior(.basedOnSize, axes: .horizontal).scrollClipDisabled(!Device.canPoint).coordinateSpace(.named("row"))
+            .scrollIndicators(.never).scrollBounceBehavior(.basedOnSize, axes: .horizontal).scrollClipDisabled(!Device.canPoint).coordinateSpace(.named("row")).id(beginning)
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
             .mask {
                 HStack(spacing: 0) {

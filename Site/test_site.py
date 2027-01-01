@@ -56,7 +56,10 @@ class Site(unittest.TestCase):
             self.assertIn("https://github.com/o/r/releases/download/build-7/RollCredits-mac.zip", full)
             for page in (empty, full):
                 self.assertNotRegex(page, r"\{\w*\}|\$\w")
+            for name, caption in text["pictures"]:
+                self.assertTrue((pathlib.Path(__file__).parent / "pictures" / f"{name}.jpg").exists(), f"{name}: {caption}")
         self.assertEqual(words.FA.keys(), words.EN.keys())
+        self.assertEqual([p[0] for p in words.FA["pictures"]], [p[0] for p in words.EN["pictures"]])
         self.assertEqual([len(s[3]) for s in words.FA["sheets"]], [len(s[3]) for s in words.EN["sheets"]])
 
 
