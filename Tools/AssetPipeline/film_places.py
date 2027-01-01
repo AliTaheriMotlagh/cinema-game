@@ -489,4 +489,346 @@ class Parlour:
         balls(b, brass, [(x + 0.01, y + 0.208, z + 0.078)], 0.022, "gramophone", 14, squash=0.5)
 
 
-ALL = {"bureau": Bureau(), "cinema": Cinema(), "parlour": Parlour()}
+def slab(b, material, outline, z, thick, item, tile=0.8, baked=True):
+    """A board with a bent outline, given as (x, y) counter-clockwise from the front, that stands across the view."""
+    flat = np.asarray(outline, float)
+    middle, n = flat.mean(axis=0), len(flat)
+    out = [[] for _ in range(5)]
+    for side in (1, -1):
+        points = np.concatenate([[middle], flat])
+        fan = np.array([[0, 1 + k, 1 + (k + 1) % n] for k in range(n)]) + (0 if side > 0 else n + 1)
+        out[0].append(np.c_[points, np.full(n + 1, z + side * thick / 2)]), out[1].append(np.tile((0.0, 0, side), (n + 1, 1))), out[2].append(np.tile((float(side), 0, 0), (n + 1, 1)))
+        out[3].append(points * (side, -1) / tile), out[4].append(fan if side > 0 else fan[:, ::-1])
+    edge = np.roll(flat, -1, 0) - flat
+    way, run = edge / np.maximum(np.linalg.norm(edge, axis=1, keepdims=True), 1e-9), np.r_[0, np.cumsum(np.linalg.norm(edge, axis=1))]
+    facet = np.c_[way[:, 1], -way[:, 0], np.zeros(n)]
+    both = facet + np.roll(facet, 1, 0)
+    soft = np.where((np.sum(facet * np.roll(facet, 1, 0), axis=1) > 0.8)[:, None], kit.normalize(both), 0)
+    for k in range(n):
+        m, a, c = 2 * (n + 1) + 4 * k, flat[k], flat[(k + 1) % n]
+        first, last = (soft[j] if soft[j].any() else facet[k] for j in (k, (k + 1) % n))
+        out[0].append([(*a, z + thick / 2), (*a, z - thick / 2), (*c, z - thick / 2), (*c, z + thick / 2)]), out[1].append([first, first, last, last]), out[2].append(np.tile((*way[k], 0.0), (4, 1)))
+        out[3].append(np.array([(run[k], 0), (run[k], thick), (run[k + 1], thick), (run[k + 1], 0)]) / tile), out[4].append(np.array([[m, m + 1, m + 2], [m, m + 2, m + 3]]))
+    shape(b, material, *(np.concatenate(v) for v in out[:4]), np.concatenate(out[4]), item, True, baked)
+
+
+class Vault:
+    """The rooms of the Phantom far below the opera house (The Phantom of the Opera, 1925), after the pictures of the unmasking: large
+    stones, a door with a heavy curtain that hangs over its rod, a music stand with a violin on it, and the organ, seen from the side, at which he
+    sits with his back to whoever comes in. Two broad steps go down to the front, with a carpet over them. The pipes, the ribs of the vault and what
+    lies behind the door are ours: the film leaves them in the dark."""
+    name, note, is_exterior = "Below the opera, 1925", "A vault of large stones, a curtain over a rod, and an organ at which nobody has to show their face.", False
+    low, high, centre = [-3.0, 0.2, -2.4], [3.0, 3.5, 5.6], [0.2, 1.7, -0.6]
+    facing = 180
+    mirror = None
+    probes = {"low": [-3.05, 0.3, -2.5], "high": [3.05, 3.6, 3.0], "spacing": 0.7, "rays": 144, "patch": 0.3}
+    UP, DEEP = 0.26, -1.3
+    marks = [mark("organ", "At the organ", 0.5, -1.3, 90, "sit", y=0.26), mark("behind", "Behind the bench", 0.02, -1.34, 86, y=0.26), mark("listening", "A step behind the bench", -0.62, -1.02, 72, y=0.26),
+             mark("door", "In the door", -2.0, -2.2, 42, y=0.26), mark("curtain", "At the curtain", -0.95, -1.95, 50, y=0.26), mark("stand", "Beside the music stand", -0.72, -1.75, 20, y=0.26),
+             mark("before", "Before the organ", 0.52, -0.5, -40, y=0.26), mark("edge", "At the edge of the steps", -0.45, -0.25, 126, y=0.26), mark("steps", "On the lower step", -0.7, 0.34, 128, y=0.13),
+             mark("rug", "On the carpet below the steps", -0.75, 1.0, 138), mark("candles", "At the candles", 1.55, 1.05, -110), mark("centre", "Below the steps", 0.3, 1.6, 180)]
+    practicals = [practical("lamp", "Pierced lamp under the vault", [-0.62, 2.62, -1.5], [0, -1, 0], (0.2, 0.2), 420, 2150, 175, shadow=False),
+                  practical("candles", "Candles on the chest", [2.42, 1.95, 0.72], [-1, -0.1, -0.5], (0.35, 0.25), 520, 1950, 178, many=True),
+                  practical("organ", "Candle at the organ", [1.5, 1.86, -0.86], [-1, -0.45, -0.35], (0.05, 0.08), 260, 1950, 176, shadow=False),
+                  practical("passage", "Light behind the door", [-2.0, 2.3, -3.02], [0, -0.55, -1], (0.6, 0.3), 900, 2350, 170, shadow=False)]
+
+    def build(self, b, lib):
+        x0, x1, z0, z1, e, up = -3.2, 3.2, -2.6, 3.2, 0.05, self.UP
+        spring, rise = 2.95, 0.95
+        rough = lib.surface("concrete_wall_008", metallic=0)
+        stone = {**rough, **painting(lib, "painted_stone_blocks", roughness=0.95), "tint": [0.78, 0.76, 0.74], "paint": "walls"}
+        flags = {**stone, "name": "flagstones", "tint": [0.62, 0.60, 0.57], "paint": "floor", "roughness": 0.8}
+        trim = {**rough, "name": "dressed stone", "tint": [0.62, 0.57, 0.48], "paint": "trim"}
+        wood = lib.surface("dark_wooden_planks", tint=[0.3, 0.2, 0.15], paint="wood", metallic=0, roughness=0.6)
+        iron, brass, dark = plain("wrought iron", [0.035, 0.032, 0.03], 0.5, 0.6), plain("old brass", [0.5, 0.33, 0.13], 0.36, 1.0), plain("dark inside", [0.02, 0.018, 0.017], 0.95)
+        heavy = lib.surface("velour_velvet", tint=[0.12, 0.035, 0.04], model="fabric", metallic=0, doubleSided=True)
+        satin = {"name": "satin", "model": "fabric", "tint": [0.62, 0.5, 0.4], "roughness": 0.42, "metallic": 0, "doubleSided": True}
+
+        # The room: a floor below, a floor above, two steps between them, walls up to where the vault springs, and the vault.
+        arch = lambda x: spring + rise * math.sqrt(max(0.0, 1 - (x / 3.2) ** 2))
+        b.quads(flags, [[(x0 - e, 0, z1 + e), (x1 + e, 0, z1 + e), (x1 + e, 0, 0.3), (x0 - e, 0, 0.3)]], item="floor", tile=2.4)
+        b.boxes(flags, [(((x0 + x1) / 2, up / 2, (z0 - 1.0 + 0.1) / 2), (x1 - x0 + 2 * e, up, 0.1 - z0 + 1.0)), (((x0 + x1) / 2, up / 4, 0.325), (x1 - x0 + 2 * e, up / 2, 0.47))], item="tiers", tile=2.4)
+        b.boxes(trim, [(((x0 + x1) / 2, up - 0.02, 0.09), (x1 - x0, 0.045, 0.07)), (((x0 + x1) / 2, up / 2 - 0.02, 0.55), (x1 - x0, 0.045, 0.07))], item="tiers", tile=1.2)
+        door = (-2.5, -1.5, up - 0.1, 2.32)
+        for side, at, a0, a1, item in (("z", z0, x0, x1, "walls"), ("x", x0, z0, z1, "walls"), ("-x", x1, z0, z1, "walls")):
+            wall(b, stone, side, at, a0 - e, a1 + e, -e, spring, [door] if side == "z" else (), item, 3.0)
+        wall(b, stone, "-z", z1, x0 - e, x1 + e, -e, spring, (), "wild wall", 3.0, casts=False)
+        xs = np.linspace(x0, x1, 33)
+        for z, face, item in ((z0, 1, "walls"), (z1, -1, "wild wall")):
+            pairs = list(zip(xs, xs[1:]))
+            b.quads(stone, [[(a, spring, z), (c, spring, z), (c, max(arch(c), spring + 1e-4), z), (a, max(arch(a), spring + 1e-4), z)] if face > 0 else [(c, spring, z), (a, spring, z), (a, max(arch(a), spring + 1e-4), z), (c, max(arch(c), spring + 1e-4), z)] for a, c in pairs], item=item, tile=3.0, casts=face > 0)
+        down = lambda p: kit.normalize(np.stack([-p[:, 0] / 3.2 ** 2, -(p[:, 1] - spring) / rise ** 2 - 1e-3, np.zeros(len(p))], 1))
+        b.quads({**stone, "tint": [0.55, 0.53, 0.5]}, [[(a, arch(a), z0 - e), (c, arch(c), z0 - e), (c, arch(c), z1 + e), (a, arch(a), z1 + e)] for a, c in zip(xs, xs[1:])], item="ceiling", tile=3.0, smooth=down)
+        # Ribs, which come out of the walls and meet over the room.
+        for z in (-2.42, -0.45, 1.75):
+            inner = [(x * 0.955, spring - 0.06 + (arch(x) - spring) * 0.93) for x in np.linspace(x1, x0, 25)]
+            outline = [(x0 - e, 0.0), (x0 + 0.16, 0.0)] + inner[::-1] + [(x1 - 0.16, 0.0), (x1 + e, 0.0)] + [(x, arch(x) + 0.06) for x in np.linspace(x1, x0, 25)]
+            self.rib(b, trim, outline, z, 0.26 if z > -2 else 0.3)
+
+        self.door(b, lib, trim, stone, heavy, satin, iron, door, z0)
+        self.music_stand(b, wood, iron, -0.16, -2.12)
+        self.bench(b, lib, wood, 0.47, self.DEEP)
+        self.organ(b, lib, wood, brass, self.DEEP)
+        self.lamp(b, brass, -0.62, 2.62, -1.5, arch(-0.62))
+
+        # The carpet over the steps.
+        rug, part = painting(lib, "painted_rug", model="fabric", roughness=0.95), 0.0
+        way = [(up + 0.006, -0.75), (up + 0.006, 0.135), (up / 2 + 0.008, 0.14), (up / 2 + 0.008, 0.595), (0.008, 0.6), (0.008, 1.75)]
+        long = sum(math.dist(p, q) for p, q in zip(way, way[1:]))
+        for (y, z), (y2, z2) in zip(way, way[1:]):
+            step = math.dist((y, z), (y2, z2)) / long
+            sheet(b, rug, [(-1.55, y2, z2), (0.15, y2, z2), (0.15, y, z), (-1.55, y, z)], "rug", (0, part, 1, part + step), casts=False)
+            part += step
+
+        # On the right, a dark chest with books on it and a stand with many candles.
+        b.borrow("office", "drawers", 2.72, 0.95, yaw=0, scale=0.92, item="chest")
+        self.candles(b, iron, 2.42, 1.0, 0.72)
+        r = random.Random(3)
+        y = 1.005
+        for i in range(5):
+            size = (r.uniform(0.15, 0.2), r.uniform(0.028, 0.05), r.uniform(0.2, 0.26))
+            b.boxes(plain(f"old book {i}", [(0.16, 0.05, 0.04), (0.07, 0.09, 0.07), (0.2, 0.13, 0.07), (0.05, 0.05, 0.08), (0.14, 0.09, 0.05)][i], 0.7), [((2.72 + r.uniform(-0.02, 0.02), y + size[1] / 2, 1.28), size, r.uniform(-22, 22))], item="old books", tile=0.4)
+            y += size[1]
+
+    @staticmethod
+    def rib(b, material, outline, z, thick):
+        """A rib is no board: its outline has a hole where the room is. So it is laid as one strip along the inside, and two faces."""
+        n = (len(outline) - 4) // 2
+        inner = np.array([outline[1]] + outline[2:2 + n] + [outline[2 + n]], float)
+        outer = np.array([outline[0]] + outline[-n:][::-1] + [outline[3 + n]], float)
+        quads = []
+        for k in range(len(inner) - 1):
+            a, c, d, f = inner[k], inner[k + 1], outer[k + 1], outer[k]
+            quads += [[(*a, z - thick / 2), (*c, z - thick / 2), (*c, z + thick / 2), (*a, z + thick / 2)]]
+            quads += [[(*f, z + thick / 2), (*a, z + thick / 2), (*c, z + thick / 2), (*d, z + thick / 2)], [(*a, z - thick / 2), (*f, z - thick / 2), (*d, z - thick / 2), (*c, z - thick / 2)]]
+        b.quads(material, quads, item="ribs", tile=1.4)
+
+    @staticmethod
+    def door(b, lib, trim, stone, heavy, satin, iron, door, z0):
+        """The way in, and the curtain that somebody has thrown over the left end of its rod."""
+        a0, a1, _, top = door
+        up = Vault.UP
+        # A jamb of light stone, block by block.
+        heights = np.linspace(up, top, 6)
+        for n, (y, y2) in enumerate(zip(heights, heights[1:])):
+            for x, way in ((a0, -1), (a1, 1)):
+                wide = 0.19 if n % 2 else 0.24
+                b.boxes(trim, [((x + way * wide / 2, (y + y2) / 2, z0 - 0.02), (wide, y2 - y - 0.006, 0.16))], item="door frame", tile=1.1)
+        b.boxes(trim, [(((a0 + a1) / 2, top + 0.13, z0 - 0.02), (a1 - a0 + 0.56, 0.26, 0.17))], item="door frame", tile=1.1)
+        deep = z0 - 0.95
+        b.quads(stone, [[(a0 - 0.02, up, deep), (a0 - 0.02, up, z0), (a0 - 0.02, top, z0), (a0 - 0.02, top, deep)][::-1], [(a1 + 0.02, up, z0), (a1 + 0.02, up, deep), (a1 + 0.02, top, deep), (a1 + 0.02, top, z0)][::-1], [(a0 - 0.02, top, deep), (a1 + 0.02, top, deep), (a1 + 0.02, top, z0), (a0 - 0.02, top, z0)]], item="passage", tile=3.0)
+        b.quads(plain("dark inside", [0.02, 0.018, 0.017], 0.95), [[(a0 - 0.1, up - 0.1, deep), (a1 + 0.1, up - 0.1, deep), (a1 + 0.1, top + 0.1, deep), (a0 - 0.1, top + 0.1, deep)]], item="passage", tile=0)
+        # Satin, which comes together at the top of the door and falls apart below.
+        m, wide = (a0 + a1) / 2, a1 - a0 + 0.1
+
+        def hang(material, item, xs, tops, feet, z, folds, deep_folds, rows=14, shift=0.0):
+            """A cloth with a top and a foot of its own for every thread."""
+            u = np.linspace(0, 1, len(xs))
+            v = np.linspace(0, 1, rows + 1)[:, None]
+            x = np.array(xs)[None, :] if np.ndim(xs[0]) == 0 else (np.array(xs)[:, 0] * (1 - v) + np.array(xs)[:, 1] * v)
+            x = np.broadcast_to(x, (rows + 1, len(xs)))
+            y = np.array(tops) * (1 - v) + np.array(feet) * v
+            wave = np.sin(u * folds + shift) + 0.45 * np.sin(u * folds * 2.37 + 1.3)
+            p = np.stack([x, y, z + deep_folds * wave * (0.45 + 0.55 * v)], -1)
+            along, below = np.gradient(p, axis=1), np.gradient(p, axis=0)
+            normal = kit.normalize(np.cross(below, along).reshape(-1, 3))
+            index = np.arange(p.shape[0] * p.shape[1]).reshape(p.shape[:2])
+            a, c, d, f = index[:-1, :-1].ravel(), index[:-1, 1:].ravel(), index[1:, 1:].ravel(), index[1:, :-1].ravel()
+            shape(b, material, p.reshape(-1, 3), normal, kit.normalize(along.reshape(-1, 3)), np.stack([x / 0.8, -y / 0.8], -1).reshape(-1, 2), np.concatenate([np.stack([a, f, d], 1), np.stack([a, d, c], 1)]), item, True, True)
+
+        t = np.linspace(0, 1, 52)
+        hang(satin, "satin", [(m - 0.03 + (k - 1) * 0.42, m - wide / 2 + k * 0.36) for k in t], [top - 0.02] * 52, [up + 0.01] * 52, z0 - 0.62, 41, 0.035)
+        hang(satin, "satin", [(m - 0.03 + k * 0.5, m + wide / 2 - (1 - k) * 0.42) for k in t], [top - 0.02] * 52, [up + 0.01] * 52, z0 - 0.60, 46, 0.035, shift=2.0)
+        # The rod, and the heavy cloth: thrown up on the left, and on the right down to the floor.
+        rod, h, z = (a0 - 0.28, -0.72), top + 0.5, z0 + 0.19
+        tubes(b, iron, [([(rod[0], h, z), (rod[1], h, z)], 0.022), ([(rod[0] + 0.12, h, z0), (rod[0] + 0.12, h, z + 0.02)], 0.016), ([(rod[1] - 0.1, h, z0), (rod[1] - 0.1, h, z + 0.02)], 0.016)], "curtain rod"), balls(b, iron, [(x, h, z) for x in rod], 0.04, "curtain rod")
+        n = 110
+        u = np.linspace(0, 1, n)
+        x_top = rod[0] + 0.14 + u * (rod[1] - rod[0] - 0.24)
+        swag = h - 0.10 - 0.80 * np.sin(np.clip(u / 0.62, 0, 1) * math.pi / 2) ** 1.5
+        fall = np.clip((u - 0.57) / 0.06, 0, 1)
+        fall = fall * fall * (3 - 2 * fall)
+        foot = swag * (1 - fall) + (up + 0.012) * fall
+        x_foot = x_top * (1 - 0.5 * fall) + 0.5 * fall * (-1.50 + (u - 0.57) / 0.43 * 0.98) + 0.03
+        hang(heavy, "curtain", list(zip(x_top, x_foot)), [h + 0.02] * n, foot, z, 62, 0.042, 18)
+        hang(heavy, "curtain", list(zip(x_top, x_top)), [h + 0.02] * n, [h - 0.22 - 0.05 * math.sin(t * 17) for t in u], z + 0.055, 58, 0.02, 5, 0.7)
+
+    @staticmethod
+    def music_stand(b, wood, iron, x, z):
+        """A stand of wrought iron with a lyre in its board, and a violin that hangs on its column."""
+        y0 = Vault.UP
+        tubes(b, iron, [([(x, y0 + 0.16, z), (x, y0 + 1.06, z)], 0.017)] + [([(x, y0 + 0.2, z), (x + 0.1 * math.cos(a), y0 + 0.13, z + 0.1 * math.sin(a)), (x + 0.24 * math.cos(a), y0 + 0.1, z + 0.24 * math.sin(a)), (x + 0.3 * math.cos(a), y0 + 0.012, z + 0.3 * math.sin(a))], 0.013) for a in (0.5, 2.6, 4.7)], "music stand", 10, baked=True)
+        b.turned(iron, (x, y0 + 0.5, z), [(0.017, 0), (0.035, 0.02), (0.035, 0.035), (0.017, 0.055)], sides=18, item="music stand", baked=False)
+        # The board leans back a little. Everything on it is given from its own lower middle.
+        lean = 0.26
+        at = lambda a, c, out=0.0: (x + a, y0 + 1.04 + c * math.cos(lean) + out * math.sin(lean), z + 0.02 - c * math.sin(lean) + out * math.cos(lean))
+        spiral = lambda cx, cy, r, start, turn, n=22: [at(cx + r * (1 - 0.72 * i / n) * math.cos(start + turn * i / n), cy + r * (1 - 0.72 * i / n) * math.sin(start + turn * i / n)) for i in range(n + 1)]
+        frame = [([at(-0.27, 0), at(0.27, 0), at(0.27, 0.36), at(-0.27, 0.36), at(-0.27, 0)], 0.013), ([at(-0.235, 0.035), at(0.235, 0.035), at(0.235, 0.325), at(-0.235, 0.325), at(-0.235, 0.035)], 0.007)]
+        lyre = [(spiral(-0.105, 0.255, 0.055, 0.0, 7.4), 0.008), (spiral(0.105, 0.255, 0.055, math.pi, -7.4), 0.008), (spiral(-0.12, 0.1, 0.05, 1.4, -7.0), 0.008), (spiral(0.12, 0.1, 0.05, math.pi - 1.4, 7.0), 0.008),
+                ([at(-0.05, 0.255), at(-0.10, 0.19), at(-0.115, 0.15)], 0.008), ([at(0.05, 0.255), at(0.10, 0.19), at(0.115, 0.15)], 0.008)] + [([at(d, 0.045), at(d, 0.315)], 0.004) for d in (-0.028, -0.01, 0.01, 0.028)]
+        tubes(b, iron, frame + lyre, "music stand", 8, baked=True)
+        quads = [[at(-0.3, 0.0, 0.0), at(0.3, 0.0, 0.0), at(0.3, 0.0, 0.055), at(-0.3, 0.0, 0.055)][::-1]]
+        b.quads({**wood, "doubleSided": True}, quads, item="music stand", tile=0.6), tubes(b, iron, [([at(-0.3, 0.006, 0.055), at(0.3, 0.006, 0.055)], 0.008)], "music stand", 8)
+
+        # The violin, scroll upwards. `w` is half of its width on the way from its foot to its neck.
+        red, black, string = plain("varnish", [0.33, 0.115, 0.035], 0.22), plain("ebony", [0.02, 0.018, 0.017], 0.35), plain("gut", [0.7, 0.64, 0.5], 0.5)
+        keys = ((0, 0.0), (0.02, 0.045), (0.07, 0.082), (0.17, 0.103), (0.27, 0.1), (0.36, 0.078), (0.43, 0.058), (0.53, 0.054), (0.62, 0.064), (0.7, 0.079), (0.8, 0.084), (0.9, 0.075), (0.96, 0.05), (1.0, 0.016))
+        s = np.linspace(0, 1, 41)
+        w = np.interp(s, *zip(*keys))
+        low, zv = y0 + 0.50, z + 0.055
+        for front in (1, -1):
+            c = np.linspace(-1, 1, 15)
+            px, py = x + 0.02 + np.outer(w, c), np.repeat((low + s * 0.355)[:, None], 15, 1)
+            pz = zv + 0.018 + front * (0.016 + 0.013 * (1 - np.abs(c)[None, :] ** 2.2) * np.minimum(1, w / 0.08)[:, None])
+            p = np.stack([px, py, pz], -1)
+            normal = kit.normalize((np.cross(np.gradient(p, axis=1), np.gradient(p, axis=0)) * front).reshape(-1, 3) + (0, 0, 1e-9))
+            index = np.arange(p.shape[0] * 15).reshape(-1, 15)
+            a, d, f, g = index[:-1, :-1].ravel(), index[:-1, 1:].ravel(), index[1:, 1:].ravel(), index[1:, :-1].ravel()
+            faces = np.concatenate([np.stack([a, d, f], 1), np.stack([a, f, g], 1)])
+            shape(b, red, p.reshape(-1, 3), normal, np.tile((1.0, 0, 0), (len(normal), 1)), np.stack([px, py], -1).reshape(-1, 2) * 3, faces if front > 0 else faces[:, ::-1], "violin")
+        rim = [(x + 0.02 + k * ww, low + ss * 0.355, zv + 0.018) for k, order in ((1, 1), (-1, -1)) for ss, ww in list(zip(s, w))[::order]]
+        tubes(b, red, [(rim + rim[:1], 0.0165)], "violin", 8)
+        neck, scroll = low + 0.355, low + 0.355 + 0.235
+        b.boxes(red, [((x + 0.02, (neck + scroll) / 2 - 0.02, zv + 0.022), (0.024, 0.23, 0.022))], item="violin", baked=False)
+        b.boxes(black, [((x + 0.02, neck - 0.0, zv + 0.052), (0.032, 0.27, 0.008)), ((x + 0.02, low + 0.045, zv + 0.052), (0.036, 0.1, 0.008))], item="violin", baked=False)
+        tubes(b, red, [([(x + 0.02, scroll + 0.02 + r * math.sin(a), zv + 0.012 + r * math.cos(a)) for a, r in zip(np.linspace(-1.5, 7.4, 24), np.linspace(0.024, 0.006, 24))], 0.0085)], "violin", 8)
+        tubes(b, black, [([(x + 0.02 + d * 0.016, scroll - h, zv + 0.02), (x + 0.02 + d * 0.05, scroll - h, zv + 0.02)], 0.004) for d, h in ((1, 0.01), (-1, 0.025), (1, 0.045), (-1, 0.06))], "violin", 8)
+        tubes(b, string, [([(x + 0.02 + d, low + 0.08, zv + 0.06), (x + 0.02 + d, low + 0.15, zv + 0.072), (x + 0.02 + d * 0.6, scroll - 0.02, zv + 0.05)], 0.0009) for d in (-0.012, -0.004, 0.004, 0.012)], "violin", 5)
+        b.boxes(plain("bridge", [0.6, 0.46, 0.27], 0.6), [((x + 0.02, low + 0.15, zv + 0.058), (0.042, 0.005, 0.028))], item="violin", baked=False)
+        for side in (-1, 1):
+            tubes(b, black, [([(x + 0.02 + side * (0.036 + 0.008 * math.sin(t * 2 * math.pi)), low + 0.11 + 0.07 * t, zv + 0.0435) for t in np.linspace(0, 1, 12)], 0.0022)], "violin", 6)
+
+    @staticmethod
+    def bench(b, lib, wood, x, z):
+        """A long bench with a carpet over its cushion, and a fringe round it."""
+        y0, top, half, long = Vault.UP, 0.445, 0.20, 0.47
+        b.boxes(wood, [((x, y0 + 0.17, z + s * (long - 0.07)), (2 * half - 0.06, 0.34, 0.05)) for s in (-1, 1)] + [((x, y0 + 0.12, z), (0.04, 0.16, 2 * long - 0.16)), ((x, y0 + 0.345, z), (2 * half - 0.01, 0.03, 2 * long - 0.02))], item="bench", tile=0.8)
+        cover = painting(lib, "painted_printed_cotton", model="fabric", roughness=0.95, tint=[0.62, 0.5, 0.42])
+        n, m = 13, 25
+        u, v = np.meshgrid(np.linspace(-1, 1, n), np.linspace(-1, 1, m))
+        bulge = ((1 - np.abs(u) ** 5) * (1 - np.abs(v) ** 9)) ** 0.5
+        p = np.stack([x + u * (half + 0.012), y0 + top - 0.055 + 0.055 * bulge, z + v * (long + 0.012)], -1)
+        normal = kit.normalize(np.cross(np.gradient(p, axis=0), np.gradient(p, axis=1)).reshape(-1, 3) + (0, 1e-9, 0))
+        index = np.arange(n * m).reshape(m, n)
+        a, c, d, f = index[:-1, :-1].ravel(), index[:-1, 1:].ravel(), index[1:, 1:].ravel(), index[1:, :-1].ravel()
+        shape(b, cover, p.reshape(-1, 3), normal, np.tile((1.0, 0, 0), (n * m, 1)), np.stack([0.5 + u * 0.16, 0.5 + v * 0.3], -1).reshape(-1, 2), np.concatenate([np.stack([a, f, d], 1), np.stack([a, d, c], 1)]), "bench")
+        ring = [(x - half - 0.012, z - long - 0.012), (x + half + 0.012, z - long - 0.012), (x + half + 0.012, z + long + 0.012), (x - half - 0.012, z + long + 0.012)]
+        r, threads, edge = random.Random(2), [], y0 + top - 0.055
+        for (ax, az), (cx, cz) in zip(ring, ring[1:] + ring[:1]):
+            count = int(math.dist((ax, az), (cx, cz)) / 0.0105)
+            for k in range(count):
+                t = (k + r.uniform(0.2, 0.8)) / count
+                px, pz, sway = ax + (cx - ax) * t, az + (cz - az) * t, (r.uniform(-0.006, 0.006), r.uniform(-0.006, 0.006))
+                threads.append(([(px, edge, pz), (px + sway[0], edge - 0.05, pz + sway[1]), (px + 1.7 * sway[0], edge - r.uniform(0.085, 0.105), pz + 1.7 * sway[1])], 0.0024))
+        tubes(b, plain("fringe", [0.5, 0.38, 0.22], 0.85), threads, "bench", 4)
+        tubes(b, plain("fringe", [0.5, 0.38, 0.22], 0.85), [([(px, edge, pz) for px, pz in ring + ring[:1]], 0.009)], "bench", 8)
+
+    @staticmethod
+    def organ(b, lib, wood, brass, zc):
+        """The console of an organ with two manuals, seen from its end, and the pipes at the wall behind it. He sits at x = 0.5 and plays to +X."""
+        y0 = Vault.UP
+        ivory, ebony, pale = plain("ivory", [0.74, 0.69, 0.56], 0.28), plain("ebony", [0.02, 0.018, 0.017], 0.28), plain("pale wood", [0.55, 0.45, 0.31], 0.4)
+        half = 0.635
+        # The body, the slab with the keys on it, and a knee space under it.
+        b.boxes(wood, [((1.56, y0 + 0.56, zc), (0.5, 1.12, 2 * half)), ((1.05, y0 + 0.685, zc), (0.42, 0.04, 2 * half)), ((1.14, y0 + 0.75, zc), (0.2, 0.09, 2 * half)), ((1.52, y0 + 1.135, zc), (0.72, 0.035, 2 * half + 0.16))], item="organ", tile=0.9)
+        # Both cheeks: straight in front, and then a large bow up to the lid.
+        bow = [(1.16 + 0.34 * math.cos(a), y0 + 0.78 + 0.34 * math.sin(a)) for a in np.linspace(math.pi, math.pi / 2, 14)]
+        cheek = [(0.95, y0), (1.82, y0), (1.82, y0 + 1.12)] + bow[::-1] + [(0.82, y0 + 0.64), (0.95, y0 + 0.58)]
+        for s in (-1, 1):
+            slab(b, wood, cheek, zc + s * (half + 0.03), 0.055, "organ")
+            b.boxes(pale, [((0.945, y0 + 0.775, zc + s * (half - 0.055)), (0.2, 0.15, 0.1)), ((1.12, y0 + 0.86, zc + s * (half - 0.055)), (0.16, 0.13, 0.1))], item="organ", baked=False)
+        # Two rows of keys.
+        wide, n = 1.03, 45
+        pitch = wide / n
+        whites, blacks = [], []
+        for x, y in ((0.93, 0.727), (1.095, 0.812)):
+            for k in range(n):
+                z = zc - wide / 2 + pitch * (k + 0.5)
+                whites.append(((x, y0 + y, z), (0.15, 0.024, pitch - 0.0014)))
+                if k < n - 1 and k % 7 in (0, 1, 3, 4, 5):
+                    blacks.append(((x + 0.028, y0 + y + 0.016, z + pitch / 2), (0.092, 0.018, 0.0115)))
+        b.boxes(ivory, whites, item="organ", baked=False), b.boxes(ebony, blacks, item="organ", baked=False)
+        # The stops: round knobs on a dark board that is bent like a horseshoe.
+        knobs, stems, board = [], [], []
+        for row, high in enumerate((0.915, 0.985)):
+            for k in range(17):
+                t = -1 + 2 * k / 16
+                place = (1.245 - 0.075 * t * t, y0 + high + 0.012 * row, zc + t * 0.53)
+                knobs.append(place), stems.append(([place, (place[0] + 0.07, place[1], place[2])], 0.006))
+        for k in range(20):
+            t, t2 = -1 + k / 10, -1 + (k + 1) / 10
+            x, x2 = 1.275 - 0.075 * t * t, 1.275 - 0.075 * t2 * t2
+            board.append([(x, y0 + 0.855, zc + t * half), (x2, y0 + 0.855, zc + t2 * half), (x2 + 0.03, y0 + 1.06, zc + t2 * half), (x + 0.03, y0 + 1.06, zc + t * half)])
+        b.quads({**ebony, "doubleSided": True}, board, item="organ", tile=0.5)
+        balls(b, ivory, knobs, 0.0155, "organ", 14, squash=1.0), tubes(b, brass, stems, "organ", 8)
+        # The music: a desk that leans back, two sheets in his hand, and a pen with its ink.
+        foot, lean, tall = (1.36, y0 + 1.158), 0.34, 0.46
+        on = lambda c, out: (foot[0] + c * math.sin(lean) - out * math.cos(lean), foot[1] + c * math.cos(lean) + out * math.sin(lean))
+        (ax, ay), (cx, cy) = on(0, 0), on(tall, 0)
+        b.quads({**wood, "doubleSided": True}, [[(ax, ay, zc - 0.40), (ax, ay, zc + 0.40), (cx, cy, zc + 0.40), (cx, cy, zc - 0.40)]], item="music desk", tile=0.7)
+        tubes(b, wood, [([(*on(0, 0), zc - 0.40), (*on(tall, 0), zc - 0.40), (*on(tall, 0), zc + 0.40), (*on(0, 0), zc + 0.40)], 0.012), ([(*on(0.01, 0.03), zc - 0.40), (*on(0.01, 0.03), zc + 0.40)], 0.012)], "music desk", 8)
+        paper = painting(lib, "painted_score", roughness=0.9, doubleSided=True)
+        for k, (z, turn) in enumerate(((zc - 0.15, 0.02), (zc + 0.15, -0.03))):
+            high, across = 0.385, 0.385 * 0.75
+            corners = [(*on(0.02 + d * turn, 0.014 + 0.004 * k), z + s * across / 2) for s, d in ((-1, 1), (1, -1))]
+            tops = [(*on(0.02 + high + d * turn, 0.010 + 0.004 * k), z + s * across / 2 + turn * high) for s, d in ((1, -1), (-1, 1))]
+            sheet(b, paper, corners + tops, "score", (0, 0, 1, 1) if k == 0 else (0.0, 0.2, 1, 1), casts=False)
+        b.turned(plain("ink pot", [0.03, 0.04, 0.05], 0.12), (1.33, y0 + 1.152, zc + 0.52), [(0.03, 0), (0.033, 0.01), (0.03, 0.035), (0.014, 0.045), (0.016, 0.055), (0.011, 0.056), (0.001, 0.045)], sides=22, item="pen", baked=False)
+        quill = [(1.33 - 0.20 * t + 0.03 * math.sin(t * 3), y0 + 1.19 + 0.27 * t, zc + 0.52 - 0.03 * t) for t in np.linspace(0, 1, 12)]
+        tubes(b, ivory, [(quill, list(np.linspace(0.0028, 0.0012, 12)))], "pen", 7)
+        feather = plain("feather", [0.72, 0.69, 0.62], 0.85, doubleSided=True)
+        b.quads(feather, [[(quill[k][0], quill[k][1], quill[k][2]), (quill[k + 1][0], quill[k + 1][1], quill[k + 1][2]), (quill[k + 1][0] + s * 0.024 * math.sin((k + 1 - 3) / 8 * math.pi * 0.86 + 0.2), quill[k + 1][1] + 0.022, quill[k + 1][2] + 0.005), (quill[k][0] + s * 0.024 * math.sin((k - 3) / 8 * math.pi * 0.86 + 0.2), quill[k][1] + 0.022, quill[k][2] + 0.005)] for k in range(3, 11) for s in (-1, 1)], item="pen", tile=0.1, baked=False)
+        # A candle on the lid, on the side of the camera: the film has its light on his face from here.
+        cx, cz = 1.5, zc + 0.44
+        b.turned(brass, (cx, y0 + 1.152, cz), [(0.06, 0), (0.062, 0.006), (0.045, 0.012), (0.012, 0.02), (0.01, 0.12), (0.02, 0.13), (0.026, 0.15), (0.012, 0.152)], sides=26, item="organ candle", baked=False)
+        b.turned(plain("wax", [0.78, 0.7, 0.54], 0.5), (cx, y0 + 1.30, cz), [(0.011, 0), (0.0115, 0.2), (0.009, 0.208), (0.001, 0.204)], sides=18, item="organ candle", casts=False, baked=False)
+        balls(b, glowing("organ flame", [2600, 1150, 300], "organ"), [(cx, y0 + 1.545, cz)], 0.0105, "organ candle", 12, casts=False, squash=2.3)
+        # Pedals.
+        b.boxes(pale, [((0.98, y0 + 0.07, zc - 0.48 + 0.053 * k), (0.52, 0.03, 0.022)) for k in range(19)], item="organ", baked=False)
+        b.boxes(ebony, [((1.06, y0 + 0.1, zc - 0.48 + 0.053 * (k + 0.5)), (0.2, 0.05, 0.02)) for k in range(18) if k % 7 in (0, 1, 3, 4, 5)], item="organ", baked=False)
+        b.boxes(wood, [((0.98, y0 + 0.03, zc), (0.56, 0.06, 1.1))], item="organ", tile=0.9)
+
+        # Pipes at the right wall, the tall ones in the middle, on a chest of their own.
+        b.boxes(wood, [((2.82, y0 + 0.42, zc), (0.62, 0.84, 2.1)), ((2.82, y0 + 0.86, zc), (0.68, 0.05, 2.16))] + [((2.82, y0 + 1.72, zc + s * 1.0), (0.14, 1.7, 0.1)) for s in (-1, 1)], item="pipes", tile=0.9)
+        tin = plain("tin", [0.42, 0.40, 0.37], 0.33, 1.0)
+        for row, (x, shorter) in enumerate(((2.68, 0.0), (2.88, 0.18))):
+            for k in range(13):
+                t = abs(k - 6) / 6
+                r, tall = 0.066 - 0.026 * t, 2.18 - 0.95 * t ** 1.3 - shorter * 0.2
+                z = zc + (k - 6) * 0.149 + (0.07 if row else 0)
+                if abs(z - zc) < 0.95:
+                    b.turned(tin, (x, y0 + 0.885, z), [(0.012, 0), (r, 0.2), (r, 0.215), (r * 0.9, 0.222), (r * 0.9, 0.25), (r, 0.262), (r, tall - 0.01), (r * 1.05, tall), (r * 0.9, tall), (r * 0.88, tall - 0.06)], sides=22, item="pipes", baked=False)
+        b.boxes(wood, [((2.6, y0 + 1.62, zc), (0.03, 0.06, 2.05))], item="pipes", tile=0.9)
+
+    @staticmethod
+    def lamp(b, brass, x, y, z, top):
+        """A lamp of pierced metal on a chain."""
+        profile = [(0.001, -0.20), (0.012, -0.19), (0.02, -0.165), (0.01, -0.15), (0.05, -0.12), (0.105, -0.05), (0.118, 0.0), (0.105, 0.05), (0.07, 0.085), (0.05, 0.1), (0.055, 0.115), (0.02, 0.15), (0.001, 0.155)]
+        b.turned(brass, (x, y, z), profile, sides=36, item="hanging lamp", casts=False, baked=False)
+        light = [(x + (r + 0.001) * math.cos(a + 0.13 * k), y + h, z + (r + 0.001) * math.sin(a + 0.13 * k)) for k, (r, h) in enumerate(((0.072, -0.095), (0.093, -0.066), (0.108, -0.04), (0.1155, -0.013), (0.1155, 0.014), (0.108, 0.041), (0.09, 0.063))) for a in np.linspace(0, 2 * math.pi, 25)[:-1]]
+        balls(b, glowing("pierced light", [420, 190, 60], "lamp"), light, 0.0068, "hanging lamp", 8, casts=False)
+        links = [(x, y + 0.155 + 0.03 * i, z) for i in range(int((top - y - 0.155) / 0.03) + 1)]
+        tubes(b, brass, [([p, (p[0], p[1] + 0.03, p[2])], 0.006 if i % 2 else 0.0035) for i, p in enumerate(links)], "hanging lamp", 6)
+
+    @staticmethod
+    def candles(b, iron, x, y, z):
+        """A stand with seven arms on the chest. Each has a candle, and the candles have burned for different times."""
+        r = random.Random(5)
+        b.turned(iron, (x, y, z), [(0.11, 0), (0.11, 0.012), (0.05, 0.03), (0.016, 0.06), (0.014, 0.3), (0.03, 0.32), (0.014, 0.35), (0.012, 0.62), (0.024, 0.64), (0.001, 0.66)], sides=26, item="candles")
+        cups, arms = [(x, y + 0.66, z)], []
+        for k in range(6):
+            a, far, high = k * math.pi / 3 + 0.3, 0.2 if k % 2 else 0.26, 0.56 if k % 2 else 0.46
+            tip = (x + far * math.cos(a), y + high, z + far * math.sin(a))
+            arms.append(([(x + 0.01 * math.cos(a), y + 0.34, z + 0.01 * math.sin(a)), (x + far * 0.45 * math.cos(a), y + 0.30, z + far * 0.45 * math.sin(a)), (x + far * 0.9 * math.cos(a), y + 0.36, z + far * 0.9 * math.sin(a)), tip], 0.0075))
+            cups.append(tip)
+        tubes(b, iron, arms, "candles", 8, baked=True)
+        flames = []
+        for cx, cy, cz in cups:
+            tall = r.uniform(0.08, 0.19)
+            b.turned(iron, (cx, cy, cz), [(0.006, -0.01), (0.03, 0.0), (0.032, 0.008), (0.014, 0.01), (0.014, 0.03), (0.001, 0.03)], sides=18, item="candles", baked=False)
+            b.turned(plain("wax", [0.78, 0.7, 0.54], 0.5), (cx, cy + 0.02, cz), [(0.0125, 0), (0.0125, tall), (0.0095, tall + 0.006), (0.001, tall + 0.002)], sides=16, item="candles", casts=False, baked=False)
+            flames.append((cx, cy + 0.02 + tall + 0.032, cz))
+        balls(b, glowing("candle flames", [2600, 1150, 300], "candles"), flames, 0.0105, "candles", 12, casts=False, squash=2.3)
+
+
+ALL = {"bureau": Bureau(), "cinema": Cinema(), "parlour": Parlour(), "vault": Vault()}
