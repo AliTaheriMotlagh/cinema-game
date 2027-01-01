@@ -1,3 +1,4 @@
 cfaf1d0 Haji Agha: whole heads in the picture, light on his face, no hairline of sun in the corners, and he alone on the screen [skip ci]
 1 of 1 textures
 PASS textures (2 s)
+PASS films-secret+screen+cure (236 s)
