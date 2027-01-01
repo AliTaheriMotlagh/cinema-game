@@ -1,0 +1,55 @@
+frames 0 a second, slowest twentieth 3836 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1972.4 to prepare, 0.0 to draw at 62 %, 30 wanted, heat 0
+shoot floor-board
+frames 2 a second, slowest twentieth 2834 ms, 0 MB of pictures; one takes 0.0 ms for the set, 16.8 to prepare, 119.7 to draw at 62 %, 15 wanted, heat 0
+voices murder1: 10 lines, 1.7 0.7 1.3 1.8 0.8 0.8 3.7 1.9 0.8 1.5 seconds, 10 with lips
+frames 4 a second, slowest twentieth 1498 ms, 0 MB of pictures; one takes 0.0 ms for the set, 6.1 to prepare, 59.8 to draw at 62 %, 15 wanted, heat 0
+floor murder1 ready
+frames 2 a second, slowest twentieth 2300 ms, 0 MB of pictures; one takes 22.4 ms for the set, 472.2 to prepare, 17.6 to draw at 62 %, 15 wanted, heat 0
+voices murder1: 10 lines, 1.7 0.7 1.3 1.8 0.8 0.8 3.7 1.9 0.8 1.5 seconds, 10 with lips
+shoot floor-call
+frames 13 a second, slowest twentieth 69 ms, 0 MB of pictures; one takes 0.3 ms for the set, 5.3 to prepare, 16.9 to draw at 62 %, 15 wanted, heat 0
+frames 13 a second, slowest twentieth 216 ms, 0 MB of pictures; one takes 0.3 ms for the set, 3.7 to prepare, 13.9 to draw at 62 %, 15 wanted, heat 0
+shoot floor-finder-chosen
+floor begins set.finder
+frames 14 a second, slowest twentieth 100 ms, 0 MB of pictures; one takes 0.9 ms for the set, 3.0 to prepare, 0.6 to draw at 62 %, 30 wanted, heat 0
+shoot floor-finder-01-hall
+frames 5 a second, slowest twentieth 1333 ms, 0 MB of pictures; one takes 3.1 ms for the set, 16.6 to prepare, 28.5 to draw at 62 %, 30 wanted, heat 0
+shoot floor-finder-02-choices
+frames 30 a second, slowest twentieth 35 ms, 0 MB of pictures; one takes 1.7 ms for the set, 1.9 to prepare, 1.8 to draw at 62 %, 30 wanted, heat 0
+shoot floor-finder-03-tool
+frames 27 a second, slowest twentieth 50 ms, 0 MB of pictures; one takes 1.3 ms for the set, 2.2 to prepare, 4.9 to draw at 62 %, 30 wanted, heat 0
+shoot floor-finder-04-landed
+frames 26 a second, slowest twentieth 79 ms, 0 MB of pictures; one takes 1.4 ms for the set, 3.9 to prepare, 14.3 to draw at 62 %, 30 wanted, heat 0
+shoot floor-finder-05-title
+frames 21 a second, slowest twentieth 100 ms, 0 MB of pictures; one takes 1.4 ms for the set, 5.4 to prepare, 21.8 to draw at 62 %, 30 wanted, heat 0
+frames 29 a second, slowest twentieth 55 ms, 0 MB of pictures; one takes 1.5 ms for the set, 2.7 to prepare, 5.5 to draw at 62 %, 30 wanted, heat 0
+shoot floor-finder-06-tool
+frames 29 a second, slowest twentieth 52 ms, 0 MB of pictures; one takes 1.2 ms for the set, 3.0 to prepare, 9.1 to draw at 62 %, 30 wanted, heat 0
+shoot floor-finder-07-title
+frames 25 a second, slowest twentieth 84 ms, 0 MB of pictures; one takes 1.2 ms for the set, 5.6 to prepare, 16.3 to draw at 62 %, 30 wanted, heat 0
+frames 29 a second, slowest twentieth 35 ms, 0 MB of pictures; one takes 1.2 ms for the set, 2.2 to prepare, 3.5 to draw at 62 %, 30 wanted, heat 0
+shoot floor-finder-08-title
+frames 26 a second, slowest twentieth 66 ms, 0 MB of pictures; one takes 1.5 ms for the set, 2.9 to prepare, 5.0 to draw at 62 %, 30 wanted, heat 0
+frames 27 a second, slowest twentieth 72 ms, 0 MB of pictures; one takes 0.9 ms for the set, 2.9 to prepare, 6.8 to draw at 62 %, 30 wanted, heat 0
+shoot floor-finder-09-tool
+frames 23 a second, slowest twentieth 107 ms, 0 MB of pictures; one takes 1.9 ms for the set, 6.3 to prepare, 25.7 to draw at 62 %, 30 wanted, heat 0
+frames 27 a second, slowest twentieth 52 ms, 0 MB of pictures; one takes 1.0 ms for the set, 2.8 to prepare, 9.9 to draw at 62 %, 30 wanted, heat 0
+frames 30 a second, slowest twentieth 43 ms, 0 MB of pictures; one takes 0.9 ms for the set, 2.3 to prepare, 4.9 to draw at 62 %, 30 wanted, heat 0
+shoot floor-finder-10-title
+shoot floor-finder-11-tool
+frames 30 a second, slowest twentieth 35 ms, 0 MB of pictures; one takes 1.7 ms for the set, 1.9 to prepare, 2.4 to draw at 62 %, 30 wanted, heat 0
+frames 26 a second, slowest twentieth 56 ms, 0 MB of pictures; one takes 1.0 ms for the set, 3.0 to prepare, 17.3 to draw at 62 %, 30 wanted, heat 0
+shoot floor-finder-12-title
+frames 29 a second, slowest twentieth 48 ms, 0 MB of pictures; one takes 1.0 ms for the set, 2.3 to prepare, 6.0 to draw at 62 %, 30 wanted, heat 0
+shoot floor-finder-13-tool
+frames 30 a second, slowest twentieth 35 ms, 0 MB of pictures; one takes 1.0 ms for the set, 1.9 to prepare, 0.8 to draw at 62 %, 30 wanted, heat 0
+frames 30 a second, slowest twentieth 35 ms, 0 MB of pictures; one takes 1.0 ms for the set, 1.7 to prepare, 1.1 to draw at 62 %, 30 wanted, heat 0
+floor verdict 99
+frames 16 a second, slowest twentieth 67 ms, 0 MB of pictures; one takes 12.7 ms for the set, 11.2 to prepare, 4.8 to draw at 62 %, 15 wanted, heat 0
+frames 15 a second, slowest twentieth 67 ms, 0 MB of pictures; one takes 1.0 ms for the set, 3.3 to prepare, 3.6 to draw at 62 %, 15 wanted, heat 0
+shoot floor-finder-wrap
+frames 15 a second, slowest twentieth 68 ms, 0 MB of pictures; one takes 0.9 ms for the set, 2.7 to prepare, 2.5 to draw at 62 %, 15 wanted, heat 0
+frames 25 a second, slowest twentieth 67 ms, 0 MB of pictures; one takes 1.1 ms for the set, 1.8 to prepare, 0.5 to draw at 62 %, 30 wanted, heat 0
+shoot floor-after
+frames 18 a second, slowest twentieth 69 ms, 0 MB of pictures; one takes 1.1 ms for the set, 24.8 to prepare, 1.4 to draw at 62 %, 30 wanted, heat 0
+tour over
