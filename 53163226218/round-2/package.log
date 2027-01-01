@@ -1933,4 +1933,35 @@ PLAY cemetery1 ["camera.eyes", "camera.far", "camera.high", "camera.low", "camer
 ✔ Test "Every job says who gives it, what it is for and how it is done" passed after 0.001 seconds.
 ◇ Test "A newcomer learns to walk, to look round and to talk, each of them once" started.
 ✔ Test "A newcomer learns to walk, to look round and to talk, each of them once" passed after 0.001 seconds.
-◇ Test "A lamp without 
+◇ Test "A lamp without a sandbag falls sooner or later, and Viktor says so" started.
+✔ Test "A lamp without a sandbag falls sooner or later, and Viktor says so" passed after 4.553 seconds.
+◇ Test "The lamp that somebody has set burns in the film as well" started.
+✔ Test "The lamp that somebody has set burns in the film as well" passed after 1.958 seconds.
+◇ Test "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .bell to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .bells to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .breaker to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .clap to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .radio to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .tape to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .lift to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .put to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .powder to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .shutter to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .thunder to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .plane to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .rustle to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .fridge to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .hammer to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .trolley to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .creak to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .crash to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .ring to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .tune to "Whatever happens on the set can be heard" started.
+✔ Test "Whatever happens on the set can be heard" with 20 test cases passed after 0.082 seconds.
+◇ Test "The studio lives between two takes, and holds its breath under the red lamp" started.
+✔ Test "The studio lives between two takes, and holds its breath under the red lamp" passed after 0.255 seconds.
+◇ Test "Nobody plays against their own face" started.
+✔ Test "Nobody plays against their own face" passed after 0.001 seconds.
+✔ Suite "On set" passed after 523.623 seconds.
+✔ Test run with 362 tests in 64 suites passed after 523.629 seconds.

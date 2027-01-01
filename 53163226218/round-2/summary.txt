@@ -1,1 +1,8 @@
 fae3e52 The last scene of Haji Agha has its pictures, and the page shows the picture house [skip ci]
+PASS package (758 s)
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 362 tests in 64 suites passed after 523.629 seconds.
