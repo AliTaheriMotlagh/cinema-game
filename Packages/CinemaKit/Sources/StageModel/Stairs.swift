@@ -111,7 +111,8 @@ public struct Climb: Codable, Hashable, Sendable {
         let goes = min(1, (there - here) / 0.2), came = min(1, (here - landing(down - 2)) / 0.2)
         // Down below the toes arrive first, and whoever goes up leaves with them last.
         let arrives = high < low || floor(landing(down - 2) + 0.05) > low ? came * 0.055 * (1 - eased(past / 0.35)) : 0
-        if past < 1 { return (here, low, Float(max(arrives, goes * 0.075 * eased((past - 0.55) / 0.45)))) }
+        // Whoever has only just begun to walk still stands on both soles.
+        if past < 1 { return (here, low, Float(max(arrives, goes * min(1, gone / 0.2) * 0.075 * eased((past - 0.55) / 0.45)))) }
         let air = past - 1, way = high > low ? eased(air * 1.5) : eased((air - 0.3) / 0.7)
         let lift = goes * 0.05 * sin(.pi * air), heel = goes * (0.075 * (1 - eased(air * 1.6)) + (high < low ? 0.055 * eased((air - 0.5) * 2) : 0))
         return (here + (there - here) * eased(air), low + (high - low) * Float(way) + Float(lift), Float(heel))

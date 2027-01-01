@@ -247,7 +247,8 @@ puts them together), `cook_set.py` for sets, `paint_backings.py` and
    Three things that no picture shows and that stop a whole day on the set: the item `floor` lies under all of the room, also where a stage stands on it, because
    the studio is built round that; what spans the room (an arch, a rib) is laid in pieces, because a lens and a lamp are kept away from the box round each mesh; and a chair has the
    name of its mark (`FloorPlan.furniture`), or nobody can sit down on it. Stairs are told step by step in `treads` of the layout (see the castle): then whoever
-   walks there takes them one foot at a time (`Stairs.swift`). A mark on stairs lies in the middle of a step.
+   walks there takes them one foot at a time (`Stairs.swift`), the crew as well, and lamps and rails keep off them (`Ground.isLevel`). A mark on stairs lies in
+   the middle of a step.
 2. **Cook it:** `Blender --background --factory-startup --disable-autoexec --python Tools/AssetPipeline/cook_set.py -- <cache> <content> <id>`. It
    takes about six seconds, with the light that the walls throw back. It runs on any computer. Only a new texture needs a Mac: elsewhere its picture goes
    to `Tools/AssetPipeline/waiting`, and the phase `textures` of the workshop gives back what belongs into `Content/textures`.
