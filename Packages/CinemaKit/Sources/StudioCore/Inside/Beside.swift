@@ -13,6 +13,8 @@ public struct Beside: Sendable {
         public var play: Performance
         public var time: Double
         public var felt: Impression
+        /// Where everybody is.
+        var people: People
     }
 
     /// A needle that stands elsewhere than in the film, in words.
@@ -41,14 +43,19 @@ public struct Beside: Sendable {
 
     /// The film or one's own version at a moment, which is a share of the whole scene.
     public func side(isMine: Bool, at share: Double) -> Side? {
-        let version = isMine ? mine.version : Version(), range = scene.work.range, time = range.lowerBound + min(1, max(0, share)) * (range.upperBound - range.lowerBound)
+        Self.side(scene, troupe, isMine ? mine : Keepsake(version: Version()), at: share)
+    }
+
+    /// Any version of a scene at a moment.
+    static func side(_ scene: InsideScene, _ troupe: Troupe, _ one: Keepsake, at share: Double) -> Side? {
+        let version = one.version, range = scene.work.range, time = range.lowerBound + min(1, max(0, share)) * (range.upperBound - range.lowerBound)
         guard let play = scene.play(version) else { return nil }
         let people = scene.people(troupe, at: time, play: play), marks = scene.people(troupe, at: range.lowerBound, play: play)
-        var setup = scene.setup(version, at: time, people: people, marks: marks, exposure: isMine ? mine.exposure : nil)
+        var setup = scene.setup(version, at: time, people: people, marks: marks, exposure: one.exposure)
         let felt = scene.impression(setup, scene.settled(version), people: people, about: scene.subject(version, at: time)), hidden = scene.hidden(version, at: time)
         setup.state.actors.removeAll { hidden.contains($0.id) }
         setup.state.struck.formUnion(scene.struck(for: setup.camera))
-        return Side(setup: setup, play: play, time: time, felt: felt)
+        return Side(setup: setup, play: play, time: time, felt: felt, people: people)
     }
 
     /// What the change does to whoever looks at it, one line for every needle that says another word now.

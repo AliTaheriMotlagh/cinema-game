@@ -47,7 +47,11 @@ struct ClassicsScreen: View {
                     let films = found
                     if game.look == ClassicsLook() {
                         Button { open(.ofTheDay()) } label: { Tonight(film: .ofTheDay()) }.buttonStyle(Press()).accessibilityIdentifier("tonight").comesFirst(game.marks[game.path] == nil)
-                        CrossroadCard(film: game.progress.nextCrossroads, isForAll: true)
+                        let layout = room.width > px(760) ? AnyLayout(HStackLayout(alignment: .top, spacing: px(12))) : AnyLayout(VStackLayout(spacing: px(12)))
+                        layout {
+                            CrossroadCard(film: game.progress.nextCrossroads, isForAll: true)
+                            EyeCard()
+                        }
                         row("Iranian films", Classic.iranian)
                         row("Films of the world", Classic.world)
                     } else if films.isEmpty {

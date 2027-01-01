@@ -10,7 +10,7 @@ enum Tour {
     private static let samples = ["op.closeup", "dp.nd", "gf.three", "pd.palette", "vx.key", "cl.balance", "di.block", "op.pan", "fp.rack", "so.boom", "op.zolly", "gr.dolly", "ac.clap", "fo.steps", "ad.day", "pr.budget", "sd.mix", "cm.score", "st.fall", "wr.subtext", "sc.continuity", "ca.read", "di.eyes", "di.rhyme", "ed.join", "ar.caption", "wr.secret", "ac.small", "id.pitch", "op.moment", "ed.hold"]
 
     /// Named like the switch on the command line that asks for it.
-    enum Kind: String, CaseIterable { case short = "tour", cutting = "cuttingTour", full = "fullTour", days = "dayTour", own = "ownTour", house = "houseTour", voices = "voiceTour", menus = "menuTour", floor = "floorTour", films = "filmTour", inside = "insideTour", quiet = "quietTour", decisions = "decisionTour" }
+    enum Kind: String, CaseIterable { case short = "tour", cutting = "cuttingTour", full = "fullTour", days = "dayTour", own = "ownTour", house = "houseTour", voices = "voiceTour", menus = "menuTour", floor = "floorTour", films = "filmTour", inside = "insideTour", quiet = "quietTour", decisions = "decisionTour", eye = "eyeTour" }
 
     static func run(_ game: Game, _ kind: Kind) async {
         if let lies = LaunchPlan.current.lies { Device.turn(lies: lies) }
@@ -40,6 +40,7 @@ enum Tour {
         case .inside: await inside(game)
         case .quiet: await quiet(game)
         case .decisions: await decisions(game)
+        case .eye: await eye(game)
         }
         LaunchPlan.log("tour over")
     }
@@ -120,6 +121,19 @@ enum Tour {
             await stop("63-\(story)-early", seconds: story == "subject" ? 2 : 4)
             await stop("63-\(story)-late", seconds: story == "subject" ? 5 : 9)
         }
+        game.path = []
+        try? await Task.sleep(for: .seconds(1))
+    }
+
+    /// The door to the practice for the eye, and a whole round of it.
+    private static func eye(_ game: Game) async {
+        await visit(game, "74-shelf", [.classics], seconds: 2)
+        var isOver = false
+        game.guide = { await stop("75-\($0)", seconds: 0.5); isOver = $0 == "over" }
+        game.path = [.classics, .eye]
+        await until(300) { isOver }
+        if !isOver { LaunchPlan.log("problem: the practice for the eye never came to its end") }
+        game.guide = nil
         game.path = []
         try? await Task.sleep(for: .seconds(1))
     }

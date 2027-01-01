@@ -285,6 +285,37 @@ final class RollCreditsUITests: GameTestCase {
         XCTAssertTrue(element("tonight").waitForExistence(timeout: 20), "The way back does not lead to the shelf")
     }
 
+    /// Two pictures of the same moment, a whole round of them: once right, or wrong, and always a reason and a way on.
+    func testEye() {
+        launch("-openClassics")
+        reach("eye")
+        for i in 0 ..< EyeTraining.length {
+            XCTAssertTrue(element("option.3").waitForExistence(timeout: 90), "Question \(i + 1) has no answers")
+            XCTAssertTrue(element("besideFilm").exists && element("besideMine").exists, "There are no two pictures")
+            if i == 0 {
+                keep("Two pictures")
+                // A touch makes one of them large, the next one the other, and the third both of them.
+                element("besideFilm").tap()
+                XCTAssertTrue(element("besideMine").waitForNonExistence(timeout: 5), "The film does not become large")
+                keep("The film, large")
+                element("besideFilm").tap()
+                XCTAssertTrue(element("besideMine").waitForExistence(timeout: 5), "The other one does not take its place")
+                element("besideMine").tap()
+                XCTAssertTrue(element("besideFilm").waitForExistence(timeout: 5), "They are not beside each other any more")
+            }
+            reach("option.\(i % 4)")
+            XCTAssertTrue(element("reason").waitForExistence(timeout: 10), "Nobody says why")
+            keep("The reason \(i + 1)")
+            reach("goOn")
+        }
+        XCTAssertTrue(element("verdict").waitForExistence(timeout: 20), "It has no end")
+        keep("A whole round")
+        reach("again")
+        XCTAssertTrue(element("option.3").waitForExistence(timeout: 90), "There is no other round")
+        wayOut().tap()
+        XCTAssertTrue(element("tonight").waitForExistence(timeout: 20), "The way back does not lead to the shelf")
+    }
+
     func testFamousFilms() throws {
         launch()
         let name = element("name")

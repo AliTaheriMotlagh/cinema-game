@@ -174,8 +174,8 @@ permission for the camera, a text that explains it, and somebody with the phone.
 
 ## 10. Practice without an end
 
-Guess the lens, match a frame, match a light, cut on the breath, the shot of the day. Seeded with `Dice`, scored in
-`StudioCore`, like the eye test (`BlindTest`).
+"What has been changed?" is there since 2.8 (`EyeTraining.swift`, `EyeScreen`): a moment of a real film, and beside it the same moment with another light, camera,
+lens, hour or print. Still open: match a frame, match a light, cut on the breath, the shot of the day. Seeded with `Dice`, scored in `StudioCore`.
 
 ## 11. How it looks
 

@@ -12,6 +12,7 @@ struct FloorBeside: View {
     @State private var film: CGImage?
     @State private var mine: CGImage?
     @State private var shifts: [Beside.Shift] = []
+    @State private var single: Bool?
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -31,25 +32,8 @@ struct FloorBeside: View {
         .task(id: share) { await develop() }
     }
 
-    /// Beside each other or one above the other, whichever makes them larger. Under them there has to be room for the moment.
     private var pictures: some View {
-        let shape = film.map { CGFloat($0.width) / CGFloat($0.height) } ?? 4 / 3, width = min(room.width - px(room.isNarrow ? 32 : 60), px(1180)), height = room.height * (room.isShallow ? 0.56 : 0.6)
-        let beside = min((width - px(8)) / 2, height * shape), above = min(width, (height - px(8)) / 2 * shape), each = max(beside, above)
-        let layout = beside >= above ? AnyLayout(HStackLayout(spacing: px(8))) : AnyLayout(VStackLayout(spacing: px(8)))
-        return layout {
-            picture(film, say("The film"), isMine: false).frame(width: each, height: each / shape)
-            picture(mine, say("Your version"), isMine: true).frame(width: each, height: each / shape)
-        }
-    }
-
-    private func picture(_ image: CGImage?, _ name: String, isMine: Bool) -> some View {
-        ZStack {
-            Color.white.opacity(0.05)
-            if let image { Image(decorative: image, scale: 1).resizable().scaledToFit() }
-        }
-        .overlay { Rectangle().stroke(isMine ? Theme.lamp : .white.opacity(0.55), lineWidth: px(1.5)) }
-        .overlay(alignment: .topLeading) { Text(name).font(.label(13)).foregroundStyle(isMine ? Theme.black : .white).padding(.horizontal, px(8)).padding(.vertical, px(3)).background(isMine ? AnyShapeStyle(Theme.lamp) : AnyShapeStyle(.black.opacity(0.6)), in: .rect(cornerRadius: px(4))).padding(px(6)) }
-        .accessibilityElement().accessibilityLabel(name).accessibilityAddTraits(.isImage).accessibilityIdentifier(isMine ? "besideMine" : "besideFilm")
+        TwoPictures(film: film, other: mine, name: say("Your version"), size: CGSize(width: min(room.width - px(room.isNarrow ? 32 : 60), px(1180)), height: room.height * (room.isShallow ? 0.56 : 0.6)), single: $single)
     }
 
     /// What has been changed and why one does that, and what it does to whoever looks at it.
@@ -74,18 +58,7 @@ struct FloorBeside: View {
             VStack(alignment: .leading, spacing: px(9)) {
                 head(say("What it does to the audience"))
                 if shifts.isEmpty { Text(say("At this moment hardly anything. Look at another one.")).font(.script(14)).foregroundStyle(.white.opacity(0.8)).fixedSize(horizontal: false, vertical: true) }
-                ForEach(shifts) { shift in
-                    VStack(alignment: .leading, spacing: px(2)) {
-                        Text(shift.name).font(.label(13)).foregroundStyle(Theme.dim)
-                        HStack(spacing: px(8)) {
-                            Text(shift.film).foregroundStyle(.white.opacity(0.75))
-                            Image(systemName: "arrow.forward").font(.symbol(12, .bold)).foregroundStyle(Theme.dim).accessibilityLabel(say("and now"))
-                            Text(shift.mine).foregroundStyle(Theme.lamp)
-                        }
-                        .font(.label(16))
-                    }
-                    .accessibilityElement(children: .combine)
-                }
+                ForEach(shifts) { ShiftLine(shift: $0) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -108,6 +81,66 @@ struct FloorBeside: View {
         await Task.yield()
         guard !Task.isCancelled else { return }
         mine = stage.photograph(other.setup, performance: other.play, time: other.time, width: 800)
+    }
+}
+
+/// A picture of the film and another one of the same moment, beside each other or one above the other, whichever makes them larger. A touch makes one of them as
+/// large as both, and the next touch puts the other one in the same place: that is where the eye finds every difference.
+struct TwoPictures: View {
+    @Environment(\.room) private var room
+    var film: CGImage?
+    var other: CGImage?
+    /// What the other one is.
+    var name: String
+    /// The room for both.
+    var size: CGSize
+    /// Which one is large: false for the film. Nil while both are there.
+    @Binding var single: Bool?
+
+    var body: some View {
+        let shape = film.map { CGFloat($0.width) / CGFloat($0.height) } ?? 4 / 3, gap = px(8)
+        let beside = min((size.width - gap) / 2, size.height * shape), above = min(size.width, (size.height - gap) / 2 * shape), each = single == nil ? max(beside, above, 1) : max(1, min(size.width, size.height * shape))
+        let layout = beside >= above ? AnyLayout(HStackLayout(spacing: gap)) : AnyLayout(VStackLayout(spacing: gap))
+        return Button { single = single == nil ? false : single == false ? true : nil; Haptics.click() } label: {
+            layout {
+                if single != true { picture(film, say("The film"), isFilm: true).frame(width: each, height: each / shape) }
+                if single != false { picture(other, name, isFilm: false).frame(width: each, height: each / shape) }
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(Press()).disabled(film == nil || other == nil)
+        .accessibilityElement(children: .contain).accessibilityAction { single = single == nil ? false : single == false ? true : nil }
+    }
+
+    private func picture(_ image: CGImage?, _ name: String, isFilm: Bool) -> some View {
+        ZStack {
+            Color.white.opacity(0.05)
+            if let image { Image(decorative: image, scale: 1).resizable().scaledToFit() }
+        }
+        .overlay { Rectangle().stroke(isFilm ? .white.opacity(0.55) : Theme.lamp, lineWidth: px(1.5)) }
+        .overlay(alignment: .topLeading) {
+            Text(name).font(.label(13)).foregroundStyle(isFilm ? .white : Theme.black).padding(.horizontal, px(8)).padding(.vertical, px(3))
+                .background(isFilm ? AnyShapeStyle(.black.opacity(0.6)) : AnyShapeStyle(Theme.lamp), in: .rect(cornerRadius: px(4))).padding(px(6))
+        }
+        .accessibilityElement().accessibilityLabel(name).accessibilityAddTraits(.isImage).accessibilityIdentifier(isFilm ? "besideFilm" : "besideMine")
+    }
+}
+
+/// A needle that stands elsewhere than in the film, in words: what it was, and what it is now.
+struct ShiftLine: View {
+    var shift: Beside.Shift
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: px(2)) {
+            Text(shift.name).font(.label(13)).foregroundStyle(Theme.dim)
+            HStack(spacing: px(8)) {
+                Text(shift.film).foregroundStyle(.white.opacity(0.75))
+                Image(systemName: "arrow.forward").font(.symbol(12, .bold)).foregroundStyle(Theme.dim).accessibilityLabel(say("and now"))
+                Text(shift.mine).foregroundStyle(Theme.lamp)
+            }
+            .font(.label(16))
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 

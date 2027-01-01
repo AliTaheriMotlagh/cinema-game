@@ -24,6 +24,8 @@ nonisolated enum Route: Hashable, Codable {
     case cuts(String)
     /// What had to be decided while a famous film was made. By the film.
     case crossroads(String)
+    /// Practice for the eye: what is not as in the film?
+    case eye
     /// The script of a player's own film, one page of it, and the plan for shooting it.
     case script(UUID)
     case page(UUID, String)
@@ -54,7 +56,7 @@ nonisolated enum Route: Hashable, Codable {
     /// Something plays there, on a set and with its sound. The device stays awake, and the sound ends where somebody leaves.
     var isOnSet: Bool {
         switch self {
-        case .lesson, .shift, .job, .dub, .premiere, .voice, .menu, .floor, .inside, .cameras, .cuts, .crossroads: true
+        case .lesson, .shift, .job, .dub, .premiere, .voice, .menu, .floor, .inside, .cameras, .cuts, .crossroads, .eye: true
         default: false
         }
     }
