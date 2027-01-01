@@ -1,0 +1,14 @@
+43502 1538128 130.7   02:38 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+  224  20400  10.4   27:50 /usr/libexec/storagekitd
+  117   9792   8.0   27:54 /usr/libexec/diskarbitrationd
+    1  17504   7.3   27:58 /sbin/launchd
+  183  14416   4.1   27:52 /System/Library/Frameworks/Security.framework/Versions/A/XPCServices/authd.xpc/Contents/MacOS/authd
+  159  18912   2.1   27:53 /usr/libexec/trustd
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    21845.
+Pages active:                                 125907.
+Pages inactive:                               152092.
+Pages speculative:                               409.
+Pages throttled:                                   0.
+Pages wired down:                             100748.
+Pages purgeable:                                3290.
