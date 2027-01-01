@@ -185,7 +185,7 @@ struct PaperField: View {
     var body: some View {
         VStack(alignment: .leading, spacing: px(3)) {
             if let title { Text(title.said).font(.label(14)).foregroundStyle(Theme.dim) }
-            field.focused($isWriting).lineLimit(1 ... 5).autocorrectionDisabled()
+            field.focused($isWriting).lineLimit(1 ... 5).inkWhenLit(isWriting).asTallAsItsWords().autocorrectionDisabled()
                 .foregroundStyle(Theme.ink).tint(Theme.record)
                 .padding(.horizontal, px(Device.canPoint ? 11 : 0)).padding(.vertical, px(Device.canPoint ? 10 : 0)).frame(maxWidth: .infinity, minHeight: px(44), alignment: .leading)
                 .background(Device.canPoint ? Theme.paper(.story) : .clear, in: .rect(cornerRadius: px(3)))
@@ -195,7 +195,7 @@ struct PaperField: View {
     }
 
     private var field: some View {
-        TextField("", text: $text, prompt: Text(prompt.said).foregroundStyle(Theme.ink.opacity(0.42)), axis: .vertical).textFieldStyle(.plain).font(isLarge ? .title(21) : .script(15))
+        TextField("", text: $text, prompt: Text(prompt.said).foregroundStyle(Device.canPoint || isWriting ? Theme.ink.opacity(0.42) : Theme.dim), axis: .vertical).textFieldStyle(.plain).font(isLarge ? .title(21) : .script(15))
     }
 }
 

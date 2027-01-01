@@ -183,6 +183,15 @@ extension View {
         #endif
     }
 
+    /// A television's field with room for many lines fills whatever it is given, a whole page of it. So it gets what its words need.
+    func asTallAsItsWords() -> some View {
+        #if os(tvOS)
+        fixedSize(horizontal: false, vertical: true)
+        #else
+        self
+        #endif
+    }
+
     /// The remote scrolls by moving from one thing to the next, so what is only there to be read has to take the highlight too.
     func readByRemote() -> some View {
         #if os(tvOS)

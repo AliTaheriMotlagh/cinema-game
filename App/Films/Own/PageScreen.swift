@@ -362,7 +362,7 @@ private struct BeatCard: View {
 
     @ViewBuilder private func line(_ text: String) -> some View {
         TextField("", text: Binding(get: { text }, set: { item.wrappedValue.kind = .line($0) }), prompt: Text(say("What do they say?")).foregroundStyle(Theme.ink.opacity(0.4)), axis: .vertical)
-            .textFieldStyle(.plain).font(.script(18, bold: true)).lineLimit(1 ... 6).focused($isWriting).foregroundStyle(Theme.ink).tint(Theme.record)
+            .textFieldStyle(.plain).font(.script(18, bold: true)).lineLimit(1 ... 6).focused($isWriting).asTallAsItsWords().foregroundStyle(Theme.ink).tint(Theme.record)
             .padding(.vertical, px(8)).frame(maxWidth: .infinity, minHeight: px(46), alignment: .leading).contentShape(.rect).onTapGesture { isWriting = true }
             .overlay(alignment: .bottom) { Rectangle().fill(Theme.ink.opacity(0.35)).frame(height: 1) }.accessibilityIdentifier("lineText")
         Text(say("What are they doing to the other person with it?")).font(.label(14)).opacity(0.65)
@@ -389,7 +389,7 @@ private struct VoiceRow: View {
                     let isSpeaking = game.voices.saying == key
                     HStack(spacing: px(8)) {
                         Image(systemName: isSpeaking ? "stop.fill" : "person.wave.2.fill")
-                        Text(isSpeaking ? say("Stop") : say("Hear \(CastMember.named(face).name)")).lineLimit(1)
+                        Text(isSpeaking ? say("Stop") : say("Hear \(CastMember.named(face).name)")).lineLimit(1).minimumScaleFactor(0.7)
                     }
                     .font(.label(15)).padding(.horizontal, px(14)).frame(minHeight: px(44)).background(Theme.ink.opacity(0.1), in: .rect(cornerRadius: px(4))).contentShape(.rect)
                 }
@@ -398,7 +398,7 @@ private struct VoiceRow: View {
                     Button { if isRolling { tape.cut(sound: game.sound) } else { roll() } } label: {
                         HStack(spacing: px(8)) {
                             Image(systemName: isRolling ? "stop.fill" : "mic.fill").foregroundStyle(isRolling ? .white : Theme.record).scaleEffect(isRolling ? 1 + tape.level * 0.5 : 1)
-                            Text(isRolling ? say("Stop") : tape.has(key) ? say("Say it again") : say("Say it yourself")).lineLimit(1)
+                            Text(isRolling ? say("Stop") : tape.has(key) ? say("Say it again") : say("Say it yourself")).lineLimit(1).minimumScaleFactor(0.7)
                         }
                         .font(.label(15)).padding(.horizontal, px(14)).frame(minHeight: px(44)).foregroundStyle(isRolling ? .white : Theme.ink).background(isRolling ? Theme.record : Theme.ink.opacity(0.1), in: .rect(cornerRadius: px(4))).contentShape(.rect)
                     }
