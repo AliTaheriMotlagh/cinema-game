@@ -298,7 +298,7 @@ final class ActorAsset {
             material.base = try content.texture("\(part.texture)_base")
             material.surface = try content.texture("\(part.texture)_surface")
             material.uniforms.maps = MAP_BASE | MAP_SURFACE
-            material.uniforms.metallic = 0
+            material.uniforms.metallic = part.model == "standard" ? 1 : 0  // a medal: the picture says where
             if part.model == "hair" {
                 material.uniforms.roughness = 0.62
                 material.uniforms.alphaCutoff = 0.42
@@ -311,6 +311,7 @@ final class ActorAsset {
                 material.uniforms.maps |= MAP_NORMAL
             }
             if part.model == "fabric" { material.paint = "wardrobe" }
+            if let glow = part.glow { material.uniforms.emissive = SIMD4(glow, 0) }
             return material
         }
         textureNames = names

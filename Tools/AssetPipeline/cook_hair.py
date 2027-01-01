@@ -4,6 +4,7 @@
 
 Needs numpy, Pillow and astcenc (https://github.com/ARM-software/astc-encoder). `fetch.py actors` fills the cache. Run it
 after cook_actor.py, because it writes the surface map of the heads again. `--shine` leaves the cut-out itself alone, which is quicker.
+Without astcenc the copies of every size wait for a Mac as pictures, and levels.py puts them together there.
 
 *_opacity_base     the cut-out hair. A picture that shrinks loses its thin strands first, so each smaller copy is
                    thickened until it covers as much as the full one: hair far away is as dense as hair close up.
@@ -14,6 +15,7 @@ A surface map holds: red and alpha, the cosine and sine of twice the angle of th
 roughness of skin or the difference between strands; blue, how much of this is hair.
 """
 import pathlib
+import shutil
 import struct
 import subprocess
 import sys
@@ -23,9 +25,11 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from PIL import Image, ImageDraw
 
+import costumes
+
 ACTORS = {
     "theo": "m013", "mara": "f011", "ines": "f014", "ruth": "f018", "walter": "m004", "sam": "m003", "julian": "m016",
-    "kian": "m025", "navid": "m008", "yusef": "m204", "laleh": "f016",
+    "kian": "m025", "navid": "m008", "yusef": "m204", "laleh": "f016", "magnus": "m020", "felix": "m005",
 }
 # The people behind the camera, at half the size: nobody films them in close-up.
 CREW = {
@@ -128,6 +132,16 @@ def hair_on_head(actor, colour):
 
 
 def write(target, name, size, codec, mode, pictures):
+    if shutil.which("astcenc") is None:
+        waiting = pathlib.Path(__file__).resolve().parent / "waiting"
+        waiting.mkdir(exist_ok=True)
+        for old in waiting.glob(f"{name}*.png"):
+            old.unlink()
+        n = len([level.save(waiting / f"{name}.{i}.png") for i, level in enumerate(pictures)])
+        jobs = waiting / "jobs.txt"
+        lines = [line for line in (jobs.read_text().split("\n") if jobs.exists() else []) if line and not line.startswith(f"{name}.")]
+        jobs.write_text("\n".join(sorted([*lines, f"{name}.png levels-{'color' if mode == '-cs' else 'data'} ASTC6x6 {n}"])) + "\n")
+        return f"{name}: {size[0]} by {size[1]}, {n} sizes wait for a Mac"
     data = []
     with tempfile.TemporaryDirectory() as folder:
         png, astc = pathlib.Path(folder) / "level.png", pathlib.Path(folder) / "level.astc"
@@ -155,18 +169,23 @@ def picture_of(path, mode):
 
 def cook(actor, folder, target, only_shine):
     prefix, done = (ACTORS | CREW)[actor], []
-    head = picture_of(folder / f"{prefix}_head_color.tga", "RGB")
+    painted = folder / f"{actor}_head_painted.png"  # somebody whose hair was painted over for a film
+    head = picture_of(painted if painted.exists() else folder / f"{prefix}_head_color.tga", "RGB")
     across, along, single = strands(head)
     hair = hair_on_head(actor, encoded(halve(linear(head))))
     gloss = halve(picture_of(folder / f"{prefix}_head_specular.tga", "RGB")).mean(2)
     skin = np.clip(0.80 - 0.95 * gloss, 0.40, 0.84)
     surface = np.stack([across * 0.5 + 0.5, skin + (single - skin) * hair, hair, along * 0.5 + 0.5], 2)
+    # What they carry takes its colour from corners of this picture, and here it says whether that is wax, felt or gold.
+    for (x0, y0, x1, y1), (rough, metal) in costumes.STUFF.get(actor, {}).items():
+        h, w = surface.shape[:2]
+        surface[round((y0 - 8) / 900 * h):round((y1 + 8) / 900 * h), round((x0 - 8) / 900 * w):round((x1 + 8) / 900 * w)] = (1, rough, metal, 1)
     if actor in CREW:
         surface = halve(surface)
     done.append(write(target, f"{actor}_head_surface", surface.shape[1::-1], 0x93B4, "-cl", shrinking(surface)))
 
     cut_out = folder / f"{prefix}_opacity_color.tga"
-    if cut_out.exists():
+    if cut_out.exists() and actor not in costumes.SMOOTH:
         picture = Image.open(cut_out).convert("RGBA")
         if actor in CREW:
             picture = picture.resize((picture.width // 2, picture.height // 2), Image.Resampling.BOX)

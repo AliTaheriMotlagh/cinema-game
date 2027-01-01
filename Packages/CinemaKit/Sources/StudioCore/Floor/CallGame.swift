@@ -146,7 +146,7 @@ public struct CallGame: FloorGame {
         "desert": [("canteen", "the canteen"), ("hat", "the hat")], "stage": [("candle", "the candle"), ("letter", "the letter")],
         "cafe": [("news", "the newspaper"), ("tray", "the tray")], "interview": [("phone", "the telephone"), ("photo", "the photograph")], "ward": [("hat", "the hat"), ("news", "the newspaper")],
         "yard": [("book", "the book"), ("candle", "the candle")], "school": [("letter", "the letter"), ("book", "the book")], "roof": [("torch", "the torch"), ("hat", "the hat")], "bureau": [("letter", "the letter"), ("reel", "the film reel")],
-        "parlour": [("book", "the book"), ("candle", "the candle")], "cinema": [("hat", "the hat"), ("news", "the newspaper")], "vault": [("letter", "the letter"), ("candle", "the candle")],
+        "parlour": [("book", "the book"), ("candle", "the candle")], "cinema": [("hat", "the hat"), ("news", "the newspaper")], "vault": [("letter", "the letter"), ("candle", "the candle")], "castle": [("candle", "the candle"), ("letter", "the letter")],
     ]
 
     /// On the floor of the scene, or on the cloth that lies there.

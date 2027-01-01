@@ -17,6 +17,19 @@ public struct ActorManifest: Codable, Sendable {
         public var texture: String
         public var indexStart: Int
         public var indexCount: Int
+        /// What shines by itself, as a flame does: candelas per square metre in red, green and blue.
+        public var glow: SIMD3<Float>?
+    }
+
+    /// Something that somebody has in the right hand all the time, a candle for one. It stands upright whatever the arm does.
+    public struct Carried: Codable, Sendable {
+        /// The bone that it hangs on.
+        public var bone: String
+        /// Where the hand holds it as long as it is not wanted elsewhere: left, up and ahead, seen from the feet.
+        public var at: SIMD3<Float>
+        /// Where its flame is, seen from the palm, and how much light comes from there.
+        public var flame: SIMD3<Float>?
+        public var lumens: Double?
     }
 
     public var id: String
@@ -29,6 +42,13 @@ public struct ActorManifest: Codable, Sendable {
     public var morphCount: Int
     public var morphNames: [String]
     public var skinTone: SIMD3<Float>
+    public var carries: Carried?
+
+    /// Where the flame is that somebody carries in this pose.
+    public func flame(in pose: BodyPose) -> SIMD3<Float>? {
+        guard let carries, let flame = carries.flame, let bone = bones.firstIndex(where: { $0.name == carries.bone }) else { return nil }
+        return pose.positions[bone] + pose.rotations[bone].act(flame)
+    }
 }
 
 /// Position and direction of every bone at one moment, in set space.
@@ -165,6 +185,7 @@ public final class ActorRig: Sendable {
     let leftFingers: [(bone: Int, bend: Float)], rightFingers: [(bone: Int, bend: Float)]
     /// Cheek, corner of the mouth, brow and shoulder of both sides, and the middle between the brows.
     let leftFace: [Int], rightFace: [Int], brow: Int
+    let carried: Int?
 
     public init(manifest: ActorManifest, clipBones: [String]) {
         self.manifest = manifest
@@ -208,6 +229,7 @@ public final class ActorRig: Sendable {
         leftFace = ["LCheek", "LMouthCorner", "LInnerEyebrow", "L UpperArm"].map(bone)
         rightFace = ["RCheek", "RMouthCorner", "RInnerEyebrow", "R UpperArm"].map(bone)
         brow = bone("MMiddleEyebrow")
+        carried = manifest.carries.map { bone($0.bone) }
         let first = bone("Spine1")
         var above = [Bool](repeating: false, count: manifest.bones.count)
         for (i, bone) in manifest.bones.enumerated() { above[i] = i == first || (bone.parent >= 0 && above[bone.parent]) }
@@ -312,9 +334,22 @@ public final class ActorRig: Sendable {
                 rotations[eye] = Self.turn(from: forward, to: wanted, limit: 0.5, weight: look.eyeWeight) * rotations[eye]
             }
         }
+        var reaches = reaches
+        if let carries = manifest.carries {
+            // The hand that has something in it never lets go of it. It only goes elsewhere with it.
+            let own = position + turn.act(carries.at), other = reaches.first { $0.hand == .right }
+            if other?.along == nil {
+                reaches.removeAll { $0.hand == .right }
+                reaches.append(Reach(hand: .right, target: own + ((other?.target ?? own) - own) * (other?.weight ?? 0), weight: 1, along: SIMD3(0, 1, 0)))
+            }
+        }
         for reach in reaches where reach.weight > 0.001 { hold(reach, positions: &positions, rotations: &rotations, turn: turn) }
+        if let carried { (positions[carried], rotations[carried]) = (positions[rightHand] + rotations[rightHand].act(Self.palm), turn * restRotations[carried]) }
         return BodyPose(positions: positions, rotations: rotations, morphs: morphs)
     }
+
+    /// The middle of what a closed hand holds, seen from the wrist: along the fingers, and out of the palm.
+    private static let palm = SIMD3<Float>(0.082, 0.024, 0)
 
     /// A hand goes to a thing. When the thing runs through it, the palm comes to lie on it and the fingers close.
     private func hold(_ reach: Reach, positions: inout [SIMD3<Float>], rotations: inout [simd_quatf], turn: simd_quatf) {
@@ -323,7 +358,7 @@ public final class ActorRig: Sendable {
         guard let along = reach.along, simd_length(along) > 1e-4 else { return }
         let first = palm(reach.hand, on: simd_normalize(along), positions, rotations)
         // From the wrist to the middle of the palm, and half as thick as the thing is.
-        let wrist = reach.target - first.columns.0 * 0.082 - first.columns.1 * 0.024
+        let wrist = reach.target - first * Self.palm
         stretch(reach.hand, to: from + (wrist - from) * reach.weight, positions: &positions, rotations: &rotations, turn: turn)
         let lie = simd_quatf(palm(reach.hand, on: simd_normalize(along), positions, rotations)), fingers = reach.hand == .left ? leftFingers : rightFingers
         let bends = fingers.map { rotations[manifest.bones[$0.bone].parent].inverse * rotations[$0.bone] }

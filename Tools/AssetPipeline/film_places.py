@@ -8,7 +8,7 @@ import random
 
 import numpy as np
 
-from places import RIGHT, along_walls, arcade, balls, hang_view, picture, place_on, plain, painting, pillow, rounded, shape, sheet, studio_room, tubes, wall  # noqa: F401
+from places import RIGHT, along_walls, arcade, balls, hang_view, picture, place_on, plain, painting, pillow, pointed, rounded, shape, sheet, studio_room, tubes, wall  # noqa: F401
 from set_layouts import BACKINGS, glowing, mark, practical
 import stagekit as kit
 
@@ -861,4 +861,281 @@ class Vault:
         balls(b, glowing("candle flames", [2600, 1150, 300], "candles"), flames, 0.0105, "candles", 12, casts=False, squash=2.3)
 
 
-ALL = {"bureau": Bureau(), "cinema": Cinema(), "parlour": Parlour(), "vault": Vault()}
+def sheared(b, material, x, wide, start, end, tall, item, tile=1.0, drop=0.0, jag=None):
+    """A beam that climbs: its lower edge runs from one (z, y) to another, and it stands `tall` above that. `jag` breaks its upper end off."""
+    (z0, y0), (z1, y1) = start, end
+    a, c = x - wide / 2, x + wide / 2
+    low, high = ((y0 - drop, z0), (y1 - drop, z1)), ((y0 + tall, z0), (y1 + tall, z1 + (jag or 0.0)))
+    p = lambda side, k: [(side, *low[0]), (side, *low[1]), (side, *high[1]), (side, *high[0])][k]
+    b.quads(material, [[p(a, 1), p(a, 0), p(a, 3), p(a, 2)], [p(c, 0), p(c, 1), p(c, 2), p(c, 3)], [p(a, 3), p(c, 3), p(c, 2), p(a, 2)], [p(a, 0), p(c, 0), p(c, 3), p(a, 3)], [p(c, 1), p(a, 1), p(a, 2), p(c, 2)]], item=item, tile=tile)
+
+
+class Castle:
+    """The hall of Count Dracula's castle (Dracula, 1931), after the pictures of Renfield's arrival: a broad stair with worn steps between round
+    pillars, a web above it as large as a sail, a tall window of leaded glass with bare branches behind it, and the moonlight that it lays in
+    stripes on the floor. The side with the door and what lies above six metres are ours: the film shows them painted on glass."""
+    name, note, is_exterior = "Castle Dracula, 1931", "A broad stair, a web as large as a sail, and moonlight that comes through a window in stripes.", False
+    low, high, centre = [-4.2, 0.2, -5.0], [4.2, 5.2, 5.8], [0.3, 1.6, -0.9]
+    facing = 180
+    mirror = None
+    probes = {"low": [-4.25, 0.3, -5.1], "high": [4.25, 5.1, 3.2], "spacing": 0.95, "rays": 144, "patch": 0.42}
+    RISE, RUN, FOOT, COUNT = 0.155, 0.31, -0.55, 9
+    TOP = RISE * COUNT
+    LEFT, RIGHT = -1.35, 1.95
+    step = lambda k, rise=RISE, run=RUN, foot=FOOT: (foot - run * (k + 0.5), rise * (k + 1))  # the middle of a step, counted from 0: z and height
+    marks = [mark("moonlight", "At the foot of the stairs, in the moonlight", 0.95, 0.72, 196), mark("foot", "On the lowest step", 0.72, step(0)[0], 190, y=step(0)[1]), mark("stairs", "Half way up the stairs", 0.05, step(4)[0], 16, y=step(4)[1]),
+             mark("landing", "Above, before the web", 0.10, -3.72, 10, y=TOP), mark("web", "Behind the web", -0.45, -4.72, 20, y=TOP), mark("climb", "On the stairs, near the top", 0.85, step(6)[0], 196, y=step(6)[1]),
+             mark("window", "Below the window", 3.3, -0.5, -100), mark("door", "In the door", -3.55, 0.9, 92), mark("piano", "Beside the broken piano", -1.15, 2.35, 150), mark("middle", "In the middle of the hall", 0.3, 1.9, 180),
+             mark("pillar", "Beside the pillar", -2.6, -1.15, 120), mark("chair", "On the high chair", 3.35, 1.25, -118, "sit")]
+    practicals = [practical("moon", "Moonlight through the window", [8.2, 6.6, -3.1], [-7.3, -6.3, 4.0], (0.16, 0.16), 5200, 7000, 38, shadow=True),
+                  practical("sky", "The night behind the glass", [4.1, 3.0, -1.35], [-1, -0.25, 0.1], (2.7, 2.6), 520, 8200, 168, shadow=False),
+                  practical("torch", "Candles behind the landing", [-2.9, 3.3, -4.6], [0.5, -0.6, 0.8], (0.3, 0.2), 210, 1950, 176, shadow=False, many=True)]
+
+    def build(self, b, lib):
+        x0, x1, z0, z1, h, e = -4.4, 4.4, -5.3, 3.4, 5.6, 0.05
+        r = random.Random(1931)
+        rough = lib.surface("concrete_wall_008", metallic=0)
+        stone = {**rough, **painting(lib, "painted_stone_blocks", roughness=0.95), "tint": [0.66, 0.65, 0.65], "paint": "walls"}
+        flags = {**stone, "name": "castle floor", "tint": [0.46, 0.43, 0.40], "paint": "floor", "roughness": 0.9}
+        worn = {**rough, "name": "worn steps", "tint": [0.60, 0.57, 0.53], "paint": "trim"}
+        trim = {**rough, "name": "dressed stone", "tint": [0.52, 0.50, 0.47], "paint": "trim"}
+        wood = lib.surface("dark_wooden_planks", tint=[0.24, 0.17, 0.13], paint="wood", metallic=0, roughness=0.7)
+        iron, dark = plain("wrought iron", [0.035, 0.032, 0.03], 0.5, 0.6), plain("dark inside", [0.02, 0.018, 0.017], 0.95)
+        rags = lib.surface("velour_velvet", tint=[0.07, 0.065, 0.065], model="fabric", metallic=0, doubleSided=True)
+        linen = lib.surface("cotton_jersey", tint=[0.30, 0.28, 0.25], metallic=0, model="fabric", doubleSided=True)
+        top, left, right = self.TOP, self.LEFT, self.RIGHT
+
+        # The floor lies under the stairs as well: whoever builds the studio round this hall goes by it.
+        b.quads(flags, [[(x0 - e, 0, z1 + e), (x1 + e, 0, z1 + e), (x1 + e, 0, z0 - e), (x0 - e, 0, z0 - e)]], item="floor", tile=2.8)
+        wall(b, stone, "z", z0, x0 - e, x1 + e, -e, h + e, (), "walls", 3.0)
+        b.quads({**stone, "name": "high dark", "tint": [0.16, 0.16, 0.17]}, [[(x0 - e, h, z0 - e), (x1 + e, h, z0 - e), (x1 + e, h, z1 + e), (x0 - e, h, z1 + e)]], item="ceiling", tile=3.0)
+        wall(b, stone, "-z", z1, x0 - e, x1 + e, -e, h + e, (), "wild wall", 3.0, casts=False)
+
+        # Steps, one thing each. Hundreds of years have worn them down, and none of them is quite straight.
+        for k in range(self.COUNT):
+            z, y = self.FOOT - self.RUN * k, self.RISE * (k + 1)
+            deep = (z - (self.FOOT - self.RUN * self.COUNT)) if k < 1 else self.RUN + 0.12
+            b.boxes(worn, [(((left + right) / 2, y / 2 - 0.006, z - deep / 2), (right - left, y - 0.012, deep))], item="stairs", tile=1.3)
+            nose, cut = [], sorted(r.uniform(left + 0.3, right - 0.3) for _ in range(3))
+            for a, c in zip([left, *cut], [*cut, right]):
+                nose.append((((a + c) / 2, y - 0.022 + r.uniform(-0.006, 0.0), z + 0.012 + r.uniform(-0.012, 0.008) - 0.16), (c - a - 0.006, 0.044, 0.36), r.uniform(-0.5, 0.5)))
+            b.boxes(worn, nose, item="stairs", tile=1.1)
+        # The landing goes through behind the pillars to both walls.
+        end = self.FOOT - self.RUN * self.COUNT
+        b.boxes(worn, [(((x0 + x1) / 2, top / 2, (end + z0 - 0.05) / 2), (x1 - x0 + 2 * e, top, end - z0 + 0.05))], item="landing", tile=1.6)
+        for a, c in ((x0, left), (right, x1)):
+            wall(b, stone, "z", end + 0.012, a - e, c, -e, top, (), "landing", 3.0)
+        # A second flight, which goes up to the left behind the pillar and ends in the dark.
+        for k in range(8):
+            x = -1.75 - 0.30 * k
+            b.boxes(worn, [((x - 0.16, top + self.RISE * (k + 1) / 2, z0 + 0.72), (0.34, self.RISE * (k + 1), 1.44))], item="second stairs", tile=1.2)
+
+        # Round pillars of large drums, with a foot and a neck. The moon draws the lead of the window on them.
+        drum = [(0.0, 0.0)]
+        for px, pz, foot, radius in ((-1.95, -3.02, 0.0, 0.40), (2.62, -3.05, 0.0, 0.40), (-1.95, -5.15, top, 0.34), (2.62, -5.15, top, 0.34)):
+            tall = h - foot
+            shaft = [(radius + 0.16, 0.0), (radius + 0.16, 0.16), (radius + 0.10, 0.20), (radius + 0.09, 0.27), (radius + 0.02, 0.33)]
+            y = 0.33
+            while y < tall - 1.2:
+                shaft += [(radius, y + 0.012), (radius, min(y + 0.62, tall - 0.95) - 0.008), (radius - 0.008, min(y + 0.62, tall - 0.95))]
+                y += 0.62
+            shaft += [(radius, tall - 0.90), (radius + 0.05, tall - 0.86), (radius + 0.05, tall - 0.80), (radius, tall - 0.76), (radius + 0.03, tall - 0.62), (radius + 0.16, tall - 0.34), (radius + 0.20, tall - 0.32), (radius + 0.20, tall - 0.02)]
+            b.turned({**stone, "name": "pillar", "tint": [0.74, 0.72, 0.69]}, (px, foot, pz), shaft, sides=44, item="pillars")
+        # Pointed arches from pillar to pillar, high up.
+        for m, wide in ((0.335, 3.75), (-3.45, 2.2), (3.72, 1.6)):
+            curve = [(d, y) for d, y in pointed(wide, 4.1, 1.15)]
+            line = [(m - d, y, -3.02) for d, y in curve] + [(m + d, y, -3.02) for d, y in curve[::-1][1:]]
+            tubes(b, trim, [(line, 0.13)], "arches", 10, baked=True)
+        # Bundles of thin columns along the walls.
+        for x, z in ((x0 + 0.06, -1.9), (x0 + 0.06, 2.6), (x1 - 0.06, -3.05), (x1 - 0.06, 0.62), (x1 - 0.06, 2.75)):
+            b.turned(trim, (x, 0, z), [(0.24, 0), (0.24, 0.3), (0.17, 0.4), (0.17, h - 0.1)], sides=26, item="half columns")
+            for s in (-1, 1):
+                b.turned(trim, (x, 0, z + s * 0.24), [(0.15, 0), (0.15, 0.26), (0.085, 0.36), (0.085, h - 0.1)], sides=18, item="half columns")
+
+        # The broken parapets. On the left there are still balusters under it, on the right only the slope is left.
+        up = lambda z: (self.FOOT - z) / self.RUN * self.RISE
+        for z_a, z_b in ((-0.62, -1.62), (-2.25, -3.30)):
+            sheared(b, trim, left - 0.16, 0.30, (z_a, up(z_a) + 0.66), (z_b, up(z_b) + 0.66), 0.15, "parapet", 1.1)
+            sheared(b, trim, left - 0.16, 0.26, (z_a, up(z_a)), (z_b, up(z_b)), 0.10, "parapet", 1.1, drop=0.3)
+            for z in np.linspace(z_a - 0.16, z_b + 0.16, 4):
+                b.turned(trim, (left - 0.16, up(z) + 0.08, z), [(0.075, 0), (0.075, 0.05), (0.045, 0.09), (0.085, 0.22), (0.06, 0.36), (0.04, 0.45), (0.07, 0.53), (0.075, 0.62)], sides=16, item="balusters")
+        b.boxes(trim, [((left - 0.16, 0.56, -0.48), (0.42, 1.12, 0.36)), ((left - 0.16, 1.16, -0.48), (0.50, 0.09, 0.44))], item="parapet", tile=1.1)
+        sheared(b, trim, right + 0.19, 0.38, (-0.50, 0.10), (end, top + 0.10), 0.34, "parapet", 1.1, drop=0.45)
+        # What has fallen from it lies at its foot.
+        for k, (x, z, size) in enumerate(((-1.95, -0.05, 0.42), (-1.62, 0.18, 0.28), (-2.25, 0.25, 0.24), (-1.98, 0.42, 0.16), (-1.38, 0.08, 0.17), (-2.45, -0.25, 0.30), (2.55, 0.0, 0.26), (2.75, 0.3, 0.17), (2.35, 0.25, 0.12))):
+            b.boxes(trim, [((x, size * 0.28, z), (size, size * 0.66, size * 0.8), r.uniform(0, 90), r.uniform(-22, 22))], item="rubble", tile=0.7)
+        for _ in range(26):
+            x, z = r.uniform(-3.9, 3.9), r.uniform(0.9, 3.0)
+            size = r.uniform(0.035, 0.10)
+            if abs(x - 0.6) > 0.75 or z > 2.5:
+                b.boxes(trim, [((x, size * 0.18, z), (size, size * 0.5, size * 0.8), r.uniform(0, 90), r.uniform(-9, 9))], item="pebbles", tile=0.5)
+
+        self.window(b, stone, trim, iron, x1, z0, z1, h)
+        self.door(b, lib, stone, trim, wood, iron, x0, z0, z1, h)
+        self.web(b, top)
+        self.furniture(b, lib, wood, iron, linen)
+        # Cloth that hangs in rags behind the second flight and beside the window.
+        drape(b, rags, (-4.3, h - 0.1, z0 + 0.1), (2.2, 0, 0), (0, -2.2, 0), 60, 12, lambda u, v: 0.06 * math.sin(u * 62) * (0.4 + 0.6 * v) + 0.03 * math.sin(u * 23), "rags", 0.9)
+        drape(b, rags, (2.95, h - 0.1, z0 + 0.1), (1.3, 0, 0), (0, -3.9, 0), 40, 14, lambda u, v: 0.06 * math.sin(u * 40) * (0.4 + 0.6 * v) + 0.03 * math.sin(u * 13), "rags", 0.9)
+        # The candles behind the pillar, on a bracket of iron.
+        place, flames = (-2.9, 3.18, z0 + 0.30), []
+        tubes(b, iron, [([(place[0], place[1] - 0.05, z0), (place[0], place[1] - 0.05, place[2])], 0.016), ([(place[0] - 0.2, place[1], place[2]), (place[0] + 0.2, place[1], place[2])], 0.013)], "candles", 8)
+        for dx, tall in ((-0.19, 0.17), (0.0, 0.21), (0.19, 0.12)):
+            b.turned(iron, (place[0] + dx, place[1], place[2]), [(0.006, 0), (0.03, 0.012), (0.032, 0.016), (0.014, 0.018)], sides=16, item="candles", baked=False)
+            b.turned(plain("tallow", [0.72, 0.66, 0.52], 0.5), (place[0] + dx, place[1] + 0.014, place[2]), [(0.0125, 0), (0.0125, tall), (0.006, tall + 0.002), (0.001, tall)], sides=14, item="candles", baked=False)
+            flames.append((place[0] + dx, place[1] + tall + 0.04, place[2]))
+        balls(b, glowing("candle flames", [2600, 1150, 300], "torch"), flames, 0.0105, "candles", 12, casts=False, squash=2.3)
+
+    @staticmethod
+    def window(b, stone, trim, iron, x1, z0, z1, h):
+        """Three tall lights of leaded glass side by side, the night behind them, and the branches of a dead tree."""
+        e, sill, spring, rise = 0.05, 1.42, 3.75, 0.72
+        lights = [(-2.32, 0.78), (-1.38, 0.78), (-0.44, 0.78)]
+        wall(b, stone, "-x", x1, z0 - e, z1 + e, -e, sill, (), "walls", 3.0)
+        arcade(b, stone, trim, "-x", x1, z0 - e, z1 + e, h + e, [(m, w, spring, rise, 0.34, None) for m, w in lights], tile=3.0, base=sill)
+        b.boxes(trim, [((x1 - 0.07, sill - 0.05, -1.38), (0.26, 0.10, 3.1))], item="window sill", tile=1.0)
+        lead, glass = [], []
+        for m, w in lights:
+            half = pointed(w, spring, rise)
+            curve = [(m - d, y) for d, y in half] + [(m + d, y) for d, y in half[::-1][1:]]
+            # Mouldings round every light.
+            tubes(b, trim, [([(x1 - 0.01, sill, m - w / 2 - 0.03)] + [(x1 - 0.01, y, m + (a - m) * (1 + 0.06 / w)) for a, y in curve] + [(x1 - 0.01, sill, m + w / 2 + 0.03)], 0.045)], "window frame", 8, baked=True)
+            x = x1 + 0.16
+            b.boxes(trim, [((x, (sill + spring + 0.5) / 2, m), (0.075, spring + 0.5 - sill, 0.065))], item="window frame", tile=0.8)
+            for k in range(6):
+                y = sill + 0.44 * (k + 1)
+                wide = w if y < spring else 2 * np.interp(y, [q for _, q in half], [d for d, _ in half])
+                lead.append(([(x, y, m - wide / 2), (x, y, m + wide / 2)], 0.017))
+            for s in (-0.25, 0.25):
+                d = abs(s) * w
+                lead.append(([(x, sill, m + s * w), (x, float(np.interp(-d, [-q for q, _ in half], [y for _, y in half])), m + s * w)], 0.011))
+        tubes(b, iron, lead, "window frame", 6, baked=False)
+        # The night, lit a little, as the lamp behind a painted sky does it. The moonlight comes through it.
+        night = {**glowing("night sky", [1.5, 2.0, 2.9], "sky")}
+        b.quads(night, [[(x1 + 1.0, 0.9, 1.0), (x1 + 1.0, 0.9, -4.2), (x1 + 1.0, h, -4.2), (x1 + 1.0, h, 1.0)][::-1]], item="night", tile=0, casts=False, baked=False)
+        r, branches = random.Random(12), []
+
+        def grow(at, way, long, thick, level):
+            points = [at]
+            for _ in range(4):
+                way = way + np.array((r.uniform(-0.10, 0.10), r.uniform(-0.28, 0.28), r.uniform(-0.28, 0.28)))
+                way /= np.linalg.norm(way)
+                points.append(points[-1] + way * long / 4)
+            branches.append(([tuple(q) for q in points], [thick * (1 - 0.14 * k) for k in range(5)]))
+            if level:
+                for k in range(3):
+                    grow(points[2 + k % 3], way + np.array((0, r.uniform(-0.9, 0.9), r.uniform(-0.9, 0.9))), long * r.uniform(0.5, 0.72), thick * 0.5, level - 1)
+
+        grow(np.array((x1 + 0.55, 0.6, 0.6)), np.array((0.0, 0.85, -0.55)), 2.3, 0.055, 3)
+        grow(np.array((x1 + 0.62, 0.8, -3.6)), np.array((0.0, 0.8, 0.6)), 2.1, 0.045, 3)
+        tubes(b, plain("dead wood", [0.05, 0.045, 0.04], 0.9), branches, "branches", 6)
+
+    @staticmethod
+    def door(b, lib, stone, trim, wood, iron, x0, z0, z1, h):
+        """The way in, on the left: a pointed arch with two leaves of oak."""
+        e, m, wide, spring, rise = 0.05, 0.9, 1.5, 1.75, 0.85
+        arcade(b, stone, trim, "x", x0, z0 - e, z1 + e, h + e, [(m, wide, spring, rise, 0.45, plain("dark inside", [0.02, 0.018, 0.017], 0.95))], tile=3.0, base=-e)
+        half = pointed(wide, spring, rise)
+        curve = [(m - d, y) for d, y in half] + [(m + d, y) for d, y in half[::-1][1:]]
+        tubes(b, trim, [([(x0 + 0.01, 0, m - wide / 2 - 0.06)] + [(x0 + 0.01, y, m + (a - m) * (1 + 0.12 / wide)) for a, y in curve] + [(x0 + 0.01, 0, m + wide / 2 + 0.06)], 0.085)], "door arch", 10, baked=True)
+        x = x0 - 0.30
+        planks, bands = [], []
+        for k in range(8):
+            z = m - wide / 2 + wide / 8 * (k + 0.5)
+            tall = float(np.interp(-min(abs(z - m) + wide / 16, wide / 2), [-d for d, _ in half], [y for _, y in half]))
+            planks.append(((x, tall / 2, z), (0.06, tall, wide / 8 - 0.008)))
+        b.boxes(wood, planks, item="door", tile=0.9)
+        for y in (0.45, 1.25, 1.85):
+            bands += [((x + 0.036, y, m + s * wide / 4), (0.012, 0.055, wide / 2 - 0.08)) for s in (-1, 1)]
+        b.boxes(iron, bands, item="door", baked=False), balls(b, iron, [(x + 0.05, 1.12, m + s * 0.09) for s in (-1, 1)], 0.032, "door", 14)
+        tubes(b, iron, [([(x + 0.06, 1.12 + 0.075 * math.cos(a) - 0.075, m + s * 0.09 + 0.075 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 17)], 0.008) for s in (-1, 1)], "door", 6)
+
+    @staticmethod
+    def web(b, top):
+        """A web between the pillars, as large as a sail. It hangs across the landing, and the Count is suddenly on the other side of it."""
+        r, threads = random.Random(8), []
+        z, hub = -4.28, np.array((0.25, top + 1.95))
+        corners = [(-1.55, top + 0.06), (-1.60, top + 0.9), (-1.60, top + 1.9), (-1.55, top + 2.9), (-1.0, top + 3.6), (-0.1, top + 3.95), (0.8, top + 3.85), (1.7, top + 3.4), (2.22, top + 2.6), (2.25, top + 1.7), (2.24, top + 0.8), (2.1, top + 0.05), (1.2, top + 0.02), (-0.5, top + 0.02)]
+        deep = lambda p: z + 0.16 * math.sin(p[0] * 2.1) + 0.10 * math.sin(p[1] * 1.7)
+
+        def thread(p, q, sag, thick, n=7):
+            points = []
+            for t in np.linspace(0, 1, n):
+                at = np.array(p) * (1 - t) + np.array(q) * t
+                points.append((at[0], at[1] - sag * 4 * t * (1 - t), deep(at)))
+            threads.append((points, thick))
+
+        rays = []
+        for cx, cy in corners:
+            c = np.array((cx, cy)) + (r.uniform(-0.08, 0.08), r.uniform(-0.05, 0.05))
+            rays.append(c), thread(hub, c, 0.03, r.uniform(0.0018, 0.0032), 9)
+        # Round and round, sagging from ray to ray. Whole pieces of it are missing.
+        for ring in range(1, 19):
+            share = (ring / 19) ** 0.9
+            for p, q in zip(rays, rays[1:] + rays[:1]):
+                if r.random() < 0.16 + 0.2 * (ring > 12):
+                    continue
+                s0, s1 = share * r.uniform(0.95, 1.05), share * r.uniform(0.95, 1.05)
+                a, c = hub + (p - hub) * s0, hub + (q - hub) * s1
+                thread(a, c, 0.06 * float(np.linalg.norm(a - c)), r.uniform(0.0008, 0.0016), 6)
+        # Threads that somebody has walked through, and that have caught the dust of years.
+        for _ in range(70):
+            p = hub + (r.uniform(-1.8, 1.9), r.uniform(-1.9, 1.9))
+            a, long = r.uniform(0, 2 * math.pi), r.uniform(0.3, 1.2)
+            thread(p, p + np.array((math.cos(a), math.sin(a))) * long, r.uniform(-0.05, 0.16), r.uniform(0.0008, 0.0028), 6)
+        silk = plain("cobweb", [0.58, 0.58, 0.56], 0.75)
+        tubes(b, silk, threads, "web", 4, casts=False)
+        # Smaller ones, in the corners of the parapet, over the piano and at the window.
+        small = []
+        for (ax, ay, az), (cx, cy, cz), (dx, dy, dz) in (((-1.5, 0.95, -0.66), (-1.95, 2.5, -2.66), (-1.5, 2.0, -2.9)), ((4.3, 1.5, 0.3), (4.3, 3.2, 0.5), (3.6, 1.0, 0.9)), ((-2.35, 1.02, 1.55), (-1.45, 0.75, 1.9), (-2.1, 0.1, 2.5))):
+            a, c, d = (np.array(q, float) for q in ((ax, ay, az), (cx, cy, cz), (dx, dy, dz)))
+            for k in range(1, 13):
+                t = k / 13
+                p, q = a + (c - a) * t, a + (d - a) * t
+                small.append(([tuple(p), tuple((p + q) / 2 - (0, 0.07 * t, 0)), tuple(q)], r.uniform(0.0008, 0.0016)))
+            for t in (0, 0.3, 0.6, 1.0):
+                small.append(([tuple(a), tuple(c + (d - c) * t)], 0.0015))
+        tubes(b, silk, small, "small webs", 4, casts=False)
+
+    @staticmethod
+    def furniture(b, lib, wood, iron, linen):
+        """What is left of better times: a square piano on three legs, a table under a cloth, and a chair with a high back."""
+        # The piano has gone down on the corner where a leg is missing.
+        x, z, yaw, tip = -1.95, 1.95, 24, 11
+        a, c = math.radians(yaw), math.radians(tip)
+
+        def at(dx, dy, dz):
+            px, py = dx * math.cos(c) - dy * math.sin(c), dx * math.sin(c) + dy * math.cos(c)
+            return (x + px * math.cos(a) + dz * math.sin(a), 0.42 + py, z - px * math.sin(a) + dz * math.cos(a))
+
+        def board(material, middle, size, item="broken piano", tile=0.8, tilt=0.0):
+            """A board of the piano, which leans as the piano does."""
+            hx, hy, hz = (q / 2 for q in size)
+            def corner(sx, sy, sz):
+                return at(middle[0] + sx * hx, middle[1] + sy * hy * math.cos(tilt) - sz * hz * math.sin(tilt), middle[2] + sz * hz * math.cos(tilt) + sy * hy * math.sin(tilt))
+            f = [[(-1, -1, 1), (1, -1, 1), (1, 1, 1), (-1, 1, 1)], [(1, -1, -1), (-1, -1, -1), (-1, 1, -1), (1, 1, -1)], [(1, -1, 1), (1, -1, -1), (1, 1, -1), (1, 1, 1)], [(-1, -1, -1), (-1, -1, 1), (-1, 1, 1), (-1, 1, -1)], [(-1, 1, 1), (1, 1, 1), (1, 1, -1), (-1, 1, -1)], [(-1, -1, -1), (1, -1, -1), (1, -1, 1), (-1, -1, 1)]]
+            b.quads(material, [[corner(*q) for q in face] for face in f], item=item, tile=tile)
+
+        board(wood, (0, 0.16, 0), (1.15, 0.26, 0.60)), board(wood, (0, 0.50, -0.29), (1.15, 0.03, 0.62), tilt=1.05)
+        board(plain("old ivory", [0.62, 0.57, 0.45], 0.4), (0.02, 0.19, 0.375), (0.92, 0.03, 0.14)), board(wood, (0, 0.10, 0.38), (1.15, 0.10, 0.17))
+        board(plain("ebony", [0.02, 0.018, 0.017], 0.35), (0.02, 0.212, 0.35), (0.90, 0.014, 0.085))
+        for dx, dz in ((0.48, 0.22), (0.48, -0.22), (-0.2, -0.22)):
+            foot = at(dx, 0.04, dz)
+            b.turned(wood, (foot[0], 0, foot[2]), [(0.03, 0), (0.035, 0.03), (0.022, 0.07), (0.045, foot[1] * 0.55), (0.05, foot[1] + 0.02)], sides=18, item="broken piano")
+        # The table, and the cloth that has been on it since nobody knows when.
+        tx, tz, high, wide, deep = 2.9, 2.3, 0.78, 1.25, 0.8
+        b.boxes(wood, [((tx, high - 0.03, tz), (wide, 0.06, deep))] + [((tx + sx * (wide / 2 - 0.08), high / 2 - 0.03, tz + sz * (deep / 2 - 0.08)), (0.08, high - 0.06, 0.08)) for sx in (-1, 1) for sz in (-1, 1)], item="table", tile=0.9)
+        b.quads(linen, [[(tx - wide / 2 - 0.02, high + 0.005, tz + deep / 2 + 0.02), (tx + wide / 2 + 0.02, high + 0.005, tz + deep / 2 + 0.02), (tx + wide / 2 + 0.02, high + 0.005, tz - deep / 2 - 0.02), (tx - wide / 2 - 0.02, high + 0.005, tz - deep / 2 - 0.02)]], item="table cloth", tile=0.5)
+        drape(b, linen, (tx - wide / 2 - 0.02, high + 0.004, tz - deep / 2 - 0.022), (wide + 0.04, 0, 0), (0, -0.52, 0), 36, 8, lambda u, v: -0.022 * v * (1 + math.sin(u * 40)), "table cloth", 0.5)
+        drape(b, linen, (tx - wide / 2 - 0.022, high + 0.004, tz + deep / 2 + 0.02), (0, 0, -deep - 0.04), (0, -0.46, 0), 26, 8, lambda u, v: -0.022 * v * (1 + math.sin(u * 27)), "table cloth", 0.5)
+        b.turned(iron, (tx - 0.3, high + 0.006, tz - 0.1), [(0.06, 0), (0.05, 0.02), (0.014, 0.04), (0.012, 0.16), (0.035, 0.19), (0.016, 0.2), (0.001, 0.2)], sides=20, item="candlestick", baked=False)
+        # The chair: a straight high back between two posts.
+        cx, cz, turn = 3.35, 1.25, -118
+        k = math.radians(turn)
+        here = lambda dx, y, dz: (cx + dx * math.cos(k) + dz * math.sin(k), y, cz - dx * math.sin(k) + dz * math.cos(k))
+        b.boxes(wood, [(here(0, 0.43, 0), (0.56, 0.06, 0.52), turn), (here(0, 0.95, -0.25), (0.46, 0.84, 0.035), turn)] + [(here(sx * 0.25, 0.72, -0.25), (0.06, 1.44, 0.06), turn) for sx in (-1, 1)] +
+                [(here(sx * 0.25, 0.34, 0.23), (0.06, 0.68, 0.06), turn) for sx in (-1, 1)] + [(here(sx * 0.25, 0.68, 0.0), (0.07, 0.04, 0.52), turn) for sx in (-1, 1)] + [(here(0, 0.14, sz * 0.23), (0.46, 0.05, 0.04), turn) for sz in (-1, 1)], item="high chair", tile=0.7)
+        balls(b, wood, [here(sx * 0.25, 1.49, -0.25) for sx in (-1, 1)], 0.045, "high chair", 14, baked=True)
+
+
+ALL = {"bureau": Bureau(), "cinema": Cinema(), "parlour": Parlour(), "vault": Vault(), "castle": Castle()}
