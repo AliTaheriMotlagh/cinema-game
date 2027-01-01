@@ -1,0 +1,2 @@
+29631f1 A fault of a test says what there was on the glass, and a finger goes to the place where it saw a card [skip ci]
+try-testFirstDayOnTheSet on iPhone 17e, iOS-26-5
