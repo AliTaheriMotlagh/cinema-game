@@ -1626,4 +1626,263 @@ PLAY cemetery1 ["camera.eyes", "camera.far", "camera.high", "camera.low", "camer
 ◇ Test case passing 1 argument id → "oath1" to "Nobody has their head in a wall while they play" started.
 ◇ Test case passing 1 argument id → "rooftop1" to "Nobody has their head in a wall while they play" started.
 ◇ Test case passing 1 argument id → "cemetery1" to "Nobody has their head in a wall while they play" started.
-✔ Test "Nobody has their head in a wall while they play" with 17 test 
+✔ Test "Nobody has their head in a wall while they play" with 17 test cases passed after 0.780 seconds.
+◇ Test "A version that somebody takes home shows what they saw on the set, from the first word to the last" started.
+◇ Test case passing 1 argument id → "subject1" to "A version that somebody takes home shows what they saw on the set, from the first word to the last" started.
+◇ Test case passing 1 argument one → (scene: "mask1", part: "a") to "A machine that knows its lines plays every part of every scene" started.
+◇ Test case passing 1 argument id → "secret1" to "A version that somebody takes home shows what they saw on the set, from the first word to the last" started.
+◇ Test case passing 1 argument id → "suitor1" to "A version that somebody takes home shows what they saw on the set, from the first word to the last" started.
+◇ Test case passing 1 argument id → "lesson1" to "A version that somebody takes home shows what they saw on the set, from the first word to the last" started.
+◇ Test case passing 1 argument one → (scene: "mask1", part: "b") to "A machine that knows its lines plays every part of every scene" started.
+◇ Test case passing 1 argument id → "screen1" to "A version that somebody takes home shows what they saw on the set, from the first word to the last" started.
+◇ Test case passing 1 argument id → "cure1" to "A version that somebody takes home shows what they saw on the set, from the first word to the last" started.
+◇ Test case passing 1 argument id → "enlist1" to "A version that somebody takes home shows what they saw on the set, from the first word to the last" started.
+◇ Test case passing 1 argument one → (scene: "oath1", part: "a") to "A machine that knows its lines plays every part of every scene" started.
+◇ Test case passing 1 argument id → "uniform1" to "A version that somebody takes home shows what they saw on the set, from the first word to the last" started.
+◇ Test case passing 1 argument id → "author1" to "A version that somebody takes home shows what they saw on the set, from the first word to the last" started.
+◇ Test case passing 1 argument one → (scene: "oath1", part: "b") to "A machine that knows its lines plays every part of every scene" started.
+◇ Test case passing 1 argument id → "park1" to "A version that somebody takes home shows what they saw on the set, from the first word to the last" started.
+◇ Test case passing 1 argument id → "murder1" to "A version that somebody takes home shows what they saw on the set, from the first word to the last" started.
+◇ Test case passing 1 argument one → (scene: "rooftop1", part: "a") to "A machine that knows its lines plays every part of every scene" started.
+◇ Test case passing 1 argument id → "ring1" to "A version that somebody takes home shows what they saw on the set, from the first word to the last" started.
+◇ Test case passing 1 argument one → (scene: "rooftop1", part: "b") to "A machine that knows its lines plays every part of every scene" started.
+◇ Test case passing 1 argument id → "thousand1" to "A version that somebody takes home shows what they saw on the set, from the first word to the last" started.
+◇ Test case passing 1 argument id → "mask1" to "A version that somebody takes home shows what they saw on the set, from the first word to the last" started.
+◇ Test case passing 1 argument one → (scene: "cemetery1", part: "a") to "A machine that knows its lines plays every part of every scene" started.
+◇ Test case passing 1 argument id → "oath1" to "A version that somebody takes home shows what they saw on the set, from the first word to the last" started.
+◇ Test case passing 1 argument one → (scene: "cemetery1", part: "b") to "A machine that knows its lines plays every part of every scene" started.
+◇ Test case passing 1 argument id → "rooftop1" to "A version that somebody takes home shows what they saw on the set, from the first word to the last" started.
+✔ Test "A machine that knows its lines plays every part of every scene" with 34 test cases passed after 167.942 seconds.
+◇ Test "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.run", scene: "subject1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument id → "cemetery1" to "A version that somebody takes home shows what they saw on the set, from the first word to the last" started.
+✔ Test "A version that somebody takes home shows what they saw on the set, from the first word to the last" with 17 test cases passed after 10.877 seconds.
+◇ Test "Whoever touches the desk sees it at once, the film is one press away, and in the end all is as it was" started.
+◇ Test case passing 1 argument one → (task: "set.run", scene: "screen1") to "A machine that knows the trade finishes every job" started.
+✔ Test "Whoever touches the desk sees it at once, the film is one press away, and in the end all is as it was" passed after 1.079 seconds.
+◇ Test "Whoever opens the desk sees the scene, and nobody takes the eye out of their hand" started.
+◇ Test case passing 1 argument id → "subject1" to "Whoever opens the desk sees the scene, and nobody takes the eye out of their hand" started.
+◇ Test case passing 1 argument id → "secret1" to "Whoever opens the desk sees the scene, and nobody takes the eye out of their hand" started.
+◇ Test case passing 1 argument id → "suitor1" to "Whoever opens the desk sees the scene, and nobody takes the eye out of their hand" started.
+◇ Test case passing 1 argument one → (task: "set.run", scene: "author1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument id → "lesson1" to "Whoever opens the desk sees the scene, and nobody takes the eye out of their hand" started.
+◇ Test case passing 1 argument id → "screen1" to "Whoever opens the desk sees the scene, and nobody takes the eye out of their hand" started.
+◇ Test case passing 1 argument one → (task: "set.run", scene: "thousand1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument id → "cure1" to "Whoever opens the desk sees the scene, and nobody takes the eye out of their hand" started.
+◇ Test case passing 1 argument id → "enlist1" to "Whoever opens the desk sees the scene, and nobody takes the eye out of their hand" started.
+◇ Test case passing 1 argument one → (task: "set.run", scene: "cemetery1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument id → "uniform1" to "Whoever opens the desk sees the scene, and nobody takes the eye out of their hand" started.
+◇ Test case passing 1 argument id → "author1" to "Whoever opens the desk sees the scene, and nobody takes the eye out of their hand" started.
+◇ Test case passing 1 argument one → (task: "set.slate", scene: "secret1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument id → "park1" to "Whoever opens the desk sees the scene, and nobody takes the eye out of their hand" started.
+◇ Test case passing 1 argument id → "murder1" to "Whoever opens the desk sees the scene, and nobody takes the eye out of their hand" started.
+◇ Test case passing 1 argument one → (task: "set.slate", scene: "cure1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument id → "ring1" to "Whoever opens the desk sees the scene, and nobody takes the eye out of their hand" started.
+◇ Test case passing 1 argument one → (task: "set.slate", scene: "park1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument id → "thousand1" to "Whoever opens the desk sees the scene, and nobody takes the eye out of their hand" started.
+◇ Test case passing 1 argument one → (task: "set.slate", scene: "mask1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument id → "mask1" to "Whoever opens the desk sees the scene, and nobody takes the eye out of their hand" started.
+◇ Test case passing 1 argument one → (task: "set.boom", scene: "suitor1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument id → "oath1" to "Whoever opens the desk sees the scene, and nobody takes the eye out of their hand" started.
+◇ Test case passing 1 argument id → "rooftop1" to "Whoever opens the desk sees the scene, and nobody takes the eye out of their hand" started.
+◇ Test case passing 1 argument id → "cemetery1" to "Whoever opens the desk sees the scene, and nobody takes the eye out of their hand" started.
+◇ Test case passing 1 argument one → (task: "set.boom", scene: "enlist1") to "A machine that knows the trade finishes every job" started.
+✔ Test "Whoever opens the desk sees the scene, and nobody takes the eye out of their hand" with 17 test cases passed after 17.821 seconds.
+◇ Test "The scene is played round whoever walks in it: it stops, goes slowly, goes back and begins again" started.
+✔ Test "The scene is played round whoever walks in it: it stops, goes slowly, goes back and begins again" passed after 1.625 seconds.
+◇ Test "From a cross on the floor one sees the film as it was, and reads why" started.
+◇ Test case passing 1 argument id → "subject1" to "From a cross on the floor one sees the film as it was, and reads why" started.
+◇ Test case passing 1 argument one → (task: "set.boom", scene: "murder1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument id → "uniform1" to "From a cross on the floor one sees the film as it was, and reads why" started.
+◇ Test case passing 1 argument id → "ring1" to "From a cross on the floor one sees the film as it was, and reads why" started.
+◇ Test case passing 1 argument one → (task: "set.boom", scene: "oath1") to "A machine that knows the trade finishes every job" started.
+✔ Test "From a cross on the floor one sees the film as it was, and reads why" with 3 test cases passed after 2.997 seconds.
+◇ Test "A director is content with what somebody feels, and hears nothing about how it was done" started.
+◇ Test case passing 1 argument one → (task: "set.lamp", scene: "lesson1") to "A machine that knows the trade finishes every job" started.
+✔ Test "A director is content with what somebody feels, and hears nothing about how it was done" passed after 1.194 seconds.
+◇ Test "Whoever talks to somebody in the middle of a scene gets an answer to every question, and has the desk back afterwards" started.
+◇ Test case passing 1 argument person → "nora" to "Whoever talks to somebody in the middle of a scene gets an answer to every question, and has the desk back afterwards" started.
+◇ Test case passing 1 argument person → "frank" to "Whoever talks to somebody in the middle of a scene gets an answer to every question, and has the desk back afterwards" started.
+◇ Test case passing 1 argument person → "viktor" to "Whoever talks to somebody in the middle of a scene gets an answer to every question, and has the desk back afterwards" started.
+◇ Test case passing 1 argument person → "leo" to "Whoever talks to somebody in the middle of a scene gets an answer to every question, and has the desk back afterwards" started.
+◇ Test case passing 1 argument one → (task: "set.lamp", scene: "uniform1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument person → "anna" to "Whoever talks to somebody in the middle of a scene gets an answer to every question, and has the desk back afterwards" started.
+◇ Test case passing 1 argument person → "helen" to "Whoever talks to somebody in the middle of a scene gets an answer to every question, and has the desk back afterwards" started.
+◇ Test case passing 1 argument person → "bruno" to "Whoever talks to somebody in the middle of a scene gets an answer to every question, and has the desk back afterwards" started.
+◇ Test case passing 1 argument person → "mina" to "Whoever talks to somebody in the middle of a scene gets an answer to every question, and has the desk back afterwards" started.
+◇ Test case passing 1 argument one → (task: "set.lamp", scene: "ring1") to "A machine that knows the trade finishes every job" started.
+✔ Test "Whoever talks to somebody in the middle of a scene gets an answer to every question, and has the desk back afterwards" with 8 test cases passed after 10.404 seconds.
+◇ Test "Whoever asks for another job in the middle of a scene has it at once" started.
+◇ Test case passing 1 argument id → "set.act" to "Whoever asks for another job in the middle of a scene has it at once" started.
+◇ Test case passing 1 argument id → "set.run" to "Whoever asks for another job in the middle of a scene has it at once" started.
+◇ Test case passing 1 argument id → "set.slate" to "Whoever asks for another job in the middle of a scene has it at once" started.
+◇ Test case passing 1 argument id → "set.boom" to "Whoever asks for another job in the middle of a scene has it at once" started.
+◇ Test case passing 1 argument id → "set.lamp" to "Whoever asks for another job in the middle of a scene has it at once" started.
+◇ Test case passing 1 argument id → "set.frame" to "Whoever asks for another job in the middle of a scene has it at once" started.
+◇ Test case passing 1 argument id → "set.match" to "Whoever asks for another job in the middle of a scene has it at once" started.
+◇ Test case passing 1 argument id → "set.call" to "Whoever asks for another job in the middle of a scene has it at once" started.
+◇ Test case passing 1 argument one → (task: "set.lamp", scene: "rooftop1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument id → "set.looks" to "Whoever asks for another job in the middle of a scene has it at once" started.
+◇ Test case passing 1 argument id → "set.direct" to "Whoever asks for another job in the middle of a scene has it at once" started.
+◇ Test case passing 1 argument id → "set.focus" to "Whoever asks for another job in the middle of a scene has it at once" started.
+◇ Test case passing 1 argument id → "set.mixer" to "Whoever asks for another job in the middle of a scene has it at once" started.
+◇ Test case passing 1 argument id → "set.dolly" to "Whoever asks for another job in the middle of a scene has it at once" started.
+◇ Test case passing 1 argument id → "set.finder" to "Whoever asks for another job in the middle of a scene has it at once" started.
+◇ Test case passing 1 argument one → (task: "set.frame", scene: "subject1") to "A machine that knows the trade finishes every job" started.
+✔ Test "Whoever asks for another job in the middle of a scene has it at once" with 14 test cases passed after 10.307 seconds.
+◇ Test "There is always a next step: watch, begin where somebody says, choose, and show it when the needle is in the green" started.
+✔ Test "There is always a next step: watch, begin where somebody says, choose, and show it when the needle is in the green" passed after 1.181 seconds.
+◇ Test "What the needles say in the picture is what the director says" started.
+◇ Test case passing 1 argument id → "subject1" to "What the needles say in the picture is what the director says" started.
+◇ Test case passing 1 argument id → "secret1" to "What the needles say in the picture is what the director says" started.
+◇ Test case passing 1 argument id → "suitor1" to "What the needles say in the picture is what the director says" started.
+◇ Test case passing 1 argument id → "lesson1" to "What the needles say in the picture is what the director says" started.
+◇ Test case passing 1 argument id → "screen1" to "What the needles say in the picture is what the director says" started.
+◇ Test case passing 1 argument id → "cure1" to "What the needles say in the picture is what the director says" started.
+◇ Test case passing 1 argument id → "enlist1" to "What the needles say in the picture is what the director says" started.
+◇ Test case passing 1 argument id → "uniform1" to "What the needles say in the picture is what the director says" started.
+◇ Test case passing 1 argument id → "author1" to "What the needles say in the picture is what the director says" started.
+◇ Test case passing 1 argument id → "park1" to "What the needles say in the picture is what the director says" started.
+◇ Test case passing 1 argument one → (task: "set.frame", scene: "screen1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument id → "murder1" to "What the needles say in the picture is what the director says" started.
+◇ Test case passing 1 argument id → "ring1" to "What the needles say in the picture is what the director says" started.
+◇ Test case passing 1 argument id → "thousand1" to "What the needles say in the picture is what the director says" started.
+◇ Test case passing 1 argument id → "mask1" to "What the needles say in the picture is what the director says" started.
+◇ Test case passing 1 argument id → "oath1" to "What the needles say in the picture is what the director says" started.
+◇ Test case passing 1 argument id → "rooftop1" to "What the needles say in the picture is what the director says" started.
+◇ Test case passing 1 argument id → "cemetery1" to "What the needles say in the picture is what the director says" started.
+✔ Test "What the needles say in the picture is what the director says" with 17 test cases passed after 5.250 seconds.
+◇ Test "Whoever has changed everything is led back, one hand after the other" started.
+◇ Test case passing 1 argument one → (task: "set.frame", scene: "author1") to "A machine that knows the trade finishes every job" started.
+✔ Test "Whoever has changed everything is led back, one hand after the other" passed after 1.390 seconds.
+◇ Test "In a silent film one hears what its cards say, and in every other one what is said" started.
+✔ Test "In a silent film one hears what its cards say, and in every other one what is said" passed after 2.366 seconds.
+◇ Test "Keys and a controller reach everything that lies on the desk" started.
+✔ Test "Keys and a controller reach everything that lies on the desk" passed after 0.001 seconds.
+◇ Test "Up and down go through the ways of a station, round and round" started.
+✔ Test "Up and down go through the ways of a station, round and round" passed after 0.969 seconds.
+◇ Test "Into a real film everybody wants to walk first, and there is always a next one" started.
+✔ Test "Into a real film everybody wants to walk first, and there is always a next one" passed after 0.001 seconds.
+◇ Test "The film and somebody's own version lie beside each other at the same moment" started.
+◇ Test case passing 1 argument id → "subject1" to "The film and somebody's own version lie beside each other at the same moment" started.
+◇ Test case passing 1 argument id → "secret1" to "The film and somebody's own version lie beside each other at the same moment" started.
+◇ Test case passing 1 argument id → "suitor1" to "The film and somebody's own version lie beside each other at the same moment" started.
+◇ Test case passing 1 argument id → "lesson1" to "The film and somebody's own version lie beside each other at the same moment" started.
+◇ Test case passing 1 argument id → "screen1" to "The film and somebody's own version lie beside each other at the same moment" started.
+◇ Test case passing 1 argument id → "cure1" to "The film and somebody's own version lie beside each other at the same moment" started.
+◇ Test case passing 1 argument id → "enlist1" to "The film and somebody's own version lie beside each other at the same moment" started.
+◇ Test case passing 1 argument id → "uniform1" to "The film and somebody's own version lie beside each other at the same moment" started.
+◇ Test case passing 1 argument id → "author1" to "The film and somebody's own version lie beside each other at the same moment" started.
+◇ Test case passing 1 argument id → "park1" to "The film and somebody's own version lie beside each other at the same moment" started.
+◇ Test case passing 1 argument id → "murder1" to "The film and somebody's own version lie beside each other at the same moment" started.
+◇ Test case passing 1 argument id → "ring1" to "The film and somebody's own version lie beside each other at the same moment" started.
+◇ Test case passing 1 argument id → "thousand1" to "The film and somebody's own version lie beside each other at the same moment" started.
+◇ Test case passing 1 argument id → "mask1" to "The film and somebody's own version lie beside each other at the same moment" started.
+◇ Test case passing 1 argument id → "oath1" to "The film and somebody's own version lie beside each other at the same moment" started.
+◇ Test case passing 1 argument id → "rooftop1" to "The film and somebody's own version lie beside each other at the same moment" started.
+◇ Test case passing 1 argument id → "cemetery1" to "The film and somebody's own version lie beside each other at the same moment" started.
+✔ Test "The film and somebody's own version lie beside each other at the same moment" with 17 test cases passed after 0.049 seconds.
+◇ Test "A version of a scene can be written down" started.
+✔ Test "A version of a scene can be written down" passed after 0.001 seconds.
+✔ Suite "Inside a scene" passed after 225.553 seconds.
+◇ Test case passing 1 argument one → (task: "set.frame", scene: "thousand1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.frame", scene: "cemetery1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.match", scene: "secret1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.match", scene: "cure1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.match", scene: "park1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.match", scene: "mask1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.call", scene: "suitor1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.call", scene: "enlist1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.call", scene: "murder1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.call", scene: "oath1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.looks", scene: "lesson1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.looks", scene: "uniform1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.looks", scene: "ring1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.looks", scene: "rooftop1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.direct", scene: "subject1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.direct", scene: "screen1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.direct", scene: "author1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.direct", scene: "thousand1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.direct", scene: "cemetery1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.inside", scene: "secret1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.inside", scene: "cure1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.inside", scene: "park1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.inside", scene: "mask1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.focus", scene: "suitor1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.focus", scene: "enlist1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.focus", scene: "murder1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.focus", scene: "oath1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.mixer", scene: "lesson1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.mixer", scene: "uniform1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.mixer", scene: "ring1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.mixer", scene: "rooftop1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.dolly", scene: "subject1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.dolly", scene: "screen1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.dolly", scene: "author1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.dolly", scene: "thousand1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.dolly", scene: "cemetery1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.finder", scene: "secret1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.finder", scene: "cure1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.finder", scene: "park1") to "A machine that knows the trade finishes every job" started.
+◇ Test case passing 1 argument one → (task: "set.finder", scene: "mask1") to "A machine that knows the trade finishes every job" started.
+✔ Test "A machine that knows the trade finishes every job" with 60 test cases passed after 151.771 seconds.
+◇ Test "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "subject1", part → "a" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "subject1", part → "b" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "secret1", part → "a" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "secret1", part → "b" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "suitor1", part → "a" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "suitor1", part → "b" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "lesson1", part → "a" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "lesson1", part → "b" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "screen1", part → "a" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "screen1", part → "b" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "cure1", part → "a" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "cure1", part → "b" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "enlist1", part → "a" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "enlist1", part → "b" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "uniform1", part → "a" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "uniform1", part → "b" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "author1", part → "a" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "author1", part → "b" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "park1", part → "a" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "park1", part → "b" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "murder1", part → "a" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "murder1", part → "b" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "ring1", part → "a" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "ring1", part → "b" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "thousand1", part → "a" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "thousand1", part → "b" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "mask1", part → "a" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "mask1", part → "b" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "oath1", part → "a" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "oath1", part → "b" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "rooftop1", part → "a" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "rooftop1", part → "b" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "cemetery1", part → "a" to "Whoever plays with one finger gets through every real scene, in either part" started.
+◇ Test case passing 2 arguments scene → "cemetery1", part → "b" to "Whoever plays with one finger gets through every real scene, in either part" started.
+✔ Test "Whoever plays with one finger gets through every real scene, in either part" with 34 test cases passed after 28.260 seconds.
+◇ Test "The finder says what is wrong with a picture, one thing at a time" started.
+◇ Test case passing 1 argument scene → "ring1" to "The finder says what is wrong with a picture, one thing at a time" started.
+◇ Test case passing 1 argument scene → "suitor1" to "The finder says what is wrong with a picture, one thing at a time" started.
+◇ Test case passing 1 argument scene → "cemetery1" to "The finder says what is wrong with a picture, one thing at a time" started.
+✔ Test "The finder says what is wrong with a picture, one thing at a time" with 3 test cases passed after 2.624 seconds.
+◇ Test "A dolly comes after the hands, stops where they stop, and runs into the wedge when nobody stops it" started.
+✔ Test "A dolly comes after the hands, stops where they stop, and runs into the wedge when nobody stops it" passed after 0.001 seconds.
+◇ Test "Every scene has a word with which the camera begins, somebody to go to, and room on the floor for the rails" started.
+◇ Test case passing 1 argument scene → "subject1" to "Every scene has a word with which the camera begins, somebody to go to, and room on the floor for the rails" started.
+◇ Test case passing 1 argument scene → "secret1" to "Every scene has a word with which the camera begins, somebody to go to, and room on the floor for the rails" started.
+◇ Test case passing 1 argument scene → "suitor1" to "Every scene has a word with which the camera begins, somebody to go to, and room on the floor for the rails" started.
+◇ Test case passing 1 argument scene → "lesson1" to "Every scene has a word with which the camera begins, somebody to go to, and room on the floor for the rails" started.
+◇ Test case passing 1 argument scene → "screen1" to "Every scene has a word with which the camera begins, somebody to go to, and room on the floor for the rails" started.
+◇ Test case passing 1 argument scene → "cure1" to "Every scene has a word with which the camera begins, somebody to go to, and room on the floor for the rails" started.
+◇ Test case passing 1 argument scene → "enlist1" to "Every scene has a word with which the camera begins, somebody to go to, and room on the floor for the rails" started.
+◇ Test case passing 1 argument scene → "uniform1" to "Every scene has a word with which the camera begins, somebody to go to, and room on the floor for the rails" started.
+◇ Test case passing 1 argument scene → "author1" to "Every scene has a word with which the camera begins, somebody to go to, and room on the floor for the rails" started.
+◇ Test case passing 1 argument scene → "park1" to "Every scene has a word with which the camera begins, somebody to go to, and room on the floor for the rails" started.
+◇ Test case passing 1 argument scene → "murder1" to "Every scene has a word with which the camera begins, somebody to go to, and room on the floor for the rails" started.
+◇ Test case passing 1 argument scene → "ring1" to "Every scene has a word with which the camera begins, somebody to go to, and room on the floor for the rails" started.
+◇ Test case passing 1 argument scene → "thousand1" to "Every scene has a word with which the camera begins, somebody to go to, and room on the floor for the rails" started.
+◇ Test case passing 1 argument scene → "mask1" to "Every scene has a word with which the camera begins, somebody to go to, and room on the floor for the rails" started.
+◇ Test case passing 1 argument scene → "oath1" to "Every scene has a word with which the camera begins, somebody to go to, and room on the floor for the rails" started.
+◇ Test case passing 1 argument scene → "rooftop1" to "Every scene has a word with which the camera
