@@ -1,0 +1,4 @@
+25 pictures
+frames: 47 a second on average, 11 at worst
+graphics memory: 271 MB at most
+Tools/tour.sh: line 103: 60628 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
