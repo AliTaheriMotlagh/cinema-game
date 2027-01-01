@@ -1,0 +1,14 @@
+65243 2505952 297.9   02:52 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
+  474 152720   1.0   41:56 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+  135  15648   0.8   42:12 /usr/libexec/dasd
+  483  10096   0.6   41:54 /usr/libexec/spotlightknowledged.updater
+ 1030  35984   0.3   41:06 /Users/runner/actions-runner/cached/bin/Runner.Worker
+  446   7568   0.3   42:01 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4315.
+Pages active:                                 173140.
+Pages inactive:                               172293.
+Pages speculative:                               671.
+Pages throttled:                                   0.
+Pages wired down:                              88457.
+Pages purgeable:                                 829.
