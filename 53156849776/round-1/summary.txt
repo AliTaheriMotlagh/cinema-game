@@ -2,3 +2,4 @@ b548472 In the picture house one gets past the knees of the others to every seat
 1 of 1 textures
 PASS textures (2 s)
 PASS films-secret+screen+cure+suitor (238 s)
+PASS look-cinema (6 s)
