@@ -2,7 +2,7 @@
 
 Silent, with cards. Read from "The General 1926 720p" on Wikimedia Commons and compared with the text on Wikisource. Only the scenes of the game.
 
-Status: In the United States everything that came out before 1931 is free.
+Status: In the United States everything that came out before 1932 is free.
 
 - `6:08` Your name?
 - `6:10` Johnnie Gray.

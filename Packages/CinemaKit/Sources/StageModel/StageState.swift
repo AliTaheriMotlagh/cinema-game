@@ -259,6 +259,8 @@ public struct SetManifest: Codable, Sendable {
     public var facing: Double?
     /// The studio round the set, when somebody walks about in it.
     public var hall: Hall?
+    /// Its stairs, step by step.
+    public var treads: [Tread]?
     public var vertexCount: Int
     public var indexCount: Int
 

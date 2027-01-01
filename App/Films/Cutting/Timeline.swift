@@ -171,7 +171,7 @@ struct Timeline: View {
             let from = line.time + work.lineWork(i).shift
             return work.parts(of: line.duration, from: from).compactMap { plot.box(.sound(.voices), $0.time, $0.time + $0.source.upperBound - $0.source.lowerBound) }
         case let .noise(id):
-            guard let noise = work.sound?.effects.first(where: { $0.id == id }), work.range.contains(noise.time) else { return [] }
+            guard let noise = work.effects.first(where: { $0.id == id }), work.range.contains(noise.time) else { return [] }
             let from = work.filmTime(of: noise.time)
             return [plot.box(.sound(.foley), from, from + max(desk.lengths[noise.sound] ?? 0.6, 0.3))].compactMap(\.self)
         case .steps: return [plot.box(.sound(.foley), 0, work.length)].compactMap(\.self)
@@ -188,7 +188,7 @@ struct Timeline: View {
         var out: [Pick] = page.changesPicture ? work.seams.map { .seam($0.id) } : []
         out += plot.clips.indices.map { .clip($0) }
         out += (work.performance?.lines ?? []).map { .line($0.line.index) }
-        out += (work.sound?.effects ?? []).map { .noise($0.id) }
+        out += work.effects.map { .noise($0.id) }
         return out + [.steps, .room, .music]
     }
 
@@ -301,7 +301,7 @@ struct Timeline: View {
             case .body(.music): work.shiftCue(to: was.stageTime(at: was.filmTime(of: was.cueInHand.start) + way))
             case let .body(.line(i)): work.change(line: i) { $0.shift = min(max(was.lineWork(i).shift + way, SceneWork.shiftReach.lowerBound), SceneWork.shiftReach.upperBound) }
             case let .body(.noise(id)):
-                guard let old = was.sound?.effects.first(where: { $0.id == id }) else { return }
+                guard let old = was.effects.first(where: { $0.id == id }) else { return }
                 work.changeSound { all in
                     guard let k = all.effects.firstIndex(where: { $0.id == id }) else { return }
                     all.effects[k].time = was.stageTime(at: was.filmTime(of: old.time) + way)
@@ -331,7 +331,7 @@ struct Timeline: View {
             guard let line = work.performance?.lines.first(where: { $0.line.index == i })?.line else { return nil }
             let from = work.filmTime(of: line.time + work.lineWork(i).shift)
             return from ... from + line.duration
-        case let .noise(id): return work.sound?.effects.first { $0.id == id }.map { work.filmTime(of: $0.time) }.map { $0 ... $0 + 0.5 }
+        case let .noise(id): return work.effects.first { $0.id == id }.map { work.filmTime(of: $0.time) }.map { $0 ... $0 + 0.5 }
         case let .seam(i): return work.seams.first { $0.id == i }.map { $0.time - 0.3 ... $0.time + 0.3 }
         case .steps, .room, .music: return nil
         }
@@ -377,7 +377,7 @@ struct Timeline: View {
         let row: [Pick] = switch page {
         case .edit, .mix: work.clips.indices.map { .clip($0) }
         case .dub: (work.performance?.lines ?? []).map { .line($0.line.index) }
-        case .sound: (work.performance?.lines ?? []).map { .line($0.line.index) } + (work.sound?.effects ?? []).map { .noise($0.id) } + [.steps, .room]
+        case .sound: (work.performance?.lines ?? []).map { .line($0.line.index) } + work.effects.map { .noise($0.id) } + [.steps, .room]
         case .music: [.music]
         }
         guard !row.isEmpty else { return }
@@ -407,7 +407,7 @@ struct Timeline: View {
         case let .line(i):
             guard let line = work.performance?.lines.first(where: { $0.line.index == i }) else { return "" }
             return "\(bench.names[line.actor] ?? ""): \(work.spoken(line.line.text))"
-        case let .noise(id): return work.sound?.effects.first { $0.id == id }.map { SoundThing.named($0.sound).name.said } ?? ""
+        case let .noise(id): return work.effects.first { $0.id == id }.map { SoundThing.named($0.sound).name.said } ?? ""
         case .steps: return say("Footsteps")
         case .room: return say("The air of the place")
         case .music: return say("Music")
@@ -548,7 +548,7 @@ struct Timeline: View {
                 context.fill(Path(roundedRect: CGRect(x: x - px(1.5), y: lane.maxY - px(9), width: px(3), height: px(7)), cornerRadius: px(1.5)), with: .color(picked == .steps ? .white : Theme.good.opacity(0.7)))
             }
         }
-        for noise in work.sound?.effects ?? [] {
+        for noise in work.effects {
             for box in boxes(.noise(noise.id), plot) where box.maxX > 0 && box.minX < plot.size.width {
                 drawClip(box, Theme.good, context, isPicked: picked == .noise(noise.id))
                 drawWaves(.foley, box, from: plot.time(box.minX), plot, context, tone: Theme.good)

@@ -44,7 +44,7 @@ public final class Troupe: Sendable {
         _ rig: ActorRig, track: ActorTrack, time: Double, heads: [String: SIMD3<Float>], own: String, seed: Double
     ) -> BodyPose {
         let place = track.place(at: time)
-        var blends: [ActorRig.Blend] = []
+        var blends: [ActorRig.Blend] = [], footing: Footing?
         if let i = track.clips.lastIndex(where: { $0.time <= time }) ?? track.clips.indices.first {
             let cue = track.clips[i]
             let fade = Float(min(1, max(0, (time - cue.time) / (cue.fade ?? 0.65))))
@@ -63,9 +63,16 @@ public final class Troupe: Sendable {
         } else if place.stride > 0 {
             let clip = Self.walkClip(place.gait, female: track.isFemale)
             let speed = Double(library.clips[clip]?.speed ?? 1.1)
-            // Feet advance with the ground covered, so they never skate.
-            for i in blends.indices { blends[i].weight *= 1 - place.stride }
-            blends.append(.init(clip: clip, time: place.walked / speed, weight: place.stride))
+            if let move = track.move(at: time), let climb = move.climb {
+                let gait = library.gait(clip), length = gait.cycle * gait.speed / 2, weight = place.stride * climb.stride(at: place.walked, length: length)
+                for i in blends.indices { blends[i].weight *= 1 - weight }
+                blends.append(.init(clip: clip, time: gait.left + climb.steps(at: place.walked, length: length) / 2 * gait.cycle, weight: weight))
+                footing = Self.footing(move, climb, rig, treads: track.treads ?? [], gone: place.walked, length: length, weight: place.stride * climb.share(at: place.walked))
+            } else {
+                // Feet advance with the ground covered, so they never skate.
+                for i in blends.indices { blends[i].weight *= 1 - place.stride }
+                blends.append(.init(clip: clip, time: place.walked / speed, weight: place.stride))
+            }
         }
         let look = look(track, time: time, heads: heads, own: own, seed: seed, walking: place.stride)
         let gestures = (track.gestures ?? []).filter { time > $0.time && time < $0.time + $0.duration }.map {
@@ -73,8 +80,19 @@ public final class Troupe: Sendable {
         }
         return rig.pose(
             blends: blends, over: gestures, library: library, position: place.position, facing: place.facing, lean: track.lean(at: time) * (1 - place.stride), look: look,
-            reaches: grasps(track, time: time, position: place.position, facing: place.facing), morphs: track.face(at: time, seed: seed)
+            reaches: grasps(track, time: time, position: place.position, facing: place.facing), treads: track.treads ?? [], footing: footing, morphs: track.face(at: time, seed: seed)
         )
+    }
+
+    /// Both feet of somebody on stairs, each on its step or on its way to the one after the next.
+    private static func footing(_ move: ActorTrack.Move, _ climb: Climb, _ rig: ActorRig, treads: [Tread], gone: Double, length: Double, weight: Float) -> Footing {
+        let start = SIMD2(move.from.x, move.from.z), road = SIMD2(move.to.x, move.to.z) - start, whole = Double(simd_length(road)), way = simd_normalize(road), aside = SIMD2(way.y, -way.x)
+        func foot(_ leg: [Int], isLeft: Bool) -> Footing.Foot {
+            let now = climb.foot(isLeft: isLeft, at: gone, of: whole, length: length) { treads.height(at: start + way * Float($0)) }
+            let ankle = rig.restPositions[leg[2]], at = start + way * Float(now.gone) + aside * (ankle.x * 0.8)
+            return .init(ankle: SIMD3(at.x, now.height + ankle.y + now.heel, at.y), heel: now.heel)
+        }
+        return Footing(left: foot(rig.legs[0], isLeft: true), right: foot(rig.legs[1], isLeft: false), weight: weight)
     }
 
     /// The gaits on either side of a speed, in step with each other, so that somebody can walk at any pace.
@@ -167,6 +185,12 @@ public final class Troupe: Sendable {
         return track.moves.flatMap { move -> [Double] in
             guard let clip = library.clips[Self.walkClip(move.gait, female: track.isFemale)], clip.speed > 0 else { return [] }
             let cycle = Double(clip.frames - 1) / library.rate
+            if let climb = move.climb {
+                let length = cycle * Double(clip.speed) / 2
+                func taken(_ t: Double) -> Int { Int(climb.steps(at: track.place(at: t).walked, length: length).rounded(.down)) }
+                let times = Array(stride(from: move.start + 0.02, to: move.end, by: 1.0 / 60))
+                return zip(times, times.dropFirst()).compactMap { taken($1) > taken($0) ? $1 : nil }
+            }
             var steps: [Double] = []
             var last = -1
             for t in stride(from: move.start, to: move.end, by: 1.0 / 60) {

@@ -2,7 +2,7 @@
 
 Silent, with cards. Read from "Girl Shy (1924)" on Wikimedia Commons and compared with the text on Wikisource. Only the scenes of the game.
 
-Status: In the United States everything that came out before 1931 is free.
+Status: In the United States everything that came out before 1932 is free.
 
 - `49:39` I’ve come to see when you’re going to publish my book.
 - `50:08` Do you call that thing a book? Why, it’s ridiculous—impossible—it’s a joke!

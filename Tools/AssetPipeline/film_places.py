@@ -885,11 +885,15 @@ class Castle:
     step = lambda k, rise=RISE, run=RUN, foot=FOOT: (foot - run * (k + 0.5), rise * (k + 1))  # the middle of a step, counted from 0: z and height
     marks = [mark("moonlight", "At the foot of the stairs, in the moonlight", 0.95, 0.72, 196), mark("foot", "On the lowest step", 0.72, step(0)[0], 190, y=step(0)[1]), mark("stairs", "Half way up the stairs", 0.05, step(4)[0], 16, y=step(4)[1]),
              mark("landing", "Above, before the web", 0.10, -3.72, 10, y=TOP), mark("web", "Behind the web", -0.45, -4.72, 20, y=TOP), mark("climb", "On the stairs, near the top", 0.85, step(6)[0], 196, y=step(6)[1]),
-             mark("window", "Below the window", 3.3, -0.5, -100), mark("door", "In the door", -3.55, 0.9, 92), mark("piano", "Beside the broken piano", -1.15, 2.35, 150), mark("middle", "In the middle of the hall", 0.3, 1.9, 180),
+             mark("flight", "On the second stairs, behind the pillar", -2.49, -4.58, 72, y=TOP + 3 * RISE), mark("window", "Below the window", 3.3, -0.5, -100), mark("door", "In the door", -3.55, 0.9, 92), mark("piano", "Beside the broken piano", -1.15, 2.35, 150), mark("middle", "In the middle of the hall", 0.3, 1.9, 180),
              mark("pillar", "Beside the pillar", -2.6, -1.15, 120), mark("chair", "On the high chair", 3.35, 1.25, -118, "sit")]
-    practicals = [practical("moon", "Moonlight through the window", [8.2, 6.6, -3.1], [-7.3, -6.3, 4.0], (0.16, 0.16), 5200, 7000, 38, shadow=True),
-                  practical("sky", "The night behind the glass", [4.1, 3.0, -1.35], [-1, -0.25, 0.1], (2.7, 2.6), 520, 8200, 168, shadow=False),
-                  practical("torch", "Candles behind the landing", [-2.9, 3.3, -4.6], [0.5, -0.6, 0.8], (0.3, 0.2), 210, 1950, 176, shadow=False, many=True)]
+    # What lies higher than the floor, for feet: the steps, the landing, and the flight behind the pillar.
+    treads = ([{"low": [-1.35, round(-0.55 - 0.31 * (k + 1), 3)], "high": [1.95, round(-0.55 - 0.31 * k, 3)], "height": round(0.155 * (k + 1), 3)} for k in range(9)] +
+              [{"low": [-4.4, -5.3], "high": [4.4, -3.34], "height": 1.395}] +
+              [{"low": [round(-2.04 - 0.30 * k, 3), -5.3], "high": [round(-1.74 - 0.30 * k, 3), -3.86], "height": round(1.395 + 0.155 * (k + 1), 3)} for k in range(8)])
+    practicals = [practical("moon", "Moonlight through the window", [8.2, 6.6, -3.1], [-7.3, -6.3, 4.0], (0.16, 0.16), 9500, 7000, 38, shadow=True),
+                  practical("sky", "The night behind the glass", [4.1, 3.0, -1.35], [-1, -0.25, 0.1], (2.7, 2.6), 800, 8200, 168, shadow=False),
+                  practical("torch", "Candles behind the landing", [-2.9, 3.3, -4.6], [0.5, -0.6, 0.8], (0.3, 0.2), 320, 1950, 176, shadow=False, many=True)]
 
     def build(self, b, lib):
         x0, x1, z0, z1, h, e = -4.4, 4.4, -5.3, 3.4, 5.6, 0.05
@@ -1068,7 +1072,7 @@ class Castle:
         rays = []
         for cx, cy in corners:
             c = np.array((cx, cy)) + (r.uniform(-0.08, 0.08), r.uniform(-0.05, 0.05))
-            rays.append(c), thread(hub, c, 0.03, r.uniform(0.0018, 0.0032), 9)
+            rays.append(c), thread(hub, c, 0.03, [float(q) for q in np.linspace(0.0009, r.uniform(0.0018, 0.0030), 9)], 9)
         # Round and round, sagging from ray to ray. Whole pieces of it are missing.
         for ring in range(1, 19):
             share = (ring / 19) ** 0.9
@@ -1085,6 +1089,18 @@ class Castle:
             thread(p, p + np.array((math.cos(a), math.sin(a))) * long, r.uniform(-0.05, 0.16), r.uniform(0.0008, 0.0028), 6)
         silk = plain("cobweb", [0.58, 0.58, 0.56], 0.75)
         tubes(b, silk, threads, "web", 4, casts=False)
+        # And she who made it, with her head down, as they all sit. A large one: the film has her run up a wall, and one sees every leg.
+        body, (cx, cy) = plain("spider", [0.045, 0.036, 0.030], 0.55), hub
+        cz = deep(hub) + 0.020
+        balls(b, body, [(cx, cy + 0.016, cz + 0.006)], 0.019, "spider", 20, squash=1.35, casts=False), balls(b, body, [(cx, cy - 0.021, cz + 0.002)], 0.0115, "spider", 16, squash=1.2, casts=False)
+        legs = []
+        for s in (-1, 1):
+            for way, long, up in ((68, 0.088, 0.9), (26, 0.066, 1.0), (-14, 0.064, 1.0), (-60, 0.086, 0.9)):
+                a = math.radians(-way)
+                dx, dy = s * math.cos(a), math.sin(a)
+                foot = (cx + dx * long, cy - 0.016 + dy * long)
+                legs.append(([(cx + dx * 0.008, cy - 0.018 + dy * 0.006, cz), (cx + dx * long * 0.34, cy - 0.016 + dy * long * 0.34, cz + 0.021 * up), (cx + dx * long * 0.74, cy - 0.016 + dy * long * 0.74, cz + 0.008), (*foot, deep(foot))], [0.0027, 0.0023, 0.0016, 0.0009]))
+        tubes(b, body, legs, "spider", 7, casts=False)
         # Smaller ones, in the corners of the parapet, over the piano and at the window.
         small = []
         for (ax, ay, az), (cx, cy, cz), (dx, dy, dz) in (((-1.5, 0.95, -0.66), (-1.95, 2.5, -2.66), (-1.5, 2.0, -2.9)), ((4.3, 1.5, 0.3), (4.3, 3.2, 0.5), (3.6, 1.0, 0.9)), ((-2.35, 1.02, 1.55), (-1.45, 0.75, 1.9), (-2.1, 0.1, 2.5))):

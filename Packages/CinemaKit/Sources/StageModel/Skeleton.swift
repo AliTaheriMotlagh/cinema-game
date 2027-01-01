@@ -181,6 +181,8 @@ public final class ActorRig: Sendable {
     public let leftFoot: Int, rightFoot: Int
     /// Shoulder, elbow and hand of both arms, and everything above the hips.
     let leftArm: [Int], rightArm: [Int], upper: [Bool]
+    /// Hip, knee, ankle and ball of both legs.
+    let legs: [[Int]]
     /// Every joint of the fingers, from the palm outwards, and how far it bends round something as thick as a pole.
     let leftFingers: [(bone: Int, bend: Float)], rightFingers: [(bone: Int, bend: Float)]
     /// Cheek, corner of the mouth, brow and shoulder of both sides, and the middle between the brows.
@@ -215,6 +217,7 @@ public final class ActorRig: Sendable {
         rightFoot = bone("R Foot")
         leftArm = ["L UpperArm", "L Forearm", "L Hand"].map(bone)
         rightArm = ["R UpperArm", "R Forearm", "R Hand"].map(bone)
+        legs = ["L", "R"].map { side in ["Thigh", "Calf", "Foot", "Toe0"].map { bone("\(side) \($0)") } }
         func fingers(_ side: String) -> [(bone: Int, bend: Float)] {
             var out: [(bone: Int, bend: Float)] = []
             for (i, one) in manifest.bones.enumerated() where one.parent >= 0 && one.name.hasPrefix("\(side) Finger") {
@@ -279,7 +282,7 @@ public final class ActorRig: Sendable {
     }
 
     public func pose(
-        blends: [Blend], over gestures: [Blend] = [], library: ClipLibrary, position: SIMD3<Float>, facing: Float, lean: Float = 0, look: Look?, reaches: [Reach] = [], morphs: [Float]
+        blends: [Blend], over gestures: [Blend] = [], library: ClipLibrary, position: SIMD3<Float>, facing: Float, lean: Float = 0, look: Look?, reaches: [Reach] = [], treads: [Tread] = [], footing: Footing? = nil, morphs: [Float]
     ) -> BodyPose {
         var root = SIMD3<Float>.zero
         var local: [simd_quatf]?
@@ -321,6 +324,8 @@ public final class ActorRig: Sendable {
             }
         }
         for i in 0 ..< count { resolve(i) }
+
+        if !treads.isEmpty { stand(on: treads, footing, position: position, ahead: turn.act(SIMD3(0, 0, 1)), positions: &positions, rotations: &rotations) }
 
         // Whoever leans forward bends a little in every joint of the back.
         if abs(lean) > 0.001 {
@@ -404,6 +409,43 @@ public final class ActorRig: Sendable {
         let newElbow = shoulder + way * along + out * beside, newHand = shoulder + way * far
         swing(arm[0], from: elbow - shoulder, to: newElbow - shoulder, positions: &positions, rotations: &rotations)
         swing(arm[1], from: positions[arm[2]] - positions[arm[1]], to: newHand - positions[arm[1]], positions: &positions, rotations: &rotations)
+    }
+
+    /// Puts both feet on the steps under them. Whoever goes up or down bends their knees a little more than on level floor.
+    private func stand(on treads: [Tread], _ footing: Footing?, position: SIMD3<Float>, ahead: SIMD3<Float>, positions: inout [SIMD3<Float>], rotations: inout [simd_quatf]) {
+        let share = footing?.weight ?? 0
+        let wanted = legs.enumerated().map { i, leg -> SIMD3<Float> in
+            let ankle = positions[leg[2]], ball = simd_mix(ankle, positions[leg[3]], SIMD3(repeating: 0.5))
+            // A foot in the air is on its way from one step to the next. One that carries somebody is on one of them.
+            let lift = max(0, ankle.y - position.y - restPositions[leg[2]].y)
+            let ground = treads.slope(at: SIMD2(ball.x, ball.z), along: SIMD2(ahead.x, ahead.z), over: min(0.3, lift * 3))
+            let own = SIMD3(ankle.x, ground + ankle.y - position.y, ankle.z)
+            return footing.map { simd_mix(own, (i == 0 ? $0.left : $0.right).ankle, SIMD3(repeating: share)) } ?? own
+        }
+        for i in positions.indices { positions[i].y -= 0.07 * legScale * share }
+        for (i, leg) in legs.enumerated() where simd_distance(positions[leg[2]], wanted[i]) > 1e-4 {
+            bend(leg, to: wanted[i], ahead: ahead, positions: &positions, rotations: &rotations)
+            guard let footing, share > 0.01 else { continue }
+            // The sole lies flat on the step, or stands on its toes.
+            let heel = (i == 0 ? footing.left : footing.right).heel, flat = simd_quatf(angle: atan2(ahead.x, ahead.z), axis: SIMD3(0, 1, 0)) * restRotations[leg[2]]
+            let tipped = simd_quatf(angle: asin(min(heel / 0.14, 0.8)), axis: simd_normalize(simd_cross(SIMD3(0, 1, 0), ahead))) * flat
+            turnOver(leg[2], by: simd_slerp(rotations[leg[2]], tipped, share) * rotations[leg[2]].inverse, positions: &positions, rotations: &rotations)
+        }
+    }
+
+    /// Bends a leg so that its ankle gets where it has to be. The knee stays on the side where it was, and the sole as it lay.
+    private func bend(_ leg: [Int], to wanted: SIMD3<Float>, ahead: SIMD3<Float>, positions: inout [SIMD3<Float>], rotations: inout [simd_quatf]) {
+        let hip = positions[leg[0]], knee = positions[leg[1]], sole = rotations[leg[2]]
+        let thigh = simd_distance(hip, knee), shin = simd_distance(knee, positions[leg[2]])
+        guard simd_distance(wanted, hip) > 1e-4 else { return }
+        let far = min(max(simd_distance(wanted, hip), abs(thigh - shin) + 0.02), (thigh + shin) * 0.999), way = simd_normalize(wanted - hip)
+        let along = (thigh * thigh - shin * shin + far * far) / (2 * far), beside = max(0, thigh * thigh - along * along).squareRoot()
+        var out = knee - hip + ahead * 0.05
+        out -= way * simd_dot(out, way)
+        out = simd_length(out) > 1e-4 ? simd_normalize(out) : ahead
+        swing(leg[0], from: knee - hip, to: way * along + out * beside, positions: &positions, rotations: &rotations)
+        swing(leg[1], from: positions[leg[2]] - positions[leg[1]], to: hip + way * far - positions[leg[1]], positions: &positions, rotations: &rotations)
+        turnOver(leg[2], by: sole * rotations[leg[2]].inverse, positions: &positions, rotations: &rotations)
     }
 
     /// Turns a bone and everything that hangs from it.

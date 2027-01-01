@@ -7,7 +7,7 @@ where somebody learns from it. It holds none of their pictures, sounds, lines or
 Nobody finds a film here because it can be watched on the internet. Many films stand on YouTube without being free, and nearly every
 famous Iranian film has an owner. *Haji Agha, the Cinema Actor*, the only silent film of Iran that is left, is so old that by the law of Iran it has none any more.
 
-The words of the eight films lie in [Transcripts](Transcripts), with the time at which each of them comes and with a mark on whatever nobody is sure of.
+The words of the nine films lie in [Transcripts](Transcripts), with the time at which each of them comes and with a mark on whatever nobody is sure of.
 How another one gets into the game is in [Architecture.md](Architecture.md), under "Adding a scene of a real film".
 
 Titles, years, directors and what is told about how a film was made were read on 30 and 31 December 2026, mostly on the page of each film in the
@@ -21,10 +21,10 @@ Their words, pictures and cuts are those of the film, and why nobody has to be a
 
 | Film | Year | Director | Scenes | Why it is free |
 |---|---|---|---|---|
-| Safety Last! (ایمنی آخر از همه) | 1923 | Fred C. Newmeyer and Sam Taylor | “Safety Last!: A New Idea” | An American film of 1923. In the United States everything that came out before 1931 is free. |
-| Girl Shy (دخترگریز) | 1924 | Fred C. Newmeyer and Sam Taylor | “Girl Shy: The Publisher”, “Girl Shy: Under the Tree” | An American film of 1924. In the United States everything that came out before 1931 is free. |
-| The Phantom of the Opera (شبح اپرا) | 1925 | Rupert Julian | “The Phantom of the Opera: The Mask”, “The Phantom of the Opera: The Oath”, “The Phantom of the Opera: On the Roof” | An American film of 1925, in the version of 1929. In the United States everything that came out before 1931 is free. |
-| The General (ژنرال) | 1926 | Buster Keaton and Clyde Bruckman | “The General: The Recruiting Office”, “The General: Annabelle” | An American film of 1926. In the United States everything that came out before 1931 is free. |
+| Safety Last! (ایمنی آخر از همه) | 1923 | Fred C. Newmeyer and Sam Taylor | “Safety Last!: A New Idea” | An American film of 1923. In the United States everything that came out before 1932 is free. |
+| Girl Shy (دخترگریز) | 1924 | Fred C. Newmeyer and Sam Taylor | “Girl Shy: The Publisher”, “Girl Shy: Under the Tree” | An American film of 1924. In the United States everything that came out before 1932 is free. |
+| The Phantom of the Opera (شبح اپرا) | 1925 | Rupert Julian | “The Phantom of the Opera: The Mask”, “The Phantom of the Opera: The Oath”, “The Phantom of the Opera: On the Roof” | An American film of 1925, in the version of 1929. In the United States everything that came out before 1932 is free. |
+| The General (ژنرال) | 1926 | Buster Keaton and Clyde Bruckman | “The General: The Recruiting Office”, “The General: Annabelle” | An American film of 1926. In the United States everything that came out before 1932 is free. |
 | Haji Agha, the Cinema Actor (حاجی آقا، آکتور سینما) | 1933 | Ovanes Ohanian | “Haji Agha: The Subject”, “Haji Agha: Parvin and Parviz”, “Haji Agha: The Suitor”, “Haji Agha: The Film School”, “Haji Agha: In the Cinema”, “Haji Agha: The Cure” | Iran protects a film for thirty years after it was first shown, and a script for fifty years after its writer has died. Ohanian died in 1961 at the latest. Iran and the United States have no treaty about copyright. |
 | His Girl Friday (منشی همه‌کاره‌ی او) | 1940 | Howard Hawks | “His Girl Friday: The Ring” | An American film of 1940. Its copyright was not renewed. The play is of 1928, and its copyright ended with the year 2023. |
 | D.O.A. (مرده هنگام ورود) | 1950 | Rudolph Maté | “D.O.A.: I Want to Report a Murder” | An American film of 1950. Its copyright was not renewed in time, and so it ended after twenty-eight years. |
@@ -32,7 +32,7 @@ Their words, pictures and cuts are those of the film, and why nobody has to be a
 
 ## What was decided while they were made
 
-Eighteen decisions behind these eight films can be made in the game (`Crossroads.swift`). They were read on 31 December 2026 and 1 January 2027 at these places, and each decision names its own:
+Nineteen decisions behind these nine films can be made in the game (`Crossroads.swift`). They were read on 31 December 2026 and 1 January 2027 at these places, and each decision names its own:
 silentfilm.org and the catalog of the American Film Institute (*Safety Last!*), the American Society of Cinematographers (*The Phantom*), the Oregon Encyclopedia and Turner Classic Movies
 (*The General*, *His Girl Friday*), Mental Floss (*Night of the Living Dead*) and the pages of the films in the English Wikipedia. Where the sources do not agree, the game says "it is said"
 or leaves it out. What would have come of the other ways nobody knows, and the game calls it a guess.
