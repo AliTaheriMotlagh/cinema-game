@@ -26,3 +26,16 @@ frames: 26 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-films-fa-lying-on-small (430 s)
 turn-pad on iPad Pro 11-inch (M5), iOS-26-5
+Test Case '-[RollCreditsUITests.TurningUITests testThePictureKeepsItsPlace]' passed (102.642 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtAShift]' passed (35.546 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheMenu]' passed (32.627 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtThePremiere]' passed (44.382 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheVoices]' passed (33.648 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInALesson]' passed (38.799 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInTheHouse]' passed (35.818 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheSet]' passed (88.521 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheTitle]' passed (86.811 seconds).
+	 Executed 9 tests, with 0 failures (0 unexpected) in 498.793 (498.846) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 498.793 (498.851) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 498.793 (498.855) seconds
+PASS turn-pad (825 s)

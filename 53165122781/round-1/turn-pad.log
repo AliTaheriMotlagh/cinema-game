@@ -812,3 +812,39 @@ Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheTitle]' started.
     t =    66.19s     Interface orientation changed to Landscape Left
     t =    66.28s     Wait for com.rollcredits.game to idle
     t =    66.44s     Wait for com.apple.springboard to idle
+    t =    71.14s Added attachment named 'title 1 right'
+    t =    71.28s Setting device orientation to Portrait
+    t =    71.29s     Device orientation changed to Portrait
+    t =    71.62s     Interface orientation changed to Portrait
+    t =    71.67s     Wait for com.rollcredits.game to idle
+    t =    71.99s     Wait for com.apple.springboard to idle
+    t =    74.96s Added attachment named 'title 2 standing'
+    t =    75.09s Setting device orientation to Landscape Left
+    t =    75.10s     Device orientation changed to Landscape Left
+    t =    75.30s     Interface orientation changed to Landscape Right
+    t =    75.34s     Wait for com.rollcredits.game to idle
+    t =    75.76s     Wait for com.apple.springboard to idle
+    t =    79.17s Added attachment named 'title 3 left'
+    t =    79.33s Pressing Home button
+    t =    82.04s Open com.rollcredits.game
+    t =    82.04s     Activate com.rollcredits.game
+    t =    82.10s         Wait for com.rollcredits.game to idle
+    t =    85.60s Added attachment named 'title 4 back from home'
+    t =    85.78s Tear Down
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheTitle]' passed (86.811 seconds).
+Test Suite 'TurningUITests' passed at 2027-01-01 17:26:03.362.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 498.793 (498.846) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2027-01-01 17:26:03.367.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 498.793 (498.851) seconds
+Test Suite 'Selected tests' passed at 2027-01-01 17:26:03.368.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 498.793 (498.855) seconds
+2027-01-01 17:26:04.804 xcodebuild[74588:208146] [MT] IDETestOperationsObserverDebug: 540.691 elapsed -- Testing started completed.
+2027-01-01 17:26:04.804 xcodebuild[74588:208146] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 17:26:04.804 xcodebuild[74588:208146] [MT] IDETestOperationsObserverDebug: 540.691 sec, +540.691 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-turn-pad.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
