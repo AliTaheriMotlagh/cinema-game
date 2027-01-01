@@ -23,3 +23,12 @@ PASS try-testTurningOnTheSet (198 s)
 PASS mac (453 s)
 Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:48:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
 play-mac on mac
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' passed (38.515 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' passed (56.753 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testMenuBar]' passed (13.491 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testOwnFilm]' passed (24.779 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' passed (15.087 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 148.625 (148.637) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 148.625 (148.638) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 148.625 (148.640) seconds
+PASS play-mac (184 s)
