@@ -669,7 +669,7 @@ extension Original {
         "oath1": Original(from: 2355, to: 2430, views: [
             View("The Phantom before his curtain", .closeB, from: SIMD3(-0.62, 1.55, 1.05), to: SIMD3(-0.98, 1.66, -1.0), lens: 42),
             View("At the pillar", .overB, from: SIMD3(1.1, 1.5, 3.1), to: SIMD3(2.0, 1.42, 0.7), lens: 46),
-            View("Both, and the steps between them", .master, from: SIMD3(0.45, 1.45, 5.0), to: SIMD3(0.68, 1.1, 0.6), lens: 32),
+            View("Both, and the steps between them", .master, from: SIMD3(0.45, 1.45, 5.0), to: SIMD3(0.86, 1.1, 0.6), lens: 32),
         ], cuts: [
             Cut(.opening, 0, film: 2355),
             Cut(.after(3, 1.7), 1, film: 2392, why: "He turns away, because he cannot bear it that she looks at him. The film waits for him at the pillar: first one sees the empty place, and then he comes into it."),

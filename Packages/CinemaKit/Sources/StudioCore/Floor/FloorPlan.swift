@@ -87,7 +87,7 @@ public struct FloorPlan: Sendable {
         "bureau": [Shelf(0.34, 0.785, -0.66, turn: 0.4), Shelf(-0.45, 0.785, -0.7, turn: -0.3)],
         "parlour": [Shelf(2.18, 0.926, 0.63, turn: 1.2), Shelf(-0.26, 0.744, -0.3, turn: 0.3)],
         "cinema": [Shelf(0.42, 0.903, 1.0, turn: 1.4), Shelf(0.42, 0.903, -0.7, turn: 1.7), Shelf(-0.95, 1.103, 0.5, turn: 1.5)],
-        "vault": [Shelf(2.62, 1.007, 1.0, turn: 1.4), Shelf(1.34, 1.414, -1.82, turn: 1.3), Shelf(1.74, 1.414, -1.2, turn: 1.8)],
+        "vault": [Shelf(2.62, 1.007, 1.0, turn: 1.4), Shelf(-2.86, 1.265, -1.4, turn: 1.3), Shelf(1.74, 1.414, -0.72, turn: 1.8)],
         "roof": [Shelf(-5.62, 0.47, -0.62, turn: 0.5), Shelf(-3.3, 0.321, 0.72, turn: 0.2)],
     ]
 
