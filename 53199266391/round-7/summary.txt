@@ -24,3 +24,9 @@ FAIL try-testFirstDayOnTheSet (961 s)
 try-InsideLyingInPersian on iPhone 17e, iOS-26-5
 AppUITests/GameTestCase.swift:14:88: error: sending 'self' risks causing data races
 FAIL try-InsideLyingInPersian (126 s)
+AppUITests/GameTestCase.swift:14:88: error: sending 'self' risks causing data races
+error: The file “RollCreditsUITests.abi.json” couldn’t be opened because there is no such file. (in target 'RollCreditsUITests' from project 'RollCredits')
+error: The file “RollCreditsUITests.swiftdoc” couldn’t be opened because there is no such file. (in target 'RollCreditsUITests' from project 'RollCredits')
+error: The file “RollCreditsUITests.swiftmodule” couldn’t be opened because there is no such file. (in target 'RollCreditsUITests' from project 'RollCredits')
+error: The file “RollCreditsUITests.swiftsourceinfo” couldn’t be opened because there is no such file. (in target 'RollCreditsUITests' from project 'RollCredits')
+FAIL tour-inside.arrival1-fa-lying-on-small (12 s)
