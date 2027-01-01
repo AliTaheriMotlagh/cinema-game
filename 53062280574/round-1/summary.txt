@@ -1,0 +1,3 @@
+4ebdc0a The saving of a film waits for the player already [skip ci]
+PASS ios (428 s)
+Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:50:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
