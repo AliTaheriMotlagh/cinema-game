@@ -2,3 +2,4 @@
 14 of 14 textures
 PASS textures (23 s)
 PASS look-castle (249 s)
+PASS people-castle-magnus.stairs+felix.moonlight (7 s)
