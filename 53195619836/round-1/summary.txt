@@ -16,3 +16,9 @@ frames: 33 a second on average, 2 at worst
 graphics memory: 321 MB at most
 Tools/tour.sh: line 103: 61941 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
 PASS tour-inside.mask1-fa-lying-on-mac (114 s)
+tour-dolly.oath1-fa-lying-on-mac on mac
+13 pictures
+frames: 36 a second on average, 2 at worst
+graphics memory: 327 MB at most
+Tools/tour.sh: line 103: 66904 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
+PASS tour-dolly.oath1-fa-lying-on-mac (124 s)
