@@ -34,6 +34,13 @@ struct LightingPlan {
     }
 }
 
+/// A flame that somebody carries about.
+struct Flame {
+    var id: String
+    var position: SIMD3<Float>
+    var lumens: Double
+}
+
 struct LightingBuilder {
     let state: StageState
     let manifest: SetManifest
@@ -43,6 +50,7 @@ struct LightingBuilder {
     let interest: SIMD3<Float>
     /// Illuminance measured on each grip piece last frame, in lux.
     let received: [String: SIMD3<Float>]
+    var flames: [Flame] = []
 
     private static let maxHalfAngle: Double = 70 * .pi / 180
 
@@ -52,6 +60,11 @@ struct LightingBuilder {
         for light in state.lights where light.isOn && light.dimmer > 0.001 { addLamp(light, to: &plan) }
         for practical in manifest.practicals(without: state.struck) { addPractical(practical, to: &plan) }
         for piece in state.grip where piece.kind != .flag { addBoard(piece, to: &plan) }
+        // A flame as tall as a thumb, which throws no shadow of its own: the hand that holds it is too near.
+        for flame in flames where flame.lumens > 0 {
+            add(id: flame.id, position: flame.position, direction: SIMD3(0, -1, 0), size: SIMD2(0.03, 0.03), candela: flame.lumens / (4 * .pi), colour: ColorScience.lampColor(kelvin: 1900),
+                beam: SIMD4(0, 0, 1, 0), halfAngle: Self.maxHalfAngle, isOmni: true, castsShadow: false, to: &plan)
+        }
         return plan
     }
 

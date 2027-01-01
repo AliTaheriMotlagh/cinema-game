@@ -101,6 +101,8 @@ public struct CastMember: Identifiable, Hashable, Sendable {
         CastMember(id: "laleh", name: "Laleh Arman", isFemale: true, note: "Quick, modern, and nobody’s daughter until she says so.", playingAge: 22...36, warmth: 0.7, menace: 0.35, comedy: 0.6, stillness: 0.55, dayRate: 1000),
         CastMember(id: "sam", name: "Sam Ferro", isFemale: false, note: "Restless, funny, never the same take twice.", playingAge: 22...32, warmth: 0.7, menace: 0.3, comedy: 0.9, stillness: 0.2, dayRate: 800),
         CastMember(id: "anton", name: "Anton Wolff", isFemale: false, note: "Plays whoever must not show his face. What is under the mask, he tells nobody before the take.", playingAge: 36...58, warmth: 0.3, menace: 0.95, comedy: 0.15, stillness: 0.85, dayRate: 1450),
+        CastMember(id: "magnus", name: "Magnus Arden", isFemale: false, note: "Says good evening, and the room gets colder. He never hurries, and he blinks when he is paid for it.", playingAge: 34...56, warmth: 0.25, menace: 0.95, comedy: 0.3, stillness: 0.95, dayRate: 1600),
+        CastMember(id: "felix", name: "Felix Lowe", isFemale: false, note: "So polite that you fear for him. Nobody can be afraid and friendly at the same time as he can.", playingAge: 24...38, warmth: 0.8, menace: 0.3, comedy: 0.7, stillness: 0.4, dayRate: 950),
     ]
 
     /// What the floor calls them, in the language of the game.

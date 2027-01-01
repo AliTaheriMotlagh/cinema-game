@@ -6,6 +6,7 @@ SIZE is the edge of the largest texture. The crew is never seen in close-up and 
 """
 import glob
 import pathlib
+import shutil
 import sys
 
 import bpy
@@ -136,6 +137,10 @@ def main():
             "position": [round(v, 6) for v in location],
             "rotation": [round(v, 7) for v in (rotation.x, rotation.y, rotation.z, rotation.w)],
         })
+    if actor in costumes.CARRIES:
+        carries = costumes.CARRIES[actor]
+        index[carries["bone"]] = len(bones)
+        bones.append({"name": carries["bone"], "parent": index["Bip01 R Hand"], "position": carries["at"], "rotation": [0, 0, 0, 1]})
     parents = [b["parent"] for b in bones]
     assert all(p < i for i, p in enumerate(parents))
 
@@ -170,10 +175,18 @@ def main():
         before = world.copy()
         costumes.ALL[actor](head_color, body_color, uv[of_head], vertex[of_head], world)
         costumes.turn(world, normal, vertex, triangles, np.linalg.norm(world - before, axis=1) > 2e-3)
-    for piece in costumes.SEWN[actor](world, vertex[triangles[material == head_index]]) if actor in costumes.SEWN else []:
+    if actor in costumes.GONE:
+        (x0, y0, x1, y1), high = costumes.GONE[actor]
+        at, tall = uv[triangles].mean(axis=1) * 900, world[vertex[triangles], 1].mean(axis=1)
+        stays = ~((material == body_index) & (at[:, 0] > x0) & (at[:, 0] < x1) & (900 - at[:, 1] > y0) & (900 - at[:, 1] < y1) & (tall > high))
+        triangles, material = triangles[stays], material[stays]
+    # Small things and flames are numbered behind the materials of the model.
+    things, flame = len(names), len(names) + 1
+    places = {name: bones[i]["position"] for name, i in index.items()}
+    for piece in costumes.SEWN[actor](world, vertex[triangles[material == head_index]], places) if actor in costumes.SEWN else []:
         points, normals, uvs, faces = (np.asarray(piece[k], t) for k, t in (("points", np.float32), ("normals", np.float32), ("uvs", np.float32), ("faces", np.int32)))
         along, turned = kit.tangents(points, normals, uvs, faces)
-        triangles, material = np.concatenate([triangles, faces + len(vertex)]), np.concatenate([material, np.full(len(faces), head_index if piece.get("picture") == "head" else body_index, material.dtype)])
+        triangles, material = np.concatenate([triangles, faces + len(vertex)]), np.concatenate([material, np.full(len(faces), {"things": things, "flame": flame}.get(piece.get("part"), head_index if piece.get("picture") == "head" else body_index), material.dtype)])
         vertex = np.concatenate([vertex, np.arange(len(points), dtype=vertex.dtype) + len(world)])
         world, normal, tangent = np.concatenate([world, points]), np.concatenate([normal, normals]), np.concatenate([tangent, along])
         sign, uv = np.concatenate([sign, turned]), np.concatenate([uv, uvs])
@@ -202,9 +215,11 @@ def main():
     is_skin = (material == body_index) & (is_hand | (np.isin(strongest[corner_vertex], skin_bones).any(axis=1) & close))
 
     part = np.select(
-        [is_eye, material == head_index, is_skin, material == body_index], [0, 1, 2, 3], default=4)
+        [material == things, material == flame, is_eye, material == head_index, is_skin, material == body_index], [5, 6, 0, 1, 2, 3], default=4)
+    if actor in costumes.SMOOTH:
+        part[part == 4] = -1
     parts = [("eye", "eye", "head"), ("face", "skin", "head"), ("skin", "skin", "body"),
-             ("wardrobe", "fabric", "body"), ("hair", "hair", "opacity")]
+             ("wardrobe", "fabric", "body"), ("hair", "hair", "opacity"), ("things", "standard", "head"), ("flame", "emissive", "head")]
 
     keys = {k.name: k for k in mesh.shape_keys.key_blocks}
     basis = np.empty(len(mesh.vertices) * 3, np.float32)
@@ -257,7 +272,7 @@ def main():
         if not len(chosen):
             continue
         submeshes.append({"name": name, "model": model, "texture": f"{costumes.CLOTHES.get(actor, actor) if texture == 'body' else actor}_{texture}",
-                          "indexStart": offset, "indexCount": int(chosen.size)})
+                          "indexStart": offset, "indexCount": int(chosen.size)} | ({"glow": costumes.GLOW} if name == "flame" else {}))
         indices.append(chosen.reshape(-1))
         offset += chosen.size
     indices = np.concatenate(indices).astype("<u4")
@@ -273,7 +288,7 @@ def main():
         "vertexCount": count, "indexCount": int(len(indices)), "morphCount": morph_count,
         "morphNames": [n.split("_", 3 if n.startswith("AA") else 2)[-1] for n in VISEMES + EXPRESSIONS],
         "skinTone": [round(float(v), 4) for v in tone],
-    })
+    } | ({"carries": costumes.CARRIES[actor]} if actor in costumes.CARRIES else {}))
 
     # Textures: gloss maps become roughness, everything goes to ASTC.
     temporary = pathlib.Path(bpy.app.tempdir)
@@ -286,6 +301,8 @@ def main():
         color[:, :, 3] = 1
         png = temporary / f"{actor}_{name}_base.png"
         save_png(color, png)
+        if name == "head" and actor in costumes.STUFF:  # cook_hair.py needs to see the hair as it is now
+            shutil.copy(png, pathlib.Path(stem).parent / f"{actor}_head_painted.png")
         jobs.append(((png, out / "textures" / f"{actor}_{name}_base.ktx", "color"), {"size": size}))
         gloss = halve(image(f"{stem}_specular.tga"))[:, :, :3].mean(axis=2)
         felt = costumes.FELT.get(actor, []) if name == "head" else []

@@ -10,7 +10,7 @@ public enum Foley {
             switch set.setFamily {
             case "alley": .wet
             case "desert": .sand
-            case "stage", "cafe", "interview", "ward", "yard", "vault": .concrete
+            case "stage", "cafe", "interview", "ward", "yard", "vault", "castle": .concrete
             case "roof": .wet
             default: .wood
             }
@@ -364,6 +364,13 @@ public enum Ambience {
             // There is a lake down here. Water falls into it from the vault, now near and now far away.
             sprinkle(every: 2.1, seed: 132) { dice in (drop(dice.pick(700 ... 1500), seed: UInt64(dice.next() * 9999)), dice.pick(0.012 ... 0.06)) }
             out = Room(seconds: 2.6, size: 1.8, brightness: 0.45, wet: 0.35).apply(out)
+        case "castle":
+            // The wind is at the tall window, and it finds every crack.
+            pour(.lowPass(130), .lowPass(140), gain: 0.075, seed: 141, swing: 0.45, period: 19)
+            pour(.bandPass(640, q: 5), .bandPass(590, q: 5), gain: 0.02, seed: 142, swing: 0.95, period: 7.9)
+            // And in the hills round it somebody makes music. Only at night, of course.
+            if isNight { sprinkle(every: 6.5, seed: 143) { dice in (howl(seed: UInt64(dice.next() * 9999)), dice.pick(0.02 ... 0.055)) } }
+            out = Room(seconds: 2.8, size: 1.9, brightness: 0.35, wet: 0.3).apply(out)
         case "yard":
             pour(.bandPass(420, q: 0.5), .bandPass(380, q: 0.5), gain: 0.022, seed: 91, swing: 0.5, period: 9.1)
             pour(.lowPass(150), .lowPass(140), gain: 0.035, seed: 92)
@@ -452,6 +459,29 @@ public enum Ambience {
             samples += [Float](repeating: 0, count: Int(Double(dice.pick(0.02 ... 0.09)) * Audio.rate))
         }
         return Room(seconds: 0.7, size: 1.5, brightness: 0.6, wet: 0.3).apply(Audio(mono: samples, pan: Double(dice.noise()) * 0.8), tail: 0.5)
+    }
+
+    /// A wolf far away. It climbs to its note, stays there as long as the breath lasts, and lets go of it. A second one answers a little higher or lower,
+    /// never on the same note: that is how three of them sound like twenty.
+    static func howl(seed: UInt64) -> Audio {
+        var dice = Dice(seed)
+        func one() -> Audio {
+            let length = Double(dice.pick(2.0 ... 3.4)), base = Double(dice.pick(340 ... 520)), pan = Double(dice.noise()) * 0.8, rate = Double(dice.pick(4.2 ... 5.6)), fall = Double(dice.pick(0.62 ... 0.8))
+            var turn = 0.0, breath = Biquad.bandPass(1100, q: 0.8)
+            let samples = (0 ..< Int(length * Audio.rate)).map { i -> Float in
+                let t = Double(i) / Audio.rate, u = t / length
+                let climb: Double = u < 0.16 ? 0.62 + 0.38 * sin(u / 0.16 * .pi / 2) : 1, sink: Double = u > 0.62 ? 1 - (1 - fall) * pow((u - 0.62) / 0.38, 1.6) : 1
+                let f: Double = base * climb * sink * (1 + 0.012 * sin(2 * .pi * rate * t) * min(1, u * 3))
+                turn += 2 * .pi * f / Audio.rate
+                let tone: Double = sin(turn) + 0.34 * sin(2 * turn) + 0.16 * sin(3 * turn) + 0.05 * sin(4 * turn)
+                let shape: Double = min(1, u / 0.12) * pow(min(1, (1 - u) / 0.34), 1.3)
+                return Float(tone * shape * 0.6) + breath.process(dice.noise()) * Float(shape * 0.10)
+            }
+            return Audio(mono: samples, pan: pan)
+        }
+        var out = one()
+        if dice.next() > 0.35 { out.add(one(), at: Double(dice.pick(0.7 ... 1.6)), gain: 0.7) }
+        return Room(seconds: 3.2, size: 1.9, brightness: 0.25, wet: 0.55).apply(out, tail: 1.4)
     }
 
     private static func cricket(seed: UInt64) -> Audio {

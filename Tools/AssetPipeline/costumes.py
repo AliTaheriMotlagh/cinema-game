@@ -330,7 +330,7 @@ def unmasked(head, body, uv, vertex, world):
         world[k, 2] -= 0.003 * hollow
 
 
-def papier_mache(world, _=None):
+def papier_mache(world, *_):
     """A mask that lies three millimetres before the face, from the forehead to the chin, with two holes for the eyes."""
     front = world[(world[:, 1] > 1.50) & (world[:, 1] < 1.742) & (world[:, 2] > -0.01) & (np.abs(world[:, 0]) < 0.10)]
     middle = np.array([0.0, 1.640, float(front[:, 2].max()) - 0.105])
@@ -382,7 +382,7 @@ def papier_mache(world, _=None):
 SCALP = [0, 2, 4, 6, 8.5, 11, 13.5, 16, 19, 22, 26, 30, 35, 40, 46, 52, 58, 64, 70, 76, 82, 87, 90]
 
 
-def scalp(world, faces):
+def scalp(world, faces, _=None):
     """One skin over forehead and skull: it comes out of the forehead so slowly that nobody sees where."""
     high = world[:, 1].max()
     top = world[(world[:, 1] > high - 0.09) & (np.hypot(world[:, 0], world[:, 2]) < 0.16)]
@@ -493,7 +493,7 @@ def pleats(a):
     return np.sin(13 * a + 0.8 * np.sin(3 * a))
 
 
-def cloak_and_brim(world, _=None):
+def cloak_and_brim(world, *_):
     """What the Red Death wears over all that: a cloak down to the ground with a collar that stands, and the brim of the hat."""
     n = 900
     rows = [(1.615, 0.150, 0.0), (1.56, 0.122, 0.0), (1.505, 0.096, 0.0), (1.480, 0.165, 0.03), (1.458, 0.230, 0.10), (1.41, 0.280, 0.22), (1.32, 0.312, 0.36), (1.18, 0.338, 0.5),
@@ -525,7 +525,246 @@ def cloak_and_brim(world, _=None):
     return [cloak, brim]
 
 
+# Small things have their colours in a corner of the picture of the head that the model leaves empty: where each of them lies, in 900ths.
+WAX, IRON, FLAME, GOLD, RIBBON, SILK, STRAW = ((340 + 80 * k, 660, 400 + 80 * k, 740) for k in range(7))
+
+
+def swatches(head, colours):
+    """Paints those corners, a little beyond their edge, so that the smaller copies of the picture keep their colour too."""
+    n = 900
+    for (x0, y0, x1, y1), colour in colours.items():
+        lay(head, box(head, (x0 - 8) / n, (y0 - 8) / n, (x1 + 8) / n, (y1 + 8) / n), colour)
+
+
+def count(head, body, uv, vertex, world):
+    """Count Dracula (1931): evening dress with a white waistcoat, black hair that is combed back from a point over the forehead, and a pale face."""
+    n = 900
+    v, u = np.mgrid[0:head.shape[0], 0:head.shape[1]]
+    x, y = (u + 0.5) / head.shape[1] * n, (head.shape[0] - v - 0.5) / head.shape[0] * n
+    light = head[:, :, :3].mean(axis=2)
+    warm = np.clip((head[:, :, 0] - head[:, :, 2] * 1.18) / 0.06, 0, 1) * np.clip((light - 0.30) / 0.15, 0, 1)
+    below = np.clip((y - 90) / 20, 0, 1) * np.clip((610 - y) / 10, 0, 1)
+    # Less blood in the skin, and shadows under the cheekbones and round the eyes.
+    grey = head[:, :, :3] @ np.array((0.3, 0.55, 0.15))
+    for c, tone in enumerate((1.05, 0.99, 0.93)):
+        head[:, :, c] += (grey * tone - head[:, :, c]) * 0.55 * below * warm
+    lips = np.maximum(spot(head, 448, 372, 46, 20, 0.5), 0)
+    lay(head, 0.45 * lips, (0.34, 0.11, 0.11))
+    for side in (-1, 1):
+        head[:, :, :3] *= (1 - 0.20 * spot(head, 448 + side * 108, 352, 46, 66, 0.9) - 0.16 * spot(head, 448 + side * 62, 268, 48, 20, 0.9))[..., None]
+        brow = [(448 + side * a, b) for a, b in ((26, 240), (60, 222), (108, 219), (124, 231), (104, 228), (60, 235))]
+        lay(head, 0.75 * inside(head, [(a / n, b / n) for a, b in brow], 9), (0.045, 0.032, 0.028))
+    # The hair: everything that was dark up there, and the point over the forehead. Every strand runs back from it.
+    hair = np.clip((0.34 - light) / 0.10, 0, 1) * np.clip((330 - y) / 12, 0, 1)
+    point = inside(head, [(a / n, b / n) for a, b in ((330, 100), (372, 106), (408, 116), (432, 130), (448, 143), (464, 130), (488, 116), (524, 106), (566, 100), (566, 60), (330, 60))], 12)
+    hair = np.maximum(hair, point)
+    strands = np.random.default_rng(31).random(4000)
+    way = np.where(np.abs(x - 448) < 150, x * 2.1, x * 1.1 + y * 1.5)
+    line = (way * 2.2).astype(int) % 4000
+    shade = 0.55 * strands[line] + 0.45 * strands[(way * 0.55).astype(int) % 4000]
+    lay(head, hair, (0, 0, 0))
+    head[:, :, :3] += (hair * (0.016 + 0.040 * shade ** 2))[..., None] * np.array((1.0, 0.93, 0.9))
+
+    # The suit is black, and where it is open there is a waistcoat of white pique over a starched shirt.
+    light = body[:, :, :3].mean(axis=2)
+    cloth = np.clip((0.26 - light) / 0.06, 0, 1)
+    body[:, :, :3] *= (1 - 0.55 * cloth)[..., None]
+    shirt = inside(body, [(a / n, b / n) for a, b in ((398, 405), (420, 398), (480, 398), (502, 405), (502, 470), (480, 520), (452, 560), (420, 520), (398, 470))], 3)
+    dye(body, shirt * np.clip((light - 0.25) / 0.1, 0, 1), (0.86, 0.85, 0.82), 0.62)
+    cuffs = np.clip((light - 0.30) / 0.08, 0, 1) * (box(body, 250 / n, 110 / n, 340 / n, 275 / n) + box(body, 560 / n, 110 / n, 650 / n, 275 / n) + box(body, 270 / n, 345 / n, 352 / n, 500 / n) + box(body, 548 / n, 345 / n, 632 / n, 500 / n))
+    dye(body, np.clip(cuffs, 0, 1), (0.84, 0.83, 0.80), 0.62)
+    front = [(a / n, b / n) for a, b in ((430, 497), (450, 556), (470, 497), (494, 492), (501, 560), (500, 628), (482, 654), (466, 640), (451, 662), (436, 640), (420, 654), (402, 628), (400, 560), (407, 492))]
+    white = inside(body, front, 3)
+    h, w = body.shape[:2]
+    bv, bu = np.mgrid[0:h, 0:w]
+    bx, by = (bu + 0.5) / w * n, (h - bv - 0.5) / h * n
+    pique = 0.84 + 0.05 * np.sin(bx * 2.6) * np.sin(by * 2.6)
+    round_it = 1 - 0.30 * np.clip(np.abs(bx - 450) / 52, 0, 1) ** 3
+    lay(body, white, (0, 0, 0))
+    body[:, :, :3] += (white * pique * round_it)[..., None] * np.array((1.0, 0.985, 0.95))
+    for edge in (lambda: np.abs(bx - 450), ):
+        body[:, :, :3] *= (1 - 0.35 * white * np.clip(1 - edge() / 1.3, 0, 1) * (by > 556))[..., None]
+    for k in range(4):
+        body[:, :, :3] *= (1 - 0.45 * np.clip(np.hypot(bx - 456, by - 574 - 21 * k) < 3.4, 0, 1) * (np.hypot(bx - 455.4, by - 573.4 - 21 * k) > 2.2))[..., None]
+    swatches(head, {WAX: (0.80, 0.74, 0.60), IRON: (0.045, 0.042, 0.04), GOLD: (0.78, 0.60, 0.30), RIBBON: (0.10, 0.014, 0.018), SILK: (0.88, 0.87, 0.84), FLAME: (1.0, 0.72, 0.34)})
+
+
+def traveller(head, body, uv, vertex, world):
+    """Renfield (1931): a dark tie with slanting stripes instead of the red one, and a hat of light felt in his hand."""
+    n = 900
+    h, w = body.shape[:2]
+    v, u = np.mgrid[0:h, 0:w]
+    x, y = (u + 0.5) / w * n, (h - v - 0.5) / h * n
+    red = np.clip((body[:, :, 0] - body[:, :, 2] * 1.6 - 0.05) / 0.08, 0, 1) * (y > 755) * (x > 300) * (x < 560)
+    folds = body[:, :, :3].mean(axis=2) / 0.30
+    stripe = np.clip((np.sin((x * 0.8 + y) * 0.42) - 0.25) * 4, 0, 1)
+    colour = np.array((0.055, 0.05, 0.075))[None, None] * (1 - stripe[..., None]) + np.array((0.50, 0.46, 0.40))[None, None] * stripe[..., None]
+    body[:, :, :3] += (colour * np.clip(folds, 0.4, 1.3)[..., None] - body[:, :, :3]) * red[..., None]
+    swatches(head, {STRAW: (0.60, 0.55, 0.46), RIBBON: (0.02, 0.018, 0.02)})
+
+
+def spun(profile, middle, swatch, weights, sides=20, tilt=None, **more):
+    """A thing off a lathe: (radius, height) from below. All of it has the colour of one corner of the picture."""
+    import stagekit as kit
+    points, normals, _, uvs, faces = kit.lathe(profile, sides)
+    if tilt is not None:
+        points, normals = points @ np.asarray(tilt).T, normals @ np.asarray(tilt).T
+    x0, y0, x1, y1 = swatch
+    uvs = np.stack([(x0 + (x1 - x0) * uvs[:, 0]) / 900, 1 - (y0 + (y1 - y0) * np.clip((points[:, 1] - points[:, 1].min()) / max(np.ptp(points[:, 1]), 1e-6), 0, 1)) / 900], 1)
+    return {"points": points + np.asarray(middle), "normals": normals, "uvs": uvs, "faces": faces, "weights": [weights] * len(points), "picture": "head", **more}
+
+
+def flat(outline, middle, thick, swatch, weights, lean=0.0, **more):
+    """A thing cut out of a sheet, with a rim: an outline of (left, up) round its middle, which looks ahead."""
+    o = np.asarray(outline, float)
+    area = np.sum(o[:, 0] * np.roll(o[:, 1], -1) - np.roll(o[:, 0], -1) * o[:, 1])
+    o = o[::-1] if area < 0 else o
+    k = len(o)
+    c, s_ = np.cos(lean), np.sin(lean)
+    place = lambda q, z: np.stack([q[:, 0], q[:, 1] * c + z * s_, z * c - q[:, 1] * s_], 1)
+    front, back = place(np.vstack([[0, 0], o]), np.full(k + 1, thick / 2)), place(np.vstack([[0, 0], o]), np.full(k + 1, -thick / 2))
+    ahead = place(np.zeros((1, 2)), np.array([1.0]))[0]
+    rim = np.concatenate([front[1:], back[1:]])
+    out = place(o, np.zeros(k))
+    out /= np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-9)
+    points = np.concatenate([front, back, rim])
+    normals = np.concatenate([np.tile(ahead, (k + 1, 1)), np.tile(-ahead, (k + 1, 1)), out, out])
+    j, j2 = np.arange(k), np.roll(np.arange(k), -1)
+    a, b = k + 1, 2 * (k + 1)
+    faces = np.concatenate([np.stack([np.zeros(k, int), 1 + j, 1 + j2], 1), np.stack([np.full(k, a), a + 1 + j2, a + 1 + j], 1), np.stack([b + j, b + k + j, b + k + j2], 1), np.stack([b + j, b + k + j2, b + j2], 1)])
+    x0, y0, x1, y1 = swatch
+    span = np.ptp(points[:, :2], axis=0) + 1e-6
+    uvs = np.stack([(x0 + (x1 - x0) * (points[:, 0] - points[:, 0].min()) / span[0]) / 900, 1 - (y0 + (y1 - y0) * (points[:, 1].max() - points[:, 1]) / span[1]) / 900], 1)
+    return {"points": points + np.asarray(middle), "normals": normals, "uvs": uvs, "faces": faces, "weights": [weights] * len(points), "picture": "head", **more}
+
+
+def bow(middle, back, swatch, weights):
+    """A white tie: two wings that are thin at the knot and full at the end, with a fold in them, and the knot."""
+    out = []
+    for side in (-1, 1):
+        u, v = np.meshgrid(np.linspace(0, 1, 13), np.linspace(-1, 1, 15))
+        half = np.interp(u, [0, 0.25, 0.75, 1], [0.0065, 0.0125, 0.0195, 0.0185]) * (1 - 0.10 * np.clip((u - 0.85) / 0.15, 0, 1) * (1 - np.abs(v)))
+        full = 0.0095 * np.sqrt(np.clip(1 - v ** 2, 0, 1)) * (0.65 + 0.35 * np.sin(np.clip(u * 1.15, 0, 1) * np.pi)) * (1 - 0.35 * np.exp(-(v / 0.25) ** 2) * (1 - u))
+        points = np.stack([side * (0.004 + 0.043 * u), v * half, full + 0.002 - 0.010 * u ** 2], -1)
+        uvs = np.stack([(swatch[0] + (swatch[2] - swatch[0]) * u) / 900, 1 - (swatch[1] + (swatch[3] - swatch[1]) * (v + 1) / 2) / 900], -1)
+        piece = grid(points, uvs, [weights] * u.size, turned=side < 0)
+        out.append(piece)
+    a, v = np.meshgrid(np.linspace(-1.9, 1.9, 13), np.linspace(-1, 1, 9))
+    points = np.stack([np.sin(a) * 0.0085, v * 0.0095, np.cos(a) * 0.0075 * (1 - 0.25 * v ** 4) + 0.006], -1)
+    uvs = np.stack([(swatch[0] + 30 + 8 * a) / 900, 1 - (swatch[1] + 40 + 30 * v) / 900], -1)
+    out.append(grid(points, uvs, [weights] * a.size))
+    c, s_ = np.cos(back), np.sin(back)
+    lean = np.array([[1, 0, 0], [0, c, s_], [0, -s_, c]]).T
+    for piece in out:
+        if (piece["normals"][: len(piece["normals"]) // 2, 2]).mean() < 0:
+            piece["normals"], piece["faces"] = -piece["normals"], piece["faces"][:, ::-1]
+        piece |= {"points": piece["points"] @ lean.T + np.asarray(middle), "normals": piece["normals"] @ lean.T, "picture": "head", "part": "things"}
+    return out
+
+
+def cape(bones):
+    """A cape that hangs from the neck over both shoulders and is open in front. It goes along with the arms: whoever spreads them spreads it.
+
+    It is cut for somebody whose arms hang down. The model holds them away from the body, so every point is taken back to where it has to be
+    there, in order to come out right when the arms go down."""
+    n = 900
+    rows = [(1.600, 0.118, 0.0), (1.560, 0.112, 0.0), (1.515, 0.102, 0.0), (1.492, 0.120, 0.02), (1.478, 0.172, 0.05), (1.462, 0.222, 0.10), (1.43, 0.258, 0.16), (1.37, 0.285, 0.26), (1.27, 0.305, 0.38), (1.14, 0.325, 0.5),
+            (1.00, 0.350, 0.62), (0.84, 0.382, 0.74), (0.68, 0.414, 0.84), (0.52, 0.444, 0.92), (0.36, 0.470, 0.97), (0.20, 0.492, 1.0), (0.09, 0.505, 1.0)]
+    columns = 141
+    points, uvs, weights = np.zeros((len(rows), columns, 3)), np.zeros((len(rows), columns, 2)), []
+    for i, (y, r, low) in enumerate(rows):
+        gap = np.radians(np.interp(y, [0.09, 0.9, 1.3, 1.45, 1.49, 1.52, 1.60], [62, 60, 58, 50, 34, 42, 66]))
+        a = np.linspace(gap, 2 * np.pi - gap, columns)
+        folds = 1 + low * (0.080 * pleats(a) + 0.022 * np.sin(29 * a))
+        depth = np.interp(y, [0.09, 1.0, 1.40, 1.48, 1.52, 1.60], [0.90, 0.78, 0.60, 0.72, 0.95, 1.0])
+        points[i, :, 0], points[i, :, 1], points[i, :, 2] = np.sin(a) * r * folds, y + 0.010 * low * np.sin(5 * a), np.cos(a) * r * depth * folds - 0.022 - 0.045 * low
+        if y > 1.53:  # the points of the collar lean outwards
+            points[i, :, 1] -= 0.035 * np.abs(np.cos(a / 2)) ** 3 * (y - 1.53) / 0.07
+        uvs[i, :, 0], uvs[i, :, 1] = np.linspace(360, 540, columns) / n, 1 - (40 + 330 * i / (len(rows) - 1)) / n
+        pelvis, side = float(np.interp(y, [0.5, 1.15], [0.55, 0.0])), np.sin(a)
+        share = float(np.interp(y, [0.1, 0.6, 1.15, 1.40, 1.47], [0.42, 0.55, 0.62, 0.45, 0.0])) * np.clip((np.abs(side) - 0.35) / 0.5, 0, 1) ** 1.3
+        for part, on_left in zip(share, side > 0):
+            if y > 1.50:
+                weights.append({"Bip01 Neck": 0.35, "Bip01 Spine2": 0.65})
+            else:
+                rest = 1 - part
+                weights.append({k: w for k, w in (("Bip01 L UpperArm" if on_left else "Bip01 R UpperArm", part), ("Bip01 Spine2", rest * (1 - pelvis)), ("Bip01 Pelvis", rest * pelvis)) if w > 1e-4})
+    # Where the upper arm goes when it hangs: from the way it has in the model to one that is nearly straight down.
+    flat_points = points.reshape(-1, 3)
+    for side in ("L", "R"):
+        shoulder, elbow = (np.array(bones[f"Bip01 {side} {part}"], float) for part in ("UpperArm", "Forearm"))
+        way = (elbow - shoulder) / np.linalg.norm(elbow - shoulder)
+        hang = np.array((np.sign(shoulder[0]) * 0.20, -1.0, 0.02))
+        hang /= np.linalg.norm(hang)
+        axis, cosine = np.cross(way, hang), way @ hang
+        k = np.array([[0, -axis[2], axis[1]], [axis[2], 0, -axis[0]], [-axis[1], axis[0], 0]])
+        rotation = np.eye(3) + k + k @ k / (1 + cosine)
+        for j, bound in enumerate(weights):
+            part = bound.get(f"Bip01 {side} UpperArm", 0)
+            if part:
+                mixed = part * rotation + (1 - part) * np.eye(3)
+                flat_points[j] = np.linalg.solve(mixed, flat_points[j] - part * (shoulder - rotation @ shoulder))
+    return grid(flat_points.reshape(points.shape), uvs, weights)
+
+
+def cape_and_candle(world, _, bones):
+    """What a Count wears over his evening dress, and what he has in his hand: a cape, a white tie, a medal on a ribbon, and a candle."""
+    chest = {"Bip01 Spine2": 1.0}
+    neck = {"Bip01 Spine2": 0.6, "Bip01 Neck": 0.4}
+    out = [cape(bones)]
+    out += bow((0, 1.480, 0.090), 0.25, SILK, neck)
+    out.append(flat([(-0.011, 0.030), (0.011, 0.030), (0.011, -0.018), (0, -0.030), (-0.011, -0.018)], (0, 1.432, 0.112), 0.003, RIBBON, chest, lean=-0.42, part="things"))
+    star = [(r * np.sin(a), r * np.cos(a)) for k, a in enumerate(np.linspace(0, 2 * np.pi, 17)[:-1]) for r in ((0.027 if k % 4 == 0 else 0.022) if k % 2 == 0 else 0.0125,)]
+    out.append(flat(star, (0, 1.384, 0.137), 0.005, GOLD, chest, lean=-0.34, part="things"))
+    turned = np.array([[1, 0, 0], [0, np.cos(-0.34), np.sin(-0.34)], [0, -np.sin(-0.34), np.cos(-0.34)]]) @ np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]])
+    out.append(spun([(0.001, 0.0), (0.008, 0.001), (0.0085, 0.003), (0.006, 0.0055), (0.001, 0.0062)], (0, 1.384, 0.139), RIBBON, chest, 16, tilt=turned, part="things"))
+
+    hand = {"Carried": 1.0}
+    palm = np.array(CARRIES["magnus"]["at"])
+    out.append(spun([(0.001, -0.100), (0.011, -0.098), (0.016, -0.088), (0.010, -0.074), (0.0085, -0.050), (0.010, 0.0), (0.0085, 0.040), (0.012, 0.052), (0.018, 0.058), (0.012, 0.064), (0.014, 0.070), (0.036, 0.078), (0.043, 0.088), (0.041, 0.089),
+                     (0.032, 0.082), (0.017, 0.080), (0.017, 0.100), (0.0145, 0.101)], palm, IRON, hand, 28, part="things"))
+    drips = [(0.0145, 0.085), (0.0150, 0.120), (0.0140, 0.160), (0.0146, 0.200), (0.0138, 0.228), (0.0125, 0.2335), (0.0080, 0.2310), (0.001, 0.2295)]
+    out.append(spun(drips, palm, WAX, hand, 24, part="things"))
+    runs = np.random.default_rng(4)
+    for a in (0.4, 1.9, 2.6, 4.1, 5.4):
+        long = runs.uniform(0.03, 0.10)
+        out.append(spun([(0.0005, 0.0), (0.0030, 0.003), (0.0026, 0.010), (0.0016, long), (0.0005, long + 0.003)], palm + (np.sin(a) * 0.0142, 0.228 - long, np.cos(a) * 0.0142), WAX, hand, 8, part="things"))
+    out.append(spun([(0.0008, 0.0), (0.0008, 0.010), (0.0002, 0.011)], palm + (0, 0.2295, 0), IRON, hand, 6, part="things"))
+    out.append(spun([(0.0005, 0.0), (0.0052, 0.006), (0.0068, 0.013), (0.0058, 0.022), (0.0034, 0.031), (0.0004, 0.041)], palm + (0, 0.234, 0), FLAME, hand, 14, part="flame"))
+    return out
+
+
+def hat_in_hand(world, _, bones):
+    """A hat that he holds by its brim, so that it hangs beside his leg."""
+    hand = {"Bip01 R Hand": 1.0}
+    wrist, finger = np.array(bones["Bip01 R Hand"], float), np.array(bones["Bip01 R Finger2"], float)
+    ahead = (finger - wrist) / np.linalg.norm(finger - wrist)
+    # The crown looks away from the palm, and the brim runs on from the fingers.
+    palm = np.cross(ahead, np.cross((-1.0, 0, 0), ahead))
+    up = -palm / np.linalg.norm(palm)
+    beside = np.cross(up, ahead)
+    frame = np.stack([beside, up, ahead], axis=1)
+    middle = wrist + ahead * 0.235 - up * 0.020
+    felt = [(0.142, 0.010), (0.147, 0.004), (0.138, -0.001), (0.100, 0.000), (0.084, 0.006), (0.081, 0.030), (0.078, 0.070), (0.072, 0.096), (0.060, 0.108), (0.040, 0.106), (0.018, 0.098), (0.001, 0.096)]
+    under = [(0.001, 0.090), (0.055, 0.100), (0.074, 0.066), (0.079, 0.008), (0.100, -0.004), (0.138, -0.004), (0.142, 0.010)]
+    band = [(0.0835, 0.007), (0.0845, 0.012), (0.0822, 0.030), (0.0805, 0.034)]
+    return [spun(shape, middle, swatch, hand, 36, tilt=frame, part="things") for shape, swatch in ((felt, STRAW), (under[::-1], STRAW), (band, RIBBON))]
+
+
+# What somebody holds all the time: where the hand is with it, seen from the feet (left, up, ahead), where its flame is, seen from the palm, and the light of it.
+CARRIES = {"magnus": {"bone": "Carried", "at": [-0.235, 1.215, 0.335], "flame": [0.0, 0.252, 0.0], "lumens": 62}}
+GLOW = [2600, 1250, 420]
+# What lies in those corners: how rough it is, and whether it is metal.
+STUFF = {"magnus": {WAX: (0.42, 0), IRON: (0.50, 0), FLAME: (0.9, 0), GOLD: (0.30, 1), RIBBON: (0.66, 0), SILK: (0.55, 0)}, "felix": {RIBBON: (0.60, 0), STRAW: (0.88, 0)}}
+# What a costume takes off: triangles of the body whose middle lies in such a corner of its picture, and above such a height.
+GONE = {"magnus": ((318, 748, 560, 900), 0.9)}
+# Whoever has no loose hair.
+SMOOTH = {"magnus"}
+
 # Pieces that hang on an actor besides what the model came with.
-SEWN = {"erik": cloak_and_brim, "anton": papier_mache, "bare": scalp}
+SEWN = {"erik": cloak_and_brim, "anton": papier_mache, "bare": scalp, "magnus": cape_and_candle, "felix": hat_in_hand}
+ALL |= {"magnus": count, "felix": traveller}
+CORNERS = [(*WAX[:2], *STRAW[2:])]
+FELT |= {"magnus": CORNERS + [(0, 0, 900, 120)], "felix": CORNERS}
 # Whoever is the same person in another state wears the same clothes, and needs no pictures of their own for them.
 CLOTHES = {"bare": "anton"}

@@ -201,11 +201,26 @@ for phase in $left; do
         ( cd Packages/CinemaKit && swift build -c release --product stageshot && shot=.build/release/stageshot && $shot place "$place" "$to/day.jpg" --hour 13 && $shot place "$place" "$to/night.jpg" --hour 21 &&
             $shot floor "$place" "$to/floor" && $shot ground "$place.hall" "$to/ground.png" ) > "$out/$phase.log" 2>&1 && passed "$phase" || failed "$phase"
         grep "error:" "$out/$phase.log" | tee -a "$out/summary.txt";;
+    people-*)
+        # New faces close up, and all of them in a place: "people-castle-magnus.stairs+felix.moonlight".
+        IFS=- read -r _ place who <<< "$phase"; mkdir -p "$out/$phase"; to="$PWD/$out/$phase"; IFS=+ read -ra who <<< "$who"
+        ( cd Packages/CinemaKit && swift build -c release --product stageshot && shot=.build/release/stageshot && for one in "${who[@]}"; do $shot "head.${one%.*}" "$to/head-${one%.*}.jpg" --width 900 --samples 12 || exit 1; done &&
+            $shot place "$place" "$to/$place.jpg" --hour 22 --samples 8 --who "${who[@]/./:}" && $shot place "$place" "$to/$place-near.jpg" --hour 22 --samples 8 --lens 50 --tall 1 --who "${who[@]/./:}" ) > "$out/$phase.log" 2>&1 && passed "$phase" || failed "$phase"
+        grep "error:" "$out/$phase.log" | tee -a "$out/summary.txt";;
     textures)
         # What a computer without TextureConverter has cooked waits in a folder. The textures come back with the results.
         mkdir -p "$out/textures"; good=0 all=0
         while read -r file kind quality size; do
             all=$((all + 1)); flags=(--compression_format="$quality" --file_format=KTX --compression_quality=Production --disable_annotation --wrap_mode=Repeat)
+            if [[ "$kind" == levels-* ]]; then
+                # Hair comes in every size that it needs, because a picture that is simply made smaller loses its thin strands.
+                sizes=() name="${file%.png}"; [ "$kind" = levels-color ] && flags+=(--gamma_in=sRGB --gamma_out=sRGB --srgb_format)
+                for ((n = 0; n < size; n++)); do
+                    xcrun TextureConverter "${flags[@]}" --output="$out/$name.$n.ktx" "Tools/AssetPipeline/waiting/$name.$n.png" >> "$out/textures.log" 2>&1 && sizes+=("$out/$name.$n.ktx")
+                done
+                [ ${#sizes[@]} = "$size" ] && python3 Tools/AssetPipeline/levels.py "$out/textures/$name.ktx" "${sizes[@]}" >> "$out/textures.log" 2>&1 && cp "$out/textures/$name.ktx" Content/textures/ && good=$((good + 1))
+                rm -f "${sizes[@]}"; continue
+            fi
             [ "$kind" = color ] && flags+=(--gamma_in=sRGB --gamma_out=sRGB --srgb_format); [ "$kind" = normal ] && flags+=(--normal_map); [ "${size:-0}" = 0 ] || flags+=(--max_extent="$size")
             xcrun TextureConverter "${flags[@]}" --output="$out/textures/${file%.*}.ktx" "Tools/AssetPipeline/waiting/$file" >> "$out/textures.log" 2>&1 && cp "$out/textures/${file%.*}.ktx" Content/textures/ && good=$((good + 1))
         done < Tools/AssetPipeline/waiting/jobs.txt
