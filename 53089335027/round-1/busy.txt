@@ -1,14 +1,14 @@
- 1731   2016   0.7   20:43 /bin/bash
-  995  32432   0.3   21:17 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd3915194259
- 1016  37728   0.2   21:16 /Users/runner/actions-runner/cached/bin/Runner.Worker
-  242   6688   0.1   22:03 /usr/libexec/audioclocksyncd
-  123  11024   0.1   22:07 /usr/libexec/thermalmonitord
-43811   1168   0.0   00:01 head
+  333  51856   2.6   26:15 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter
+  159  34896   1.0   26:21 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+ 1731   2032   0.8   24:57 /bin/bash
+  164  18512   0.7   26:20 /usr/libexec/runningboardd
+   86  17968   0.6   26:21 /usr/libexec/logd
+  370  25504   0.3   26:13 /usr/libexec/rapportd
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                     4078.
-Pages active:                                 131490.
-Pages inactive:                               129009.
-Pages speculative:                              2237.
+Pages free:                                    10070.
+Pages active:                                 122902.
+Pages inactive:                               131170.
+Pages speculative:                              3049.
 Pages throttled:                                   0.
-Pages wired down:                              88750.
-Pages purgeable:                                2754.
+Pages wired down:                              88787.
+Pages purgeable:                                2599.
