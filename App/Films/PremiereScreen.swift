@@ -126,6 +126,7 @@ struct PremiereScreen: View {
     /// The tour hangs up every print of a real film, one after the other.
     private func demonstrate(_ guide: (String) async -> Void) async {
         try? await Task.sleep(for: .seconds(FilmProject.titleLength + 2))
+        if player?.isPlaying != true || player?.time == 0 { LaunchPlan.log("problem: the lights are down, and the film stands still") }
         (showsControls, showsPrints) = (true, true)
         for print in film.script.prints {
             film.project(print)
