@@ -3,3 +3,9 @@ swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
 PASS lint (21 s)
 PASS mac (392 s)
 Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:50:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+tour-inside-fa-lying-on-mac on mac
+24 pictures
+frames: 30 a second on average, 1 at worst
+graphics memory: 332 MB at most
+Tools/tour.sh: line 103: 25083 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
+PASS tour-inside-fa-lying-on-mac (105 s)
