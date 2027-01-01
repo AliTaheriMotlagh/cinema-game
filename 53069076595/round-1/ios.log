@@ -1,0 +1,8 @@
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StudioCore/EyeTraining.swift:49:49: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+        for station in isLast ? stations.filter { $0 != .lens && $0 != .hour } + [.lens, .hour] : stations {
+                                               ~^
+                                               (                              )
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:56:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+        for view in list.map(\.view).reduce(into: [View]()) { if !$0.contains($1) { $0.append($1) } } {
+                                                          ~~^
+                                                          ,                                          )

@@ -36,3 +36,6 @@ Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' pass
 	 Executed 5 tests, with 0 failures (0 unexpected) in 120.098 (120.102) seconds
 	 Executed 5 tests, with 0 failures (0 unexpected) in 120.098 (120.104) seconds
 PASS play-mac (151 s)
+PASS ios (380 s)
+Packages/CinemaKit/Sources/StudioCore/EyeTraining.swift:49:49: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:56:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
