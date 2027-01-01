@@ -3,3 +3,8 @@ PASS ios (477 s)
 Packages/CinemaKit/Sources/StudioCore/EyeTraining.swift:49:49: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
 Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:56:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
 try-testFirstDayOnTheSet on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstDayOnTheSet]' passed (272.094 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 272.094 (272.097) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 272.094 (272.098) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 272.094 (272.103) seconds
+PASS try-testFirstDayOnTheSet (569 s)

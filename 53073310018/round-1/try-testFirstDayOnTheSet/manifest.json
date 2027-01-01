@@ -1,0 +1,98 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "0BD24299-DD71-410F-874A-644B8A0964E3.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The board_0_BEE3BC44-5A4D-4570-BE30-C6D1841009BC.png",
+        "timestamp" : 1798770681.297
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "11C3336E-012F-4369-B18D-17A54EFCF678.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Shown how it is done_0_2ACF2C0A-140D-4998-B135-78ED9CBC6582.png",
+        "timestamp" : 1798770672.952
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "668EE852-0029-45F2-A2DE-CF95D8DC5404.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "A break from the job_0_B9C51864-2437-4760-97B3-9798F0B60EEA.png",
+        "timestamp" : 1798770532.233
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "E4F0EE2E-1738-4EC5-89BA-DCB2CA8AFA7A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "A break_0_5F23FBE7-DFE4-4B99-812A-88B39FC15E04.png",
+        "timestamp" : 1798770514.291
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "5F2FE002-2A8B-4163-B14A-1A280341EC5D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Things to do with the hands_0_7F32C812-2EB5-4501-AB24-02C3741A860C.png",
+        "timestamp" : 1798770508.203
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "14C2BD2A-3E73-4B79-AD0C-0FB10E9B4637.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Somebody to talk to_0_632C171E-DF1D-462A-9A29-24FCE57060EB.png",
+        "timestamp" : 1798770503.812
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "C515FCDC-706C-48F4-BA2D-5E6412D4F372.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "How to look round_0_84B4ED8D-5A10-49BC-AAF2-4EB83BA72E8B.png",
+        "timestamp" : 1798770497.822
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "F4A48C70-9E54-44A7-86B4-6D513135D2C8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "How to walk_0_98D90755-D536-4C11-810A-EE703488FC89.png",
+        "timestamp" : 1798770492.967
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "4401C0DB-69D1-4FD7-9187-30C786DA134A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The call sheet_0_C3DF2CED-CEB0-489C-B6E1-E5FF2F180625.png",
+        "timestamp" : 1798770482.155
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "EA33C021-07DA-4A08-A8ED-EFC04C79A215.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Four ways into the studio_0_DE0564C2-5580-45F8-9F85-3BF1A19E829E.png",
+        "timestamp" : 1798770467.113
+      }
+    ],
+    "testIdentifier" : "RollCreditsUITests/testFirstDayOnTheSet()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/RollCreditsUITests/testFirstDayOnTheSet"
+  }
+]
