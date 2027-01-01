@@ -1,3 +1,4 @@
 90b72ec On Apple Vision Pro every set has a card of its own again, and the road map knows what was looked at [skip ci]
 PASS tv (260 s)
 Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:50:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+SKIP tour-inside-fa-lying-on-tv
