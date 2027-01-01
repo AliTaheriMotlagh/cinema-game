@@ -74,8 +74,12 @@ public struct Original: Hashable, Sendable {
     public let cards: [Int: Double]
     /// How bright the faces are in it, in stops from middle grey.
     let brightness: Double?
+    /// The light comes for the cameras of the film. Otherwise the crew lights from the side where there is more room.
+    let isLitForViews: Bool
 
-    init(from: Double, to: Double, views: [View], cuts: [Cut], cards: [Int: Double] = [:], brightness: Double? = nil) { (self.from, self.to, self.views, self.cuts, self.cards, self.brightness) = (from, to, views, cuts, cards, brightness) }
+    init(from: Double, to: Double, views: [View], cuts: [Cut], cards: [Int: Double] = [:], brightness: Double? = nil, isLitForViews: Bool = false) {
+        (self.from, self.to, self.views, self.cuts, self.cards, self.brightness, self.isLitForViews) = (from, to, views, cuts, cards, brightness, isLitForViews)
+    }
 
     /// When something happens in a performance. Nil when the line it hangs on was cut.
     func time(of moment: Moment, in play: Performance) -> Double? {

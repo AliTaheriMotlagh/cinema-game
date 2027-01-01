@@ -47,10 +47,10 @@ public struct CrewCall: Sendable {
         performance.tracks.values.flatMap(\.moves).map(\.end).max().map { min($0 + 0.3, performance.duration) } ?? min(1.5, performance.duration)
     }
 
-    /// Where the cameras of a real film stood, seen from the two. Its light comes for them, and not for the crew, who would
-    /// rather stand where there is more room. Nil where the film looks from all sides.
+    /// Where the cameras of a real film stood, seen from the two, when its light is to come for them. Nil where the crew
+    /// decides, and where the film looks from all sides.
     private func filmFront(_ work: SceneWork, _ people: People) -> SIMD3<Float>? {
-        guard let views = work.script.original?.views, !views.isEmpty, let a = people["a"], let b = people["b"] else { return nil }
+        guard let original = work.script.original, original.isLitForViews, case let views = original.views, !views.isEmpty, let a = people["a"], let b = people["b"] else { return nil }
         let out = AutoCrew.across(a, b), middle = (a.eyes + b.eyes) / 2
         let sum = views.map { view in
             let way = SIMD3(view.eye.x - middle.x, 0, view.eye.z - middle.z)

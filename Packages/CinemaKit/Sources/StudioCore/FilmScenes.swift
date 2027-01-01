@@ -477,7 +477,7 @@ extension Original {
                   Cut(.after(1, 0.2), 1, film: 3990, why: "He has made a speech. How large it was, one sees on the faces of those who have heard it, and so the film looks at them."),
                   Cut(.before(4, 1.4), 2, film: 4010, why: "Now two people have business with each other. One picture is enough for that, and the film stays in it for a long time."),
                   Cut(.during(4), 3, film: 4043, why: "A third one is called in, and the picture has to make room for him. Yesterday he was the servant, and now he stands in the same line."),
-                  Cut(.after(4, 3.6), 4, film: 4076.6, why: "We see what they have kept from him, and only then does he say what he thinks of it. The joke comes before the answer.")], cards: [1: 11.5, 4: 6, 8: 11], brightness: 0.5),
+                  Cut(.after(4, 3.6), 4, film: 4076.6, why: "We see what they have kept from him, and only then does he say what he thinks of it. The joke comes before the answer.")], cards: [1: 11.5, 4: 6, 8: 11], brightness: 0.5, isLitForViews: true),
         "suitor1": Original(from: 1050, to: 1141, views: [
             View("Both, standing", .master, from: SIMD3(-0.4, 1.5, 3.4), to: SIMD3(-0.45, 1.25, 0.6), lens: 40),
             View("Side by side on the sofa", .master, from: SIMD3(-0.35, 1.2, 0.35), to: SIMD3(0.36, 0.98, -2.3), lens: 38),
