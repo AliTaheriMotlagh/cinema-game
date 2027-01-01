@@ -24,6 +24,8 @@ final class SoundStage {
     private var noises: [AVAudioPlayerNode] = []
     private var nextNoise = 0
     private var mouths: [(node: AVAudioPlayerNode, person: String)] = []
+    /// How loud the voices on a set are. 1 for everybody who has no fader in their hands.
+    private var voices: Float = 1
     private var beds: [String: AVAudioPCMBuffer] = [:]
     private var programmeStart = 0.0
     private var playing: Programme?
@@ -508,9 +510,19 @@ final class SoundStage {
         // Whoever spoke last stands at the end, so the first one is the one to interrupt.
         mouths.append((node, person))
         node.stop()
+        node.volume = voices
         node.position = AVAudio3DPoint(x: place.x, y: place.y, z: place.z)
         node.scheduleBuffer(b)
         startPlayer(node)
+    }
+
+    /// A hand on the fader of a recorder, in decibels: whoever wears its headphones hears what it does. Nil when nobody has one in their hands.
+    func mix(_ decibels: Double?) {
+        // Seven decibels under what the needle says is as loud as it is without headphones.
+        let wanted = decibels.map { Float(pow(10, min(9, max(-30, $0 - 7)) / 20)) } ?? 1
+        guard isPrepared, abs(wanted - voices) > 0.004 else { return }
+        voices = wanted
+        for one in mouths { one.node.volume = wanted }
     }
 
     /// The voice goes along with whoever speaks while they walk.

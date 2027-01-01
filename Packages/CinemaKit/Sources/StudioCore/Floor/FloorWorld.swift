@@ -134,9 +134,11 @@ public struct FloorWheel: Hashable, Sendable {
 
     /// Something heavy that comes after the hand, and where it is now.
     public var follower: Double?
+    /// The fader of a recorder: a straight way, with the place of every voice on it.
+    public var isFader: Bool
 
-    public init(_ label: String, _ value: Double, text: String = "", marks: [String] = [], chalk: [Chalk] = [], follower: Double? = nil) {
-        (self.label, self.value, self.text, self.marks, self.chalk, self.follower) = (label, min(1, max(0, value)), text, marks, chalk, follower)
+    public init(_ label: String, _ value: Double, text: String = "", marks: [String] = [], chalk: [Chalk] = [], follower: Double? = nil, isFader: Bool = false) {
+        (self.label, self.value, self.text, self.marks, self.chalk, self.follower, self.isFader) = (label, min(1, max(0, value)), text, marks, chalk, follower, isFader)
     }
 }
 
@@ -318,6 +320,8 @@ public struct FloorWorld: Sendable {
     public var isFeedBeside = false
     /// Where the player hears from when they wear headphones: the end of a microphone.
     public var ears: SIMD3<Float>?
+    /// What their hand on a fader does to the voices that they hear, in decibels.
+    public var mix: Double?
     /// What a wheel under the finger turns right now: a lens, a dimmer, the length of a pole.
     public var wheel: FloorWheel?
     public internal(set) var asked: Asked?

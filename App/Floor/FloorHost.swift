@@ -360,6 +360,7 @@ final class FloorHost {
         window = world.isInFinder ? Self.finder(camera.aspect.rawValue, in: size, isOverTools: hasTools) : Self.window(for: size)
         // Whoever wears headphones hears from the end of the pole.
         game.sound.listen(at: world.ears ?? eye.camera.position, yaw: eye.yaw)
+        game.sound.mix(world.mix)
         game.sound.breathe(dt, isQuiet: world.isRolling || world.isRedLit)
         for person in world.floor.people.filter({ world.floor.isSpeaking($0.id) }).map(\.id) + (world.living?.lines.map(\.part) ?? []) { if let mouth = world.people[person]?.mouth { game.sound.move(person, to: mouth) } }
         var frame = StageFrame(state: world.state(like: day.film.state), poses: world.poses, time: world.time)

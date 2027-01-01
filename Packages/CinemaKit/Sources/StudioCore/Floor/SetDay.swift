@@ -324,6 +324,7 @@ public struct SetDay: Sendable {
         case "set.match": { MatchGame($0.film, story: $0.story, cast: $0.cast, surfaces: $0.surfaces) }
         case "set.looks": { LooksGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.focus": { FocusGame($0.film, story: $0.story, cast: $0.cast) }
+        case "set.mixer": { MixerGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.dolly": { DollyGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.run": { RunGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.inside": { InsideGame($0.film, story: $0.story, cast: $0.cast, scene: $0.scene) }
@@ -348,7 +349,7 @@ public struct SetDay: Sendable {
         world.stopPerforming()
         (world.title, world.hint, world.goal, world.choices, world.line, world.gauges) = ("", "", nil, [], nil, [])
         (world.isRolling, world.isRedLit, world.isWorkLit, world.isInFinder) = (false, false, true, false)
-        (world.inScene, world.ears, world.isFeedWanted, world.isFeedBeside, world.wheel) = ([], nil, false, false, nil)
+        (world.inScene, world.ears, world.mix, world.isFeedWanted, world.isFeedBeside, world.wheel) = ([], nil, nil, false, false, nil)
         (world.bound, world.burden, world.finder) = (nil, 1, nil)
         (world.photograph, world.isPhotoUp, world.handled) = (nil, false, nil)
         world.floor.remembersFrom = nil

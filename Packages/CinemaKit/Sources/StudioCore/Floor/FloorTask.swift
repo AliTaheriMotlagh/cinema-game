@@ -69,6 +69,10 @@ public struct FloorTask: Identifiable, Hashable, Sendable {
             "Measure to the eyes, and never to the nose.", "Whoever walks gets two marks on the ring: where they begin and where they stop.",
             "With an open iris and a long lens a few centimetres are sharp. Know how many before you roll.", "Look at the actor and not at the ring. Turn while they walk, and never after them.",
         ],
+        "set.mixer": [
+            "The small microphone goes on the breastbone, a hand below the chin, and is taped down so that no shirt rubs.", "Find a level for each of them first. One talks softly and one loudly, and both belong in the green.",
+            "Read who is next and how they will say it, and have your hand there before they speak.", "Rather a little too low than too high: what has crackled is gone. And in the end ten seconds of nothing but the room.",
+        ],
         "set.dolly": [
             "Two marks on the floor: where it begins, and where it stops.", "Rails lie level first, and then straight. Wedges do that, and never sandbags.",
             "Listen for the word with which it begins, and lean into the bar. Watch the actor and not the rail.", "One long breath from mark to mark. Stop with your weight before you are there, because she rolls on.",
@@ -96,6 +100,7 @@ public struct FloorTask: Identifiable, Hashable, Sendable {
         FloorTask(id: "set.direct", title: "Direct the scene", giver: "frank", role: "director", ask: "May I direct one?", note: "Place the camera, give one note, and know when you have it.", symbol: "person.fill.viewfinder"),
         FloorTask(id: "set.inside", title: "Walk into the scene", giver: "frank", role: "director", ask: "May I walk into the scene?", note: "They play round you. Change light, camera and colour, and see why.", symbol: "slider.horizontal.3"),
         FloorTask(id: "set.focus", title: "Pull the focus", giver: "mina", role: "focus", ask: "May I pull focus?", note: "Measure with a tape, and hold two eyes sharp by hand.", symbol: "scope"),
+        FloorTask(id: "set.mixer", title: "Mix the sound", giver: "leo", role: "sound", ask: "May I sit at the recorder?", note: "Hide the small microphones, and ride the fader while they play.", symbol: "slider.vertical.3"),
         FloorTask(id: "set.dolly", title: "Push the dolly", giver: "bruno", role: "grip", ask: "Can I push the dolly?", note: "One long breath from mark to mark, and nobody notices it.", symbol: "arrow.up.and.line.horizontal.and.arrow.down"),
         FloorTask(id: "set.finder", title: "Find the shot", giver: "frank", role: "director", ask: "Where did the film camera stand?", note: "A picture of the film and an empty finder. Find its place, its height and its lens.", symbol: "viewfinder.circle.fill"),
     ]

@@ -18,8 +18,8 @@ struct FloorDesk: View {
             // The next words get a box of their own, because a box that grows into another one leaves them outside for a moment.
             // On a small glass they would lie on the very face that is looked at, so there they stand at the top.
             if let caption = host.caption ?? host.overheard, !(host.isAtAFace && room.isShallow) { Subtitle(caption: caption, isMine: caption.person == FloorWorld.player).id(caption).transition(.asymmetric(insertion: .opacity, removal: .identity)) }
-            if let wheel = host.wheel, !wheel.chalk.isEmpty {
-                Group { if let follower = wheel.follower { RailStrip(host: host, wheel: wheel, follower: follower) } else { MarkedRing(host: host, wheel: wheel) } }
+            if let wheel = host.wheel, wheel.isFader || !wheel.chalk.isEmpty {
+                Group { if wheel.isFader { FaderStrip(host: host, wheel: wheel) } else if let follower = wheel.follower { RailStrip(host: host, wheel: wheel, follower: follower) } else { MarkedRing(host: host, wheel: wheel) } }
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
             if let line = host.line {
@@ -242,6 +242,55 @@ private struct MarkedRing: View {
 
     var body: some View {
         FocusRing(value: Binding(get: { FocusScale.metres(at: wheel.value) }, set: { host.turn(to: FocusScale.share(of: $0)) }), range: FocusScale.near ... FocusScale.far, marks: wheel.chalk.map { ($0.name, FocusScale.metres(at: $0.value)) }, ideal: nil)
+    }
+}
+
+/// The fader of a recorder, laid on its side: how far it is open, and a pencil line for the place of every voice.
+private struct FaderStrip: View {
+    var host: FloorHost
+    var wheel: FloorWheel
+    @State private var origin: Double?
+
+    private func push(_ value: Double) { host.turn(to: min(1, max(0, value))) }
+
+    var body: some View {
+        HStack(spacing: px(8)) {
+            if !Device.canPoint { HoldStep(symbol: "minus") { push(wheel.value - 0.02) } }
+            GeometryReader { g in
+                let side = px(24), wide = max(1, g.size.width - side * 2)
+                Canvas { context, size in
+                    let x = { (share: Double) -> CGFloat in side + share * wide }, way = size.height * 0.44
+                    for i in 0 ... 20 { context.fill(Path(CGRect(x: x(Double(i) / 20) - px(0.5), y: way - px(i.isMultiple(of: 5) ? 13 : 8), width: px(1), height: px(i.isMultiple(of: 5) ? 26 : 16))), with: .color(.white.opacity(0.35))) }
+                    context.fill(Path(roundedRect: CGRect(x: side, y: way - px(2), width: wide, height: px(4)), cornerRadius: px(2)), with: .color(.black))
+                    context.stroke(Path(roundedRect: CGRect(x: side, y: way - px(2), width: wide, height: px(4)), cornerRadius: px(2)), with: .color(.white.opacity(0.4)))
+                    for mark in wheel.chalk {
+                        let p = x(mark.value)
+                        context.fill(Path(CGRect(x: p - px(1), y: way - px(15), width: px(2), height: px(32))), with: .color(Theme.lamp))
+                        context.draw(Text(mark.name).font(.label(12)).foregroundStyle(Theme.lamp), at: CGPoint(x: min(size.width - px(26), max(px(26), p)), y: way + px(27)))
+                    }
+                    let hand = x(wheel.value)
+                    context.fill(Path(roundedRect: CGRect(x: hand - px(13), y: way - px(17), width: px(26), height: px(34)), cornerRadius: px(4)), with: .color(.white))
+                    context.fill(Path(CGRect(x: hand - px(1), y: way - px(13), width: px(2), height: px(26))), with: .color(.black))
+                }
+                .contentShape(.rect)
+                #if !os(tvOS)
+                .gesture(DragGesture(minimumDistance: 0).onChanged { touch in
+                    let from = origin ?? wheel.value
+                    origin = from
+                    push(from + touch.translation.width / wide)
+                }.onEnded { _ in origin = nil })
+                #endif
+                #if os(macOS)
+                .onScroll { push(wheel.value + ($0.height + $0.width) * 0.002) }
+                #endif
+            }
+            Text(wheel.text).font(.gear(15)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.6).frame(width: px(74))
+            if !Device.canPoint { HoldStep(symbol: "plus") { push(wheel.value + 0.02) } }
+        }
+        .frame(height: px(82)).padding(.horizontal, px(8)).background(.black.opacity(0.62), in: .rect(cornerRadius: px(8)))
+        .environment(\.layoutDirection, .leftToRight)
+        .accessibilityElement(children: Device.canPoint ? .ignore : .contain).accessibilityLabel(wheel.label.said).accessibilityValue(wheel.text).accessibilityIdentifier("fader")
+        .accessibilityAdjustableAction { way in push(wheel.value + (way == .increment ? 0.05 : -0.05)) }
     }
 }
 

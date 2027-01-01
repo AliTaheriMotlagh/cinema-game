@@ -35,8 +35,9 @@ import Wording
     }
 
     /// Plays one job from the first hello to the verdict. The camera needs a light meter, everybody else can do without a picture.
-    static func work(_ task: String, in scene: String, part: String? = nil, skill: Double = 1, seed: UInt64 = 1, for longest: Double = 600, meddle: (FloorAct, inout SetDay) -> Void = { _, _ in }) throws -> Outcome {
-        let bench = try openBench(), dt: Float = 1.0 / 30
+    /// Whoever is lazy takes the hand off the wheel as soon as it has a mark for everybody.
+    static func work(_ task: String, in scene: String, part: String? = nil, skill: Double = 1, seed: UInt64 = 1, for longest: Double = 600, isLazy: Bool = false, meddle: (FloorAct, inout SetDay) -> Void = { _, _ in }) throws -> Outcome {
+        let bench = try openBench(), dt: Float = 1.0 / 30, voices = ScriptScene.onSet.first { $0.id == scene }?.marks.count
         var out = try Outcome(day: bench.day(scene, cast: "theo", seed: seed)), bot = FloorBot(task: task, skill: skill, part: part), eye = Companion(behind: out.day.world.plan.door.facing)
         out.day.begin(isNew: true, name: "Sam")
         var metered = 0.0, steps = 0, moved: [String: (place: SIMD2<Float>, time: Double)] = [:]
@@ -47,7 +48,7 @@ import Wording
                 out.day.act(act)
             }
             eye.turn(hands.turn)
-            for thing in out.day.step(dt, lead: .init(go: hands.go), yaw: eye.yaw, pitch: eye.pitch, turned: hands.wheel) {
+            for thing in out.day.step(dt, lead: .init(go: hands.go), yaw: eye.yaw, pitch: eye.pitch, turned: isLazy && out.day.world.wheel?.chalk.count == voices ? 0 : hands.wheel) {
                 switch thing {
                 case let .look(yaw, pitch): (eye.yaw, eye.pitch) = (yaw, pitch)
                 case let .speech(_, text, _, _): out.lines.append(text)
@@ -265,6 +266,12 @@ import Wording
         let good = try #require(Self.work(task, in: "ring1", for: 1200).verdict), bad = try #require(Self.work(task, in: "ring1", skill: 0, for: 1200).verdict, "The day never ended")
         #expect(good.score > bad.score + 5, "\(good.score) with care, \(bad.score) without")
         #expect(good.remark != bad.remark)
+    }
+
+    @Test("A fader that stays where it was found loses words wherever two people talk", arguments: ScriptScene.onSet.filter { Set($0.beats.compactMap { beat in if case .line = beat.kind { beat.part } else { nil } }).count > 1 }.map(\.id))
+    func fader(in scene: String) throws {
+        let still = try #require(Self.work("set.mixer", in: scene, isLazy: true).sheets.first, "Nobody ever heard the take")
+        #expect(still.score < Scoring.pass, "\(scene): \(still.score) without touching it: \(still.parts.map { "\($0.name) \($0.share)" })")
     }
 
     /// With the back to a wall there is hardly room for an eye behind the shoulder. It used to stand outside then, and the wall was the whole picture.

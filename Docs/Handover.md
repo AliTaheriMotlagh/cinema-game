@@ -21,7 +21,7 @@ one thing at a time: package tests, or one simulator, or one build.
 ## What works
 
 **On set** (`App/Floor`, `StudioCore/Floor`) is a studio to walk about in with a body of one's own, on glass, with keys, a mouse or
-a controller. Fourteen jobs can be done there in twelve real scenes: walking into the scene and changing it, finding the place of the film's own camera, acting, fetching, slate, boom, key
+a controller. Fifteen jobs can be done there in twelve real scenes: walking into the scene and changing it, finding the place of the film's own camera, acting, fetching, slate, boom, key
 light, camera, pulling focus, pushing the dolly, getting the set ready and calling the roll, matching the last take, last looks, and directing. Each has its steps, somebody who shows it, a verdict by the crew, dailies on
 the monitor, and a way into the film builder.
 
@@ -38,6 +38,9 @@ twenties, two and three strips, in colour), each with its reason, and the screen
 asks what comes next. Which films, and why they are free, is in [Films.md](Films.md); how another one gets in, in
 [Architecture.md](Architecture.md). The invented scripts of 2.0 and before gave way to them (`Story.retired`), the last five in 2.3, when the lessons, the working days and the days of directing moved
 to real scenes: nobody is offered them any more, and only a film that a player had saved with one of them still opens.
+
+**Mix the sound** (2.9; `StudioCore/Floor/MixerGame.swift`, `FaderStrip` in `App/Floor/FloorDesk.swift`) is the recorder on the set. The levels are real ones: how loud somebody
+arrives comes from `FloorWorld.delivery`, which also makes the voices themselves louder and softer, and `world.mix` puts the fader of the player on the voices in `SoundStage`.
 
 **What has been changed?** (2.8; `StudioCore/EyeTraining.swift`, `App/Screens/EyeScreen.swift`) is practice for the eye: a moment of a film, and beside it the same moment with one thing
 changed. Five questions make a round, each from another scene, and the number of the round decides them, so nobody runs out of them. The door is on the shelf of famous films; `-openEye` opens
@@ -175,7 +178,7 @@ renderer does when one of them is not is in `Pace.swift` and `Fineness`.
 The road map has the details and a design for each of these. In short:
 
 1. **On the real phone:** the screens beside the walkable set, microphone, haptics, half an hour without a cable.
-2. **More jobs on the walkable set:** sound mixer, wardrobe. Fourteen are there.
+2. **More jobs on the walkable set:** wardrobe, digital imaging. Fifteen are there.
 3. **More real films, and the places they need:** more of the eight, one that was made in colour, famous silent ones, and a street that joins all sets.
 4. **Decisions change real films:** eighteen real ones can be made since 2.6. Next: playing the way that nobody took.
 5. **Walk into the scene, what comes next:** carrying a lamp by hand, another way to play it, two takes side by side.

@@ -181,7 +181,7 @@ struct FloorScreen: View {
         case "show": "questionmark.bubble.fill"
         case "up": "arrow.up.square.fill"
         case "clap": "hands.clap.fill"
-        case "pole": "mic.fill"
+        case "pole", "wire": "mic.fill"
         case "place": prompt.id == "place.leave" ? "arrow.uturn.backward" : "viewfinder"
         case "mind": "brain.head.profile"
         case "desk": "lightbulb.fill"
