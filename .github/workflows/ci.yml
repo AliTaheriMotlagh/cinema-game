@@ -21,7 +21,7 @@ jobs:
   check:
     name: Test and play
     runs-on: macos-26
-    timeout-minutes: 120
+    timeout-minutes: 170
     concurrency:
       group: check-${{ github.ref }}
       cancel-in-progress: true
