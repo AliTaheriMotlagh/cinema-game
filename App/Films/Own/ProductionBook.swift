@@ -32,7 +32,7 @@ struct BookButton: View {
         var text: String
 
         var body: some View {
-            Label(text, systemImage: symbol).font(.label(16)).lineLimit(1).foregroundStyle(Theme.black).padding(.horizontal, px(16)).frame(minHeight: px(44)).background(.white, in: .rect(cornerRadius: px(5)))
+            Label(text, systemImage: symbol).font(.label(16)).lineLimit(1).minimumScaleFactor(0.75).foregroundStyle(Theme.black).padding(.horizontal, px(16)).frame(minHeight: px(44)).background(.white, in: .rect(cornerRadius: px(5)))
         }
     }
 
