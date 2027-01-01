@@ -5,3 +5,8 @@ tour-inside.secret1-fa-lying-on-small on iPhone 17e, iOS-26-5
 frames: 25 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-inside.secret1-fa-lying-on-small (528 s)
+tour-inside.screen1-en-standing-on-pro on iPhone 16 Pro, iOS-26-5
+25 pictures
+frames: 23 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-inside.screen1-en-standing-on-pro (517 s)
