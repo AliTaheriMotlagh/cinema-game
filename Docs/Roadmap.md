@@ -203,8 +203,6 @@ the game runs seven days on a phone and then has to be put on it again with `./i
 
 - A name typed in Persian on a Mac, the boom lesson, and the days in the PDF of one's own film have not been looked at.
 - The PDF puts as much on a page as there is room for (`ProductionBook.sheets`). Nobody has printed a very long film of their own yet.
-- `Tools/ci/round.sh` has no tours for `house`, `voices`, `menus` and `floor`.
+- Any walk of `Tools/tour.sh` runs in the workshop by its long name, like `tour-house-fa-lying-on-mac`. `house`, `voices`, `menus` and `floor` have not been run there since 2.1.
 - Motions that nobody uses can be taken out of `Content/clips.*`.
-- In the narrow alley of "Reel Five" the pole throws a shadow for a few seconds whatever the helper does, so its boom day ends at 88 instead of 90
-  and more.
 - While the helper shows how to direct, it now and then stays in the set after a talk with the actors and is in the picture for up to five seconds.

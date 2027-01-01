@@ -267,7 +267,7 @@ print(json.dumps({'version': plistlib.load(open('build/Build/Products/Release/Ro
     tour-*-on-*)
         IFS=- read -r _ what spoken held _ kind <<< "$phase"; switches=(-$held YES)
         # A job by its name walks through that job: "tour-match-fa-lying-on-small".
-        case $what in inside) switches+=(-openFloor "${scene:-subject1}" -haste 2);; films | quiet | floor | decisions | eye) ;; *) switches+=(-bot "set.$what" -openFloor "${scene:-murder1}"); what=floor;; esac
+        case $what in inside) switches+=(-openFloor "${scene:-subject1}" -haste 2);; short | full | days | own | cut | house | voices | menus | films | quiet | floor | decisions | eye) ;; *) switches+=(-bot "set.$what" -openFloor "${scene:-murder1}"); what=floor;; esac
         case $kind in
         mac) switches=("${switches[@]:2}"); tour "$phase" Release "$what" mac;;
         small) tour "$phase" Release-iphonesimulator "$what" "iPhone 1[6-9]e" "iPhone SE";;
