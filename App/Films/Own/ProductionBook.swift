@@ -58,6 +58,8 @@ struct ProductionBook {
     var manifest: (String) -> SetManifest?
 
     static let size = CGSize(width: 595, height: 842)
+    /// What is left of it between the edges, above the line with the number.
+    static let room = CGSize(width: size.width - 2 * 48, height: size.height - 46 - 30 - 18)
 
     /// Writes the file, page after page. The words in it stay words, so they can be searched and copied.
     func print() throws -> URL {
@@ -66,7 +68,7 @@ struct ProductionBook {
         guard let context = CGContext(url as CFURL, mediaBox: &box, nil) else { throw CocoaError(.fileWriteUnknown) }
         let pages = pages()
         for (i, page) in pages.enumerated() {
-            let renderer = ImageRenderer(content: Sheet(title: film.title.said, number: i + 1, count: pages.count, content: page).frame(width: Self.size.width, height: Self.size.height).reads().environment(\.locale, Wording.language.locale).environment(\.colorScheme, .light))
+            let renderer = ImageRenderer(content: dressed(Sheet(title: film.title.said, number: i + 1, count: pages.count, content: page).frame(width: Self.size.width, height: Self.size.height)))
             renderer.proposedSize = ProposedViewSize(Self.size)
             renderer.render { _, draw in
                 context.beginPDFPage(nil)
@@ -81,24 +83,51 @@ struct ProductionBook {
     // MARK: What is on which page
 
     private func pages() -> [AnyView] {
-        var out = [AnyView(cover)]
-        for part in chunks(plan.warnings, 9) { out.append(AnyView(warnings(part))) }
+        var out = [fitted(cover)]
+        out += sheets(plan.warnings, atMost: 9) { part, _ in warnings(part) }
         let lists = Breakdown.all(in: film, plan: plan)
         for scene in plan.scenes {
             let work = film.scenes[scene.index]
-            for (i, beats) in chunks(work.script.beats, 22).enumerated() { out.append(AnyView(script(scene, work.script, beats, isFirst: i == 0))) }
-            for part in chunks(scene.setups, 6) { out.append(AnyView(board(scene, part))) }
-            if let list = lists.first(where: { $0.id == scene.index }) { out.append(AnyView(things(scene, list))) }
-            out.append(AnyView(light(scene, work)))
+            out += sheets(work.script.beats, atMost: 22) { beats, isFirst in script(scene, work.script, beats, isFirst: isFirst) }
+            out += sheets(scene.setups, atMost: 6) { part, _ in board(scene, part) }
+            if let list = lists.first(where: { $0.id == scene.index }) { out.append(fitted(things(scene, list))) }
+            out.append(fitted(light(scene, work)))
         }
-        for part in chunks(plan.days, 5) { out.append(AnyView(days(part))) }
+        out += sheets(plan.days, atMost: 5) { part, _ in days(part) }
         let answered = Checklist.answered(in: film, plan: plan).union(film.ticks ?? [])
-        for part in chunks(Checklist.lists(for: film, plan: plan), 3) { out.append(AnyView(todo(part, answered))) }
-        if film.own?.kit?.prices.values.contains(where: { $0 > 0 }) == true { out.append(AnyView(bill)) }
+        out += sheets(Checklist.lists(for: film, plan: plan), atMost: 3) { part, _ in todo(part, answered) }
+        if film.own?.kit?.prices.values.contains(where: { $0 > 0 }) == true { out.append(fitted(bill)) }
         return out
     }
 
-    private func chunks<T>(_ list: [T], _ size: Int) -> [[T]] { stride(from: 0, to: list.count, by: size).map { Array(list[$0 ..< min($0 + size, list.count)]) } }
+    /// As many of them on a page as there is room for. However much somebody writes, nothing runs over the edge.
+    private func sheets<T, Page: View>(_ list: [T], atMost most: Int, _ page: (_ part: [T], _ isFirst: Bool) -> Page) -> [AnyView] {
+        var out: [AnyView] = [], rest = list[...]
+        while !rest.isEmpty {
+            var count = min(most, rest.count)
+            while count > 1, height(of: page(Array(rest.prefix(count)), out.isEmpty)) > Self.room.height { count -= 1 }
+            out.append(fitted(page(Array(rest.prefix(count)), out.isEmpty)))
+            rest = rest.dropFirst(count)
+        }
+        return out
+    }
+
+    /// What belongs on one page and is too tall for it gets smaller.
+    private func fitted(_ page: some View) -> AnyView {
+        let small = min(1, Self.room.height / max(1, height(of: page)))
+        return small < 1 ? AnyView(page.frame(width: Self.room.width, alignment: .topLeading).fixedSize(horizontal: false, vertical: true).scaleEffect(small, anchor: .top).frame(height: Self.room.height, alignment: .top)) : AnyView(page)
+    }
+
+    private func height(of page: some View) -> CGFloat {
+        let renderer = ImageRenderer(content: dressed(page.frame(width: Self.room.width, alignment: .topLeading).fixedSize(horizontal: false, vertical: true)))
+        renderer.proposedSize = ProposedViewSize(width: Self.room.width, height: nil)
+        var height: CGFloat = 0
+        renderer.render { size, _ in height = size.height }
+        return height
+    }
+
+    /// In the language of the player, and in ink.
+    private func dressed(_ page: some View) -> some View { page.reads().environment(\.locale, Wording.language.locale).environment(\.colorScheme, .light) }
 
     private struct Sheet: View {
         var title: String
