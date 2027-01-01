@@ -24,6 +24,8 @@ public struct Staging: Hashable, Sendable {
     public var acts: [Int: Act] = [:]
     /// Parts who begin as their mark looks, even when that is a wall. Everybody else looks at their partner.
     public var averted: Set<String> = []
+    /// Marks at which somebody turns their back on the other one, because the film wants it. Everywhere else one walks up to somebody to look at them.
+    public var backs: Set<String> = []
     /// How somebody sits or stands at a mark for as long as they stay there: both arms on the table.
     public var rests: [String: Act] = [:]
     /// The face that a part shows from the beginning, if whoever plays it has more than one.

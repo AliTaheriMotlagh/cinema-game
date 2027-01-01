@@ -107,7 +107,7 @@ public extension ScriptScene {
     /// recorded lines stay with their words.
     func cues(manifest: SetManifest, reading: Reading) -> [SceneCue] {
         var stands = marks.compactMapValues(manifest.mark)
-        let acts = Staging.of(id).acts
+        let staging = Staging.of(id), acts = staging.acts
         return beats.enumerated().compactMap { i, beat in
             let note = reading[i], verb = note.verb ?? beat.emotion
             var cue: SceneCue
@@ -117,7 +117,7 @@ public extension ScriptScene {
             case let .pause(seconds): cue = SceneCue(beat.part, .pause(note.isCut ? 0 : seconds), verb)
             case let .walk(name):
                 guard var mark = manifest.mark(name) else { return nil }
-                if let other = stands.first(where: { $0.key != beat.part })?.value { mark.turnRound(to: other) }
+                if !staging.backs.contains(name), let other = stands.first(where: { $0.key != beat.part })?.value { mark.turnRound(to: other) }
                 stands[beat.part] = mark
                 cue = SceneCue(beat.part, .walk(to: mark, gait: .normal, overlaps: false), verb)
             case .lookAway: cue = SceneCue(beat.part, .look(.away), verb)

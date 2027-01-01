@@ -506,7 +506,7 @@ extension Staging {
         ], acts: [
             0: Act("idle_breathe_03", looks: SIMD3(-0.9, 3.6, 0.9)), 1: Act("gestic_talk_sad_01", from: 1), 3: Act("gestic_talk_angry_01", from: 2),
             9: Act(lean: 0.1, left: SIMD3(0.035, 1.24, 0.3), right: SIMD3(-0.035, 1.22, 0.3)),
-        ], rests: [
+        ], backs: ["pillar"], rests: [
             "rug": Act("crouch_idle"),
             // His fist on the stone, and his forehead on his fist.
             "pillar": Act("idle_breathe_03", lean: 0.2, right: SIMD3(-0.04, 1.66, 0.36), looks: SIMD3(2.3, 1.2, 0.3)),

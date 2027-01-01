@@ -341,7 +341,7 @@ public struct FloorPlan: Sendable {
             Seat("behind", SIMD3(-1.78, 0.24, 0.14), facing: .pi / 2, from: SIMD2(-1.28, 0.14)), Seat("second", SIMD3(-1.78, 0.24, -0.58), facing: .pi / 2, from: SIMD2(-1.28, -0.58)), Seat("left", SIMD3(-1.78, 0.24, 0.86), facing: .pi / 2, from: SIMD2(-1.28, 0.86)),
             Seat("last", SIMD3(-3.16, 0.48, -0.94), facing: .pi / 2, from: SIMD2(-2.65, -0.94)),
         ],
-        "vault": [Seat("bench", SIMD3(0.5, 0.26, -1.3), facing: .pi / 2, from: SIMD2(-0.06, -1.3))],
+        "vault": [Seat("organ", SIMD3(0.5, 0.26, -1.3), facing: .pi / 2, from: SIMD2(-0.06, -1.3))],
         "roof": [Seat("chair.left", SIMD3(2.33, -0.01, 0.92), facing: -2.62), Seat("chair.right", SIMD3(3.5, -0.01, 0.75), facing: -0.35)],
     ]
 }

@@ -71,6 +71,8 @@ public struct ScenePlay: Sendable {
     private var isLive = false
     private var target: (mark: Mark, seat: Seat?, began: Double)?
     private var still = 0.0
+    /// Who stands with the back to the other one now, as the film has it.
+    private var backs: Set<String> = []
     private var last: SIMD2<Float>
     private var due = 0.0
     private var turned = 0.0
@@ -213,8 +215,13 @@ public struct ScenePlay: Sendable {
             }
             if isMine {
                 if target != nil { return now - opened > 14 ? dry() : false }
-            } else if let there = world.floor[who(item.part)], !there.isIdle, now - opened < 9 { return false }
-            since = now
+                // The silence before the way was theirs, and it is not asked for again on the mark.
+                since = max(since, now - wanted)
+            } else if let there = world.floor[who(item.part)], !there.isIdle, now - opened < 9 {
+                return false
+            } else {
+                since = now
+            }
             next(&world)
             return true
         case .lookAway:
@@ -299,12 +306,13 @@ public struct ScenePlay: Sendable {
             return
         }
         let place = SIMD2(mark.position.x, mark.position.z), id = who(name)
+        if staging.backs.contains(mark.id) { backs.insert(name) } else { backs.remove(name) }
         if let seat {
             world.floor.command(id, [.go(seat.front, pace: 0.75), .face(seat.facing), .sit(seat)])
         } else {
             // With the face to the other one, wherever they are on their way to.
             let there = other(name).flatMap { id in world.floor.destination(id) ?? world.floor[id]?.place }
-            let facing = there.map { simd_distance(place, $0) > 0.3 ? Walker.angle(from: place, to: $0) : mark.facing } ?? mark.facing
+            let facing = backs.contains(name) ? mark.facing : there.map { simd_distance(place, $0) > 0.3 ? Walker.angle(from: place, to: $0) : mark.facing } ?? mark.facing
             world.floor.command(id, [.go(place, pace: 0.75), .face(facing)])
         }
     }
@@ -343,7 +351,7 @@ public struct ScenePlay: Sendable {
         // Whoever has nothing to do turns to the other one, and so does a player while nobody touches the stick.
         if world.time > turned {
             turned = world.time + 0.6
-            for (part, id) in people.sorted(by: { $0.key < $1.key }) where id != FloorWorld.player || simd_length(world.lead.go) < 0.1 {
+            for (part, id) in people.sorted(by: { $0.key < $1.key }) where (id != FloorWorld.player || simd_length(world.lead.go) < 0.1) && !backs.contains(part) {
                 if let person = world.floor[id], let other = other(part).flatMap({ world.floor[$0] }) { turn(person, to: other, &world) }
             }
         }
