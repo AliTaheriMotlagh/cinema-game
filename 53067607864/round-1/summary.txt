@@ -18,3 +18,9 @@ frames: 2 a second on average, 1 at worst
 graphics memory: 265 MB at most
 Tools/tour.sh: line 103: 36568 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
 PASS tour-eye-fa-lying-on-mac (32 s)
+tour-inside-fa-lying-on-mac on mac
+25 pictures
+frames: 32 a second on average, 6 at worst
+graphics memory: 341 MB at most
+Tools/tour.sh: line 103: 37995 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
+PASS tour-inside-fa-lying-on-mac (99 s)
