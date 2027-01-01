@@ -617,6 +617,7 @@ final class RollCreditsUITests: GameTestCase {
         XCTAssertTrue(element("myTurn").waitForExistence(timeout: 420), "Whoever shows it never comes to an end")
         keep("Shown how it is done")
         tap("stay")
+        XCTAssertTrue(element("stay").waitForNonExistence(timeout: 10), "The card does not go away")
         tap("back")
         tap("goHome")
         // The board opens where the scene of this day hangs, and what hangs far from it is not there yet.

@@ -6,7 +6,7 @@ import XCTest
 /// an iPad, and `Tools/ci/round.sh` lets a phone stand to try it on the narrowest glass.
 @MainActor
 final class InsideUITests: GameTestCase {
-    private struct Thing { var id: String, label: String, value: String, place: CGRect, isPicture: Bool }
+    private struct Thing { var id: String, label: String, value: String, place: CGRect, isPicture: Bool, isEnabled: Bool }
 
     private var app: XCUIApplication!
     private var tour = ""
@@ -120,8 +120,10 @@ final class InsideUITests: GameTestCase {
         XCTAssertTrue(element("station.light").waitForExistence(timeout: 20), "\(tour): the desk is gone after a talk")
 
         // The card has more to say for whoever wants it, and one may leave a wish out.
-        for i in 0 ..< 8 where element("floorTitle").waitForExistence(timeout: 30) && element("floorTitle").isEnabled {
-            element("floorTitle").tap()
+        for i in 0 ..< 8 {
+            // A card can go away by itself while a finger is on its way to it, so the finger goes to the place where it was seen.
+            guard let card = seen(within: 30, { $0["floorTitle"] }), card.isEnabled else { break }
+            app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: card.place.midX, dy: card.place.midY)).tap()
             guard element("skipWish").waitForExistence(timeout: 5) else { continue }
             if i == 0 {
                 try page("09 all that was said")
@@ -212,7 +214,7 @@ final class InsideUITests: GameTestCase {
     private func things() throws -> [Thing] {
         var out: [Thing] = []
         func look(_ one: any XCUIElementSnapshot) {
-            if !one.identifier.isEmpty, one.frame.width > 1 { out.append(Thing(id: one.identifier, label: one.label, value: one.value as? String ?? "", place: one.frame, isPicture: one.elementType == .image)) }
+            if !one.identifier.isEmpty, one.frame.width > 1 { out.append(Thing(id: one.identifier, label: one.label, value: one.value as? String ?? "", place: one.frame, isPicture: one.elementType == .image, isEnabled: one.isEnabled)) }
             one.children.forEach(look)
         }
         try look(app.snapshot())
