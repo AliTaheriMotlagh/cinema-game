@@ -1,3 +1,5 @@
 2a88977 Merge next27 [skip ci]
 swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
 PASS lint (21 s)
+PASS mac (392 s)
+Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:50:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
