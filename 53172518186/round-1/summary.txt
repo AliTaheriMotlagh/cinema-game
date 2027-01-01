@@ -11,3 +11,8 @@ frames: 25 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-films-fa-lying-on-small (589 s)
 try-testFilmBuilderToPremiere on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFilmBuilderToPremiere]' passed (125.620 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 125.620 (125.626) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 125.620 (125.627) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 125.620 (125.628) seconds
+PASS try-testFilmBuilderToPremiere (320 s)
