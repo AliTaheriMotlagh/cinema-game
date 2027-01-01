@@ -1,6 +1,6 @@
 # The famous films in the game
 
-153 films, 32 of them Iranian. Eight of them can be played: their scenes, words, cards and cuts are in the game, because nobody has to be
+154 films, 32 of them Iranian. Nine of them can be played: their scenes, words, cards and cuts are in the game, because nobody has to be
 asked for them. For every other film the game holds the title, the Persian title, the year of its first showing, the director, and
 where somebody learns from it. It holds none of their pictures, sounds, lines or music.
 
@@ -25,6 +25,7 @@ Their words, pictures and cuts are those of the film, and why nobody has to be a
 | Girl Shy (دخترگریز) | 1924 | Fred C. Newmeyer and Sam Taylor | “Girl Shy: The Publisher”, “Girl Shy: Under the Tree” | An American film of 1924. In the United States everything that came out before 1932 is free. |
 | The Phantom of the Opera (شبح اپرا) | 1925 | Rupert Julian | “The Phantom of the Opera: The Mask”, “The Phantom of the Opera: The Oath”, “The Phantom of the Opera: On the Roof” | An American film of 1925, in the version of 1929. In the United States everything that came out before 1932 is free. |
 | The General (ژنرال) | 1926 | Buster Keaton and Clyde Bruckman | “The General: The Recruiting Office”, “The General: Annabelle” | An American film of 1926. In the United States everything that came out before 1932 is free. |
+| Dracula (دراکولا) | 1931 | Tod Browning | “Dracula: The Arrival” | An American film of 1931. In the United States everything that came out before 1932 is free. The novel is of 1897. The play never leaves England, so nothing of this scene comes from it. |
 | Haji Agha, the Cinema Actor (حاجی آقا، آکتور سینما) | 1933 | Ovanes Ohanian | “Haji Agha: The Subject”, “Haji Agha: Parvin and Parviz”, “Haji Agha: The Suitor”, “Haji Agha: The Film School”, “Haji Agha: In the Cinema”, “Haji Agha: The Cure” | Iran protects a film for thirty years after it was first shown, and a script for fifty years after its writer has died. Ohanian died in 1961 at the latest. Iran and the United States have no treaty about copyright. |
 | His Girl Friday (منشی همه‌کاره‌ی او) | 1940 | Howard Hawks | “His Girl Friday: The Ring” | An American film of 1940. Its copyright was not renewed. The play is of 1928, and its copyright ended with the year 2023. |
 | D.O.A. (مرده هنگام ورود) | 1950 | Rudolph Maté | “D.O.A.: I Want to Report a Murder” | An American film of 1950. Its copyright was not renewed in time, and so it ended after twenty-eight years. |
@@ -92,6 +93,7 @@ or leaves it out. What would have come of the other ways nobody knows, and the g
 | The Passion of Joan of Arc (مصائب ژاندارک) | 1928 | Carl Theodor Dreyer | lesson “The close-up” (Camera Operator) |
 | Steamboat Bill, Jr. (کشتی بخار بیل جونیور) | 1928 | Charles Reisner | lesson “Do the sum first” (Stunt Coordinator) |
 | The Cameraman (فیلم‌بردار) | 1928 | Edward Sedgwick | job on the set: Hold the frame |
+| Dracula (دراکولا) | 1931 | Tod Browning | scene “Dracula: The Arrival” |
 | M (ام) | 1931 | Fritz Lang | lesson “Heard, not seen” (Sound Designer) |
 | The Thief of Bagdad (دزد بغداد) | 1940 | Ludwig Berger, Michael Powell and Tim Whelan | lesson “Pull the green” (VFX Compositor) |
 | His Girl Friday (منشی همه‌کاره‌ی او) | 1940 | Howard Hawks | scene “His Girl Friday: The Ring” |
@@ -142,7 +144,7 @@ or leaves it out. What would have come of the other ways nobody knows, and the g
 | The Godfather (پدرخوانده) | 1972 | Francis Ford Coppola | decision in every film: Colour |
 | Day for Night (شب آمریکایی) | 1973 | François Truffaut | lesson “Roll call” (Clapper Loader); working day of the Script Supervisor; job on the set: Mark the take |
 | Scenes from a Marriage (صحنه‌هایی از یک ازدواج) | 1973 | Ingmar Bergman | lesson “First day: the turn” (Director) |
-| The Conversation (مکالمه) | 1974 | Francis Ford Coppola | lesson “Cut on the thought” (Editor) |
+| The Conversation (مکالمه) | 1974 | Francis Ford Coppola | lesson “Cut on the thought” (Editor); job on the set: Mix the sound |
 | A Woman Under the Influence (زنی تحت تأثیر) | 1974 | John Cassavetes | working day of the Focus Puller |
 | Nashville (نشویل) | 1975 | Robert Altman | lesson “Leave room for the shout” (Production Sound Mixer) |
 | Jaws (آرواره‌ها) | 1975 | Steven Spielberg | lesson “Say what they will not” (Composer); lesson “The lamp has died” (Director); working day of the Marketing & Distribution |
