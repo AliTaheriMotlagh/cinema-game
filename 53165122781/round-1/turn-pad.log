@@ -631,3 +631,184 @@ Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheVoices]' started.
     t =    23.80s     Wait for com.apple.springboard to idle
     t =    27.06s Added attachment named 'voice 3 left'
     t =    27.15s Pressing Home button
+    t =    29.68s Open com.rollcredits.game
+    t =    29.68s     Activate com.rollcredits.game
+    t =    29.75s         Wait for com.rollcredits.game to idle
+    t =    33.09s Added attachment named 'voice 4 back from home'
+    t =    33.17s Tear Down
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheVoices]' passed (33.648 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInALesson]' started.
+    t =     0.01s Start Test at 2027-01-01 17:21:53.398
+    t =     0.05s Set Up
+    t =     0.05s Setting device orientation to Landscape Left
+    t =     0.06s     Wait for com.rollcredits.game to idle
+    t =     0.06s     Wait for com.apple.springboard to idle
+    t =     0.06s Open com.rollcredits.game
+    t =     0.07s     Launch com.rollcredits.game
+    t =     0.07s         Terminate com.rollcredits.game:84309
+2027-01-01 17:21:54.566 xcodebuild[74588:208146] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-01 17:21:54.566 xcodebuild[74588:208146] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     4.09s         Setting up automation session
+    t =     5.86s         Wait for com.rollcredits.game to idle
+    t =    11.79s Waiting 40.0s for "back" Any to exist
+    t =    12.87s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    12.88s         Checking existence of `"back" Any`
+    t =    17.49s Added attachment named 'lesson 0 before'
+    t =    17.68s Setting device orientation to Landscape Right
+    t =    17.69s     Device orientation changed to Landscape Right
+    t =    17.94s     Interface orientation changed to Landscape Left
+    t =    18.06s     Wait for com.rollcredits.game to idle
+    t =    18.42s     Wait for com.apple.springboard to idle
+    t =    22.94s Added attachment named 'lesson 1 right'
+    t =    23.12s Setting device orientation to Portrait
+    t =    23.12s     Device orientation changed to Portrait
+    t =    23.64s     Wait for com.rollcredits.game to idle
+    t =    23.69s         Interface orientation changed to Portrait
+    t =    23.99s     Wait for com.apple.springboard to idle
+    t =    27.34s Added attachment named 'lesson 2 standing'
+    t =    27.49s Setting device orientation to Landscape Left
+    t =    27.50s     Device orientation changed to Landscape Left
+    t =    27.75s     Interface orientation changed to Landscape Right
+    t =    27.75s     Wait for com.rollcredits.game to idle
+    t =    27.93s     Wait for com.apple.springboard to idle
+    t =    31.67s Added attachment named 'lesson 3 left'
+    t =    31.83s Pressing Home button
+    t =    34.48s Open com.rollcredits.game
+    t =    34.48s     Activate com.rollcredits.game
+    t =    34.54s         Wait for com.rollcredits.game to idle
+    t =    38.00s Added attachment named 'lesson 4 back from home'
+    t =    38.17s Tear Down
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInALesson]' passed (38.799 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInTheHouse]' started.
+    t =     0.00s Start Test at 2027-01-01 17:22:32.200
+    t =     0.06s Set Up
+    t =     0.06s Setting device orientation to Landscape Left
+    t =     0.07s     Wait for com.rollcredits.game to idle
+    t =     0.07s     Wait for com.apple.springboard to idle
+    t =     0.08s Open com.rollcredits.game
+    t =     0.08s     Launch com.rollcredits.game
+    t =     0.08s         Terminate com.rollcredits.game:85091
+2027-01-01 17:22:33.352 xcodebuild[74588:208146] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-01 17:22:33.352 xcodebuild[74588:208146] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     5.64s         Setting up automation session
+    t =     7.84s         Wait for com.rollcredits.game to idle
+    t =    10.58s Waiting 40.0s for "back" Any to exist
+    t =    11.65s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =    11.65s         Checking existence of `"back" Any`
+    t =    15.30s Added attachment named 'house 0 before'
+    t =    15.50s Setting device orientation to Landscape Right
+    t =    15.51s     Device orientation changed to Landscape Right
+    t =    15.74s     Interface orientation changed to Landscape Left
+    t =    15.75s     Wait for com.rollcredits.game to idle
+    t =    15.95s     Wait for com.apple.springboard to idle
+    t =    20.61s Added attachment named 'house 1 right'
+    t =    20.75s Setting device orientation to Portrait
+    t =    20.77s     Device orientation changed to Portrait
+    t =    21.09s     Interface orientation changed to Portrait
+    t =    21.13s     Wait for com.rollcredits.game to idle
+    t =    21.46s     Wait for com.apple.springboard to idle
+    t =    24.79s Added attachment named 'house 2 standing'
+    t =    24.93s Setting device orientation to Landscape Left
+    t =    24.94s     Device orientation changed to Landscape Left
+    t =    25.12s     Interface orientation changed to Landscape Right
+    t =    25.12s     Wait for com.rollcredits.game to idle
+    t =    25.54s     Wait for com.apple.springboard to idle
+    t =    28.55s Added attachment named 'house 3 left'
+    t =    28.73s Pressing Home button
+    t =    31.37s Open com.rollcredits.game
+    t =    31.37s     Activate com.rollcredits.game
+    t =    31.41s         Wait for com.rollcredits.game to idle
+    t =    34.91s Added attachment named 'house 4 back from home'
+    t =    35.08s Tear Down
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInTheHouse]' passed (35.818 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheSet]' started.
+    t =     0.00s Start Test at 2027-01-01 17:23:08.017
+    t =     0.05s Set Up
+    t =     0.05s Setting device orientation to Landscape Left
+    t =     0.06s     Wait for com.rollcredits.game to idle
+    t =     0.07s     Wait for com.apple.springboard to idle
+    t =     0.07s Open com.rollcredits.game
+    t =     0.07s     Launch com.rollcredits.game
+    t =     0.07s         Terminate com.rollcredits.game:85852
+2027-01-01 17:23:09.129 xcodebuild[74588:208146] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-01 17:23:09.129 xcodebuild[74588:208146] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.05s         Setting up automation session
+    t =     4.25s         Wait for com.rollcredits.game to idle
+    t =    10.26s Waiting 90.0s for "livePicture" Any to exist
+    t =    11.32s     Checking `Expect predicate `existsNoRetry == 1` for object "livePicture" Any`
+    t =    11.32s         Checking existence of `"livePicture" Any`
+    t =    15.26s         Capturing element debug description
+    t =    16.29s     Checking `Expect predicate `existsNoRetry == 1` for object "livePicture" Any`
+    t =    16.34s         Checking existence of `"livePicture" Any`
+    t =    17.97s         Capturing element debug description
+    t =    18.27s     Checking `Expect predicate `existsNoRetry == 1` for object "livePicture" Any`
+    t =    18.27s         Checking existence of `"livePicture" Any`
+    t =    24.46s         Capturing element debug description
+    t =    25.29s     Checking `Expect predicate `existsNoRetry == 1` for object "livePicture" Any`
+    t =    25.29s         Checking existence of `"livePicture" Any`
+    t =    27.56s         Capturing element debug description
+    t =    28.29s     Checking `Expect predicate `existsNoRetry == 1` for object "livePicture" Any`
+    t =    28.30s         Checking existence of `"livePicture" Any`
+    t =    28.83s         Capturing element debug description
+    t =    29.27s     Checking `Expect predicate `existsNoRetry == 1` for object "livePicture" Any`
+    t =    29.27s         Checking existence of `"livePicture" Any`
+    t =    29.48s         Capturing element debug description
+    t =    30.26s     Checking `Expect predicate `existsNoRetry == 1` for object "livePicture" Any`
+    t =    30.27s         Checking existence of `"livePicture" Any`
+    t =    30.70s         Capturing element debug description
+    t =    31.32s     Checking `Expect predicate `existsNoRetry == 1` for object "livePicture" Any`
+    t =    31.32s         Checking existence of `"livePicture" Any`
+    t =    31.43s         Capturing element debug description
+    t =    32.29s     Checking `Expect predicate `existsNoRetry == 1` for object "livePicture" Any`
+    t =    32.29s         Checking existence of `"livePicture" Any`
+    t =    32.45s         Capturing element debug description
+    t =    33.30s     Checking `Expect predicate `existsNoRetry == 1` for object "livePicture" Any`
+    t =    33.30s         Checking existence of `"livePicture" Any`
+    t =    38.07s Added attachment named 'set 0 before'
+    t =    39.66s Setting device orientation to Landscape Right
+    t =    39.95s     Device orientation changed to Landscape Right
+    t =    40.60s     Interface orientation changed to Landscape Left
+    t =    40.60s     Wait for com.rollcredits.game to idle
+    t =    41.29s     Wait for com.apple.springboard to idle
+    t =    46.27s Added attachment named 'set 1 right'
+    t =    48.81s Setting device orientation to Portrait
+    t =    49.12s     Device orientation changed to Portrait
+    t =    49.30s     Interface orientation changed to Portrait
+    t =    49.31s     Wait for com.rollcredits.game to idle
+    t =    50.30s     Wait for com.apple.springboard to idle
+    t =    53.83s Added attachment named 'set 2 standing'
+    t =    54.74s Setting device orientation to Landscape Left
+    t =    55.14s     Interface orientation changed to Landscape Right
+    t =    55.14s     Device orientation changed to Landscape Left
+    t =    55.20s     Wait for com.rollcredits.game to idle
+    t =    55.71s     Wait for com.apple.springboard to idle
+    t =    60.59s Added attachment named 'set 3 left'
+    t =    63.16s Pressing Home button
+    t =    65.90s Open com.rollcredits.game
+    t =    65.92s     Activate com.rollcredits.game
+    t =    66.06s         Wait for com.rollcredits.game to idle
+    t =    74.57s Added attachment named 'set 4 back from home'
+    t =    76.29s Tear Down
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheSet]' passed (88.521 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheTitle]' started.
+    t =     0.00s Start Test at 2027-01-01 17:24:36.548
+    t =     0.27s Set Up
+    t =     0.30s Setting device orientation to Landscape Left
+    t =     0.39s     Wait for com.rollcredits.game to idle
+    t =     0.41s     Wait for com.apple.springboard to idle
+    t =     0.45s Open com.rollcredits.game
+    t =     0.45s     Launch com.rollcredits.game
+    t =     0.45s         Terminate com.rollcredits.game:86754
+2027-01-01 17:25:20.832 xcodebuild[74588:208146] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-01 17:25:20.833 xcodebuild[74588:208146] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    54.13s         Setting up automation session
+    t =    56.04s         Wait for com.rollcredits.game to idle
+    t =    60.99s Waiting 40.0s for "name" Any to exist
+    t =    62.01s     Checking `Expect predicate `existsNoRetry == 1` for object "name" Any`
+    t =    62.01s         Checking existence of `"name" Any`
+    t =    65.69s Added attachment named 'title 0 before'
+    t =    65.84s Setting device orientation to Landscape Right
+    t =    65.86s     Device orientation changed to Landscape Right
+    t =    66.19s     Interface orientation changed to Landscape Left
+    t =    66.28s     Wait for com.rollcredits.game to idle
+    t =    66.44s     Wait for com.apple.springboard to idle
