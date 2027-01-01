@@ -125,7 +125,7 @@ for phase in $left; do
     [ "$phase" = "$(echo $left | cut -d' ' -f1)" ] || publish "$out"
     began=$SECONDS
     # A request for a platform that another Mac builds is not for this one.
-    case $phase in tour-mac | tour-fa-mac | tour-own-mac | tour-cut-mac | tour-*-on-mac) made=Release;; tour-tv | tour-fa-tv | tour-own-tv | tour-cut-tv) made=Release-appletvsimulator;; tour-vision | tour-fa-vision | tour-own-vision | tour-cut-vision) made=Release-xrsimulator;; tour-* | play-small | play-pad | turn-pad | away) made=Release-iphonesimulator;; play-mac) made=Release;; play-tv) made=Release-appletvsimulator;; play-vision) made=Release-xrsimulator;; *) made=;; esac
+    case $phase in tour-mac | tour-fa-mac | tour-own-mac | tour-cut-mac | tour-*-on-mac) made=Release;; tour-tv | tour-fa-tv | tour-own-tv | tour-cut-tv | tour-*-on-tv) made=Release-appletvsimulator;; tour-vision | tour-fa-vision | tour-own-vision | tour-cut-vision | tour-*-on-vision) made=Release-xrsimulator;; tour-* | play-small | play-pad | turn-pad | away) made=Release-iphonesimulator;; play-mac) made=Release;; play-tv) made=Release-appletvsimulator;; play-vision) made=Release-xrsimulator;; *) made=;; esac
     if [ -n "$made" ] && [ ! -d "build/Build/Products/$made/RollCredits.app" ]; then
         case "$made $PHASES " in Release-iphone*" ios "* | Release\ *" mac "* | Release-apple*" tv "* | Release-xr*" vision "*) failed "$phase";; *) say "SKIP $phase"; touch "$state/$phase";; esac
         continue
