@@ -199,6 +199,10 @@ screens, or only the `days`, the `own` film, the `house`, the `voices`, the `men
 everything else: every platform, every tour, and another round whenever new code arrives. Its results land on the branch
 `workshop-results`.
 
+Suites of package tests run at the same moment, and only the tests within a `.serialized` suite come one after another. So a suite never uses the
+bench (`StageBench`) or any other store of another one: each opens its own. Two suites at one bench once stood still together, now and then, and a
+release was held up by it. When the tests stand still on a Mac, `Tools/ci/round.sh` writes down which of them have not ended (`Tools/ci/unfinished.py`).
+
 ## Picture
 
 `StageRenderer` draws in this order: bodies and sky, shadows, bounce light, the captured room, the looking glass, surfaces,

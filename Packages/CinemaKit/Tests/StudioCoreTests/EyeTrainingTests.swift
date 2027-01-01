@@ -1,13 +1,24 @@
 import Foundation
 import StageBench
+import StageModel
 import StudioCore
 import Testing
 import Wording
 
 @Suite("Practice for the eye", .serialized) struct EyeTrainingTests {
+    /// A bench of its own. The tests inside the scenes go on at the same moment, and two hands at one bench lock each other up.
+    @MainActor private static var bench: StageBench?
+
+    @MainActor private static func open(_ id: String) throws -> (scene: InsideScene, troupe: Troupe) {
+        let bench = try bench ?? StageBench(quality: .light)
+        Self.bench = bench
+        let scene = try bench.inside(id)
+        return try (scene, bench.troupe(Array(Set(scene.film.actors.map(\.cast)))))
+    }
+
     @Test("Every scene has questions that somebody can answer", arguments: InsideTests.films)
     @MainActor func questions(_ id: String) throws {
-        let scene = try InsideTests.open(id), troupe = try InsideTests.troupe(scene)
+        let (scene, troupe) = try Self.open(id)
         var asked: Set<String> = []
         for seed in UInt64(1) ... 6 {
             let training = EyeTraining(seed: seed)
