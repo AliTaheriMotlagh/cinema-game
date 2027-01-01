@@ -20,3 +20,4 @@ Tools/tour.sh: line 103: 34522 Terminated: 15          "$app/Contents/MacOS/Roll
 PASS tour-lamp.secret1-en-lying-on-mac (95 s)
 swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
 PASS lint (11 s)
+PASS devices (1114 s)
