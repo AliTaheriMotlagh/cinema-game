@@ -494,3 +494,40 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileExporting]' star
     t =   214.28s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
     t =   214.28s         Checking existence of `"exported" Any`
     t =   214.72s         Capturing element debug description
+    t =   215.23s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   215.23s         Checking existence of `"exported" Any`
+    t =   216.05s         Capturing element debug description
+    t =   216.23s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   216.23s         Checking existence of `"exported" Any`
+    t =   217.20s         Capturing element debug description
+    t =   217.29s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   217.29s         Checking existence of `"exported" Any`
+    t =   218.00s         Capturing element debug description
+    t =   218.21s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   218.21s         Checking existence of `"exported" Any`
+    t =   218.66s         Capturing element debug description
+    t =   219.28s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   219.28s         Checking existence of `"exported" Any`
+    t =   219.81s         Capturing element debug description
+    t =   220.23s     Checking `Expect predicate `existsNoRetry == 1` for object "exported" Any`
+    t =   220.23s         Checking existence of `"exported" Any`
+    t =   220.58s Added attachment named 'Exported after two breaks'
+    t =   220.58s Tear Down
+    t =   220.86s Checking for crash reports corresponding to unexpected termination of com.apple.Preferences
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileExporting]' passed (240.876 seconds).
+Test Suite 'RollCreditsUITests' passed at 2027-01-01 05:38:39.175.
+	 Executed 1 test, with 0 failures (0 unexpected) in 240.876 (240.879) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2027-01-01 05:38:39.176.
+	 Executed 1 test, with 0 failures (0 unexpected) in 240.876 (240.880) seconds
+Test Suite 'Selected tests' passed at 2027-01-01 05:38:39.176.
+	 Executed 1 test, with 0 failures (0 unexpected) in 240.876 (240.881) seconds
+2027-01-01 05:38:41.243 xcodebuild[38118:101432] [MT] IDETestOperationsObserverDebug: 339.831 elapsed -- Testing started completed.
+2027-01-01 05:38:41.243 xcodebuild[38118:101432] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 05:38:41.243 xcodebuild[38118:101432] [MT] IDETestOperationsObserverDebug: 339.831 sec, +339.831 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-testAwayWhileExporting.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

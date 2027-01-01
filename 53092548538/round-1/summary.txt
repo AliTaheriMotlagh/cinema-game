@@ -1,3 +1,8 @@
 664b828 Roll Credits 2.9, with a book that fills its pages, and words on Apple TV that can be read
 PASS ios (525 s)
 try-testAwayWhileExporting on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileExporting]' passed (240.876 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 240.876 (240.879) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 240.876 (240.880) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 240.876 (240.881) seconds
+PASS try-testAwayWhileExporting (644 s)
