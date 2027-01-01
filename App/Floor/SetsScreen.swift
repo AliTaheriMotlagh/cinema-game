@@ -60,7 +60,8 @@ private struct SceneStrip: View {
                     Text(scene.heading.said).font(.script(14, bold: true)).lineLimit(2).multilineTextAlignment(.leading).minimumScaleFactor(0.8)
                     Text(story.title.said).font(.label(13)).opacity(0.7).lineLimit(1)
                     if let film = Homage.of(.scene(scene.id))?.film { Text(story.source == nil ? say("After “\(film.title)”, \(film.year)") : film.credit).font(.label(12.5)).opacity(0.7).lineLimit(1).minimumScaleFactor(0.8) }
-                    HStack(spacing: px(9)) {
+                    // There are more jobs than a narrow strip is wide, and a strip that grows runs into its neighbour.
+                    Flow(spacing: px(7)) {
                         ForEach(FloorTask.offered(in: story)) { task in
                             let stars = game.progress.stars("\(task.id).\(scene.id)")
                             Image(systemName: task.symbol).font(.symbol(13)).opacity(stars > 0 ? 1 : 0.28).accessibilityLabel(stars > 0 ? say("\(task.title): \(stars) stars") : task.title.said)
