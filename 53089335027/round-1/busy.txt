@@ -1,0 +1,14 @@
+ 2940 2254464 234.9   03:13 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
+  995  40176  13.3   04:37 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd3915194259
+  347  92400   1.9   05:20 /usr/libexec/secinitd
+  360  51344   1.2   05:20 /System/Library/CoreServices/iconservicesagent
+ 1016  50992   0.3   04:36 /Users/runner/actions-runner/cached/bin/Runner.Worker
+ 7349  16512   0.2   00:22 /usr/libexec/mdmclient
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     3940.
+Pages active:                                 157045.
+Pages inactive:                               154836.
+Pages speculative:                              1953.
+Pages throttled:                                   0.
+Pages wired down:                              84450.
+Pages purgeable:                                1008.
