@@ -115,7 +115,11 @@ def main():
     size = int(rest[0]) if rest else 2048
     raw, out = pathlib.Path(raw), pathlib.Path(out)
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.ops.wm.fbx_import(filepath=str(raw / f"{source}_facial.fbx"))
+    path = str(raw / f"{source}_facial.fbx")
+    if bpy.app.version >= (4, 5, 0):
+        bpy.ops.wm.fbx_import(filepath=path)
+    else:  # an older Blender reads it with its add-on, and comes to the same bones
+        bpy.ops.import_scene.fbx(filepath=path, use_anim=False)
     armature = next(o for o in bpy.data.objects if o.type == "ARMATURE")
     body = next(o for o in bpy.data.objects if o.type == "MESH")
     mesh = body.data
@@ -167,7 +171,7 @@ def main():
     for piece in costumes.SEWN[actor](world) if actor in costumes.SEWN else []:
         points, normals, uvs, faces = (np.asarray(piece[k], t) for k, t in (("points", np.float32), ("normals", np.float32), ("uvs", np.float32), ("faces", np.int32)))
         along, turned = kit.tangents(points, normals, uvs, faces)
-        triangles, material = np.concatenate([triangles, faces + len(vertex)]), np.concatenate([material, np.full(len(faces), body_index, material.dtype)])
+        triangles, material = np.concatenate([triangles, faces + len(vertex)]), np.concatenate([material, np.full(len(faces), head_index if piece.get("picture") == "head" else body_index, material.dtype)])
         vertex = np.concatenate([vertex, np.arange(len(points), dtype=vertex.dtype) + len(world)])
         world, normal, tangent = np.concatenate([world, points]), np.concatenate([normal, normals]), np.concatenate([tangent, along])
         sign, uv = np.concatenate([sign, turned]), np.concatenate([uv, uvs])
@@ -250,7 +254,7 @@ def main():
         chosen = faces[part == number]
         if not len(chosen):
             continue
-        submeshes.append({"name": name, "model": model, "texture": f"{actor}_{texture}",
+        submeshes.append({"name": name, "model": model, "texture": f"{costumes.CLOTHES.get(actor, actor) if texture == 'body' else actor}_{texture}",
                           "indexStart": offset, "indexCount": int(chosen.size)})
         indices.append(chosen.reshape(-1))
         offset += chosen.size
@@ -273,6 +277,8 @@ def main():
     temporary = pathlib.Path(bpy.app.tempdir)
     jobs = []
     for name in ("head", "body"):  # cook_hair.py makes the cut-out hair
+        if name == "body" and actor in costumes.CLOTHES:
+            continue
         stem = str(textures[name])
         color = {"head": head_color, "body": body_color}[name]
         color[:, :, 3] = 1

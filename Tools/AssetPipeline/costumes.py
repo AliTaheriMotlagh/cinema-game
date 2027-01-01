@@ -152,10 +152,231 @@ def phantom(head, body, uv, vertex, world):
     wall(world, cap, high, 0.092)
 
 
+def gown(body):
+    """A black dressing gown down to the knees, a white shirt and a dark silk scarf: what the Phantom wears at home."""
+    n = 900
+    hands = np.maximum(box(body, 0, 757 / n, 262 / n, 1), box(body, 640 / n, 757 / n, 1, 1))
+    everything = 1 - hands
+    trousers = np.maximum(box(body, 0, 0, 300 / n, 400 / n), box(body, 604 / n, 0, 1, 400 / n))
+    opening = inside(body, [(q / n, r / n) for q, r in [(416, 438), (484, 438), (476, 500), (462, 560), (451, 600), (449, 600), (438, 560), (424, 500)]], 2)
+    for shoe in ((190, 635, 380, 900), (520, 635, 645, 900)):
+        part = box(body, *(v / n for v in shoe)) * (body[:, :, :3].mean(axis=2) < 0.5)
+        everything = np.minimum(everything, 1 - part)
+        lay(body, 0.86 * part * (1 - hands), (0.03, 0.028, 0.028))
+    dye(body, np.clip(everything - trousers - opening, 0, 1), (0.062, 0.056, 0.060), 0.80), dye(body, np.minimum(trousers, everything), (0.045, 0.042, 0.045), 0.72)
+    dye(body, opening, (0.84, 0.82, 0.77), 0.80)
+    # The lapels are silk, and a shade lighter than the gown.
+    for lapel in ([(396, 438), (418, 438), (426, 500), (440, 560), (450, 604), (446, 640), (424, 560), (404, 500)], [(504, 438), (482, 438), (474, 500), (460, 560), (450, 604), (454, 640), (476, 560), (496, 500)]):
+        lay(body, 0.8 * inside(body, [(q / n, r / n) for q, r in lapel], 3), (0.115, 0.10, 0.108))
+    scarf = [(428, 438), (472, 438), (466, 470), (470, 540), (450, 566), (430, 540), (434, 470)]
+    lay(body, inside(body, [(q / n, r / n) for q, r in scarf], 3), (0.075, 0.062, 0.07))
+    # Hands that have not seen the sun for years.
+    grey = body[:, :, :3].mean(axis=2, keepdims=True)
+    body[:, :, :3] += (np.array((0.74, 0.66, 0.58)) * np.clip(grey / 0.5, 0.35, 1.2) - body[:, :, :3]) * (0.72 * hands * (body[:, :, :3].mean(axis=2) > 0.12))[..., None]
+
+
+def pale(head, tone, strength=1.0):
+    """Skin without a beard and without brows, in one tone. The ears and the neck keep their shape."""
+    n = 900
+    grey = head[:, :, :3].mean(axis=2, keepdims=True)
+    face = np.maximum(spot(head, 448, 290, 190, 226, 0.10), spot(head, 448, 410, 176, 130, 0.14))
+    neck = np.clip(np.maximum(box(head, 0, 380 / n, 1, 585 / n), np.maximum(box(head, 190 / n, 280 / n, 262 / n, 400 / n), box(head, 632 / n, 280 / n, 706 / n, 400 / n))) - face, 0, 1)
+    lay(head, strength * face, tone)
+    warm = (head[:, :, 0] > head[:, :, 2] * 1.12) & (head[:, :, :3].mean(axis=2) > 0.16)
+    head[:, :, :3] += (np.array(tone) * np.clip(0.55 + grey * 0.9, 0.4, 1.08) - head[:, :, :3]) * (strength * neck * np.where(warm, 1, 0.35))[..., None]
+    grain = np.random.default_rng(5).normal(0, 1, head.shape[:2])
+    head[:, :, :3] *= 1 + 0.012 * grain[..., None] * face[..., None]
+    return face
+
+
+def crown(head, uv, vertex, world, rise, wide, colour, hair=None):
+    """The round cap of this model as a dome: how high it is, how much wider than a head, and what it is made of."""
+    n = 900
+    grain = 0.9 + 0.2 * np.random.default_rng(3).random(head.shape[:2])
+    for part in (box(head, 100 / n, 570 / n, 782 / n, 700 / n), inside(head, [((768 + 135 * np.cos(a)) / n, (775 + 135 * np.sin(a)) / n) for a in np.linspace(0, 2 * np.pi, 40)[:-1]])):
+        lay(head, part, (0.0, 0.0, 0.0))
+        head[:, :, :3] += (part * grain)[..., None] * np.array(colour)
+    cap, _ = cap_of(uv, vertex, world)
+    middle = (world[cap][:, (0, 2)].min(axis=0) + world[cap][:, (0, 2)].max(axis=0)) / 2
+    away = world[cap][:, (0, 2)] - middle
+    far, turn = np.maximum(np.linalg.norm(away, axis=1), 1e-6), np.arctan2(away[:, 0], away[:, 1])
+
+    def beside(a, what):
+        """The rim of the cap in one direction: how far out it is, and how high."""
+        return np.array([what(np.abs(np.angle(np.exp(1j * (turn - t)))) < 0.35) for t in a])
+
+    if hair:
+        # Thin hair hangs round the back of it, in strands, and lets the skin through further up.
+        corner = np.isin(vertex, cap)
+        at, back = uv[corner], (middle[1] - world[vertex[corner], 2]) / 0.1
+        wall = np.hypot(at[:, 0] - 768 / n, at[:, 1] - 1 + 775 / n) > 140 / n
+        round_about = lambda u: np.stack([np.ones_like(u)] + [f(k * (u * n - 100) / 682 * 2 * np.pi) for k in (1, 2) for f in (np.cos, np.sin)], axis=-1)
+        strip = np.linalg.lstsq(round_about(at[wall, 0]), back[wall], rcond=None)[0]
+        v, u = np.mgrid[0:head.shape[0], 0:head.shape[1]]
+        u, v = (u + 0.5) / head.shape[1], 1 - (v + 0.5) / head.shape[0]
+        lid = np.linalg.lstsq(np.c_[at[~wall], np.ones((~wall).sum())], back[~wall], rcond=None)[0]
+        low, high = at[wall, 1].min(), at[wall, 1].max()
+        rising = np.clip((v - low) / (high - low), 0, 1)
+        strands = np.random.default_rng(5).random(1400)
+        for part, far_back, up, line in (
+            (box(head, 100 / n, 570 / n, 782 / n, 700 / n), round_about(u) @ strip, rising * 0.5 - 0.8, u * 1300),
+            (inside(head, [((768 + 135 * np.cos(a)) / n, (775 + 135 * np.sin(a)) / n) for a in np.linspace(0, 2 * np.pi, 40)[:-1]]), lid[0] * u + lid[1] * v + lid[2], 0.35, np.arctan2(v - at[~wall, 1].mean(), u - at[~wall, 0].mean()) * 200),
+        ):
+            much = part * np.clip((far_back - 0.15 - up + 0.3 * (strands[line.astype(int) % 1400] - 0.5)) * 4, 0, 1) * 0.92
+            head[:, :, :3] = head[:, :, :3] * (1 - much[..., None]) + much[..., None] * np.array(hair)
+    edge, foot = beside(turn, lambda k: far[k].max()), beside(turn, lambda k: world[cap[k], 1].min())
+    top = float(foot.mean()) + rise
+    # From the rim up the wall, and then over the lid to its middle: one way, laid on the arch of a skull.
+    way = np.clip((np.minimum(world[cap, 1] - foot, 0.05) + np.maximum(edge - far, 0)) / (0.05 + edge), 0, 1) * np.pi / 2
+    # The forehead went on under the cap. It has to stay under what is there now.
+    below = np.setdiff1d(np.unique(vertex), cap)
+    out = world[below][:, (0, 2)] - middle
+    r, t = np.linalg.norm(out, axis=1), np.arctan2(out[:, 0], out[:, 1])
+    low, rim = beside(t, lambda k: world[cap[k], 1].min()), beside(t, lambda k: far[k].max())
+    room = rim * wide * np.cos(np.arcsin(np.clip((world[below, 1] - low) / (top - low), 0, 0.98))) ** 0.62 - 0.004
+    under = (world[below, 1] > low + 0.002) & (r > 0.02)
+    world[below[under][:, None], (0, 2)] = (middle + out * np.minimum(1, room / np.maximum(r, 1e-6))[:, None])[under]
+    world[cap[:, None], (0, 2)] = middle + away * (edge * wide * np.cos(way) ** 0.62 / far)[:, None]
+    world[cap, 1] = foot + (top - foot) * np.sin(way)
+
+
+# Where the mask of papier-mache lies in the picture of the head: a place that the model leaves empty.
+MASK = (345, 716, 625, 896)
+
+
+def masked(head, body, uv, vertex, world):
+    """The Phantom at his organ (1925): a dressing gown, a black cap, and a mask that somebody has painted with a gentle face."""
+    n = 900
+    gown(body)
+    pale(head, (0.66, 0.55, 0.46))
+    lay(head, 0.97 * spot(head, 448, 285, 150, 190, 0.12), (0.10, 0.08, 0.075))  # behind the mask it is dark
+    crown(head, uv, vertex, world, 0.080, 1.0, (0.045, 0.042, 0.046))
+    x0, y0, x1, y1 = MASK
+    lay(head, box(head, x0 / n, y0 / n, x1 / n, y1 / n), (0.80, 0.735, 0.655))
+
+    def at(u, v):
+        return (x0 + u * (x1 - x0), y0 + v * (y1 - y0))
+
+    for side in (-1, 1):
+        brow = [at(0.5 + side * u, v) for u, v in ((0.10, 0.255), (0.19, 0.222), (0.30, 0.255), (0.19, 0.238))]
+        lay(head, 0.62 * inside(head, [(x / n, y / n) for x, y in brow], 7), (0.30, 0.22, 0.18))
+        lay(head, 0.30 * spot(head, *at(0.5 + side * 0.25, 0.51), 34, 20, 0.9), (0.78, 0.50, 0.43))  # a little red on the cheeks
+        lay(head, 0.55 * spot(head, *at(0.5 + side * 0.035, 0.575), 5.5, 3.2, 0.5), (0.25, 0.16, 0.13))
+        lay(head, 0.35 * (spot(head, *at(0.5 + side * 0.195, 0.325), 36, 15, 0.7)), (0.45, 0.35, 0.29))
+    upper = [at(u, v) for u, v in ((0.395, 0.700), (0.465, 0.673), (0.5, 0.682), (0.535, 0.673), (0.605, 0.700), (0.5, 0.710))]
+    lower = [at(u, v) for u, v in ((0.395, 0.700), (0.5, 0.710), (0.605, 0.700), (0.545, 0.742), (0.455, 0.742))]
+    for lip, red in ((upper, (0.50, 0.24, 0.21)), (lower, (0.58, 0.31, 0.27))):
+        lay(head, 0.8 * inside(head, [(x / n, y / n) for x, y in lip], 6), red)
+
+
+def unmasked(head, body, uv, vertex, world):
+    """What is under it: a skull with skin on it, a nose that is hardly there, and teeth that the lips no longer hide."""
+    n = 900
+    gown(body)
+    face = pale(head, (0.64, 0.56, 0.47))
+    dark, brown, bone = (0.035, 0.024, 0.022), (0.22, 0.155, 0.12), (0.72, 0.64, 0.53)
+    for side in (-1, 1):
+        lay(head, 0.80 * spot(head, 448 + side * 60, 246, 66, 52, 0.75), dark)     # the sockets
+        lay(head, 0.62 * spot(head, 448 + side * 104, 366, 34, 84, 0.9), brown)    # hollow cheeks
+        lay(head, 0.45 * spot(head, 448 + side * 150, 196, 34, 74, 0.9), brown)    # temples
+        lay(head, 0.45 * spot(head, 448 + side * 92, 300, 46, 17, 0.9), bone)      # cheekbones
+        lay(head, 0.94 * spot(head, 448 + side * 13, 318, 10.5, 15, 0.45), dark)   # nostrils, seen from before
+        fold = [(448 + side * u, v) for u, v in ((34, 322), (60, 352), (74, 398), (66, 400), (52, 358), (28, 330))]
+        lay(head, 0.5 * inside(head, [(x / n, y / n) for x, y in fold], 10), brown)
+    for v, wide in ((150, 78), (168, 92), (186, 84)):  # a forehead that has thought for a long time
+        line = [(448 - wide, v + 5), (448, v), (448 + wide, v + 5), (448, v + 2.6)]
+        lay(head, 0.34 * inside(head, [(x / n, y / n) for x, y in line], 5), brown)
+    # The lips are drawn back, and both rows of teeth stand between them.
+    mouth = [(390, 356), (420, 346), (448, 349), (476, 346), (506, 356), (512, 368), (492, 384), (448, 390), (404, 384), (384, 368)]
+    lay(head, 0.97 * inside(head, [(x / n, y / n) for x, y in mouth], 6), dark)
+    rng = np.random.default_rng(8)
+    for top, bottom, count, half in ((352, 366, 10, 49), (370, 381, 9, 40)):
+        edges = np.linspace(448 - half, 448 + half, count + 1)
+        for a, b in zip(edges[:-1], edges[1:]):
+            long = rng.uniform(-1.8, 1.8)
+            tooth = [(a + 0.8, top), (b - 0.8, top), (b - 1.2, bottom + long), (a + 1.2, bottom + long)]
+            lay(head, 0.9 * inside(head, [(x / n, y / n) for x, y in tooth], 3.5), np.array((0.70, 0.62, 0.45)) * rng.uniform(0.72, 1.0))
+    # No cap. The same form is a bald head now, with the hair beginning where the cap ended.
+    crown(head, uv, vertex, world, 0.066, 0.955, (0.64, 0.56, 0.47), hair=(0.055, 0.047, 0.042))
+    h, w = head.shape[:2]
+    y, x = np.mgrid[0:h, 0:w]
+    u, v = (x + 0.5) / w * n, (h - y - 0.5) / h * n
+    strands = np.clip(0.5 + 0.5 * np.sin(u * 1.9 + 3 * np.sin(u * 0.13)) + 0.3 * np.sin(u * 5.3), 0, 1)
+    away = np.clip(np.abs(u - 441) / 110 - 0.55, 0, 1)
+    edge = np.clip((v - (700 - 74 * away - 26 * strands * away)) / 14, 0, 1) * (v < 702) * (u > 98) * (u < 784)
+    lay(head, 0.92 * edge * np.clip(away * 3, 0, 1), (0.055, 0.045, 0.042))
+
+    # The form under the paint: the tip of the nose drawn up, and the cheeks fallen in.
+    at = {k: (1 - v) * n for k, v in zip(vertex, uv[:, 1])}
+    column = {k: u * n for k, u in zip(vertex, uv[:, 0])}
+    for k in at:
+        a, b = column[k], at[k]
+        if b > 566 or not 250 < a < 650:
+            continue
+        tip = np.exp(-(((a - 448) / 20) ** 2 + ((b - 312) / 18) ** 2))
+        world[k, 1] += 0.0075 * tip
+        world[k, 2] -= 0.0055 * tip
+        hollow = sum(np.exp(-(((a - 448 - s * 104) / 34) ** 2 + ((b - 366) / 52) ** 2)) for s in (-1, 1))
+        world[k, 0] -= np.sign(world[k, 0]) * 0.0065 * hollow
+        world[k, 2] -= 0.003 * hollow
+
+
+def papier_mache(world):
+    """A mask that lies three millimetres before the face, from the forehead to the chin, with two holes for the eyes."""
+    front = world[(world[:, 1] > 1.50) & (world[:, 1] < 1.742) & (world[:, 2] > -0.01) & (np.abs(world[:, 0]) < 0.10)]
+    middle = np.array([0.0, 1.640, float(front[:, 2].max()) - 0.105])
+    rows, columns = 33, 35
+    way = front - middle
+    reach = np.linalg.norm(way, axis=1)
+    way = way / reach[:, None]
+    u, v = np.meshgrid(np.linspace(0, 1, columns), np.linspace(0, 1, rows))
+    hole = np.full((rows, columns), 9.0)
+    for side in (-1, 1):
+        # The points beside the edge of a hole move onto it, so that the hole is round.
+        du, dv = (u - 0.5 - side * EYE[0]) / EYE[2], (v - EYE[1]) / EYE[3]
+        q = np.maximum(np.hypot(du, dv), 1e-6)
+        step = np.hypot(du / q / (columns - 1) / EYE[2], dv / q / (rows - 1) / EYE[3])
+        q = np.where(np.abs(q - 1) < 0.52 * step, 1, q)
+        k, old = np.minimum(q, 9), np.maximum(np.hypot(du, dv), 1e-6)
+        u, v = np.where(k == 1, 0.5 + side * EYE[0] + du / old * EYE[2], u), np.where(k == 1, EYE[1] + dv / old * EYE[3], v)
+        hole = np.minimum(hole, k)
+    up = np.radians(53 - 100 * v)
+    wide = np.radians(66) * (1 - 0.42 * np.abs(2 * v - 0.86) ** 2.6)
+    turn = (2 * u - 1) * wide
+    ways = np.stack([np.sin(turn) * np.cos(up), np.sin(up), np.cos(turn) * np.cos(up)], axis=2)
+    form = np.zeros((rows, columns))
+    for i in range(rows):
+        for j in range(columns):
+            # Only what lies outside counts: there is a whole mouth behind the lips.
+            angle = np.arccos(np.clip(way @ ways[i, j], -1, 1))
+            form[i, j] = reach[np.argsort(angle)[:6]].max()
+    # A mask is smoother than a face, and nowhere does the face come through it.
+    def around(f):
+        q = np.pad(f, 1, mode="edge")
+        return np.stack([q[a:a + rows, b:b + columns] for a in range(3) for b in range(3)])
+    skin = form
+    form = around(form).max(axis=0)
+    for _ in range(4):
+        form = np.maximum(around(form).mean(axis=0), skin + 0.002)
+    points = middle + ways * (form + 0.003)[..., None]
+    x0, y0, x1, y1 = MASK
+    uvs = np.stack([(x0 + u * (x1 - x0)) / 900, 1 - (y0 + v * (y1 - y0)) / 900], axis=2)
+    piece = grid(points, uvs, [{"Bip01 Head": 1.0}] * (rows * columns))
+    half = rows * columns  # nobody looks into it
+    piece = {"points": piece["points"][:half], "normals": piece["normals"][:half], "uvs": piece["uvs"][:half], "faces": piece["faces"][(piece["faces"] < half).all(axis=1)], "weights": piece["weights"][:half]}
+    piece["faces"] = piece["faces"][hole.ravel()[piece["faces"]].min(axis=1) > 0.999]
+    piece["picture"] = "head"
+    return [piece]
+
+
+# Where the holes for the eyes are in it, and how large: two of them, as wide as an eye.
+EYE = (0.195, 0.325, 0.095, 0.046)
+
+
 RED, HAT = (0.60, 0.035, 0.04), (0.33, 0.02, 0.026)
-ALL = {"kian": director, "yusef": haji, "erik": phantom, "julian": evening}
+ALL = {"kian": director, "yusef": haji, "erik": phantom, "julian": evening, "anton": masked, "bare": unmasked}
 # Corners of the picture of a head, in 900ths, where felt lies on something that had a pattern.
-FELT = {"yusef": [(98, 566, 784, 702), (628, 640, 900, 900)], "erik": [(98, 566, 784, 702), (628, 640, 900, 900)]}
+FELT = {"yusef": [(98, 566, 784, 702), (628, 640, 900, 900)], "erik": [(98, 566, 784, 702), (628, 640, 900, 900)], "anton": [(98, 566, 784, 702), (628, 640, 900, 900), MASK], "bare": [(98, 566, 784, 702), (628, 640, 900, 900)]}
 
 
 def grid(points, uvs, weights, turned=False):
@@ -215,4 +436,6 @@ def cloak_and_brim(world):
 
 
 # Pieces that hang on an actor besides what the model came with.
-SEWN = {"erik": cloak_and_brim}
+SEWN = {"erik": cloak_and_brim, "anton": papier_mache}
+# Whoever is the same person in another state wears the same clothes, and needs no pictures of their own for them.
+CLOTHES = {"bare": "anton"}

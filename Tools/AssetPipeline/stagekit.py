@@ -43,7 +43,11 @@ def mesh_corners(mesh):
     vertex = np.empty(count, np.int32)
     mesh.loops.foreach_get("vertex_index", vertex)
     normal = np.empty(count * 3, np.float32)
-    mesh.corner_normals.foreach_get("vector", normal)
+    if hasattr(mesh, "calc_normals_split"):  # Blender 4.0
+        mesh.calc_normals_split()
+        mesh.loops.foreach_get("normal", normal)
+    else:
+        mesh.corner_normals.foreach_get("vector", normal)
     uv = np.empty(count * 2, np.float32)
     mesh.uv_layers.active.data.foreach_get("uv", uv)
     normal, uv = normal.reshape(-1, 3), uv.reshape(-1, 2)

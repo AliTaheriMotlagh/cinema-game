@@ -12,8 +12,8 @@ printf '%s\n' "Male_Adult_05 frank" "Female_Adult_04 nora" "Delivery_Male_01 vik
     "Female_Adult_09 anna" "Female_Adult_13 helen" "Male_Adult_11 bruno" "Female_Adult_12 mina" |
     xargs -P 2 -L 1 sh -c '"$0" --background --factory-startup --disable-autoexec --python "$1/cook_actor.py" -- "$2/actors/$4" "$4" "$5" "$3" 1024 2>&1 | grep -E "COOKED|Error|error:|Traceback" ' \
     "$blender" "$here" "$1" "$2"
-# Whoever plays in the old films, in the clothes of that time: see costumes.py. Two of them are the same man, under a hat and under a mask.
-printf '%s\n' "Business_Male_06 kian" "Business_Male_02 navid" "Male_Adult_15 yusef" "Business_Female_03 laleh" "Male_Adult_15 erik 1024" |
+# Whoever plays in the old films, in the clothes of that time: see costumes.py. Four of them are the same man: under a hat, in a skull, under a mask, and without it.
+printf '%s\n' "Business_Male_06 kian" "Business_Male_02 navid" "Male_Adult_15 yusef" "Business_Female_03 laleh" "Male_Adult_15 erik 1024" "Male_Adult_15 anton" "Male_Adult_15 bare" |
     xargs -P 2 -L 1 sh -c '"$0" --background --factory-startup --disable-autoexec --python "$1/cook_actor.py" -- "$2/actors/$4" "$4" "$5" "$3" $6 2>&1 | grep -E "COOKED|Error|error:|Traceback" ' \
     "$blender" "$here" "$1" "$2"
 python3 "$here/cook_hair.py" "$1" "$2"

@@ -541,5 +541,124 @@ def on_the_screen():
     return p
 
 
-ALL = {"painted_on_the_screen": on_the_screen, "painted_printed_cotton": printed_cotton, "painted_globe": globe, "painted_rug": rug, "painted_star_tiles": star_tiles, "painted_coloured_glass": coloured_glass, "painted_blackboard": blackboard, "painted_menu_board": menu_board,
+def stone_blocks():
+    """A wall of large dressed stones, three across and six high, which goes on in every direction. No two of them are quite alike, and the
+    joints have been filled by somebody who was in no hurry to be seen."""
+    k = Picture(1536, 1536, (0.40, 0.365, 0.315), 21)
+    dice, joint = random.Random(21), 0.0021
+
+    def clouds(cells, seed):
+        # Clouds that meet themselves again at the edge of the picture.
+        n = k.noise(cells, seed)
+        fade = lambda t: np.clip(t / 0.12, 0, 1)
+        n = n * fade(k.x) + np.roll(n, k.w // 2, 1) * (1 - fade(k.x))
+        return n * fade(k.y) + np.roll(n, k.h // 2, 0) * (1 - fade(k.y))
+
+    k.p *= (0.72 + 0.5 * clouds(7, 1))[..., None]
+    k.p *= (0.9 + 0.22 * clouds(40, 2))[..., None]
+    k.p += (clouds(4, 3)[..., None] - 0.5) * np.array([0.05, 0.03, 0.0])
+    wobble = (clouds(18, 4) - 0.5) * 0.007
+    for row in range(6):
+        shift = 0.5 / 3 if row % 2 else 0.0
+        y = (k.y + wobble) * 6 - row
+        mine = (y >= 0) & (y < 1) if row else (y < 1)
+        mine = mine | ((row == 5) & (y >= 1))
+        x = ((k.x + wobble - shift) % 1.0) * 3
+        column = x.astype(int)
+        for c in range(3):
+            tone, warm = dice.uniform(0.84, 1.13), dice.uniform(-0.016, 0.016)
+            stone = mine & (column == c)
+            k.p[stone] *= tone
+            k.p[stone] += (warm, 0, -warm)
+        across, down = np.minimum(x % 1, 1 - x % 1) / 3, np.minimum(y % 1, 1 - y % 1) / 6
+        near = np.minimum(across, down)
+        # A worn edge, lit from above, and then the joint itself.
+        k.p[mine] *= (1 - 0.12 * np.exp(-((near - 0.004) / 0.005) ** 2))[mine][:, None]
+        k.p[mine] *= (1 + 0.12 * np.exp(-((y - 0.055) / 0.02) ** 2))[mine][:, None]
+        gap = np.clip((joint - near) / 0.0022 + 0.5, 0, 1) * mine
+        k.cover(gap * 0.62, (0.15, 0.132, 0.11))
+    for _ in range(120):
+        k.disc(dice.uniform(0.02, 0.98), dice.uniform(0.02, 0.98), dice.uniform(0.0008, 0.0026), (0.21, 0.19, 0.16), dice.uniform(0.5, 1.0), 2.4)
+    k.p *= (0.94 + 0.12 * k.dice.random((k.h, k.w)))[..., None]
+    return k
+
+
+SCRIPT = {
+    "D": (0.95, [[(0.14, 0.05), (0.08, 0.96)], [(0.0, 0.10)] + arc(0.10, 0.5, 0.78, 0.47, -88, 92) + [(0.0, 0.94)]]), "o": (0.62, [arc(0.34, 0.72, 0.28, 0.27, -70, 300)]),
+    "n": (0.68, [[(0.10, 0.47), (0.08, 1.0)], [(0.09, 0.70)] + arc(0.33, 0.64, 0.22, 0.18, 190, 350) + [(0.55, 0.92), (0.64, 0.99)]]),
+    "J": (0.78, [[(0.12, 0.06), (0.86, 0.03)], [(0.60, 0.05), (0.52, 0.84)] + arc(0.28, 0.84, 0.24, 0.19, 0, 160)]), "u": (0.68, [[(0.08, 0.46)] + arc(0.31, 0.80, 0.23, 0.19, 185, 10) + [(0.56, 0.46)], [(0.56, 0.46), (0.55, 0.92), (0.64, 0.99)]]),
+    "a": (0.68, [arc(0.30, 0.73, 0.25, 0.26, -40, 300), [(0.56, 0.47), (0.54, 0.92), (0.64, 0.99)]]), "T": (0.86, [[(0.0, 0.10), (0.10, 0.05), (1.0, 0.02)], [(0.52, 0.04), (0.42, 0.99)]]),
+    "r": (0.48, [[(0.10, 0.47), (0.08, 1.0)], [(0.09, 0.72)] + arc(0.32, 0.66, 0.22, 0.18, 195, 305)]), "i": (0.34, [[(0.15, 0.48), (0.13, 0.93), (0.24, 0.99)], [(0.21, 0.27), (0.22, 0.28)]]),
+    "m": (1.0, [[(0.10, 0.47), (0.08, 1.0)], [(0.09, 0.70)] + arc(0.29, 0.63, 0.18, 0.17, 190, 350) + [(0.46, 1.0)], [(0.47, 0.70)] + arc(0.67, 0.63, 0.18, 0.17, 190, 350) + [(0.84, 0.93), (0.95, 0.99)]]),
+    "p": (0.66, [[(0.10, 0.47), (0.04, 1.42)], arc(0.35, 0.73, 0.25, 0.26, 200, 545)]), "h": (0.68, [[(0.16, 0.0), (0.08, 1.0)], [(0.09, 0.70)] + arc(0.33, 0.64, 0.22, 0.18, 190, 350) + [(0.55, 0.92), (0.64, 0.99)]]),
+    "t": (0.46, [[(0.24, 0.16), (0.17, 0.88), (0.24, 0.99), (0.36, 0.96)], [(0.02, 0.45), (0.44, 0.42)]]), "“": (0.5, [[(0.16, 0.02), (0.06, 0.13), (0.07, 0.19)], [(0.34, 0.02), (0.24, 0.13), (0.25, 0.19)]]),
+    "”": (0.5, [[(0.16, 0.0), (0.16, 0.06), (0.06, 0.17)], [(0.34, 0.0), (0.34, 0.06), (0.24, 0.17)]]), " ": (0.5, []),
+}
+
+
+def score():
+    """The first page of “Don Juan Triumphant”, in the hand of whoever has written it. The title is the one in the film. The notes are ours."""
+    k, r = Picture(1152, 1536, (0.80, 0.745, 0.60), 4), random.Random(13)
+    k.p *= (0.9 + 0.16 * k.noise(5, 5))[..., None]
+    w, ink = k.w / k.h, (0.07, 0.055, 0.05)
+    for a, c in ((k.x, 0.03), (w - k.x, 0.03), (k.y, 0.025), (1 - k.y, 0.03)):
+        k.p *= (1 - 0.24 * np.exp(-a / c))[..., None]
+
+    def write(text, x, y, size, width):
+        for letter in text:
+            wide, strokes = SCRIPT[letter]
+            for stroke in strokes:
+                k.line([(x + (px + 0.24 * (1 - py)) * size * 0.80, y + py * size) for px, py in stroke], width, ink)
+            x += wide * size * 0.80
+        return x
+
+    long = sum(SCRIPT[c][0] for c in "“Don Juan Triumphant”") * 0.80
+    write("“Don Juan Triumphant”", (w - 0.60) / 2 - 0.005, 0.070, 0.60 / long, 0.0042)
+    left, right, gap = 0.055, w - 0.045, 0.0098
+    for system in range(4):
+        top = 0.205 + system * 0.193
+        staves = (top, top + 0.083)
+        for y in staves:
+            for i in range(5):
+                k.line([(left, y + i * gap + r.uniform(-0.0006, 0.0006)), (right, y + i * gap + r.uniform(-0.0006, 0.0006))], 0.0012, (0.22, 0.19, 0.17))
+        k.line([(left, staves[0]), (left, staves[1] + 4 * gap)], 0.0034, ink)
+        k.line(arc(left - 0.006, top + 0.061, 0.009, 0.062, 100, 260), 0.0030, ink)
+        # A clef above and one below, and four flats.
+        y = staves[0] + 3 * gap
+        k.line(arc(left + 0.021, y, 0.0085, 0.0095, 0, 330) + arc(left + 0.021, y - 0.014, 0.011, 0.027, 110, 285) + [(left + 0.026, y - 0.045), (left + 0.020, y + 0.030), (left + 0.014, y + 0.031)], 0.0022, ink)
+        k.line(arc(left + 0.018, staves[1] + 1.4 * gap, 0.011, 0.013, 190, 420), 0.0026, ink), k.disc(left + 0.011, staves[1] + gap, 0.0032, ink)
+        for stave in staves:
+            for i, step in enumerate((2, 0.5, 2.5, 1)):
+                x, y = left + 0.046 + i * 0.0085, stave + step * gap
+                k.line([(x, y - 0.014), (x, y + 0.004)], 0.0015, ink), k.ring(x + 0.0025, y + 0.0005, 0.0032, 0.0014, ink)
+        bars = [left + 0.09 + (right - left - 0.09) * i / 4 for i in range(5)]
+        for x in bars[1:]:
+            k.line([(x, staves[0]), (x + r.uniform(-0.002, 0.002), staves[1] + 4 * gap)], 0.0016, ink)
+        for a, c in zip(bars, bars[1:]):
+            count = r.choice((3, 4, 4, 6))
+            tips, high = [], r.random() < 0.5
+            for n in range(count):
+                x, step = a + 0.012 + (c - a - 0.016) * n / count, r.choice((0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5))
+                y = staves[0] + step * gap
+                for chord in range(r.choice((1, 1, 2, 3))):
+                    k.disc(x, y + chord * gap, 0.0052, ink, 0.76)
+                tip = (x + 0.0045, y - 0.030)
+                k.line([(x + 0.0045, y), tip], 0.0015, ink), tips.append(tip)
+            if count == 6:
+                for g in (tips[:3], tips[3:]):
+                    k.line([(g[0][0], min(t[1] for t in g)), (g[-1][0], min(t[1] for t in g) + 0.002)], 0.0045, ink)
+                    for t in g:
+                        k.line([t, (t[0], min(q[1] for q in g))], 0.0015, ink)
+            x, step = (a + c) / 2 - 0.02, r.choice((1, 1.5, 2, 2.5))
+            for chord in range(3):
+                k.ring(x, staves[1] + (step + chord) * gap, 0.0050, 0.0019, ink, squash=0.74)
+            k.line([(x - 0.0046, staves[1] + step * gap), (x - 0.0046, staves[1] + step * gap + 0.045)], 0.0015, ink)
+            if high:
+                k.line(arc((a + c) / 2, staves[0] - 0.012, (c - a) * 0.36, 0.014, 185, 355), 0.0017, ink)
+    for _ in range(3):
+        k.disc(r.uniform(0.1, w - 0.1), r.uniform(0.15, 0.95), r.uniform(0.003, 0.007), (0.12, 0.10, 0.09), r.uniform(0.7, 1))
+    return k
+
+
+ALL = {"painted_stone_blocks": stone_blocks, "painted_score": score, "painted_on_the_screen": on_the_screen, "painted_printed_cotton": printed_cotton, "painted_globe": globe, "painted_rug": rug, "painted_star_tiles": star_tiles, "painted_coloured_glass": coloured_glass, "painted_blackboard": blackboard, "painted_menu_board": menu_board,
        "painted_drawings": drawings, "painted_way_out": way_out, "painted_table_nine": table_nine}
