@@ -1,1 +1,25 @@
 d4dfc01 On a phone the first reason looks over the edge below the two pictures, and two tests know how the board and the list are made [skip ci] [again ios try-testFirstDayOnTheSet try-InsideLyingInEnglish try-InsideLyingInPersian]
+FAIL package (771 s)
+Packages/CinemaKit/Sources/StudioCore/EyeTraining.swift:49:49: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+    |                                                 `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:56:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+    |                                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✘ Test "What the needles say in the picture is what the director says" recorded an issue with 1 argument id → "subject1" at InsideTests.swift:617:51: Expectation failed: (count → 10) < 9
+↳ subject1 doubt.b with light.hand is wrong, and in the green for 10 of 12 moments
+✘ Test "What the needles say in the picture is what the director says" recorded an issue with 1 argument id → "ring1" at InsideTests.swift:617:51: Expectation failed: (count → 12) < 9
+↳ ring1 doubt.a with light.hand is wrong, and in the green for 12 of 12 moments
+✘ Test "What the needles say in the picture is what the director says" with 12 test cases failed after 3.630 seconds with 2 issues.
+✘ Suite "Inside a scene" failed after 154.822 seconds with 2 issues.
+↳ /// A scene that somebody walks into and changes. Whatever the desk offers is there to be seen, does what the words under it say,
+↳ /// and answers the questions of the director in more than one way.
+✘ Test "A machine that knows the trade finishes every job" recorded an issue with 1 argument one → (task: "set.mixer", scene: "cemetery1") at FloorTests.swift:110:45: Expectation failed: (seconds → 7.0000000000000036) < (6 → 6.0)
+↳ player was in the picture for 7.0000000000000036 seconds
+✘ Test "A machine that knows the trade finishes every job" with 42 test cases failed after 99.826 seconds with 1 issue.
+✘ Suite "On set" failed after 432.061 seconds with 1 issue.
+↳ /// A machine works on the walkable set the way a player does: it walks, looks, turns and presses.
+✘ Test run with 362 tests in 64 suites failed after 432.062 seconds with 3 issues.
