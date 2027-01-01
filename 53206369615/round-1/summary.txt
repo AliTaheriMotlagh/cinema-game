@@ -2,3 +2,6 @@
 try-testFirstDayOnTheSet on iPhone 17e, iOS-26-5
 AppUITests/GameTestCase.swift:14:88: error: sending 'self' risks causing data races
 FAIL try-testFirstDayOnTheSet (1554 s)
+try-InsideLyingInPersian on iPhone 17e, iOS-26-5
+AppUITests/GameTestCase.swift:14:88: error: sending 'self' risks causing data races
+FAIL try-InsideLyingInPersian (238 s)
