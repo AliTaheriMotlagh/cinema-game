@@ -394,6 +394,8 @@ struct Plan {
     var floor: [Float]
     /// How high the step is on which somebody stands there, and nought on the floor.
     private var level: [Float]
+    /// How high the next step is, near its edge. Whatever is lower is a step, and nothing to stumble over.
+    private var edge: [Float]
     private var treads: [Tread] = []
 
     /// What a shin hits, and what is over everybody's head.
@@ -409,6 +411,7 @@ struct Plan {
         sights = bodies
         floor = [Float](repeating: -.infinity, count: width * depth)
         level = [Float](repeating: 0, count: width * depth)
+        edge = level
     }
 
     /// A wall with niches in it stands on the edge of the plan with its piers, and between them the plan ends before the wall does. Nobody sees
@@ -450,13 +453,13 @@ struct Plan {
                         grid.fill(a, b, c) { i, y in if y < 1.2, y > floor[i] { floor[i] = y } }
                         continue
                     }
-                    if most.y > Self.body.lowerBound, least.y < Self.body.upperBound { Self.stamp([a, b, c], least.y, most.y, Self.body, grid) { i, _ in if level[i] == 0 { bodies[i] = true } } }
+                    if most.y > Self.body.lowerBound, least.y < Self.body.upperBound { Self.stamp([a, b, c], least.y, most.y, Self.body, grid) { i, y in if level[i] == 0, edge[i] == 0 || y > edge[i] { bodies[i] = true } } }
                     if most.y > Self.eyes.lowerBound, least.y < Self.eyes.upperBound { Self.stamp([a, b, c], least.y, most.y, Self.eyes, grid) { i, _ in if level[i] == 0 { sights[i] = true } } }
                     // On a step, a shin and a pair of eyes are higher up.
                     for tread in treads where least.x <= tread.high.x && most.x >= tread.low.x && least.z <= tread.high.y && most.z >= tread.low.y {
-                        let y = tread.height, body = Self.body.lowerBound + y ... Self.body.upperBound + y, look = Self.eyes.lowerBound + y ... Self.eyes.upperBound + y
-                        if most.y > body.lowerBound, least.y < body.upperBound { Self.stamp([a, b, c], least.y, most.y, body, grid) { i, _ in if level[i] == y { bodies[i] = true } } }
-                        if most.y > look.lowerBound, least.y < look.upperBound { Self.stamp([a, b, c], least.y, most.y, look, grid) { i, _ in if level[i] == y { sights[i] = true } } }
+                        let at = tread.height, body = Self.body.lowerBound + at ... Self.body.upperBound + at, look = Self.eyes.lowerBound + at ... Self.eyes.upperBound + at
+                        if most.y > body.lowerBound, least.y < body.upperBound { Self.stamp([a, b, c], least.y, most.y, body, grid) { i, y in if level[i] == at, y > edge[i] { bodies[i] = true } } }
+                        if most.y > look.lowerBound, least.y < look.upperBound { Self.stamp([a, b, c], least.y, most.y, look, grid) { i, _ in if level[i] == at { sights[i] = true } } }
                     }
                 }
             }
@@ -469,6 +472,17 @@ struct Plan {
         self.treads = treads
         let w = grid.width
         for i in level.indices { level[i] = treads.height(at: grid.origin + (SIMD2(Float(i % w), Float(i / w)) + 0.5) * grid.cell) }
+        let near = Int((0.1 / grid.cell).rounded(.up))
+        for z in 0 ..< grid.depth {
+            for x in 0 ..< w {
+                let i = z * w + x
+                var top = level[i]
+                for v in max(0, z - near) ... min(grid.depth - 1, z + near) {
+                    for u in max(0, x - near) ... min(w - 1, x + near) where level[v * w + u] - level[i] < 0.25 { top = max(top, level[v * w + u]) }
+                }
+                edge[i] = top > 0 ? top + 0.02 : 0
+            }
+        }
         for i in level.indices {
             for next in [i + 1, i + w] where next < level.count && (next != i + 1 || next % w > 0) && abs(level[next] - level[i]) > 0.25 { bodies[level[next] < level[i] ? next : i] = true }
         }
