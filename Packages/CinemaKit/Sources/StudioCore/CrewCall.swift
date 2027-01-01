@@ -47,6 +47,18 @@ public struct CrewCall: Sendable {
         performance.tracks.values.flatMap(\.moves).map(\.end).max().map { min($0 + 0.3, performance.duration) } ?? min(1.5, performance.duration)
     }
 
+    /// The side of the line between the two that the cameras of a real film stood on. Its light comes for them, and not for
+    /// the crew, who would rather stand where there is more room. Nil where the film looks along the line, or from both sides.
+    private func filmSide(_ work: SceneWork, _ people: People) -> Float? {
+        guard let views = work.script.original?.views, !views.isEmpty, let a = people["a"], let b = people["b"] else { return nil }
+        let out = AutoCrew.across(a, b), middle = (a.eyes + b.eyes) / 2
+        let sum = views.map { view in
+            let way = SIMD3(view.eye.x - middle.x, 0, view.eye.z - middle.z)
+            return simd_dot(way / max(simd_length(way), 0.01), out)
+        }.reduce(0, +) / Float(views.count)
+        return abs(sum) > 0.5 ? (sum > 0 ? 1 : -1) : nil
+    }
+
     /// Lights the set for the scene's mood and sets the exposure from a meter.
     public func light(_ work: inout SceneWork, meter: MeterReader) {
         guard let play = work.performance else { return }
@@ -74,7 +86,7 @@ public struct CrewCall: Sendable {
                 // What the window doesn't give comes from lamps, and not from a noisy picture.
                 work.state.camera.exposure.exposureIndex = min(work.state.camera.exposure.exposureIndex, 800)
             }
-            AutoCrew.light(&work.state, people: people, manifest: manifest, mood: work.script.mood, isDaylit: isDaylit, isFrugal: work.page != nil)
+            AutoCrew.light(&work.state, people: people, manifest: manifest, mood: work.script.mood, isDaylit: isDaylit, isFrugal: work.page != nil, side: filmSide(work, people))
             // Somebody whose lamp stands behind a wall is still in the dark. Then the lamp walks round to the other side.
             func faces() -> [String: Double] {
                 let reading = StageReading(state: work.state, people: people, meters: meter(Setup(state: work.state), poses, people))
@@ -83,7 +95,7 @@ public struct CrewCall: Sendable {
             let first = faces(), dark = Set(first.filter { $0.value < AutoCrew.keyStops(work.script.mood) - 1.8 }.keys)
             if !dark.isEmpty {
                 let before = work.state.lights
-                AutoCrew.light(&work.state, people: people, manifest: manifest, mood: work.script.mood, isDaylit: isDaylit, isFrugal: work.page != nil, turned: dark)
+                AutoCrew.light(&work.state, people: people, manifest: manifest, mood: work.script.mood, isDaylit: isDaylit, isFrugal: work.page != nil, side: filmSide(work, people), turned: dark)
                 let second = faces()
                 if dark.reduce(0, { $0 + (second[$1] ?? -9) - (first[$1] ?? -9) }) < 0.5 * Double(dark.count) { work.state.lights = before }
             }
@@ -126,7 +138,7 @@ public struct CrewCall: Sendable {
             guard brightness() < AutoCrew.keyStops(work.script.mood) - 0.6 else { continue }
             let tries = [Set<String>(), [id]].compactMap { turned -> (lamp: FilmLight, stops: Double)? in
                 var state = work.state
-                AutoCrew.light(&state, people: people, manifest: manifest, mood: work.script.mood, isDaylit: isDaylit, isFrugal: work.page != nil, turned: turned)
+                AutoCrew.light(&state, people: people, manifest: manifest, mood: work.script.mood, isDaylit: isDaylit, isFrugal: work.page != nil, side: filmSide(work, people), turned: turned)
                 guard var lamp = state.lights.first(where: { $0.id == "auto.key.\(id)" }) else { return nil }
                 (lamp.id, lamp.name) = ("auto.wait.\(id)", "Lamp for the wait")
                 work.state.lights = before + [lamp]

@@ -384,7 +384,8 @@ extension Staging {
             "a": "You are Haji Agha. You have seen yourself on the screen, and you were wrong about the cinema. You want to say so, and to say it like a man of honour.",
             "b": "You are the Director. Your film is finished, and its enemy is its best advertisement. Tell him the rest before somebody else does.",
         ], acts: [
-            1: Act("gestic_talk_excited_01", from: 2), 2: Act("claphands_01", from: 0.3), 4: Act("gestic_presentation_left_01", from: 0.5), 6: Act("gestic_presentation_right_01", from: 0.5, looks: SIMD3(-0.4, 1.5, -1.7)), 8: Act("gestic_talk_excited_01", from: 5),
+            // He speaks to all of them, also to those who sit where the camera is.
+            0: Act(looks: SIMD3(-1.5, 1.6, 2.3)), 1: Act("gestic_talk_excited_01", from: 2, looks: SIMD3(-1.5, 1.6, 2.3)), 2: Act("claphands_01", from: 0.3), 4: Act("gestic_presentation_left_01", from: 0.5), 6: Act("gestic_presentation_right_01", from: 0.5, looks: SIMD3(-0.4, 1.5, -1.7)), 8: Act("gestic_talk_excited_01", from: 5),
             // He joins their hands.
             9: Act(lean: 0.18, left: SIMD3(0.12, 1.02, 0.42), right: SIMD3(-0.1, 1.02, 0.44)),
         ], extras: [

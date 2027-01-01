@@ -285,7 +285,7 @@ public enum AutoCrew {
 
     /// Key, fill and back light for two people, chosen by mood and set to the camera's stop. A film that will be shot outside
     /// this game is `isFrugal`: every lamp has to be rented and carried. Whoever is `turned` gets the key from the other side, because on this one a wall stands in its way.
-    public static func light(_ state: inout StageState, people: People, manifest: SetManifest, mood: Mood, isDaylit: Bool = false, isFrugal: Bool = false, turned: Set<String> = []) {
+    public static func light(_ state: inout StageState, people: People, manifest: SetManifest, mood: Mood, isDaylit: Bool = false, isFrugal: Bool = false, side: Float? = nil, turned: Set<String> = []) {
         guard let a = people["a"] ?? people.values.first else { return }
         let camera = state.camera
         let ratio: Double = switch mood {
@@ -299,7 +299,7 @@ public enum AutoCrew {
         var lights: [FilmLight] = []
         let middle = people["b"].map { (a.eyes + $0.eyes) / 2 } ?? a.eyes
         let toRoom = (manifest.low + manifest.high) / 2 - middle
-        let front = people["b"].map { across(a, $0) * side(a, $0, manifest) } ?? simd_normalize(SIMD3(toRoom.x, 0, toRoom.z + 0.6))
+        let front = people["b"].map { across(a, $0) * (side ?? self.side(a, $0, manifest)) } ?? simd_normalize(SIMD3(toRoom.x, 0, toRoom.z + 0.6))
         // On a stage the truck is full. For somebody's flat with a fuse and a staircase, the smallest lamp that is enough comes along.
         func smallest(_ fixtures: [String], or usual: String, _ lamp: (String) -> FilmLight) -> FilmLight {
             guard isFrugal else { return lamp(usual) }
