@@ -86,7 +86,10 @@ fragment float4 reflectionFragment(
             float confidence = edge.x * edge.y * smoothstep(0.5, 0.25, roughness) * saturate(1.0 - t / reach * 0.7);
             float4 old = frame.previousViewProjection * float4(origin + r * high, 1.0);
             float2 oldUV = old.xy / old.w * float2(0.5, -0.5) + 0.5;
-            float3 color = min(history.sample(linearClamp, oldUV, level(0)).rgb * screen.exposureRatio, 60.0);
+            float3 color = history.sample(linearClamp, oldUV, level(0)).rgb * screen.exposureRatio;
+            // One ray out of a few hits the flame of a candle. On brushed metal that is a glow and no spark, and whatever is too bright keeps its colour.
+            float most = mix(60.0, 2.5, smoothstep(0.08, 0.34, roughness));
+            color *= min(1.0, most / max(max(color.r, max(color.g, color.b)), 1e-4));
             return float4(color, confidence);
         }
         last = t;
