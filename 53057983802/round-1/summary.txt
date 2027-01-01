@@ -16,3 +16,7 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testSceneOnTheSet]' passed (1
 	 Executed 1 test, with 0 failures (0 unexpected) in 196.719 (196.727) seconds
 PASS try-testSceneOnTheSet (399 s)
 try-testTurningOnTheSet on iPhone 17e, iOS-26-5
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+PASS try-testTurningOnTheSet (198 s)
