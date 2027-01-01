@@ -22,3 +22,4 @@ try-testTurningOnTheSet on iPhone 17e, iOS-26-5
 PASS try-testTurningOnTheSet (198 s)
 PASS mac (453 s)
 Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:48:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+play-mac on mac
