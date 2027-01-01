@@ -4,3 +4,19 @@ PASS lint (17 s)
 PASS mac (489 s)
 Packages/CinemaKit/Sources/StudioCore/EyeTraining.swift:49:49: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
 Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:50:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+tour-eye-fa-lying-on-mac on mac
+129 pictures
+mix 36 s, -16.6 LUFS, peak -1.0 dB, voices over music 0.0 dB
+mix 43 s, -17.9 LUFS, peak -1.0 dB, voices over music 0.0 dB
+mix 50 s, -16.2 LUFS, peak -1.0 dB, voices over music 0.0 dB
+mix 64 s, -16.3 LUFS, peak -1.0 dB, voices over music 0.0 dB
+mix 69 s, -16.8 LUFS, peak -1.0 dB, voices over music 0.0 dB
+mix 73 s, -16.2 LUFS, peak -1.0 dB, voices over music 10.0 dB
+voices cemetery1: 16 lines, 2.0 2.8 2.2 14.6 3.3 0.5 0.9 1.3 1.3 1.4 1.4 2.1 3.0 0.6 1.8 0.5 seconds, 16 with lips
+voices murder1: 10 lines, 1.7 0.7 1.3 1.8 0.8 0.8 3.7 1.9 0.8 1.5 seconds, 10 with lips
+voices ring1: 20 lines, 5.2 2.3 1.0 3.1 5.5 0.3 0.7 3.6 0.9 3.0 0.7 0.8 2.0 2.5 3.6 1.0 1.5 3.2 10.7 2.0 seconds, 20 with lips
+unsaid Ada Reel
+frames: 33 a second on average, 0 at worst
+graphics memory: 322 MB at most
+Tools/tour.sh: line 103: 28781 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
+PASS tour-eye-fa-lying-on-mac (645 s)
