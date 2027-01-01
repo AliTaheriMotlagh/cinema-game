@@ -1,0 +1,8 @@
+[0/1] Planning build
+Building for production...
+[0/2] Write swift-version-7974D3F7F03D5E95.txt
+Build of product 'stageshot' complete! (0.33s)
+face 398.2 lux, grey card +0.93 stops ["back": 0.0, "flame.a": 26.6, "fill": 55.7, "key": 316.0]
+gpu 5.2 ms
+face 371.5 lux, grey card +0.83 stops ["back": 0.0, "key": 317.7, "fill": 53.7]
+gpu 4.1 ms

@@ -1,3 +1,4 @@
 509ef1c [again textures people-castle-magnus.stairs+felix.moonlight] hair keeps its strands [skip ci]
 4 of 4 textures
 PASS textures (6 s)
+PASS people-castle-magnus.stairs+felix.moonlight (6 s)
