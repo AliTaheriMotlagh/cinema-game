@@ -8,3 +8,8 @@ voices murder1: 10 lines, 2.8 0.9 2.0 1.8 1.4 0.6 5.4 2.5 1.1 1.8 seconds, 10 wi
 frames: 24 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-own-fa-lying-on-tv (207 s)
+FAIL vision (60 s)
+error: the following command failed with exit code 1 but produced no further output
+error: unable to open dependencies file (build/Build/Intermediates.noindex/CinemaKit.build/Release-xrsimulator/SoundLab.build/Objects-normal/arm64/SoundLab-primary.d) (in target 'SoundLab' from project 'CinemaKit')
+error: unable to open dependencies file (build/Build/Intermediates.noindex/CinemaKit.build/Release-xrsimulator/StageModel.build/Objects-normal/arm64/StageModel-primary.d) (in target 'StageModel' from project 'CinemaKit')
+error: unexpected service error: The Xcode build system has crashed. Build again to continue.

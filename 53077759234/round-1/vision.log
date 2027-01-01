@@ -1,0 +1,9 @@
+error: unable to open dependencies file (/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release-xrsimulator/SoundLab.build/Objects-normal/arm64/SoundLab-primary.d) (in target 'SoundLab' from project 'CinemaKit')
+error: unable to open dependencies file (/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/CinemaKit.build/Release-xrsimulator/StageModel.build/Objects-normal/arm64/StageModel-primary.d) (in target 'StageModel' from project 'CinemaKit')
+error: the following command failed with exit code 1 but produced no further output
+SwiftDriver StudioCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'StudioCore' from project 'CinemaKit')
+error: the following command failed with exit code 1 but produced no further output
+SwiftDriver StageEngine normal arm64 com.apple.xcode.tools.swift.compiler (in target 'StageEngine' from project 'CinemaKit')
+error: unexpected service error: The Xcode build system has crashed. Build again to continue.
+** BUILD FAILED **
+
