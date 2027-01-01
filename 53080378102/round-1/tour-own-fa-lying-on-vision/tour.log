@@ -1,0 +1,113 @@
+shoot 00-films
+frames 0 a second, slowest twentieth 8506 ms, 0 MB of pictures; one takes 0.0 ms for the set, 5070.0 to prepare, 0.0 to draw at 80 %, 30 wanted, heat 0
+shoot 01-empty
+shoot 02-empty-page
+shoot 03-script
+shoot 04-faces
+shoot 05-page
+shoot 06-beat
+shoot 07-place-shape
+shoot 07-place-holes
+shoot 07-place-props
+shoot 07-place-marks
+shoot 07-place-sun
+frames 0 a second, slowest twentieth 136556 ms, 0 MB of pictures; one takes 0.0 ms for the set, 112.8 to prepare, 2328.7 to draw at 80 %, 30 wanted, heat 0
+frames 16 a second, slowest twentieth 169 ms, 0 MB of pictures; one takes 0.0 ms for the set, 27.2 to prepare, 23.2 to draw at 80 %, 30 wanted, heat 0
+frames 20 a second, slowest twentieth 50 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.2 to prepare, 0.4 to draw at 80 %, 30 wanted, heat 0
+shoot 08-walk
+frames 19 a second, slowest twentieth 89 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.6 to prepare, 0.4 to draw at 80 %, 30 wanted, heat 0
+frames 20 a second, slowest twentieth 50 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.5 to prepare, 0.5 to draw at 80 %, 30 wanted, heat 0
+frames 20 a second, slowest twentieth 50 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.7 to prepare, 0.4 to draw at 80 %, 30 wanted, heat 0
+unsaid The yard
+shoot 09-yard
+frames 3 a second, slowest twentieth 3051 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.6 to prepare, 0.5 to draw at 80 %, 30 wanted, heat 0
+frames 22 a second, slowest twentieth 89 ms, 0 MB of pictures; one takes 0.0 ms for the set, 7.8 to prepare, 5.2 to draw at 80 %, 30 wanted, heat 0
+frames 19 a second, slowest twentieth 89 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.0 to prepare, 0.4 to draw at 80 %, 30 wanted, heat 0
+frames 18 a second, slowest twentieth 89 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.1 to prepare, 0.4 to draw at 80 %, 30 wanted, heat 0
+shoot 10-yard-walk
+frames 20 a second, slowest twentieth 50 ms, 0 MB of pictures; one takes 0.0 ms for the set, 0.9 to prepare, 0.5 to draw at 80 %, 30 wanted, heat 0
+frames 8 a second, slowest twentieth 1491 ms, 0 MB of pictures; one takes 0.0 ms for the set, 0.9 to prepare, 0.3 to draw at 80 %, 30 wanted, heat 0
+shoot 11-board
+frames 3 a second, slowest twentieth 2422 ms, 0 MB of pictures; one takes 0.0 ms for the set, 37.6 to prepare, 2.6 to draw at 80 %, 30 wanted, heat 0
+frames 26 a second, slowest twentieth 89 ms, 0 MB of pictures; one takes 0.0 ms for the set, 9.5 to prepare, 2.2 to draw at 80 %, 30 wanted, heat 0
+frames 19 a second, slowest twentieth 83 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.4 to prepare, 0.4 to draw at 80 %, 30 wanted, heat 0
+frames 20 a second, slowest twentieth 50 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.1 to prepare, 0.3 to draw at 80 %, 30 wanted, heat 0
+shoot 12-direction
+frames 19 a second, slowest twentieth 105 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.6 to prepare, 0.5 to draw at 80 %, 30 wanted, heat 0
+voices C021871D-A097-4654-858A-791EE35DB652: 5 lines, 3.4 1.3 0.9 2.7 2.6 seconds, 5 with lips
+voices C6945B2D-4DA5-430B-93A1-E1117A0DB7CD: 4 lines, 1.7 4.0 1.5 3.2 seconds, 4 with lips
+unsaid 1D
+unsaid در چیدمان ⁦1D⁩ صورت بازیگر ۱٫۸ استاپ زیادی روشن است.
+unsaid جلوی لنز فیلتر ⁦ND⁩ بگذار یا بالای سر بازیگر پارچه‌ی سفید نازک بگیر. جایی که در تصویر سوخته باشد، بعدا درست نمی‌شود.
+shoot 13-plan-overview
+shoot 13-plan-shots
+shoot 13-plan-things
+unsaid نور اصلی ⁦A⁩
+unsaid نور اصلی ⁦B⁩
+unsaid نور پشت ⁦A⁩
+unsaid نور پشت ⁦B⁩
+shoot 13-plan-light
+shoot 13-plan-days
+shoot 13-plan-todo
+shoot 13-plan-kit
+shoot 13-plan-money
+unsaid Ada Reel
+book /Users/runner/Library/Developer/CoreSimulator/Devices/7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3/data/Containers/Data/Application/84BEF651-C695-41F6-AC06-CEAAB4016E1C/tmp/نصف اجاره.pdf
+shoot 14-book
+voices C021871D-A097-4654-858A-791EE35DB652: 5 lines, 3.4 1.3 0.9 2.7 2.6 seconds, 5 with lips
+voices C6945B2D-4DA5-430B-93A1-E1117A0DB7CD: 4 lines, 1.7 4.0 1.5 3.2 seconds, 4 with lips
+mix 69 s, -16.2 LUFS, peak -1.0 dB, voices over music 8.8 dB
+frames 0 a second, slowest twentieth 93961 ms, 0 MB of pictures; one takes 0.0 ms for the set, 3.5 to prepare, 1.0 to draw at 80 %, 30 wanted, heat 0
+shoot 15-title
+frames 16 a second, slowest twentieth 160 ms, 0 MB of pictures; one takes 0.0 ms for the set, 18.6 to prepare, 7.9 to draw at 80 %, 30 wanted, heat 0
+frames 18 a second, slowest twentieth 105 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.7 to prepare, 0.4 to draw at 80 %, 30 wanted, heat 0
+frames 36 a second, slowest twentieth 50 ms, 0 MB of pictures; one takes 0.0 ms for the set, 2.3 to prepare, 1.1 to draw at 80 %, 30 wanted, heat 0
+frames 20 a second, slowest twentieth 50 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.8 to prepare, 0.4 to draw at 80 %, 30 wanted, heat 0
+frames 19 a second, slowest twentieth 78 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.5 to prepare, 0.4 to draw at 80 %, 30 wanted, heat 0
+frames 17 a second, slowest twentieth 99 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.7 to prepare, 0.6 to draw at 80 %, 30 wanted, heat 0
+shoot 16-screening
+frames 20 a second, slowest twentieth 50 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.4 to prepare, 0.5 to draw at 80 %, 30 wanted, heat 0
+frames 19 a second, slowest twentieth 89 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.8 to prepare, 0.5 to draw at 80 %, 30 wanted, heat 0
+frames 20 a second, slowest twentieth 84 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.8 to prepare, 0.5 to draw at 80 %, 30 wanted, heat 0
+frames 20 a second, slowest twentieth 71 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.5 to prepare, 0.5 to draw at 80 %, 30 wanted, heat 0
+the picture hung, the film goes on at 21.66 s
+frames 15 a second, slowest twentieth 106 ms, 0 MB of pictures; one takes 0.0 ms for the set, 33.6 to prepare, 3.9 to draw at 80 %, 30 wanted, heat 0
+frames 18 a second, slowest twentieth 100 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.4 to prepare, 0.5 to draw at 80 %, 30 wanted, heat 0
+frames 22 a second, slowest twentieth 56 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.8 to prepare, 0.6 to draw at 80 %, 30 wanted, heat 0
+frames 18 a second, slowest twentieth 93 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.6 to prepare, 0.7 to draw at 80 %, 30 wanted, heat 0
+frames 19 a second, slowest twentieth 90 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.7 to prepare, 0.6 to draw at 80 %, 30 wanted, heat 0
+frames 18 a second, slowest twentieth 100 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.7 to prepare, 0.6 to draw at 80 %, 30 wanted, heat 0
+frames 19 a second, slowest twentieth 90 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.7 to prepare, 0.6 to draw at 80 %, 30 wanted, heat 0
+frames 19 a second, slowest twentieth 89 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.4 to prepare, 0.5 to draw at 80 %, 30 wanted, heat 0
+frames 15 a second, slowest twentieth 100 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.7 to prepare, 0.6 to draw at 80 %, 30 wanted, heat 0
+frames 22 a second, slowest twentieth 90 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.5 to prepare, 0.5 to draw at 80 %, 30 wanted, heat 0
+frames 22 a second, slowest twentieth 90 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.7 to prepare, 0.7 to draw at 80 %, 30 wanted, heat 0
+frames 17 a second, slowest twentieth 96 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.4 to prepare, 0.7 to draw at 80 %, 30 wanted, heat 0
+frames 15 a second, slowest twentieth 94 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.4 to prepare, 0.6 to draw at 80 %, 30 wanted, heat 0
+frames 18 a second, slowest twentieth 96 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.6 to prepare, 0.5 to draw at 80 %, 30 wanted, heat 0
+frames 19 a second, slowest twentieth 94 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.6 to prepare, 0.5 to draw at 80 %, 30 wanted, heat 0
+frames 19 a second, slowest twentieth 90 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.5 to prepare, 0.6 to draw at 80 %, 30 wanted, heat 0
+frames 16 a second, slowest twentieth 95 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.7 to prepare, 0.6 to draw at 80 %, 30 wanted, heat 0
+frames 19 a second, slowest twentieth 98 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.6 to prepare, 0.6 to draw at 80 %, 30 wanted, heat 0
+frames 16 a second, slowest twentieth 98 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.5 to prepare, 0.5 to draw at 80 %, 30 wanted, heat 0
+frames 16 a second, slowest twentieth 98 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.5 to prepare, 0.6 to draw at 80 %, 30 wanted, heat 0
+frames 18 a second, slowest twentieth 94 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.6 to prepare, 0.5 to draw at 80 %, 30 wanted, heat 0
+frames 17 a second, slowest twentieth 94 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.4 to prepare, 0.5 to draw at 80 %, 30 wanted, heat 0
+frames 19 a second, slowest twentieth 100 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.4 to prepare, 0.5 to draw at 80 %, 30 wanted, heat 0
+frames 7 a second, slowest twentieth 502 ms, 0 MB of pictures; one takes 0.0 ms for the set, 1.3 to prepare, 0.5 to draw at 80 %, 30 wanted, heat 0
+shoot 17-reviews
+shoot 18-notices
+voices C021871D-A097-4654-858A-791EE35DB652: 5 lines, 3.4 1.3 0.9 2.7 2.6 seconds, 5 with lips
+voices C6945B2D-4DA5-430B-93A1-E1117A0DB7CD: 4 lines, 1.7 4.0 1.5 3.2 seconds, 4 with lips
+printed 10%
+printed 20%
+printed 30%
+printed 40%
+printed 50%
+printed 60%
+printed 70%
+printed 80%
+printed 90%
+exported 13 pieces, 69.38 s of pictures, 69.36 s of sound
+movie /Users/runner/Library/Developer/CoreSimulator/Devices/7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3/data/Containers/Data/Application/84BEF651-C695-41F6-AC06-CEAAB4016E1C/tmp/نصف اجاره.mov
+tour over
