@@ -191,7 +191,6 @@ Guess the lens, match a frame, match a light, cut on the breath, the shot of the
   was so slow that its five runs have to be done again.
 - **iPad and Mac:** `OtherDevicesUITests`, and the camera test, the eye test and the newest jobs on the set.
 - **Large text**, and VoiceOver for one whole lesson.
-- **Saving a film** (`App/Core/Exporter.swift`) should wait when the player leaves the game, and go on afterwards.
 - A small companion for Apple Watch, if wanted: 39 of the 113 lessons are questions, boards and mixes that need no set.
   `StudioCore` runs on a watch as it is; `StageEngine` cannot, because watchOS has no Metal.
 
