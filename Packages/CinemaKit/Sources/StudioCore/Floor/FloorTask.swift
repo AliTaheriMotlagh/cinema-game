@@ -17,7 +17,7 @@ public struct FloorTask: Identifiable, Hashable, Sendable {
     /// How it is done by whoever does it well, one thing after the other.
     public var steps: [String] { Self.steps[id] ?? [] }
     /// What whoever does it is called on the call sheet.
-    public var job: String { CrewMember.all.first { $0.role == role }?.job ?? Role.named(role).title }
+    public var job: String { id == "set.mixer" ? "Sound mixer" : CrewMember.all.first { $0.role == role }?.job ?? Role.named(role).title }
     /// It needs a hand for the feet and one for the eyes at the same time, which the remote of a television has not got.
     public var needsBothHands: Bool { ["set.boom", "set.frame", "set.lamp", "set.match", "set.looks", "set.direct", "set.inside", "set.finder"].contains(id) }
 
