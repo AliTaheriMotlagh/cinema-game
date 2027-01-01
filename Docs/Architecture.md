@@ -272,7 +272,8 @@ and `cook_mouths.py` for people (`cook_all_actors.sh` runs all three), `cook_set
 4. **The pictures.** Look at every shot of the scene, measure where the camera stands, and write the views and the cuts into
    `FilmScenes.swift`, with the second of the film for each. A cut gets a `why` when it teaches something. The words are for somebody who has
    never cut a film. Two views of a scene that look alike make a question that nobody can answer.
-5. **Compare.** `stageshot film <folder> <story>` shoots it. Lay its pictures beside those of the film, shot by shot.
+5. **Compare.** `stageshot film <folder> <story>` shoots it. Lay its pictures beside those of the film, shot by shot. The crew lights from
+   the side where there is more room. When the faces are dark from where the film stood, `isLitForViews` brings the light round to its cameras.
 6. **Its looks and its lesson:** a reason in `Prints.swift` for the way it looked, and a homage in `ClassicScenes.swift`.
 7. **Walk into it.** Give the scene marks that leave room round the actors, then `stageshot inside <folder> <scene>` for every version of it, and
    `stageshot wishes <scene>` for what the director can ask. `stageshot day <scene> <folder> --task set.inside --board` lets a machine play it.
