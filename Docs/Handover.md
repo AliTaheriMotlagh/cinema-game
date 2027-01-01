@@ -247,7 +247,7 @@ On GitHub, the `Workshop` workflow runs any list of these phases on one Mac and 
 `workshop-results`, which it makes when it is not there: `ios mac tv vision devices archive package lint shots stills pictures play-small play-pad play-mac play-tv
 play-vision tour-small tour-pro tour-large tour-pad tour-mac tour-tv tour-vision tour-days tour-fa tour-fa-small tour-fa-pad
 tour-fa-mac tour-fa-days tour-fa-tv tour-fa-vision tour-own tour-fa-own tour-fa-own-pad tour-own-mac tour-own-tv tour-own-vision voices install pack`. It works on the branch it was started on.
-One long walk has a name that says it all: `tour-inside-fa-lying-on-small` is what to walk through (`inside`, `films`, `quiet`, `decisions`, `eye`), the language, `lying` or `standing`, and
+One long walk has a name that says it all: `tour-inside-fa-lying-on-small` is what to walk through (`inside`, `films`, `quiet`, `decisions`, `eye`), the language, `lying` or `standing`, and A scene by its name goes behind a dot: `tour-inside.screen1-fa-lying-on-small`, `tour-dolly.cure1-en-lying-on-pro`.
 `small`, `pro`, `pad` or `mac`. One run by touch alone is `try-` and its name: `try-testBothLanguages`, `try-InsideLyingInPersian`. `-on-pad` behind it tries it on an iPad. A
 `standing` phone is a copy that may stand, for the upright desk on the narrowest glass. Say `image: macos-26` when a Mac with the newest Xcode does not come: that one starts at once, and has the same compiler as `Check`.
 In a commit message `[again lint]` asks
