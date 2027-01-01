@@ -1,0 +1,3 @@
+f1f70a6 Inside a scene the lamp can be carried: it goes where the player goes, keeps its strength, and the picture shows at once where the shadow falls [skip ci]
+swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
+PASS lint (21 s)
