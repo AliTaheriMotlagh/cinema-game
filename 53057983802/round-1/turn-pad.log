@@ -129,3 +129,237 @@ ProcessInfoPlistFile /Users/runner/work/cinema-game/cinema-game/build/Build/Prod
 CompileAssetCatalogVariant thinned /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app /Users/runner/work/cinema-game/cinema-game/App/Assets.xcassets (in target 'RollCredits' from project 'RollCredits')
     cd /Users/runner/work/cinema-game/cinema-game
     /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/cinema-game/cinema-game/App/Assets.xcassets --compile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --filter-for-thinning-device-configuration iPad17,2-A --filter-for-device-os-version 26.5 --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/thinned/Assets.car
+
+
+LinkAssetCatalog /Users/runner/work/cinema-game/cinema-game/App/Assets.xcassets (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-linkAssetCatalog --thinned /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app --plist-output /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Assets.car (in target 'RollCredits' from project 'RollCredits')
+note: Emplaced /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/AppIcon76x76@2x~ipad.png (in target 'RollCredits' from project 'RollCredits')
+note: Emplaced /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/AppIcon60x60@2x.png (in target 'RollCredits' from project 'RollCredits')
+
+ProcessInfoPlistFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Info.plist /Users/runner/work/cinema-game/cinema-game/App/Info.plist (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-infoPlistUtility /Users/runner/work/cinema-game/cinema-game/App/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/CinemaKit_StageEngine.bundle -scanforprivacyfile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/CinemaKit_Wording.bundle -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Info.plist
+
+CopySwiftLibs /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app (in target 'RollCredits' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/RollCredits --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Frameworks --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/PlugIns --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/SystemExtensions --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.5KWA3B/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCredits.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCredits.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ProcessInfoPlistFile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Info.plist /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/empty-RollCreditsUITests.plist (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-infoPlistUtility /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/empty-RollCreditsUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/ProductTypeInfoPlistAdditions.plist -scanforprivacyfile /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/CinemaKit_Wording.bundle -o /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Info.plist
+
+CopySwiftLibs /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest (in target 'RollCreditsUITests' from project 'RollCredits')
+    cd /Users/runner/work/cinema-game/cinema-game
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/RollCreditsUITests --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Frameworks --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/PlugIns --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.5KWA3B/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+2027-01-01 00:41:36.573361+0000 RollCreditsUITests-Runner[74676:209384] [Default] Running tests...
+2027-01-01 00:41:36.717235+0000 RollCreditsUITests-Runner[74676:209384] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+objc[74676]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10b830310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a80c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-01 00:41:44.989.
+Test Suite 'RollCreditsUITests.xctest' started at 2027-01-01 00:41:44.991.
+Test Suite 'TurningUITests' started at 2027-01-01 00:41:44.991.
+Test Case '-[RollCreditsUITests.TurningUITests testThePictureKeepsItsPlace]' started.
+    t =     0.00s Start Test at 2027-01-01 00:41:44.997
+    t =     1.08s Set Up
+    t =     1.09s Setting device orientation to Landscape Left
+    t =     1.11s     Device orientation changed to Landscape Left
+    t =     1.45s     Interface orientation changed to Landscape Right
+    t =     2.63s     Wait for com.apple.DocumentManager.DockFolderViewService to idle
+    t =     2.78s     Wait for com.apple.springboard to idle
+    t =     2.92s Open com.rollcredits.game
+    t =     2.92s     Launch com.rollcredits.game
+2027-01-01 00:41:50.799 xcodebuild[69581:195572] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-01 00:41:50.799 xcodebuild[69581:195572] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    12.72s         Setting up automation session
+    t =    15.25s         Wait for com.rollcredits.game to idle
+    t =    24.64s Waiting 60.0s for "picturePlace" Any to exist
+    t =    25.69s     Checking `Expect predicate `existsNoRetry == 1` for object "picturePlace" Any`
+    t =    25.70s         Checking existence of `"picturePlace" Any`
+    t =    25.90s Setting device orientation to Portrait
+    t =    25.92s     Device orientation changed to Portrait
+    t =    26.25s     Interface orientation changed to Portrait
+    t =    26.49s     Wait for com.rollcredits.game to idle
+    t =    26.85s     Wait for com.apple.springboard to idle
+    t =    27.20s Find the Target Application 'com.rollcredits.game'
+    t =    27.62s Find the Target Application 'com.rollcredits.game'
+    t =    28.10s Find the Target Application 'com.rollcredits.game'
+    t =    28.27s Find the Target Application 'com.rollcredits.game'
+    t =    28.35s Find the Target Application 'com.rollcredits.game'
+    t =    28.51s Find the Target Application 'com.rollcredits.game'
+    t =    28.60s Find the Target Application 'com.rollcredits.game'
+    t =    28.68s Find the Target Application 'com.rollcredits.game'
+    t =    28.78s Find the Target Application 'com.rollcredits.game'
+    t =    28.84s Find the Target Application 'com.rollcredits.game'
+    t =    28.93s Find the Target Application 'com.rollcredits.game'
+    t =    29.01s Find the Target Application 'com.rollcredits.game'
+    t =    29.05s Find the Target Application 'com.rollcredits.game'
+    t =    29.09s Find the Target Application 'com.rollcredits.game'
+    t =    29.15s Find the Target Application 'com.rollcredits.game'
+    t =    29.21s Find the Target Application 'com.rollcredits.game'
+    t =    29.29s Find the Target Application 'com.rollcredits.game'
+    t =    29.34s Find the Target Application 'com.rollcredits.game'
+    t =    29.45s Find the Target Application 'com.rollcredits.game'
+    t =    29.55s Find the Target Application 'com.rollcredits.game'
+    t =    32.61s Find the "picturePlace" Any
+    t =    32.75s Find the Target Application 'com.rollcredits.game'
+    t =    33.33s Added attachment named 'op.closeup, standing, its place'
+    t =    33.62s Setting device orientation to Landscape Right
+    t =    33.63s     Device orientation changed to Landscape Right
+    t =    33.97s     Interface orientation changed to Landscape Left
+    t =    34.12s     Wait for com.rollcredits.game to idle
+    t =    34.59s     Wait for com.apple.springboard to idle
+    t =    35.32s Find the Target Application 'com.rollcredits.game'
+    t =    35.62s Find the Target Application 'com.rollcredits.game'
+    t =    35.68s Find the Target Application 'com.rollcredits.game'
+    t =    35.78s Find the Target Application 'com.rollcredits.game'
+    t =    36.22s Find the Target Application 'com.rollcredits.game'
+    t =    36.53s Find the Target Application 'com.rollcredits.game'
+    t =    36.64s Find the Target Application 'com.rollcredits.game'
+    t =    36.78s Find the Target Application 'com.rollcredits.game'
+    t =    36.91s Find the Target Application 'com.rollcredits.game'
+    t =    37.16s Find the Target Application 'com.rollcredits.game'
+    t =    37.27s Find the Target Application 'com.rollcredits.game'
+    t =    37.34s Find the Target Application 'com.rollcredits.game'
+    t =    37.43s Find the Target Application 'com.rollcredits.game'
+    t =    37.54s Find the Target Application 'com.rollcredits.game'
+    t =    37.59s Find the Target Application 'com.rollcredits.game'
+    t =    37.66s Find the Target Application 'com.rollcredits.game'
+    t =    37.75s Find the Target Application 'com.rollcredits.game'
+    t =    37.83s Find the Target Application 'com.rollcredits.game'
+    t =    37.91s Find the Target Application 'com.rollcredits.game'
+    t =    38.00s Find the Target Application 'com.rollcredits.game'
+    t =    41.11s Find the "picturePlace" Other
+    t =    41.19s Find the Target Application 'com.rollcredits.game'
+    t =    41.69s Added attachment named 'op.closeup, lying, its place'
+    t =    41.86s Setting device orientation to Portrait
+    t =    41.88s     Device orientation changed to Portrait
+    t =    42.49s     Interface orientation changed to Portrait
+    t =    42.49s     Wait for com.rollcredits.game to idle
+    t =    42.90s     Wait for com.apple.springboard to idle
+    t =    43.19s Find the Target Application 'com.rollcredits.game'
+    t =    43.39s Find the Target Application 'com.rollcredits.game'
+    t =    43.86s Find the Target Application 'com.rollcredits.game'
+    t =    43.95s Find the Target Application 'com.rollcredits.game'
+    t =    44.01s Find the Target Application 'com.rollcredits.game'
+    t =    44.06s Find the Target Application 'com.rollcredits.game'
+    t =    44.17s Find the Target Application 'com.rollcredits.game'
+    t =    44.24s Find the Target Application 'com.rollcredits.game'
+    t =    44.37s Find the Target Application 'com.rollcredits.game'
+    t =    44.42s Find the Target Application 'com.rollcredits.game'
+    t =    44.48s Find the Target Application 'com.rollcredits.game'
+    t =    44.53s Find the Target Application 'com.rollcredits.game'
+    t =    44.58s Find the Target Application 'com.rollcredits.game'
+    t =    44.61s Find the Target Application 'com.rollcredits.game'
+    t =    44.66s Find the Target Application 'com.rollcredits.game'
+    t =    44.77s Find the Target Application 'com.rollcredits.game'
+    t =    44.91s Find the Target Application 'com.rollcredits.game'
+    t =    44.97s Find the Target Application 'com.rollcredits.game'
+    t =    45.11s Find the Target Application 'com.rollcredits.game'
+    t =    45.25s Find the Target Application 'com.rollcredits.game'
+    t =    48.51s Find the "picturePlace" Other
+    t =    48.65s Find the Target Application 'com.rollcredits.game'
+    t =    49.09s Added attachment named 'op.closeup, standing, its place'
+    t =    49.23s Setting device orientation to Landscape Left
+    t =    49.23s     Device orientation changed to Landscape Left
+    t =    49.61s     Interface orientation changed to Landscape Right
+    t =    49.64s     Wait for com.rollcredits.game to idle
+    t =    50.08s     Wait for com.apple.springboard to idle
+    t =    50.48s Find the Target Application 'com.rollcredits.game'
+    t =    50.84s Find the Target Application 'com.rollcredits.game'
+    t =    50.94s Find the Target Application 'com.rollcredits.game'
+    t =    51.02s Find the Target Application 'com.rollcredits.game'
+    t =    51.08s Find the Target Application 'com.rollcredits.game'
+    t =    51.16s Find the Target Application 'com.rollcredits.game'
+    t =    51.20s Find the Target Application 'com.rollcredits.game'
+    t =    51.26s Find the Target Application 'com.rollcredits.game'
+    t =    51.34s Find the Target Application 'com.rollcredits.game'
+    t =    51.40s Find the Target Application 'com.rollcredits.game'
+    t =    51.56s Find the Target Application 'com.rollcredits.game'
+    t =    51.65s Find the Target Application 'com.rollcredits.game'
+    t =    51.75s Find the Target Application 'com.rollcredits.game'
+    t =    51.81s Find the Target Application 'com.rollcredits.game'
+    t =    51.95s Find the Target Application 'com.rollcredits.game'
+    t =    51.98s Find the Target Application 'com.rollcredits.game'
+    t =    52.08s Find the Target Application 'com.rollcredits.game'
+    t =    52.13s Find the Target Application 'com.rollcredits.game'
+    t =    52.19s Find the Target Application 'com.rollcredits.game'
+    t =    52.25s Find the Target Application 'com.rollcredits.game'
+    t =    55.32s Find the "picturePlace" Other
+    t =    55.42s Find the Target Application 'com.rollcredits.game'
+    t =    55.92s Added attachment named 'op.closeup, lying, its place'
+    t =    56.04s Setting device orientation to Landscape Left
+    t =    56.05s     Wait for com.rollcredits.game to idle
+    t =    56.05s     Wait for com.apple.springboard to idle
+    t =    56.06s Open com.rollcredits.game
+    t =    56.06s     Launch com.rollcredits.game
+    t =    56.06s         Terminate com.rollcredits.game:75090
+2027-01-01 00:42:43.497 xcodebuild[69581:195572] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-01 00:42:43.497 xcodebuild[69581:195572] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    59.99s         Setting up automation session
+    t =    62.61s         Wait for com.rollcredits.game to idle
+    t =    70.08s Waiting 60.0s for "picturePlace" Any to exist
+    t =    71.10s     Checking `Expect predicate `existsNoRetry == 1` for object "picturePlace" Any`
+    t =    71.10s         Checking existence of `"picturePlace" Any`
+    t =    71.21s Setting device orientation to Portrait
+    t =    71.21s     Device orientation changed to Portrait
+    t =    71.68s     Interface orientation changed to Portrait
+    t =    71.71s     Wait for com.rollcredits.game to idle
+    t =    72.09s     Wait for com.apple.springboard to idle
+    t =    72.54s Find the Target Application 'com.rollcredits.game'
+    t =    72.74s Find the Target Application 'com.rollcredits.game'
+    t =    72.91s Find the Target Application 'com.rollcredits.game'
+    t =    72.99s Find the Target Application 'com.rollcredits.game'
+    t =    73.01s Find the Target Application 'com.rollcredits.game'
+    t =    73.06s Find the Target Application 'com.rollcredits.game'
+    t =    73.11s Find the Target Application 'com.rollcredits.game'
+    t =    73.15s Find the Target Application 'com.rollcredits.game'
+    t =    73.17s Find the Target Application 'com.rollcredits.game'
+    t =    73.22s Find the Target Application 'com.rollcredits.game'
+    t =    73.28s Find the Target Application 'com.rollcredits.game'
+    t =    73.36s Find the Target Application 'com.rollcredits.game'
+    t =    73.42s Find the Target Application 'com.rollcredits.game'
+    t =    73.51s Find the Target Application 'com.rollcredits.game'
+    t =    73.59s Find the Target Application 'com.rollcredits.game'
+    t =    73.66s Find the Target Application 'com.rollcredits.game'
+    t =    73.72s Find the Target Application 'com.rollcredits.game'
+    t =    73.76s Find the Target Application 'com.rollcredits.game'
+    t =    73.80s Find the Target Application 'com.rollcredits.game'
+    t =    73.84s Find the Target Application 'com.rollcredits.game'
+    t =    76.90s Find the "picturePlace" Any
+    t =    76.99s Find the Target Application 'com.rollcredits.game'
+    t =    77.32s Added attachment named 'dp.balance, standing, its place'
+    t =    77.48s Setting device orientation to Landscape Right
+    t =    77.48s     Device orientation changed to Landscape Right
+    t =    78.11s     Interface orientation changed to Landscape Left
+    t =    78.16s     Wait for com.rollcredits.game to idle
+    t =    78.35s     Wait for com.apple.springboard to idle
+    t =    78.44s Find the Target Application 'com.rollcredits.game'
+    t =    78.65s Find the Target Application 'com.rollcredits.game'
+    t =    78.96s Find the Target Application 'com.rollcredits.game'
+    t =    79.18s Find the Target Application 'com.rollcredits.game'
+    t =    79.24s Find the Target Application 'com.rollcredits.game'
+    t =    79.30s Find the Target Application 'com.rollcredits.game'
+    t =    79.41s Find the Target Application 'com.rollcredits.game'
+    t =    79.46s Find the Target Application 'com.rollcredits.game'
+    t =    79.52s Find the Target Application 'com.rollcredits.game'
+    t =    79.59s Find the Target Application 'com.rollcredits.game'
+    t =    79.64s Find the Target Application 'com.rollcredits.game'
+    t =    79.71s Find the Target Application 'com.rollcredits.game'
+    t =    79.75s Find the Target Application 'com.rollcredits.game'
+    t =    79.80s Find the Target Application 'com.rollcredits.game'
+    t =    79.89s Find the Target Application 'com.rollcredits.game'
+    t =    79.97s Find the Target Application 'com.rollcredits.game'
+    t =    80.04s Find the Target Application 'com.rollcredits.game'
+    t =    80.09s Find the Target Application 'com.rollcredits.game'
+    t =    80.12s Find the Target Application 'com.rollcredits.game'
+    t =    80.15s Find the Target Application 'com.rollcredits.game'
