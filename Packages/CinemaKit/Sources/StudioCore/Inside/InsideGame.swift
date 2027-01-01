@@ -716,7 +716,7 @@ public struct InsideGame: FloorGame {
         // Whoever stands on a cross wants to look, even if a lamp or an actor is closer to their hands.
         if let on = near.first, on.1 < Self.cross { return [out[0]] }
         for part in scene.parts { if let body = world.people[part], world.distance(to: body.chest) < 1.5 { out.append(FloorPrompt("mind.\(part)", "Read the thoughts of", name(part).within, at: body.chest)) } }
-        if let lamp = world.lamps.filter({ world.distance(to: $0.position) < 1.2 && $0.position.y > 0.6 }).min(by: { world.distance(to: $0.position) < world.distance(to: $1.position) }) { out.append(FloorPrompt("desk.light", "Move this lamp", at: SIMD3(lamp.position.x, 1.3, lamp.position.z))) }
+        if let lamp = world.lamps.filter({ $0.id != InsideScene.held && world.distance(to: $0.position) < 1.2 && $0.position.y > 0.6 }).min(by: { world.distance(to: $0.position) < world.distance(to: $1.position) }) { out.append(FloorPrompt("desk.light", "Move this lamp", at: SIMD3(lamp.position.x, 1.3, lamp.position.z))) }
         return out
     }
 

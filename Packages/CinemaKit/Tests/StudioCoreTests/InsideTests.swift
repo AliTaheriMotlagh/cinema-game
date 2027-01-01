@@ -205,6 +205,8 @@ import Wording
             let now = try #require(me.day.world.lamps.first { $0.id == InsideScene.held })
             #expect(simd_distance(me.day.world.place, from) > 0.6 && simd_distance(now.position, lamp.position) > 0.3)
             #expect(simd_distance(SIMD2(now.position.x, now.position.z), me.day.world.place) < 0.7)
+            let isBesideAnother = me.day.world.lamps.contains { $0.id != InsideScene.held && me.day.world.distance(to: $0.position) < 1.3 }
+            #expect(isBesideAnother || me.day.prompt?.id != "desk.light", "The lamp in the hand asks to be moved")
         }
         me.pick("compare", wait: 0.5)
         #expect(!me.day.world.lamps.contains { $0.id == InsideScene.held })
