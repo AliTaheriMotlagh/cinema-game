@@ -1,1 +1,13 @@
 b032ffb The light comes from the side of the camera, the operator leaves room for a head that turns, and a lamp always finds a place [skip ci]
+FAIL package (872 s)
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✘ Test "A machine that knows the trade finishes every job" recorded an issue with 1 argument one → (task: "set.lamp", scene: "uniform1") at FloorTests.swift:106:83: Expectation failed: (out → Outcome(day: StudioCore.SetDay(world: StudioCore.FloorWorld(manifest: StageModel.SetManifest(id: "yard", name: "Courtyard house", note: "Brick arches round a pool, a window of coloured glass, and a tree that keeps its fruit in winter.", isExterior: true, low: SIMD3<Float>(-4.2, 0.2, -5.4), high: SIMD3<Float>(4.2, 7.0, 9.7), reflectionCentre: SIMD3<Float>(0.0, 1.5, -1.5), materials: [StageModel.SetManifest.Material(name: "square_brick_paving", model: "ground", base: Optional("square_brick_paving_diff"), normal: Optional("square_brick_paving_nor"), surface: Optional("square_brick_paving_arm"), tint: [1.35, 1.1, 0.86], emissive: nil, roughness: 1.0, metallic: 1.0, specular: nil, opacity: nil, cutoff: n
+↳ The day never ended
+✘ Test "A machine that knows the trade finishes every job" with 53 test cases failed after 151.473 seconds with 1 issue.
+✘ Suite "On set" failed after 549.710 seconds with 1 issue.
+↳ /// A machine works on the walkable set the way a player does: it walks, looks, turns and presses.
+✘ Test run with 362 tests in 64 suites failed after 549.713 seconds with 1 issue.
