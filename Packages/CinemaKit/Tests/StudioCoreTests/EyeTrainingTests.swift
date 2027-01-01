@@ -40,7 +40,8 @@ import Wording
 
     @Test("Every round comes from five scenes, and sooner or later from all of them")
     func rounds() {
-        let rounds = (UInt64(1) ... 12).map { EyeTraining(seed: $0).scenes }
+        // The more scenes there are, the more rounds it takes.
+        let rounds = (1 ... UInt64(InsideTests.films.count)).map { EyeTraining(seed: $0).scenes }
         #expect(rounds.allSatisfy { Set($0).count == EyeTraining.length })
         #expect(Set(rounds.joined()).count == InsideTests.films.count && Set(rounds).count > 10)
         #expect(EyeTraining.score(right: 5) == 100 && EyeTraining.score(right: 0) == 0 && EyeTraining.score(right: 3) == 60)
