@@ -77,7 +77,9 @@ public struct LampGame: FloorGame {
     private var lamps: [String] { wish.lamps(isBright: isBright) }
 
     private var wish: LampWish { wishes[turn % wishes.count] }
-    private var talker: String { run.talker }
+    /// Whose light it is: whoever has the most to say, or the other one, where there is no room for a lamp round the first.
+    private var talker: String { isForOther ? run.script.marks.keys.sorted().first { $0 != run.talker } ?? run.talker : run.talker }
+    private var isForOther = false
     private var angle: AutoCrew.Angle { talker == "a" ? .closeA : .closeB }
     private var name: String { run.story.character(talker).said }
     public var play: ScenePlay? { run.play }
@@ -89,6 +91,15 @@ public struct LampGame: FloorGame {
     public mutating func begin(_ world: inout FloorWorld) {
         run.bringOnEverybody(but: cast, &world)
         run.setUp(angle, &world)
+        // In a yard with a pool in the middle there is not room everywhere. Then the camera looks at the other one.
+        if !hasRoom(world) {
+            isForOther = true
+            run.setUp(angle, &world)
+            if !hasRoom(world) {
+                isForOther = false
+                run.setUp(angle, &world)
+            }
+        }
         run.lightScene(&world, after: 3, but: spoiled)
         world.perform([.line("viktor", "Good, two hands. First we listen what it is for.".said, .warm)])
         ask(&world)
@@ -100,7 +111,7 @@ public struct LampGame: FloorGame {
     private mutating func ask(_ world: inout FloorWorld) {
         phase = .way
         // Nobody asks for a light that has no place in this room.
-        turn = (turn ..< turn + wishes.count).first { spot(world, for: $0) != nil } ?? turn
+        turn = (turn ..< turn + wishes.count).first { hasRoom(world, for: $0) } ?? turn
         (slips, struck, hasBag, tip, isShown, refused) = (0, [], false, nil, false, 0)
         world.lamps.removeAll { [Self.inHand, Self.standing].contains($0.id) }
         world.title = "What the light is for"
@@ -108,6 +119,16 @@ public struct LampGame: FloorGame {
         world.floor.command("frank", [.look(.actor(FloorWorld.player))])
         world.perform([.line("frank", wish.words(name), .determined), .line("viktor", "Where does it come from?".said)])
         offerWays(&world)
+    }
+
+    /// The other lamps of the scene come on a moment later, and every one of them stands somewhere. Between them there has to be a place as well.
+    private func hasRoom(_ world: FloorWorld) -> Bool { wishes.indices.contains { hasRoom(world, for: $0) } }
+    private func hasRoom(_ world: FloorWorld, for turn: Int) -> Bool {
+        var other = self, lit = world
+        other.turn = turn
+        let dark = other.spoiled.union(world.lamps.map(\.id))
+        lit.lamps += run.film.state.lights.filter { !dark.contains($0.id) }
+        return other.spot(lit) != nil
     }
 
     private static let ways: [(way: LampWish.Way, title: String)] = [(.front, "From the front, a little to the side"), (.side, "From the side"), (.back, "From behind"), (.below, "From below")]
@@ -290,19 +311,14 @@ public struct LampGame: FloorGame {
     }
 
     /// A place where this lamp has nothing against it, as near to the middle of what Frank wants as the room allows.
-    private func spot(_ world: FloorWorld, for turn: Int? = nil) -> (place: SIMD2<Float>, height: Float, post: SIMD2<Float>)? {
-        if let turn, turn != self.turn {
-            var other = self
-            other.turn = turn
-            return other.spot(world)
-        }
+    private func spot(_ world: FloorWorld) -> (place: SIMD2<Float>, height: Float, post: SIMD2<Float>)? {
         guard let face = self.face(world) else { return nil }
         let eyes = SIMD2(face.eyes.x, face.eyes.z), nose = atan2(face.facing.x, face.facing.z), middle = (wish.round.lowerBound + wish.round.upperBound) / 2, half = (wish.round.upperBound - wish.round.lowerBound) / 2
         let highest = Self.highest(world), up = (wish.above.lowerBound + wish.above.upperBound) / 2
         var best: (place: SIMD2<Float>, height: Float, post: SIMD2<Float>, cost: Double)?
-        for off in [0.0, 0.3, -0.3, 0.6, -0.6, 0.85, -0.85] {
+        for off in [0.0, 0.3, -0.3, 0.6, -0.6, 0.85, -0.85, 0.15, -0.15, 0.45, -0.45] {
             for side in [1.0, -1.0] {
-                for far in [Float(1.9), 2.3, 1.6, 2.8, 1.35, 3.4] {
+                for far in [Float(1.9), 2.3, 1.6, 2.8, 1.35, 3.4, 2.1, 1.75, 1.15] {
                     let turn = nose + Float((middle + off * half) * side * .pi / 180), place = eyes + SIMD2(sin(turn), cos(turn)) * far
                     let wanted = face.eyes.y + Float(tan(up * .pi / 180)) * far, ground = world.floor.ground.height(at: place), height = min(highest, max(Self.low, wanted - ground))
                     let seen = LampPlace(world.over(place, height), face: face, camera: lens(world)), post = Self.post(for: place, face: eyes)
@@ -314,6 +330,8 @@ public struct LampGame: FloorGame {
                     guard cost < best?.cost ?? .infinity else { continue }
                     // Nobody puts a stand down to the centimetre, and right at the edge of the picture that would be needed.
                     if isAtTheEdge(place, height: height, world) { cost += 1.2 }
+                    // Nor right beside something else, where three legs only just fit in.
+                    if !world.isOpen(place, radius: 0.3) { cost += 1.2 }
                     guard cost < best?.cost ?? .infinity, objection(place, post: post, height: height, world) == nil, world.isOpen(post), isRoomy(post, world), !isShaded(place, by: eyes, world), Self.isInRoom(place, eyes, world), world.reaches(post) else { continue }
                     best = (place, height, post, cost)
                 }

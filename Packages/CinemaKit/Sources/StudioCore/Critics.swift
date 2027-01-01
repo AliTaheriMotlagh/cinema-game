@@ -113,6 +113,8 @@ public enum Critics {
                 let score = Composition.headroom(f) * 0.45 + Composition.leadRoom(f) * 0.35 + (isTiny ? 0.2 : Composition.falloff(abs(f.eyes.y - 0.36), inside: 0 ... 0.09, softness: 0.3) * 0.2)
                 return (score, camera.softness(at: f.distance), id == speaker)
             }
+            // Where a film shows what somebody sees, nobody has to be in the picture.
+            if seen.isEmpty, shot.angle == .insert, !shot.isPlayers { continue }
             marks.count += 1
             guard !seen.isEmpty else { continue }
             marks.framing += seen.map(\.score).max() ?? 0

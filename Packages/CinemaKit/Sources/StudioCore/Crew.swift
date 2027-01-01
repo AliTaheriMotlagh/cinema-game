@@ -231,11 +231,11 @@ public enum AutoCrew {
     }
 
     /// Whether a prop stands between the lens and a face.
-    static func isBlocked(from: SIMD3<Float>, to: SIMD3<Float>, _ manifest: SetManifest?) -> Bool {
+    static func isBlocked(from: SIMD3<Float>, to: SIMD3<Float>, _ manifest: SetManifest?, seeing: Set<String> = []) -> Bool {
         guard let manifest else { return false }
         return manifest.instances.contains { instance in
             let mesh = manifest.meshes[instance.mesh], size = mesh.high - mesh.low, t = instance.transform
-            guard size.max() < 7, t.count == 16 else { return false }
+            guard size.max() < 7, t.count == 16, !seeing.contains(instance.item) else { return false }
             let matrix = simd_float4x4(SIMD4(t[0], t[1], t[2], t[3]), SIMD4(t[4], t[5], t[6], t[7]), SIMD4(t[8], t[9], t[10], t[11]), SIMD4(t[12], t[13], t[14], t[15]))
             let back = matrix.inverse, p = back * SIMD4(from, 1), q = back * SIMD4(to, 1)
             let start = SIMD3(p.x, p.y, p.z), way = SIMD3(q.x, q.y, q.z) - start

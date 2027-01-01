@@ -53,6 +53,17 @@ extension FloorWorld {
                 if !out.contains(where: { isSame($0.camera, camera) }) { out.append(FilmFrame(camera)) }
             }
         }
+        // Nobody knows beforehand to which side a head will turn, and the operator leaves room there. So a lens that pans goes a little further than the marks say.
+        if let first = out.first, out.count > 1 {
+            let turns = out.map { ($0.camera.yaw - first.camera.yaw).remainder(dividingBy: 2 * .pi) }, least = turns.min() ?? 0, most = turns.max() ?? 0
+            if most - least > 0.1 {
+                for (at, more) in [(least, Float(-0.2)), (most, 0.2)] {
+                    guard var camera = zip(out, turns).first(where: { $0.1 == at })?.0.camera else { continue }
+                    camera.yaw += more
+                    out.append(FilmFrame(camera))
+                }
+            }
+        }
         return out
     }
 

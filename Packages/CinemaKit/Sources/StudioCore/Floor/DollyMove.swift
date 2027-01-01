@@ -146,7 +146,8 @@ package struct DollyWay: Sendable {
                 way.lens = min(100, max(24, (last.focalLength * 0.27 / max(seen.headHeight, 0.02)).rounded()))
                 var cost: Float = max(0, turned - 0.75) * 1.6 + (turned < 0.12 ? 0.15 : 0) + abs(near - 1.9) * 0.25 - length * 0.8
                 for camera in [first, last] {
-                    if AutoCrew.isBlocked(from: camera.position, to: eyes, world.manifest) { cost += 4 }
+                    // The timber round the open side of a set is as wide as the room, and there is nothing in the middle of it.
+                    if AutoCrew.isBlocked(from: camera.position, to: eyes, world.manifest, seeing: ["flats"]) { cost += 4 }
                     let look = eyes - camera.position, far = simd_length(look)
                     for other in others {
                         // Half a metre beside the look is enough for a pair of shoulders.

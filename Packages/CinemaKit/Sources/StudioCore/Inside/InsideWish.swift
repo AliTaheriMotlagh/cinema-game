@@ -130,7 +130,7 @@ public struct InsideWish: Hashable, Identifiable, Sendable {
         "secret1": [
             InsideWish(.lonely, "a", "She sits and waits, and she can tell nobody in this house what for. Let me see how alone she is with it."),
             InsideWish(.listener, "a", "He promises her the impossible. I know the words. Show me whether she believes him."),
-            InsideWish(.strong, "b", "A moment ago they were both afraid. Now he has a plan, and I want to see how large that makes him."),
+            InsideWish(.thought, "b", "A moment ago they were both afraid. Now he has a plan. Come so near to him that I can watch it grow in his head."),
             InsideWish(.doubt, "b", "“The rest you will understand later.” I want to feel that he does not quite know it himself yet."),
         ],
         "screen1": [

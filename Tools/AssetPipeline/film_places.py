@@ -104,7 +104,7 @@ class Bureau:
     marks = [mark("desk", "Behind the table, on the left", -0.26, -1.22, 14, "sit"), mark("guest", "Behind the table, on the right", 0.30, -1.22, -14, "sit"), mark("wall", "At the wall behind the table", -0.42, -1.74, 176),
              mark("beside", "Beside the wall", 0.32, -1.8, -80), mark("door", "At the door", 0.86, 1.35, -140), mark("front", "In front of the table", 0.1, 0.45, 180), mark("window", "At the window", 0.86, 0.3, 140),
              mark("typist", "At the typewriter", -1.87, -0.72, 180, "sit"), mark("centre", "Centre of the room", -0.5, 0.95, 0),
-             mark("pair.left", "Before the table, on the left", -0.45, 0.35, 38), mark("pair.right", "Before the table, on the right", 0.25, 0.35, -38), mark("third", "Before the table, further to the left", -1.15, 0.28, 62),
+             mark("pair.left", "Before the table, on the left", -0.52, 0.35, 38), mark("pair.right", "Before the table, on the right", 0.3, 0.35, -38), mark("third", "Before the table, further to the left", -1.15, 0.28, 62),
              mark("cloth.left", "At the cloth, on the left", -0.72, -1.72, 48), mark("cloth.right", "At the cloth, on the right", -0.2, -1.72, -48)]
     practicals = [practical("window", "Window", [1.28, 1.86, -1.22], [-1, 0, 0], (1.5, 1.5), 0, 6500, 170, window=True, shadow=True),
                   practical("lamp", "Lamp over the table", [0.05, 2.32, -0.45], [0, -1, 0], (0.24, 0.24), 1500, 2700, 160),
@@ -252,18 +252,18 @@ class Cinema:
         # Between a seat and the wall before it there is room for somebody who walks past the knees of the others.
         b.boxes(boards, [((-1.7, 0.12, middle), (1.5, 0.24, long)), (((x0 - 2.3) / 2, 0.24, middle), (-2.3 - x0, 0.48, long)), ((-1.65, 0.06, end + 0.15), (1.1, 0.12, 0.3)), ((-3.1, 0.06, end + 0.45), (1.2, 0.12, 0.3)), ((-3.1, 0.14, end + 0.15), (1.2, 0.28, 0.3))], item="tiers", tile=1.3)
         walls = [(0.42, 0.86), (-0.95, 1.06), (-2.3, 1.30)]
-        b.boxes(plaster, [((x, top / 2, middle), (0.07, top, long)) for x, top in walls] + [((-0.26, 0.44, -1.30), (1.34, 0.88, 0.05)), ((-1.62, 0.66, -0.94), (1.32, 0.84, 0.05)), ((-2.96, 0.9, -1.30), (1.3, 0.84, 0.05))], item="boxes", tile=1.6)
-        trim = [((x, top + 0.02, middle), (0.16, 0.045, long + 0.06)) for x, top in walls] + [((-0.26, 0.9, -1.30), (1.34, 0.04, 0.1)), ((-1.62, 1.1, -0.94), (1.32, 0.04, 0.1)), ((-2.96, 1.34, -1.30), (1.3, 0.04, 0.1))]
-        # Panels on the side that the screen sees.
-        for x, top in walls:
-            foot = {0.42: 0.0, -0.95: 0.0, -2.3: 0.24}[x]
+        # Each wall is a thing of its own: whoever asks whether one of them stands before a face gets an answer about that one.
+        dividers = [((-0.26, 0.44, -1.30), (1.34, 0.88, 0.05)), ((-1.62, 0.66, -0.94), (1.32, 0.84, 0.05)), ((-2.96, 0.9, -1.30), (1.3, 0.84, 0.05))]
+        for (x, top), (place, size) in zip(walls, dividers):
+            b.boxes(plaster, [((x, top / 2, middle), (0.07, top, long))], item="boxes", tile=1.6), b.boxes(plaster, [(place, size)], item="boxes", tile=1.6)
+            b.boxes(white, [((place[0], place[1] + size[1] / 2 + 0.02, place[2]), (size[0], 0.04, 0.1))], item="boxes", tile=0.9)
+            # Panels on the side that the screen sees.
+            trim, y0, y1 = [((x, top + 0.02, middle), (0.16, 0.045, long + 0.06)), ((x, top / 2 + 0.03, end), (0.13, top + 0.06, 0.13))], (0.24 if x < -2 else 0.0) + 0.14, top - 0.12
             for i in range(4):
                 a, c = z0 + 0.14 + i * long / 4, z0 - 0.1 + (i + 1) * long / 4
-                y0, y1 = foot + 0.14, top - 0.12
                 trim += [((x + 0.04, (y0 + y1) / 2, z), (0.016, y1 - y0, 0.035)) for z in (a, c)] + [((x + 0.04, y, (a + c) / 2), (0.016, 0.035, c - a)) for y in (y0, y1)]
-            trim += [((x, top / 2 + 0.03, end), (0.13, top + 0.06, 0.13))]
-        b.boxes(white, trim, item="boxes", tile=0.9)
-        balls(b, white, [(x, top + 0.11, end) for x, top in walls], 0.062, "boxes", 18, baked=True)
+            b.boxes(white, trim, item="boxes", tile=0.9)
+            balls(b, white, [(x, top + 0.11, end)], 0.062, "boxes", 18, baked=True)
         seat = plain("white chair", [0.74, 0.71, 0.63], 0.45)
         for x, up, places in self.ROWS:
             for z in places:

@@ -182,10 +182,12 @@ public extension Critics {
         }
         let leads = lines.map { $0.part == "a" ? $0.verb.push : -$0.verb.push }, half = (leads.count + 1) / 2
         func mean(_ v: some Collection<Double>) -> Double { v.isEmpty ? 0 : v.reduce(0, +) / Double(v.count) }
+        // Where everybody does the same thing from first to last there is nothing to win, however few the words are.
+        let isOneNote = Set(lines.map(\.verb)).count == 1
         let marks: [(score: Double, good: String, poor: String)] = [
-            (pairs == 0 ? 0.6 : fresh / pairs, "Nobody plays the same thing twice.", "They play one note, and hold it."),
+            (isOneNote ? 0 : pairs == 0 ? 0.6 : fresh / pairs, "Nobody plays the same thing twice.", "They play one note, and hold it."),
             (pulls.isEmpty ? 0.7 : min(1, mean(pulls) / 0.55), "They really do want something from each other.", "They agree about everything, which is no use to us."),
-            (min(1, abs(mean(leads[..<half]) - mean(leads[half...])) / 0.35), "By the end, somebody else has the upper hand.", "It ends exactly where it began."),
+            (isOneNote ? 0 : min(1, abs(mean(leads[..<half]) - mean(leads[half...])) / 0.35), "By the end, somebody else has the upper hand.", "It ends exactly where it began."),
         ]
         let score = mean(marks.map(\.score)), worst = marks.min { $0.score < $1.score }!, best = marks.max { $0.score < $1.score }!
         return (score, worst.score < 0.6 ? worst.poor : best.good)

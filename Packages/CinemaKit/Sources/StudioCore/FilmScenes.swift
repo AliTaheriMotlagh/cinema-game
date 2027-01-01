@@ -69,7 +69,7 @@ public extension Story {
 
     private static let cureRoom = ScriptScene(
         id: "cure1", set: "bureau", heading: "INT. THE FILM COMPANY, DIRECTOR’S ROOM — DAY", action: "HAJI AGHA has seen the film, and he makes a speech. Everybody claps, and PARVIN calls: “Well done, father.” The DIRECTOR shows him PURI, who used to be his servant. Then HAJI AGHA sees PARVIN and PARVIZ at the cloth, and goes to them. In the film a whole class of pupils listens to him.",
-        hour: 11, mood: .day, marks: ["a": "pair.right", "b": "pair.left"], beats: [
+        hour: 17.5, mood: .day, marks: ["a": "pair.right", "b": "pair.left"], beats: [
             p("a", 1.8, .determined),
             l("a", "It is true. The cinema is one of the most important means of educating people and refining their morals, for this is how I have been cured. From today on I devote all the powers of my mind to this art.", .determined),
             p("b", 3.2, .warm),
@@ -457,7 +457,7 @@ extension Original {
         ], cuts: [Cut(.opening, 0, film: 977),
                   Cut(.before(3, 5.4), 1, film: 979.5, why: "She waits in here, and he waits over there. The film goes from one to the other, and so the two belong together before they are together."),
                   Cut(.before(3, 2.4), 2, film: 989.6, why: "Now they have a secret, and a secret needs two people. So the film stays with this one picture, whoever is speaking."),
-                  Cut(.after(7, 1.8), 3, film: 1031.6, why: "He has a plan, and he goes to carry it out. The film goes with the one who does something.")], cards: [3: 5.2, 5: 6, 7: 4.4], brightness: 0.1),
+                  Cut(.after(7, 1.8), 3, film: 1031.6, why: "He has a plan, and he goes to carry it out. The film goes with the one who does something.")], cards: [3: 5.2, 5: 6, 7: 4.4], brightness: -0.2),
         "screen1": Original(from: 3745, to: 3774, views: [
             View("What they see", .insert, from: SIMD3(-1.3, 1.78, 0.05), to: SIMD3(4.3, 2.28, -0.6), lens: 38),
             View("The whole hall", .master, from: SIMD3(3.5, 1.75, -0.1), to: SIMD3(-1.9, 1.42, -0.2), lens: 30),
@@ -467,9 +467,9 @@ extension Original {
                   Cut(.after(2, 0.2), 2, film: 3762, why: "Somebody has said his name. There is only one face in the whole hall that we want to see now."),
                   Cut(.after(6, 0.4), 1, film: 3771, why: "He is the only one who stands. One can feel that only when all the others are in the picture too, and sit.")], cards: [2: 2.7, 6: 5.2], brightness: 0.2),
         "cure1": Original(from: 3960, to: 4096, views: [
-            View("Haji Agha", .closeA, from: SIMD3(-0.02, 1.56, 1.95), to: SIMD3(0.2, 1.55, 0.3), lens: 42),
+            View("Haji Agha", .closeA, from: SIMD3(0.14, 1.56, 1.95), to: SIMD3(0.32, 1.55, 0.3), lens: 44),
             View("Those who listen", .insert, from: SIMD3(-0.05, 1.5, 0.55), to: SIMD3(-0.42, 1.36, -1.72), lens: 45),
-            View("Both, before the cloth", .master, from: SIMD3(-0.05, 1.5, 2.6), to: SIMD3(-0.08, 1.42, 0.1), lens: 38),
+            View("Both, before the cloth", .master, from: SIMD3(-0.08, 1.5, 2.6), to: SIMD3(-0.11, 1.42, 0.1), lens: 37),
             View("All three", .master, from: SIMD3(-0.15, 1.48, 2.65), to: SIMD3(-0.42, 1.3, 0.1), lens: 32),
             View("At the cloth", .master, from: SIMD3(-0.1, 1.5, 0.1), to: SIMD3(-0.18, 1.38, -1.75), lens: 28),
         ], cuts: [Cut(.opening, 0, film: 3961),

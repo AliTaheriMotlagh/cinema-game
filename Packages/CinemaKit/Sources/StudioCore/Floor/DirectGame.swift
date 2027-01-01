@@ -471,7 +471,7 @@ public struct DirectGame: FloorGame {
             phase = .ready
             offer(&world)
         case .ready:
-            if isInPicture(world) { world.goal = out(world).map { FloorGoal(world.over($0), radius: 0.5, "Out of the picture") } } else { world.goal = nil }
+            if isInPicture(world) { world.goal = out(world).map { FloorGoal(world.over($0), radius: 0.35, "Out of the picture") } } else { world.goal = nil }
             let isPlaced = run.isSet(world) && !world.isPerforming
             if isPlaced, world.choices.isEmpty { offer(&world) }
         case .take: go(dt, &world)
@@ -482,7 +482,7 @@ public struct DirectGame: FloorGame {
 
     // MARK: A take
 
-    private func isInPicture(_ world: FloorWorld) -> Bool { world.frames(isWholeShot: true).contains { world.sees(world.place, $0, margin: 0.06) } }
+    private func isInPicture(_ world: FloorWorld) -> Bool { world.frames(isWholeShot: true).contains { world.sees(world.place, $0, margin: 0.1) } }
 
     private func out(_ world: FloorWorld) -> SIMD2<Float>? {
         let frames = world.frames(isWholeShot: true), village = world.plan.village.place
