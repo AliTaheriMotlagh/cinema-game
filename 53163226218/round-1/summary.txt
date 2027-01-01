@@ -14,3 +14,4 @@ macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'fl
 ↳ /// A machine works on the walkable set the way a player does: it walks, looks, turns and presses.
 ✘ Test run with 362 tests in 64 suites failed after 617.469 seconds with 1 issue.
 PASS tv (397 s)
+PASS vision (416 s)
