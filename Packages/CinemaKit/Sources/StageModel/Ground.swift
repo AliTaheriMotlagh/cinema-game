@@ -15,6 +15,8 @@ public struct Ground: Sendable {
     private let sights: [Float]
     /// How high the floor is.
     private let floor: [Float]
+    /// The stairs of the set. People go up and down on them, and things with wheels or three legs do not.
+    public let treads: [Tread]
 
     /// How much room a person needs round their middle.
     public static let shoulder: Float = 0.24
@@ -38,6 +40,7 @@ public struct Ground: Sendable {
         // Round a studio stand its walls. Under the open sky one looks back at the set from wherever one likes.
         sights = Self.distances(plan.sights, width: width, depth: depth, cell: cell, closesEdge: manifest.hall != nil)
         floor = plan.settled()
+        treads = manifest.treads ?? []
     }
 
     /// An empty floor with a few round things on it, for tests and for the bare stage.
@@ -56,6 +59,7 @@ public struct Ground: Sendable {
         bodies = Self.distances(solid, width: width, depth: depth, cell: cell, closesEdge: true)
         sights = Self.distances(solid, width: width, depth: depth, cell: cell, closesEdge: false)
         floor = [Float](repeating: 0, count: width * depth)
+        treads = []
     }
 
     // MARK: Asking
@@ -66,6 +70,11 @@ public struct Ground: Sendable {
     public func view(at p: SIMD2<Float>) -> Float { sample(sights, p) }
     public func height(at p: SIMD2<Float>) -> Float { sample(floor, p) }
     public func isFree(_ p: SIMD2<Float>, radius: Float = Ground.shoulder) -> Bool { room(at: p) >= radius }
+
+    /// Whether something can stand here on three legs or on wheels: nowhere within its reach does the floor go up or down.
+    public func isLevel(_ p: SIMD2<Float>, reach: Float = 0.4) -> Bool {
+        treads.isEmpty || [SIMD2(reach, 0), SIMD2(-reach, 0), SIMD2(0, reach), SIMD2(0, -reach)].allSatisfy { abs(height(at: p + $0) - height(at: p)) < 0.05 }
+    }
 
     private func sample(_ field: [Float], _ p: SIMD2<Float>) -> Float {
         let q = (p - origin) / cell - 0.5
@@ -383,6 +392,9 @@ struct Plan {
     var bodies: [Bool]
     var sights: [Bool]
     var floor: [Float]
+    /// How high the step is on which somebody stands there, and nought on the floor.
+    private var level: [Float]
+    private var treads: [Tread] = []
 
     /// What a shin hits, and what is over everybody's head.
     static let body: ClosedRange<Float> = 0.14 ... 1.78
@@ -396,6 +408,7 @@ struct Plan {
         bodies = [Bool](repeating: false, count: width * depth)
         sights = bodies
         floor = [Float](repeating: -.infinity, count: width * depth)
+        level = [Float](repeating: 0, count: width * depth)
     }
 
     /// A wall with niches in it stands on the edge of the plan with its piers, and between them the plan ends before the wall does. Nobody sees
@@ -412,7 +425,8 @@ struct Plan {
 
     mutating func draw(_ set: BuiltSet, struck: Set<String>) {
         let manifest = set.manifest, grid = grid
-        let low = SIMD3(grid.origin.x, -1, grid.origin.y), high = SIMD3(grid.origin.x + Float(grid.width) * grid.cell, 3, grid.origin.y + Float(grid.depth) * grid.cell)
+        climb(manifest.treads ?? [])
+        let low = SIMD3(grid.origin.x, -1, grid.origin.y), high = SIMD3(grid.origin.x + Float(grid.width) * grid.cell, 3 + (treads.map(\.height).max() ?? 0), grid.origin.y + Float(grid.depth) * grid.cell)
         let size = MemoryLayout<Carpentry.Vertex>.stride, indexStart = manifest.vertexCount * size
         set.data.withUnsafeBytes { bytes in
             for instance in manifest.instances where !struck.contains(instance.item) && !Self.airy.contains(instance.item) {
@@ -436,10 +450,27 @@ struct Plan {
                         grid.fill(a, b, c) { i, y in if y < 1.2, y > floor[i] { floor[i] = y } }
                         continue
                     }
-                    if most.y > Self.body.lowerBound, least.y < Self.body.upperBound { Self.stamp([a, b, c], least.y, most.y, Self.body, grid) { i, _ in bodies[i] = true } }
-                    if most.y > Self.eyes.lowerBound, least.y < Self.eyes.upperBound { Self.stamp([a, b, c], least.y, most.y, Self.eyes, grid) { i, _ in sights[i] = true } }
+                    if most.y > Self.body.lowerBound, least.y < Self.body.upperBound { Self.stamp([a, b, c], least.y, most.y, Self.body, grid) { i, _ in if level[i] == 0 { bodies[i] = true } } }
+                    if most.y > Self.eyes.lowerBound, least.y < Self.eyes.upperBound { Self.stamp([a, b, c], least.y, most.y, Self.eyes, grid) { i, _ in if level[i] == 0 { sights[i] = true } } }
+                    // On a step, a shin and a pair of eyes are higher up.
+                    for tread in treads where least.x <= tread.high.x && most.x >= tread.low.x && least.z <= tread.high.y && most.z >= tread.low.y {
+                        let y = tread.height, body = Self.body.lowerBound + y ... Self.body.upperBound + y, look = Self.eyes.lowerBound + y ... Self.eyes.upperBound + y
+                        if most.y > body.lowerBound, least.y < body.upperBound { Self.stamp([a, b, c], least.y, most.y, body, grid) { i, _ in if level[i] == y { bodies[i] = true } } }
+                        if most.y > look.lowerBound, least.y < look.upperBound { Self.stamp([a, b, c], least.y, most.y, look, grid) { i, _ in if level[i] == y { sights[i] = true } } }
+                    }
                 }
             }
+        }
+    }
+
+    /// The stairs: how high they are, and where nobody can step up or down because it is more than a step.
+    private mutating func climb(_ treads: [Tread]) {
+        guard !treads.isEmpty else { return }
+        self.treads = treads
+        let w = grid.width
+        for i in level.indices { level[i] = treads.height(at: grid.origin + (SIMD2(Float(i % w), Float(i / w)) + 0.5) * grid.cell) }
+        for i in level.indices {
+            for next in [i + 1, i + w] where next < level.count && (next != i + 1 || next % w > 0) && abs(level[next] - level[i]) > 0.25 { bodies[level[next] < level[i] ? next : i] = true }
         }
     }
 
@@ -474,7 +505,7 @@ struct Plan {
     }
 
     /// The floor without holes: where nothing was measured it is level.
-    func settled() -> [Float] { floor.map { $0.isFinite ? $0 : 0 } }
+    func settled() -> [Float] { zip(floor, level).map { max($0.isFinite ? $0 : 0, $1) } }
 }
 
 private extension Plan.Grid {

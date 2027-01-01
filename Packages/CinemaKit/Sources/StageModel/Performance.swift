@@ -358,8 +358,10 @@ public struct ActorTrack: Codable, Hashable, Sendable {
                 if let climb = move.climb, let treads {
                     let a = SIMD2(move.from.x, move.from.z), way = SIMD2(move.to.x, move.to.z) - a, long = Double(simd_length(way))
                     let gone = climb.distance(progress * climb.effort(long)), at = a + way * Float(gone / long)
-                    // Whoever stands in the middle of a step stands on that one, and not on the mean of two.
-                    let height = treads.slope(at: at, along: way, over: Float(min(climb.run, 2 * min(gone, long - gone))))
+                    // Whoever stands near an edge stands on that step, and not on the mean of two: they leave it and come to it little by little.
+                    func mean(_ p: SIMD2<Float>) -> Float { treads.slope(at: p, along: way, over: Float(climb.run)) }
+                    func near(_ distance: Double) -> Float { let x = Float(max(0, 1 - distance / climb.run)); return x * x * (3 - 2 * x) }
+                    let b = a + way, height = mean(at) + (treads.height(at: a) - mean(a)) * near(gone) + (treads.height(at: b) - mean(b)) * near(long - gone)
                     return (SIMD3(at.x, height, at.y), direction, gone, edge, move.gait)
                 }
                 return (move.from + (move.to - move.from) * Float(progress), direction, progress * distance, edge, move.gait)

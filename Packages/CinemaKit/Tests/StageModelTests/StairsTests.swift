@@ -1,6 +1,6 @@
 import Foundation
 import simd
-@testable import StageModel
+import StageModel
 import Testing
 
 /// Somebody who goes up and down stairs: one foot on every step, no foot in the stone, and a body that does not jump.
@@ -68,5 +68,16 @@ struct StairsTests {
             #expect(simd_distance(track.place(at: play.duration).position, last.position) < 0.001)
             #expect((10 ... 16).contains(troupe.footsteps(track).count))
         }
+    }
+
+    @Test func `The hall of the castle has a way up, and no lamp stands on its stairs`() throws {
+        let castle = try LocationTests.store("castle"), ground = Ground(castle), foot = SIMD2<Float>(0.2, 0.6), landing = SIMD2<Float>(0.3, -3.6)
+        #expect(ground.isFree(foot) && ground.isFree(landing) && abs(ground.height(at: landing) - 1.395) < 0.01 && ground.height(at: foot) == 0)
+        let way = try #require(ground.path(from: foot, to: landing))
+        #expect(simd_distance(try #require(way.last), landing) < 0.05)
+        // Beside the stairs the landing is a wall, and nobody climbs over it.
+        for x: Float in [-3.4, 3.6] { #expect(!ground.isClear(from: SIMD2(x, -2), to: SIMD2(x, -4.6))) }
+        for z: Float in [-1, -1.9, -2.8] { #expect(ground.isFree(SIMD2(0.3, z)) && !ground.isLevel(SIMD2(0.3, z))) }
+        #expect(ground.isLevel(SIMD2(0.3, 1.2)) && ground.isLevel(SIMD2(0.9, -3.9), reach: 0.3))
     }
 }

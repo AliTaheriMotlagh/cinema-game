@@ -27,13 +27,13 @@ public struct Tread: Codable, Hashable, Sendable {
 
 public extension [Tread] {
     /// How high the floor is.
-    func height(at p: SIMD2<Float>) -> Float {
+    public func height(at p: SIMD2<Float>) -> Float {
         reduce(0) { $1.low.x <= p.x && p.x <= $1.high.x && $1.low.y <= p.y && p.y <= $1.high.y ? Swift.max($0, $1.height) : $0 }
     }
 
     /// The same without its edges: the mean height of so many metres of a way. Over the depth of a step that is the straight slope on which a
     /// body goes up, while its feet go from step to step.
-    func slope(at p: SIMD2<Float>, along way: SIMD2<Float>, over width: Float) -> Float {
+    public func slope(at p: SIMD2<Float>, along way: SIMD2<Float>, over width: Float) -> Float {
         guard width > 0.005, simd_length(way) > 1e-4 else { return height(at: p) }
         let half = simd_normalize(way) * width / 2, a = p - half, b = p + half
         let under = compactMap { one in one.span(from: a, to: b).map { (span: $0, height: one.height) } }
@@ -58,7 +58,7 @@ public struct Climb: Codable, Hashable, Sendable {
     private static let begun = 20.0
 
     /// Nil when the way stays level.
-    init?(from a: SIMD3<Float>, to b: SIMD3<Float>, over treads: [Tread]) {
+    public init?(from a: SIMD3<Float>, to b: SIMD3<Float>, over treads: [Tread]) {
         let start = SIMD2(a.x, a.z), way = SIMD2(b.x, b.z) - start, long = simd_length(way), count = Int(long / 0.01)
         guard count > 1 else { return nil }
         var edges: [Double] = [], height = treads.height(at: start)
@@ -72,16 +72,16 @@ public struct Climb: Codable, Hashable, Sendable {
     }
 
     /// What a way costs, in metres of level floor.
-    func effort(_ distance: Double) -> Double { distance + (Self.toil - 1) * (min(max(distance, first), last) - first) }
+    public func effort(_ distance: Double) -> Double { distance + (Self.toil - 1) * (min(max(distance, first), last) - first) }
 
-    func distance(_ effort: Double) -> Double {
+    public func distance(_ effort: Double) -> Double {
         let over = effort - first, stairs = (last - first) * Self.toil
         return over <= 0 ? effort : over < stairs ? first + over / Self.toil : last + over - stairs
     }
 
     /// How many steps somebody has taken, when one of them covers so many metres of level floor. It is a whole number at every edge: then a foot
     /// comes down, and it comes down in the middle of the next step.
-    func steps(at distance: Double, length: Double) -> Double {
+    public func steps(at distance: Double, length: Double) -> Double {
         let before = (first / length).rounded()
         if distance < first { return Self.begun + (distance - first) * (before > 0 ? before / first : 1 / length) }
         return Self.begun + (min(distance, last) - first) / run + max(0, distance - last) / length

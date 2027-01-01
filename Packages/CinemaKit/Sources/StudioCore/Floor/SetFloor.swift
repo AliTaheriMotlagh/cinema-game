@@ -176,6 +176,7 @@ public struct SetFloor: Sendable {
         walker.manner = manner
         var track = ActorTrack(start: position, facing: facing, posture: .stand, isFemale: isFemale)
         track.manner = manner
+        track.treads = ground.treads.isEmpty ? nil : ground.treads
         // A name always has the same number, so everybody is always restless in their own way.
         let seed = id.unicodeScalars.reduce(UInt64(7)) { $0 &* 31 &+ UInt64($1.value) }
         track.clips = [.init(time: time, clip: Self.standing(.neutral, isFemale, Int(seed % 2)), offset: Double(seed % 70) / 10)]
