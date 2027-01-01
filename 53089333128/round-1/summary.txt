@@ -1,1 +1,8 @@
 23aa376 When the package tests stand still, the log says which of them have not ended and what their threads wait for [skip ci]
+PASS package (919 s)
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 362 tests in 64 suites passed after 478.832 seconds.
