@@ -143,7 +143,7 @@ public struct InsideWish: Hashable, Identifiable, Sendable {
             InsideWish(.strong, "a", "For a whole film everybody has laughed at him. Now he makes a speech, and I want to see a man of honour."),
             InsideWish(.listener, "a", "The Director tells him what his old servant earns now. I want to see it arrive in his master’s face."),
             InsideWish(.whole, "b", "All of them have worked for this moment. Do not choose anybody, and let them all be in it."),
-            InsideWish(.ending, "a", "It is the last scene of the film. The light should know it too."),
+            InsideWish(.thought, "a", "He has seen himself on the screen, as everybody sees him. Bring me so near that I can read in his eyes what he thinks now."),
         ],
         "suitor1": [
             InsideWish(.strong, "a", "It is his house, his daughter and his beard. Haji Agha rules in here, and I want to see it."),

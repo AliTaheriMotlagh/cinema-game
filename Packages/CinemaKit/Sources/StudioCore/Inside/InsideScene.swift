@@ -481,6 +481,8 @@ public struct InsideScene: Sendable {
             }
             var cost = gap * 1.6
             if props.block(lamp.position, face.eyes) { cost += 3 }
+            // A wall can push a lamp from the front so far to the side that it is none any more.
+            if way == "front", simd_dot(simd_normalize(SIMD2(lamp.position.x - face.eyes.x, lamp.position.z - face.eyes.z)), simd_normalize(SIMD2(face.facing.x, face.facing.z))) < 0.15 { cost += 2 }
             for other in others {
                 if Self.isNear(other.eyes, to: lamp.position, face.eyes) || Self.isNear(other.chest, to: lamp.position, face.eyes) { cost += 2 }
                 // What is an edge for one of them must not be the sun in the eyes of the other.
@@ -505,7 +507,8 @@ public struct InsideScene: Sendable {
         // A wall behind somebody leaves no room for a stand, so the lamp hangs over the edge of it.
         case "behind": return best([34.0, 48, 60, 70].flatMap { up in [24.0, -24, 44, -44].map { (to + 180 - $0 * hand, up) } }) { make(hard, $0, $1, 1.9, 1.5, beam: 32) }
         case "above": return best([(to * 0.5, 64), (to * 0.5 + 15, 64), (to * 0.5 - 15, 64), (to * 0.5, 56)]) { make(hard, $0, $1, 1.35, 0.7, beam: 48) }
-        default: return best(round.map { (min(50, max(-50, to)) + $0, 8) }) { make("softbox", $0, $1, 1.9, 0.3) }
+        // Where a wall is near, it comes nearer as well, and hangs a little higher.
+        default: return best([8.0, 15].flatMap { up in round.map { (min(50, max(-50, to)) + $0, up) } }) { make("softbox", $0, $1, $1 > 10 ? 1.15 : 1.9, 0.3) }
         }
     }
 

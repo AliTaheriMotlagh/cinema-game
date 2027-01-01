@@ -196,10 +196,10 @@ class Cinema:
     facing = 180
     mirror = None
     probes = {"low": [-4.25, 0.2, -3.2], "high": [4.25, 4.25, 2.6], "spacing": 0.75, "rays": 144, "patch": 0.34}
-    ROWS = ((-0.45, 0.0, (1.22, 0.5, -0.22, -0.94, -1.66, -2.34, -2.98)), (-1.78, 0.24, (0.86, 0.14, -0.58, -1.30, -2.0, -2.68)), (-3.08, 0.48, (1.22, 0.5, -0.22, -0.94, -1.66, -2.34)))
+    ROWS = ((-0.45, 0.0, (1.22, 0.5, -0.22, -0.94, -1.66, -2.34, -2.98)), (-1.78, 0.24, (0.86, 0.14, -0.58, -1.30, -2.0, -2.68)), (-3.16, 0.48, (1.22, 0.5, -0.22, -0.94, -1.66, -2.34)))
     marks = [mark("box", "In the front box", -0.45, 0.5, 90, "sit"), mark("beside", "In the front box, beside him", -0.45, -0.22, 90, "sit"), mark("flowers", "In the front box, the third seat", -0.45, -0.94, 90, "sit"),
              mark("behind", "In the second row", -1.78, 0.14, 90, "sit", y=0.24), mark("second", "In the second row, further in", -1.78, -0.58, 90, "sit", y=0.24), mark("left", "In the second row, at the aisle", -1.78, 0.86, 90, "sit", y=0.24),
-             mark("last", "In the last row", -3.08, -0.94, 90, "sit", y=0.48), mark("rail", "At the front wall of the box", -0.02, 0.5, 90), mark("aisle", "In the aisle", -0.3, 2.1, 90), mark("door", "At the door", -3.7, 2.1, 90),
+             mark("last", "In the last row", -3.16, -0.94, 90, "sit", y=0.48), mark("rail", "At the front wall of the box", 0.08, 0.5, 90), mark("aisle", "In the aisle", -0.3, 2.1, 90), mark("door", "At the door", -3.7, 2.1, 90),
              mark("screen", "Before the screen", 3.1, -0.4, -90), mark("centre", "Between the boxes and the screen", 1.8, 0.4, -90)]
     practicals = [practical("screen", "Light of the screen", [4.2, 2.4, -0.6], [-1, -0.12, 0], (3.9, 2.9), 1500, 5300, 172, shadow=True),
                   practical("projector", "Beam of the projector", [-4.2, 3.72, -0.6], [8.5, -1.32, 0], (0.1, 0.1), 900, 5300, 27, shadow=True),
@@ -240,13 +240,14 @@ class Cinema:
         # The boxes: three rows, each a step higher, with a white wall before each of them.
         end, middle = 1.62, (1.62 + z0) / 2
         long = end - z0
-        b.boxes(boards, [((-1.8, 0.12, middle), (1.3, 0.24, long)), (((x0 - 2.45) / 2, 0.24, middle), (-2.45 - x0, 0.48, long)), ((-1.75, 0.06, end + 0.15), (0.9, 0.12, 0.3)), ((-3.2, 0.06, end + 0.45), (1.0, 0.12, 0.3)), ((-3.2, 0.14, end + 0.15), (1.0, 0.28, 0.3))], item="steps", tile=1.3)
-        walls = [(0.32, 0.86), (-1.15, 1.06), (-2.45, 1.30)]
-        b.boxes(plaster, [((x, top / 2, middle), (0.07, top, long)) for x, top in walls] + [((-0.415, 0.44, -1.30), (1.4, 0.88, 0.05)), ((-1.8, 0.66, -0.94), (1.24, 0.84, 0.05)), ((-2.98, 0.9, -1.30), (1.0, 0.84, 0.05))], item="boxes", tile=1.6)
-        trim = [((x, top + 0.02, middle), (0.16, 0.045, long + 0.06)) for x, top in walls] + [((-0.415, 0.9, -1.30), (1.4, 0.04, 0.1)), ((-1.8, 1.1, -0.94), (1.24, 0.04, 0.1)), ((-2.98, 1.34, -1.30), (1.0, 0.04, 0.1))]
+        # Between a seat and the wall before it there is room for somebody who walks past the knees of the others.
+        b.boxes(boards, [((-1.7, 0.12, middle), (1.5, 0.24, long)), (((x0 - 2.3) / 2, 0.24, middle), (-2.3 - x0, 0.48, long)), ((-1.65, 0.06, end + 0.15), (1.1, 0.12, 0.3)), ((-3.1, 0.06, end + 0.45), (1.2, 0.12, 0.3)), ((-3.1, 0.14, end + 0.15), (1.2, 0.28, 0.3))], item="tiers", tile=1.3)
+        walls = [(0.42, 0.86), (-0.95, 1.06), (-2.3, 1.30)]
+        b.boxes(plaster, [((x, top / 2, middle), (0.07, top, long)) for x, top in walls] + [((-0.26, 0.44, -1.30), (1.34, 0.88, 0.05)), ((-1.62, 0.66, -0.94), (1.32, 0.84, 0.05)), ((-2.96, 0.9, -1.30), (1.3, 0.84, 0.05))], item="boxes", tile=1.6)
+        trim = [((x, top + 0.02, middle), (0.16, 0.045, long + 0.06)) for x, top in walls] + [((-0.26, 0.9, -1.30), (1.34, 0.04, 0.1)), ((-1.62, 1.1, -0.94), (1.32, 0.04, 0.1)), ((-2.96, 1.34, -1.30), (1.3, 0.04, 0.1))]
         # Panels on the side that the screen sees.
         for x, top in walls:
-            foot = {0.32: 0.0, -1.15: 0.0, -2.45: 0.24}[x]
+            foot = {0.42: 0.0, -0.95: 0.0, -2.3: 0.24}[x]
             for i in range(4):
                 a, c = z0 + 0.14 + i * long / 4, z0 - 0.1 + (i + 1) * long / 4
                 y0, y1 = foot + 0.14, top - 0.12
@@ -261,8 +262,8 @@ class Cinema:
         # Salted seeds in a cone of newspaper. Somebody asks what the difference is.
         news, r = plain("newspaper", [0.66, 0.63, 0.55], 0.9, doubleSided=True), random.Random(6)
         for z in (-0.05, -1.5):
-            b.turned(news, (0.32, 0.905, z), [(0.018, 0), (0.05, 0.11), (0.049, 0.11), (0.002, 0.07)], sides=20, item="seeds", baked=False)
-            balls(b, plain("seeds", [0.55, 0.47, 0.34], 0.6), [(0.32 + r.uniform(-0.03, 0.03), 1.0 + r.uniform(0, 0.02), z + r.uniform(-0.03, 0.03)) for _ in range(26)], 0.0075, "seeds", 8, squash=0.5)
+            b.turned(news, (0.42, 0.905, z), [(0.018, 0), (0.05, 0.11), (0.049, 0.11), (0.002, 0.07)], sides=20, item="seeds", baked=False)
+            balls(b, plain("seeds", [0.55, 0.47, 0.34], 0.6), [(0.42 + r.uniform(-0.03, 0.03), 1.0 + r.uniform(0, 0.02), z + r.uniform(-0.03, 0.03)) for _ in range(26)], 0.0075, "seeds", 8, squash=0.5)
         runner = lib.surface("cotton_jersey", tint=[0.34, 0.06, 0.055], metallic=0, model="fabric")
         b.quads(runner, [[(x0 + 0.05, 0.006, 2.5), (2.6, 0.006, 2.5), (2.6, 0.006, 2.02), (x0 + 0.05, 0.006, 2.02)]], item="runner", tile=0.5, casts=False)
 
@@ -293,7 +294,7 @@ class Cinema:
         tubes(b, brass, [([foot, knee, (top[0], top[1] - 0.07, top[2])], 0.011) for top, foot, knee in spots], "wall lamps")
         b.boxes(brass, [((foot[0] + (0.01 if foot[0] == x0 else 0), foot[1], foot[2] + (0.01 if foot[0] != x0 else 0)), (0.02, 0.2, 0.07) if foot[0] == x0 else (0.07, 0.2, 0.02)) for _, foot, _ in spots], item="wall lamps", baked=False)
         # Beams, a skirting and a rail for pictures.
-        b.boxes(white, [((x, h - 0.1, -0.3), (0.2, 0.2, 6.1)) for x in (-2.45, 0.32)] + [((0, 3.5, z0 + 0.02), (8.7, 0.06, 0.05)), ((0, 0.09, z0 + 0.015), (8.7, 0.18, 0.03)), ((0, h - 0.06, z0 + 0.06), (8.7, 0.12, 0.12))], item="trim", tile=0.9)
+        b.boxes(white, [((x, h - 0.1, -0.3), (0.2, 0.2, 6.1)) for x in (-2.3, 0.42)] + [((0, 3.5, z0 + 0.02), (8.7, 0.06, 0.05)), ((0, 0.09, z0 + 0.015), (8.7, 0.18, 0.03)), ((0, h - 0.06, z0 + 0.06), (8.7, 0.12, 0.12))], item="trim", tile=0.9)
 
     @staticmethod
     def piano(b, lib, wood, brass, x, z):

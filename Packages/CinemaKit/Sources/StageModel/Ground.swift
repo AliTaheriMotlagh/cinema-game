@@ -388,7 +388,7 @@ struct Plan {
     static let body: ClosedRange<Float> = 0.14 ... 1.78
     static let eyes: ClosedRange<Float> = 1.3 ... 2.1
     /// The floor itself is never in the way, however uneven it is.
-    static let floors: Set<String> = ["ground", "floor", "rug", "kerb", "manhole"]
+    static let floors: Set<String> = ["ground", "floor", "rug", "kerb", "manhole", "tiers"]
     static let airy: Set<String> = ["ceiling", "window light", "view", "city", "mountains", "sky"]
 
     init(origin: SIMD2<Float>, cell: Float, width: Int, depth: Int) {
