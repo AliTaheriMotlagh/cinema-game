@@ -18,3 +18,5 @@ frames: 40 a second on average, 8 at worst
 graphics memory: 331 MB at most
 Tools/tour.sh: line 103: 34522 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
 PASS tour-lamp.secret1-en-lying-on-mac (95 s)
+swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
+PASS lint (11 s)
