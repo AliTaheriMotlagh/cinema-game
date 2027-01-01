@@ -38,7 +38,13 @@ public extension InsideScene {
         let version = settled(mine.version)
         if version[.light] != Version.film || version[.hour] != Version.film {
             let lit = setup(version, at: play.duration / 2, people: home, exposure: mine.exposure).state
-            (out.state.lights, out.state.atmosphere, out.state.practicals, out.isLitByPlayer) = (lit.lights, lit.atmosphere, lit.practicals, true)
+            // At home nobody holds the lamp any more, so it gets a stand.
+            let lamps = lit.lights.map { lamp in
+                var lamp = lamp
+                if lamp.id == Self.held { lamp.id = Self.key + Variation.hand }
+                return lamp
+            }
+            (out.state.lights, out.state.atmosphere, out.state.practicals, out.isLitByPlayer) = (lamps, lit.atmosphere, lit.practicals, true)
             out.expose(lit.camera.exposure, whiteBalance: lit.camera.whiteBalance)
         }
         if version[.acting] != Version.film, let other = self.play(version) { (out.performance, out.intensity) = (other, work.intensity * (Self.levels[version[.acting]] ?? 1)) }

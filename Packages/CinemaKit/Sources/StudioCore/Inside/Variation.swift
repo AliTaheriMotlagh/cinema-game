@@ -76,12 +76,16 @@ public struct Variation: Hashable, Identifiable, Sendable {
 
     // MARK: Light
 
+    /// The way of a lamp that goes where the player goes.
+    public static let hand = "hand"
+
     static let light: [Variation] = [
         Variation(.light, "front", "From the front", "No shadow tells you how deep an eye lies or how long a nose is. The face is flat and friendly, and it hides nothing. News, comedies and passport pictures look like this."),
         Variation(.light, "side", "From the side", "One half of the face is missing, and so you begin to ask what is in it. Whoever has two minds, or a secret, stands in a light like this."),
         Variation(.light, "below", "From below|the light", "In life light hardly ever comes from the floor, only from a fire or a torch. The shadows go the wrong way, and everybody feels it before they know why."),
         Variation(.light, "behind", "From behind", "Only an edge is left. You see that somebody is there, and not what they feel. Good for a stranger, and for whoever must not be known yet."),
         Variation(.light, "above", "From above|the light", "The eyes lie in two black holes, and you cannot read them any more. Somebody looks tired, or guilty, or as if they had decided something."),
+        Variation(.light, hand, "In your own hand", "Now you carry the lamp yourself, and the small picture shows what it does. Walk round them once: from the front a face is flat, from the side it gets a nose, and from behind only an edge is left. And go twice as far away: only a quarter of the light arrives."),
     ]
 
     // MARK: Camera
@@ -151,12 +155,17 @@ public struct Version: Codable, Hashable, Sendable {
     private var ways: [String: String] = [:]
     /// The part that the camera stays with. Without one it goes to whomever the cuts go to.
     public var about: String?
+    /// Where the player held the lamp, for whoever has it in their own hand.
+    public var lamp: SIMD3<Float>?
 
     public init(about: String? = nil) { self.about = about }
 
     public subscript(_ station: Variation.Station) -> String {
         get { ways[station.rawValue] ?? Self.film }
-        set { ways[station.rawValue] = newValue == Self.film ? nil : newValue }
+        set {
+            ways[station.rawValue] = newValue == Self.film ? nil : newValue
+            if station == .light, newValue != Variation.hand { lamp = nil }
+        }
     }
 
     /// Nobody has touched it.

@@ -616,6 +616,10 @@ public struct InsideGame: FloorGame {
 
     /// Camera, lamps, sky and print for this moment.
     private mutating func paint(_ dt: Float, _ living: LivingScene, _ world: inout FloorWorld) {
+        // As high as the eyes, and an arm’s length ahead.
+        if version[.light] == Variation.hand, !isComparing, visit == nil, let me = world.player {
+            version.lamp = world.over(me.place) + SIMD3(sin(me.walker.facing) * 0.5, 1.6, cos(me.walker.facing) * 0.5)
+        }
         let time = living.time, version = shown, isNew = living.hasJumped || marks.isEmpty
         // After a jump nobody has been drawn at their new place yet.
         let known = world.people.filter { marks[$0.key] != nil || scene.parts.contains($0.key) }, people = isNew || known.isEmpty ? scene.people(world.floor.troupe, at: time) : known

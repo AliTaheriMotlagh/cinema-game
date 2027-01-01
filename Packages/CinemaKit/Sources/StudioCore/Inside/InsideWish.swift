@@ -251,7 +251,7 @@ extension InsideScene {
     /// Everything that one can do to a scene with one hand, for this wish.
     private func changes(for wish: InsideWish) -> [Version] {
         [Variation.Station.camera, .light, .cuts, .hour, .lens].flatMap { station in
-            variations(station).dropFirst().map { one in
+            variations(station).dropFirst().filter { $0.way != Variation.hand }.map { one in
                 var out = Version(about: wish.kind.targets.isEmpty ? nil : wish.about)
                 out[station] = one.way
                 return out

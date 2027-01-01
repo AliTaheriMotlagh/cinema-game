@@ -47,7 +47,8 @@ changed. Five questions make a round, each from another scene, and the number of
 it, `tour-eye-fa-lying-on-small` photographs a round, and the same two pictures (`TwoPictures`) compare one's own version with the film on the set.
 
 **Walk into the scene** (`StudioCore/Inside`, `App/Floor/InsideDesk.swift`, the job `set.inside`). The actors play the scene round the player, again and again. On
-the desk lie eight stations: light, camera, lens, movement, hour, colours, acting and cuts (movement and acting since 2.8; `InsideMove.swift`), each with several ways and the reason for every one. Four needles say what it
+the desk lie eight stations: light, camera, lens, movement, hour, colours, acting and cuts (movement and acting since 2.8; `InsideMove.swift`), each with several ways and the reason for every one. A lamp can also be
+carried: it goes where the player goes (2.9; `Variation.hand`, `Version.lamp`). Four needles say what it
 does to whoever watches. Frank asks for a feeling, one after the other, and there is always more than one way to it. Crosses on the floor show where the camera of
 the film stood; whoever steps on one looks through it and reads why. One key changes between the film and one's own version,
 and the one beside it lays both next to each other at the same moment, with what has been changed and what it does (2.8; `Beside.swift`, `FloorBeside`).

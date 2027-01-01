@@ -426,9 +426,26 @@ public struct InsideScene: Sendable {
             weak.dimmer *= share
             return weak
         }
+        if way == Variation.hand { return state.lights += [held(version.lamp, marks, state.camera)].compactMap(\.self) }
         for (id, face) in marks.sorted(by: { $0.key < $1.key }).prefix(2) {
             state.lights.append(lamp(way, for: id, on: face, past: marks.filter { $0.key != id }.map(\.value), seenFrom: viewpoint(of: id, version, marks), camera: state.camera))
         }
+    }
+
+    /// The lamp in the hand of the player. It points at whoever is nearer, and it is never turned up or down: whoever wants more light has to go closer.
+    public static let held = "hand.inside"
+
+    private func held(_ place: SIMD3<Float>?, _ marks: People, _ camera: CameraState) -> FilmLight? {
+        guard let first = marks.min(by: { $0.key < $1.key })?.value else { return nil }
+        // Until somebody has gone somewhere, it stands beside the nose of the first one.
+        let nose = atan2(first.facing.x, first.facing.z) + 0.8, at = place ?? first.eyes + SIMD3(sin(nose) * 1.5, 0.1, cos(nose) * 1.5)
+        let face = marks.values.min { simd_distance($0.eyes, at) < simd_distance($1.eyes, at) } ?? first, isWarm = camera.whiteBalance < 4600
+        var lamp = FilmLight(id: Self.held, name: "The lamp", fixture: isWarm ? "fresnel650" : "daylight1200", position: at, target: face.eyes, kelvin: isWarm ? 3200 : 5600, beam: 50)
+        lamp.dimmer = min(1, max(0.002, Gaffer.lux(stops: 0.4, camera: camera) / max(lamp.illuminance(at: 1.5), 1e-3)))
+        // It may leave the room, as its owner may. Then the walls are in its way, as they would be.
+        if let hall = manifest.hall { lamp.position = simd_clamp(lamp.position, hall.low + 0.12, hall.high - 0.12) }
+        lamp.aim(at: face.eyes)
+        return lamp
     }
 
     /// Cloth before the windows, and the lamps of the room turned down: otherwise nobody sees what one lamp does.

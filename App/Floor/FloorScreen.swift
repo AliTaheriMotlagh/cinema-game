@@ -280,6 +280,14 @@ private extension FloorScreen {
                 await rest(0.8)
                 await guide("06-compared")
                 host.pick("compare")
+                if ways.contains(where: { $0.way == "hand" }) {
+                    host.pick("way.light.hand")
+                    host.hands.stick = SIMD2(0.35, 0.9)
+                    await rest(1.3)
+                    host.hands.stick = .zero
+                    await rest(0.9)
+                    await guide("06-in-hand")
+                }
             }
             if station != .hour { host.pick("way.\(station.rawValue).film") }
         }

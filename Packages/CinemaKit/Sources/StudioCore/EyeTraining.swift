@@ -51,7 +51,7 @@ public struct EyeTraining: Hashable, Sendable {
                 guard let film = Beside.side(scene, troupe, Keepsake(version: Version()), at: share), Self.hasFace(film, scene) else { continue }
                 /// The ways of a station that somebody can see here, each with its picture.
                 func seen(_ station: Variation.Station) -> [Seen] {
-                    scene.variations(station).dropFirst().compactMap { way in
+                    scene.variations(station).dropFirst().filter { $0.way != Variation.hand }.compactMap { way in
                         var version = Version()
                         version[station] = way.way
                         // Where another hour comes along with a lamp, two things have been changed.

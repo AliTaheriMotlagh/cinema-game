@@ -138,7 +138,7 @@ import Wording
         let inside = try Self.open(id), hall = inside.manifest.hall, low = hall?.roomLow ?? inside.manifest.low, high = hall?.roomHigh ?? inside.manifest.high
         let floor = try Ground(Self.openBench().content.built(inside.work.state.set), cell: 0.04)
         for moment in try Self.moments(inside, 3) {
-            for way in inside.variations(.light).dropFirst() {
+            for way in inside.variations(.light).dropFirst() where way.way != Variation.hand {
                 let lamps = inside.setup(Self.version(.light, way.way), at: moment.time, people: moment.people).state.lights.filter { $0.id.hasPrefix(InsideScene.key) }
                 #expect(Set(lamps.map(\.id)) == Set(inside.parts.map { InsideScene.key + $0 }), "\(id) \(way.id): \(lamps.map(\.id))")
                 for lamp in lamps {
@@ -156,6 +156,58 @@ import Wording
                 }
             }
         }
+    }
+
+    @Test("A lamp in somebody's own hand goes where they go, and what it does comes from where it is", arguments: films)
+    func carried(_ id: String) throws {
+        let inside = try Self.open(id), moment = try Self.moments(inside, 3)[1], part = try #require(inside.parts.first), face = try #require(moment.people[part]).eyes
+        var version = Self.version(.light, Variation.hand, about: part)
+        /// The lamp at a place, and how much of somebody it hides. Nil where a wall has pushed it away.
+        func put(_ place: SIMD3<Float>) throws -> (lamp: FilmLight, secret: Double)? {
+            version.lamp = place
+            let setup = inside.setup(version, at: moment.time, people: moment.people), lamps = setup.state.lights.filter { $0.id == InsideScene.held }, lamp = try #require(lamps.first)
+            #expect(lamps.count == 1 && lamp.isOn && !setup.state.lights.contains { $0.id.hasPrefix(InsideScene.key) })
+            guard simd_distance(lamp.position, place) < 0.05 else { return nil }
+            return (lamp, inside.impression(setup, inside.settled(version), people: moment.people, about: part)[.secret])
+        }
+        let eye = inside.setup(version, at: moment.time, people: moment.people).camera.position - face, toward = simd_normalize(SIMD3(eye.x, 0, eye.z) + SIMD3(0, 0, 1e-4)), across = SIMD3(toward.z, 0, -toward.x)
+        let front = try put(face + toward * 1.2), behind = try put(face - toward * 1.2)
+        let sides: [(lamp: FilmLight, secret: Double)] = try [across, -across].compactMap { try put(face + $0 * 1.2) }
+        for side in sides { if let front { #expect(front.secret < side.secret) }; if let behind { #expect(side.secret < behind.secret) } }
+        // Nobody turns it up when its owner goes away.
+        var places: [Double] = []
+        for far in [Float(1), 1.4, 2, 2.6] { for way in [toward, across, -across, -toward] { if let lamp = try put(face + way * far)?.lamp { places.append(lamp.dimmer) } } }
+        #expect(places.count > 3 && Set(places).count == 1, "\(id): \(places)")
+        // Without a place it stands beside a nose, and whoever takes the scene home leaves it on a stand.
+        version.lamp = nil
+        let lamp = try #require(inside.setup(version, at: moment.time, people: moment.people).state.lights.first { $0.id == InsideScene.held })
+        #expect(simd_distance(lamp.position, face) < 3)
+        let home = try inside.kept(Keepsake(version: version), troupe: Self.troupe(inside))
+        #expect(home.state.lights.contains { $0.id == InsideScene.key + Variation.hand } && !home.state.lights.contains { $0.id == InsideScene.held })
+        version[.light] = "side"
+        #expect(version == Self.version(.light, "side", about: part))
+    }
+
+    @Test("Whoever walks with the lamp in their hand sees it go along")
+    func carrying() throws {
+        var me = try Visitor("subject1")
+        me.wait(14)
+        me.pick("station.light", "way.light.hand", wait: 0.6)
+        for _ in 0 ..< 2 {
+            let from = me.day.world.place, lamp = try #require(me.day.world.lamps.first { $0.id == InsideScene.held })
+            #expect(simd_distance(SIMD2(lamp.position.x, lamp.position.z), from) < 0.7)
+            // Wherever there is room to go.
+            for i in 0 ..< 12 where simd_distance(me.day.world.place, from) < 0.6 {
+                let turn = Float(i) * 0.5
+                me.day.act(.walk(from + SIMD2<Float>(sin(turn), cos(turn)) * 1.2))
+                me.wait(2.5)
+            }
+            let now = try #require(me.day.world.lamps.first { $0.id == InsideScene.held })
+            #expect(simd_distance(me.day.world.place, from) > 0.6 && simd_distance(now.position, lamp.position) > 0.3)
+            #expect(simd_distance(SIMD2(now.position.x, now.position.z), me.day.world.place) < 0.7)
+        }
+        me.pick("compare", wait: 0.5)
+        #expect(!me.day.world.lamps.contains { $0.id == InsideScene.held })
     }
 
     @Test("What the desk says about a way is what the needles do", arguments: all)

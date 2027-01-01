@@ -129,7 +129,8 @@ of it, a lesson and a source. What nobody did is called a guess. There is no clo
 The mode is there since 2.1 (`StudioCore/Inside`, `App/Floor/InsideDesk.swift`): eight stations, reasons for every choice, a director with a wish, a switch
 between the film and one's own version. Still open:
 
-- **By hand.** Carry a lamp round the face and see the shadow go; take the camera to a place of one's own and keep it as a version.
+- **By hand.** A lamp in one's own hand is there since 2.9 (`Variation.hand`, `InsideScene.held`): it goes where the player goes, and keeps its strength. Still open: take the camera to a
+  place of one's own and keep it as a version.
 - **Another way to play it.** Smaller and bigger are there since 2.8 (`InsideScene.play`). Louder and faster change the clock of the scene, and everything that hangs on it.
 - **Two takes side by side, moving.** Since 2.8 the film and one's own version lie beside each other at any moment of the scene (`Beside.swift`, `FloorBeside`), as two
   still pictures. Two that move need two sets of lamps in one picture, which the renderer cannot do yet, or a file made of both.
