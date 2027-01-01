@@ -864,8 +864,8 @@ public final class StageRenderer {
         let follows = Following(frame)
         for actor in frame.bodies {
             guard let pose = frame.poses[actor.id] else { continue }
-            let key = "\(actor.id)-\(actor.cast)"
-            let body = try self.bodies[key] ?? ActorBody(asset: content.actor(actor.cast), device: device)
+            let cast = pose.cast ?? actor.cast, key = "\(actor.id)-\(cast)"
+            let body = try self.bodies[key] ?? ActorBody(asset: content.actor(cast), device: device)
             bodies[key] = body
             body.previous = body.current
             body.current = (body.current + 1) % body.buffers.count
@@ -1130,9 +1130,9 @@ public final class StageRenderer {
         let skin = try library.kernel("skinVertices")
         encoder.setComputePipelineState(skin)
         for actor in p.frame.bodies {
-            guard let pose = p.frame.poses[actor.id], let body = bodies["\(actor.id)-\(actor.cast)"] else { continue }
+            guard let pose = p.frame.poses[actor.id], let body = bodies["\(actor.id)-\(pose.cast ?? actor.cast)"] else { continue }
             let manifest = body.asset.manifest
-            let rig = try rig(for: actor.cast)
+            let rig = try rig(for: pose.cast ?? actor.cast)
             let bones = arena.upload(rig.skinning(pose))
             let morphs = arena.reserve(max(1, manifest.morphCount) * 12)
             body.asset.writeMorphs(pose.morphs, to: morphs.contents.assumingMemoryBound(to: Float.self))

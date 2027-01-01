@@ -112,6 +112,11 @@ public final class StageContent {
         return try BuiltSet(manifest: manifest(id), data: Data(contentsOf: folder.appending(path: "sets/\(id).bin"), options: .mappedIfSafe))
     }
 
+    /// Loads the other faces of a performance before it begins, so that the picture does not wait for one in the middle of a cut.
+    public func bringFaces(of performance: Performance) {
+        for cast in Set(performance.tracks.values.flatMap { $0.changes ?? [] }.map(\.cast)) { _ = try? actor(cast) }
+    }
+
     func actor(_ id: String) throws -> ActorAsset {
         if let asset = actors[id] { return asset }
         let asset = try ActorAsset(id: id, content: self)

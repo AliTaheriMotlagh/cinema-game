@@ -37,6 +37,8 @@ public struct BodyPose: Sendable {
     public var rotations: [simd_quatf]
     /// Weight of each face shape, 0...1.
     public var morphs: [Float]
+    /// Whose head and clothes are drawn on these bones, if it is not who plays: an actor who has taken off a mask.
+    public var cast: String?
 }
 
 /// The motion-capture library: bone rotations sampled at a fixed rate.

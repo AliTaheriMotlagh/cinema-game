@@ -219,6 +219,17 @@ public struct ActorTrack: Codable, Hashable, Sendable {
         }
     }
 
+    /// Another head on the same body from this time on, by the name of its files: a face without its mask.
+    public struct Change: Codable, Hashable, Sendable {
+        public var time: Double
+        public var cast: String
+
+        public init(time: Double, cast: String) {
+            self.time = time
+            self.cast = cast
+        }
+    }
+
     public struct Move: Codable, Hashable, Sendable {
         public var start: Double
         public var end: Double
@@ -298,6 +309,7 @@ public struct ActorTrack: Codable, Hashable, Sendable {
     public var leans: [Lean]?
     /// When somebody sat down and stood up. Without it `posture` holds for the whole scene.
     public var stances: [Stance]?
+    public var changes: [Change]?
     /// How this character walks when nobody is in a hurry, such as "cool" or "drunk".
     public var manner: String?
 
@@ -366,6 +378,9 @@ public struct ActorTrack: Codable, Hashable, Sendable {
         let before = i > 0 ? leans[i - 1].angle : 0, x = Float(min(1, (time - leans[i].time) / max(leans[i].fade, 0.01)))
         return before + (leans[i].angle - before) * x * x * (3 - 2 * x)
     }
+
+    /// As whom they are drawn at a time, if not as themselves.
+    public func cast(at time: Double) -> String? { changes?.last { $0.time <= time }?.cast }
 
     /// Whether they sit or stand at a time.
     public func stance(at time: Double) -> Mark.Posture { stances?.last { $0.time <= time }?.posture ?? posture }
@@ -437,6 +452,10 @@ public extension ActorTrack {
         if stances != nil {
             out.posture = stance(at: start)
             out.stances = [Stance(time: 0, posture: stance(at: start))] + (stances ?? []).filter { $0.time > start && $0.time < end }.map { Stance(time: $0.time - start, posture: $0.posture) }
+        }
+        if let changes {
+            let now = changes.last { $0.time <= start }.map { [Change(time: 0, cast: $0.cast)] } ?? []
+            out.changes = now + changes.filter { $0.time > start && $0.time < end }.map { Change(time: $0.time - start, cast: $0.cast) }
         }
         if let path, let first = step(at: start), let last = step(at: end) {
             func moved(_ step: Step) -> Step { Step(time: step.time - start, position: step.position, facing: step.facing, phase: step.phase, speed: step.speed) }
@@ -542,10 +561,17 @@ public struct Act: Codable, Hashable, Sendable {
     public var right: SIMD3<Float>?
     /// Where the eyes are meanwhile. Nil leaves them on whoever they were on.
     public var sight: SIMD3<Float>?
+    /// How far the hands go to and fro from where they lie, as they do on keys: to the left, up and ahead.
+    public var wander: SIMD3<Float>?
+    /// The face that they show from here on, by the name of its files. Whoever has no such face keeps their own.
+    public var wears: String?
 
-    public init(_ motion: String? = nil, from offset: Double = 0, again: Double? = nil, lean: Float? = nil, rise: Float? = nil, left: SIMD3<Float>? = nil, right: SIMD3<Float>? = nil, looks sight: SIMD3<Float>? = nil) {
-        (self.motion, self.offset, self.again, self.lean, self.rise, self.left, self.right, self.sight) = (motion, offset, again, lean, rise, left, right, sight)
+    public init(_ motion: String? = nil, from offset: Double = 0, again: Double? = nil, lean: Float? = nil, rise: Float? = nil, left: SIMD3<Float>? = nil, right: SIMD3<Float>? = nil, wander: SIMD3<Float>? = nil, looks sight: SIMD3<Float>? = nil, wears: String? = nil) {
+        (self.motion, self.offset, self.again, self.lean, self.rise, self.left, self.right, self.wander, self.sight, self.wears) = (motion, offset, again, lean, rise, left, right, wander, sight, wears)
     }
+
+    /// Who has a second face: an actor with a mask, and what is under it. Both have the same body.
+    public static let faces: [String: Set<String>] = ["anton": ["bare"]]
 
     /// Women and men do not have quite the same motions. Whoever lacks one does what comes nearest to it.
     public static func clip(_ motion: String, female: Bool) -> String {
@@ -566,7 +592,8 @@ public struct PerformanceBuilder: Sendable {
     public var recordings: [Int: Recording]
     /// How big the actors play it: 1 as written, lower is more restrained.
     public var intensity: Float
-    /// How somebody sits or stands at a mark for as long as they stay there, by its name: both arms on a table.
+    /// How somebody sits or stands at a mark for as long as they stay there, by its name: both arms on a table. Whoever has a motion for it keeps
+    /// to it, whatever is said: somebody who has fallen does not get up to listen.
     public var rests: [String: Act] = [:]
     /// The marks on which everybody begins, by their part.
     public var marks: [String: String] = [:]
@@ -591,14 +618,14 @@ public struct PerformanceBuilder: Sendable {
     }
 
     public func build(_ cues: [SceneCue]) -> Performance {
-        var tracks: [String: ActorTrack] = [:]
+        var tracks: [String: ActorTrack] = [:], keeps = marks.compactMapValues { rests[$0]?.motion }
         for actor in actors {
             var track = ActorTrack(
                 start: actor.position, facing: actor.facing, posture: actor.posture, isFemale: isFemale[actor.cast] ?? false
             )
             let opening = cues.first { $0.actor == actor.id }?.emotion ?? .neutral, isExtra = extras[actor.id] != nil
             track.moods = [.init(time: 0, emotion: opening, strength: intensity * 0.7)]
-            track.clips = [cue(at: 0, for: actor.id, opening, .idle, in: track)]
+            track.clips = [cue(at: 0, for: actor.id, opening, .idle, in: track, keeping: keeps[actor.id])]
             if isExtra {
                 track.gazes = [.init(time: 0, target: .point(actor.position + SIMD3(sin(actor.facing), 0.9, cos(actor.facing))))]
             } else if let other = actors.first(where: { $0.id != actor.id && extras[$0.id] == nil }) {
@@ -621,7 +648,7 @@ public struct PerformanceBuilder: Sendable {
                 let visemes = recording?.visemes ?? LipSync.keys(for: text, duration: duration)
                 track.lines.append(.init(time: clock, duration: duration, text: text, visemes: visemes, index: index))
                 track.moods.append(.init(time: max(0, clock - 0.35), emotion: item.emotion, strength: intensity))
-                if item.act?.motion == nil || track.posture == .sit { track.clips.append(cue(at: max(0, clock - 0.25), for: item.actor, item.emotion, .talk, in: track)) }
+                if item.act?.motion == nil || track.posture == .sit { track.clips.append(cue(at: max(0, clock - 0.25), for: item.actor, item.emotion, .talk, in: track, keeping: keeps[item.actor])) }
                 if let act = item.act { doings[item.actor, default: []].append(Doing(from: max(0, clock - 0.25), to: clock + duration, act: act)) }
                 if let listener = actors.first(where: { $0.id != item.actor && extras[$0.id] == nil }) {
                     // People glance away while they find words and look back to land them.
@@ -635,7 +662,7 @@ public struct PerformanceBuilder: Sendable {
                 for other in actors where other.id != item.actor && extras[other.id] == nil {
                     guard var listener = tracks[other.id] else { continue }
                     let mood = listener.moods.last?.emotion ?? .neutral
-                    listener.clips.append(cue(at: clock + 0.15, for: other.id, mood, .listen, in: listener))
+                    listener.clips.append(cue(at: clock + 0.15, for: other.id, mood, .listen, in: listener, keeping: keeps[other.id]))
                     listener.moods.append(.init(time: clock + 0.3, emotion: mood, strength: intensity * 0.65))
                     listener.gazes.append(.init(time: clock + 0.2, target: .actor(item.actor)))
                     tracks[other.id] = listener
@@ -666,7 +693,8 @@ public struct PerformanceBuilder: Sendable {
                 track.posture = mark.posture
                 stays[item.actor] = (stays[item.actor] ?? []).map { Doing(from: $0.from, to: min($0.to, start), act: $0.act) }
                 if let rest = rests[mark.id] { stays[item.actor, default: []].append(Doing(from: start + duration - 0.1, to: .infinity, act: rest)) }
-                track.clips.append(cue(at: start + duration - 0.25, for: item.actor, item.emotion, .idle, in: track))
+                keeps[item.actor] = rests[mark.id]?.motion
+                track.clips.append(cue(at: start + duration - 0.25, for: item.actor, item.emotion, .idle, in: track, keeping: keeps[item.actor]))
                 track.moods.append(.init(time: start, emotion: item.emotion, strength: intensity * 0.8))
                 tracks[item.actor] = track
                 busyUntil = max(busyUntil, start + duration)
@@ -686,6 +714,10 @@ public struct PerformanceBuilder: Sendable {
             }
         }
         for id in tracks.keys { lay(doings[id] ?? [], staying: stays[id] ?? [], on: &tracks[id]!, isExtra: extras[id] != nil, until: busyUntil + Self.handle) }
+        for actor in actors {
+            let own = Act.faces[actor.cast] ?? [], changes = (doings[actor.id] ?? []).compactMap { one in one.act.wears.flatMap { own.contains($0) ? ActorTrack.Change(time: one.from, cast: $0) : nil } }
+            if !changes.isEmpty { tracks[actor.id]?.changes = changes.sorted { $0.time < $1.time } }
+        }
         return Performance(duration: busyUntil + Self.handle, tracks: tracks)
     }
 
@@ -734,6 +766,20 @@ public struct PerformanceBuilder: Sendable {
             guard let down = one.act.lean, let up = one.act.rise, let every = one.act.again else { continue }
             for start in stride(from: one.from + every, to: one.to - 0.2, by: every) { leans += [.init(time: start - every + 0.3, angle: up, fade: every - 0.6), .init(time: start - 0.26, angle: down, fade: 0.24)] }
         }
+        // Hands on keys are never still, and never together.
+        for one in acts + staying {
+            guard let way = one.act.wander, let left = one.act.left, let right = one.act.right else { continue }
+            let last = min(one.to, acts.first { $0.from > one.from && ($0.act.left ?? $0.act.right) != nil }?.from ?? end, end)
+            for (hand, place, pace, shift) in [(ActorTrack.Grasp.Hand.left, left, 0.83, 0.0), (.right, right, 0.57, 2.1)] {
+                var step = 0.0
+                for time in stride(from: one.from + 0.45, to: last - 0.4, by: pace) {
+                    step += 1
+                    let a = Float(sin(step * 2.4 + shift)), b = Float(sin(step * 1.7 + shift * 2)), c = Float(sin(step * 3.1 + shift))
+                    hands.append(.init(time: time, hand: hand, place: place + way * SIMD3(a, 0.5 + 0.5 * b, c)))
+                }
+            }
+        }
+        hands.sort { $0.time < $1.time }
         if !leans.isEmpty { track.leans = leans.sorted { $0.time < $1.time } }
         if !hands.isEmpty { track.grasps = hands }
         track.clips.sort { $0.time < $1.time }
@@ -750,9 +796,14 @@ public struct PerformanceBuilder: Sendable {
     }
 
     private func cue(
-        at time: Double, for actor: String, _ emotion: Emotion, _ activity: ActorTrack.Activity, in track: ActorTrack
+        at time: Double, for actor: String, _ emotion: Emotion, _ activity: ActorTrack.Activity, in track: ActorTrack, keeping motion: String? = nil
     ) -> ActorTrack.ClipCue {
         let seated = track.posture == .sit
+        if let motion, !seated {
+            // The same motion goes on from where it was.
+            let clip = Act.clip(motion, female: track.isFemale), last = track.clips.last { $0.clip == clip }
+            return .init(time: time, clip: clip, offset: last.map { time - $0.time + $0.offset } ?? 0)
+        }
         let variant = track.clips.count
         // Start each use of a clip at a different place, so gestures do not repeat on cue.
         let offset = Double((variant * 37 + (actor.unicodeScalars.first.map { Int($0.value) } ?? 0) * 11) % 13)

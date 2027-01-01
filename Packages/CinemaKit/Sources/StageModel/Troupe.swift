@@ -25,7 +25,8 @@ public final class Troupe: Sendable {
             guard let rig = rigs[actor.cast] else { continue }
             let place = performance.tracks[actor.id]?.place(at: time) ?? (actor.position, actor.facing, 0, 0, .normal)
             let isSeated = (performance.tracks[actor.id]?.stance(at: time) ?? actor.posture) == .sit && place.stride == 0
-            heads[actor.id] = place.position + SIMD3(0, rig.manifest.height * (isSeated ? 0.66 : 0.935), 0)
+            let isLow = place.stride == 0 && performance.tracks[actor.id]?.clips.last { $0.time <= time }?.clip.contains("crouch") == true
+            heads[actor.id] = place.position + SIMD3(0, rig.manifest.height * (isSeated ? 0.66 : isLow ? 0.6 : 0.935), 0)
         }
         var poses: [String: BodyPose] = [:]
         for (order, actor) in actors.enumerated() {
@@ -33,6 +34,7 @@ public final class Troupe: Sendable {
             let track = performance.tracks[actor.id]
                 ?? ActorTrack(start: actor.position, facing: actor.facing, posture: actor.posture, isFemale: false)
             poses[actor.id] = pose(rig, track: track, time: time, heads: heads, own: actor.id, seed: Double(order) * 2.7 + 1)
+            poses[actor.id]?.cast = track.cast(at: time)
         }
         return poses
     }

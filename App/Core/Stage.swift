@@ -143,6 +143,7 @@ final class Stage {
         do {
             manifest = try content.manifest(setup.state.set)
             troupe = try company.troupe(setup.state.actors.map(\.cast))
+            if let performance { content.bringFaces(of: performance) }
             updatePeople()
             people = livePeople
             isReady = true

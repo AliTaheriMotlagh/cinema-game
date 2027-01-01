@@ -190,7 +190,7 @@ public extension ScriptScene {
         }
     }
 
-    static let sets = ["living", "office", "cafe", "school", "interview", "ward", "bureau", "parlour", "cinema", "yard", "roof", "alley", "desert", "stage"]
+    static let sets = ["living", "office", "cafe", "school", "interview", "ward", "bureau", "parlour", "cinema", "vault", "yard", "roof", "alley", "desert", "stage"]
 }
 
 public extension ScriptScene {
