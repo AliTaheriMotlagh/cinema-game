@@ -1,0 +1,35 @@
+Building for production...
+[0/14] Write sources
+[7/14] Copying fa.json
+[7/14] Copying Shaders
+[10/14] Write swift-version-7974D3F7F03D5E95.txt
+[11/15] Compiling StageShared shared.c
+[13/15] Compiling Wording Language.swift
+[14/16] Compiling FilmScience ColorScience.swift
+[15/18] Compiling StageModel Bounce.swift
+[16/19] Compiling SoundLab Audio.swift
+[17/20] Compiling StageEngine CameraShelf.swift
+[18/20] Compiling StudioCore Breakdown.swift
+[19/21] Compiling StageBench StageBench.swift
+[20/22] Compiling stageshot Days.swift
+[20/22] Write Objects.LinkFileList
+[21/22] Linking stageshot
+Build of product 'stageshot' complete! (225.39s)
+castle village.1 front room 1.8363582 
+castle village.2 front room 1.7316469 
+castle mirror front room 0.6 
+castle chair front room 0.32324612 
+castle one moment of the floor takes 0.01 ms
+castle nine poses take 0.09 ms
+castle.hall 32 ms, 348 by 380 cells
+moonlight → foot 0.7 -0.3 0.1 ms
+foot → stairs -1.0 -0.2 0.2 ms
+stairs → landing no way 0.4 ms
+landing → web -0.4 -5.7 0.0 ms
+web → climb no way 2.9 ms
+climb → window 3.3 -0.5 0.2 ms
+window → door 2.6 0.7, -3.5 0.9 0.1 ms
+door → piano -1.1 1.1, -1.0 2.3, -1.1 2.4 0.2 ms
+piano → middle 0.3 1.9 0.0 ms
+middle → pillar -2.9 0.4, -2.9 -0.8, -2.6 -1.1 0.2 ms
+pillar → chair -3.1 0.2, -2.0 0.8, 2.9 1.0 0.3 ms
