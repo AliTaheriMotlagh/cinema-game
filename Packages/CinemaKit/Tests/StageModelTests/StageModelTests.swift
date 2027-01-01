@@ -110,4 +110,24 @@ import Testing
         // Never faster than a person walks.
         for t in stride(from: 0.0, to: play.duration, by: 0.1) { #expect(simd_distance(track.place(at: t).position, track.place(at: t + 0.1).position) < 0.25) }
     }
+
+    @Test("A day outside the door does not close the eyes of whoever works in the hall")
+    func eyes() {
+        /// What the eye settles at for a hall with a door a third of the picture wide: cd/m² in the hall and in the door.
+        func settled(room: Double, door: Double, outside: Float?) -> Double {
+            var exposure: Float = 0.02
+            for _ in 0 ..< 200 {
+                let signal = [room, door].map { UInt8(min(255, max(0, (ColorScience.logEncode($0 * Double(exposure)) * 255).rounded()))) }
+                let line = (0 ..< ScopeImage.width).flatMap { [UInt8](repeating: signal[$0 > 128 ? 1 : 0], count: 4) }, picture = Array(repeating: line, count: 108).flatMap { $0 }
+                exposure = ScopeImage(height: 108, log: picture, graded: picture).adapted(exposure, limit: 0.12, outside: outside)
+            }
+            return room * Double(exposure)
+        }
+        let blind = settled(room: 8, door: 4000, outside: nil), awake = settled(room: 8, door: 4000, outside: 1200)
+        #expect(blind < 0.01, "before, the hall was \(blind)")
+        #expect(awake > 0.05, "the hall is \(awake)")
+        // By night the same hall is seen as it always was: what is lit has its say.
+        #expect(settled(room: 8, door: 60, outside: 400) == settled(room: 8, door: 60, outside: nil))
+    }
+
 }

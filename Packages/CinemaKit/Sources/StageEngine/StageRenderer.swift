@@ -508,7 +508,7 @@ public final class StageRenderer {
         let raw = GPUResults(meters: meters.map { UnsafePointer($0.contents.assumingMemoryBound(to: MeterReading.self)) }, scopes: scopes)
         let requests = meterRequests(prepared.frame).map(\.id), lightIDs = prepared.plan.ids
         let height = scopeTarget?.graded.height ?? 0
-        let adapting = prepared.frame.viewer != nil, exposure = prepared.exposure, limit = prepared.frame.darkest, focus = Self.focus(prepared.frame)
+        let adapting = prepared.frame.viewer != nil, exposure = prepared.exposure, limit = prepared.frame.darkest, focus = Self.focus(prepared.frame), outside = prepared.plan.outside
         commands.addCompletedHandler { [gate, results, failures] buffer in
             guard buffer.status == .completed else {
                 failures.post(buffer.error.map { String(describing: $0) } ?? "not finished")
@@ -533,7 +533,7 @@ public final class StageRenderer {
                     height: height, log: Array(UnsafeBufferPointer(start: base, count: size)), graded: Array(UnsafeBufferPointer(start: base + size, count: size))
                 )
                 scope = image
-                if adapting { adapted = Self.adapt(exposure, to: image, limit: limit, focus: focus) }
+                if adapting { adapted = image.adapted(exposure, limit: limit, focus: focus, outside: outside) }
             }
             results.post(Results(meters: readings, scope: scope, gpuTime: buffer.gpuEndTime - buffer.gpuStartTime, ended: buffer.gpuEndTime, adapted: adapted, isLonger: isLonger))
             gate.signal()
@@ -554,26 +554,6 @@ public final class StageRenderer {
         guard let first = seen.first else { return nil }
         let low = seen.reduce(first) { SIMD2(min($0.x, $1.x), min($0.y, $1.y)) }, high = seen.reduce(first) { SIMD2(max($0.x, $1.x), max($0.y, $1.y)) }
         return (SIMD2(low.x - 0.13, low.y - 0.2), SIMD2(high.x + 0.13, high.y + 0.26))
-    }
-
-    /// Moves the walk-round exposure part of the way towards a comfortable average. An eye in a dark hall looks at what is
-    /// lit, so the brightest tenth of the picture has a say as well.
-    private static func adapt(_ exposure: Float, to image: ScopeImage, limit: Float, focus: (low: SIMD2<Double>, high: SIMD2<Double>)? = nil) -> Float {
-        var levels: [Double] = []
-        levels.reserveCapacity(image.log.count / 16 + 1)
-        for i in stride(from: 0, to: image.log.count, by: 16) {
-            if let focus {
-                let at = SIMD2((Double(i / 4 % ScopeImage.width) + 0.5) / Double(ScopeImage.width), (Double(i / 4 / ScopeImage.width) + 0.5) / Double(max(1, image.height)))
-                guard at.x > focus.low.x, at.y > focus.low.y, at.x < focus.high.x, at.y < focus.high.y else { continue }
-            }
-            levels.append(log2(max(ColorScience.logDecode(Double(image.log[i + 1]) / 255), 0.002)))
-        }
-        guard !levels.isEmpty else { return exposure }
-        let mean = levels.reduce(0, +) / Double(levels.count)
-        levels.sort()
-        let bright = levels[levels.count * 9 / 10]
-        let stops = min(max(min(log2(0.13) - mean, log2(1.2) - bright), -3), 3)
-        return min(max(exposure * Float(pow(2, stops * 0.12)), 1e-6), limit)
     }
 
     private func internalSize(for target: MTLTexture) -> (width: Int, height: Int) {
