@@ -790,7 +790,9 @@ final class RollCreditsUITests: GameTestCase {
     func testAwayWhileExporting() {
         launch("-openFilm", "ring", "-openPremiere", "-draftExport")
         XCTAssertTrue(element("screen").waitForExistence(timeout: 300), "The film never started")
+        // In the very first moment the curtain is still on its way, and takes the touch for itself. Whoever sees nothing touches again.
         element("screen").tap()
+        if !element("toReviews").waitForExistence(timeout: 15) { element("screen").tap() }
         tap("toReviews")
         XCTAssertTrue(element("reviews").waitForExistence(timeout: 120), "No reviews")
         reach("export")

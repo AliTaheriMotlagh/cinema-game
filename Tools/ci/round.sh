@@ -154,7 +154,14 @@ for phase in $left; do
         tests=$! beats=0
         while kill -0 $tests 2> /dev/null; do
             sleep 5; beats=$((beats + 1))
-            [ $beats = 300 ] && { say "The package tests still run after 25 minutes, so they are stopped."; pkill -f "swiftpm-testing-helper|swift-test|xctest"; }
+            if [ $beats = 300 ]; then
+                say "The package tests still run after 25 minutes, so they are stopped."
+                # Which of them has begun and not ended, and what its threads wait for.
+                python3 Tools/ci/unfinished.py "$out/package.log" | tee -a "$out/summary.txt"
+                sample "$(pgrep -f 'swiftpm-testing-helper' | tail -1)" 2 -file "$out/sample-$beats.txt" > /dev/null 2>&1
+                grep -E "StudioCore|StageEngine|SoundLab|StageModel|FilmScience|Tests" "$out/sample-$beats.txt" | sed -E 's/^[^0-9]*[0-9]+ //; s/ \[0x.*//' | cut -c1-200 | awk '!seen[$0]++' | head -40 | tee -a "$out/summary.txt"
+                pkill -f "swiftpm-testing-helper|swift-test|xctest"
+            fi
             [ $((beats % 48)) = 0 ] && { ps -Ao pid,rss,pcpu,etime,comm | sort -k3 -rn | head -6; vm_stat | head -8; } > "$out/busy.txt" && publish "$out"
             [ $beats = 120 ] && sample "$(pgrep -f 'swiftpm-testing-helper' | tail -1)" 4 -file "$out/sample-$beats.txt" > /dev/null 2>&1
         done
