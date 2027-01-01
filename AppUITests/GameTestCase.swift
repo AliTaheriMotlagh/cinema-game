@@ -19,4 +19,14 @@ class GameTestCase: XCTestCase {
         }
         XCTFail("The game from the last test cannot be sent away")
     }
+
+    /// Writes into a field as soon as it listens. Right after a simulator has woken up, its keyboard is a moment late, and a touch before that counts for nothing.
+    func write(_ text: String, into field: XCUIElement) {
+        for _ in 1 ... 4 {
+            field.tap()
+            let isListening = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hasKeyboardFocus == true"), object: field)
+            if XCTWaiter().wait(for: [isListening], timeout: 5) == .completed { break }
+        }
+        field.typeText(text)
+    }
 }
