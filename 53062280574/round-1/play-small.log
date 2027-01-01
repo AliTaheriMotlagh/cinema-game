@@ -723,3 +723,549 @@ error: lying en, 06 beside: besideReasons (77.0, 358.26666259765625, 684.3333129
     t =   142.05s Find the Target Application 'com.rollcredits.game'
     t =   142.57s Find the Target Application 'com.rollcredits.game'
     t =   143.12s Find the Target Application 'com.rollcredits.game'
+    t =   143.59s Find the Target Application 'com.rollcredits.game'
+/Users/runner/work/cinema-game/cinema-game/AppUITests/InsideUITests.swift:29: error: -[RollCreditsUITests.InsideUITests testInsideLyingInEnglish] : XCTAssertTrue failed - lying en: 4 things lie on something else or hang over the edge
+    t =   145.70s Tear Down
+Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInEnglish]' failed (146.835 seconds).
+2027-01-01 00:51:44.498491+0000 RollCreditsUITests-Runner[41127:108240] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2027-01-01 00:51:44.499436+0000 RollCreditsUITests-Runner[41127:111370] [Default] Received confirmation that IDE processed remaining outgoing messages
+2027-01-01 00:51:53.296267+0000 RollCreditsUITests-Runner[47481:124657] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2027-01-01 00:51:55.388.
+Test Suite 'RollCreditsUITests.xctest' started at 2027-01-01 00:51:55.389.
+Test Suite 'InsideUITests' started at 2027-01-01 00:51:55.389.
+Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInPersian]' started.
+    t =     0.02s Start Test at 2027-01-01 00:51:55.406
+    t =     0.09s Set Up
+    t =     0.10s Setting device orientation to Landscape Left
+    t =     0.11s     Wait for com.apple.springboard to idle
+    t =     0.12s Open com.rollcredits.game
+    t =     0.12s     Launch com.rollcredits.game
+2027-01-01 00:51:55.554 xcodebuild[36746:96695] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-01 00:51:55.554 xcodebuild[36746:96695] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.37s         Interface orientation changed to Landscape Right
+objc[47481]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10ab88310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10aaec398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.24s         Setting up automation session
+    t =     2.29s         Wait for com.rollcredits.game to idle
+    t =     8.20s Waiting 180.0s for "walkIn" Any to exist
+    t =     9.26s     Checking `Expect predicate `existsNoRetry == 1` for object "walkIn" Any`
+    t =     9.27s         Checking existence of `"walkIn" Any`
+    t =     9.86s Setting device orientation to Landscape Left
+    t =     9.87s     Wait for com.rollcredits.game to idle
+    t =     9.89s Waiting 10.0s for "way" Any to exist
+    t =    10.97s     Checking `Expect predicate `existsNoRetry == 1` for object "way" Any`
+    t =    10.97s         Checking existence of `"way" Any`
+    t =    11.01s Checking existence of `"job.set.act" Any`
+    t =    11.90s Find the Target Application 'com.rollcredits.game'
+    t =    12.18s Added attachment named 'lying fa 01 call sheet'
+    t =    12.30s Find the Target Application 'com.rollcredits.game'
+    t =    12.33s Tap "walkIn" Any
+    t =    12.33s     Wait for com.rollcredits.game to idle
+    t =    12.33s     Find the "walkIn" Any
+    t =    12.36s     Check for interrupting elements affecting "walkIn" Button
+    t =    12.41s     Synthesize event
+    t =    12.73s     Wait for com.rollcredits.game to idle
+    t =    13.01s Waiting 90.0s for "coach.walk" Any to exist
+    t =    14.07s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.walk" Any`
+    t =    14.07s         Checking existence of `"coach.walk" Any`
+    t =    14.15s         Capturing element debug description
+    t =    15.09s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.walk" Any`
+    t =    15.09s         Checking existence of `"coach.walk" Any`
+    t =    15.13s         Capturing element debug description
+    t =    16.09s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.walk" Any`
+    t =    16.09s         Checking existence of `"coach.walk" Any`
+    t =    16.12s         Capturing element debug description
+    t =    17.09s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.walk" Any`
+    t =    17.09s         Checking existence of `"coach.walk" Any`
+    t =    17.39s         Capturing element debug description
+    t =    18.04s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.walk" Any`
+    t =    18.07s         Checking existence of `"coach.walk" Any`
+    t =    18.25s         Capturing element debug description
+    t =    19.10s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.walk" Any`
+    t =    19.10s         Checking existence of `"coach.walk" Any`
+    t =    19.26s         Capturing element debug description
+    t =    20.02s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.walk" Any`
+    t =    20.02s         Checking existence of `"coach.walk" Any`
+    t =    20.14s         Capturing element debug description
+    t =    21.10s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.walk" Any`
+    t =    21.10s         Checking existence of `"coach.walk" Any`
+    t =    21.24s         Capturing element debug description
+    t =    22.09s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.walk" Any`
+    t =    22.09s         Checking existence of `"coach.walk" Any`
+    t =    22.20s         Capturing element debug description
+    t =    23.05s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.walk" Any`
+    t =    23.05s         Checking existence of `"coach.walk" Any`
+    t =    23.19s         Capturing element debug description
+    t =    24.04s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.walk" Any`
+    t =    24.05s         Checking existence of `"coach.walk" Any`
+    t =    24.19s         Capturing element debug description
+    t =    25.02s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.walk" Any`
+    t =    25.02s         Checking existence of `"coach.walk" Any`
+    t =    25.88s Find the Target Application 'com.rollcredits.game'
+    t =    26.20s Added attachment named 'lying fa 02 how to walk'
+    t =    26.29s Find the Target Application 'com.rollcredits.game'
+    t =    26.31s Press Target Application 'com.rollcredits.game'[0.20, 0.62] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.20, 0.62] -> (0.0, -60.0) with velocity of 500.00 pixels per second, and then hold for 1.2 seconds 
+    t =    26.31s     Wait for com.rollcredits.game to idle
+    t =    26.31s     Find the Target Application 'com.rollcredits.game'
+    t =    26.33s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    26.38s     Synthesize event
+    t =    26.38s         Find the Target Application 'com.rollcredits.game'
+    t =    26.40s         Find the Target Application 'com.rollcredits.game'
+    t =    26.42s         Find the Target Application 'com.rollcredits.game'
+    t =    26.44s         Find the Target Application 'com.rollcredits.game'
+    t =    26.47s         Find the Target Application 'com.rollcredits.game'
+    t =    28.12s     Wait for com.rollcredits.game to idle
+    t =    28.13s Waiting 20.0s for "coach.look" Any to exist
+    t =    29.19s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.look" Any`
+    t =    29.19s         Checking existence of `"coach.look" Any`
+    t =    30.04s Find the Target Application 'com.rollcredits.game'
+    t =    30.33s Added attachment named 'lying fa 03 how to look round'
+    t =    30.42s Find the Target Application 'com.rollcredits.game'
+    t =    30.44s Press Target Application 'com.rollcredits.game'[0.80, 0.50] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.80, 0.50] -> (-110.0, 0.0) with velocity of 500.00 pixels per second, and then hold for 0.1 seconds 
+    t =    30.44s     Wait for com.rollcredits.game to idle
+    t =    30.44s     Find the Target Application 'com.rollcredits.game'
+    t =    30.47s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    30.50s     Synthesize event
+    t =    30.51s         Find the Target Application 'com.rollcredits.game'
+    t =    30.54s         Find the Target Application 'com.rollcredits.game'
+    t =    30.55s         Find the Target Application 'com.rollcredits.game'
+    t =    30.57s         Find the Target Application 'com.rollcredits.game'
+    t =    30.60s         Find the Target Application 'com.rollcredits.game'
+    t =    31.26s     Wait for com.rollcredits.game to idle
+    t =    31.27s Find the Target Application 'com.rollcredits.game'
+    t =    31.73s Find the Target Application 'com.rollcredits.game'
+    t =    32.16s Find the Target Application 'com.rollcredits.game'
+    t =    32.59s Find the Target Application 'com.rollcredits.game'
+    t =    33.02s Find the Target Application 'com.rollcredits.game'
+    t =    33.45s Find the Target Application 'com.rollcredits.game'
+    t =    33.89s Find the Target Application 'com.rollcredits.game'
+    t =    34.31s Find the Target Application 'com.rollcredits.game'
+    t =    34.75s Find the Target Application 'com.rollcredits.game'
+    t =    35.23s Find the Target Application 'com.rollcredits.game'
+    t =    35.65s Find the Target Application 'com.rollcredits.game'
+    t =    36.10s Find the Target Application 'com.rollcredits.game'
+    t =    36.54s Find the Target Application 'com.rollcredits.game'
+    t =    36.99s Find the Target Application 'com.rollcredits.game'
+    t =    37.44s Find the Target Application 'com.rollcredits.game'
+    t =    37.90s Find the Target Application 'com.rollcredits.game'
+    t =    38.36s Find the Target Application 'com.rollcredits.game'
+    t =    38.79s Find the Target Application 'com.rollcredits.game'
+    t =    39.24s Find the Target Application 'com.rollcredits.game'
+    t =    39.71s Find the Target Application 'com.rollcredits.game'
+    t =    40.17s Find the Target Application 'com.rollcredits.game'
+    t =    40.63s Find the Target Application 'com.rollcredits.game'
+    t =    41.08s Find the Target Application 'com.rollcredits.game'
+    t =    41.55s Find the Target Application 'com.rollcredits.game'
+    t =    42.02s Find the Target Application 'com.rollcredits.game'
+    t =    42.49s Find the Target Application 'com.rollcredits.game'
+    t =    42.97s Find the Target Application 'com.rollcredits.game'
+    t =    43.48s Find the Target Application 'com.rollcredits.game'
+    t =    44.14s Find the Target Application 'com.rollcredits.game'
+    t =    44.61s Find the Target Application 'com.rollcredits.game'
+    t =    45.06s Find the Target Application 'com.rollcredits.game'
+    t =    45.54s Find the Target Application 'com.rollcredits.game'
+    t =    46.02s Find the Target Application 'com.rollcredits.game'
+    t =    46.51s Find the Target Application 'com.rollcredits.game'
+    t =    46.98s Find the Target Application 'com.rollcredits.game'
+    t =    47.45s Find the Target Application 'com.rollcredits.game'
+    t =    47.92s Find the Target Application 'com.rollcredits.game'
+    t =    48.39s Find the Target Application 'com.rollcredits.game'
+    t =    48.87s Find the Target Application 'com.rollcredits.game'
+    t =    49.36s Find the Target Application 'com.rollcredits.game'
+    t =    50.27s Find the Target Application 'com.rollcredits.game'
+    t =    50.58s Added attachment named 'lying fa 04 what is wanted'
+    t =    50.67s Find the Target Application 'com.rollcredits.game'
+    t =    50.72s Find the "station.light" Any
+    t =    50.85s Find the "station.camera" Any
+    t =    50.96s Find the "station.lens" Any
+    t =    51.08s Find the "station.move" Any
+    t =    51.23s Find the "station.hour" Any
+    t =    51.40s Find the "station.print" Any
+    t =    51.57s Find the "station.acting" Any
+    t =    51.69s Find the "station.cuts" Any
+    t =    51.89s Tap "station.light" Any
+    t =    51.89s     Wait for com.rollcredits.game to idle
+    t =    51.90s     Find the "station.light" Any
+    t =    51.96s     Check for interrupting elements affecting "station.light" Button
+    t =    52.05s     Synthesize event
+    t =    52.37s     Wait for com.rollcredits.game to idle
+    t =    52.38s Waiting 10.0s for "closeStation" Any to exist
+    t =    53.47s     Checking `Expect predicate `existsNoRetry == 1` for object "closeStation" Any`
+    t =    53.47s         Checking existence of `"closeStation" Any`
+    t =    54.38s Find the Target Application 'com.rollcredits.game'
+    t =    54.67s Added attachment named 'lying fa 05 light'
+    t =    54.76s Find the Target Application 'com.rollcredits.game'
+    t =    54.81s Find the Target Application 'com.rollcredits.game'
+    t =    54.88s Find the Target Application 'com.rollcredits.game'
+    t =    54.92s Find the Target Application 'com.rollcredits.game'
+    t =    54.96s Find the Target Application 'com.rollcredits.game'
+    t =    54.99s Find the Target Application 'com.rollcredits.game'
+    t =    55.02s Find the Target Application 'com.rollcredits.game'
+    t =    55.05s Find the Target Application 'com.rollcredits.game'
+    t =    55.11s Tap "way.light.front" Any
+    t =    55.11s     Wait for com.rollcredits.game to idle
+    t =    55.12s     Find the "way.light.front" Any
+    t =    55.27s     Check for interrupting elements affecting "way.light.front" Button
+    t =    55.37s     Synthesize event
+    t =    55.71s     Wait for com.rollcredits.game to idle
+    t =    55.72s Waiting 10.0s for "compare" Any to exist
+    t =    56.75s     Checking `Expect predicate `existsNoRetry == 1` for object "compare" Any`
+    t =    56.75s         Checking existence of `"compare" Any`
+    t =    58.66s Find the Target Application 'com.rollcredits.game'
+    t =    59.00s Added attachment named 'lying fa 06 light changed'
+    t =    59.10s Find the Target Application 'com.rollcredits.game'
+    t =    59.16s Find the "showFrank" Any
+    t =    59.29s Find the "compare" Any
+    t =    59.38s Find the "back" Any
+    t =    59.44s Tap "compare" Any
+    t =    59.44s     Wait for com.rollcredits.game to idle
+    t =    59.45s     Find the "compare" Any
+    t =    59.51s     Check for interrupting elements affecting "compare" Button
+    t =    59.57s     Synthesize event
+    t =    59.88s     Wait for com.rollcredits.game to idle
+    t =    59.88s Tap "compare" Any
+    t =    59.88s     Wait for com.rollcredits.game to idle
+    t =    59.89s     Find the "compare" Any
+    t =    59.97s     Check for interrupting elements affecting "compare" Button
+    t =    60.08s     Synthesize event
+    t =    60.45s     Wait for com.rollcredits.game to idle
+    t =    60.45s Tap "beside" Any
+    t =    60.45s     Wait for com.rollcredits.game to idle
+    t =    60.45s     Find the "beside" Any
+    t =    60.54s     Check for interrupting elements affecting "beside" Button
+    t =    60.58s     Synthesize event
+    t =    60.92s     Wait for com.rollcredits.game to idle
+    t =    61.46s Waiting 15.0s for "besideMine" Any to exist
+    t =    62.50s     Checking `Expect predicate `existsNoRetry == 1` for object "besideMine" Any`
+    t =    62.50s         Checking existence of `"besideMine" Any`
+    t =    62.57s Waiting 15.0s for "besideChange.light" Any to exist
+    t =    63.62s     Checking `Expect predicate `existsNoRetry == 1` for object "besideChange.light" Any`
+    t =    63.62s         Checking existence of `"besideChange.light" Any`
+    t =    66.51s Find the Target Application 'com.rollcredits.game'
+    t =    66.77s Added attachment named 'lying fa 06 beside'
+    t =    66.83s Find the Target Application 'com.rollcredits.game'
+    t =    66.93s Find the Target Application 'com.rollcredits.game'
+error: lying fa, 06 beside: besideReasons hangs over the edge, (97.0, 361.6000061035156, 670.0, 193.33328247070312) on (0.0, 0.0, 844.0, 390.0)
+    t =    66.95s Find the Target Application 'com.rollcredits.game'
+error: lying fa, 06 beside: besideChange.light hangs over the edge, (97.0, 391.6000061035156, 663.6666259765625, 65.66665649414062) on (0.0, 0.0, 844.0, 390.0)
+error: lying fa, 06 beside: besideReasons (97.0, 361.6000061035156, 670.0, 193.33328247070312) lies on besideChange.light (97.0, 391.6000061035156, 663.6666259765625, 65.66665649414062)
+error: lying fa, 06 beside: besideReasons (97.0, 361.6000061035156, 670.0, 193.33328247070312) lies on chevron.compact.down (399.6666564941406, 350.6666564941406, 45.0, 16.333343505859375)
+    t =    66.98s Tap "closeBeside" Any
+    t =    66.98s     Wait for com.rollcredits.game to idle
+    t =    66.98s     Find the "closeBeside" Any
+    t =    67.01s     Check for interrupting elements affecting "closeBeside" Button
+    t =    67.05s     Synthesize event
+    t =    67.38s     Wait for com.rollcredits.game to idle
+    t =    67.41s Waiting 10.0s for "closeStation" Any to exist
+    t =    68.45s     Checking `Expect predicate `existsNoRetry == 1` for object "closeStation" Any`
+    t =    68.45s         Checking existence of `"closeStation" Any`
+    t =    68.55s Tap "closeStation" Any
+    t =    68.55s     Wait for com.rollcredits.game to idle
+    t =    68.56s     Find the "closeStation" Any
+    t =    68.64s     Check for interrupting elements affecting "closeStation" Button
+    t =    68.76s     Synthesize event
+    t =    69.09s     Wait for com.rollcredits.game to idle
+    t =    69.10s Waiting 10.0s for "station.light" Any to exist
+    t =    70.15s     Checking `Expect predicate `existsNoRetry == 1` for object "station.light" Any`
+    t =    70.16s         Checking existence of `"station.light" Any`
+    t =    70.19s Tap "station.camera" Any
+    t =    70.20s     Wait for com.rollcredits.game to idle
+    t =    70.21s     Find the "station.camera" Any
+    t =    70.27s     Check for interrupting elements affecting "station.camera" Button
+    t =    70.38s     Synthesize event
+    t =    70.75s     Wait for com.rollcredits.game to idle
+    t =    70.81s Waiting 10.0s for "closeStation" Any to exist
+    t =    71.86s     Checking `Expect predicate `existsNoRetry == 1` for object "closeStation" Any`
+    t =    71.86s         Checking existence of `"closeStation" Any`
+    t =    72.74s Find the Target Application 'com.rollcredits.game'
+    t =    73.06s Added attachment named 'lying fa 05 camera'
+    t =    73.14s Find the Target Application 'com.rollcredits.game'
+    t =    73.17s Find the Target Application 'com.rollcredits.game'
+    t =    73.32s Find the Target Application 'com.rollcredits.game'
+    t =    73.40s Find the Target Application 'com.rollcredits.game'
+    t =    73.43s Find the Target Application 'com.rollcredits.game'
+    t =    73.47s Find the Target Application 'com.rollcredits.game'
+    t =    73.50s Find the Target Application 'com.rollcredits.game'
+    t =    73.55s Find the Target Application 'com.rollcredits.game'
+    t =    73.61s Find the Target Application 'com.rollcredits.game'
+    t =    73.64s Find the Target Application 'com.rollcredits.game'
+    t =    73.67s Tap "way.camera.low" Any
+    t =    73.67s     Wait for com.rollcredits.game to idle
+    t =    73.67s     Find the "way.camera.low" Any
+    t =    73.78s     Check for interrupting elements affecting "way.camera.low" Button
+    t =    73.85s     Synthesize event
+    t =    74.17s     Wait for com.rollcredits.game to idle
+    t =    74.18s Waiting 10.0s for "compare" Any to exist
+    t =    75.22s     Checking `Expect predicate `existsNoRetry == 1` for object "compare" Any`
+    t =    75.23s         Checking existence of `"compare" Any`
+    t =    77.13s Find the Target Application 'com.rollcredits.game'
+    t =    77.45s Added attachment named 'lying fa 06 camera changed'
+    t =    77.54s Find the Target Application 'com.rollcredits.game'
+    t =    77.57s Find the "showFrank" Any
+    t =    77.66s Find the "compare" Any
+    t =    77.77s Find the "back" Any
+    t =    77.82s Tap "compare" Any
+    t =    77.82s     Wait for com.rollcredits.game to idle
+    t =    77.82s     Find the "compare" Any
+    t =    77.89s     Check for interrupting elements affecting "compare" Button
+    t =    77.99s     Synthesize event
+    t =    78.30s     Wait for com.rollcredits.game to idle
+    t =    78.31s Tap "compare" Any
+    t =    78.31s     Wait for com.rollcredits.game to idle
+    t =    78.32s     Find the "compare" Any
+    t =    78.41s     Check for interrupting elements affecting "compare" Button
+    t =    78.50s     Synthesize event
+    t =    78.81s     Wait for com.rollcredits.game to idle
+    t =    78.81s Tap "closeStation" Any
+    t =    78.81s     Wait for com.rollcredits.game to idle
+    t =    78.81s     Find the "closeStation" Any
+    t =    78.88s     Check for interrupting elements affecting "closeStation" Button
+    t =    78.94s     Synthesize event
+    t =    79.29s     Wait for com.rollcredits.game to idle
+    t =    79.33s Waiting 10.0s for "station.camera" Any to exist
+    t =    80.39s     Checking `Expect predicate `existsNoRetry == 1` for object "station.camera" Any`
+    t =    80.40s         Checking existence of `"station.camera" Any`
+    t =    80.46s Tap "station.lens" Any
+    t =    80.46s     Wait for com.rollcredits.game to idle
+    t =    80.46s     Find the "station.lens" Any
+    t =    80.50s     Check for interrupting elements affecting "station.lens" Button
+    t =    80.61s     Synthesize event
+    t =    81.02s     Wait for com.rollcredits.game to idle
+    t =    81.10s Waiting 10.0s for "closeStation" Any to exist
+    t =    82.18s     Checking `Expect predicate `existsNoRetry == 1` for object "closeStation" Any`
+    t =    82.18s         Checking existence of `"closeStation" Any`
+    t =    83.95s Find the Target Application 'com.rollcredits.game'
+    t =    84.32s Added attachment named 'lying fa 05 lens'
+    t =    84.47s Find the Target Application 'com.rollcredits.game'
+    t =    84.51s Find the Target Application 'com.rollcredits.game'
+    t =    84.58s Find the Target Application 'com.rollcredits.game'
+    t =    84.61s Find the Target Application 'com.rollcredits.game'
+    t =    84.64s Find the Target Application 'com.rollcredits.game'
+    t =    84.67s Tap "way.lens.wide" Any
+    t =    84.67s     Wait for com.rollcredits.game to idle
+    t =    84.67s     Find the "way.lens.wide" Any
+    t =    84.77s     Check for interrupting elements affecting "way.lens.wide" Button
+    t =    84.85s     Synthesize event
+    t =    85.19s     Wait for com.rollcredits.game to idle
+    t =    85.20s Waiting 10.0s for "compare" Any to exist
+    t =    86.24s     Checking `Expect predicate `existsNoRetry == 1` for object "compare" Any`
+    t =    86.25s         Checking existence of `"compare" Any`
+    t =    88.12s Find the Target Application 'com.rollcredits.game'
+    t =    88.41s Added attachment named 'lying fa 06 lens changed'
+    t =    88.55s Find the Target Application 'com.rollcredits.game'
+    t =    88.58s Find the "showFrank" Any
+    t =    88.75s Find the "compare" Any
+    t =    89.07s Find the "back" Any
+    t =    89.17s Tap "compare" Any
+    t =    89.17s     Wait for com.rollcredits.game to idle
+    t =    89.19s     Find the "compare" Any
+    t =    89.41s     Check for interrupting elements affecting "compare" Button
+    t =    89.56s     Synthesize event
+    t =    89.89s     Wait for com.rollcredits.game to idle
+    t =    89.90s Tap "compare" Any
+    t =    89.90s     Wait for com.rollcredits.game to idle
+    t =    89.90s     Find the "compare" Any
+    t =    90.09s     Check for interrupting elements affecting "compare" Button
+    t =    90.23s     Synthesize event
+    t =    90.60s     Wait for com.rollcredits.game to idle
+    t =    90.61s Tap "closeStation" Any
+    t =    90.61s     Wait for com.rollcredits.game to idle
+    t =    90.62s     Find the "closeStation" Any
+    t =    90.78s     Check for interrupting elements affecting "closeStation" Button
+    t =    91.25s     Synthesize event
+    t =    91.61s     Wait for com.rollcredits.game to idle
+    t =    91.68s Waiting 10.0s for "station.lens" Any to exist
+    t =    92.73s     Checking `Expect predicate `existsNoRetry == 1` for object "station.lens" Any`
+    t =    92.74s         Checking existence of `"station.lens" Any`
+    t =    92.81s Tap "station.move" Any
+    t =    92.81s     Wait for com.rollcredits.game to idle
+    t =    92.81s     Find the "station.move" Any
+    t =    92.88s     Check for interrupting elements affecting "station.move" Button
+    t =    93.03s     Synthesize event
+    t =    93.43s     Wait for com.rollcredits.game to idle
+    t =    93.51s Waiting 10.0s for "closeStation" Any to exist
+    t =    94.57s     Checking `Expect predicate `existsNoRetry == 1` for object "closeStation" Any`
+    t =    94.57s         Checking existence of `"closeStation" Any`
+    t =    95.46s Find the Target Application 'com.rollcredits.game'
+    t =    95.87s Added attachment named 'lying fa 05 move'
+    t =    96.02s Find the Target Application 'com.rollcredits.game'
+    t =    96.06s Find the Target Application 'com.rollcredits.game'
+    t =    96.14s Find the Target Application 'com.rollcredits.game'
+    t =    96.18s Find the Target Application 'com.rollcredits.game'
+    t =    96.24s Find the Target Application 'com.rollcredits.game'
+    t =    96.27s Find the Target Application 'com.rollcredits.game'
+    t =    96.34s Find the Target Application 'com.rollcredits.game'
+    t =    96.38s Find the Target Application 'com.rollcredits.game'
+    t =    96.44s Find the Target Application 'com.rollcredits.game'
+    t =    96.47s Tap "way.move.push" Any
+    t =    96.48s     Wait for com.rollcredits.game to idle
+    t =    96.48s     Find the "way.move.push" Any
+    t =    96.64s     Check for interrupting elements affecting "way.move.push" Button
+    t =    96.84s     Synthesize event
+    t =    97.16s     Wait for com.rollcredits.game to idle
+    t =    97.17s Waiting 10.0s for "compare" Any to exist
+    t =    98.21s     Checking `Expect predicate `existsNoRetry == 1` for object "compare" Any`
+    t =    98.21s         Checking existence of `"compare" Any`
+    t =   100.18s Find the Target Application 'com.rollcredits.game'
+    t =   100.51s Added attachment named 'lying fa 06 move changed'
+    t =   100.60s Find the Target Application 'com.rollcredits.game'
+    t =   100.64s Find the "showFrank" Any
+    t =   100.80s Find the "compare" Any
+    t =   100.93s Find the "back" Any
+    t =   101.08s Tap "compare" Any
+    t =   101.08s     Wait for com.rollcredits.game to idle
+    t =   101.11s     Find the "compare" Any
+    t =   101.30s     Check for interrupting elements affecting "compare" Button
+    t =   101.50s     Synthesize event
+    t =   102.01s     Wait for com.rollcredits.game to idle
+    t =   102.01s Tap "compare" Any
+    t =   102.01s     Wait for com.rollcredits.game to idle
+    t =   102.03s     Find the "compare" Any
+    t =   102.27s     Check for interrupting elements affecting "compare" Button
+    t =   102.40s     Synthesize event
+    t =   102.74s     Wait for com.rollcredits.game to idle
+    t =   102.75s Tap "closeStation" Any
+    t =   102.75s     Wait for com.rollcredits.game to idle
+    t =   102.78s     Find the "closeStation" Any
+    t =   102.87s     Check for interrupting elements affecting "closeStation" Button
+    t =   103.02s     Synthesize event
+    t =   103.41s     Wait for com.rollcredits.game to idle
+    t =   103.47s Waiting 10.0s for "station.move" Any to exist
+    t =   104.49s     Checking `Expect predicate `existsNoRetry == 1` for object "station.move" Any`
+    t =   104.50s         Checking existence of `"station.move" Any`
+    t =   104.55s Tap "station.hour" Any
+    t =   104.55s     Wait for com.rollcredits.game to idle
+    t =   104.56s     Find the "station.hour" Any
+    t =   104.63s     Check for interrupting elements affecting "station.hour" Button
+    t =   104.71s     Synthesize event
+    t =   105.14s     Wait for com.rollcredits.game to idle
+    t =   105.18s Waiting 10.0s for "closeStation" Any to exist
+    t =   106.22s     Checking `Expect predicate `existsNoRetry == 1` for object "closeStation" Any`
+    t =   106.23s         Checking existence of `"closeStation" Any`
+    t =   107.09s Find the Target Application 'com.rollcredits.game'
+    t =   107.38s Added attachment named 'lying fa 05 hour'
+    t =   107.47s Find the Target Application 'com.rollcredits.game'
+    t =   107.50s Find the Target Application 'com.rollcredits.game'
+    t =   107.56s Find the Target Application 'com.rollcredits.game'
+    t =   107.58s Find the Target Application 'com.rollcredits.game'
+    t =   107.61s Find the Target Application 'com.rollcredits.game'
+    t =   107.63s Find the Target Application 'com.rollcredits.game'
+    t =   107.67s Find the Target Application 'com.rollcredits.game'
+    t =   107.70s Tap "way.hour.morning" Any
+    t =   107.70s     Wait for com.rollcredits.game to idle
+    t =   107.71s     Find the "way.hour.morning" Any
+    t =   107.81s     Check for interrupting elements affecting "way.hour.morning" Button
+    t =   107.88s     Synthesize event
+    t =   108.17s     Wait for com.rollcredits.game to idle
+    t =   108.18s Waiting 10.0s for "compare" Any to exist
+    t =   109.19s     Checking `Expect predicate `existsNoRetry == 1` for object "compare" Any`
+    t =   109.19s         Checking existence of `"compare" Any`
+    t =   111.07s Find the Target Application 'com.rollcredits.game'
+    t =   111.38s Added attachment named 'lying fa 06 hour changed'
+    t =   111.48s Find the Target Application 'com.rollcredits.game'
+    t =   111.50s Find the "showFrank" Any
+    t =   111.61s Find the "compare" Any
+    t =   111.74s Find the "back" Any
+    t =   111.80s Tap "compare" Any
+    t =   111.80s     Wait for com.rollcredits.game to idle
+    t =   111.80s     Find the "compare" Any
+    t =   111.88s     Check for interrupting elements affecting "compare" Button
+    t =   111.98s     Synthesize event
+    t =   112.30s     Wait for com.rollcredits.game to idle
+    t =   112.31s Tap "compare" Any
+    t =   112.31s     Wait for com.rollcredits.game to idle
+    t =   112.32s     Find the "compare" Any
+    t =   112.42s     Check for interrupting elements affecting "compare" Button
+    t =   112.51s     Synthesize event
+    t =   112.83s     Wait for com.rollcredits.game to idle
+    t =   112.83s Tap "closeStation" Any
+    t =   112.83s     Wait for com.rollcredits.game to idle
+    t =   112.84s     Find the "closeStation" Any
+    t =   112.93s     Check for interrupting elements affecting "closeStation" Button
+    t =   113.07s     Synthesize event
+    t =   113.38s     Wait for com.rollcredits.game to idle
+    t =   113.47s Waiting 10.0s for "station.hour" Any to exist
+    t =   114.56s     Checking `Expect predicate `existsNoRetry == 1` for object "station.hour" Any`
+    t =   114.56s         Checking existence of `"station.hour" Any`
+    t =   114.67s Tap "station.print" Any
+    t =   114.67s     Wait for com.rollcredits.game to idle
+    t =   114.68s     Find the "station.print" Any
+    t =   114.86s     Check for interrupting elements affecting "station.print" Button
+    t =   115.00s     Synthesize event
+    t =   115.33s     Wait for com.rollcredits.game to idle
+    t =   115.37s Waiting 10.0s for "closeStation" Any to exist
+    t =   116.42s     Checking `Expect predicate `existsNoRetry == 1` for object "closeStation" Any`
+    t =   116.42s         Checking existence of `"closeStation" Any`
+    t =   117.42s Find the Target Application 'com.rollcredits.game'
+    t =   117.74s Added attachment named 'lying fa 05 print'
+    t =   117.82s Find the Target Application 'com.rollcredits.game'
+    t =   117.88s Find the Target Application 'com.rollcredits.game'
+    t =   117.97s Find the Target Application 'com.rollcredits.game'
+    t =   118.00s Find the Target Application 'com.rollcredits.game'
+    t =   118.06s Find the Target Application 'com.rollcredits.game'
+    t =   118.11s Find the Target Application 'com.rollcredits.game'
+    t =   118.15s Find the Target Application 'com.rollcredits.game'
+    t =   118.21s Tap "way.print.amber" Any
+    t =   118.21s     Wait for com.rollcredits.game to idle
+    t =   118.21s     Find the "way.print.amber" Any
+    t =   118.57s     Check for interrupting elements affecting "way.print.amber" Button
+    t =   118.97s     Synthesize event
+    t =   119.32s     Wait for com.rollcredits.game to idle
+    t =   119.33s Waiting 10.0s for "compare" Any to exist
+    t =   120.35s     Checking `Expect predicate `existsNoRetry == 1` for object "compare" Any`
+    t =   120.35s         Checking existence of `"compare" Any`
+    t =   122.38s Find the Target Application 'com.rollcredits.game'
+    t =   122.66s Added attachment named 'lying fa 06 print changed'
+    t =   122.75s Find the Target Application 'com.rollcredits.game'
+    t =   122.82s Find the "showFrank" Any
+    t =   123.35s Find the "compare" Any
+    t =   123.91s Find the "back" Any
+    t =   124.18s Tap "compare" Any
+    t =   124.18s     Wait for com.rollcredits.game to idle
+    t =   124.19s     Find the "compare" Any
+    t =   124.45s     Check for interrupting elements affecting "compare" Button
+    t =   125.53s     Synthesize event
+    t =   125.92s     Wait for com.rollcredits.game to idle
+    t =   125.95s Tap "compare" Any
+    t =   125.95s     Wait for com.rollcredits.game to idle
+    t =   126.00s     Find the "compare" Any
+    t =   126.55s     Check for interrupting elements affecting "compare" Button
+    t =   126.88s     Synthesize event
+    t =   127.24s     Wait for com.rollcredits.game to idle
+    t =   127.25s Tap "closeStation" Any
+    t =   127.25s     Wait for com.rollcredits.game to idle
+    t =   127.27s     Find the "closeStation" Any
+    t =   127.61s     Check for interrupting elements affecting "closeStation" Button
+    t =   127.84s     Synthesize event
+    t =   128.21s     Wait for com.rollcredits.game to idle
+    t =   128.27s Waiting 10.0s for "station.print" Any to exist
+    t =   129.31s     Checking `Expect predicate `existsNoRetry == 1` for object "station.print" Any`
+    t =   129.31s         Checking existence of `"station.print" Any`
+    t =   129.77s Tap "station.acting" Any
+    t =   129.77s     Wait for com.rollcredits.game to idle
+    t =   129.78s     Find the "station.acting" Any
+    t =   129.98s     Check for interrupting elements affecting "station.acting" Button
+    t =   130.18s     Synthesize event
+    t =   130.67s     Wait for com.rollcredits.game to idle
+    t =   130.77s Waiting 10.0s for "closeStation" Any to exist
+    t =   131.78s     Checking `Expect predicate `existsNoRetry == 1` for object "closeStation" Any`
+    t =   131.79s         Checking existence of `"closeStation" Any`
+    t =   132.75s Find the Target Application 'com.rollcredits.game'
+    t =   133.06s Added attachment named 'lying fa 05 acting'
+    t =   133.19s Find the Target Application 'com.rollcredits.game'
+    t =   133.24s Find the Target Application 'com.rollcredits.game'
+    t =   133.30s Find the Target Application 'com.rollcredits.game'
+    t =   133.35s Find the Target Application 'com.rollcredits.game'
+    t =   133.39s Find the Target Application 'com.rollcredits.game'
+    t =   133.42s Tap "way.acting.smaller" Any
+    t =   133.42s     Wait for com.rollcredits.game to idle
+    t =   133.43s     Find the "way.acting.smaller" Any
+    t =   133.60s     Check for interrupting elements affecting "way.acting.smaller" Button
+    t =   133.80s     Synthesize event
+    t =   134.12s     Wait for com.rollcredits.game to idle
+    t =   134.13s Waiting 10.0s for "compare" Any to exist
+    t =   135.17s     Checking `Expect predicate `existsNoRetry == 1` for object "compare" Any`
+    t =   135.17s         Checking existence of `"compare" Any`
