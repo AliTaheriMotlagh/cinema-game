@@ -512,9 +512,9 @@ def printed_cotton():
 
 
 def on_the_screen():
-    """What the audience of the picture house sees: Haji Agha and Parviz on the sofa, as the game itself has filmed them, on a
-    print that has been through many projectors."""
-    still = bpy.data.images.load(str(pathlib.Path(__file__).resolve().parents[2] / "Content/stories/suitor.jpg"))
+    """What the audience of the picture house sees: Haji Agha, who does not know that he is being filmed, as the game itself has
+    shot the scene with the suitor, on a print that has been through many projectors."""
+    still = bpy.data.images.load(str(pathlib.Path(__file__).resolve().parent / "stills/haji.jpg"))
     still.colorspace_settings.name = "Non-Color"
     w, h = still.size
     grey = np.empty(w * h * 4, np.float32)
@@ -522,8 +522,8 @@ def on_the_screen():
     bpy.data.images.remove(still)
     grey = grey.reshape(h, w, 4)[::-1, :, :3].mean(2)
     p = Picture(1024, 768, (0, 0, 0), 9)
-    # A piece of 4 to 3 out of the wide picture, a little soft.
-    u, v = (p.x / (4 / 3)) * (h * 4 / 3 - 1) + w * 0.5 - h * 2 / 3 + 20, p.y * (h - 1)
+    # A piece of 4 to 3 out of it, a little soft.
+    u, v = (p.x / (4 / 3)) * (h * 4 / 3 - 1) + w * 0.5 - h * 2 / 3, p.y * (h - 1)
     u = np.clip(u, 0, w - 1.001)
     a, c = u.astype(int), np.minimum(v.astype(int), h - 2)
     s, t = u - a, v - c

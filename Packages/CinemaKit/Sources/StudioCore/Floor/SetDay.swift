@@ -424,6 +424,8 @@ public struct SetDay: Sendable {
         var all = game?.prompts(world) ?? []
         if world.isInFinder { return all.first ?? (canLook ? FloorPrompt("finder", "Leave the finder", at: world.camera.position) : nil) }
         if me.walker.posture == .sitting { return all.first ?? FloorPrompt("stand", "Stand up", at: world.over(me.place, 1.3)) }
+        // At the chair on which the scene begins one sits down. In a row of seats the neighbour is as near as the seat, and has to wait.
+        if let chair = all.first(where: { $0.id == ActingGame.sitDown }), let goal = world.goal, simd_distance(world.place, SIMD2(goal.place.x, goal.place.z)) < 0.4 { return chair }
         if game?.isBusy != true { all += everyday() }
         return all.map { ($0, world.effort(to: $0.place)) }.filter { $0.1 < FloorWorld.arm }.min { $0.1 < $1.1 }?.0
     }

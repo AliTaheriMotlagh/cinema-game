@@ -504,7 +504,7 @@ struct Booming: Sendable {
                 miss += (isSeen ? 9 : 0) + (isSeenLater ? 3 : 0)
                 // Nobody walks through the picture to get to a better place.
                 if world.isRolling {
-                    for share in [Float(0.3), 0.6, 0.85] where world.sees(there.place + (place - there.place) * share, frame, margin: 0.03) { miss += 1.4 }
+                    for share in [Float(0.2), 0.4, 0.6, 0.85] where world.sees(there.place + (place - there.place) * share, frame, margin: 0.03) { miss += 1.8 }
                 }
                 for person in people where simd_distance(SIMD2(person.x, person.z), place) < 1 { miss += 2 }
                 if simd_distance(place, SIMD2(world.camera.position.x, world.camera.position.z)) < 0.9 { miss += 2 }

@@ -40,7 +40,7 @@ public extension Story {
     private static let secretTable = ScriptScene(
         id: "secret1", set: "parlour", heading: "INT. HAJI AGHA’S HOUSE — DAY", action: "PARVIN sits alone at a small table and listens. PARVIZ waits at the door until nobody can hear them. Then he sits down with her, and they put their heads together. In the film he waits outside at the wall, and goes away up a stair.",
         hour: 15, mood: .day, marks: ["a": "right", "b": "door"], beats: [
-            p("a", 3.0, .nervous),
+            p("a", 2.8, .nervous),
             p("b", 2.6, .suspicious),
             w("b", "left", .warm),
             l("a", "If my father finds out that we go to the film school, he will kill me first, and after that he will not give me to you.", .afraid),
@@ -388,7 +388,7 @@ extension Staging {
             // He joins their hands.
             9: Act(lean: 0.18, left: SIMD3(0.12, 1.02, 0.42), right: SIMD3(-0.1, 1.02, 0.44)),
         ], extras: [
-            Extra("puri", "Puri, who used to be his servant", played: "theo", at: "third", [0: Act("idle_breathe_03"), 2: Act("claphands_01", from: 0.2), 4: Act("gestic_shrug_01")]),
+            Extra("puri", "Puri, who used to be his servant", played: "theo", at: "third", lamp: 30, [0: Act("idle_breathe_03"), 2: Act("claphands_01", from: 0.2), 4: Act("gestic_shrug_01")]),
             Extra("parvin", "Parvin, who calls: Well done", played: "laleh", at: "cloth.left", [0: Act("idle_breathe_03", looks: SIMD3(0.2, 1.5, 0.4)), 2: Act("claphands_01", from: 0.3, looks: SIMD3(0.2, 1.5, 0.4)), 5: Act(looks: SIMD3(-0.24, 1.55, -1.72)), 7: Act(looks: SIMD3(0.3, 1.6, -1.8))]),
             Extra("parviz", "Parviz, whose plan has worked", played: "navid", at: "cloth.right", [0: Act("idle_breathe_03", looks: SIMD3(0.2, 1.5, 0.4)), 2: Act("claphands_01", from: 0.8, looks: SIMD3(0.2, 1.5, 0.4)), 5: Act(looks: SIMD3(-0.62, 1.45, -1.72)), 7: Act(looks: SIMD3(0.3, 1.6, -1.8))]),
         ]),
@@ -450,14 +450,14 @@ extension Staging {
 extension Original {
     static let furtherFilms: [String: Original] = [
         "secret1": Original(from: 966, to: 1034, views: [
-            View("Parvin, who waits", .closeA, from: SIMD3(-0.95, 1.3, 1.0), to: SIMD3(0.3, 1.02, -0.3), lens: 45),
+            View("Parvin, who waits", .closeA, from: SIMD3(-1.0, 1.34, 1.1), to: SIMD3(0.28, 1.13, -0.3), lens: 42),
             View("Parviz, who waits", .closeB, from: SIMD3(0.5, 1.5, 0.75), to: SIMD3(2.05, 1.38, 1.78), lens: 42),
-            View("Both at the table", .master, from: SIMD3(-0.3, 1.28, 1.75), to: SIMD3(-0.26, 1.02, -0.35), lens: 42),
+            View("Both at the table", .master, from: SIMD3(-0.3, 1.32, 3.05), to: SIMD3(-0.26, 1.03, -0.3), lens: 56),
             View("He goes, and she stays", .master, from: SIMD3(-1.25, 1.4, -1.35), to: SIMD3(1.5, 1.15, 1.25), lens: 30),
         ], cuts: [Cut(.opening, 0, film: 977),
                   Cut(.before(3, 5.4), 1, film: 979.5, why: "She waits in here, and he waits over there. The film goes from one to the other, and so the two belong together before they are together."),
-                  Cut(.before(3, 1.9), 2, film: 989.6, why: "Now they have a secret, and a secret needs two people. So the film stays with this one picture, whoever is speaking."),
-                  Cut(.after(7, 1.8), 3, film: 1031.6, why: "He has a plan, and he goes to carry it out. The film goes with the one who does something.")], cards: [3: 5.2, 5: 6, 7: 4.4], brightness: -0.6),
+                  Cut(.before(3, 2.4), 2, film: 989.6, why: "Now they have a secret, and a secret needs two people. So the film stays with this one picture, whoever is speaking."),
+                  Cut(.after(7, 1.8), 3, film: 1031.6, why: "He has a plan, and he goes to carry it out. The film goes with the one who does something.")], cards: [3: 5.2, 5: 6, 7: 4.4], brightness: 0.1),
         "screen1": Original(from: 3745, to: 3774, views: [
             View("What they see", .insert, from: SIMD3(-1.3, 1.78, 0.05), to: SIMD3(4.3, 2.28, -0.6), lens: 38),
             View("The whole hall", .master, from: SIMD3(3.5, 1.75, -0.1), to: SIMD3(-1.9, 1.42, -0.2), lens: 30),
@@ -465,13 +465,13 @@ extension Original {
         ], cuts: [Cut(.opening, 0, film: 3747),
                   Cut(.before(2, 2.2), 1, film: 3751, why: "We have seen what they see. Now the film turns round and shows who is looking, and all at once we sit in this hall ourselves."),
                   Cut(.after(2, 0.2), 2, film: 3762, why: "Somebody has said his name. There is only one face in the whole hall that we want to see now."),
-                  Cut(.after(6, 0.4), 1, film: 3771, why: "He is the only one who stands. One can feel that only when all the others are in the picture too, and sit.")], cards: [2: 2.7, 6: 5.2], brightness: -0.2),
+                  Cut(.after(6, 0.4), 1, film: 3771, why: "He is the only one who stands. One can feel that only when all the others are in the picture too, and sit.")], cards: [2: 2.7, 6: 5.2], brightness: 0.2),
         "cure1": Original(from: 3960, to: 4096, views: [
-            View("Haji Agha", .closeA, from: SIMD3(-0.25, 1.5, 1.75), to: SIMD3(0.22, 1.42, 0.2), lens: 48),
+            View("Haji Agha", .closeA, from: SIMD3(-0.02, 1.56, 1.95), to: SIMD3(0.2, 1.55, 0.3), lens: 42),
             View("Those who listen", .insert, from: SIMD3(-0.05, 1.5, 0.55), to: SIMD3(-0.42, 1.36, -1.72), lens: 45),
-            View("Both, before the cloth", .master, from: SIMD3(-0.05, 1.45, 2.45), to: SIMD3(-0.08, 1.28, 0.1), lens: 42),
-            View("All three", .master, from: SIMD3(-0.15, 1.45, 2.55), to: SIMD3(-0.42, 1.22, 0.1), lens: 32),
-            View("At the cloth", .master, from: SIMD3(-0.2, 1.5, 0.75), to: SIMD3(-0.16, 1.32, -1.75), lens: 38),
+            View("Both, before the cloth", .master, from: SIMD3(-0.05, 1.5, 2.6), to: SIMD3(-0.08, 1.42, 0.1), lens: 38),
+            View("All three", .master, from: SIMD3(-0.15, 1.48, 2.65), to: SIMD3(-0.42, 1.3, 0.1), lens: 32),
+            View("At the cloth", .master, from: SIMD3(-0.1, 1.5, 0.1), to: SIMD3(-0.18, 1.38, -1.75), lens: 28),
         ], cuts: [Cut(.opening, 0, film: 3961),
                   Cut(.after(1, 0.2), 1, film: 3990, why: "He has made a speech. How large it was, one sees on the faces of those who have heard it, and so the film looks at them."),
                   Cut(.before(4, 1.4), 2, film: 4010, why: "Now two people have business with each other. One picture is enough for that, and the film stays in it for a long time."),

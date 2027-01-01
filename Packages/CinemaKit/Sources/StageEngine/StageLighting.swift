@@ -78,7 +78,9 @@ struct LightingBuilder {
         let sunLux = SunModel.sunIlluminance(altitude: altitude) * pow(1 - cloud, 2.2)
         plan.groundColor = (sky + SIMD3<Float>(repeating: Float(sunLux * max(0, sin(altitude * .pi / 180)) / .pi))) * 0.2
 
-        if sunLux > 1 {
+        // The picture house was built by the compass and has no window: no sun gets in there, whatever the clock says.
+        let isOpen = manifest.isExterior || manifest.practicals.contains(where: \.isWindow) || manifest.facing == nil
+        if sunLux > 1, isOpen {
             // Cloud and dust widen the disc, which softens shadows.
             let size = Float(0.0047 + 0.09 * pow(cloud, 1.5))
             addDistant(id: "sky.sun", towards: plan.sunDirection, lux: sunLux, colour: ColorScience.lampColor(kelvin: SunModel.sunKelvin(altitude: altitude)), size: size, to: &plan)

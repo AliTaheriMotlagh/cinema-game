@@ -354,7 +354,8 @@ public struct ScenePlay: Sendable {
             if goal.seat != nil {
                 if me.walker.posture == .sitting { arrive(&world) }
             } else {
-                still = me.walker.speed < 0.06 && simd_distance(me.place, place) < 0.75 ? still + Double(dt) : 0
+                // Whoever is still getting up from a chair right beside the mark has not arrived there.
+                still = me.walker.speed < 0.06 && me.walker.posture == .standing && !me.walker.isBusy && simd_distance(me.place, place) < 0.75 ? still + Double(dt) : 0
                 if still > 0.35 { arrive(&world) }
             }
         } else if gone < 0.5 {

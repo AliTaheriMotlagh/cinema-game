@@ -133,7 +133,18 @@ public struct CrewCall: Sendable {
                 defer { work.state.lights = before }
                 return (lamp, brightness())
             }
-            if let best = tries.max(by: { $0.stops < $1.stops }) { work.state.lights.append(best.lamp) }
+            guard let best = tries.max(by: { $0.stops < $1.stops }) else { continue }
+            work.state.lights.append(best.lamp)
+            guard best.stops < AutoCrew.keyStops(work.script.mood) - 0.6, let face = people[id] else { continue }
+            // Somebody with their back to a window: what the crew puts up for the other one is a fill for them. They get a soft lamp of their own, where nobody stands before it.
+            let soft = [38.0, -38, 58, -58].map { azimuth -> (lamp: FilmLight, stops: Double) in
+                var lamp = Gaffer.lamp("auto.wait.\(id)", "Lamp for the wait", "softbox", on: face, azimuth: azimuth, elevation: 24, distance: 1.9, stops: AutoCrew.keyStops(work.script.mood) - 0.3, camera: work.state.camera)
+                lamp.kelvin = best.lamp.kelvin
+                work.state.lights = before + [lamp]
+                defer { work.state.lights = before + [best.lamp] }
+                return (lamp, brightness())
+            }
+            if let soft = soft.max(by: { $0.stops < $1.stops }), soft.stops > best.stops + 0.3 { work.state.lights = before + [soft.lamp] }
         }
     }
 

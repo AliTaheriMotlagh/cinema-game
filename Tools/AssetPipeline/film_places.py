@@ -34,6 +34,15 @@ def drape(b, material, corner, across, down, columns, rows, fold, item, tile=0.5
     shape(b, material, points.reshape(-1, 3), normal, kit.normalize(along.reshape(-1, 3)), uv, np.concatenate([np.stack([a, e, d], 1), np.stack([a, d, c], 1)]), item, casts, baked)
 
 
+def outer_walls(b, low, high, holes, away=0.14):
+    """A second skin a hand's breadth behind the walls. A wall without thickness lets a hairline of the afternoon sun through wherever the next
+    one, the floor or a rail touches it. Nobody ever sees this one: from inside the other stands before it, and from outside both vanish."""
+    (x0, _, z0), (x1, h, z1) = low, high
+    dark = plain("dark inside", [0.02, 0.018, 0.017], 0.95)
+    for side, at, a0, a1 in (("z", z0 - away, x0, x1), ("x", x0 - away, z0, z1), ("-x", x1 + away, z0, z1)):
+        wall(b, dark, side, at, a0 - away, a1 + away, -away, h + away, holes.get(side, ()), "outer walls", 2.0, baked=False)
+
+
 def slat_chair(b, material, x, z, yaw, item="chairs", up=0.0):
     """A plain chair with a straight rail and slats that open like a fan, as offices had them about 1930."""
     a = math.radians(yaw)
@@ -96,7 +105,7 @@ class Bureau:
              mark("beside", "Beside the wall", 0.32, -1.8, -80), mark("door", "At the door", 0.86, 1.35, -140), mark("front", "In front of the table", 0.1, 0.45, 180), mark("window", "At the window", 0.86, 0.3, 140),
              mark("typist", "At the typewriter", -1.87, -0.72, 180, "sit"), mark("centre", "Centre of the room", -0.5, 0.95, 0),
              mark("pair.left", "Before the table, on the left", -0.45, 0.35, 38), mark("pair.right", "Before the table, on the right", 0.25, 0.35, -38), mark("third", "Before the table, further to the left", -1.15, 0.28, 62),
-             mark("cloth.left", "At the cloth, on the left", -0.62, -1.72, 68), mark("cloth.right", "At the cloth, on the right", -0.24, -1.72, -68)]
+             mark("cloth.left", "At the cloth, on the left", -0.72, -1.72, 48), mark("cloth.right", "At the cloth, on the right", -0.2, -1.72, -48)]
     practicals = [practical("window", "Window", [1.28, 1.86, -1.22], [-1, 0, 0], (1.5, 1.5), 0, 6500, 170, window=True, shadow=True),
                   practical("lamp", "Lamp over the table", [0.05, 2.32, -0.45], [0, -1, 0], (0.24, 0.24), 1500, 2700, 160),
                   practical("typing", "Oil lamp of the typist", [-2.39, 1.08, -1.38], [0.2, 0.1, 1], (0.05, 0.07), 90, 2000, 360, shadow=False)]
@@ -335,6 +344,7 @@ class Parlour:
         paper = lib.surface("plastered_wall_02", tint=[0.5, 0.44, 0.33], paint="walls", metallic=0)
         panel = lib.surface("dark_paneled_wood", tint=[0.4, 0.3, 0.24], metallic=0)
         studio_room(b, low, high, lib.surface("wood_floor_worn", tint=[0.52, 0.4, 0.32], paint="floor", metallic=0), plain("ceiling", [0.5, 0.46, 0.39], 0.95), paper, panel, 1.02, {"z": [pane]}, wall_tile=2.0, floor_tile=2.2)
+        outer_walls(b, low, high, {"z": [(pane[0] - 0.12, pane[1] + 0.12, pane[2] - 0.12, pane[3] + 0.12)]})
         wood, white = lib.surface("dark_wooden_planks", tint=[0.4, 0.3, 0.24], paint="wood", metallic=0), plain("white paint", [0.66, 0.63, 0.55], 0.5, paint="trim")
         brass = plain("brass", [0.66, 0.46, 0.18], 0.26, 1.0)
         gaps = {"z": [(-1.66, -0.54)], "-x": [(1.28, 2.22)]}

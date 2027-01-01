@@ -482,7 +482,7 @@ public struct DirectGame: FloorGame {
 
     // MARK: A take
 
-    private func isInPicture(_ world: FloorWorld) -> Bool { world.frames(isWholeShot: true).contains { world.sees(world.place, $0, margin: 0.02) } }
+    private func isInPicture(_ world: FloorWorld) -> Bool { world.frames(isWholeShot: true).contains { world.sees(world.place, $0, margin: 0.06) } }
 
     private func out(_ world: FloorWorld) -> SIMD2<Float>? {
         let frames = world.frames(isWholeShot: true), village = world.plan.village.place

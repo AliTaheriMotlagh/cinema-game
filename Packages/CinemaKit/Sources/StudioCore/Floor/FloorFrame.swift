@@ -30,7 +30,7 @@ extension FloorWorld {
     }
 
     /// The picture as it is, and before the first word every picture that this shot will be.
-    func frames(isWholeShot: Bool) -> [FilmFrame] { [FilmFrame(camera)] + (isWholeShot ? shot : []) }
+    func frames(isWholeShot: Bool) -> [FilmFrame] { [FilmFrame(camera)] + (isWholeShot ? sweep : []) }
 
     /// Every picture that this shot will be, and what the lens passes when it turns from one to the next.
     var sweep: [FilmFrame] {
@@ -41,7 +41,9 @@ extension FloorWorld {
         }
         var out = Array(shot.prefix(1))
         for (from, to) in zip(shot, shot.dropFirst()) {
-            let turn: Float = (to.camera.yaw - from.camera.yaw).remainder(dividingBy: 2 * .pi), steps = Int(abs(turn) / 0.22) + 1
+            let turn: Float = (to.camera.yaw - from.camera.yaw).remainder(dividingBy: 2 * .pi), way: Float = simd_distance(from.camera.position, to.camera.position)
+            // A lens that turns passes something new with every few degrees, and one that travels with every step.
+            let steps = Int(max(abs(turn) / 0.22, way / 0.45)) + 1
             for step in 1 ... steps {
                 let share = Float(step) / Float(steps)
                 var camera = step == steps ? to.camera : from.camera
@@ -70,12 +72,12 @@ extension FloorWorld {
             let turns = reach > 6.5 ? 90 : 20
             for step in 0 ..< turns {
                 let angle = Float(step) / Float(turns) * 2 * .pi, place = here + SIMD2(sin(angle), cos(angle)) * reach
-                guard floor.ground.isFree(place, radius: 0.3), !frames.contains(where: { sees(place, $0, margin: 0.1) }), !taken.contains(where: { simd_distance($0, place) < 0.6 }) else { continue }
+                guard floor.ground.isFree(place, radius: 0.3), !frames.contains(where: { sees(place, $0, margin: 0.14) }), !taken.contains(where: { simd_distance($0, place) < 0.6 }) else { continue }
                 // Not where the scene is played either, even if this picture does not show it.
                 let crowd = inScene.compactMap { floor[$0].map { simd_distance($0.place, place) } }.min() ?? 9
                 let beside = simd_distance(place, SIMD2(camera.position.x, camera.position.z))
                 // Right at the edge the first turn of the camera finds them again.
-                let edge: Float = frames.contains { sees(place, $0, margin: 0.4) } ? 0.7 : 0
+                let edge: Float = frames.contains { sees(place, $0, margin: 0.4) } ? 1.3 : 0
                 found.append((place, reach + max(0, 1.6 - crowd) * 3 + max(0, 1 - beside) * 4 + edge))
             }
         }

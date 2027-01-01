@@ -140,7 +140,7 @@ public struct InsideWish: Hashable, Identifiable, Sendable {
             InsideWish(.wrong, "a", "He thought that he knew the world, and now it has made a film of him. Take the floor away from under him."),
         ],
         "cure1": [
-            InsideWish(.strong, "a", "For a whole film everybody has laughed at him. Now he makes a speech, and I want to see a man of honour."),
+            InsideWish(.doubt, "b", "He has filmed this man in secret, and one thing he has not told him yet. I want to see that he still keeps something back."),
             InsideWish(.listener, "a", "The Director tells him what his old servant earns now. I want to see it arrive in his master’s face."),
             InsideWish(.whole, "b", "All of them have worked for this moment. Do not choose anybody, and let them all be in it."),
             InsideWish(.thought, "a", "He has seen himself on the screen, as everybody sees him. Bring me so near that I can read in his eyes what he thinks now."),
