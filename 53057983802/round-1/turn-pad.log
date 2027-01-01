@@ -793,3 +793,52 @@ Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheTitle]' started.
     t =     0.84s Open com.rollcredits.game
     t =     0.88s     Launch com.rollcredits.game
     t =     0.90s         Terminate com.rollcredits.game:81987
+2027-01-01 00:49:54.031 xcodebuild[69581:195572] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-01 00:49:54.035 xcodebuild[69581:195572] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    61.68s         Setting up automation session
+    t =    64.56s         Wait for com.rollcredits.game to idle
+    t =    71.40s Waiting 40.0s for "name" Any to exist
+    t =    72.69s     Checking `Expect predicate `existsNoRetry == 1` for object "name" Any`
+    t =    72.83s         Checking existence of `"name" Any`
+    t =    77.57s Added attachment named 'title 0 before'
+    t =    77.75s Setting device orientation to Landscape Right
+    t =    77.77s     Device orientation changed to Landscape Right
+    t =    78.12s     Interface orientation changed to Landscape Left
+    t =    78.17s     Wait for com.rollcredits.game to idle
+    t =    78.48s     Wait for com.apple.springboard to idle
+    t =    82.98s Added attachment named 'title 1 right'
+    t =    83.13s Setting device orientation to Portrait
+    t =    83.13s     Device orientation changed to Portrait
+    t =    83.43s     Interface orientation changed to Portrait
+    t =    83.46s     Wait for com.rollcredits.game to idle
+    t =    83.83s     Wait for com.apple.springboard to idle
+    t =    87.33s Added attachment named 'title 2 standing'
+    t =    87.49s Setting device orientation to Landscape Left
+    t =    87.50s     Device orientation changed to Landscape Left
+    t =    87.77s     Interface orientation changed to Landscape Right
+    t =    87.82s     Wait for com.rollcredits.game to idle
+    t =    88.18s     Wait for com.apple.springboard to idle
+    t =    91.25s Added attachment named 'title 3 left'
+    t =    91.43s Pressing Home button
+    t =    94.04s Open com.rollcredits.game
+    t =    94.04s     Activate com.rollcredits.game
+    t =    94.13s         Wait for com.rollcredits.game to idle
+    t =    97.67s Added attachment named 'title 4 back from home'
+    t =    97.85s Tear Down
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheTitle]' passed (100.144 seconds).
+Test Suite 'TurningUITests' passed at 2027-01-01 00:50:45.264.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 540.238 (540.272) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2027-01-01 00:50:45.268.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 540.238 (540.277) seconds
+Test Suite 'Selected tests' passed at 2027-01-01 00:50:45.268.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 540.238 (540.280) seconds
+2027-01-01 00:50:46.758 xcodebuild[69581:195572] [MT] IDETestOperationsObserverDebug: 595.895 elapsed -- Testing started completed.
+2027-01-01 00:50:46.758 xcodebuild[69581:195572] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 00:50:46.758 xcodebuild[69581:195572] [MT] IDETestOperationsObserverDebug: 595.895 sec, +595.895 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-turn-pad.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

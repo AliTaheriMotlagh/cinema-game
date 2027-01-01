@@ -33,3 +33,16 @@ Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' pass
 	 Executed 5 tests, with 0 failures (0 unexpected) in 148.625 (148.640) seconds
 PASS play-mac (184 s)
 turn-pad on iPad Pro 11-inch (M5), iOS-26-5
+Test Case '-[RollCreditsUITests.TurningUITests testThePictureKeepsItsPlace]' passed (97.178 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtAShift]' passed (40.473 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheMenu]' passed (33.327 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtThePremiere]' passed (66.005 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheVoices]' passed (40.580 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInALesson]' passed (36.481 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInTheHouse]' passed (35.432 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheSet]' passed (90.618 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheTitle]' passed (100.144 seconds).
+	 Executed 9 tests, with 0 failures (0 unexpected) in 540.238 (540.272) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 540.238 (540.277) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 540.238 (540.280) seconds
+PASS turn-pad (908 s)
