@@ -4,3 +4,9 @@ PASS lint (21 s)
 PASS mac (347 s)
 Packages/CinemaKit/Sources/StudioCore/EyeTraining.swift:49:49: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
 Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:56:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+tour-inside-fa-lying-on-mac on mac
+26 pictures
+frames: 34 a second on average, 2 at worst
+graphics memory: 328 MB at most
+Tools/tour.sh: line 103: 29325 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
+PASS tour-inside-fa-lying-on-mac (107 s)
