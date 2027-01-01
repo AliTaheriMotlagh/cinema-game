@@ -694,3 +694,26 @@ Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInEnglish]' started
     t =   194.88s Find the Target Application 'com.rollcredits.game'
     t =   195.40s Find the Target Application 'com.rollcredits.game'
     t =   195.94s Find the Target Application 'com.rollcredits.game'
+    t =   196.51s Find the Target Application 'com.rollcredits.game'
+    t =   197.07s Find the Target Application 'com.rollcredits.game'
+    t =   197.60s Find the Target Application 'com.rollcredits.game'
+    t =   198.22s Find the Target Application 'com.rollcredits.game'
+    t =   198.91s Find the Target Application 'com.rollcredits.game'
+    t =   199.97s Tear Down
+Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInEnglish]' passed (202.961 seconds).
+Test Suite 'InsideUITests' passed at 2027-01-01 02:37:28.534.
+	 Executed 1 test, with 0 failures (0 unexpected) in 202.961 (202.968) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2027-01-01 02:37:28.535.
+	 Executed 1 test, with 0 failures (0 unexpected) in 202.961 (202.970) seconds
+Test Suite 'Selected tests' passed at 2027-01-01 02:37:28.537.
+	 Executed 1 test, with 0 failures (0 unexpected) in 202.961 (202.971) seconds
+2027-01-01 02:37:37.730 xcodebuild[46575:127344] [MT] IDETestOperationsObserverDebug: 261.359 elapsed -- Testing started completed.
+2027-01-01 02:37:37.730 xcodebuild[46575:127344] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 02:37:37.730 xcodebuild[46575:127344] [MT] IDETestOperationsObserverDebug: 261.359 sec, +261.359 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-InsideLyingInEnglish.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
