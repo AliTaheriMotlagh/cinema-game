@@ -1,0 +1,52 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "29FC47EE-EBC0-4287-9347-3EAD5C99F2E8",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2027-01-01 at 12.12.53 AM",
+        "timestamp" : 1798762373.412
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "2DD2BA54-8E1F-4B23-9380-8C078261F542.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2027-01-01 at 12.11.24 AM.mp4",
+        "timestamp" : 1798762284.178
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "D19CF6DA-4F7D-4A78-BC9B-363076CD71BC.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "Complete Issue Description.txt"
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "89B83893-9A54-4924-B535-AF8F24B4C309.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.rollcredits_0_FE36A093-D72E-4D31-888B-1F0EFA7FDE30.game",
+        "timestamp" : 1798762404.01
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "657B00EF-130B-4EE9-AF88-7369FE6414F9",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "UI Snapshot 2027-01-01 at 12.13.24 AM",
+        "timestamp" : 1798762404.01
+      }
+    ],
+    "testIdentifier" : "RollCreditsUITests/testFirstDayOnTheSet()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/RollCreditsUITests/testFirstDayOnTheSet"
+  }
+]

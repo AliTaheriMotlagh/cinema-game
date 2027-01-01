@@ -4,3 +4,8 @@ PASS lint (15 s)
 PASS ios (493 s)
 Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:48:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
 try-testFirstDayOnTheSet on iPhone 17e, iOS-26-5
+AppUITests/RollCreditsUITests.swift:522: error: -[RollCreditsUITests.RollCreditsUITests testFirstDayOnTheSet] : Failed to synthesize event: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: TextField, {{74.5, 307.5}, {261.0, 47.0}}, identifier: 'name', placeholderValue: 'Your name'
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstDayOnTheSet]' failed (156.338 seconds).
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+FAIL try-testFirstDayOnTheSet (498 s)

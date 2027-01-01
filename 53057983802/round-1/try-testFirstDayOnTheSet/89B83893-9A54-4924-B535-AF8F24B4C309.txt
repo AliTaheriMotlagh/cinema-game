@@ -1,0 +1,15 @@
+Application, 0x108049f40, pid: 35619, label: 'Roll Credits' <App element pid: 35619>
+  Window (Main), 0x10804a1c0, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 35619, elementOrHash.elementID: 4431677440.4>
+    Other, 0x10804a440, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 35619, elementOrHash.elementID: 4502399488.5>
+      Other, 0x10804a580, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 35619, elementOrHash.elementID: 4502060032.6>
+        Other, 0x10804a800, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 35619, elementOrHash.elementID: 4431676416.7>
+          Other, 0x10804a940, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 35619, elementOrHash.elementID: 4501815744.8>
+            Other, 0x10804b840, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 35619, elementOrHash.elementID: 4431777536.9>
+            StaticText, 0x10804aa80, {{75.0, 153.7}, {279.3, 67.7}}, label: 'Roll Credits' <AX element pid: 35619, elementOrHash.elementID: 4501458880.10>
+            StaticText, 0x10804bac0, {{75.0, 225.3}, {338.3, 42.0}}, label: 'Learn every job on a film. Earn your name at the end of it.' <AX element pid: 35619, elementOrHash.elementID: 4501459776.11>
+            StaticText, 0x10804bc00, {{75.0, 279.3}, {221.0, 18.7}}, label: 'Whose name goes in the credits?' <AX element pid: 35619, elementOrHash.elementID: 4501462464.12>
+            TextField, 0x108048140, {{74.5, 307.5}, {261.0, 47.0}}, identifier: 'name', placeholderValue: 'Your name' <AX element pid: 35619, elementOrHash.elementID: 4431778816.13>
+            Button, 0x108048640, {{347.0, 308.0}, {81.0, 46.0}}, identifier: 'begin', label: 'Begin', Disabled <AX element pid: 35619, elementOrHash.elementID: 4501467840.14>
+            Other, 0x10804b200, {{630.7, 14.0}, {152.3, 44.0}}, label: 'Language' <AX element pid: 35619, elementOrHash.elementID: 4502405568.15>
+              Button, 0x108048780, {{635.7, 14.0}, {73.0, 44.0}}, identifier: 'language.en', label: 'English', Selected <AX element pid: 35619, elementOrHash.elementID: 4501470080.16>
+              Button, 0x108049900, {{711.7, 14.0}, {66.3, 44.0}}, identifier: 'language.fa', label: 'فارسی' <AX element pid: 35619, elementOrHash.elementID: 4501271232.17>

@@ -1,0 +1,43 @@
+Failed to synthesize event: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: TextField, {{74.5, 307.5}, {261.0, 47.0}}, identifier: 'name', placeholderValue: 'Your name'
+Element debug description:
+Attributes: TextField, 0x10804bc00, {{74.5, 307.5}, {261.0, 47.0}}, identifier: 'name', placeholderValue: 'Your name', value: Your name
+Element subtree:
+ →TextField, 0x10804bc00, {{74.5, 307.5}, {261.0, 47.0}}, identifier: 'name', placeholderValue: 'Your name', value: Your name
+Path to element:
+ →Application, 0x10804a300, pid: 35619, label: 'Roll Credits'
+  ↳Window (Main), 0x10804a1c0, {{0.0, 0.0}, {844.0, 390.0}}
+   ↳Other, 0x10804a440, {{0.0, 0.0}, {844.0, 390.0}}
+    ↳Other, 0x10804a580, {{0.0, 0.0}, {844.0, 390.0}}
+     ↳Other, 0x10804a800, {{0.0, 0.0}, {844.0, 390.0}}
+      ↳Other, 0x10804a940, {{0.0, 0.0}, {844.0, 390.0}}
+       ↳TextField, 0x10804bc00, {{74.5, 307.5}, {261.0, 47.0}}, identifier: 'name', placeholderValue: 'Your name', value: Your name
+Query chain:
+ →Find: Target Application 'com.rollcredits.game'
+  Output: {
+    Application, 0x1080f5e00, pid: 35619, label: 'Roll Credits'
+  }
+  ↪︎Find: Descendants matching type Any
+    Output: {
+      Window (Main), 0x1080f4140, {{0.0, 0.0}, {844.0, 390.0}}
+      Other, 0x1080f4000, {{0.0, 0.0}, {844.0, 390.0}}
+      Other, 0x1080f7840, {{0.0, 0.0}, {844.0, 390.0}}
+      Other, 0x1080f75c0, {{0.0, 0.0}, {844.0, 390.0}}
+      Other, 0x1080f6d00, {{0.0, 0.0}, {844.0, 390.0}}
+      Other, 0x1080f5680, {{0.0, 0.0}, {844.0, 390.0}}
+      StaticText, 0x1080f57c0, {{75.0, 153.7}, {279.3, 67.7}}, label: 'Roll Credits'
+      StaticText, 0x1080f5900, {{75.0, 225.3}, {338.3, 42.0}}, label: 'Learn every job on a film. Earn your name at the end of it.'
+      StaticText, 0x1080f5a40, {{75.0, 279.3}, {221.0, 18.7}}, label: 'Whose name goes in the credits?'
+      TextField, 0x1080f6300, {{74.5, 307.5}, {261.0, 47.0}}, identifier: 'name', placeholderValue: 'Your name', value: Your name
+      Button, 0x1080f5b80, {{347.0, 308.0}, {81.0, 46.0}}, identifier: 'begin', label: 'Begin', Disabled
+      Other, 0x1080f5180, {{630.7, 14.0}, {152.3, 44.0}}, label: 'Language'
+      Button, 0x1080f5400, {{635.7, 14.0}, {73.0, 44.0}}, identifier: 'language.en', label: 'English', Selected
+      Button, 0x1080f5cc0, {{711.7, 14.0}, {66.3, 44.0}}, identifier: 'language.fa', label: 'فارسی'
+    }
+    ↪︎Find: Elements matching predicate '"name" IN identifiers'
+      Output: {
+        TextField, 0x1080f4dc0, {{74.5, 307.5}, {261.0, 47.0}}, identifier: 'name', placeholderValue: 'Your name', value: Your name
+      }
+      ↪︎Find: First Match
+        Output: {
+          TextField, 0x1080f6f80, {{74.5, 307.5}, {261.0, 47.0}}, identifier: 'name', placeholderValue: 'Your name', value: Your name
+        }

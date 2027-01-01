@@ -452,3 +452,29 @@ Query chain:
 Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstDayOnTheSet]' failed (156.338 seconds).
 2027-01-01 00:13:59.146632+0000 RollCreditsUITests-Runner[35142:95826] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
 2027-01-01 00:13:59.789231+0000 RollCreditsUITests-Runner[35142:103892] [Default] Received confirmation that IDE processed remaining outgoing messages
+2027-01-01 00:14:29.551828+0000 RollCreditsUITests-Runner[38622:106740] [Default] Running tests...
+2027-01-01 00:14:29.628363+0000 RollCreditsUITests-Runner[38622:106986] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+2027-01-01 00:14:30.944153+0000 RollCreditsUITests-Runner[38622:106989] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2027-01-01 00:14:31.007.
+Test Suite 'RollCreditsUITests.xctest' started at 2027-01-01 00:14:31.007.
+Test Suite 'RollCreditsUITests.xctest' passed at 2027-01-01 00:14:31.007.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2027-01-01 00:14:31.008.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+2027-01-01 00:14:31.606 xcodebuild[31101:86007] [MT] IDETestOperationsObserverDebug: 228.448 elapsed -- Testing started completed.
+2027-01-01 00:14:31.606 xcodebuild[31101:86007] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 00:14:31.606 xcodebuild[31101:86007] [MT] IDETestOperationsObserverDebug: 228.448 sec, +228.448 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-testFirstDayOnTheSet.xcresult
+
+Failing tests:
+	RollCreditsUITests.testFirstDayOnTheSet()
+
+** TEST FAILED **
+
+Testing started
