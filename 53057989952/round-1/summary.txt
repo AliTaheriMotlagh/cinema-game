@@ -21,3 +21,12 @@ tour-inside-fa-lying-on-small on iPhone 17e, iOS-26-5
 frames: 24 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-inside-fa-lying-on-small (396 s)
+PASS package (711 s)
+Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:50:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+    |                                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 355 tests in 63 suites passed after 370.959 seconds.
