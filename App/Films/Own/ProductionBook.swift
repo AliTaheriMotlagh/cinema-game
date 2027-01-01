@@ -84,18 +84,18 @@ struct ProductionBook {
 
     private func pages() -> [AnyView] {
         var out = [fitted(cover)]
-        out += sheets(plan.warnings, atMost: 9) { part, _ in warnings(part) }
+        out += sheets(plan.warnings, atMost: 14) { part, _ in warnings(part) }
         let lists = Breakdown.all(in: film, plan: plan)
         for scene in plan.scenes {
             let work = film.scenes[scene.index]
-            out += sheets(work.script.beats, atMost: 22) { beats, isFirst in script(scene, work.script, beats, isFirst: isFirst) }
-            out += sheets(scene.setups, atMost: 6) { part, _ in board(scene, part) }
+            out += sheets(work.script.beats, atMost: 40) { beats, isFirst in script(scene, work.script, beats, isFirst: isFirst) }
+            out += sheets(scene.setups, atMost: 8) { part, _ in board(scene, part) }
             if let list = lists.first(where: { $0.id == scene.index }) { out.append(fitted(things(scene, list))) }
             out.append(fitted(light(scene, work)))
         }
-        out += sheets(plan.days, atMost: 5) { part, _ in days(part) }
+        out += sheets(plan.days, atMost: 12) { part, _ in days(part) }
         let answered = Checklist.answered(in: film, plan: plan).union(film.ticks ?? [])
-        out += sheets(Checklist.lists(for: film, plan: plan), atMost: 3) { part, _ in todo(part, answered) }
+        out += sheets(Checklist.lists(for: film, plan: plan), atMost: 4) { part, _ in todo(part, answered) }
         if film.own?.kit?.prices.values.contains(where: { $0 > 0 }) == true { out.append(fitted(bill)) }
         return out
     }

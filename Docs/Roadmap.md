@@ -201,7 +201,7 @@ the game runs seven days on a phone and then has to be put on it again with `./i
 
 ## Small things
 
-- A name typed in Persian on a Mac, the boom lesson, and the days in the PDF of one's own film have not been looked at.
+- A name typed in Persian on a Mac and the boom lesson have not been looked at.
 - The PDF puts as much on a page as there is room for (`ProductionBook.sheets`). Nobody has printed a very long film of their own yet.
 - Any walk of `Tools/tour.sh` runs in the workshop by its long name, like `tour-house-fa-lying-on-mac`. `house`, `voices`, `menus` and `floor` have not been run there since 2.1.
 - Motions that nobody uses can be taken out of `Content/clips.*`.
