@@ -7509,3 +7509,407 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testShootingDay]' started.
     t =    25.55s     Find the "beat.0" Any
     t =    25.73s     Check for interrupting elements affecting "beat.0" Button
     t =    25.95s     Synthesize event
+    t =    26.40s     Wait for com.rollcredits.game to idle
+    t =    26.41s Waiting 20.0s for "verb.determined" Any to exist
+    t =    27.42s     Checking `Expect predicate `existsNoRetry == 1` for object "verb.determined" Any`
+    t =    27.42s         Checking existence of `"verb.determined" Any`
+    t =    28.54s Tap "verb.determined" Any
+    t =    28.54s     Wait for com.rollcredits.game to idle
+    t =    28.54s     Find the "verb.determined" Any
+    t =    29.15s     Check for interrupting elements affecting "verb.determined" Button
+    t =    29.45s     Synthesize event
+    t =    29.79s     Wait for com.rollcredits.game to idle
+    t =    30.16s Added attachment named 'A note'
+    t =    30.16s Waiting 20.0s for "giveNote" Any to exist
+    t =    31.21s     Checking `Expect predicate `existsNoRetry == 1` for object "giveNote" Any`
+    t =    31.22s         Checking existence of `"giveNote" Any`
+    t =    31.82s Tap "giveNote" Any
+    t =    31.82s     Wait for com.rollcredits.game to idle
+    t =    31.83s     Find the "giveNote" Any
+    t =    32.25s     Check for interrupting elements affecting "giveNote" Button
+    t =    32.49s     Synthesize event
+    t =    32.82s     Wait for com.rollcredits.game to idle
+    t =    32.83s Find the "beat.0" Any
+    t =    33.18s Waiting 20.0s for "rehearse" Any to exist
+    t =    34.25s     Checking `Expect predicate `existsNoRetry == 1` for object "rehearse" Any`
+    t =    34.25s         Checking existence of `"rehearse" Any`
+    t =    34.69s Tap "rehearse" Any
+    t =    34.69s     Wait for com.rollcredits.game to idle
+    t =    34.70s     Find the "rehearse" Any
+    t =    34.80s     Check for interrupting elements affecting "rehearse" Button
+    t =    34.94s     Synthesize event
+    t =    35.27s     Wait for com.rollcredits.game to idle
+    t =    35.35s Waiting 90.0s for "cut" Any to exist
+    t =    36.40s     Checking `Expect predicate `existsNoRetry == 1` for object "cut" Any`
+    t =    36.40s         Checking existence of `"cut" Any`
+    t =    36.68s         Capturing element debug description
+    t =    37.40s     Checking `Expect predicate `existsNoRetry == 1` for object "cut" Any`
+    t =    37.40s         Checking existence of `"cut" Any`
+    t =    37.69s Tap "cut" Any
+    t =    37.69s     Wait for com.rollcredits.game to idle
+    t =    37.70s     Find the "cut" Any
+    t =    37.82s     Check for interrupting elements affecting "cut" Button
+    t =    37.95s     Synthesize event
+    t =    38.31s     Wait for com.rollcredits.game to idle
+    t =    38.32s Waiting 30.0s for "choice.Shots" Any to exist
+    t =    39.37s     Checking `Expect predicate `existsNoRetry == 1` for object "choice.Shots" Any`
+    t =    39.37s         Checking existence of `"choice.Shots" Any`
+    t =    39.74s Tap "choice.Shots" Any
+    t =    39.74s     Wait for com.rollcredits.game to idle
+    t =    39.75s     Find the "choice.Shots" Any
+    t =    39.93s     Check for interrupting elements affecting "choice.Shots" Button
+    t =    40.07s     Synthesize event
+    t =    40.42s     Wait for com.rollcredits.game to idle
+    t =    40.47s Waiting 20.0s for "shot.closeA" Any to exist
+    t =    41.51s     Checking `Expect predicate `existsNoRetry == 1` for object "shot.closeA" Any`
+    t =    41.51s         Checking existence of `"shot.closeA" Any`
+    t =    41.94s Tap "shot.closeA" Any
+    t =    41.94s     Wait for com.rollcredits.game to idle
+    t =    41.95s     Find the "shot.closeA" Any
+    t =    42.19s     Check for interrupting elements affecting "shot.closeA" Button
+    t =    42.38s     Synthesize event
+    t =    42.75s     Wait for com.rollcredits.game to idle
+    t =    42.76s Waiting 20.0s for "roll" Any to exist
+    t =    43.81s     Checking `Expect predicate `existsNoRetry == 1` for object "roll" Any`
+    t =    43.81s         Checking existence of `"roll" Any`
+    t =    44.07s Tap "roll" Any
+    t =    44.07s     Wait for com.rollcredits.game to idle
+    t =    44.08s     Find the "roll" Any
+    t =    44.29s     Check for interrupting elements affecting "roll" Button
+    t =    44.55s     Synthesize event
+    t =    44.99s     Wait for com.rollcredits.game to idle
+    t =    45.01s Waiting 90.0s for "cut" Any to exist
+    t =    46.05s     Checking `Expect predicate `existsNoRetry == 1` for object "cut" Any`
+    t =    46.05s         Checking existence of `"cut" Any`
+    t =    46.51s         Capturing element debug description
+    t =    47.04s     Checking `Expect predicate `existsNoRetry == 1` for object "cut" Any`
+    t =    47.04s         Checking existence of `"cut" Any`
+    t =    47.35s         Capturing element debug description
+    t =    48.09s     Checking `Expect predicate `existsNoRetry == 1` for object "cut" Any`
+    t =    48.09s         Checking existence of `"cut" Any`
+    t =    48.75s Added attachment named 'Rolling'
+    t =    48.77s Waiting 90.0s for "print" Any to exist
+    t =    49.82s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    49.82s         Checking existence of `"print" Any`
+    t =    50.03s         Capturing element debug description
+    t =    50.77s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    50.77s         Checking existence of `"print" Any`
+    t =    50.91s         Capturing element debug description
+    t =    51.86s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    51.86s         Checking existence of `"print" Any`
+    t =    51.99s         Capturing element debug description
+    t =    52.84s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    52.84s         Checking existence of `"print" Any`
+    t =    52.98s         Capturing element debug description
+    t =    53.82s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    53.82s         Checking existence of `"print" Any`
+    t =    53.99s         Capturing element debug description
+    t =    54.84s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    54.84s         Checking existence of `"print" Any`
+    t =    55.00s         Capturing element debug description
+    t =    55.78s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    55.79s         Checking existence of `"print" Any`
+    t =    55.95s         Capturing element debug description
+    t =    56.77s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    56.78s         Checking existence of `"print" Any`
+    t =    56.89s         Capturing element debug description
+    t =    57.86s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    57.86s         Checking existence of `"print" Any`
+    t =    58.10s         Capturing element debug description
+    t =    58.84s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    58.84s         Checking existence of `"print" Any`
+    t =    59.28s         Capturing element debug description
+    t =    59.79s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    59.79s         Checking existence of `"print" Any`
+    t =    59.91s         Capturing element debug description
+    t =    60.85s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    60.85s         Checking existence of `"print" Any`
+    t =    61.04s         Capturing element debug description
+    t =    61.77s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    61.77s         Checking existence of `"print" Any`
+    t =    62.23s         Capturing element debug description
+    t =    62.82s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    62.82s         Checking existence of `"print" Any`
+    t =    62.98s         Capturing element debug description
+    t =    63.84s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    63.84s         Checking existence of `"print" Any`
+    t =    64.15s         Capturing element debug description
+    t =    64.79s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    64.79s         Checking existence of `"print" Any`
+    t =    65.00s         Capturing element debug description
+    t =    65.82s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    65.83s         Checking existence of `"print" Any`
+    t =    66.03s         Capturing element debug description
+    t =    66.77s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    66.78s         Checking existence of `"print" Any`
+    t =    66.95s         Capturing element debug description
+    t =    67.79s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    67.79s         Checking existence of `"print" Any`
+    t =    67.98s         Capturing element debug description
+    t =    68.83s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    68.83s         Checking existence of `"print" Any`
+    t =    69.13s         Capturing element debug description
+    t =    69.85s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    69.85s         Checking existence of `"print" Any`
+    t =    69.98s         Capturing element debug description
+    t =    70.80s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    70.80s         Checking existence of `"print" Any`
+    t =    71.35s         Capturing element debug description
+    t =    71.77s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    71.77s         Checking existence of `"print" Any`
+    t =    72.76s         Capturing element debug description
+    t =    72.96s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    72.96s         Checking existence of `"print" Any`
+    t =    73.77s         Capturing element debug description
+    t =    74.81s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    74.81s         Checking existence of `"print" Any`
+    t =    75.23s         Capturing element debug description
+    t =    75.84s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    75.84s         Checking existence of `"print" Any`
+    t =    76.30s         Capturing element debug description
+    t =    76.83s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    76.83s         Checking existence of `"print" Any`
+    t =    77.06s         Capturing element debug description
+    t =    77.79s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    77.79s         Checking existence of `"print" Any`
+    t =    77.95s         Capturing element debug description
+    t =    78.79s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    78.79s         Checking existence of `"print" Any`
+    t =    78.98s         Capturing element debug description
+    t =    79.85s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    79.85s         Checking existence of `"print" Any`
+    t =    80.06s         Capturing element debug description
+    t =    80.77s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    80.77s         Checking existence of `"print" Any`
+    t =    80.97s         Capturing element debug description
+    t =    81.79s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    81.79s         Checking existence of `"print" Any`
+    t =    82.21s         Capturing element debug description
+    t =    82.85s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    82.85s         Checking existence of `"print" Any`
+    t =    83.11s         Capturing element debug description
+    t =    83.84s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    83.84s         Checking existence of `"print" Any`
+    t =    84.01s         Capturing element debug description
+    t =    84.86s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    84.86s         Checking existence of `"print" Any`
+    t =    84.97s         Capturing element debug description
+    t =    85.80s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    85.80s         Checking existence of `"print" Any`
+    t =    85.92s         Capturing element debug description
+    t =    86.78s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    86.78s         Checking existence of `"print" Any`
+    t =    86.89s         Capturing element debug description
+    t =    87.85s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    87.85s         Checking existence of `"print" Any`
+    t =    87.97s         Capturing element debug description
+    t =    88.84s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    88.84s         Checking existence of `"print" Any`
+    t =    89.14s         Capturing element debug description
+    t =    89.77s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    89.77s         Checking existence of `"print" Any`
+    t =    89.94s         Capturing element debug description
+    t =    90.86s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    90.87s         Checking existence of `"print" Any`
+    t =    91.86s         Capturing element debug description
+    t =    92.83s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    92.83s         Checking existence of `"print" Any`
+    t =    93.14s         Capturing element debug description
+    t =    93.85s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    94.00s         Checking existence of `"print" Any`
+    t =    94.87s         Capturing element debug description
+    t =    95.78s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    95.78s         Checking existence of `"print" Any`
+    t =    96.04s         Capturing element debug description
+    t =    96.78s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    96.78s         Checking existence of `"print" Any`
+    t =    96.93s         Capturing element debug description
+    t =    97.79s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    97.79s         Checking existence of `"print" Any`
+    t =    97.91s         Capturing element debug description
+    t =    98.84s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    98.85s         Checking existence of `"print" Any`
+    t =    99.19s         Capturing element debug description
+    t =    99.81s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =    99.81s         Checking existence of `"print" Any`
+    t =   100.16s         Capturing element debug description
+    t =   100.79s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =   100.79s         Checking existence of `"print" Any`
+    t =   100.94s         Capturing element debug description
+    t =   101.79s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =   101.79s         Checking existence of `"print" Any`
+    t =   102.04s         Capturing element debug description
+    t =   102.77s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =   102.77s         Checking existence of `"print" Any`
+    t =   102.97s         Capturing element debug description
+    t =   103.83s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =   103.85s         Checking existence of `"print" Any`
+    t =   104.15s         Capturing element debug description
+    t =   104.79s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =   104.79s         Checking existence of `"print" Any`
+    t =   104.95s         Capturing element debug description
+    t =   105.77s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =   105.77s         Checking existence of `"print" Any`
+    t =   105.95s         Capturing element debug description
+    t =   106.80s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =   106.80s         Checking existence of `"print" Any`
+    t =   106.96s         Capturing element debug description
+    t =   107.79s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =   107.79s         Checking existence of `"print" Any`
+    t =   107.98s         Capturing element debug description
+    t =   108.84s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =   108.84s         Checking existence of `"print" Any`
+    t =   109.06s         Capturing element debug description
+    t =   109.79s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =   109.79s         Checking existence of `"print" Any`
+    t =   109.88s         Capturing element debug description
+    t =   110.82s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =   110.82s         Checking existence of `"print" Any`
+    t =   110.90s         Capturing element debug description
+    t =   111.84s     Checking `Expect predicate `existsNoRetry == 1` for object "print" Any`
+    t =   111.84s         Checking existence of `"print" Any`
+    t =   111.92s Tap "print" Any
+    t =   111.92s     Wait for com.rollcredits.game to idle
+    t =   111.94s     Find the "print" Any
+    t =   112.05s     Check for interrupting elements affecting "print" Button
+    t =   112.15s     Synthesize event
+    t =   112.50s     Wait for com.rollcredits.game to idle
+    t =   112.51s Waiting 2.0s for "answer.0" Any to exist
+    t =   113.56s     Checking `Expect predicate `existsNoRetry == 1` for object "answer.0" Any`
+    t =   113.56s         Checking existence of `"answer.0" Any`
+    t =   114.05s Tap "answer.0" Any
+    t =   114.05s     Wait for com.rollcredits.game to idle
+    t =   114.06s     Find the "answer.0" Any
+    t =   114.48s     Check for interrupting elements affecting "answer.0" Button
+    t =   114.65s     Synthesize event
+    t =   115.01s     Wait for com.rollcredits.game to idle
+    t =   115.05s Waiting 2.0s for "answer.0" Any to exist
+    t =   116.09s     Checking `Expect predicate `existsNoRetry == 1` for object "answer.0" Any`
+    t =   116.09s         Checking existence of `"answer.0" Any`
+    t =   116.62s         Capturing element debug description
+    t =   117.05s     Checking `Expect predicate `existsNoRetry == 1` for object "answer.0" Any`
+    t =   117.06s         Checking existence of `"answer.0" Any`
+    t =   117.38s         Capturing element debug description
+    t =   117.38s     Checking existence of `"answer.0" Any`
+    t =   117.75s Collecting debug information to assist test failure triage
+    t =   117.75s     Requesting snapshot of accessibility hierarchy for app with pid 32646
+    t =   117.92s Find the "shot.closeA" Any
+    t =   118.09s Waiting 20.0s for "wrap" Any to exist
+    t =   119.12s     Checking `Expect predicate `existsNoRetry == 1` for object "wrap" Any`
+    t =   119.12s         Checking existence of `"wrap" Any`
+    t =   119.40s Tap "wrap" Any
+    t =   119.40s     Wait for com.rollcredits.game to idle
+    t =   119.40s     Find the "wrap" Any
+    t =   119.55s     Check for interrupting elements affecting "wrap" Button
+    t =   119.72s     Synthesize event
+    t =   120.14s     Wait for com.rollcredits.game to idle
+    t =   120.16s Waiting 90.0s for "skip" Any to exist
+    t =   121.22s     Checking `Expect predicate `existsNoRetry == 1` for object "skip" Any`
+    t =   121.23s         Checking existence of `"skip" Any`
+    t =   121.37s         Capturing element debug description
+    t =   122.24s     Checking `Expect predicate `existsNoRetry == 1` for object "skip" Any`
+    t =   122.24s         Checking existence of `"skip" Any`
+    t =   122.35s         Capturing element debug description
+    t =   123.20s     Checking `Expect predicate `existsNoRetry == 1` for object "skip" Any`
+    t =   123.20s         Checking existence of `"skip" Any`
+    t =   123.33s         Capturing element debug description
+    t =   124.20s     Checking `Expect predicate `existsNoRetry == 1` for object "skip" Any`
+    t =   124.21s         Checking existence of `"skip" Any`
+    t =   124.90s         Capturing element debug description
+    t =   125.22s     Checking `Expect predicate `existsNoRetry == 1` for object "skip" Any`
+    t =   125.22s         Checking existence of `"skip" Any`
+    t =   125.34s Tap "skip" Any
+    t =   125.34s     Wait for com.rollcredits.game to idle
+    t =   125.34s     Find the "skip" Any
+    t =   125.42s     Check for interrupting elements affecting "skip" Button
+    t =   125.54s     Synthesize event
+    t =   125.89s     Wait for com.rollcredits.game to idle
+    t =   126.19s Waiting 30.0s for "score" Any to exist
+    t =   127.24s     Checking `Expect predicate `existsNoRetry == 1` for object "score" Any`
+    t =   127.24s         Checking existence of `"score" Any`
+    t =   127.71s Added attachment named 'The morning after'
+    t =   127.72s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testShootingDay]' passed (129.387 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testSolvedBoard]' started.
+    t =     0.00s Start Test at 2027-01-01 01:28:48.314
+    t =     0.09s Set Up
+    t =     0.25s Open com.rollcredits.game
+    t =     0.26s     Launch com.rollcredits.game
+    t =     0.26s         Terminate com.rollcredits.game:32646
+    t =     4.55s             Interface orientation changed to Portrait
+2027-01-01 01:28:53.982 xcodebuild[36746:96695] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-01 01:28:53.990 xcodebuild[36746:96695] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     6.87s         Interface orientation changed to Landscape Right
+    t =     7.49s         Setting up automation session
+    t =    11.40s         Wait for com.rollcredits.game to idle
+    t =    17.56s Waiting 20.0s for "start" Any to exist
+    t =    18.59s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =    18.59s         Checking existence of `"start" Any`
+    t =    18.82s Tap "start" Any
+    t =    18.82s     Wait for com.rollcredits.game to idle
+    t =    18.83s     Find the "start" Any
+    t =    18.91s     Check for interrupting elements affecting "start" Button
+    t =    19.04s     Synthesize event
+    t =    19.37s     Wait for com.rollcredits.game to idle
+    t =    19.38s Waiting 20.0s for "card.o1" Any to exist
+    t =    20.43s     Checking `Expect predicate `existsNoRetry == 1` for object "card.o1" Any`
+    t =    20.43s         Checking existence of `"card.o1" Any`
+    t =    20.60s Tap "card.o1" Any
+    t =    20.60s     Wait for com.rollcredits.game to idle
+    t =    20.60s     Find the "card.o1" Any
+    t =    20.80s     Check for interrupting elements affecting "card.o1" Button
+    t =    20.91s     Synthesize event
+    t =    21.22s     Wait for com.rollcredits.game to idle
+    t =    21.22s Waiting 20.0s for "place.d1" Any to exist
+    t =    22.25s     Checking `Expect predicate `existsNoRetry == 1` for object "place.d1" Any`
+    t =    22.25s         Checking existence of `"place.d1" Any`
+    t =    22.37s Tap "place.d1" Any
+    t =    22.37s     Wait for com.rollcredits.game to idle
+    t =    22.38s     Find the "place.d1" Any
+    t =    22.56s     Check for interrupting elements affecting "place.d1" Button
+    t =    22.63s     Synthesize event
+    t =    22.95s     Wait for com.rollcredits.game to idle
+    t =    22.96s Waiting 20.0s for "card.o2" Any to exist
+    t =    24.00s     Checking `Expect predicate `existsNoRetry == 1` for object "card.o2" Any`
+    t =    24.00s         Checking existence of `"card.o2" Any`
+    t =    24.21s Tap "card.o2" Any
+    t =    24.21s     Wait for com.rollcredits.game to idle
+    t =    24.21s     Find the "card.o2" Any
+    t =    24.46s     Check for interrupting elements affecting "card.o2" Button
+    t =    24.60s     Synthesize event
+    t =    24.90s     Wait for com.rollcredits.game to idle
+    t =    24.91s Waiting 20.0s for "place.d1" Any to exist
+    t =    25.93s     Checking `Expect predicate `existsNoRetry == 1` for object "place.d1" Any`
+    t =    25.93s         Checking existence of `"place.d1" Any`
+    t =    26.01s Tap "place.d1" Any
+    t =    26.01s     Wait for com.rollcredits.game to idle
+    t =    26.02s     Find the "place.d1" Any
+    t =    26.07s     Check for interrupting elements affecting "place.d1" Button
+    t =    26.15s     Synthesize event
+    t =    26.45s     Wait for com.rollcredits.game to idle
+    t =    26.45s Waiting 20.0s for "card.o3" Any to exist
+    t =    27.50s     Checking `Expect predicate `existsNoRetry == 1` for object "card.o3" Any`
+    t =    27.50s         Checking existence of `"card.o3" Any`
+    t =    27.66s Tap "card.o3" Any
+    t =    27.66s     Wait for com.rollcredits.game to idle
+    t =    27.67s     Find the "card.o3" Any
+    t =    27.86s     Check for interrupting elements affecting "card.o3" Button
+    t =    27.95s     Synthesize event
+    t =    28.26s     Wait for com.rollcredits.game to idle
+    t =    28.26s Waiting 20.0s for "place.d1" Any to exist
+    t =    29.31s     Checking `Expect predicate `existsNoRetry == 1` for object "place.d1" Any`
+    t =    29.31s         Checking existence of `"place.d1" Any`
+    t =    29.42s Tap "place.d1" Any
+    t =    29.42s     Wait for com.rollcredits.game to idle
+    t =    29.42s     Find the "place.d1" Any
+    t =    29.54s     Check for interrupting elements affecting "place.d1" Button
+    t =    29.62s     Synthesize event
+    t =    29.92s     Wait for com.rollcredits.game to idle
+    t =    29.93s Waiting 20.0s for "card.s1" Any to exist
+    t =    30.96s     Checking `Expect predicate `existsNoRetry == 1` for object "card.s1" Any`
+    t =    30.97s         Checking existence of `"card.s1" Any`
+    t =    31.20s Tap "card.s1" Any
+    t =    31.20s     Wait for com.rollcredits.game to idle
+    t =    31.20s     Find the "card.s1" Any
+    t =    31.37s     Check for interrupting elements affecting "card.s1" Button
+    t =    31.44s     Synthesize event
