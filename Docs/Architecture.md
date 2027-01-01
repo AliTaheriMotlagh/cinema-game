@@ -200,8 +200,8 @@ everything else: every platform, every tour, and another round whenever new code
 `workshop-results`.
 
 Suites of package tests run at the same moment, and only the tests within a `.serialized` suite come one after another. So a suite never uses the
-bench (`StageBench`) or any other store of another one: each opens its own. Two suites at one bench once stood still together, now and then, and a
-release was held up by it. When the tests stand still on a Mac, `Tools/ci/round.sh` writes down which of them have not ended (`Tools/ci/unfinished.py`).
+bench (`StageBench`) or any other store of another one: each opens its own. Two suites at one bench stood still together now and then, each holding
+pictures that the other one waited for (`StageRenderer.waitUntilIdle`), and held up a release. When the tests stand still on a Mac, `Tools/ci/round.sh` writes down which of them have not ended (`Tools/ci/unfinished.py`).
 
 ## Picture
 
