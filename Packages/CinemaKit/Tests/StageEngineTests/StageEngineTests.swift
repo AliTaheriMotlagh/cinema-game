@@ -71,7 +71,7 @@ extension ChipTests {
             #expect(abs(open - closed - 1) < 0.12)
         }
 
-        @Test("Every set renders a picture with something in it", arguments: ["office", "living", "alley", "desert", "stage", "cafe", "interview", "ward", "school", "yard", "bureau", "parlour", "cinema", "roof"])
+        @Test("Every set renders a picture with something in it", arguments: ["office", "living", "alley", "desert", "stage", "cafe", "interview", "ward", "school", "yard", "bureau", "parlour", "cinema", "vault", "roof"])
         func sets(id: String) throws {
             let manifest = try bench.content.manifest(id), isByDay = ["living", "desert", "yard", "school"].contains(id)
             #expect(manifest.marks.count >= 4)
@@ -217,7 +217,7 @@ extension ChipTests {
         }
 
         /// The two spare bits of a normal say how little light gets there. Without them the sky shines on teeth from inside.
-        @Test("No light gets into a mouth from the inside", arguments: ["anna", "bruno", "kian", "navid", "yusef", "laleh", "frank", "helen", "ines", "julian", "leo", "mara", "mina", "nora", "otis", "ruth", "sam", "theo", "viktor", "walter"])
+        @Test("No light gets into a mouth from the inside", arguments: ["anna", "bruno", "kian", "navid", "yusef", "laleh", "anton", "bare", "frank", "helen", "ines", "julian", "leo", "mara", "mina", "nora", "otis", "ruth", "sam", "theo", "viktor", "walter"])
         func mouths(_ cast: String) throws {
             struct Listing: Decodable { var vertexCount: Int }
             let folder = StageContent.locate().appending(path: "actors"), count = try JSONDecoder().decode(Listing.self, from: Data(contentsOf: folder.appending(path: "\(cast).json"))).vertexCount

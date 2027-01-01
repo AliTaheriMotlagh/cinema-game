@@ -156,6 +156,8 @@ public extension FilmProject {
         case "uniform": ScoreSettings(tempo: 66, minor: 0.45, tension: 0.05, density: 0.35, seed: 127)
         case "author": ScoreSettings(tempo: 88, minor: 0.3, tension: 0.15, density: 0.35, seed: 131)
         case "park": ScoreSettings(tempo: 58, minor: 0.6, tension: 0.05, density: 0.35, seed: 137)
+        case "mask": ScoreSettings(tempo: 72, minor: 0.95, tension: 0.6, density: 0.35, seed: 181)
+        case "oath": ScoreSettings(tempo: 54, minor: 0.85, tension: 0.25, density: 0.3, seed: 191)
         case "murder": ScoreSettings(tempo: 64, minor: 0.95, tension: 0.5, density: 0.2, seed: 139)
         case "ring": ScoreSettings(tempo: 124, minor: 0.1, tension: 0.05, density: 0.5, seed: 149)
         case "thousand": ScoreSettings(tempo: 104, minor: 0.15, tension: 0.15, density: 0.4, seed: 151)

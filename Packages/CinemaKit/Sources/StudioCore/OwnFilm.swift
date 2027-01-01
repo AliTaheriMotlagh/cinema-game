@@ -185,6 +185,7 @@ public extension ScriptScene {
         case "bureau": "A film company of 1933"
         case "parlour": "A house of 1933"
         case "cinema": "A picture house of 1933"
+        case "vault": "A vault below the opera"
         case "roof": "A roof over the city"
         default: "An empty stage"
         }

@@ -65,7 +65,7 @@ public struct SceneRun: Sendable {
         guard id != FloorWorld.player else { return }
         // Whoever comes second waits a step beside the first.
         let corner = world.plan.corner, beside = SIMD2<Float>(cos(corner.facing), -sin(corner.facing)) * Float(parts.count - 1) * 0.8
-        world.floor.add(id, cast: cast, isFemale: CastMember.named(cast).isFemale, at: corner.place + beside, facing: corner.facing)
+        world.floor.add(id, cast: Act.face(of: cast, wearing: Staging.of(script.id).wears[part]), isFemale: CastMember.named(cast).isFemale, at: corner.place + beside, facing: corner.facing)
         world.floor.tell(id, wayTo(part, world))
     }
 
@@ -428,6 +428,8 @@ public struct SceneRun: Sendable {
         play = nil
         for (part, id) in parts.sorted(by: { $0.key < $1.key }) {
             guard let mark = script.mark(part, in: world.manifest), id != FloorWorld.player else { continue }
+            // The mask is on again.
+            world.floor.change(id) { $0.cast = Act.face(of: CastMember.named($0.cast).id, wearing: Staging.of(script.id).wears[part]) }
             // With their eyes on the other one again, or on nothing.
             let way = facing(part, world), ahead = mark.position + SIMD3(sin(way) * 4, 1.5, cos(way) * 4)
             let gaze: ActorTrack.Gaze.Target = parts.first { $0.key != part }.map { .actor($0.value) } ?? .point(ahead)

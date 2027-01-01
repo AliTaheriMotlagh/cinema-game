@@ -67,7 +67,7 @@ public struct SetFloor: Sendable {
         /// The part in a scene, the name of a crew member, or "player".
         public let id: String
         /// Whose body it is.
-        public let cast: String
+        public internal(set) var cast: String
         public let isFemale: Bool
         public internal(set) var walker: Walker
         public internal(set) var track: ActorTrack

@@ -523,12 +523,12 @@ class Vault:
     mirror = None
     probes = {"low": [-3.05, 0.3, -2.5], "high": [3.05, 3.6, 3.0], "spacing": 0.7, "rays": 144, "patch": 0.3}
     UP, DEEP = 0.26, -1.3
-    marks = [mark("organ", "At the organ", 0.5, -1.3, 90, "sit", y=0.26), mark("behind", "Behind the bench", 0.02, -1.34, 86, y=0.26), mark("listening", "A step behind the bench", -0.62, -1.02, 72, y=0.26),
-             mark("door", "In the door", -2.0, -2.2, 42, y=0.26), mark("curtain", "At the curtain", -0.95, -1.95, 50, y=0.26), mark("stand", "Beside the music stand", -0.72, -1.75, 20, y=0.26),
-             mark("before", "Before the organ", 0.52, -0.5, -40, y=0.26), mark("edge", "At the edge of the steps", -0.45, -0.25, 126, y=0.26), mark("steps", "On the lower step", -0.7, 0.34, 128, y=0.13),
-             mark("rug", "On the carpet below the steps", -0.75, 1.0, 138), mark("candles", "At the candles", 1.55, 1.05, -110), mark("centre", "Below the steps", 0.3, 1.6, 180)]
+    marks = [mark("organ", "At the organ", 0.5, -1.3, 90, "sit", y=0.26), mark("behind", "Behind the bench", -0.02, -1.33, 88, y=0.26), mark("listening", "A step behind the bench", -0.5, -1.3, 88, y=0.26),
+             mark("door", "In the door", -2.0, -2.2, 42, y=0.26), mark("curtain", "Before the curtain", -0.98, -1.0, 6, y=0.26), mark("stand", "Beside the music stand", -0.72, -1.8, 20, y=0.26),
+             mark("before", "Before the organ", 0.0, -0.62, -24, y=0.26), mark("edge", "At the edge of the steps", -0.5, -0.2, 160, y=0.26), mark("steps", "Over the carpet", -0.36, 0.36, -32, y=0.13),
+             mark("rug", "On the carpet below the steps", -0.75, 1.0, 158), mark("pillar", "At the pillar", 1.98, 0.84, 148), mark("candles", "Near the candles", 1.12, 1.18, 78), mark("centre", "Below the steps", 0.3, 1.6, 180)]
     practicals = [practical("lamp", "Pierced lamp under the vault", [-0.62, 2.62, -1.5], [0, -1, 0], (0.2, 0.2), 420, 2150, 175, shadow=False),
-                  practical("candles", "Candles on the chest", [2.42, 1.95, 0.72], [-1, -0.1, -0.5], (0.35, 0.25), 520, 1950, 178, many=True),
+                  practical("candles", "Candles on the chest", [2.5, 1.95, 0.76], [-1, -0.1, -0.5], (0.35, 0.25), 520, 1950, 178, many=True),
                   practical("organ", "Candle at the organ", [1.5, 1.86, -0.86], [-1, -0.45, -0.35], (0.05, 0.08), 260, 1950, 176, shadow=False),
                   practical("passage", "Light behind the door", [-2.0, 2.3, -3.02], [0, -0.55, -1], (0.6, 0.3), 900, 2350, 170, shadow=False)]
 
@@ -581,13 +581,18 @@ class Vault:
             part += step
 
         # On the right, a dark chest with books on it and a stand with many candles.
-        b.borrow("office", "drawers", 2.72, 0.95, yaw=0, scale=0.92, item="chest")
-        self.candles(b, iron, 2.42, 1.0, 0.72)
+        self.cabinet(b, lib, wood, brass, 2.66, 0.97, out=-1, wide=0.84, item="chest", floor=0.0)
+        # Behind it a pillar at the end of the steps: he leans his forehead on it when he cannot look at her any more.
+        b.boxes(stone, [((2.5, 1.84, 0.215), (0.6, 3.72, 0.47))], item="pillar", tile=3.0)
+        b.boxes(trim, [((2.5, 0.09, 0.215), (0.68, 0.18, 0.55)), ((2.5, 2.86, 0.215), (0.68, 0.14, 0.55))], item="pillar", tile=1.2)
+        # On the upper floor, left of the door, a dark cabinet with a painted urn on it.
+        self.cabinet(b, lib, wood, brass, -2.94, -1.62), self.urn(b, -2.94, self.UP + 1.003, -1.62)
+        self.candles(b, iron, 2.5, 1.003, 0.76)
         r = random.Random(3)
         y = 1.005
         for i in range(5):
             size = (r.uniform(0.15, 0.2), r.uniform(0.028, 0.05), r.uniform(0.2, 0.26))
-            b.boxes(plain(f"old book {i}", [(0.16, 0.05, 0.04), (0.07, 0.09, 0.07), (0.2, 0.13, 0.07), (0.05, 0.05, 0.08), (0.14, 0.09, 0.05)][i], 0.7), [((2.72 + r.uniform(-0.02, 0.02), y + size[1] / 2, 1.28), size, r.uniform(-22, 22))], item="old books", tile=0.4)
+            b.boxes(plain(f"old book {i}", [(0.16, 0.05, 0.04), (0.07, 0.09, 0.07), (0.2, 0.13, 0.07), (0.05, 0.05, 0.08), (0.14, 0.09, 0.05)][i], 0.7), [((2.64 + r.uniform(-0.02, 0.02), y + size[1] / 2, 1.21), size, r.uniform(-22, 22))], item="old books", tile=0.4)
             y += size[1]
 
     @staticmethod
@@ -652,6 +657,27 @@ class Vault:
         x_foot = x_top * (1 - 0.5 * fall) + 0.5 * fall * (-1.50 + (u - 0.57) / 0.43 * 0.98) + 0.03
         hang(heavy, "curtain", list(zip(x_top, x_foot)), [h + 0.02] * n, foot, z, 62, 0.042, 18)
         hang(heavy, "curtain", list(zip(x_top, x_top)), [h + 0.02] * n, [h - 0.22 - 0.05 * math.sin(t * 17) for t in u], z + 0.055, 58, 0.02, 5, 0.7)
+
+    @staticmethod
+    def cabinet(b, lib, wood, brass, x, z, out=1, wide=0.66, item="cabinet", floor=None):
+        """A narrow cabinet of ebony with fittings of brass: a drawer, and below it a door. `out` is the side to which it opens, along X."""
+        y, deep, tall = Vault.UP if floor is None else floor, 0.42, 1.02
+        front = x + out * deep / 2
+        b.boxes(wood, [((x, y + tall / 2, z), (deep, tall - 0.1, wide)), ((x, y + 0.03, z), (deep + 0.05, 0.06, wide + 0.05)), ((x, y + tall - 0.035, z), (deep + 0.07, 0.035, wide + 0.08)), ((x, y + tall - 0.075, z), (deep + 0.03, 0.045, wide + 0.04))], item=item, tile=0.8)
+        b.boxes(wood, [((front + out * 0.006, y + 0.40, z), (0.014, 0.58, wide - 0.2)), ((front + out * 0.012, y + 0.40, z), (0.014, 0.50, wide - 0.28)), ((front + out * 0.008, y + 0.81, z), (0.016, 0.16, wide - 0.14))], item=item, tile=0.6)
+        frame = [(front + out * 0.021, y + 0.40 + a * 0.25, z + c * (wide / 2 - 0.14)) for a, c in ((-1, -1), (-1, 1), (1, 1), (1, -1))]
+        tubes(b, brass, [(frame + frame[:1], 0.006)], item, 6), balls(b, brass, [(front + out * 0.022, y + 0.46, z + wide / 2 - 0.17)] + [(front + out * 0.03, y + 0.81, z + s * wide * 0.2) for s in (-1, 1)], 0.014, item)
+        tubes(b, brass, [([(front + out * 0.012, y + 0.14, z + s * (wide / 2 - 0.035)), (front + out * 0.022, y + 0.5, z + s * (wide / 2 - 0.035)), (front + out * 0.012, y + 0.9, z + s * (wide / 2 - 0.035))], 0.011) for s in (-1, 1)], item, 8)
+
+    @staticmethod
+    def urn(b, x, y, z):
+        """Painted china on a gilded foot, with two handles."""
+        glaze, gold = plain("painted china", [0.10, 0.13, 0.2], 0.22), plain("gilded", [0.62, 0.43, 0.17], 0.3, 1.0)
+        b.turned(gold, (x, y, z), [(0.07, 0), (0.072, 0.012), (0.05, 0.024), (0.026, 0.05), (0.022, 0.075), (0.034, 0.09)], sides=34, item="urn", baked=False)
+        b.turned(glaze, (x, y + 0.09, z), [(0.034, 0), (0.07, 0.03), (0.094, 0.09), (0.098, 0.13), (0.085, 0.175), (0.052, 0.21), (0.04, 0.235), (0.041, 0.255)], sides=34, item="urn", baked=False)
+        b.turned(gold, (x, y + 0.343, z), [(0.041, 0), (0.046, 0.012), (0.066, 0.03), (0.07, 0.036), (0.058, 0.037), (0.04, 0.02)], sides=34, item="urn", baked=False)
+        b.turned(gold, (x, y + 0.175, z), [(0.0955, 0), (0.1005, 0.008), (0.1005, 0.03), (0.0975, 0.04)], sides=34, item="urn", baked=False)
+        tubes(b, gold, [([(x, y + 0.35, z + s * 0.045), (x, y + 0.375, z + s * 0.085), (x, y + 0.34, z + s * 0.118), (x, y + 0.28, z + s * 0.115), (x, y + 0.235, z + s * 0.094)], 0.0075) for s in (-1, 1)], "urn", 8)
 
     @staticmethod
     def music_stand(b, wood, iron, x, z):

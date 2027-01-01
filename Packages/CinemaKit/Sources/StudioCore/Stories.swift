@@ -58,7 +58,7 @@ public struct ScriptScene: Codable, Hashable, Identifiable, Sendable {
         }
         return marks.keys.sorted().compactMap { part in
             guard let mark = mark(part, in: manifest), let member = cast[character(part)] else { return nil }
-            var state = ActorState(id: part, cast: member, position: mark.position, facing: mark.facing, posture: mark.posture, wardrobe: wardrobe[character(part)] ?? .one)
+            var state = ActorState(id: part, cast: Act.face(of: member, wearing: staging.wears[part]), position: mark.position, facing: mark.facing, posture: mark.posture, wardrobe: wardrobe[character(part)] ?? .one)
             // Partners face each other whatever the mark says. A chair looks where it looks.
             if mark.posture == .stand, !staging.averted.contains(part), let other = marks.keys.first(where: { $0 != part }), let there = self.mark(other, in: manifest) {
                 let d = there.position - mark.position
@@ -247,7 +247,7 @@ public extension ScriptScene {
     /// Parts as first cast, for lessons and quick starts.
     static let defaultCast: [String: [String: String]] = [
         "subject1": ["a": "kian", "b": "navid"], "secret1": ["a": "laleh", "b": "navid"], "suitor1": ["a": "yusef", "b": "navid"], "screen1": ["a": "yusef", "b": "sam"], "cure1": ["a": "yusef", "b": "kian"], "lesson1": ["a": "kian", "b": "laleh"], "enlist1": ["a": "otis", "b": "navid"], "uniform1": ["a": "ruth", "b": "navid"],
-        "author1": ["a": "walter", "b": "theo"], "park1": ["a": "ruth", "b": "theo"], "murder1": ["a": "otis", "b": "julian"], "ring1": ["a": "julian", "b": "ines"], "thousand1": ["a": "walter", "b": "theo"], "rooftop1": ["a": "ruth", "b": "julian"],
+        "author1": ["a": "walter", "b": "theo"], "park1": ["a": "ruth", "b": "theo"], "murder1": ["a": "otis", "b": "julian"], "ring1": ["a": "julian", "b": "ines"], "thousand1": ["a": "walter", "b": "theo"], "mask1": ["a": "ruth", "b": "anton"], "oath1": ["a": "ruth", "b": "anton"], "rooftop1": ["a": "ruth", "b": "julian"],
         "cemetery1": ["a": "ruth", "b": "sam"],
         "reel1": ["a": "walter", "b": "ines"], "reel2": ["a": "walter", "b": "ines"], "inventory1": ["a": "mara", "b": "sam"],
         "salt1": ["a": "ruth", "b": "otis"], "salt2": ["a": "ruth", "b": "otis"], "notes1": ["a": "sam", "b": "otis"], "chair1": ["a": "mara", "b": "walter"], "chair2": ["a": "mara", "b": "walter"],

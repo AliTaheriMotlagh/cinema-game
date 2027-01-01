@@ -257,12 +257,16 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
     public var isUntouched: Bool { !isOwn && done.isEmpty && decisions.isEmpty && premiere == nil && rule == nil && title == script.title && !scenes.contains { $0.shots.contains(where: \.isPlayers) } }
 
     /// Gives a part to someone else, everywhere. Performances must be rehearsed again.
-    public mutating func recast(_ part: String, as member: String) {
+    public mutating func recast(_ part: String, as face: String) {
+        let member = CastMember.named(face).id
         guard cast[part] != member else { return }
         cast[part] = member
         own?.faces?[part] = member
         for i in scenes.indices where scenes[i].script.people.contains(part) {
-            for k in scenes[i].state.actors.indices where scenes[i].script.character(scenes[i].state.actors[k].id) == part { scenes[i].state.actors[k].cast = member }
+            let wears = Staging.of(scenes[i].script.id).wears
+            for k in scenes[i].state.actors.indices where scenes[i].script.character(scenes[i].state.actors[k].id) == part {
+                scenes[i].state.actors[k].cast = Act.face(of: member, wearing: wears[scenes[i].state.actors[k].id])
+            }
             scenes[i].performance = nil
             scenes[i].shots = []
             scenes[i].cuts = []
@@ -275,7 +279,7 @@ public struct FilmProject: Codable, Hashable, Identifiable, Sendable {
     public mutating func insert(_ work: SceneWork, at index: Int, from footage: FloorPrint) {
         guard scenes.indices.contains(index) else { return }
         scenes[index] = work
-        for actor in work.state.actors where !actor.isExtra { cast[work.script.character(actor.id)] = actor.cast }
+        for actor in work.state.actors where !actor.isExtra { cast[work.script.character(actor.id)] = CastMember.named(actor.cast).id }
         if let part = footage.take.part { acted = (acted ?? []).union([work.script.character(part)]) }
         done.formUnion(footage.jobs)
         premiere = nil

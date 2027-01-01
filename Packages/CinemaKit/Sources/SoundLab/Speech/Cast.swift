@@ -16,6 +16,8 @@ public extension Timbre {
         "navid": Timbre(english: ["M2": 0.9, "F2": 0.1], Build(length: 0.99, pitch: -3.5), persian: ["parisa": 0.55, "mana": 0.45], Build(length: 1.1, pitch: -6.5), pace: 1.08, range: 1.1),
         "yusef": Timbre(english: ["M2": 1.2, "F2": -0.2], Build(length: 1.06, pitch: -7, grain: 0.1), persian: ["parisa": 0.9, "mana": 0.1], Build(length: 1.19, pitch: -10.5, grain: 0.1), pace: 0.92, range: 1),
         "laleh": Timbre(english: ["F2": 0.85, "M2": 0.15], Build(length: 0.97, pitch: -1.5), persian: ["mana": 0.4, "parisa": 0.6], Build(length: 0.98, pitch: 0), pace: 1.05, range: 1.1),
+        // Out of a mask, and out of the dark: low, close and never in a hurry.
+        "anton": Timbre(english: ["M2": 1.2, "F2": -0.2], Build(length: 1.08, pitch: -7.5, edge: -0.3, breath: 0.8), persian: ["parisa": 0.85, "mana": 0.15], Build(length: 1.2, pitch: -11, edge: -0.3, breath: 0.8), pace: 0.88, range: 0.9),
         // Sixty years old, forty of them on a stage.
         "walter": Timbre(english: ["M2": 1.15, "F2": -0.15], Build(length: 1.04, pitch: -7, edge: -0.5, grain: 0.12), persian: ["parisa": 1], Build(length: 1.18, pitch: -11, edge: -0.5, grain: 0.12), pace: 0.9, range: 0.8),
         // Nobody in particular, close to the ear: the voices as they are, because they are at their best then.

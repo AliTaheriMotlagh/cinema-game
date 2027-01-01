@@ -29,6 +29,8 @@ struct DollyMove: Sendable {
         "murder1": .init("b", 5, 8, "Two words turn this film round. Be there before he says them, and stand still when he does."),
         "ring1": .init("a", 5, 6, "She talks, and we look at the one whom it hits."),
         "thousand1": .init("a", 1, 3, "He offers a fortune, and nobody answers. The nearer we come, the louder that silence is."),
+        "mask1": .init("a", 2, 5, "He plays, and he looks at his keys. We go to the one who looks at him, and we arrive when she makes up her mind."),
+        "oath1": .init("b", 1, 3, "He gives her the world back, and he takes it away again in the next sentence. Be near him when he changes."),
         "rooftop1": .init("a", 3, 5, "Fear makes a face small. Come to it slowly, as if somebody were listening."),
         "cemetery1": .init("a", 4, 8, "He is playing, and she is not. With every step nearer it is less of a joke."),
     ]

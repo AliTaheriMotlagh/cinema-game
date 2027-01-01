@@ -26,6 +26,8 @@ public struct Staging: Hashable, Sendable {
     public var averted: Set<String> = []
     /// How somebody sits or stands at a mark for as long as they stay there: both arms on the table.
     public var rests: [String: Act] = [:]
+    /// The face that a part shows from the beginning, if whoever plays it has more than one.
+    public var wears: [String: String] = [:]
     public var extras: [Extra] = []
 
     /// Somebody who is in the room, has work of their own and never says a word.

@@ -1,4 +1,5 @@
 import Foundation
+import StageModel
 import Wording
 
 /// The branches of a film crew, in the order a production meets them.
@@ -99,10 +100,12 @@ public struct CastMember: Identifiable, Hashable, Sendable {
         CastMember(id: "yusef", name: "Yusef Daryan", isFemale: false, note: "Dignity from the cap to the shoes. The funnier it gets, the less he smiles.", playingAge: 40...62, warmth: 0.45, menace: 0.65, comedy: 0.75, stillness: 0.7, dayRate: 1300),
         CastMember(id: "laleh", name: "Laleh Arman", isFemale: true, note: "Quick, modern, and nobody’s daughter until she says so.", playingAge: 22...36, warmth: 0.7, menace: 0.35, comedy: 0.6, stillness: 0.55, dayRate: 1000),
         CastMember(id: "sam", name: "Sam Ferro", isFemale: false, note: "Restless, funny, never the same take twice.", playingAge: 22...32, warmth: 0.7, menace: 0.3, comedy: 0.9, stillness: 0.2, dayRate: 800),
+        CastMember(id: "anton", name: "Anton Wolff", isFemale: false, note: "Plays whoever must not show his face. What is under the mask, he tells nobody before the take.", playingAge: 36...58, warmth: 0.3, menace: 0.95, comedy: 0.15, stillness: 0.85, dayRate: 1450),
     ]
 
     /// What the floor calls them, in the language of the game.
     public var firstName: String { String(name.said.prefix { $0 != " " }) }
 
-    public static func named(_ id: String) -> CastMember { all.first { $0.id == id } ?? all[0] }
+    /// Somebody who shows another face is still the same person.
+    public static func named(_ id: String) -> CastMember { all.first { $0.id == id || Act.faces[$0.id]?.contains(id) == true } ?? all[0] }
 }

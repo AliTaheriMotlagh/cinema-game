@@ -10,7 +10,7 @@ public enum Foley {
             switch set.setFamily {
             case "alley": .wet
             case "desert": .sand
-            case "stage", "cafe", "interview", "ward", "yard": .concrete
+            case "stage", "cafe", "interview", "ward", "yard", "vault": .concrete
             case "roof": .wet
             default: .wood
             }
@@ -359,6 +359,11 @@ public enum Ambience {
             for i in stride(from: 0.0, to: seconds - 0.2, by: 1.0 / 18) { out.add(tick(Int(i * 18 + 0.5).isMultiple(of: 2)), at: i, gain: 0.006) }
             // And in the dark everybody eats seeds.
             sprinkle(every: 1.5, seed: 122) { dice in (tick(dice.next() > 0.5), dice.pick(0.012 ... 0.045)) }
+        case "vault":
+            pour(.lowPass(140), .lowPass(150), gain: 0.07, seed: 131, swing: 0.3, period: 17)
+            // There is a lake down here. Water falls into it from the vault, now near and now far away.
+            sprinkle(every: 2.1, seed: 132) { dice in (drop(dice.pick(700 ... 1500), seed: UInt64(dice.next() * 9999)), dice.pick(0.012 ... 0.06)) }
+            out = Room(seconds: 2.6, size: 1.8, brightness: 0.45, wet: 0.35).apply(out)
         case "yard":
             pour(.bandPass(420, q: 0.5), .bandPass(380, q: 0.5), gain: 0.022, seed: 91, swing: 0.5, period: 9.1)
             pour(.lowPass(150), .lowPass(140), gain: 0.035, seed: 92)

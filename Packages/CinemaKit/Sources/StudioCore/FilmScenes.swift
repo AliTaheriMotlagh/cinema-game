@@ -31,6 +31,10 @@ public extension Story {
               parts: ["a": "Walter Burns, editor", "b": "Hildy Johnson, reporter"], scenes: [ringOffice], look: "nitrate"),
         Story(id: "thousand", title: "Safety Last!: A New Idea", logline: "A shop assistant hears through a door what a new idea is worth. He has none, and goes in.", genre: "Silent comedy",
               parts: ["a": "The general manager", "b": "Harold, shop assistant"], scenes: [thousandOffice], look: "nitrate"),
+        Story(id: "mask", title: "The Phantom of the Opera: The Mask", logline: "He plays for her and hides his face. She stands behind him, and her hands are already on their way.", genre: "Horror",
+              parts: ["a": "Christine Daaé, singer", "b": "The Phantom, who plays for her"], scenes: [maskVault], look: "nitrate"),
+        Story(id: "oath", title: "The Phantom of the Opera: The Oath", logline: "She has seen his face. He lets her go, and he tells her what it costs.", genre: "Horror",
+              parts: ["a": "Christine Daaé, singer", "b": "The Phantom, who lets her go"], scenes: [oathVault], look: "nitrate"),
         Story(id: "rooftop", title: "The Phantom of the Opera: On the Roof", logline: "High above Paris she tells him what lives under the opera house. They are not alone.", genre: "Horror",
               parts: ["a": "Christine Daaé, singer", "b": "Raoul, who loves her"], scenes: [rooftopNight], look: "cloak"),
         Story(id: "cemetery", title: "Night of the Living Dead: The Cemetery", logline: "A brother frightens his sister at their father’s grave, as he did when they were small. A man walks between the stones.", genre: "Horror",
@@ -258,6 +262,49 @@ private extension Story {
         ]
     )
 
+    static let maskVault = ScriptScene(
+        id: "mask1", set: "vault", heading: "INT. VAULT FAR BELOW THE PARIS OPERA — NIGHT", action: "THE PHANTOM sits at his organ and plays what he has written. He wears a mask. CHRISTINE comes out of the door behind him and listens. Then she wants to know who he is, and takes the mask off. She falls on the carpet, and he comes after her. In the film he bends her head up with both hands, so that she must look.",
+        hour: 22, mood: .night, marks: ["a": "door", "b": "organ"], beats: [
+            p("b", 2.6, .tender),
+            w("a", "listening", .suspicious),
+            l("b", "Since first I saw your face, this music has been singing to me of you and of—love triumphant!", .tender),
+            p("a", 2.4, .nervous),
+            l("b", "Yet listen—there sound an ominous undercurrent of warning!", .determined),
+            p("a", 2.4, .suspicious),
+            w("a", "behind", .nervous),
+            p("a", 3.4, .determined),
+            p("b", 2.2, .angry),
+            p("a", 1.2, .afraid),
+            w("a", "rug", .afraid),
+            w("b", "before", .angry),
+            p("b", 2.4, .angry),
+            p("a", 2.2, .afraid),
+            w("b", "steps", .angry),
+            l("b", "Feast your eyes—glut your soul, on my accursed ugliness!", .angry),
+            p("b", 3.4, .sad),
+            w("b", "curtain", .sad),
+            l("b", "Oh, mad Christine, who would not heed my warning!", .sad),
+            l("a", "If you love me, as you say, let me go. I promise to be your slave forever!", .afraid),
+            p("b", 2.6, .sad),
+        ]
+    )
+
+    static let oathVault = ScriptScene(
+        id: "oath1", set: "vault", heading: "INT. VAULT FAR BELOW THE PARIS OPERA — NIGHT", action: "The mask is off. THE PHANTOM stands before his curtain, and CHRISTINE is still on the carpet. He lets her go, and he tells her what it costs. Then he leans against a pillar and turns his back to her. She gets up and goes to him.",
+        hour: 22, mood: .night, marks: ["a": "rug", "b": "curtain"], beats: [
+            p("b", 3.2, .sad),
+            l("b", "I shall prove to you the depth of my love. You may return to your world for the present. You may sing in the opera once more.", .tender),
+            p("b", 2.2, .determined),
+            l("b", "But, remember, you are mine—mine—and you shall not see your lover again! If you do, it is death to you both!", .angry),
+            w("b", "pillar", .sad),
+            p("b", 4.2, .sad),
+            p("a", 1.6, .nervous),
+            w("a", "candles", .afraid),
+            l("a", "Oh, I swear it, I swear it! I shall never see him again!", .afraid),
+            p("a", 3.4, .sad),
+        ]
+    )
+
     static let rooftopNight = ScriptScene(
         id: "rooftop1", set: "roof", heading: "EXT. ROOF OF THE PARIS OPERA — NIGHT", action: "CHRISTINE has fled from the masked ball, and RAOUL is with her. Somewhere above them a dark figure sits and hears everything.",
         hour: 23, mood: .night, marks: ["a": "whisper", "b": "pair"], beats: [
@@ -315,10 +362,7 @@ extension FilmSource {
             "safetylast", writers: "Written by Hal Roach, Sam Taylor and Tim Whelan. H. M. Walker wrote the cards.", language: .english,
             freedom: "An American film of 1923. In the United States everything that came out before 1931 is free.", witness: "Read from the cards of the film and compared with the text on Wikisource.", isSilent: true
         ),
-        "rooftop": FilmSource(
-            "phantom", writers: "Made from the novel by Gaston Leroux, who died in 1927.", language: .english,
-            freedom: "An American film of 1925, in the version of 1929. In the United States everything that came out before 1931 is free.", witness: "Read from the cards of the film and compared with the text on Wikisource.", isSilent: true
-        ),
+        "mask": phantom, "oath": phantom, "rooftop": phantom,
         "cemetery": FilmSource(
             "livingdead", writers: "Written by John Russo and George A. Romero.", language: .english,
             freedom: "An American film of 1968. The cinemas got it without a copyright notice, and by the law of that time it was free from the first evening.", witness: "Heard in the film and compared with the text on Wikisource."
@@ -328,6 +372,10 @@ extension FilmSource {
     private static let general = FilmSource(
         "general", writers: "Written by Buster Keaton and Clyde Bruckman, with Al Boasberg and Charles Smith.", language: .english,
         freedom: "An American film of 1926. In the United States everything that came out before 1931 is free.", witness: "Read from the cards of the film and compared with the text on Wikisource.", isSilent: true
+    )
+    private static let phantom = FilmSource(
+        "phantom", writers: "Made from the novel by Gaston Leroux, who died in 1927.", language: .english,
+        freedom: "An American film of 1925, in the version of 1929. In the United States everything that came out before 1931 is free.", witness: "Read from the cards of the film and compared with the text on Wikisource.", isSilent: true
     )
     private static let girlShy = FilmSource(
         "girlshy", writers: "Written by Sam Taylor, Ted Wilde and Tim Whelan. Thomas J. Gray wrote the cards.", language: .english,
@@ -342,7 +390,8 @@ extension Critics {
         "enlist": ["a": (42, 0.4, 0.5, 0.6), "b": (28, 0.7, 0.25, 0.6)], "uniform": ["a": (28, 0.65, 0.35, 0.5), "b": (28, 0.7, 0.25, 0.6)],
         "author": ["a": (56, 0.45, 0.6, 0.6), "b": (26, 0.8, 0.2, 0.4)], "park": ["a": (26, 0.8, 0.2, 0.5), "b": (26, 0.8, 0.2, 0.4)],
         "murder": ["a": (45, 0.45, 0.6, 0.7), "b": (36, 0.45, 0.6, 0.7)], "ring": ["a": (36, 0.6, 0.6, 0.4), "b": (32, 0.55, 0.5, 0.5)],
-        "thousand": ["a": (54, 0.45, 0.65, 0.6), "b": (26, 0.8, 0.2, 0.4)], "rooftop": ["a": (27, 0.75, 0.2, 0.5), "b": (32, 0.65, 0.35, 0.6)], "cemetery": ["a": (25, 0.75, 0.2, 0.5), "b": (26, 0.6, 0.4, 0.3)],
+        "thousand": ["a": (54, 0.45, 0.65, 0.6), "b": (26, 0.8, 0.2, 0.4)], "mask": ["a": (27, 0.75, 0.2, 0.5), "b": (46, 0.3, 0.95, 0.85)], "oath": ["a": (27, 0.75, 0.2, 0.5), "b": (46, 0.35, 0.9, 0.85)],
+        "rooftop": ["a": (27, 0.75, 0.2, 0.5), "b": (32, 0.65, 0.35, 0.6)], "cemetery": ["a": (25, 0.75, 0.2, 0.5), "b": (26, 0.6, 0.4, 0.3)],
     ]
 }
 
@@ -433,6 +482,36 @@ extension Staging {
             "a": "You are the general manager. The shop is empty and nobody has an idea. You want somebody to say something new.",
             "b": "You are Harold. You have fifteen dollars a week and a girl who thinks that you run this shop. You want that thousand.",
         ], acts: [1: Act("gestic_talk_angry_01", from: 1), 3: Act("gestic_talk_excited_01", from: 1), 0: Act("listen_door"), 6: Act("gestic_talk_nervous_01", from: 1)]),
+        "mask1": Staging(moves: [], wants: [
+            "a": "You are Christine. He plays for you from behind a mask, and he has warned you never to look behind it. You cannot think of anything else any more.",
+            "b": "You are the Phantom. You play her the music that you have written for her. Today she is going to love you, as long as she does not ask who you are.",
+        ], acts: [
+            // Her eyes have been on the mask for a while, and then her hands are there too.
+            5: Act(looks: SIMD3(0.58, 1.52, -1.3)), 7: Act(lean: 0.12, left: SIMD3(0.1, 1.27, 0.41), right: SIMD3(-0.1, 1.27, 0.41), looks: SIMD3(0.55, 1.52, -1.3)),
+            8: Act(lean: 0.06, left: SIMD3(0.24, 1.06, 0.4), right: SIMD3(-0.24, 1.02, 0.42), looks: SIMD3(1.5, 1.62, -1.2), wears: "bare"),
+            9: Act("idle_nervous_01", left: SIMD3(0.06, 1.44, 0.16), right: SIMD3(-0.07, 1.4, 0.17)),
+            // He shows her what she has done.
+            12: Act("gestic_talk_angry_01", right: SIMD3(-0.08, 1.36, 0.64)),
+            13: Act(left: SIMD3(0.1, 0.94, 0.26), right: SIMD3(-0.06, 1.0, 0.24)),
+            15: Act(lean: 0.52, left: SIMD3(0.14, 0.98, 0.58), right: SIMD3(-0.14, 0.98, 0.58)),
+            16: Act(lean: 0.16, left: SIMD3(0.075, 1.58, 0.24), right: SIMD3(-0.075, 1.56, 0.24), looks: SIMD3(-0.7, 0.3, 1.4)),
+            19: Act(left: SIMD3(0.12, 0.96, 0.42), right: SIMD3(-0.1, 1.0, 0.44)), 20: Act("idle_breathe_03", looks: SIMD3(-0.9, 3.6, 0.9)),
+        ], averted: ["a"], rests: [
+            "organ": Act(lean: 0.14, left: SIMD3(0.27, 0.8, 0.44), right: SIMD3(-0.2, 0.88, 0.55), wander: SIMD3(0.1, 0.045, 0.03)),
+            "rug": Act("crouch_idle"),
+        ]),
+        "oath1": Staging(moves: [], wants: [
+            "a": "You are Christine. You want to get out of here, and you would promise anything for it. And then you see his back.",
+            "b": "You are the Phantom. You want her to stay, and so you let her go. Nobody has ever come back to you of their own will.",
+        ], acts: [
+            0: Act("idle_breathe_03", looks: SIMD3(-0.9, 3.6, 0.9)), 1: Act("gestic_talk_sad_01", from: 1), 3: Act("gestic_talk_angry_01", from: 2),
+            9: Act(lean: 0.1, left: SIMD3(0.035, 1.24, 0.3), right: SIMD3(-0.035, 1.22, 0.3)),
+        ], rests: [
+            "rug": Act("crouch_idle"),
+            // His fist on the stone, and his forehead on his fist.
+            "pillar": Act("idle_breathe_03", lean: 0.2, right: SIMD3(-0.04, 1.66, 0.36), looks: SIMD3(2.3, 1.2, 0.3)),
+            "candles": Act(lean: 0.06, left: SIMD3(0.035, 1.2, 0.3), right: SIMD3(-0.035, 1.18, 0.3)),
+        ], wears: ["b": "bare"]),
         "rooftop1": Staging(moves: [], wants: [
             "a": "You are Christine. He is everywhere, even up here. You want to be gone from this house, and you still want to sing.",
             "b": "You are Raoul. You are not sure whether you believe her. You want to take her away in any case.",
@@ -563,6 +642,37 @@ extension Original {
                   Cut(.before(1, 0.7), 1, film: 2592, why: "Harold hears a voice. The film shows us whose it is, and we are ahead of him."), Cut(.during(3), 2, film: 2617),
                   Cut(.after(3, 0.2), 0, film: 2621, why: "The man in the office only shouts. The man at the door gets an idea, and that is the event."),
                   Cut(.before(6, 2), 2, film: 2636, why: "He goes in, and now one has to see the whole way: a small man, a large room, and the desk at its end.")], cards: [1: 7, 3: 9.5, 6: 9], brightness: 2),
+        "mask1": Original(from: 2183, to: 2355, views: [
+            View("The whole vault", .master, from: SIMD3(-0.25, 1.6, 4.7), to: SIMD3(-0.38, 1.28, -1.3), lens: 34),
+            View("Christine", .closeA, from: SIMD3(0.42, 1.78, 0.35), to: SIMD3(-0.46, 1.7, -1.3), lens: 48),
+            View("Both at the organ", .overA, from: SIMD3(0.12, 1.62, 1.35), to: SIMD3(0.06, 1.42, -1.3), lens: 34),
+            View("Her hands", .insert, from: SIMD3(0.5, 1.66, 0.25), to: SIMD3(0.28, 1.56, -1.3), lens: 46),
+            View("His face, and hers behind it", .closeB, from: SIMD3(1.24, 1.58, -1.12), to: SIMD3(0.26, 1.62, -1.33), lens: 24),
+            View("Christine on the carpet", .closeA, from: SIMD3(0.3, 1.5, -0.35), to: SIMD3(-0.74, 0.86, 1.0), lens: 42),
+            View("The Phantom, as she sees him", .closeB, from: SIMD3(-0.5, 0.98, 0.95), to: SIMD3(0.0, 1.78, -0.62), lens: 40),
+            View("He over her", .overB, from: SIMD3(1.25, 1.35, 1.85), to: SIMD3(-0.55, 1.12, 0.66), lens: 36),
+            View("The Phantom before his curtain", .closeB, from: SIMD3(-0.62, 1.55, 1.05), to: SIMD3(-0.98, 1.66, -1.0), lens: 42),
+        ], cuts: [
+            Cut(.opening, 0, film: 2183),
+            Cut(.before(2, 0.3), 2, film: 2222),
+            Cut(.during(2), 1, film: 2215, why: "He speaks of love, and the film looks at the one who hears it. She does not look happy."),
+            Cut(.before(4, 1), 2, film: 2221), Cut(.during(4), 1, film: 2238),
+            Cut(.after(4, 2.7), 3, film: 2256, why: "Nobody speaks any more. Her hands have the scene now, so the film goes to the hands, and he notices nothing."),
+            Cut(.after(4, 7.0), 4, film: 2262, why: "At the very moment when the mask comes off, the film turns round. He looks at us, she stands behind him, and so we see the face before she does."),
+            Cut(.after(4, 10.4), 0, film: 2270, why: "The shock is over, and now one has to see who runs away from whom. That takes the whole room."),
+            Cut(.before(15, 5.2), 5, film: 2294), Cut(.before(15, 2.9), 6, film: 2289, why: "She lies down there, and so the camera lies down there too. He has never been so large."),
+            Cut(.during(15), 7, film: 2325), Cut(.before(18, 0.9), 8, film: 2332),
+            Cut(.during(19), 8, film: 2354),
+        ], cards: [2: 7, 4: 6, 15: 5, 18: 5.5, 19: 7], brightness: -0.4),
+        "oath1": Original(from: 2355, to: 2430, views: [
+            View("The Phantom before his curtain", .closeB, from: SIMD3(-0.62, 1.55, 1.05), to: SIMD3(-0.98, 1.66, -1.0), lens: 42),
+            View("At the pillar", .overB, from: SIMD3(1.1, 1.5, 3.1), to: SIMD3(2.0, 1.42, 0.7), lens: 46),
+            View("Both, and the steps between them", .master, from: SIMD3(0.45, 1.45, 5.0), to: SIMD3(0.68, 1.1, 0.6), lens: 32),
+        ], cuts: [
+            Cut(.opening, 0, film: 2355),
+            Cut(.after(3, 1.7), 1, film: 2392, why: "He turns away, because he cannot bear it that she looks at him. The film waits for him at the pillar: first one sees the empty place, and then he comes into it."),
+            Cut(.before(8, 4.2), 2, film: 2416, why: "For half a minute there was only he. Now she gets up and goes to him, of her own will, and that one believes only when both of them are in one picture."),
+        ], cards: [1: 13, 3: 11, 8: 6], brightness: -0.4),
         "rooftop1": Original(from: 3075, to: 3296, views: [
             View("Both on the roof", .master, from: SIMD3(1.05, 1.5, -1.45), to: SIMD3(3.2, 1.3, -1.74), lens: 32),
             View("Both, close", .overB, from: SIMD3(1.65, 1.55, -1.5), to: SIMD3(3.2, 1.5, -1.72), lens: 42),

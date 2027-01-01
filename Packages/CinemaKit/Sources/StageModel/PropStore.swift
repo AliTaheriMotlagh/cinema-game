@@ -67,6 +67,7 @@ public struct Prop: Hashable, Identifiable, Sendable {
         Prop("plasticChair", "Plastic chair", .seats, "ward", "chairs", size: SIMD3(0.6, 0.82, 0.58), albedo: SIMD3(0.42, 0.4, 0.38)),
         Prop("woodenBed", "Wooden bed with cushions", .seats, "yard", "wooden bed", with: ["rug", "cushions"], looks: -90, size: SIMD3(1.76, 0.86, 2.3), top: 0.43, albedo: SIMD3(0.13, 0.05, 0.03)),
         Prop("divan", "Divan with cushions", .seats, "parlour", "divan", with: ["cushions"], looks: 90, size: SIMD3(2.06, 0.82, 0.85), top: 0.41, albedo: SIMD3(0.12, 0.05, 0.035)),
+        Prop("organBench", "Organ bench", .seats, "vault", "bench", looks: 90, size: SIMD3(0.99, 0.45, 0.45), albedo: SIMD3(0.06, 0.03, 0.025)),
         Prop("pianoStool", "Piano stool", .seats, "cinema", "piano stool", size: SIMD3(0.35, 0.52, 0.35), albedo: SIMD3(0.022, 0.018, 0.016)),
 
         Prop("coffeeTable", "Coffee table", .tables, "living", "coffee table", size: SIMD3(1.23, 0.42, 0.78), top: 0.415, albedo: SIMD3(0.14, 0.22, 0.18)),
@@ -82,6 +83,7 @@ public struct Prop: Hashable, Identifiable, Sendable {
 
         Prop("cabinet", "China cabinet", .storage, "living", "cabinet", size: SIMD3(1.86, 2.06, 0.62), albedo: SIMD3(0.039, 0.015, 0.01)),
         Prop("bookshelf", "Bookshelf", .storage, "office", "bookshelf", with: ["books"], size: SIMD3(1.37, 2.06, 0.58), albedo: SIMD3(0.23, 0.17, 0.14)),
+        Prop("cabinet", "Narrow dark cabinet", .storage, "vault", "cabinet", looks: 90, size: SIMD3(0.74, 1.0, 0.47), top: 1.003, albedo: SIMD3(0.04, 0.028, 0.022)),
         Prop("drawers", "Chest of drawers", .storage, "office", "drawers", size: SIMD3(1.72, 1.09, 1.01), top: 1.09, albedo: SIMD3(0.2, 0.1, 0.034)),
         Prop("box", "Moving box", .storage, "stage", "boxes", size: SIMD3(0.39, 0.34, 0.52), top: 0.34, albedo: SIMD3(0.35, 0.27, 0.14)),
         Prop("suitcases", "Suitcases", .storage, "office", "suitcase", size: SIMD3(1.61, 0.57, 0.24), albedo: SIMD3(0.084, 0.074, 0.05)),
@@ -97,10 +99,14 @@ public struct Prop: Hashable, Identifiable, Sendable {
         Prop("lantern", "Lantern", .light, "yard", "lantern", looks: -90, size: SIMD3(0.16, 0.38, 0.31), stands: .hanging, light: "lantern"),
         Prop("paraffinLamp", "Hanging oil lamp", .light, "parlour", "hanging lamp", size: SIMD3(0.34, 1.7, 0.34), stands: .ceiling, light: "paraffinLamp"),
         Prop("candles", "Candles in bowls", .light, "yard", "candles", size: SIMD3(1.79, 0.11, 0.99), light: "candles"),
+        Prop("candelabrum", "Candlestick with seven candles", .light, "vault", "candles", size: SIMD3(0.5, 0.89, 0.51), stands: .onTop, light: "candelabrum"),
         Prop("exitSign", "Exit sign", .light, "ward", "exit sign", size: SIMD3(0.6, 0.32, 0.09), stands: .hanging, hangs: 2.25, light: "exitSign"),
 
         Prop("clock", "Grandfather clock", .things, "living", "grandfather clock", size: SIMD3(0.63, 2.19, 0.43), albedo: SIMD3(0.125, 0.073, 0.044)),
         Prop("piano", "Upright piano", .things, "cinema", "piano", looks: -90, size: SIMD3(1.42, 1.25, 0.68), top: 1.25, albedo: SIMD3(0.022, 0.018, 0.016)),
+        Prop("organ", "Organ with two manuals", .things, "vault", "organ", with: ["music desk", "score", "pen"], looks: -90, size: SIMD3(1.43, 1.6, 1.18), albedo: SIMD3(0.04, 0.028, 0.022)),
+        Prop("musicStand", "Music stand with a violin", .things, "vault", "music stand", with: ["violin"], size: SIMD3(0.6, 1.4, 0.48), albedo: SIMD3(0.03, 0.026, 0.024)),
+        Prop("urn", "Painted urn", .things, "vault", "urn", looks: 90, size: SIMD3(0.25, 0.39, 0.2), stands: .onTop),
         Prop("gramophone", "Gramophone", .things, "parlour", "gramophone", looks: -90, size: SIMD3(0.5, 0.85, 0.55), stands: .onTop),
         Prop("television", "Television", .things, "living", "television", size: SIMD3(0.65, 0.96, 0.58), albedo: SIMD3(0.2, 0.12, 0.08)),
         Prop("teaSet", "Tea set", .things, "living", "tea set", size: SIMD3(0.69, 0.12, 0.36), stands: .onTop),

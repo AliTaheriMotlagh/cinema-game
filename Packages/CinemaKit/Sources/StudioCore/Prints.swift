@@ -26,7 +26,7 @@ public extension Story {
     /// The prints of a real film, the way it was first. A film of the player's own has the one that the player made.
     var prints: [FilmPrint] {
         guard let source else { return [] }
-        let first = FilmPrint(look, "As the film was", Self.reasons[source.film.id]?.said ?? "", isOriginal: true)
+        let first = FilmPrint(look, "As the film was", (Self.reasons[id] ?? Self.reasons[source.film.id])?.said ?? "", isOriginal: true)
         let others: [FilmPrint] = source.isSilent ? [.grey, .amber, .moon, .twoStrips, .colour] : [.threeStrips, .colour]
         return [first] + others.filter { $0.id != look && !(look == "cloak" && $0.id == "moon") }
     }
@@ -38,6 +38,8 @@ public extension Story {
         "girlshy": "A comedy in black and white. What is funny here is a face, and what two hands do. Nothing coloured pulls your eyes away from them.",
         "safetylast": "The film is from 1923, and it is black and white. A joke needs a clear picture: you see at once who looks at whom.",
         "phantom": "This scene really looked like this. The whole picture is blue, so that everybody knew it was night. And on the first copies of 1925 the cloak of the Phantom was coloured red, by hand, on every single picture. You cannot look anywhere else.",
+        "mask": "In the copy that everybody can watch today this scene is black and white. A white mask, a black coat, and darkness all round them: there is one thing in the picture to look at, and everybody waits for what is behind it.",
+        "oath": "In the copy that everybody can watch today this scene is black and white. Her dress is the brightest thing down here, and his coat is as dark as the room. So one sees who belongs to this place and who does not.",
         "friday": "The film is from 1940. Colour existed by then, but it cost so much that most films did without it. Here people talk faster than anywhere else, and nothing bright pulls your eyes away from them.",
         "doa": "The film is from 1950. Colour cost much more, and a story as dark as this one does not miss it: in black and white the night may be really black.",
         "livingdead": "There was no money for colour in 1968. Later the director said that it fitted well: the news on television was black and white too, and so it looks as if it had really happened.",

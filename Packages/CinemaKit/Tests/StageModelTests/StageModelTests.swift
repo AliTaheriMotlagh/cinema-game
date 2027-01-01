@@ -100,6 +100,35 @@ import Testing
         #expect(play == PerformanceBuilder(actors: actors, isFemale: [:], recordings: [0: .init(duration: 3)]).build(cues))
     }
 
+    @Test("A mask comes off at its moment, for whoever has a face under it, and for nobody else")
+    func masks() throws {
+        func play(_ cast: String) -> Performance {
+            var off = SceneCue("b", .pause(2), .angry)
+            off.act = Act(wears: "bare")
+            return PerformanceBuilder(actors: [ActorState(id: "a", cast: "ruth", position: .zero, facing: 0), ActorState(id: "b", cast: cast, position: [0, 0, 1], facing: 0)], isFemale: ["ruth": true])
+                .build([SceneCue("b", .pause(3), .tender), off, SceneCue("a", .pause(2), .afraid)])
+        }
+        let masked = try #require(play("anton").tracks["b"]), other = try #require(play("julian").tracks["b"])
+        #expect(masked.cast(at: PerformanceBuilder.handle + 2.99) == nil && masked.cast(at: PerformanceBuilder.handle + 3.01) == "bare" && masked.cast(at: 60) == "bare")
+        #expect(other.changes == nil && play("anton").tracks["a"]?.changes == nil)
+        // A piece out of the scene remembers what happened before it.
+        #expect(masked.piece(from: 5, to: 7).cast(at: 0) == "bare" && masked.piece(from: 1, to: 3).cast(at: 1) == nil && masked.piece(from: 2, to: 6).cast(at: 2.1) == "bare")
+        #expect(Act.face(of: "anton", wearing: "bare") == "bare" && Act.face(of: "julian", wearing: "bare") == "julian" && Act.face(of: "anton", wearing: nil) == "anton")
+    }
+
+    @Test("Hands on keys are never still, and somebody who has fallen stays down whatever is said")
+    func stays() throws {
+        let floor = Mark(id: "rug", label: "", position: [0, 0, 1], facing: 0), keys = Act(left: [0.2, 0.8, 0.4], right: [-0.2, 0.8, 0.4], wander: [0.1, 0.04, 0.03])
+        var builder = PerformanceBuilder(actors: [ActorState(id: "a", cast: "ruth", position: .zero, facing: 0), ActorState(id: "b", cast: "anton", position: [1, 0, 1], facing: 0, posture: .sit)], isFemale: ["ruth": true])
+        (builder.marks, builder.rests) = (["a": "stand", "b": "bench"], ["rug": Act("crouch_idle"), "bench": keys])
+        let play = builder.build([SceneCue("a", .walk(to: floor, gait: .normal, overlaps: false), .afraid), SceneCue("b", .speak("Listen to me now."), .angry), SceneCue("a", .speak("Let me go."), .afraid), SceneCue("b", .pause(2), .sad)])
+        let down = try #require(play.tracks["a"]), player = try #require(play.tracks["b"]), arrived = try #require(down.moves.first?.end)
+        #expect(down.clips.filter { $0.time > arrived }.count >= 2 && down.clips.filter { $0.time > arrived }.allSatisfy { $0.clip == "f_crouch_idle" })
+        let hands = try #require(player.grasps)
+        #expect(hands.count > 10 && zip(hands, hands.dropFirst()).allSatisfy { $0.time <= $1.time })
+        #expect(hands.compactMap(\.place).allSatisfy { abs(abs($0.x) - 0.2) <= 0.101 && (0.799 ... 0.841).contains($0.y) } && Set(hands.compactMap { $0.place?.x }).count > 8)
+    }
+
     @Test("Walking gets there and stops")
     func walk() throws {
         let mark = Mark(id: "m", label: "M", position: SIMD3(3, 0, 0), facing: 1)

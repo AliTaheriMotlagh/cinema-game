@@ -53,11 +53,11 @@ listens). A free set where the player puts up whatever is in the rental house. A
 
 ## 3. More real films, and the places they need
 
-Fifteen scenes from eight films are in the game ([Films.md](Films.md)). How another one gets in is in [Architecture.md](Architecture.md), "Adding a scene
+Seventeen scenes from eight films are in the game ([Films.md](Films.md)). How another one gets in is in [Architecture.md](Architecture.md), "Adding a scene
 of a real film"; the proof that it is free comes first. Look for many kinds: silent and sound, comedy and horror, Iran and the world.
 
 - **More of the films that are here already**, so that somebody can walk through a whole film: *Haji Agha* has six scenes since 3.0, and the fakir
-  (53:59) is left: he needs a turban, and a picture that is exposed twice. *The General*: the end. *The Phantom*: the cellar and the mask. *Girl Shy*:
+  (53:59) is left: he needs a turban, and a picture that is exposed twice. *The General*: the end. *The Phantom* has three since 3.1: the mask, the oath and the roof. *Girl Shy*:
   the train. *Safety Last!*: the complaint in the shop. *D.O.A.*: Paula. *Night of the Living Dead*: the house.
 - **One that was made in colour**, so that the player can take the colour away and see what is lost: *A Star Is Born* (1937) is said to be free. Prove
   it, together with the story it was made from.
@@ -74,7 +74,7 @@ of a real film"; the proof that it is free comes first. Look for many kinds: sil
   makers could be asked. Until then the game names them, says what can be learnt from them, and holds nothing of them.
 
 **Places that these films need** and that are not there yet, each about half a day: a train and its engine, a shop, a street of the twenties, a cemetery, a
-living room of 1968, a cellar with water. The cinema hall and Haji Agha’s house are there since 3.0, and they show how a place is built
+living room of 1968, a cellar with water. The cinema hall and Haji Agha’s house are there since 3.0, the vault of the Phantom since 3.1, and they show how a place is built
 without new models: out of plain shapes, and of things borrowed from the places that are cooked already. Some scenes stand in a place that is not the one of the film: *Annabelle* and *Under the
 Tree* in the courtyard, *The Cemetery* in the desert. The game says so in the action of the scene, and they move when their place is built.
 

@@ -23,7 +23,7 @@ Their words, pictures and cuts are those of the film, and why nobody has to be a
 |---|---|---|---|---|
 | Safety Last! (ایمنی آخر از همه) | 1923 | Fred C. Newmeyer and Sam Taylor | “Safety Last!: A New Idea” | An American film of 1923. In the United States everything that came out before 1931 is free. |
 | Girl Shy (دخترگریز) | 1924 | Fred C. Newmeyer and Sam Taylor | “Girl Shy: The Publisher”, “Girl Shy: Under the Tree” | An American film of 1924. In the United States everything that came out before 1931 is free. |
-| The Phantom of the Opera (شبح اپرا) | 1925 | Rupert Julian | “The Phantom of the Opera: On the Roof” | An American film of 1925, in the version of 1929. In the United States everything that came out before 1931 is free. |
+| The Phantom of the Opera (شبح اپرا) | 1925 | Rupert Julian | “The Phantom of the Opera: The Mask”, “The Phantom of the Opera: The Oath”, “The Phantom of the Opera: On the Roof” | An American film of 1925, in the version of 1929. In the United States everything that came out before 1931 is free. |
 | The General (ژنرال) | 1926 | Buster Keaton and Clyde Bruckman | “The General: The Recruiting Office”, “The General: Annabelle” | An American film of 1926. In the United States everything that came out before 1931 is free. |
 | Haji Agha, the Cinema Actor (حاجی آقا، آکتور سینما) | 1933 | Ovanes Ohanian | “Haji Agha: The Subject”, “Haji Agha: Parvin and Parviz”, “Haji Agha: The Suitor”, “Haji Agha: The Film School”, “Haji Agha: In the Cinema”, “Haji Agha: The Cure” | Iran protects a film for thirty years after it was first shown, and a script for fifty years after its writer has died. Ohanian died in 1961 at the latest. Iran and the United States have no treaty about copyright. |
 | His Girl Friday (منشی همه‌کاره‌ی او) | 1940 | Howard Hawks | “His Girl Friday: The Ring” | An American film of 1940. Its copyright was not renewed. The play is of 1928, and its copyright ended with the year 2023. |
@@ -86,7 +86,7 @@ or leaves it out. What would have come of the other ways nobody knows, and the g
 | Safety Last! (ایمنی آخر از همه) | 1923 | Fred C. Newmeyer and Sam Taylor | scene “Safety Last!: A New Idea”; working day of the Stunt Coordinator |
 | Sherlock Jr. (شرلوک جونیور) | 1924 | Buster Keaton | job on the set: Walk into the scene |
 | Girl Shy (دخترگریز) | 1924 | Fred C. Newmeyer and Sam Taylor | scene “Girl Shy: The Publisher”; scene “Girl Shy: Under the Tree” |
-| The Phantom of the Opera (شبح اپرا) | 1925 | Rupert Julian | scene “The Phantom of the Opera: On the Roof” |
+| The Phantom of the Opera (شبح اپرا) | 1925 | Rupert Julian | scene “The Phantom of the Opera: The Mask”; scene “The Phantom of the Opera: The Oath”; scene “The Phantom of the Opera: On the Roof” |
 | The General (ژنرال) | 1926 | Buster Keaton and Clyde Bruckman | scene “The General: The Recruiting Office”; scene “The General: Annabelle” |
 | Metropolis (متروپولیس) | 1927 | Fritz Lang | working day of the Digital Imaging Technician |
 | The Passion of Joan of Arc (مصائب ژاندارک) | 1928 | Carl Theodor Dreyer | lesson “The close-up” (Camera Operator) |

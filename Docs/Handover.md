@@ -21,17 +21,17 @@ one thing at a time: package tests, or one simulator, or one build.
 ## What works
 
 **On set** (`App/Floor`, `StudioCore/Floor`) is a studio to walk about in with a body of one's own, on glass, with keys, a mouse or
-a controller. Fifteen jobs can be done there in fifteen real scenes: walking into the scene and changing it, finding the place of the film's own camera, acting, fetching, slate, boom, key
+a controller. Fifteen jobs can be done there in seventeen real scenes: walking into the scene and changing it, finding the place of the film's own camera, acting, fetching, slate, boom, key
 light, camera, pulling focus, pushing the dolly, getting the set ready and calling the roll, matching the last take, last looks, and directing. Each has its steps, somebody who shows it, a verdict by the crew, dailies on
 the monitor, and a way into the film builder.
 
 Seven kinds of lesson, 113 lessons for 31 jobs, the director's road with five shooting days, a working day for each of the
-31 jobs, fifteen stories from eight real films, ten jobs in the film builder with a call to answer after each, premiere,
+31 jobs, seventeen stories from eight real films, ten jobs in the film builder with a call to answer after each, premiere,
 reviews, credits, export and sharing. All of it in English and in Persian, with one switch on the first screen. The actors and the crew speak both
 languages, with voices that the game brings along and makes on the device (`SoundLab/Speech`, `Content/voices`).
 
 **Real films** (`FilmStories.swift`, `FilmScenes.swift`, `Originals.swift`, `Prints.swift`, `CutGame.swift`) are new since 31 December 2026, and they are what the
-owner of the game wants above all: no invented story, no invented line. Fifteen scenes from eight films that nobody has to be asked for are played
+owner of the game wants above all: no invented story, no invented line. Seventeen scenes from eight films that nobody has to be asked for are played
 word for word, with the cards of the silent ones, the places of the camera and the cuts of the film, and for many cuts a sentence on why. The words are
 compared with `Docs/Transcripts` by a test. Each film hangs on the projector in several prints (as it was, black and white, the baths of the
 twenties, two and three strips, in colour), each with its reason, and the screen says which colours are ours. `CutGame` stops the film at its cuts and
