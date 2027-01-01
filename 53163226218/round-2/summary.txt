@@ -6,3 +6,4 @@ macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'fl
 ↳ Testing Library Version: 1902
 ↳ Target Platform: arm64e-apple-macos14.0
 ✔ Test run with 362 tests in 64 suites passed after 523.629 seconds.
+PASS films-cure+screen+secret (12 s)
