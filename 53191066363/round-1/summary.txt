@@ -1,3 +1,43 @@
 220104c He leans on the pillar with his back to her, the organ has its seat, and a silence before a walk is a silence [skip ci]
 PASS films-mask+oath (319 s)
 PASS scenes (31 s)
+FAIL package (659 s)
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✘ Test "Every sentence in the source has a Persian one" recorded an issue at CompletenessTests.swift:12:9: Expectation failed: (missing → ["satin": "vault.json", "passage": "vault.json", "bench": "vault.json", "curtain": "vault.json", "urn": "vault.json", "pillar": "vault.json", "ribs": "vault.json", "violin": "vault.json", "organ candle": "vault.json", "organ": "vault.json", "curtain rod": "vault.json", "door frame": "vault.json", "old books": "vault.json", "music stand": "PropStore.swift:108", "music desk": "PropStore.swift:107", "score": "vault.json"]).isEmpty → false
+↳ PropStore.swift:107: music desk
+✘ Suite CompletenessTests failed after 54.803 seconds with 1 issue.
+✘ Test "Every round comes from five scenes, and sooner or later from all of them" recorded an issue at EyeTrainingTests.swift:45:9: Expectation failed: (Set(rounds.joined()).count == InsideTests.films.count → false) && (Set(rounds).count > 10 → <not evaluated>)
+✘ Test "Every round comes from five scenes, and sooner or later from all of them" failed after 0.171 seconds with 1 issue.
+✘ Suite "Practice for the eye" failed after 140.722 seconds with 1 issue.
+✘ Test "No light gets into a mouth from the inside" recorded an issue with 1 argument cast → "anton" at StageEngineTests.swift:227:13: Expectation failed: (dark > 60 → false) && (open > count / 2 → <not evaluated>)
+↳ 0 points of 16470 are dark, 16470 are open
+✘ Test "No light gets into a mouth from the inside" recorded an issue with 1 argument cast → "bare" at StageEngineTests.swift:227:13: Expectation failed: (dark > 60 → false) && (open > count / 2 → <not evaluated>)
+↳ 0 points of 18775 are dark, 18775 are open
+✘ Test "No light gets into a mouth from the inside" with 22 test cases failed after 0.013 seconds with 2 issues.
+↳ /// The two spare bits of a normal say how little light gets there. Without them the sky shines on teeth from inside.
+✘ Suite "Content" failed after 1.808 seconds with 2 issues.
+✘ Suite "The graphics chip" failed after 143.251 seconds with 2 issues.
+↳ /// Whatever draws stands in one row. Side by side they would count each other's memory, and wait for the same chip anyway.
+✘ Test "What the needles say in the picture is what the director says" recorded an issue with 1 argument id → "oath1" at InsideTests.swift:614:17: Expectation failed: (count → 4) > 6
+↳ oath1 doubt.b with ["camera shoulder"] is right, and in the green for 4 of 12 moments
+✘ Test "What the needles say in the picture is what the director says" recorded an issue with 1 argument id → "oath1" at InsideTests.swift:614:17: Expectation failed: (count → 4) > 6
+↳ oath1 doubt.b with ["cuts never"] is right, and in the green for 4 of 12 moments
+✘ Test "What the needles say in the picture is what the director says" recorded an issue with 1 argument id → "oath1" at InsideTests.swift:614:17: Expectation failed: (count → 3) > 6
+↳ oath1 doubt.b with ["cuts fast"] is right, and in the green for 3 of 12 moments
+✘ Test "What the needles say in the picture is what the director says" with 17 test cases failed after 6.321 seconds with 3 issues.
+✘ Suite "Inside a scene" failed after 207.041 seconds with 3 issues.
+↳ /// A scene that somebody walks into and changes. Whatever the desk offers is there to be seen, does what the words under it say,
+↳ /// and answers the questions of the director in more than one way.
+✘ Test "A set can be made ready on any day" recorded an issue with 1 argument scene → "mask1" at FloorTests.swift:209:13: Expectation failed: (verdict.score → 65) >= 90
+↳ Day 22: 65, ["Found in time 0.4", "What belongs there 1.0", "The roll 1.0", "In time|for work 0.2"]
+✘ Test "A set can be made ready on any day" recorded an issue with 1 argument scene → "oath1" at FloorTests.swift:208:87: Expectation failed: (out → Outcome(day: StudioCore.SetDay(world: StudioCore.FloorWorld(manifest: StageModel.SetManifest(id: "vault.hall", name: "Below the opera, 1925", note: "A vault of large stones, a curtain over a rod, and an organ at which nobody has to show their face.", isExterior: false, low: SIMD3<Float>(-3.0, 0.2, -2.4), high: SIMD3<Float>(3.0, 3.5, 5.6), reflectionCentre: SIMD3<Float>(0.2, 1.7, -0.6), materials: [StageModel.SetManifest.Material(name: "flagstones", model: "standard", base: Optional("painted_stone_blocks"), normal: Optional("concrete_wall_008_nor"), surface: Optional("concrete_wall_008_arm"), tint: [0.62, 0.6, 0.57], emissive: nil, roughness: 0.8, metallic: 0.0, specular: nil, opacity: nil, cutoff: nil, doubleSided: nil, wet: nil, normalScale
+↳ Day 22 never ended
+✘ Test "A set can be made ready on any day" with 17 test cases failed after 72.129 seconds with 2 issues.
+↳ /// On every day other things are wrong, and they lie in other places. All of them can be found, and nobody gets stuck on the way.
+✘ Suite "On set" failed after 580.102 seconds with 2 issues.
+↳ /// A machine works on the walkable set the way a player does: it walks, looks, turns and presses.
+✘ Test run with 365 tests in 64 suites failed after 580.105 seconds with 9 issues.
