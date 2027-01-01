@@ -1,0 +1,17 @@
+Building for production...
+[0/12] Write sources
+[0/12] /Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/.build/arm64-apple-macosx/release/CinemaKitPackageTests.derived/runner.swift
+[0/13] Write sources
+[8/13] Write swift-version-7974D3F7F03D5E95.txt
+[9/14] Compiling SystemCalls SystemCalls.m
+[11/15] Compiling WordingTests CompletenessTests.swift
+[12/16] Compiling StageModelTests LocationTests.swift
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Tests/StageModelTests/StairsTests.swift:3:18: error: module 'StageModel' was not compiled for testing [#ModuleNotTestable]
+ 1 | import Foundation
+ 2 | import simd
+ 3 | @testable import StageModel
+   |                  `- error: module 'StageModel' was not compiled for testing [#ModuleNotTestable]
+ 4 | import Testing
+ 5 | 
+
+[#ModuleNotTestable]: <https://docs.swift.org/compiler/documentation/diagnostics/module-not-testable>

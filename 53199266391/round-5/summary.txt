@@ -1,3 +1,6 @@
 73c3226 [again films-arrival scenes package mac] the arrival at the castle [skip ci]
 PASS films-arrival (304 s)
 PASS scenes (24 s)
+FAIL package (15 s)
+Packages/CinemaKit/Tests/StageModelTests/StairsTests.swift:3:18: error: module 'StageModel' was not compiled for testing [#ModuleNotTestable]
+   |                  `- error: module 'StageModel' was not compiled for testing [#ModuleNotTestable]
