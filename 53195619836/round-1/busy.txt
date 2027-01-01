@@ -1,0 +1,14 @@
+27862 1609696 127.8   02:44 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+  352  42080   0.8   18:50 /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder
+ 1037  68656   0.1   17:53 /Users/runner/actions-runner/cached/bin/Runner.Worker
+  360  17168   0.1   18:50 /usr/libexec/trustd
+  355  27808   0.1   18:50 /usr/libexec/rapportd
+  220  20752   0.1   18:55 /usr/libexec/syspolicyd
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    24191.
+Pages active:                                 124800.
+Pages inactive:                               153781.
+Pages speculative:                               251.
+Pages throttled:                                   0.
+Pages wired down:                              94906.
+Pages purgeable:                                2463.
