@@ -22,3 +22,12 @@ swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
 PASS lint (11 s)
 PASS devices (1114 s)
 play-mac on mac
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' passed (32.842 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' passed (44.859 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testMenuBar]' passed (11.849 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testOwnFilm]' passed (21.112 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' passed (14.432 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 125.094 (125.102) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 125.094 (125.104) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 125.094 (125.105) seconds
+PASS play-mac (172 s)

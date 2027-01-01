@@ -1,0 +1,95 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "2ca19ff21405b705546fb0136ee5decd03f6a37d",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "AC2C3E70-CF4E-44DF-A899-988DC7CDC595.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Goals met_0_08741DE4-B3A1-4DAA-A51F-AA50AF3EEB91.png",
+        "timestamp" : 1798824474.074
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testExposureDialledIn()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testExposureDialledIn"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "2ca19ff21405b705546fb0136ee5decd03f6a37d",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "FA34DD4B-9E95-49FB-A5DD-1AD88A30BCC3.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Reviews_0_45B73199-7707-4234-9377-70C6C99A100D.png",
+        "timestamp" : 1798824502.389
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "2ca19ff21405b705546fb0136ee5decd03f6a37d",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "6DE2F766-3942-4E28-AF3E-1E7F2FF88C47.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The film_0_4955D457-5D6A-4248-9763-03B7FC1BA0AD.png",
+        "timestamp" : 1798824499.64
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testFilmToReviews()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testFilmToReviews"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "2ca19ff21405b705546fb0136ee5decd03f6a37d",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "9FDE321F-90A0-4448-97F6-10ADB9357B16.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Famous films_0_A2704A13-1735-4F53-A0E6-6F67EF502408.png",
+        "timestamp" : 1798824532.04
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testMenuBar()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testMenuBar"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "2ca19ff21405b705546fb0136ee5decd03f6a37d",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "3FA9240B-B4A6-4296-88A7-7EAA371DC339.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "What to expect_0_6F027F22-347E-487F-B8AE-59562690E717.png",
+        "timestamp" : 1798824557.489
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "2ca19ff21405b705546fb0136ee5decd03f6a37d",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "B8A5A251-358B-42D8-A94D-CBAD26D26F61.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Inside the flat_0_ABDC09BF-3145-4898-8E1D-942B772966F8.png",
+        "timestamp" : 1798824551.785
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testOwnFilm()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testOwnFilm"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "2ca19ff21405b705546fb0136ee5decd03f6a37d",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "8CD5CEDA-D6DE-446A-B9AE-CF065C10A87C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Questions answered_0_24EEDBA6-DDF1-4F1B-9E5A-09CF1ACE3293.png",
+        "timestamp" : 1798824571.945
+      }
+    ],
+    "testIdentifier" : "OtherDevicesUITests/testQuestionsAnswered()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/OtherDevicesUITests/testQuestionsAnswered"
+  }
+]
