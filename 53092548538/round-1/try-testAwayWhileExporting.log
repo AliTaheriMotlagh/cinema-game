@@ -173,3 +173,77 @@ CopySwiftLibs /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Re
     builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/RollCreditsUITests --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Frameworks --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/PlugIns --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.2wqQjs/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/cinema-game/cinema-game/build/Build/Products/Release-iphonesimulator/RollCreditsUITests-Runner.app/PlugIns/RollCreditsUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/cinema-game/cinema-game/build/Build/Intermediates.noindex/RollCredits.build/Release-iphonesimulator/RollCreditsUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
 Ignoring --strip-bitcode because --sign was not passed
 
+2027-01-01 05:33:59.352663+0000 RollCreditsUITests-Runner[42323:111924] [Default] Running tests...
+objc[42323]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108370310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1082d4398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-01 05:34:38.295.
+Test Suite 'RollCreditsUITests.xctest' started at 2027-01-01 05:34:38.296.
+Test Suite 'RollCreditsUITests' started at 2027-01-01 05:34:38.296.
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileExporting]' started.
+    t =     0.00s Start Test at 2027-01-01 05:34:38.297
+    t =     2.46s Set Up
+    t =     2.53s Open com.rollcredits.game
+    t =     2.53s     Launch com.rollcredits.game
+2027-01-01 05:34:57.725 xcodebuild[38118:101432] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-01 05:34:57.726 xcodebuild[38118:101432] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    30.06s         Interface orientation changed to Landscape Right
+    t =    55.46s         Setting up automation session
+    t =    55.71s         Wait for com.rollcredits.game to idle
+    t =    56.74s Waiting 300.0s for "screen" Any to exist
+    t =    57.76s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    57.76s         Checking existence of `"screen" Any`
+    t =    58.15s         Capturing element debug description
+    t =    58.89s     Checking `Expect predicate `existsNoRetry == 1` for object "screen" Any`
+    t =    58.89s         Checking existence of `"screen" Any`
+    t =    59.99s Tap "screen" Any
+    t =    59.99s     Wait for com.rollcredits.game to idle
+    t =    60.01s     Find the "screen" Any
+    t =    60.62s     Check for interrupting elements affecting "screen" Button
+    t =    62.16s     Synthesize event
+    t =    62.79s     Wait for com.rollcredits.game to idle
+    t =    62.90s Waiting 15.0s for "toReviews" Any to exist
+    t =    63.95s     Checking `Expect predicate `existsNoRetry == 1` for object "toReviews" Any`
+    t =    63.95s         Checking existence of `"toReviews" Any`
+    t =    64.12s Waiting 20.0s for "toReviews" Any to exist
+    t =    65.18s     Checking `Expect predicate `existsNoRetry == 1` for object "toReviews" Any`
+    t =    65.18s         Checking existence of `"toReviews" Any`
+    t =    65.34s Tap "toReviews" Any
+    t =    65.34s     Wait for com.rollcredits.game to idle
+    t =    65.35s     Find the "toReviews" Any
+    t =    65.55s     Check for interrupting elements affecting "toReviews" Button
+    t =    65.82s     Synthesize event
+    t =    66.65s     Wait for com.rollcredits.game to idle
+    t =    67.02s Waiting 120.0s for "reviews" Any to exist
+    t =    68.06s     Checking `Expect predicate `existsNoRetry == 1` for object "reviews" Any`
+    t =    68.07s         Checking existence of `"reviews" Any`
+    t =    68.45s Find the Target Application 'com.rollcredits.game'
+    t =    68.68s Checking existence of `"export" Any`
+    t =    69.70s Find the "export" Any
+    t =    70.81s Press Target Application 'com.rollcredits.game'[0.44, 0.75] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.44, 0.25] with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =    70.81s     Wait for com.rollcredits.game to idle
+    t =    70.82s     Find the Target Application 'com.rollcredits.game'
+    t =    70.90s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    71.28s     Synthesize event
+    t =    71.31s         Find the Target Application 'com.rollcredits.game'
+    t =    71.48s         Find the Target Application 'com.rollcredits.game'
+    t =    71.67s         Find the Target Application 'com.rollcredits.game'
+    t =    71.75s         Find the Target Application 'com.rollcredits.game'
+    t =    71.86s         Find the Target Application 'com.rollcredits.game'
+    t =    73.00s     Wait for com.rollcredits.game to idle
+    t =    74.63s Checking existence of `"export" Button`
+    t =    75.14s Find the "export" Button
+    t =    75.50s Press Target Application 'com.rollcredits.game'[0.44, 0.75] for 0.1 seconds, then drag to Target Application 'com.rollcredits.game'[0.44, 0.25] with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =    75.50s     Wait for com.rollcredits.game to idle
+    t =    75.50s     Find the Target Application 'com.rollcredits.game'
+    t =    75.58s     Check for interrupting elements affecting "Roll Credits" Application
+    t =    75.65s     Synthesize event
+    t =    75.65s         Find the Target Application 'com.rollcredits.game'
+    t =    75.74s         Find the Target Application 'com.rollcredits.game'
+    t =    75.88s         Find the Target Application 'com.rollcredits.game'
+    t =    75.95s         Find the Target Application 'com.rollcredits.game'
+    t =    76.06s         Find the Target Application 'com.rollcredits.game'
+    t =    77.12s     Wait for com.rollcredits.game to idle
+    t =    77.49s Checking existence of `"export" Button`
+    t =    77.60s Find the "export" Button
+    t =    77.75s Find the "export" Button
+    t =    77.98s Waiting 20.0s for "export" Button to exist
