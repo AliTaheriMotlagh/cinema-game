@@ -2,3 +2,10 @@ ac882cf The Phantom is small in his own vault, and the director asks for it [ski
 PASS films-mask+oath (313 s)
 PASS scenes (33 s)
 PASS look-vault (7 s)
+PASS package (686 s)
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 367 tests in 64 suites passed after 601.898 seconds.
