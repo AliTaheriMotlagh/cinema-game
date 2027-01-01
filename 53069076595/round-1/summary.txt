@@ -50,3 +50,16 @@ frames: 22 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-inside-en-lying-on-pro (597 s)
 turn-pad on iPad Pro 11-inch (M5), iOS-26-5
+Test Case '-[RollCreditsUITests.TurningUITests testThePictureKeepsItsPlace]' passed (106.077 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtAShift]' passed (34.048 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheMenu]' passed (32.045 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtThePremiere]' passed (44.282 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheVoices]' passed (34.605 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInALesson]' passed (34.255 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInTheHouse]' passed (29.655 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheSet]' passed (63.626 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheTitle]' passed (43.068 seconds).
+	 Executed 9 tests, with 0 failures (0 unexpected) in 421.661 (421.678) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 421.661 (421.679) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 421.661 (421.680) seconds
+PASS turn-pad (790 s)
