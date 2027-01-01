@@ -1,14 +1,14 @@
- 1016  47936   0.3   29:37 /Users/runner/actions-runner/cached/bin/Runner.Worker
-  335  40416   0.3   30:21 /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder
-  995  32800   0.1   29:38 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd3915194259
-62271   1168   0.0   00:00 head
-62270   1264   0.0   00:00 sort
-62269   1856   0.0   00:00 ps
+  995  32816   0.7   33:44 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd3915194259
+ 1016  51696   0.1   33:43 /Users/runner/actions-runner/cached/bin/Runner.Worker
+  242   6704   0.1   34:30 /usr/libexec/audioclocksyncd
+71592   1280   0.0   00:00 head
+71591   1296   0.0   00:00 sort
+71590   1856   0.0   00:00 ps
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                     3920.
-Pages active:                                 129326.
-Pages inactive:                               131254.
-Pages speculative:                              3543.
+Pages free:                                    12056.
+Pages active:                                 122277.
+Pages inactive:                               131658.
+Pages speculative:                              3672.
 Pages throttled:                                   0.
-Pages wired down:                              88865.
-Pages purgeable:                                2682.
+Pages wired down:                              89012.
+Pages purgeable:                                3847.
