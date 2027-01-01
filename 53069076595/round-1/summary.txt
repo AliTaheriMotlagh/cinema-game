@@ -39,3 +39,8 @@ PASS play-mac (151 s)
 PASS ios (380 s)
 Packages/CinemaKit/Sources/StudioCore/EyeTraining.swift:49:49: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
 Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:56:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+tour-inside-fa-lying-on-small on iPhone 17e, iOS-26-5
+25 pictures
+frames: 26 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-inside-fa-lying-on-small (585 s)
