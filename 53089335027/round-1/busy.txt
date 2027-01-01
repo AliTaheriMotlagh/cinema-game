@@ -1,14 +1,14 @@
-  333  51856   2.6   26:15 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter
-  159  34896   1.0   26:21 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
- 1731   2032   0.8   24:57 /bin/bash
-  164  18512   0.7   26:20 /usr/libexec/runningboardd
-   86  17968   0.6   26:21 /usr/libexec/logd
-  370  25504   0.3   26:13 /usr/libexec/rapportd
+ 1016  47936   0.3   29:37 /Users/runner/actions-runner/cached/bin/Runner.Worker
+  335  40416   0.3   30:21 /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder
+  995  32800   0.1   29:38 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd3915194259
+62271   1168   0.0   00:00 head
+62270   1264   0.0   00:00 sort
+62269   1856   0.0   00:00 ps
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                    10070.
-Pages active:                                 122902.
-Pages inactive:                               131170.
-Pages speculative:                              3049.
+Pages free:                                     3920.
+Pages active:                                 129326.
+Pages inactive:                               131254.
+Pages speculative:                              3543.
 Pages throttled:                                   0.
-Pages wired down:                              88787.
-Pages purgeable:                                2599.
+Pages wired down:                              88865.
+Pages purgeable:                                2682.
