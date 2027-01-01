@@ -27,3 +27,12 @@ graphics memory: 291 MB at most
 Tools/tour.sh: line 103: 34027 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
 PASS tour-decisions-fa-lying-on-mac (84 s)
 play-mac on mac
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testExposureDialledIn]' passed (30.542 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testFilmToReviews]' passed (43.050 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testMenuBar]' passed (11.252 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testOwnFilm]' passed (21.188 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' passed (14.065 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 120.098 (120.101) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 120.098 (120.102) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 120.098 (120.104) seconds
+PASS play-mac (151 s)

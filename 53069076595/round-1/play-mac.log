@@ -967,3 +967,127 @@ Test Case '-[RollCreditsUITests.OtherDevicesUITests testOwnFilm]' started.
     t =     9.56s     Synthesize event
     t =     9.95s     Wait for com.rollcredits.game to idle
     t =     9.95s Waiting 60.0s for "walkFacts" Any to exist
+    t =    10.97s     Checking `Expect predicate `existsNoRetry == 1` for object "walkFacts" Any`
+    t =    10.97s         Checking existence of `"walkFacts" Any`
+    t =    15.00s Find the Target Application 'com.rollcredits.game'
+    t =    15.20s Added attachment named 'Inside the flat'
+    t =    15.20s Open com.rollcredits.game
+    t =    15.20s     Launch com.rollcredits.game
+    t =    15.21s         Terminate com.rollcredits.game:41350
+2027-01-01 01:48:12.578 xcodebuild[37467:97123] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-01 01:48:12.578 xcodebuild[37467:97123] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    17.00s         Wait for accessibility to load
+    t =    17.28s         Setting up automation session
+    t =    17.32s         Wait for com.rollcredits.game to idle
+    t =    17.60s Waiting 500.0s for "overview" Any to exist
+    t =    18.63s     Checking `Expect predicate `existsNoRetry == 1` for object "overview" Any`
+    t =    18.64s         Checking existence of `"overview" Any`
+    t =    18.95s         Capturing element debug description
+    t =    19.67s     Checking `Expect predicate `existsNoRetry == 1` for object "overview" Any`
+    t =    19.67s         Checking existence of `"overview" Any`
+    t =    19.90s         Capturing element debug description
+    t =    20.63s     Checking `Expect predicate `existsNoRetry == 1` for object "overview" Any`
+    t =    20.63s         Checking existence of `"overview" Any`
+    t =    20.70s Find the Target Application 'com.rollcredits.game'
+    t =    20.92s Added attachment named 'What to expect'
+    t =    20.92s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testOwnFilm]' passed (21.188 seconds).
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' started.
+    t =     0.00s Start Test at 2027-01-01 01:48:17.486
+    t =     0.08s Set Up
+    t =     0.08s Open com.rollcredits.game
+    t =     0.08s     Launch com.rollcredits.game
+    t =     0.08s         Terminate com.rollcredits.game:42016
+2027-01-01 01:48:18.633 xcodebuild[37467:97123] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-01 01:48:18.633 xcodebuild[37467:97123] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.69s         Wait for accessibility to load
+    t =     2.08s         Setting up automation session
+    t =     2.10s         Wait for com.rollcredits.game to idle
+    t =     2.38s Waiting 40.0s for "start" Any to exist
+    t =     3.39s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Any`
+    t =     3.39s         Checking existence of `"start" Any`
+    t =     3.44s Click "start" Any
+    t =     3.44s     Wait for com.rollcredits.game to idle
+    t =     3.45s     Find the "start" Any
+    t =     3.47s     Check for interrupting elements affecting "start" Button
+    t =     3.48s     Synthesize event
+    t =     3.85s     Wait for com.rollcredits.game to idle
+    t =     3.86s Waiting 40.0s for "option.1" Any to exist
+    t =     4.89s     Checking `Expect predicate `existsNoRetry == 1` for object "option.1" Any`
+    t =     4.89s         Checking existence of `"option.1" Any`
+    t =     4.94s Click "option.1" Any
+    t =     4.94s     Wait for com.rollcredits.game to idle
+    t =     4.95s     Find the "option.1" Any
+    t =     4.97s     Check for interrupting elements affecting "option.1" Button
+    t =     4.98s     Synthesize event
+    t =     5.32s     Wait for com.rollcredits.game to idle
+    t =     5.32s Waiting 40.0s for "advance" Any to exist
+    t =     6.35s     Checking `Expect predicate `existsNoRetry == 1` for object "advance" Any`
+    t =     6.35s         Checking existence of `"advance" Any`
+    t =     6.40s Click "advance" Any
+    t =     6.40s     Wait for com.rollcredits.game to idle
+    t =     6.40s     Find the "advance" Any
+    t =     6.42s     Check for interrupting elements affecting "advance" Button
+    t =     6.43s     Synthesize event
+    t =     6.81s     Wait for com.rollcredits.game to idle
+    t =     6.82s Waiting 40.0s for "option.1" Any to exist
+    t =     7.86s     Checking `Expect predicate `existsNoRetry == 1` for object "option.1" Any`
+    t =     7.86s         Checking existence of `"option.1" Any`
+    t =     7.90s Click "option.1" Any
+    t =     7.90s     Wait for com.rollcredits.game to idle
+    t =     7.90s     Find the "option.1" Any
+    t =     7.93s     Check for interrupting elements affecting "option.1" Button
+    t =     7.94s     Synthesize event
+    t =     8.28s     Wait for com.rollcredits.game to idle
+    t =     8.28s Waiting 40.0s for "advance" Any to exist
+    t =     9.31s     Checking `Expect predicate `existsNoRetry == 1` for object "advance" Any`
+    t =     9.31s         Checking existence of `"advance" Any`
+    t =     9.35s Click "advance" Any
+    t =     9.35s     Wait for com.rollcredits.game to idle
+    t =     9.35s     Find the "advance" Any
+    t =     9.37s     Check for interrupting elements affecting "advance" Button
+    t =     9.38s     Synthesize event
+    t =     9.72s     Wait for com.rollcredits.game to idle
+    t =     9.72s Waiting 40.0s for "option.0" Any to exist
+    t =    10.73s     Checking `Expect predicate `existsNoRetry == 1` for object "option.0" Any`
+    t =    10.73s         Checking existence of `"option.0" Any`
+    t =    10.75s Click "option.0" Any
+    t =    10.76s     Wait for com.rollcredits.game to idle
+    t =    10.76s     Find the "option.0" Any
+    t =    10.77s     Check for interrupting elements affecting "option.0" Button
+    t =    10.78s     Synthesize event
+    t =    11.13s     Wait for com.rollcredits.game to idle
+    t =    11.13s Waiting 40.0s for "advance" Any to exist
+    t =    12.14s     Checking `Expect predicate `existsNoRetry == 1` for object "advance" Any`
+    t =    12.14s         Checking existence of `"advance" Any`
+    t =    12.18s Click "advance" Any
+    t =    12.18s     Wait for com.rollcredits.game to idle
+    t =    12.18s     Find the "advance" Any
+    t =    12.19s     Check for interrupting elements affecting "advance" Button
+    t =    12.20s     Synthesize event
+    t =    12.65s     Wait for com.rollcredits.game to idle
+    t =    12.65s Waiting 20.0s for "score" Any to exist
+    t =    13.67s     Checking `Expect predicate `existsNoRetry == 1` for object "score" Any`
+    t =    13.67s         Checking existence of `"score" Any`
+    t =    13.70s Find the "score" Any
+    t =    13.72s Find the "score" StaticText
+    t =    13.73s Find the Target Application 'com.rollcredits.game'
+    t =    13.84s Added attachment named 'Questions answered'
+    t =    13.84s Tear Down
+Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' passed (14.065 seconds).
+Test Suite 'OtherDevicesUITests' passed at 2027-01-01 01:48:31.551.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 120.098 (120.101) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2027-01-01 01:48:31.552.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 120.098 (120.102) seconds
+Test Suite 'All tests' passed at 2027-01-01 01:48:31.553.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 120.098 (120.104) seconds
+2027-01-01 01:48:32.007 xcodebuild[37467:97123] [MT] IDETestOperationsObserverDebug: 122.616 elapsed -- Testing started completed.
+2027-01-01 01:48:32.007 xcodebuild[37467:97123] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 01:48:32.007 xcodebuild[37467:97123] [MT] IDETestOperationsObserverDebug: 122.616 sec, +122.616 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-play-mac.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
