@@ -20,8 +20,8 @@ struct RowScroll<Content: View>: View {
     @State private var frame = CGRect.zero
     @State private var width: CGFloat = 0
 
-    private var isMoreLeft: Bool { Device.canPoint && width > 0 && frame.minX < -px(10) }
-    private var isMoreRight: Bool { Device.canPoint && width > 0 && frame.maxX > width + px(10) }
+    private var isMoreLeft: Bool { width > 0 && frame.minX < -px(10) }
+    private var isMoreRight: Bool { width > 0 && frame.maxX > width + px(10) }
 
     var body: some View {
         ScrollView(.horizontal) { content.onGeometryChange(for: CGRect.self) { $0.frame(in: .named("row")) } action: { frame = $0 } }
@@ -33,7 +33,8 @@ struct RowScroll<Content: View>: View {
                     Color.black
                     LinearGradient(colors: [.black, .black.opacity(isMoreRight ? 0 : 1)], startPoint: .leading, endPoint: .trailing).frame(width: px(34))
                 }
-                .keepsItsSides().padding(Device.canPoint ? 0 : -px(60))
+                // What a remote has picked grows and wears a ring, so the row keeps air around it, but never enough to lie over its neighbour.
+                .keepsItsSides().padding(.vertical, Device.canPoint ? 0 : -px(60)).padding(.horizontal, Device.canPoint ? 0 : -px(8))
             }
             .overlay {
                 HStack {

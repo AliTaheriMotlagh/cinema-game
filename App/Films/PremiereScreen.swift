@@ -6,6 +6,7 @@ import Wording
 
 /// Lights down. The crew finishes what is open, the film plays with its credits, and then the papers arrive.
 struct PremiereScreen: View {
+    @Environment(\.room) private var room
     @Environment(Game.self) private var game
     @Environment(\.scenePhase) private var scenePhase
     @State private var film: FilmProject
@@ -53,7 +54,8 @@ struct PremiereScreen: View {
         ZStack {
             StageView().ignoresSafeArea().accessibilityHidden(true)
             // Whoever reads why a print looks as it does has no eyes for the words of the film, and they would lie on top of each other.
-            Marquee(film: film, moment: player.moment, credits: film.credits(player: game.playerName, earned: game.progress.earned), subtitle: film.showsSubtitles && !(showsPrints && hasControls) ? film.subtitle(at: player.time) : [], card: film.card(at: player.time))
+            Marquee(film: film, moment: player.moment, credits: film.credits(player: game.playerName, earned: game.progress.earned), subtitle: film.showsSubtitles && !(showsPrints && hasControls) ? film.subtitle(at: player.time) : [], card: film.card(at: player.time), isLifted: hasControls && !room.isTall)
+                .animation(.easeOut(duration: 0.2), value: hasControls)
             #if !os(tvOS)
             Color.clear.contentShape(.rect).onTapGesture { withAnimation(.easeOut(duration: 0.2)) { showsControls.toggle() } }
                 .accessibilityElement().accessibilityLabel(say("The film")).accessibilityHint(say("Shows the controls")).accessibilityAddTraits(.isButton).accessibilityIdentifier("screen")
@@ -155,6 +157,8 @@ struct Marquee: View {
     var credits: [(role: Role, name: String)]
     var subtitle: [String] = []
     var card: TitleCard?
+    /// Whether controls lie along the lower edge, so that the words of the film stand above them.
+    var isLifted = false
 
     var body: some View {
         GeometryReader { g in
@@ -187,7 +191,7 @@ struct Marquee: View {
                 case .scene:
                     VStack(spacing: 6 * unit) { ForEach(subtitle, id: \.self) { Text($0) } }
                         .font(.card(.label, 44 * unit)).shadow(color: .black, radius: 3 * unit).shadow(color: .black.opacity(0.8), radius: 9 * unit)
-                        .frame(height: 260 * unit, alignment: .bottom).position(x: g.size.width / 2, y: g.size.height / 2 + 235 * unit)
+                        .frame(height: 260 * unit, alignment: .bottom).position(x: g.size.width / 2, y: g.size.height / 2 + (isLifted ? 155 : 235) * unit)
                 }
             }
             .foregroundStyle(.white).frame(width: g.size.width, height: g.size.height)
