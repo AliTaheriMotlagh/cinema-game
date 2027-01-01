@@ -1,1 +1,8 @@
 664b828 Roll Credits 2.9, with a book that fills its pages, and words on Apple TV that can be read
+PASS package (471 s)
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 362 tests in 64 suites passed after 398.883 seconds.
