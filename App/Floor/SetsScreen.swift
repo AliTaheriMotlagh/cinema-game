@@ -70,7 +70,7 @@ private struct SceneStrip: View {
                 }
                 Spacer(minLength: 0)
             }
-            .foregroundStyle(Theme.ink).padding(.horizontal, px(13)).padding(.vertical, px(10)).frame(maxWidth: .infinity, minHeight: px(84)).background(colour)
+            .foregroundStyle(Theme.ink).padding(.horizontal, px(13)).padding(.vertical, px(10)).frame(maxWidth: .infinity, minHeight: px(84)).background(colour, in: .rect)
         }
         .clipShape(.rect(cornerRadius: px(5))).contentShape(.rect).accessibilityElement(children: .combine)
     }
@@ -84,7 +84,7 @@ struct ScenePhoto: View {
     var body: some View {
         Color.clear.aspectRatio(16 / 9, contentMode: .fit)
             .overlay { if let picture { Image(decorative: picture, scale: 1).resizable().scaledToFill().transition(.opacity) } }
-            .background(Color(white: 0.055)).clipped()
+            .background(Color(white: 0.055), in: .rect).clipped()
             .task(id: id) {
                 let new = await Self.album.photo(id)
                 withAnimation(.easeOut(duration: 0.18)) { picture = new }

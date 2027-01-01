@@ -186,9 +186,8 @@ Guess the lens, match a frame, match a light, cut on the breath, the shot of the
 
 ## 12. Every device
 
-- **Apple TV and Vision Pro:** nobody has looked at Persian, at the own film or at anything newer than 1.0 there. In the
-  `Workshop` workflow: `play-vision tour-fa-pad tour-fa-tv tour-fa-vision tour-own-tv tour-own-vision`. The rented Vision Pro
-  was so slow that its five runs have to be done again.
+- **Apple TV and Vision Pro:** every page of the short walk was looked at in Persian on 1 January 2027 (`tour-fa-tv tour-fa-vision`), in simulators. Nobody has looked at the own film there
+  (`tour-own-tv tour-own-vision`), at the set with a remote in the hand, or at a real one.
 - **iPad and Mac:** `OtherDevicesUITests`, and the camera test, the eye test and the newest jobs on the set.
 - **Large text**, and VoiceOver for one whole lesson.
 - A small companion for Apple Watch, if wanted: 39 of the 113 lessons are questions, boards and mixes that need no set.
