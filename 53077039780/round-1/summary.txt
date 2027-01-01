@@ -1,2 +1,8 @@
 13cbde1 Roll Credits 2.9: eighteen decisions, find the shot, the dolly, the focus and the recorder, moves and acting inside a scene, a lamp in one's own hand, and practice for the eye
 PASS ios (447 s)
+tour-eye-fa-standing-on-pad on iPad Pro 11-inch (M5), iOS-26-5
+12 pictures
+voices cemetery1: 16 lines, 2.0 2.8 2.2 14.6 3.3 0.5 0.9 1.3 1.3 1.4 1.4 2.1 3.0 0.6 1.8 0.5 seconds, 16 with lips
+frames: 6 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-eye-fa-standing-on-pad (331 s)
