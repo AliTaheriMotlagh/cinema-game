@@ -1,0 +1,14 @@
+41925 1252016  87.9    00:21 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+    1  18992   1.2 01:14:49 /sbin/launchd
+  330  34656   0.8 01:14:39 /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder
+  114  43728   0.2 01:14:45 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+   86  22880   0.2 01:14:45 /usr/libexec/logd
+82997  13744   0.0    29:46 /usr/libexec/biomesyncd
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     6929.
+Pages active:                                 139290.
+Pages inactive:                               132678.
+Pages speculative:                              7009.
+Pages throttled:                                   0.
+Pages wired down:                             118763.
+Pages purgeable:                                 145.
