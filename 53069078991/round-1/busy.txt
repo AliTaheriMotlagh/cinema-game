@@ -1,0 +1,14 @@
+ 2661 1832112  79.2   02:57 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
+  135  31472  24.9   05:48 /usr/libexec/dasd
+ 7605  34192  17.7   00:00 /System/Library/ExtensionKit/Extensions/ODDIMetricsExtension.appex/Contents/MacOS/ODDIMetricsExtension
+ 7607  20992  11.9   00:00 /System/Library/Frameworks/AddressBook.framework/Versions/A/Helpers/AddressBookSourceSync.app/Contents/MacOS/AddressBookSourceSync
+  456  49408   7.6   05:30 /usr/libexec/duetexpertd
+    1  19888   7.4   05:52 /sbin/launchd
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     3921.
+Pages active:                                 167110.
+Pages inactive:                               162941.
+Pages speculative:                              3864.
+Pages throttled:                                   0.
+Pages wired down:                              84807.
+Pages purgeable:                                3580.
