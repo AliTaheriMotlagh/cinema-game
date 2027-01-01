@@ -158,3 +158,14 @@ Test Suite 'RollCreditsUITests.xctest' passed at 2027-01-01 01:35:11.565.
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
 Test Suite 'Selected tests' passed at 2027-01-01 01:35:11.565.
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+2027-01-01 01:35:44.739445+0000 RollCreditsUITests-Runner[91732:229583] [Default] Xcode took 32.90 seconds to acknowledge that testing finished.
+2027-01-01 01:35:49.065 xcodebuild[89350:222428] [MT] IDETestOperationsObserverDebug: 124.135 elapsed -- Testing started completed.
+2027-01-01 01:35:49.076 xcodebuild[89350:222428] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 01:35:49.076 xcodebuild[89350:222428] [MT] IDETestOperationsObserverDebug: 124.135 sec, +124.135 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-testInsideLyingInPersian.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
