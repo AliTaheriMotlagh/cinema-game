@@ -12,3 +12,4 @@ Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInEnglish]' passed 
 	 Executed 1 test, with 0 failures (0 unexpected) in 202.663 (202.670) seconds
 	 Executed 1 test, with 0 failures (0 unexpected) in 202.663 (202.671) seconds
 PASS try-InsideLyingInEnglish (333 s)
+try-InsideLyingInPersian on iPhone 17e, iOS-26-5
