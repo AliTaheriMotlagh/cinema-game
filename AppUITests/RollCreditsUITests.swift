@@ -708,7 +708,8 @@ final class RollCreditsUITests: GameTestCase {
         XCTAssertTrue(element("advice.voices.bad").waitForExistence(timeout: 20), "Nobody notices that the voices are gone")
         keep("Without voices")
         tap("mute.voices")
-        XCTAssertFalse(element("advice.voices.bad").waitForExistence(timeout: 4))
+        // The film is listened to again first. That takes a moment, and then the advice has to go.
+        XCTAssertTrue(element("advice.voices.bad").waitForNonExistence(timeout: 20), "The voices are back, and somebody still misses them")
         tap("jobDone")
         for job in ["editing", "sound", "music"] {
             show("job.\(job)")

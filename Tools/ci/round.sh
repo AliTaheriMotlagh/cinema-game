@@ -100,6 +100,11 @@ play() { # phase, device names or mac
         say "$phase on ${found#*|}"
         # A simulator that starts for the first time is too slow for the test runner to wait for.
         wake "${found%%|*}"
+        # So is the very first start of the game on it: once it took longer than the minute that the runner gives it. So it starts once before anybody counts.
+        if [[ $phase != play-tv && $phase != play-vision ]] && [ -d build/Build/Products/Release-iphonesimulator/RollCredits.app ]; then
+            limit 180 xcrun simctl install "${found%%|*}" build/Build/Products/Release-iphonesimulator/RollCredits.app && limit 180 xcrun simctl launch "${found%%|*}" com.rollcredits.game > /dev/null && sleep 20
+            limit 60 xcrun simctl terminate "${found%%|*}" com.rollcredits.game > /dev/null 2>&1; limit 60 xcrun simctl uninstall "${found%%|*}" com.rollcredits.game > /dev/null 2>&1
+        fi
     fi
     xcodebuild test -project RollCredits.xcodeproj -scheme RollCredits -configuration Release -destination "$target" -derivedDataPath build -resultBundlePath "out/$round-$phase.xcresult" ${only[@]+"${only[@]}"} \
         -collect-test-diagnostics never -test-timeouts-enabled YES -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 900 \
@@ -109,7 +114,7 @@ play() { # phase, device names or mac
     while kill -0 $tests 2> /dev/null; do
         sleep 5; beats=$((beats + 1))
         # A simulator that has hung would keep the Mac for hours.
-        [ $beats = 840 ] && { say "$phase was stopped after 70 minutes"; kill -9 $tests; }
+        [ $beats = 1080 ] && { say "$phase was stopped after 90 minutes"; kill -9 $tests; }
         [ $((beats % 24)) = 0 ] && { [ "$1" = mac ] || limit 30 xcrun simctl io "${found%%|*}" screenshot --type=jpeg "$out/$phase-now.jpg" > /dev/null 2>&1; publish "$out"; }
     done
     wait $tests; local result=$?
