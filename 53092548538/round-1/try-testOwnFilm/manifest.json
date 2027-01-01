@@ -1,0 +1,53 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "709DF258-7CCF-4558-846C-361CDB934F28.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The book_0_FD21FBA6-94FB-4F70-9343-F61FF8887CF8.png",
+        "timestamp" : 1798782222.291
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "089F9B43-A25F-4343-9CCB-3C99BB91EBE3.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "What to expect_0_7915C876-0E36-4B5C-A573-11854875457D.png",
+        "timestamp" : 1798782213.091
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "615F2D12-03BD-467A-A829-EC065EB67F18.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Inside the flat_0_20F28F32-B73D-4143-B57D-62896992939A.png",
+        "timestamp" : 1798782182.116
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "2B6049A3-1150-445F-BD2D-DA74BACF832D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "The floor plan_0_9AF06CCB-9A42-42BB-BC2D-0623190E667D.png",
+        "timestamp" : 1798782174.572
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A1A70056-8531-4E08-904B-B405ED12AC34",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "8EBFD201-BFA7-472F-ADF2-7EE8A2D0912A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "A page_0_7DB6AC5B-2F76-4DB1-BDBC-9443CD447C1C.png",
+        "timestamp" : 1798782169.009
+      }
+    ],
+    "testIdentifier" : "RollCreditsUITests/testOwnFilm()",
+    "testIdentifierURL" : "test://com.apple.xcode/RollCredits/RollCreditsUITests/RollCreditsUITests/testOwnFilm"
+  }
+]
