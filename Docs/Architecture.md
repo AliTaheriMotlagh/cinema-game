@@ -243,6 +243,9 @@ and `cook_mouths.py` for people (`cook_all_actors.sh` runs all three), `cook_set
    bulbs is `many=True`, so that it makes no highlight of its own. New models and surfaces go into `manifest.json` and
    `THIRD_PARTY.md`. A model whose source is not at hand comes out of a place that is cooked already:
    `b.borrow("living", "dining chairs", x, z, yaw=78, only=[0])`. A surface needs its source only once: what lies in `Content/textures` is used as it is.
+   Three things that no picture shows and that stop a whole day on the set: the item `floor` lies under all of the room, also where a stage stands on it, because
+   the studio is built round that; what spans the room (an arch, a rib) is laid in pieces, because a lens and a lamp are kept away from the box round each mesh; and a chair has the
+   name of its mark (`FloorPlan.furniture`), or nobody can sit down on it.
 2. **Cook it:** `Blender --background --factory-startup --disable-autoexec --python Tools/AssetPipeline/cook_set.py -- <cache> <content> <id>`. It
    takes about six seconds, with the light that the walls throw back. It runs on any computer. Only a new texture needs a Mac: elsewhere its picture goes
    to `Tools/AssetPipeline/waiting`, and the phase `textures` of the workshop gives back what belongs into `Content/textures`.
@@ -275,6 +278,7 @@ and `cook_mouths.py` for people (`cook_all_actors.sh` runs all three), `cook_set
    What bodies do lies in `Staging`: an `Act` for a beat, and one for as long as somebody stays at a mark (`rests`). A rest with a motion keeps the
    body in it whatever is said, and `wander` keeps hands moving on keys. Somebody can have a second face: an actor with the same body and another
    head, named in `Act.faces`. `Act(wears:)` shows it from that beat on, and `Staging.wears` from the beginning. Put the cut on the same moment.
+   Everybody turns to the other one at their mark. Where the film wants a back, the mark goes into `Staging.backs`.
 5. **Compare.** `stageshot film <folder> <story>` shoots it. Lay its pictures beside those of the film, shot by shot. The crew lights from
    the side where there is more room. When the faces are dark from where the film stood, `isLitForViews` brings the light round to its cameras.
 6. **Its looks and its lesson:** a reason in `Prints.swift` for the way it looked, and a homage in `ClassicScenes.swift`.
