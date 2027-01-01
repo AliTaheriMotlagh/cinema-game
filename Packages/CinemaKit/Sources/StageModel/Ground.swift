@@ -403,7 +403,8 @@ struct Plan {
     static let eyes: ClosedRange<Float> = 1.3 ... 2.1
     /// The floor itself is never in the way, however uneven it is.
     static let floors: Set<String> = ["ground", "floor", "rug", "kerb", "manhole", "tiers"]
-    static let airy: Set<String> = ["ceiling", "window light", "view", "city", "mountains", "sky"]
+    /// Nobody is stopped by a cobweb, least of all Count Dracula.
+    static let airy: Set<String> = ["ceiling", "window light", "view", "city", "mountains", "sky", "web", "small webs", "spider"]
 
     init(origin: SIMD2<Float>, cell: Float, width: Int, depth: Int) {
         grid = Grid(origin: origin, cell: cell, width: width, depth: depth)
