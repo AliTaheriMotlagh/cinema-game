@@ -19,3 +19,5 @@ graphics memory: 322 MB at most
 Tools/tour.sh: line 103: 66663 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
 PASS tour-dolly.arrival1-fa-lying-on-mac (392 s)
 try-testFirstDayOnTheSet on iPhone 17e, iOS-26-5
+AppUITests/GameTestCase.swift:14:88: error: sending 'self' risks causing data races
+FAIL try-testFirstDayOnTheSet (961 s)
