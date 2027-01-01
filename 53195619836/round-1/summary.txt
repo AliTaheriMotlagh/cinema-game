@@ -9,3 +9,4 @@ macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'fl
 ↳ Testing Library Version: 1902
 ↳ Target Platform: arm64e-apple-macos14.0
 ✔ Test run with 367 tests in 64 suites passed after 601.898 seconds.
+PASS mac (386 s)
