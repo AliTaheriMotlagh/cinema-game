@@ -266,7 +266,7 @@ import Wording
 
     @Test("Nobody has their head in a wall while they play", arguments: all)
     func walls(_ id: String) throws {
-        let bench = try Self.openBench(), (call, work, play) = try bench.scene(id), floor = try Ground(bench.content.built(work.state.set), cell: 0.04)
+        let bench = try Self.openBench(), (call, work, play) = try bench.scene(id), floor = try Ground(bench.content.built(work.state.set), struck: ["web", "small webs"], cell: 0.04)  // Count Dracula goes through a web
         for time in stride(from: 0.0, to: play.duration, by: 0.5) {
             for (part, body) in call.people(work.state, call.poses(work.state, play, at: time)) {
                 let head = body.eyes - body.facing * 0.08, room = floor.view(at: SIMD2(head.x, head.z))
