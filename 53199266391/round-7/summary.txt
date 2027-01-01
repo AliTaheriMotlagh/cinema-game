@@ -1,1 +1,12 @@
 12c0cda [again package try-testFirstDayOnTheSet try-InsideLyingInPersian tour-dolly.arrival1-fa-lying-on-mac tour-inside.arrival1-fa-lying-on-small] the rails at the foot of the stairs [skip ci]
+PASS package (734 s)
+Packages/CinemaKit/Sources/StageModel/Stairs.swift:30:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+    |     `- warning: 'public' modifier is redundant for instance method declared in a public extension
+Packages/CinemaKit/Sources/StageModel/Stairs.swift:36:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+    |     `- warning: 'public' modifier is redundant for instance method declared in a public extension
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 371 tests in 65 suites passed after 504.995 seconds.
