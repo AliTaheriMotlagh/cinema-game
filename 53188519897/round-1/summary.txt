@@ -2,3 +2,10 @@
 PASS films-mask+oath (290 s)
 PASS scenes (40 s)
 PASS mac (359 s)
+tour-inside.mask1-fa-lying-on-mac on mac
+28 pictures
+unsaid Christine
+frames: 33 a second on average, 2 at worst
+graphics memory: 322 MB at most
+Tools/tour.sh: line 103: 41235 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
+PASS tour-inside.mask1-fa-lying-on-mac (107 s)
