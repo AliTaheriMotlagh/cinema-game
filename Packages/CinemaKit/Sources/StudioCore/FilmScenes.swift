@@ -647,7 +647,7 @@ extension Original {
             View("Christine", .closeA, from: SIMD3(0.42, 1.78, 0.35), to: SIMD3(-0.46, 1.7, -1.3), lens: 48),
             View("Both at the organ", .overA, from: SIMD3(0.16, 1.62, 1.5), to: SIMD3(0.17, 1.47, -1.3), lens: 33),
             View("Her hands", .insert, from: SIMD3(0.5, 1.74, 0.5), to: SIMD3(0.3, 1.66, -1.3), lens: 44),
-            View("His face, and hers behind it", .closeB, from: SIMD3(1.24, 1.58, -1.12), to: SIMD3(0.26, 1.62, -1.33), lens: 24),
+            View("His face, and hers behind it", .closeB, from: SIMD3(1.26, 1.74, -1.12), to: SIMD3(0.26, 1.67, -1.33), lens: 24),
             View("Christine on the carpet", .closeA, from: SIMD3(0.3, 1.5, -0.35), to: SIMD3(-0.74, 0.86, 1.0), lens: 42),
             View("The Phantom, as she sees him", .closeB, from: SIMD3(-0.5, 0.98, 0.95), to: SIMD3(0.0, 1.78, -0.62), lens: 40),
             View("He over her", .overB, from: SIMD3(1.5, 1.3, 2.2), to: SIMD3(-0.5, 1.27, 0.6), lens: 31),
@@ -665,7 +665,7 @@ extension Original {
             Cut(.before(15, 1.45), 7, film: 2325), Cut(.before(18, 0.9), 8, film: 2332),
             Cut(.after(18, 0.1), 9, film: 2345, why: "He has said how he sees it. Now the film goes to the one on the floor, and we see that she asks him for something before the card tells us what."),
             Cut(.during(19), 8, film: 2354),
-        ], cards: [2: 7, 4: 6, 15: 5, 18: 5.5, 19: 7], brightness: -0.4),
+        ], cards: [2: 7, 4: 6, 15: 5, 18: 5.5, 19: 7], brightness: 0.0),
         "oath1": Original(from: 2355, to: 2430, views: [
             View("The Phantom before his curtain", .closeB, from: SIMD3(-0.62, 1.55, 1.05), to: SIMD3(-0.98, 1.66, -1.0), lens: 42),
             View("At the pillar", .overB, from: SIMD3(1.1, 1.5, 3.1), to: SIMD3(2.0, 1.42, 0.7), lens: 46),
@@ -674,7 +674,7 @@ extension Original {
             Cut(.opening, 0, film: 2355),
             Cut(.after(3, 1.7), 1, film: 2392, why: "He turns away, because he cannot bear it that she looks at him. The film waits for him at the pillar: first one sees the empty place, and then he comes into it."),
             Cut(.before(8, 4.2), 2, film: 2416, why: "For half a minute there was only he. Now she gets up and goes to him, of her own will, and that one believes only when both of them are in one picture."),
-        ], cards: [1: 13, 3: 11, 8: 6], brightness: -0.4),
+        ], cards: [1: 13, 3: 11, 8: 6], brightness: 0.3),
         "rooftop1": Original(from: 3075, to: 3296, views: [
             View("Both on the roof", .master, from: SIMD3(1.05, 1.5, -1.45), to: SIMD3(3.2, 1.3, -1.74), lens: 32),
             View("Both, close", .overB, from: SIMD3(1.65, 1.55, -1.5), to: SIMD3(3.2, 1.5, -1.72), lens: 42),

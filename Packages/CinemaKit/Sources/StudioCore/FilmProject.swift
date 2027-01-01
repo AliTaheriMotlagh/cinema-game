@@ -421,7 +421,7 @@ public extension AutoCrew {
     /// says now, in mired, and `target` what it should say: a little warm is kind.
     static func balance(_ kelvin: Double, warmth: Double, target: Double) -> Double {
         guard abs(warmth - target) > 6 else { return kelvin }
-        return min(10000, max(2500, 1e6 / max(1e6 / kelvin + warmth - target, 100)))
+        return min(10000, max(2200, 1e6 / max(1e6 / kelvin + warmth - target, 100)))
     }
 
     /// Corrects the exposure after a meter reading: glass first, then iris, then sensitivity.

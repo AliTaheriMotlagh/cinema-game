@@ -83,7 +83,7 @@ public struct Prop: Hashable, Identifiable, Sendable {
 
         Prop("cabinet", "China cabinet", .storage, "living", "cabinet", size: SIMD3(1.86, 2.06, 0.62), albedo: SIMD3(0.039, 0.015, 0.01)),
         Prop("bookshelf", "Bookshelf", .storage, "office", "bookshelf", with: ["books"], size: SIMD3(1.37, 2.06, 0.58), albedo: SIMD3(0.23, 0.17, 0.14)),
-        Prop("cabinet", "Narrow dark cabinet", .storage, "vault", "cabinet", looks: 90, size: SIMD3(0.74, 1.0, 0.47), top: 1.003, albedo: SIMD3(0.04, 0.028, 0.022)),
+        Prop("darkCabinet", "Narrow dark cabinet", .storage, "vault", "cabinet", looks: 90, size: SIMD3(0.74, 1.0, 0.47), top: 1.003, albedo: SIMD3(0.04, 0.028, 0.022)),
         Prop("drawers", "Chest of drawers", .storage, "office", "drawers", size: SIMD3(1.72, 1.09, 1.01), top: 1.09, albedo: SIMD3(0.2, 0.1, 0.034)),
         Prop("box", "Moving box", .storage, "stage", "boxes", size: SIMD3(0.39, 0.34, 0.52), top: 0.34, albedo: SIMD3(0.35, 0.27, 0.14)),
         Prop("suitcases", "Suitcases", .storage, "office", "suitcase", size: SIMD3(1.61, 0.57, 0.24), albedo: SIMD3(0.084, 0.074, 0.05)),
