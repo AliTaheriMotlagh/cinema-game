@@ -210,6 +210,7 @@ for phase in $left; do
     textures)
         # What a computer without TextureConverter has cooked waits in a folder. The textures come back with the results.
         mkdir -p "$out/textures"; good=0 all=0
+        { xcrun TextureConverter --help; echo ======; xcrun TextureConverter; echo =====; man TextureConverter | col -b; ls "$(dirname "$(xcrun -f TextureConverter)")"; } > "$out/converter.txt" 2>&1
         while read -r file kind quality size; do
             all=$((all + 1)); flags=(--compression_format="$quality" --file_format=KTX --compression_quality=Production --disable_annotation --wrap_mode=Repeat)
             if [[ "$kind" == levels-* ]]; then
