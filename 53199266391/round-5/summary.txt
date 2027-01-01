@@ -4,3 +4,4 @@ PASS scenes (24 s)
 FAIL package (15 s)
 Packages/CinemaKit/Tests/StageModelTests/StairsTests.swift:3:18: error: module 'StageModel' was not compiled for testing [#ModuleNotTestable]
    |                  `- error: module 'StageModel' was not compiled for testing [#ModuleNotTestable]
+PASS mac (424 s)
