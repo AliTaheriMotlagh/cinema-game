@@ -18,8 +18,9 @@ struct FloorBeside: View {
         ZStack(alignment: .topLeading) {
             Theme.black.opacity(0.95).ignoresSafeArea()
             PanelScroll {
-                VStack(spacing: px(14)) {
-                    Text(say("The same moment, twice")).font(.title(24)).accessibilityAddTraits(.isHeader).frame(minHeight: px(44))
+                // On a phone the first of the reasons has to look over the edge, or nobody knows that there are any.
+                VStack(spacing: px(room.isShallow ? 9 : 14)) {
+                    Text(say("The same moment, twice")).font(.title(room.isShallow ? 20 : 24)).accessibilityAddTraits(.isHeader).frame(minHeight: px(room.isShallow ? 32 : 44))
                     pictures
                     Fader(title: "The moment", value: $share).frame(maxWidth: px(560))
                     reasons
@@ -33,7 +34,7 @@ struct FloorBeside: View {
     }
 
     private var pictures: some View {
-        TwoPictures(film: film, other: mine, name: say("Your version"), size: CGSize(width: min(room.width - px(room.isNarrow ? 32 : 60), px(1180)), height: room.height * (room.isShallow ? 0.56 : Device.canPoint ? 0.6 : 0.48)), single: $single)
+        TwoPictures(film: film, other: mine, name: say("Your version"), size: CGSize(width: min(room.width - px(room.isNarrow ? 32 : 60), px(1180)), height: room.height * (room.isShallow ? 0.47 : Device.canPoint ? 0.6 : 0.48)), single: $single)
     }
 
     /// What has been changed and why one does that, and what it does to whoever looks at it.

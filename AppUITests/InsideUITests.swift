@@ -255,10 +255,10 @@ final class InsideUITests: GameTestCase {
         guard isWhole else { return }
         let glass = app.frame.insetBy(dx: -1, dy: -1)
         // These hold others, lie in the picture on purpose, or run on inside a list.
-        let around = ["ways", "way", "set", "finder", "inPicture", "wayReason", "wayNote", "walkIn"]
+        let around = ["ways", "way", "set", "finder", "inPicture", "wayReason", "wayNote", "walkIn", "besideReasons"]
         // The little picture on a key is a part of the key, and the key itself is looked at.
         let keys = all.filter { !$0.isPicture && !["ways", "way", "set", "finder", "inPicture"].contains($0.id) }.map { $0.place.insetBy(dx: -1.5, dy: -1.5) }
-        let alone = all.filter { one in !around.contains(one.id) && !["person.", "way.", "about.", "everywhere"].contains { one.id.hasPrefix($0) } && !(one.isPicture && keys.contains { $0.contains(one.place) }) }
+        let alone = all.filter { one in !around.contains(one.id) && !["person.", "way.", "about.", "everywhere", "besideChange."].contains { one.id.hasPrefix($0) } && !(one.isPicture && keys.contains { $0.contains(one.place) }) }
         for one in alone where !glass.contains(one.place) { note("\(tour), \(title): \(one.id) hangs over the edge, \(one.place) on \(app.frame)") }
         for (i, one) in alone.enumerated() {
             for other in alone[(i + 1)...] where one.id != other.id && !(one.isPicture && other.isPicture) {

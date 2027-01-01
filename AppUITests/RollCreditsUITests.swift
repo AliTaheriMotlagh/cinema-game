@@ -619,7 +619,9 @@ final class RollCreditsUITests: GameTestCase {
         tap("stay")
         tap("back")
         tap("goHome")
-        XCTAssertTrue(element("set.murder1").waitForExistence(timeout: 20), "The way home does not lead to the board")
+        // The board opens where the scene of this day hangs, and what hangs far from it is not there yet.
+        let strips = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'set.'"))
+        XCTAssertTrue(strips.firstMatch.waitForExistence(timeout: 20), "The way home does not lead to the board")
         keep("The board")
     }
 
