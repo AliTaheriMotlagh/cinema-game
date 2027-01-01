@@ -1,14 +1,14 @@
-43502 1538128 130.7   02:38 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
-  224  20400  10.4   27:50 /usr/libexec/storagekitd
-  117   9792   8.0   27:54 /usr/libexec/diskarbitrationd
-    1  17504   7.3   27:58 /sbin/launchd
-  183  14416   4.1   27:52 /System/Library/Frameworks/Security.framework/Versions/A/XPCServices/authd.xpc/Contents/MacOS/authd
-  159  18912   2.1   27:53 /usr/libexec/trustd
+  114  50224 109.0   32:03 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+43502 1610832  98.9   06:47 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+  338 149600  61.2   31:55 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+  124  19584  14.4   32:03 /System/Library/PrivateFrameworks/CoreDuetContext.framework/Resources/contextstored
+  844  22704   2.7   31:01 /usr/libexec/adprivacyd
+54913  20960   1.5   00:40 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                    21845.
-Pages active:                                 125907.
-Pages inactive:                               152092.
-Pages speculative:                               409.
+Pages free:                                     5346.
+Pages active:                                 155997.
+Pages inactive:                               150334.
+Pages speculative:                              5579.
 Pages throttled:                                   0.
-Pages wired down:                             100748.
-Pages purgeable:                                3290.
+Pages wired down:                              85434.
+Pages purgeable:                                1023.
