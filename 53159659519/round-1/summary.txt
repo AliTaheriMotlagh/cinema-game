@@ -3,3 +3,4 @@ cfaf1d0 Haji Agha: whole heads in the picture, light on his face, no hairline of
 PASS textures (2 s)
 PASS films-secret+screen+cure (236 s)
 PASS look-cinema (7 s)
+PASS look-parlour (5 s)
