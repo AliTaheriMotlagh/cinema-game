@@ -1,0 +1,14 @@
+85313 1213904 156.6   00:17 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+  408  24928   2.1   50:19 /usr/libexec/routined
+  132  21408   0.9   50:29 /usr/libexec/locationd
+    1  18016   0.9   50:33 /sbin/launchd
+  474  91456   0.2   50:13 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+  114  37520   0.1   50:29 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    52121.
+Pages active:                                 124108.
+Pages inactive:                               114734.
+Pages speculative:                              9203.
+Pages throttled:                                   0.
+Pages wired down:                             102742.
+Pages purgeable:                                 147.
