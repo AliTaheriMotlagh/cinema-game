@@ -1,0 +1,2 @@
+9bdc19b Every walk of the tour runs in the workshop by its long name [skip ci]
+PASS vision (440 s)
