@@ -1,1 +1,24 @@
 23aa376 When the package tests stand still, the log says which of them have not ended and what their threads wait for [skip ci]
+The package tests still run after 25 minutes, so they are stopped.
+Not ended: "Every scene has questions that somebody can answer", 2 cases
+Not ended: "At every station there is more than one way, the first is the film, and each of them says why", 2 cases
+Not ended: "Whatever happens on the set can be heard", 5 cases
+specialized implicit closure #1 in static EyeTrainingTests.$s15StudioCoreTests011EyeTrainingC0V9questions4TestfMp_25generator821f0a5b0c0e1248fMu_@Sendable ()  (in CinemaKitPackageTests) + 52 
+specialized EyeTrainingTests.questions(_:)  (in CinemaKitPackageTests) + 124 
+static InsideTests.open(_:)  (in CinemaKitPackageTests) + 596 
+StageBench.day(_:cast:seed:)  (in CinemaKitPackageTests) + 1084 
+CrewCall.light(_:meter:)  (in CinemaKitPackageTests) + 4780 
+read #1 () in CrewCall.light(_:meter:)  (in CinemaKitPackageTests) + 616 
+StageBench.meter(_:_:_:)  (in CinemaKitPackageTests) + 12 
+specialized StageBench.meter(_:_:_:)  (in CinemaKitPackageTests) + 660 
+StageRenderer.still(_:width:height:samples:warmUp:)  (in CinemaKitPackageTests) + 2240 
+specialized implicit closure #1 in static InsideTests.$s15StudioCoreTests06InsideC0V8stations4TestfMp_25generatorbe6ee04ef97bc0e3fMu_@Sendable ()  (in CinemaKitPackageTests) + 40 
+specialized InsideTests.stations(_:)  (in CinemaKitPackageTests) + 316 
+StageRenderer.still(_:width:height:samples:warmUp:)  (in CinemaKitPackageTests) + 2236 
+       0x106714000 -        0x10705234b +CinemaKitPackageTests (0) <03CC0FFA-F501-3A65-8410-8BF72D034430> /Users/*/CinemaKitPackageTests
+FAIL package (2307 s)
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
