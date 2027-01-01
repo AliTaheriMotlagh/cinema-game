@@ -32,3 +32,4 @@ Test Case '-[RollCreditsUITests.OtherDevicesUITests testQuestionsAnswered]' pass
 	 Executed 5 tests, with 0 failures (0 unexpected) in 148.625 (148.638) seconds
 	 Executed 5 tests, with 0 failures (0 unexpected) in 148.625 (148.640) seconds
 PASS play-mac (184 s)
+turn-pad on iPad Pro 11-inch (M5), iOS-26-5
