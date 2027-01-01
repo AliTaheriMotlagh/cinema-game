@@ -2,3 +2,54 @@
 PASS ios (428 s)
 Packages/CinemaKit/Sources/StudioCore/Inside/InsideKeep.swift:50:61: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
 play-small on iPhone 17e, iOS-26-5
+error: lying en, 06 beside: besideReasons hangs over the edge, (77.0, 358.26666259765625, 684.3333129882812, 181.33331298828125) on (0.0, 0.0, 844.0, 390.0)
+error: lying en, 06 beside: besideChange.light hangs over the edge, (83.33333587646484, 385.26666259765625, 678.0, 69.0) on (0.0, 0.0, 844.0, 390.0)
+error: lying en, 06 beside: besideReasons (77.0, 358.26666259765625, 684.3333129882812, 181.33331298828125) lies on besideChange.light (83.33333587646484, 385.26666259765625, 678.0, 69.0)
+error: lying en, 06 beside: besideReasons (77.0, 358.26666259765625, 684.3333129882812, 181.33331298828125) lies on chevron.compact.down (399.6666564941406, 350.6666564941406, 45.0, 16.333343505859375)
+AppUITests/InsideUITests.swift:29: error: -[RollCreditsUITests.InsideUITests testInsideLyingInEnglish] : XCTAssertTrue failed - lying en: 4 things lie on something else or hang over the edge
+Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInEnglish]' failed (146.835 seconds).
+error: lying fa, 06 beside: besideReasons hangs over the edge, (97.0, 361.6000061035156, 670.0, 193.33328247070312) on (0.0, 0.0, 844.0, 390.0)
+error: lying fa, 06 beside: besideChange.light hangs over the edge, (97.0, 391.6000061035156, 663.6666259765625, 65.66665649414062) on (0.0, 0.0, 844.0, 390.0)
+error: lying fa, 06 beside: besideReasons (97.0, 361.6000061035156, 670.0, 193.33328247070312) lies on besideChange.light (97.0, 391.6000061035156, 663.6666259765625, 65.66665649414062)
+error: lying fa, 06 beside: besideReasons (97.0, 361.6000061035156, 670.0, 193.33328247070312) lies on chevron.compact.down (399.6666564941406, 350.6666564941406, 45.0, 16.333343505859375)
+AppUITests/InsideUITests.swift:29: error: -[RollCreditsUITests.InsideUITests testInsideLyingInPersian] : XCTAssertTrue failed - lying fa: 4 things lie on something else or hang over the edge
+Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInPersian]' failed (397.108 seconds).
+	 Executed 2 tests, with 2 tests skipped and 0 failures (0 unexpected) in 28.186 (28.189) seconds
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAPlaceOfOnesOwnGetsNewThings]' passed (42.677 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileEditingAndFilming]' passed (89.349 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileExporting]' passed (109.249 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testAwayWhileRecording]' passed (33.095 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testBothLanguages]' passed (29.035 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testCameraTest]' passed (66.478 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testClosedWhileAway]' passed (40.205 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testCuttingRoom]' passed (112.821 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testDayOnTheJob]' passed (38.010 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testDecisions]' passed (35.316 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testDubbingRoom]' passed (58.414 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryPlaceIsInReach]' passed (114.009 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testEveryStationFitsBothWays]' passed (116.014 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFamousFilms]' passed (99.003 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFilmBuilderToPremiere]' passed (84.064 seconds).
+AppUITests/RollCreditsUITests.swift:591: error: -[RollCreditsUITests.RollCreditsUITests testFirstDayOnTheSet] : XCTAssertTrue failed - The way home does not lead to the board
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstDayOnTheSet]' failed (161.480 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstLaunchToFinishedLesson]' passed (63.975 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testOwnFilm]' passed (86.362 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testRoundsOfTheQuickGames]' passed (97.882 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testSceneOnTheSet]' passed (136.072 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testShootingDay]' passed (129.387 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testSolvedBoard]' passed (46.847 seconds).
+Test Case '-[RollCreditsUITests.RollCreditsUITests testWheelLetsThePanelScroll]' passed (33.634 seconds).
+	 Executed 7 tests, with 0 failures (0 unexpected) in 594.158 (594.187) seconds
+Test Case '-[RollCreditsUITests.TurningUITests testThePictureKeepsItsPlace]' passed (187.766 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtAShift]' passed (30.135 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheMenu]' passed (31.304 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtThePremiere]' passed (60.789 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningAtTheVoices]' passed (34.986 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInALesson]' passed (35.495 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningInTheHouse]' passed (51.194 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheSet]' passed (66.978 seconds).
+Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheTitle]' passed (34.414 seconds).
+	 Executed 9 tests, with 0 failures (0 unexpected) in 533.060 (533.086) seconds
+	 Executed 16 tests, with 0 failures (0 unexpected) in 1127.218 (1127.276) seconds
+	 Executed 16 tests, with 0 failures (0 unexpected) in 1127.218 (1127.277) seconds
+FAIL play-small (3245 s)

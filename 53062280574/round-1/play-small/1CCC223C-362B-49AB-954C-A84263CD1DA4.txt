@@ -1,0 +1,139 @@
+Application, 0x10739aa80, pid: 10218, label: 'Roll Credits' <App element pid: 10218>
+  Window (Main), 0x107399b80, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 10218, elementOrHash.elementID: 4431628288.4>
+    Other, 0x107399680, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 10218, elementOrHash.elementID: 4502514176.5>
+      Other, 0x10739b840, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 10218, elementOrHash.elementID: 4517397760.6>
+        Other, 0x10739b340, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 10218, elementOrHash.elementID: 4431627264.7>
+          Other, 0x107399cc0, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 10218, elementOrHash.elementID: 4501338112.8>
+            ScrollView, 0x107399900, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 10218, elementOrHash.elementID: 5005140992.954>
+              Other, 0x10739b5c0, {{0.0, 0.0}, {797.0, 2031.3}} <AX element pid: 10218, elementOrHash.elementID: 4951725056.956>
+                StaticText, 0x107399f40, {{121.0, 20.0}, {114.0, 49.7}}, label: 'On set' <AX element pid: 10218, elementOrHash.elementID: 4502210752.958>
+                StaticText, 0x107398c80, {{121.0, 72.7}, {545.3, 18.7}}, label: 'Walk in, talk to the crew, and do their work. Whatever you shoot can go into a film.' <AX element pid: 10218, elementOrHash.elementID: 4502210304.959>
+                Other, 0x107398280, {{25.0, 109.3}, {794.0, 930.7}} <AX element pid: 10218, elementOrHash.elementID: 4502305216.960>
+                  Button, 0x107398a00, {{25.0, 109.3}, {431.0, 305.0}}, identifier: 'set.subject1', label: '1, INT. THE FILM COMPANY, DIRECTOR’S ROOM — DAY, Haji Agha: The Subject, Ovanes Ohanian · 1933, Walk into the scene, Play the scene, Fetch and carry, Mark the take, Hold the boom, Set the key, Hold the frame, Match the last take, Get the set ready, Last looks, Direct the scene, Pull the focus, Push the dolly, Find the shot' <AX element pid: 10218, elementOrHash.elementID: 5007923776.962>
+                    Image, 0x10739bd40, {{67.0, 109.3}, {347.0, 195.3}} <AX element pid: 10218, elementOrHash.elementID: 4502341824.968>
+                    StaticText, 0x10739a300, {{47.3, 344.4}, {11.3, 30.0}}, label: '1' <AX element pid: 10218, elementOrHash.elementID: 4502212096.969>
+                    StaticText, 0x10739b480, {{80.0, 314.5}, {327.7, 32.0}}, label: 'INT. THE FILM COMPANY, DIRECTOR’S ROOM — DAY' <AX element pid: 10218, elementOrHash.elementID: 4502211648.970>
+                    StaticText, 0x107398780, {{80.0, 347.5}, {122.3, 15.3}}, label: 'Haji Agha: The Subject' <AX element pid: 10218, elementOrHash.elementID: 4502209856.971>
+                    StaticText, 0x10739a1c0, {{80.0, 363.9}, {123.0, 15.3}}, label: 'Ovanes Ohanian · 1933' <AX element pid: 10218, elementOrHash.elementID: 4502215232.972>
+                    Image, 0x10739a940, {{81.7, 389.3}, {13.0, 11.0}}, identifier: 'slider.horizontal.3', label: 'Walk into the scene' <AX element pid: 10218, elementOrHash.elementID: 4502209408.973>
+                    Image, 0x10739b980, {{105.7, 386.7}, {23.0, 16.3}}, identifier: 'theatermasks.fill', label: 'Play the scene' <AX element pid: 10218, elementOrHash.elementID: 4502208960.974>
+                    Image, 0x10739b0c0, {{140.7, 387.7}, {13.0, 14.0}}, identifier: 'shippingbox.fill', label: 'Fetch and carry' <AX element pid: 10218, elementOrHash.elementID: 4502223744.975>
+                    Image, 0x107398500, {{165.7, 386.3}, {14.7, 17.0}}, identifier: 'rectangle.portrait.on.rectangle.portrait.angled.fill', label: 'Mark the take' <AX element pid: 10218, elementOrHash.elementID: 4502223296.976>
+                    Image, 0x1148eebc0, {{192.0, 388.0}, {9.3, 13.7}}, identifier: 'mic.fill', label: 'Hold the boom' <AX element pid: 10218, elementOrHash.elementID: 4502213440.977>
+                    Image, 0x1148d0780, {{214.0, 387.3}, {8.7, 15.0}}, identifier: 'lightbulb.fill', label: 'Set the key' <AX element pid: 10218, elementOrHash.elementID: 4502224192.978>
+                    Image, 0x1148d1e00, {{235.3, 389.7}, {15.7, 10.3}}, identifier: 'video.fill', label: 'Hold the frame' <AX element pid: 10218, elementOrHash.elementID: 4502219264.979>
+                    Image, 0x1148d12c0, {{262.3, 388.0}, {16.7, 13.7}}, identifier: 'photo.on.rectangle.angled', label: 'Match the last take' <AX element pid: 10218, elementOrHash.elementID: 4502220160.980>
+                    Image, 0x114910000, {{291.3, 388.0}, {14.3, 13.7}}, identifier: 'megaphone.fill', label: 'Get the set ready' <AX element pid: 10218, elementOrHash.elementID: 4502221056.981>
+                    Image, 0x114910140, {{317.7, 387.3}, {12.0, 14.7}}, identifier: 'sparkles', label: 'Last looks' <AX element pid: 10218, elementOrHash.elementID: 4502208512.982>
+                    Image, 0x114910280, {{341.7, 388.3}, {12.7, 12.7}}, identifier: 'person.fill.viewfinder', label: 'Direct the scene' <AX element pid: 10218, elementOrHash.elementID: 4502214784.983>
+                    Image, 0x1149103c0, {{366.0, 387.0}, {15.7, 15.7}}, identifier: 'scope', label: 'Pull the focus' <AX element pid: 10218, elementOrHash.elementID: 4502213888.984>
+                    Image, 0x114910500, {{393.3, 387.0}, {12.0, 15.3}}, identifier: 'arrow.up.and.line.horizontal.and.arrow.down', label: 'Push the dolly' <AX element pid: 10218, elementOrHash.elementID: 5007924224.985>
+                    Image, 0x114910640, {{417.0, 388.3}, {13.0, 13.0}}, identifier: 'viewfinder.circle.fill', label: 'Find the shot' <AX element pid: 10218, elementOrHash.elementID: 5007923328.986>
+                  Button, 0x114910780, {{388.0, 109.3}, {431.0, 289.0}}, identifier: 'set.suitor1', label: '2, INT. HAJI AGHA’S HOUSE — DAY, Haji Agha: The Suitor, Ovanes Ohanian · 1933, Walk into the scene, Play the scene, Fetch and carry, Mark the take, Hold the boom, Set the key, Hold the frame, Match the last take, Get the set ready, Last looks, Direct the scene, Pull the focus, Push the dolly, Find the shot' <AX element pid: 10218, elementOrHash.elementID: 4502153728.963>
+                    Image, 0x1149108c0, {{430.0, 109.3}, {347.0, 195.3}} <AX element pid: 10218, elementOrHash.elementID: 4502342272.987>
+                    StaticText, 0x114910a00, {{410.3, 336.4}, {11.3, 30.0}}, label: '2' <AX element pid: 10218, elementOrHash.elementID: 4502155968.988>
+                    StaticText, 0x114910b40, {{443.0, 314.7}, {231.3, 15.7}}, label: 'INT. HAJI AGHA’S HOUSE — DAY' <AX element pid: 10218, elementOrHash.elementID: 4502155520.989>
+                    StaticText, 0x114910c80, {{443.0, 331.4}, {114.7, 15.3}}, label: 'Haji Agha: The Suitor' <AX element pid: 10218, elementOrHash.elementID: 4502142976.990>
+                    StaticText, 0x114910dc0, {{443.0, 347.7}, {123.0, 15.3}}, label: 'Ovanes Ohanian · 1933' <AX element pid: 10218, elementOrHash.elementID: 4502143872.991>
+                    Image, 0x114910f00, {{444.7, 373.0}, {13.0, 11.0}}, identifier: 'slider.horizontal.3', label: 'Walk into the scene' <AX element pid: 10218, elementOrHash.elementID: 4502144320.992>
+                    Image, 0x114911040, {{468.7, 370.3}, {23.0, 16.3}}, identifier: 'theatermasks.fill', label: 'Play the scene' <AX element pid: 10218, elementOrHash.elementID: 4502144768.993>
+                    Image, 0x114911180, {{503.7, 371.7}, {13.0, 14.0}}, identifier: 'shippingbox.fill', label: 'Fetch and carry' <AX element pid: 10218, elementOrHash.elementID: 4502145664.994>
+                    Image, 0x1149112c0, {{528.7, 370.0}, {14.7, 17.0}}, identifier: 'rectangle.portrait.on.rectangle.portrait.angled.fill', label: 'Mark the take' <AX element pid: 10218, elementOrHash.elementID: 4502146112.995>
+                    Image, 0x114911400, {{555.0, 371.7}, {9.3, 13.7}}, identifier: 'mic.fill', label: 'Hold the boom' <AX element pid: 10218, elementOrHash.elementID: 4502147008.996>
+                    Image, 0x114911540, {{577.0, 371.0}, {8.7, 15.0}}, identifier: 'lightbulb.fill', label: 'Set the key' <AX element pid: 10218, elementOrHash.elementID: 4502147456.997>
+                    Image, 0x114911680, {{598.3, 373.3}, {15.7, 10.3}}, identifier: 'video.fill', label: 'Hold the frame' <AX element pid: 10218, elementOrHash.elementID: 4502148352.998>
+                    Image, 0x1149117c0, {{625.3, 371.7}, {16.7, 13.7}}, identifier: 'photo.on.rectangle.angled', label: 'Match the last take' <AX element pid: 10218, elementOrHash.elementID: 4502149248.999>
+                    Image, 0x114911900, {{654.3, 371.7}, {14.3, 13.7}}, identifier: 'megaphone.fill', label: 'Get the set ready' <AX element pid: 10218, elementOrHash.elementID: 4502149696.1000>
+                    Image, 0x114911a40, {{680.7, 371.3}, {12.0, 14.7}}, identifier: 'sparkles', label: 'Last looks' <AX element pid: 10218, elementOrHash.elementID: 4502150144.1001>
+                    Image, 0x114911b80, {{704.7, 372.3}, {12.7, 12.7}}, identifier: 'person.fill.viewfinder', label: 'Direct the scene' <AX element pid: 10218, elementOrHash.elementID: 4502151040.1002>
+                    Image, 0x114911cc0, {{729.0, 370.7}, {15.7, 15.7}}, identifier: 'scope', label: 'Pull the focus' <AX element pid: 10218, elementOrHash.elementID: 4502151488.1003>
+                    Image, 0x114911e00, {{756.3, 371.0}, {12.0, 15.3}}, identifier: 'arrow.up.and.line.horizontal.and.arrow.down', label: 'Push the dolly' <AX element pid: 10218, elementOrHash.elementID: 4502152384.1004>
+                    Image, 0x114911f40, {{780.0, 372.0}, {13.0, 13.0}}, identifier: 'viewfinder.circle.fill', label: 'Find the shot' <AX element pid: 10218, elementOrHash.elementID: 4502152832.1005>
+                  Button, 0x114912080, {{25.0, 430.3}, {431.0, 304.7}}, identifier: 'set.lesson1', label: '3, INT. THE SCHOOL FOR FILM ACTORS — DAY, Haji Agha: The Film School, Ovanes Ohanian · 1933, Walk into the scene, Play the scene, Fetch and carry, Mark the take, Hold the boom, Set the key, Hold the frame, Match the last take, Get the set ready, Last looks, Direct the scene, Pull the focus, Push the dolly, Find the shot' <AX element pid: 10218, elementOrHash.elementID: 4502040832.964>
+                    Image, 0x1149121c0, {{67.0, 430.3}, {347.0, 195.3}} <AX element pid: 10218, elementOrHash.elementID: 4502343168.1006>
+                    StaticText, 0x114912300, {{47.3, 665.4}, {11.3, 30.0}}, label: '3' <AX element pid: 10218, elementOrHash.elementID: 4502154176.1007>
+                    StaticText, 0x114912440, {{80.0, 643.5}, {311.0, 16.0}}, label: 'INT. THE SCHOOL FOR FILM ACTORS — DAY' <AX element pid: 10218, elementOrHash.elementID: 4502154624.1008>
+                    StaticText, 0x114912580, {{80.0, 660.5}, {146.0, 15.3}}, label: 'Haji Agha: The Film School' <AX element pid: 10218, elementOrHash.elementID: 4502155072.1009>
+                    StaticText, 0x1149126c0, {{80.0, 676.9}, {123.0, 15.3}}, label: 'Ovanes Ohanian · 1933' <AX element pid: 10218, elementOrHash.elementID: 4502157312.1010>
+                    Image, 0x114912800, {{81.7, 702.3}, {13.0, 11.0}}, identifier: 'slider.horizontal.3', label: 'Walk into the scene' <AX element pid: 10218, elementOrHash.elementID: 4502156864.1011>
+                    Image, 0x114912940, {{105.7, 699.7}, {23.0, 16.3}}, identifier: 'theatermasks.fill', label: 'Play the scene' <AX element pid: 10218, elementOrHash.elementID: 4502156416.1012>
+                    Image, 0x114912a80, {{140.7, 700.7}, {13.0, 14.0}}, identifier: 'shippingbox.fill', label: 'Fetch and carry' <AX element pid: 10218, elementOrHash.elementID: 4502158656.1013>
+                    Image, 0x114912bc0, {{165.7, 699.3}, {14.7, 17.0}}, identifier: 'rectangle.portrait.on.rectangle.portrait.angled.fill', label: 'Mark the take' <AX element pid: 10218, elementOrHash.elementID: 4502157760.1014>
+                    Image, 0x114912d00, {{192.0, 701.0}, {9.3, 13.7}}, identifier: 'mic.fill', label: 'Hold the boom' <AX element pid: 10218, elementOrHash.elementID: 4502038144.1015>
+                    Image, 0x114912e40, {{214.0, 700.3}, {8.7, 15.0}}, identifier: 'lightbulb.fill', label: 'Set the key' <AX element pid: 10218, elementOrHash.elementID: 4502028736.1016>
+                    Image, 0x114912f80, {{235.3, 702.7}, {15.7, 10.3}}, identifier: 'video.fill', label: 'Hold the frame' <AX element pid: 10218, elementOrHash.elementID: 4502037696.1017>
+                    Image, 0x1149130c0, {{262.3, 701.0}, {16.7, 13.7}}, identifier: 'photo.on.rectangle.angled', label: 'Match the last take' <AX element pid: 10218, elementOrHash.elementID: 4502035008.1018>
+                    Image, 0x114913200, {{291.3, 701.0}, {14.3, 13.7}}, identifier: 'megaphone.fill', label: 'Get the set ready' <AX element pid: 10218, elementOrHash.elementID: 4502038592.1019>
+                    Image, 0x114913340, {{317.7, 700.3}, {12.0, 14.7}}, identifier: 'sparkles', label: 'Last looks' <AX element pid: 10218, elementOrHash.elementID: 4502041280.1020>
+                    Image, 0x114913480, {{341.7, 701.3}, {12.7, 12.7}}, identifier: 'person.fill.viewfinder', label: 'Direct the scene' <AX element pid: 10218, elementOrHash.elementID: 4502039040.1021>
+                    Image, 0x1149135c0, {{366.0, 700.0}, {15.7, 15.7}}, identifier: 'scope', label: 'Pull the focus' <AX element pid: 10218, elementOrHash.elementID: 4502041728.1022>
+                    Image, 0x114913700, {{393.3, 700.0}, {12.0, 15.3}}, identifier: 'arrow.up.and.line.horizontal.and.arrow.down', label: 'Push the dolly' <AX element pid: 10218, elementOrHash.elementID: 4502042624.1023>
+                    Image, 0x114913840, {{417.0, 701.3}, {13.0, 13.0}}, identifier: 'viewfinder.circle.fill', label: 'Find the shot' <AX element pid: 10218, elementOrHash.elementID: 4502040384.1024>
+                  Button, 0x114913980, {{388.0, 430.3}, {431.0, 304.7}}, identifier: 'set.enlist1', label: '4, INT. RECRUITING OFFICE, MARIETTA — DAY, The General: The Recruiting Office, Buster Keaton and Clyde Bruckman · 1926, Walk into the scene, Play the scene, Fetch and carry, Mark the take, Hold the boom, Set the key, Hold the frame, Match the last take, Get the set ready, Last looks, Direct the scene, Pull the focus, Push the dolly, Find the shot' <AX element pid: 10218, elementOrHash.elementID: 4502283904.965>
+                    Image, 0x114913ac0, {{430.0, 430.3}, {347.0, 195.3}} <AX element pid: 10218, elementOrHash.elementID: 4502342720.1025>
+                    StaticText, 0x114913c00, {{410.3, 665.4}, {11.3, 30.0}}, label: '4' <AX element pid: 10218, elementOrHash.elementID: 4502039488.1026>
+                    StaticText, 0x114913d40, {{443.0, 643.5}, {319.3, 16.0}}, label: 'INT. RECRUITING OFFICE, MARIETTA — DAY' <AX element pid: 10218, elementOrHash.elementID: 4502043072.1027>
+                    StaticText, 0x114913e80, {{443.0, 660.5}, {183.7, 15.3}}, label: 'The General: The Recruiting Office' <AX element pid: 10218, elementOrHash.elementID: 4502043520.1028>
+                    StaticText, 0x115010000, {{443.0, 676.9}, {228.7, 15.3}}, label: 'Buster Keaton and Clyde Bruckman · 1926' <AX element pid: 10218, elementOrHash.elementID: 4502043968.1029>
+                    Image, 0x115010140, {{444.7, 702.3}, {13.0, 11.0}}, identifier: 'slider.horizontal.3', label: 'Walk into the scene' <AX element pid: 10218, elementOrHash.elementID: 4502274496.1030>
+                    Image, 0x115010280, {{468.7, 699.7}, {23.0, 16.3}}, identifier: 'theatermasks.fill', label: 'Play the scene' <AX element pid: 10218, elementOrHash.elementID: 4502274944.1031>
+                    Image, 0x1150103c0, {{503.7, 700.7}, {13.0, 14.0}}, identifier: 'shippingbox.fill', label: 'Fetch and carry' <AX element pid: 10218, elementOrHash.elementID: 4502275392.1032>
+                    Image, 0x115010500, {{528.7, 699.3}, {14.7, 17.0}}, identifier: 'rectangle.portrait.on.rectangle.portrait.angled.fill', label: 'Mark the take' <AX element pid: 10218, elementOrHash.elementID: 4502276288.1033>
+                    Image, 0x115010640, {{555.0, 701.0}, {9.3, 13.7}}, identifier: 'mic.fill', label: 'Hold the boom' <AX element pid: 10218, elementOrHash.elementID: 4502277184.1034>
+                    Image, 0x115010780, {{577.0, 700.3}, {8.7, 15.0}}, identifier: 'lightbulb.fill', label: 'Set the key' <AX element pid: 10218, elementOrHash.elementID: 4502278080.1035>
+                    Image, 0x1150108c0, {{598.3, 702.7}, {15.7, 10.3}}, identifier: 'video.fill', label: 'Hold the frame' <AX element pid: 10218, elementOrHash.elementID: 4502278528.1036>
+                    Image, 0x115010a00, {{625.3, 701.0}, {16.7, 13.7}}, identifier: 'photo.on.rectangle.angled', label: 'Match the last take' <AX element pid: 10218, elementOrHash.elementID: 4502279424.1037>
+                    Image, 0x115010b40, {{654.3, 701.0}, {14.3, 13.7}}, identifier: 'megaphone.fill', label: 'Get the set ready' <AX element pid: 10218, elementOrHash.elementID: 4502280320.1038>
+                    Image, 0x115010c80, {{680.7, 700.3}, {12.0, 14.7}}, identifier: 'sparkles', label: 'Last looks' <AX element pid: 10218, elementOrHash.elementID: 4502281216.1039>
+                    Image, 0x115010dc0, {{704.7, 701.3}, {12.7, 12.7}}, identifier: 'person.fill.viewfinder', label: 'Direct the scene' <AX element pid: 10218, elementOrHash.elementID: 4502281664.1040>
+                    Image, 0x115010f00, {{729.0, 700.0}, {15.7, 15.7}}, identifier: 'scope', label: 'Pull the focus' <AX element pid: 10218, elementOrHash.elementID: 4502282112.1041>
+                    Image, 0x115011040, {{756.3, 700.0}, {12.0, 15.3}}, identifier: 'arrow.up.and.line.horizontal.and.arrow.down', label: 'Push the dolly' <AX element pid: 10218, elementOrHash.elementID: 4502282560.1042>
+                    Image, 0x115011180, {{780.0, 701.3}, {13.0, 13.0}}, identifier: 'viewfinder.circle.fill', label: 'Find the shot' <AX element pid: 10218, elementOrHash.elementID: 4502283456.1043>
+                  Button, 0x1150112c0, {{25.0, 751.0}, {431.0, 289.0}}, identifier: 'set.uniform1', label: '5, EXT. BESIDE THE ENGINE — DAY, The General: Annabelle, Buster Keaton and Clyde Bruckman · 1926, Walk into the scene, Play the scene, Fetch and carry, Mark the take, Hold the boom, Set the key, Hold the frame, Match the last take, Get the set ready, Last looks, Direct the scene, Pull the focus, Push the dolly, Find the shot' <AX element pid: 10218, elementOrHash.elementID: 4502295360.966>
+                    Image, 0x115011400, {{67.0, 751.0}, {347.0, 195.3}} <AX element pid: 10218, elementOrHash.elementID: 4502341376.1044>
+                    StaticText, 0x115011540, {{47.3, 978.0}, {11.3, 30.0}}, label: '5' <AX element pid: 10218, elementOrHash.elementID: 4502284352.1045>
+                    StaticText, 0x115011680, {{80.0, 956.4}, {231.3, 15.7}}, label: 'EXT. BESIDE THE ENGINE — DAY' <AX element pid: 10218, elementOrHash.elementID: 4502285248.1046>
+                    StaticText, 0x1150117c0, {{80.0, 973.0}, {126.7, 15.3}}, label: 'The General: Annabelle' <AX element pid: 10218, elementOrHash.elementID: 4502285696.1047>
+                    StaticText, 0x115011900, {{80.0, 989.4}, {228.7, 15.3}}, label: 'Buster Keaton and Clyde Bruckman · 1926' <AX element pid: 10218, elementOrHash.elementID: 4502286144.1048>
+                    Image, 0x115011a40, {{81.7, 1014.7}, {13.0, 11.0}}, identifier: 'slider.horizontal.3', label: 'Walk into the scene' <AX element pid: 10218, elementOrHash.elementID: 4502286592.1049>
+                    Image, 0x115011b80, {{105.7, 1012.0}, {23.0, 16.3}}, identifier: 'theatermasks.fill', label: 'Play the scene' <AX element pid: 10218, elementOrHash.elementID: 4502287040.1050>
+                    Image, 0x115011cc0, {{140.7, 1013.3}, {13.0, 14.0}}, identifier: 'shippingbox.fill', label: 'Fetch and carry' <AX element pid: 10218, elementOrHash.elementID: 4502287488.1051>
+                    Image, 0x115011e00, {{165.7, 1011.7}, {14.7, 17.0}}, identifier: 'rectangle.portrait.on.rectangle.portrait.angled.fill', label: 'Mark the take' <AX element pid: 10218, elementOrHash.elementID: 4502287936.1052>
+                    Image, 0x115011f40, {{192.0, 1013.3}, {9.3, 13.7}}, identifier: 'mic.fill', label: 'Hold the boom' <AX element pid: 10218, elementOrHash.elementID: 4502288384.1053>
+                    Image, 0x115012080, {{214.0, 1012.7}, {8.7, 15.0}}, identifier: 'lightbulb.fill', label: 'Set the key' <AX element pid: 10218, elementOrHash.elementID: 4502289280.1054>
+                    Image, 0x1150121c0, {{235.3, 1015.0}, {15.7, 10.3}}, identifier: 'video.fill', label: 'Hold the frame' <AX element pid: 10218, elementOrHash.elementID: 4502289728.1055>
+                    Image, 0x115012300, {{262.3, 1013.3}, {16.7, 13.7}}, identifier: 'photo.on.rectangle.angled', label: 'Match the last take' <AX element pid: 10218, elementOrHash.elementID: 4502290880.1056>
+                    Image, 0x115012440, {{291.3, 1013.3}, {14.3, 13.7}}, identifier: 'megaphone.fill', label: 'Get the set ready' <AX element pid: 10218, elementOrHash.elementID: 4502291328.1057>
+                    Image, 0x115012580, {{317.7, 1013.0}, {12.0, 14.7}}, identifier: 'sparkles', label: 'Last looks' <AX element pid: 10218, elementOrHash.elementID: 4502292224.1058>
+                    Image, 0x1150126c0, {{341.7, 1014.0}, {12.7, 12.7}}, identifier: 'person.fill.viewfinder', label: 'Direct the scene' <AX element pid: 10218, elementOrHash.elementID: 4502293120.1059>
+                    Image, 0x115012800, {{366.0, 1012.3}, {15.7, 15.7}}, identifier: 'scope', label: 'Pull the focus' <AX element pid: 10218, elementOrHash.elementID: 4502293568.1060>
+                    Image, 0x115012940, {{393.3, 1012.7}, {12.0, 15.3}}, identifier: 'arrow.up.and.line.horizontal.and.arrow.down', label: 'Push the dolly' <AX element pid: 10218, elementOrHash.elementID: 4502294016.1061>
+                    Image, 0x115012a80, {{417.0, 1013.7}, {13.0, 13.0}}, identifier: 'viewfinder.circle.fill', label: 'Find the shot' <AX element pid: 10218, elementOrHash.elementID: 4502294464.1062>
+                  Button, 0x115012bc0, {{388.0, 751.0}, {431.0, 289.0}}, identifier: 'set.author1', label: '6, INT. THORNBY’S OFFICE — DAY, Girl Shy: The Publisher, Fred C. Newmeyer and Sam Taylor · 1924, Walk into the scene, Play the scene, Fetch and carry, Mark the take, Hold the boom, Set the key, Hold the frame, Match the last take, Get the set ready, Last looks, Direct the scene, Pull the focus, Push the dolly, Find the shot' <AX element pid: 10218, elementOrHash.elementID: 4502304768.967>
+                    Image, 0x115012d00, {{430.0, 751.0}, {347.0, 195.3}} <AX element pid: 10218, elementOrHash.elementID: 4502344064.1063>
+                    StaticText, 0x115012e40, {{410.3, 978.0}, {11.3, 30.0}}, label: '6' <AX element pid: 10218, elementOrHash.elementID: 4502296256.1064>
+                    StaticText, 0x115012f80, {{443.0, 956.4}, {223.0, 15.7}}, label: 'INT. THORNBY’S OFFICE — DAY' <AX element pid: 10218, elementOrHash.elementID: 4502296704.1065>
+                    StaticText, 0x1150130c0, {{443.0, 973.0}, {124.7, 15.3}}, label: 'Girl Shy: The Publisher' <AX element pid: 10218, elementOrHash.elementID: 4502297152.1066>
+                    StaticText, 0x115013200, {{443.0, 989.4}, {223.0, 15.3}}, label: 'Fred C. Newmeyer and Sam Taylor · 1924' <AX element pid: 10218, elementOrHash.elementID: 4502298048.1067>
+                    Image, 0x115013340, {{444.7, 1014.7}, {13.0, 11.0}}, identifier: 'slider.horizontal.3', label: 'Walk into the scene' <AX element pid: 10218, elementOrHash.elementID: 4502298496.1068>
+                    Image, 0x115013480, {{468.7, 1012.0}, {23.0, 16.3}}, identifier: 'theatermasks.fill', label: 'Play the scene' <AX element pid: 10218, elementOrHash.elementID: 4502298944.1069>
+                    Image, 0x1150135c0, {{503.7, 1013.3}, {13.0, 14.0}}, identifier: 'shippingbox.fill', label: 'Fetch and carry' <AX element pid: 10218, elementOrHash.elementID: 4502299392.1070>
+                    Image, 0x115013700, {{528.7, 1011.7}, {14.7, 17.0}}, identifier: 'rectangle.portrait.on.rectangle.portrait.angled.fill', label: 'Mark the take' <AX element pid: 10218, elementOrHash.elementID: 4502299840.1071>
+                    Image, 0x115013840, {{555.0, 1013.3}, {9.3, 13.7}}, identifier: 'mic.fill', label: 'Hold the boom' <AX element pid: 10218, elementOrHash.elementID: 4502300288.1072>
+                    Image, 0x115013980, {{577.0, 1012.7}, {8.7, 15.0}}, identifier: 'lightbulb.fill', label: 'Set the key' <AX element pid: 10218, elementOrHash.elementID: 4502300736.1073>
+                    Image, 0x115013ac0, {{598.3, 1015.0}, {15.7, 10.3}}, identifier: 'video.fill', label: 'Hold the frame' <AX element pid: 10218, elementOrHash.elementID: 4502301184.1074>
+                    Image, 0x115013c00, {{625.3, 1013.3}, {16.7, 13.7}}, identifier: 'photo.on.rectangle.angled', label: 'Match the last take' <AX element pid: 10218, elementOrHash.elementID: 4502301632.1075>
+                    Image, 0x115013d40, {{654.3, 1013.3}, {14.3, 13.7}}, identifier: 'megaphone.fill', label: 'Get the set ready' <AX element pid: 10218, elementOrHash.elementID: 4502302080.1076>
+                    Image, 0x115013e80, {{680.7, 1013.0}, {12.0, 14.7}}, identifier: 'sparkles', label: 'Last looks' <AX element pid: 10218, elementOrHash.elementID: 4502302528.1077>
+                    Image, 0x115014000, {{704.7, 1014.0}, {12.7, 12.7}}, identifier: 'person.fill.viewfinder', label: 'Direct the scene' <AX element pid: 10218, elementOrHash.elementID: 4502302976.1078>
+                    Image, 0x115014140, {{729.0, 1012.3}, {15.7, 15.7}}, identifier: 'scope', label: 'Pull the focus' <AX element pid: 10218, elementOrHash.elementID: 4502303424.1079>
+                    Image, 0x115014280, {{756.3, 1012.7}, {12.0, 15.3}}, identifier: 'arrow.up.and.line.horizontal.and.arrow.down', label: 'Push the dolly' <AX element pid: 10218, elementOrHash.elementID: 4502303872.1080>
+                    Image, 0x1150143c0, {{780.0, 1013.7}, {13.0, 13.0}}, identifier: 'viewfinder.circle.fill', label: 'Find the shot' <AX element pid: 10218, elementOrHash.elementID: 4502304320.1081>
+              Other, 0x115014500, {{811.0, 47.3}, {30.0, 295.3}}, label: 'Vertical scroll bar, 6 pages', value: 0% <AX element pid: 10218, elementOrHash.elementID: 4951731200.957>
+                Other, 0x115014640, {{838.0, 50.3}, {3.0, 54.3}} <AX element pid: 10218, elementOrHash.elementID: 4502343616.961>
+              Other, 0x115014780, {{811.0, 47.3}, {30.0, 295.3}}, label: 'Vertical scroll bar, 6 pages', value: 0% <AX element pid: 10218, elementOrHash.elementID: 4951731200.957>
+                Other, 0x1150148c0, {{838.0, 50.3}, {3.0, 54.3}} <AX element pid: 10218, elementOrHash.elementID: 4502343616.961>
+            Button, 0x115014a00, {{22.0, 12.0}, {44.0, 44.0}}, identifier: 'back', label: 'Back' <AX element pid: 10218, elementOrHash.elementID: 4502306112.955>
+  Window, 0x115014b40, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 10218, elementOrHash.elementID: 4431720960.18>
+    Other, 0x115014c80, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 10218, elementOrHash.elementID: 4501971264.20>
+      Other, 0x115014dc0, {{0.0, 0.0}, {844.0, 390.0}} <AX element pid: 10218, elementOrHash.elementID: 4501973056.22>
