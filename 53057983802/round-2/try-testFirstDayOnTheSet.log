@@ -456,3 +456,300 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstDayOnTheSet]' starte
     t =   132.98s         Checking existence of `"showHow" Any`
     t =   133.79s Added attachment named 'A break from the job'
     t =   133.79s Waiting 20.0s for "showHow" Any to exist
+    t =   134.85s     Checking `Expect predicate `existsNoRetry == 1` for object "showHow" Any`
+    t =   134.85s         Checking existence of `"showHow" Any`
+    t =   135.00s Tap "showHow" Any
+    t =   135.00s     Wait for com.rollcredits.game to idle
+    t =   135.01s     Find the "showHow" Any
+    t =   135.14s     Check for interrupting elements affecting "showHow" Button
+    t =   135.24s     Synthesize event
+    t =   135.60s     Wait for com.rollcredits.game to idle
+    t =   135.67s Waiting 20.0s for "shown" Any to exist
+    t =   136.75s     Checking `Expect predicate `existsNoRetry == 1` for object "shown" Any`
+    t =   136.75s         Checking existence of `"shown" Any`
+    t =   137.34s Waiting 420.0s for "myTurn" Any to exist
+    t =   138.44s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   138.45s         Checking existence of `"myTurn" Any`
+    t =   138.77s         Capturing element debug description
+    t =   139.41s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   139.42s         Checking existence of `"myTurn" Any`
+    t =   139.89s         Capturing element debug description
+    t =   140.39s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   140.39s         Checking existence of `"myTurn" Any`
+    t =   140.71s         Capturing element debug description
+    t =   141.43s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   141.43s         Checking existence of `"myTurn" Any`
+    t =   141.62s         Capturing element debug description
+    t =   142.34s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   142.35s         Checking existence of `"myTurn" Any`
+    t =   142.64s         Capturing element debug description
+    t =   143.35s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   143.36s         Checking existence of `"myTurn" Any`
+    t =   143.54s         Capturing element debug description
+    t =   144.40s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   144.40s         Checking existence of `"myTurn" Any`
+    t =   144.76s         Capturing element debug description
+    t =   145.40s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   145.40s         Checking existence of `"myTurn" Any`
+    t =   145.67s         Capturing element debug description
+    t =   146.42s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   146.75s         Checking existence of `"myTurn" Any`
+    t =   148.98s         Capturing element debug description
+    t =   149.38s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   149.38s         Checking existence of `"myTurn" Any`
+    t =   150.58s         Capturing element debug description
+    t =   151.42s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   151.42s         Checking existence of `"myTurn" Any`
+    t =   151.92s         Capturing element debug description
+    t =   152.35s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   152.35s         Checking existence of `"myTurn" Any`
+    t =   153.04s         Capturing element debug description
+    t =   153.36s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   153.36s         Checking existence of `"myTurn" Any`
+    t =   154.31s         Capturing element debug description
+    t =   154.40s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   154.40s         Checking existence of `"myTurn" Any`
+    t =   155.06s         Capturing element debug description
+    t =   155.40s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   155.40s         Checking existence of `"myTurn" Any`
+    t =   155.70s         Capturing element debug description
+    t =   156.40s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   156.40s         Checking existence of `"myTurn" Any`
+    t =   157.21s         Capturing element debug description
+    t =   157.41s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   157.41s         Checking existence of `"myTurn" Any`
+    t =   157.95s         Capturing element debug description
+    t =   158.36s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   158.37s         Checking existence of `"myTurn" Any`
+    t =   158.59s         Capturing element debug description
+    t =   159.35s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   159.35s         Checking existence of `"myTurn" Any`
+    t =   159.64s         Capturing element debug description
+    t =   160.36s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   160.36s         Checking existence of `"myTurn" Any`
+    t =   160.63s         Capturing element debug description
+    t =   161.36s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   161.36s         Checking existence of `"myTurn" Any`
+    t =   161.59s         Capturing element debug description
+    t =   162.44s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   162.44s         Checking existence of `"myTurn" Any`
+    t =   162.65s         Capturing element debug description
+    t =   163.38s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   163.38s         Checking existence of `"myTurn" Any`
+    t =   163.57s         Capturing element debug description
+    t =   164.37s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   164.37s         Checking existence of `"myTurn" Any`
+    t =   165.16s         Capturing element debug description
+    t =   165.36s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   165.36s         Checking existence of `"myTurn" Any`
+    t =   165.52s         Capturing element debug description
+    t =   166.36s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   166.36s         Checking existence of `"myTurn" Any`
+    t =   166.68s         Capturing element debug description
+    t =   167.43s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   167.43s         Checking existence of `"myTurn" Any`
+    t =   167.69s         Capturing element debug description
+    t =   168.34s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   168.34s         Checking existence of `"myTurn" Any`
+    t =   168.50s         Capturing element debug description
+    t =   169.38s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   169.38s         Checking existence of `"myTurn" Any`
+    t =   169.82s         Capturing element debug description
+    t =   170.36s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   170.36s         Checking existence of `"myTurn" Any`
+    t =   170.84s         Capturing element debug description
+    t =   171.37s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   171.37s         Checking existence of `"myTurn" Any`
+    t =   171.57s         Capturing element debug description
+    t =   172.41s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   172.41s         Checking existence of `"myTurn" Any`
+    t =   172.66s         Capturing element debug description
+    t =   173.40s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   173.40s         Checking existence of `"myTurn" Any`
+    t =   173.66s         Capturing element debug description
+    t =   174.39s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   174.39s         Checking existence of `"myTurn" Any`
+    t =   174.53s         Capturing element debug description
+    t =   175.38s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   175.38s         Checking existence of `"myTurn" Any`
+    t =   175.60s         Capturing element debug description
+    t =   176.37s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   176.37s         Checking existence of `"myTurn" Any`
+    t =   176.68s         Capturing element debug description
+    t =   177.41s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   177.41s         Checking existence of `"myTurn" Any`
+    t =   177.74s         Capturing element debug description
+    t =   178.39s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   178.40s         Checking existence of `"myTurn" Any`
+    t =   178.72s         Capturing element debug description
+    t =   179.35s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   179.35s         Checking existence of `"myTurn" Any`
+    t =   179.54s         Capturing element debug description
+    t =   180.40s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   180.40s         Checking existence of `"myTurn" Any`
+    t =   180.88s         Capturing element debug description
+    t =   181.36s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   181.36s         Checking existence of `"myTurn" Any`
+    t =   181.90s         Capturing element debug description
+    t =   182.41s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   182.42s         Checking existence of `"myTurn" Any`
+    t =   182.87s         Capturing element debug description
+    t =   183.40s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   183.41s         Checking existence of `"myTurn" Any`
+    t =   183.56s         Capturing element debug description
+    t =   184.39s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   184.40s         Checking existence of `"myTurn" Any`
+    t =   184.59s         Capturing element debug description
+    t =   185.43s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   185.43s         Checking existence of `"myTurn" Any`
+    t =   185.68s         Capturing element debug description
+    t =   186.35s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   186.35s         Checking existence of `"myTurn" Any`
+    t =   186.48s         Capturing element debug description
+    t =   187.41s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   187.42s         Checking existence of `"myTurn" Any`
+    t =   187.56s         Capturing element debug description
+    t =   188.43s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   188.43s         Checking existence of `"myTurn" Any`
+    t =   188.53s         Capturing element debug description
+    t =   189.36s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   189.36s         Checking existence of `"myTurn" Any`
+    t =   189.45s         Capturing element debug description
+    t =   190.39s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   190.40s         Checking existence of `"myTurn" Any`
+    t =   190.53s         Capturing element debug description
+    t =   191.39s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   191.39s         Checking existence of `"myTurn" Any`
+    t =   191.47s         Capturing element debug description
+    t =   192.43s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   192.43s         Checking existence of `"myTurn" Any`
+    t =   192.53s         Capturing element debug description
+    t =   193.36s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   193.36s         Checking existence of `"myTurn" Any`
+    t =   193.45s         Capturing element debug description
+    t =   194.38s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   194.38s         Checking existence of `"myTurn" Any`
+    t =   194.51s         Capturing element debug description
+    t =   195.41s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   195.41s         Checking existence of `"myTurn" Any`
+    t =   196.02s         Capturing element debug description
+    t =   196.34s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   196.34s         Checking existence of `"myTurn" Any`
+    t =   196.43s         Capturing element debug description
+    t =   197.37s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   197.37s         Checking existence of `"myTurn" Any`
+    t =   197.47s         Capturing element debug description
+    t =   198.43s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   198.43s         Checking existence of `"myTurn" Any`
+    t =   198.50s         Capturing element debug description
+    t =   199.35s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   199.35s         Checking existence of `"myTurn" Any`
+    t =   199.45s         Capturing element debug description
+    t =   200.41s     Checking `Expect predicate `existsNoRetry == 1` for object "myTurn" Any`
+    t =   200.41s         Checking existence of `"myTurn" Any`
+    t =   200.83s Added attachment named 'Shown how it is done'
+    t =   200.83s Waiting 20.0s for "stay" Any to exist
+    t =   201.89s     Checking `Expect predicate `existsNoRetry == 1` for object "stay" Any`
+    t =   201.89s         Checking existence of `"stay" Any`
+    t =   202.04s Tap "stay" Any
+    t =   202.04s     Wait for com.rollcredits.game to idle
+    t =   202.08s     Find the "stay" Any
+    t =   202.45s     Check for interrupting elements affecting "stay" Button
+    t =   202.81s     Synthesize event
+    t =   203.87s     Wait for com.rollcredits.game to idle
+    t =   203.89s Waiting 20.0s for "back" Any to exist
+    t =   204.95s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Any`
+    t =   204.95s         Checking existence of `"back" Any`
+    t =   205.01s Tap "back" Any
+    t =   205.01s     Wait for com.rollcredits.game to idle
+    t =   205.02s     Find the "back" Any
+    t =   205.06s     Check for interrupting elements affecting "back" Button
+    t =   205.17s     Synthesize event
+    t =   205.48s     Wait for com.rollcredits.game to idle
+    t =   205.48s Waiting 20.0s for "goHome" Any to exist
+    t =   206.53s     Checking `Expect predicate `existsNoRetry == 1` for object "goHome" Any`
+    t =   206.53s         Checking existence of `"goHome" Any`
+    t =   206.63s Tap "goHome" Any
+    t =   206.63s     Wait for com.rollcredits.game to idle
+    t =   206.64s     Find the "goHome" Any
+    t =   206.72s     Check for interrupting elements affecting "goHome" Button
+    t =   206.84s     Synthesize event
+    t =   207.15s     Wait for com.rollcredits.game to idle
+    t =   207.26s Waiting 20.0s for "set.murder1" Any to exist
+    t =   208.33s     Checking `Expect predicate `existsNoRetry == 1` for object "set.murder1" Any`
+    t =   208.33s         Checking existence of `"set.murder1" Any`
+    t =   209.72s         Capturing element debug description
+    t =   210.33s     Checking `Expect predicate `existsNoRetry == 1` for object "set.murder1" Any`
+    t =   210.33s         Checking existence of `"set.murder1" Any`
+    t =   211.10s         Capturing element debug description
+    t =   211.29s     Checking `Expect predicate `existsNoRetry == 1` for object "set.murder1" Any`
+    t =   211.29s         Checking existence of `"set.murder1" Any`
+    t =   212.26s         Capturing element debug description
+    t =   212.33s     Checking `Expect predicate `existsNoRetry == 1` for object "set.murder1" Any`
+    t =   212.33s         Checking existence of `"set.murder1" Any`
+    t =   213.26s         Capturing element debug description
+    t =   214.32s     Checking `Expect predicate `existsNoRetry == 1` for object "set.murder1" Any`
+    t =   214.32s         Checking existence of `"set.murder1" Any`
+    t =   216.69s         Capturing element debug description
+    t =   217.32s     Checking `Expect predicate `existsNoRetry == 1` for object "set.murder1" Any`
+    t =   217.32s         Checking existence of `"set.murder1" Any`
+    t =   217.98s         Capturing element debug description
+    t =   218.29s     Checking `Expect predicate `existsNoRetry == 1` for object "set.murder1" Any`
+    t =   218.29s         Checking existence of `"set.murder1" Any`
+    t =   218.73s         Capturing element debug description
+    t =   219.33s     Checking `Expect predicate `existsNoRetry == 1` for object "set.murder1" Any`
+    t =   219.33s         Checking existence of `"set.murder1" Any`
+    t =   219.74s         Capturing element debug description
+    t =   220.33s     Checking `Expect predicate `existsNoRetry == 1` for object "set.murder1" Any`
+    t =   220.33s         Checking existence of `"set.murder1" Any`
+    t =   221.07s         Capturing element debug description
+    t =   221.27s     Checking `Expect predicate `existsNoRetry == 1` for object "set.murder1" Any`
+    t =   221.27s         Checking existence of `"set.murder1" Any`
+    t =   221.97s         Capturing element debug description
+    t =   222.28s     Checking `Expect predicate `existsNoRetry == 1` for object "set.murder1" Any`
+    t =   222.28s         Checking existence of `"set.murder1" Any`
+    t =   223.10s         Capturing element debug description
+    t =   223.29s     Checking `Expect predicate `existsNoRetry == 1` for object "set.murder1" Any`
+    t =   223.29s         Checking existence of `"set.murder1" Any`
+    t =   224.13s         Capturing element debug description
+    t =   224.33s     Checking `Expect predicate `existsNoRetry == 1` for object "set.murder1" Any`
+    t =   224.33s         Checking existence of `"set.murder1" Any`
+    t =   225.37s         Capturing element debug description
+    t =   226.29s     Checking `Expect predicate `existsNoRetry == 1` for object "set.murder1" Any`
+    t =   226.29s         Checking existence of `"set.murder1" Any`
+    t =   227.07s         Capturing element debug description
+    t =   227.27s     Checking `Expect predicate `existsNoRetry == 1` for object "set.murder1" Any`
+    t =   227.27s         Checking existence of `"set.murder1" Any`
+    t =   227.59s         Capturing element debug description
+    t =   227.59s     Checking existence of `"set.murder1" Any`
+    t =   228.46s Collecting debug information to assist test failure triage
+    t =   228.46s     Requesting snapshot of accessibility hierarchy for app with pid 89796
+/Users/runner/work/cinema-game/cinema-game/AppUITests/RollCreditsUITests.swift:568: error: -[RollCreditsUITests.RollCreditsUITests testFirstDayOnTheSet] : XCTAssertTrue failed - The way home does not lead to the board
+    t =   229.68s Tear Down
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstDayOnTheSet]' failed (231.071 seconds).
+2027-01-01 00:58:06.650245+0000 RollCreditsUITests-Runner[89490:255351] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2027-01-01 00:58:06.651189+0000 RollCreditsUITests-Runner[89490:255624] [Default] Received confirmation that IDE processed remaining outgoing messages
+2027-01-01 00:58:20.320271+0000 RollCreditsUITests-Runner[95088:271752] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2027-01-01 00:58:22.365.
+Test Suite 'RollCreditsUITests.xctest' started at 2027-01-01 00:58:22.365.
+Test Suite 'RollCreditsUITests.xctest' passed at 2027-01-01 00:58:22.365.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2027-01-01 00:58:22.366.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+2027-01-01 00:58:22.814 xcodebuild[85671:244563] [MT] IDETestOperationsObserverDebug: 282.548 elapsed -- Testing started completed.
+2027-01-01 00:58:22.816 xcodebuild[85671:244563] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 00:58:22.816 xcodebuild[85671:244563] [MT] IDETestOperationsObserverDebug: 282.548 sec, +282.548 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/2-try-testFirstDayOnTheSet.xcresult
+
+Failing tests:
+	RollCreditsUITests.testFirstDayOnTheSet()
+
+** TEST FAILED **
+
+Testing started

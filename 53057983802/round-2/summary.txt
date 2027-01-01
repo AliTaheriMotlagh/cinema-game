@@ -1,2 +1,7 @@
 20145b5 A test writes a name as soon as the field listens, and not before [skip ci]
 try-testFirstDayOnTheSet on iPhone 17e, iOS-26-5
+AppUITests/RollCreditsUITests.swift:568: error: -[RollCreditsUITests.RollCreditsUITests testFirstDayOnTheSet] : XCTAssertTrue failed - The way home does not lead to the board
+Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstDayOnTheSet]' failed (231.071 seconds).
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+FAIL try-testFirstDayOnTheSet (435 s)
