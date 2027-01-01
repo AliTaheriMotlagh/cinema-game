@@ -39,3 +39,4 @@ Test Case '-[RollCreditsUITests.TurningUITests testTurningOnTheTitle]' passed (8
 	 Executed 9 tests, with 0 failures (0 unexpected) in 498.793 (498.851) seconds
 	 Executed 9 tests, with 0 failures (0 unexpected) in 498.793 (498.855) seconds
 PASS turn-pad (825 s)
+play-small on iPhone 17e, iOS-26-5
