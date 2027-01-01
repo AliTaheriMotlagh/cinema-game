@@ -210,12 +210,11 @@ for phase in $left; do
     textures)
         # What a computer without TextureConverter has cooked waits in a folder. The textures come back with the results.
         mkdir -p "$out/textures"; good=0 all=0
-        { xcrun TextureConverter --help; echo ======; xcrun TextureConverter; echo =====; man TextureConverter | col -b; ls "$(dirname "$(xcrun -f TextureConverter)")"; } > "$out/converter.txt" 2>&1
         while read -r file kind quality size; do
             all=$((all + 1)); flags=(--compression_format="$quality" --file_format=KTX --compression_quality=Production --disable_annotation --wrap_mode=Repeat)
             if [[ "$kind" == levels-* ]]; then
                 # Hair comes in every size that it needs, because a picture that is simply made smaller loses its thin strands.
-                sizes=() name="${file%.png}"; [ "$kind" = levels-color ] && flags+=(--gamma_in=sRGB --gamma_out=sRGB --srgb_format)
+                sizes=() name="${file%.png}"; flags+=(--alpha_mode=Preserve); [ "$kind" = levels-color ] && flags+=(--gamma_in=sRGB --gamma_out=sRGB --srgb_format) || flags+=(--channel_weighting=Linear)
                 for ((n = 0; n < size; n++)); do
                     xcrun TextureConverter "${flags[@]}" --output="$out/$name.$n.ktx" "Tools/AssetPipeline/waiting/$name.$n.png" >> "$out/textures.log" 2>&1 && sizes+=("$out/$name.$n.ktx")
                 done
