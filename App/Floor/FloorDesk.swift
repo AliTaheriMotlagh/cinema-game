@@ -8,6 +8,12 @@ struct FloorDesk: View {
     @Environment(\.room) private var room
     var host: FloorHost
 
+    /// In a low window the needles of a scene reach down to where the words of the actors stand, so these keep clear of them.
+    private var words: CGFloat? {
+        guard host.board != nil, !host.needles.isEmpty, !room.isTall, room.height < px(780) else { return nil }
+        return max(px(340), room.width - 2 * px(274))
+    }
+
     var body: some View {
         VStack(spacing: px(8)) {
             if host.isShown {
@@ -17,7 +23,7 @@ struct FloorDesk: View {
             if let step = host.lesson { FloorCoach(host: host, step: step, isOnGlass: false).transition(.opacity).id(step) }
             // The next words get a box of their own, because a box that grows into another one leaves them outside for a moment.
             // On a small glass they would lie on the very face that is looked at, so there they stand at the top.
-            if let caption = host.caption ?? host.overheard, !(host.isAtAFace && room.isShallow) { Subtitle(caption: caption, isMine: caption.person == FloorWorld.player).id(caption).transition(.asymmetric(insertion: .opacity, removal: .identity)) }
+            if let caption = host.caption ?? host.overheard, !(host.isAtAFace && room.isShallow) { Subtitle(caption: caption, isMine: caption.person == FloorWorld.player).frame(maxWidth: words).id(caption).transition(.asymmetric(insertion: .opacity, removal: .identity)) }
             if let wheel = host.wheel, wheel.isFader || !wheel.chalk.isEmpty {
                 Group { if wheel.isFader { FaderStrip(host: host, wheel: wheel) } else if let follower = wheel.follower { RailStrip(host: host, wheel: wheel, follower: follower) } else { MarkedRing(host: host, wheel: wheel) } }
                     .transition(.move(edge: .bottom).combined(with: .opacity))

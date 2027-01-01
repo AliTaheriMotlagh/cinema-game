@@ -146,7 +146,7 @@ private struct Teacher: View {
             }
             .buttonStyle(Press()).accessibilityElement(children: .combine).accessibilityIdentifier("teacher")
             if let source = film.script.source {
-                Text("\(source.writers.said) \(source.freedom.said)").font(.label(12.5)).opacity(0.7).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("source")
+                Text(verbatim: "\(source.writers.said) \(source.freedom.said)").font(.label(12.5)).opacity(0.7).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("source")
                 Flow(spacing: px(8)) {
                     if CallSheet.hasBothHands, let scene = film.script.scenes.first { QuietButton(title: FloorTask.inside.title, symbol: FloorTask.inside.symbol) { game.path.append(.inside(scene.id)) }.accessibilityIdentifier("inside") }
                     QuietButton(title: "Where does the film cut?", symbol: "scissors") { game.path.append(.cuts(film.story)) }.accessibilityIdentifier("cuts")

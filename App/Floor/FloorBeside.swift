@@ -33,7 +33,7 @@ struct FloorBeside: View {
     }
 
     private var pictures: some View {
-        TwoPictures(film: film, other: mine, name: say("Your version"), size: CGSize(width: min(room.width - px(room.isNarrow ? 32 : 60), px(1180)), height: room.height * (room.isShallow ? 0.56 : 0.6)), single: $single)
+        TwoPictures(film: film, other: mine, name: say("Your version"), size: CGSize(width: min(room.width - px(room.isNarrow ? 32 : 60), px(1180)), height: room.height * (room.isShallow ? 0.56 : Device.canPoint ? 0.6 : 0.48)), single: $single)
     }
 
     /// What has been changed and why one does that, and what it does to whoever looks at it.
@@ -46,11 +46,11 @@ struct FloorBeside: View {
                     VStack(alignment: .leading, spacing: px(3)) {
                         HStack(spacing: px(7)) {
                             Image(systemName: change.station.symbol).font(.symbol(14, .medium)).foregroundStyle(Theme.lamp).frame(width: px(22))
-                            Text("\(change.station.name.said): \(change.name.said)").font(.label(15)).foregroundStyle(.white)
+                            Text(verbatim: "\(change.station.name.said): \(change.name.said)").font(.label(15)).foregroundStyle(.white)
                         }
                         Text(change.why.said).font(.script(14)).foregroundStyle(.white.opacity(0.8)).fixedSize(horizontal: false, vertical: true).padding(.leading, px(29))
                     }
-                    .accessibilityElement(children: .combine).accessibilityIdentifier("besideChange.\(change.station.rawValue)")
+                    .accessibilityElement(children: .combine).accessibilityIdentifier("besideChange.\(change.station.rawValue)").readByRemote()
                 }
                 if let about = pair?.about { Text(say("Your picture stays with \(about), whatever the cuts do.")).font(.script(14)).foregroundStyle(.white.opacity(0.8)).fixedSize(horizontal: false, vertical: true) }
             }
@@ -60,7 +60,7 @@ struct FloorBeside: View {
                 if shifts.isEmpty { Text(say("At this moment hardly anything. Look at another one.")).font(.script(14)).foregroundStyle(.white.opacity(0.8)).fixedSize(horizontal: false, vertical: true) }
                 ForEach(shifts) { ShiftLine(shift: $0) }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(maxWidth: .infinity, alignment: .leading).readByRemote()
         }
         .frame(maxWidth: px(1180)).accessibilityElement(children: .contain).accessibilityIdentifier("besideReasons")
     }

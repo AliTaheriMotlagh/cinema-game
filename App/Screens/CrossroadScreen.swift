@@ -93,7 +93,7 @@ struct CrossroadScreen: View {
                 Text(mine == 0 ? say("They did the same.") : say("They did something else:")).font(.label(15)).foregroundStyle(Theme.lamp)
                 Text(one.theirs.title.said).font(.title(isWide ? 23 : 21)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
             }
-            Text(one.theirs.then.said).font(.prose(isWide ? 18 : 17)).lineSpacing(px(3)).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("whatTheyDid")
+            Text(one.theirs.then.said).font(.prose(isWide ? 18 : 17)).lineSpacing(px(3)).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("whatTheyDid").readByRemote()
             if mine != 0 {
                 let way = one.ways[mine]
                 VStack(alignment: .leading, spacing: px(4)) {
@@ -101,7 +101,7 @@ struct CrossroadScreen: View {
                     Text(way.title.said).font(.label(16)).fixedSize(horizontal: false, vertical: true)
                     Text(way.then.said).font(.label(15.5)).lineSpacing(px(2)).opacity(0.9).fixedSize(horizontal: false, vertical: true)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading).padding(px(13)).background(Theme.key, in: .rect(cornerRadius: px(7)))
+                .frame(maxWidth: .infinity, alignment: .leading).padding(px(13)).background(Theme.key, in: .rect(cornerRadius: px(7))).readByRemote()
             }
         }
     }
