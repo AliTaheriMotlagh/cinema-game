@@ -17,3 +17,5 @@ unsaid The yard
 frames: 26 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-own-fa-lying-on-tv (325 s)
+swiftlint: 0 warnings, 0 errors. swiftformat would change 0 files.
+PASS lint (28 s)
