@@ -763,8 +763,14 @@ def pointed(width, spring, rise, steps=14):
     return out
 
 
-def arcade(b, brick, reveal, side, at, a0, a1, height, arches, item="walls", tile=1.5, base=0.0):
-    """A wall with pointed arches in it: (middle, width, spring, rise, depth, back). `back` is what one sees in the arch."""
+def rounded(width, spring, rise, steps=14):
+    """Half of a round arch, like `pointed`."""
+    return [(width / 2 * math.cos(math.pi / 2 * i / steps), spring + rise * math.sin(math.pi / 2 * i / steps)) for i in range(steps + 1)]
+
+
+def arcade(b, brick, reveal, side, at, a0, a1, height, arches, item="walls", tile=1.5, base=0.0, bow=pointed):
+    """A wall with arches in it: (middle, width, spring, rise, depth, back). `back` is what one sees in the arch, and `bow`
+    its form."""
     behind = -1 if side in ("z", "x") else 1
     faces, soffits = [], []
 
@@ -783,7 +789,7 @@ def arcade(b, brick, reveal, side, at, a0, a1, height, arches, item="walls", til
     for middle, width, spring, rise, depth, back in sorted(arches, key=lambda arch: arch[0]):
         left, right = middle - width / 2, middle + width / 2
         faces.append(face([(x, base), (left, base), (left, height), (x, height)]))
-        half = pointed(width, spring, rise)
+        half = bow(width, spring, rise)
         curve = [(middle - d, y) for d, y in half] + [(middle + d, y) for d, y in half[::-1][1:]]
         for p, q in zip(curve, curve[1:]):
             faces.append(face([p, q, (q[0], height), (p[0], height)]))

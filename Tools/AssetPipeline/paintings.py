@@ -4,6 +4,7 @@ drawings and two signs. They are made here from scratch, so they carry nobody el
 A picture is a sheet of colour as wide as `w / h` and one high, with its corner at the top left.
 """
 import math
+import pathlib
 import random
 
 import bpy
@@ -510,5 +511,35 @@ def printed_cotton():
     return k
 
 
-ALL = {"painted_printed_cotton": printed_cotton, "painted_globe": globe, "painted_rug": rug, "painted_star_tiles": star_tiles, "painted_coloured_glass": coloured_glass, "painted_blackboard": blackboard, "painted_menu_board": menu_board,
+def on_the_screen():
+    """What the audience of the picture house sees: Haji Agha and Parviz on the sofa, as the game itself has filmed them, on a
+    print that has been through many projectors."""
+    still = bpy.data.images.load(str(pathlib.Path(__file__).resolve().parents[2] / "Content/stories/suitor.jpg"))
+    still.colorspace_settings.name = "Non-Color"
+    w, h = still.size
+    grey = np.empty(w * h * 4, np.float32)
+    still.pixels.foreach_get(grey)
+    bpy.data.images.remove(still)
+    grey = grey.reshape(h, w, 4)[::-1, :, :3].mean(2)
+    p = Picture(1024, 768, (0, 0, 0), 9)
+    # A piece of 4 to 3 out of the wide picture, a little soft.
+    u, v = (p.x / (4 / 3)) * (h * 4 / 3 - 1) + w * 0.5 - h * 2 / 3 + 20, p.y * (h - 1)
+    u = np.clip(u, 0, w - 1.001)
+    a, c = u.astype(int), np.minimum(v.astype(int), h - 2)
+    s, t = u - a, v - c
+    light = (grey[c, a] * (1 - s) + grey[c, a + 1] * s) * (1 - t) + (grey[c + 1, a] * (1 - s) + grey[c + 1, a + 1] * s) * t
+    light = np.clip((light - 0.06) * 1.18, 0, 1)
+    dx, dy = np.abs(p.x - 2 / 3) / (2 / 3), np.abs(p.y - 0.5) / 0.5
+    light *= 1 - 0.32 * np.clip(np.hypot(dx, dy) - 0.45, 0, 1) ** 1.4
+    light *= np.clip((1.005 - np.maximum(dx, dy)) * 90, 0, 1)
+    p.p[:] = light[..., None]
+    for _ in range(5):
+        x = p.random.uniform(0.05, 1.28)
+        p.line([(x + p.random.uniform(-0.003, 0.003), y) for y in np.linspace(0, 1, 9)], 0.0012, (0.86, 0.86, 0.86), rough=0.45)
+    for _ in range(26):
+        p.disc(p.random.uniform(0, 1.33), p.random.uniform(0, 1), p.random.uniform(0.0015, 0.005), (0.95, 0.95, 0.95) if p.random.random() < 0.6 else (0.03, 0.03, 0.03))
+    return p
+
+
+ALL = {"painted_on_the_screen": on_the_screen, "painted_printed_cotton": printed_cotton, "painted_globe": globe, "painted_rug": rug, "painted_star_tiles": star_tiles, "painted_coloured_glass": coloured_glass, "painted_blackboard": blackboard, "painted_menu_board": menu_board,
        "painted_drawings": drawings, "painted_way_out": way_out, "painted_table_nine": table_nine}

@@ -246,7 +246,7 @@ public extension ScriptScene {
 
     /// Parts as first cast, for lessons and quick starts.
     static let defaultCast: [String: [String: String]] = [
-        "subject1": ["a": "kian", "b": "navid"], "suitor1": ["a": "yusef", "b": "navid"], "lesson1": ["a": "kian", "b": "laleh"], "enlist1": ["a": "otis", "b": "navid"], "uniform1": ["a": "ruth", "b": "navid"],
+        "subject1": ["a": "kian", "b": "navid"], "secret1": ["a": "laleh", "b": "navid"], "suitor1": ["a": "yusef", "b": "navid"], "screen1": ["a": "yusef", "b": "sam"], "cure1": ["a": "yusef", "b": "kian"], "lesson1": ["a": "kian", "b": "laleh"], "enlist1": ["a": "otis", "b": "navid"], "uniform1": ["a": "ruth", "b": "navid"],
         "author1": ["a": "walter", "b": "theo"], "park1": ["a": "ruth", "b": "theo"], "murder1": ["a": "otis", "b": "julian"], "ring1": ["a": "julian", "b": "ines"], "thousand1": ["a": "walter", "b": "theo"], "rooftop1": ["a": "ruth", "b": "julian"],
         "cemetery1": ["a": "ruth", "b": "sam"],
         "reel1": ["a": "walter", "b": "ines"], "reel2": ["a": "walter", "b": "ines"], "inventory1": ["a": "mara", "b": "sam"],

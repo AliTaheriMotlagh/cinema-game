@@ -55,7 +55,7 @@ public struct Prop: Hashable, Identifiable, Sendable {
     private static let byID = Dictionary(uniqueKeysWithValues: all.map { ($0.id, $0) })
 
     public static let all: [Prop] = [
-        Prop("sofa", "Sofa", .seats, "living", "sofa", size: SIMD3(1.85, 1.04, 0.78), albedo: SIMD3(0.21, 0.18, 0.15)),
+        Prop("sofa", "Sofa", .seats, "living", "sofa", with: ["sofa cushions"], size: SIMD3(1.85, 0.94, 0.78), albedo: SIMD3(0.21, 0.18, 0.15)),
         Prop("leatherSofa", "Leather sofa", .seats, "office", "sofa", size: SIMD3(1.81, 0.93, 0.82), albedo: SIMD3(0.013, 0.01, 0.01)),
         Prop("armchair", "Armchair", .seats, "living", "armchair", size: SIMD3(0.85, 1.07, 0.77), albedo: SIMD3(0.21, 0.2, 0.19)),
         Prop("loungeChair", "Reading chair", .seats, "office", "lounge chair", size: SIMD3(1.01, 1.17, 1.19), albedo: SIMD3(0.17, 0.11, 0.08)),
@@ -66,6 +66,8 @@ public struct Prop: Hashable, Identifiable, Sendable {
         Prop("schoolChair", "School chair", .seats, "school", "chairs", size: SIMD3(0.54, 0.96, 0.64), albedo: SIMD3(0.1, 0.09, 0.1)),
         Prop("plasticChair", "Plastic chair", .seats, "ward", "chairs", size: SIMD3(0.6, 0.82, 0.58), albedo: SIMD3(0.42, 0.4, 0.38)),
         Prop("woodenBed", "Wooden bed with cushions", .seats, "yard", "wooden bed", with: ["rug", "cushions"], looks: -90, size: SIMD3(1.76, 0.86, 2.3), top: 0.43, albedo: SIMD3(0.13, 0.05, 0.03)),
+        Prop("divan", "Divan with cushions", .seats, "parlour", "divan", with: ["cushions"], looks: 90, size: SIMD3(2.06, 0.38, 0.85), top: 0.41, albedo: SIMD3(0.12, 0.05, 0.035)),
+        Prop("pianoStool", "Piano stool", .seats, "cinema", "piano stool", size: SIMD3(0.35, 0.52, 0.35), albedo: SIMD3(0.022, 0.018, 0.016)),
 
         Prop("coffeeTable", "Coffee table", .tables, "living", "coffee table", size: SIMD3(1.23, 0.42, 0.78), top: 0.415, albedo: SIMD3(0.14, 0.22, 0.18)),
         Prop("table", "Round table", .tables, "living", "table", size: SIMD3(1.09, 0.78, 1.09), top: 0.79, albedo: SIMD3(0.065, 0.027, 0.012)),
@@ -93,10 +95,13 @@ public struct Prop: Hashable, Identifiable, Sendable {
         Prop("neon", "Neon cup", .light, "cafe", "neon sign", looks: -90, size: SIMD3(0.65, 0.84, 0.06), stands: .hanging, hangs: 1.5, light: "neon"),
         Prop("oilLamp", "Oil lamp", .light, "yard", "oil lamp", size: SIMD3(0.16, 0.39, 0.16), stands: .onTop, light: "oilLamp"),
         Prop("lantern", "Lantern", .light, "yard", "lantern", looks: -90, size: SIMD3(0.16, 0.38, 0.31), stands: .hanging, light: "lantern"),
+        Prop("paraffinLamp", "Hanging oil lamp", .light, "parlour", "hanging lamp", size: SIMD3(0.34, 1.7, 0.34), stands: .ceiling, light: "paraffinLamp"),
         Prop("candles", "Candles in bowls", .light, "yard", "candles", size: SIMD3(1.79, 0.11, 0.99), light: "candles"),
         Prop("exitSign", "Exit sign", .light, "ward", "exit sign", size: SIMD3(0.6, 0.32, 0.09), stands: .hanging, hangs: 2.25, light: "exitSign"),
 
         Prop("clock", "Grandfather clock", .things, "living", "grandfather clock", size: SIMD3(0.63, 2.19, 0.43), albedo: SIMD3(0.125, 0.073, 0.044)),
+        Prop("piano", "Upright piano", .things, "cinema", "piano", looks: -90, size: SIMD3(1.42, 1.25, 0.68), top: 1.25, albedo: SIMD3(0.022, 0.018, 0.016)),
+        Prop("gramophone", "Gramophone", .things, "parlour", "gramophone", looks: -90, size: SIMD3(0.5, 0.85, 0.55), stands: .onTop),
         Prop("television", "Television", .things, "living", "television", size: SIMD3(0.65, 0.96, 0.58), albedo: SIMD3(0.2, 0.12, 0.08)),
         Prop("teaSet", "Tea set", .things, "living", "tea set", size: SIMD3(0.69, 0.12, 0.36), stands: .onTop),
         Prop("vase", "Vase", .things, "living", "vase", size: SIMD3(0.16, 0.32, 0.16), stands: .onTop),

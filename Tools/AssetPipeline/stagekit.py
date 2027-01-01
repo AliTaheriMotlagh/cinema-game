@@ -4,6 +4,7 @@ The game is Y-up and works in metres. Blender is Z-up, so (x, y, z) becomes (x, 
 """
 import json
 import pathlib
+import shutil
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 
@@ -95,6 +96,14 @@ def compress_texture(source, target, kind, quality="ASTC6x6", size=None):
     if target.exists() and target.stat().st_mtime > source.stat().st_mtime:
         return
     target.parent.mkdir(parents=True, exist_ok=True)
+    if shutil.which("xcrun") is None:
+        # Only a Mac has the converter. The phase `textures` of the workshop takes what waits here.
+        waiting = target.parents[2] / "Tools/AssetPipeline/waiting"
+        waiting.mkdir(exist_ok=True)
+        shutil.copy(source, waiting / f"{target.stem}{source.suffix}")
+        with (waiting / "jobs.txt").open("a") as jobs:
+            jobs.write(f"{target.stem}{source.suffix} {kind} {quality} {size or 0}\n")
+        return print(f"{target.name} waits for a Mac")
     command = ["xcrun", "TextureConverter", f"--compression_format={quality}", "--file_format=KTX",
                "--compression_quality=Production", "--disable_annotation", "--wrap_mode=Repeat"]
     if kind == "color":

@@ -322,7 +322,7 @@ public enum Ambience {
             hum(50, gain: 0.0024)
             rain(0.55)
             sprinkle(every: 9, seed: 5) { dice in (car(seconds: 4.5, seed: UInt64(dice.next() * 999)), dice.pick(0.12 ... 0.26)) }
-        case "living", "bureau":
+        case "living", "bureau", "parlour":
             pour(.lowPass(260), .lowPass(240), gain: 0.032, seed: 11)
             for i in stride(from: 0.0, to: seconds - 0.2, by: 1) { out.add(tick(Int(i).isMultiple(of: 2)), at: i, gain: 0.07) }
             sprinkle(every: 2.8, seed: 14) { dice in (bird(seed: UInt64(dice.next() * 9999)), dice.pick(0.014 ... 0.04)) }
@@ -353,6 +353,12 @@ public enum Ambience {
             hum(100, gain: 0.0018)
             for i in stride(from: 0.4, to: seconds - 0.3, by: 1.35) { out.add(beep(), at: i, gain: 0.008) }
             out = Room(seconds: 1.4, size: 1.3, brightness: 0.5, wet: 0.25).apply(out)
+        case "cinema":
+            pour(.lowPass(190), .lowPass(180), gain: 0.032, seed: 121)
+            // Behind a small window somebody turns a film through a machine, eighteen pictures in a second.
+            for i in stride(from: 0.0, to: seconds - 0.2, by: 1.0 / 18) { out.add(tick(Int(i * 18 + 0.5).isMultiple(of: 2)), at: i, gain: 0.006) }
+            // And in the dark everybody eats seeds.
+            sprinkle(every: 1.5, seed: 122) { dice in (tick(dice.next() > 0.5), dice.pick(0.012 ... 0.045)) }
         case "yard":
             pour(.bandPass(420, q: 0.5), .bandPass(380, q: 0.5), gain: 0.022, seed: 91, swing: 0.5, period: 9.1)
             pour(.lowPass(150), .lowPass(140), gain: 0.035, seed: 92)

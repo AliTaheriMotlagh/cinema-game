@@ -127,6 +127,24 @@ public struct InsideWish: Hashable, Identifiable, Sendable {
             InsideWish(.doubt, "b", "Parviz wants to marry the daughter, and he does not say so. I want to feel that he has something else in mind."),
             InsideWish(.thought, "a", "“What could be better.” A man gets the idea of his life. I want to be there when it comes."),
         ],
+        "secret1": [
+            InsideWish(.lonely, "a", "She sits and waits, and she can tell nobody in this house what for. Let me see how alone she is with it."),
+            InsideWish(.listener, "a", "He promises her the impossible. I know the words. Show me whether she believes him."),
+            InsideWish(.strong, "b", "A moment ago they were both afraid. Now he has a plan, and I want to see how large that makes him."),
+            InsideWish(.doubt, "b", "“The rest you will understand later.” I want to feel that he does not quite know it himself yet."),
+        ],
+        "screen1": [
+            InsideWish(.stranger, "b", "Somebody in the dark says his name, and nobody knows who it was. Show me that somebody is there, and no more."),
+            InsideWish(.thought, "a", "He sees himself up there, larger than life. I want to be there when he understands it."),
+            InsideWish(.small, "a", "On the screen he is a giant, and down here the whole hall looks at him. Make him as small as he feels."),
+            InsideWish(.wrong, "a", "He thought that he knew the world, and now it has made a film of him. Take the floor away from under him."),
+        ],
+        "cure1": [
+            InsideWish(.strong, "a", "For a whole film everybody has laughed at him. Now he makes a speech, and I want to see a man of honour."),
+            InsideWish(.listener, "a", "The Director tells him what his old servant earns now. I want to see it arrive in his master’s face."),
+            InsideWish(.whole, "b", "All of them have worked for this moment. Do not choose anybody, and let them all be in it."),
+            InsideWish(.ending, "a", "It is the last scene of the film. The light should know it too."),
+        ],
         "suitor1": [
             InsideWish(.strong, "a", "It is his house, his daughter and his beard. Haji Agha rules in here, and I want to see it."),
             InsideWish(.small, "b", "Parviz has come as a bridegroom, and he is told off like a schoolboy. Make him one."),

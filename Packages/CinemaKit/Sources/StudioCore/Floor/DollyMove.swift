@@ -17,6 +17,9 @@ struct DollyMove: Sendable {
 
     static let all: [String: DollyMove] = [
         "subject1": .init("a", 9, 11, "He has looked for an idea all day, and now somebody else has one. Watch how it comes to his face."),
+        "secret1": .init("a", 5, 6, "He promises her the impossible, and we go to the one who has to believe it."),
+        "screen1": .init("a", 0, 2, "Everybody looks at the screen, and we look at him. Be there when he understands who that is."),
+        "cure1": .init("b", 1, 3, "One of them makes a speech, and the other one has been waiting for it for a whole film. Come to him slowly."),
         "suitor1": .init("b", 5, 6, "He says what he believes in, and nobody wants to hear it. So at least we come nearer."),
         "lesson1": .init("b", 1, 3, "The teacher speaks, and we go to the one who does not believe him. Then everybody knows that a question is coming."),
         "enlist1": .init("a", 4, 6, "He knows the reason, and he will not say it. Come so near that we see him hiding something."),

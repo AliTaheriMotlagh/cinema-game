@@ -71,7 +71,7 @@ extension ChipTests {
             #expect(abs(open - closed - 1) < 0.12)
         }
 
-        @Test("Every set renders a picture with something in it", arguments: ["office", "living", "alley", "desert", "stage", "cafe", "interview", "ward", "school", "yard", "bureau", "roof"])
+        @Test("Every set renders a picture with something in it", arguments: ["office", "living", "alley", "desert", "stage", "cafe", "interview", "ward", "school", "yard", "bureau", "parlour", "cinema", "roof"])
         func sets(id: String) throws {
             let manifest = try bench.content.manifest(id), isByDay = ["living", "desert", "yard", "school"].contains(id)
             #expect(manifest.marks.count >= 4)

@@ -147,6 +147,9 @@ public extension FilmProject {
         switch story {
         // The scenes of real films. Nobody has the music of the film here, so each of them gets what its scene feels like.
         case "subject": ScoreSettings(tempo: 96, minor: 0.3, tension: 0.05, density: 0.4, seed: 103)
+        case "secret": ScoreSettings(tempo: 84, minor: 0.4, tension: 0.15, density: 0.35, seed: 167)
+        case "screen": ScoreSettings(tempo: 100, minor: 0.25, tension: 0.2, density: 0.4, seed: 173)
+        case "cure": ScoreSettings(tempo: 120, minor: 0.05, tension: 0, density: 0.5, seed: 179)
         case "suitor": ScoreSettings(tempo: 108, minor: 0.35, tension: 0.2, density: 0.45, seed: 107)
         case "lesson": ScoreSettings(tempo: 112, minor: 0.1, tension: 0, density: 0.45, seed: 109)
         case "enlist": ScoreSettings(tempo: 116, minor: 0.1, tension: 0.05, density: 0.5, seed: 113)

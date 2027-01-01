@@ -7,10 +7,16 @@ import Wording
 
 public extension Story {
     internal static let furtherFilms: [Story] = [
+        Story(id: "secret", title: "Haji Agha: Parvin and Parviz", logline: "She goes to the film school, and her father must not know it. Parviz has a plan, and her father is going to be in it.", genre: "Silent comedy",
+              parts: ["a": "Parvin, Haji Agha’s daughter", "b": "Parviz, who has a plan"], scenes: [secretTable], look: "nitrate"),
         Story(id: "suitor", title: "Haji Agha: The Suitor", logline: "Parviz asks for Parvin’s hand. Her father has heard that she wants to act in films.", genre: "Silent comedy",
               parts: ["a": "Haji Agha, who will not hear of it", "b": "Parviz, who will not give up"], scenes: [suitorRoom], look: "nitrate"),
         Story(id: "lesson", title: "Haji Agha: The Film School", logline: "A teacher explains what cinema is good for. A pupil has a question about nuts.", genre: "Silent comedy",
               parts: ["a": "The teacher", "b": "A pupil, who has thought about it"], scenes: [lessonRoom], look: "nitrate"),
+        Story(id: "screen", title: "Haji Agha: In the Cinema", logline: "The man who hates the cinema sits in one. Up there on the screen is somebody whom he knows.", genre: "Silent comedy",
+              parts: ["a": "Haji Agha, who sees himself", "b": "Somebody in the hall"], scenes: [screenHall], look: "nitrate"),
+        Story(id: "cure", title: "Haji Agha: The Cure", logline: "The man who hated the cinema makes a speech. Then he learns what else has been kept from him.", genre: "Silent comedy",
+              parts: ["a": "Haji Agha, who is cured", "b": "The Director, who has his film"], scenes: [cureRoom], look: "nitrate"),
         Story(id: "enlist", title: "The General: The Recruiting Office", logline: "1861. An engine driver wants to be a soldier, and nobody tells him why he may not.", genre: "Silent comedy",
               parts: ["a": "The recruiting officer", "b": "Johnnie Gray, engineer"], scenes: [enlistRoom], look: "sepia"),
         Story(id: "uniform", title: "The General: Annabelle", logline: "She believes that he was a coward. He was the first in the line.", genre: "Silent comedy",
@@ -30,6 +36,52 @@ public extension Story {
         Story(id: "cemetery", title: "Night of the Living Dead: The Cemetery", logline: "A brother frightens his sister at their father’s grave, as he did when they were small. A man walks between the stones.", genre: "Horror",
               parts: ["a": "Barbra", "b": "Johnny, her brother"], scenes: [cemeteryHill], look: "nitrate"),
     ]
+
+    private static let secretTable = ScriptScene(
+        id: "secret1", set: "parlour", heading: "INT. HAJI AGHA’S HOUSE — DAY", action: "PARVIN sits alone at a small table and listens. PARVIZ waits at the door until nobody can hear them. Then he sits down with her, and they put their heads together. In the film he waits outside at the wall, and goes away up a stair.",
+        hour: 15, mood: .day, marks: ["a": "right", "b": "door"], beats: [
+            p("a", 3.0, .nervous),
+            p("b", 2.6, .suspicious),
+            w("b", "left", .warm),
+            l("a", "If my father finds out that we go to the film school, he will kill me first, and after that he will not give me to you.", .afraid),
+            p("b", 2.4, .suspicious),
+            l("b", "I promise you that I shall find a way to make a film actor not only of you and me, but of Haji Agha too.", .determined),
+            p("a", 3.2, .suspicious),
+            l("b", "Go to the film institute. The rest you will understand later.", .amused),
+            p("a", 1.6, .warm),
+            w("b", "door", .determined),
+        ]
+    )
+
+    private static let screenHall = ScriptScene(
+        id: "screen1", set: "cinema", heading: "INT. CINEMA — EVENING", action: "HAJI AGHA sits in the front box with PARVIZ and PARVIN. On the screen somebody is being filmed who does not know it. Somebody in the hall recognises him. The film does not show who it is. HAJI AGHA gets up, and everybody looks at him.",
+        hour: 20, mood: .night, marks: ["a": "box", "b": "behind"], beats: [
+            p("a", 3.4, .suspicious),
+            p("b", 2.4, .amused),
+            l("b", "Look, it is Haji Agha himself.|Somebody in the cinema", .amused),
+            p("a", 1.8, .afraid),
+            w("a", "rail", .afraid),
+            p("a", 1.4, .suspicious),
+            l("a", "So it turns out that all of this is a joke.", .suspicious),
+            p("a", 3.0, .nervous),
+        ]
+    )
+
+    private static let cureRoom = ScriptScene(
+        id: "cure1", set: "bureau", heading: "INT. THE FILM COMPANY, DIRECTOR’S ROOM — DAY", action: "HAJI AGHA has seen the film, and he makes a speech. Everybody claps, and PARVIN calls: “Well done, father.” The DIRECTOR shows him PURI, who used to be his servant. Then HAJI AGHA sees PARVIN and PARVIZ at the cloth, and goes to them. In the film a whole class of pupils listens to him.",
+        hour: 11, mood: .day, marks: ["a": "pair.right", "b": "pair.left"], beats: [
+            p("a", 1.8, .determined),
+            l("a", "It is true. The cinema is one of the most important means of educating people and refining their morals, for this is how I have been cured. From today on I devote all the powers of my mind to this art.", .determined),
+            p("b", 3.2, .warm),
+            p("a", 1.6, .warm),
+            l("b", "Look, this is Puri. He has become a film actor, and from today he has a salary of five thousand rials a month.", .amused),
+            p("a", 3.0, .suspicious),
+            p("b", 2.0, .amused),
+            w("a", "beside", .suspicious),
+            l("a", "Well, you have played a trick on me. Well, there is no harm in it. May God give you twelve sons and daughters, and may all of them become film actors.", .warm),
+            p("a", 3.2, .warm),
+        ]
+    )
 
     private static let suitorRoom = ScriptScene(
         id: "suitor1", set: "living", heading: "INT. HAJI AGHA’S HOUSE — DAY", action: "HAJI AGHA and PARVIZ stand in the middle of the room. They sit down side by side on the sofa. PARVIZ explains the cinema to him, and in the end he gets up to go. In the film the house has a veranda.",
@@ -248,7 +300,7 @@ private extension Story {
 
 extension FilmSource {
     static let furtherFilms: [String: FilmSource] = [
-        "suitor": haji, "lesson": haji, "enlist": general, "uniform": general, "author": girlShy, "park": girlShy,
+        "secret": haji, "suitor": haji, "lesson": haji, "screen": haji, "cure": haji, "enlist": general, "uniform": general, "author": girlShy, "park": girlShy,
         "murder": FilmSource(
             "doa", writers: "Written by Russell Rouse and Clarence Greene.", language: .english,
             freedom: "An American film of 1950. Its copyright was not renewed in time, and so it ended after twenty-eight years.",
@@ -285,6 +337,7 @@ extension FilmSource {
 
 extension Critics {
     static let furtherNeeds: [String: [String: Need]] = [
+        "secret": ["a": (23, 0.7, 0.25, 0.5), "b": (28, 0.75, 0.3, 0.45)], "screen": ["a": (52, 0.4, 0.6, 0.7), "b": (30, 0.6, 0.35, 0.4)], "cure": ["a": (52, 0.5, 0.55, 0.6), "b": (40, 0.55, 0.35, 0.45)],
         "suitor": ["a": (52, 0.4, 0.65, 0.7), "b": (28, 0.75, 0.3, 0.45)], "lesson": ["a": (40, 0.6, 0.35, 0.5), "b": (24, 0.7, 0.3, 0.45)],
         "enlist": ["a": (42, 0.4, 0.5, 0.6), "b": (28, 0.7, 0.25, 0.6)], "uniform": ["a": (28, 0.65, 0.35, 0.5), "b": (28, 0.7, 0.25, 0.6)],
         "author": ["a": (56, 0.45, 0.6, 0.6), "b": (26, 0.8, 0.2, 0.4)], "park": ["a": (26, 0.8, 0.2, 0.5), "b": (26, 0.8, 0.2, 0.4)],
@@ -296,13 +349,49 @@ extension Critics {
 extension ScriptScene {
     /// What stands in our rooms and was not yet there when a scene plays, by the names in the set.
     static let anachronisms: [String: Set<String>] = [
-        "suitor1": ["television", "boombox", "moving boxes"], "enlist1": ["typewriter"], "uniform1": ["string of bulbs"], "author1": ["projector"], "thousand1": ["projector"],
+        "suitor1": ["television", "boombox", "moving boxes", "sofa cushions"], "enlist1": ["typewriter"], "uniform1": ["string of bulbs"], "author1": ["projector"], "thousand1": ["projector"],
         "ring1": ["projector"], "murder1": ["camera"], "rooftop1": ["hotel sign", "air conditioner", "camera", "aerial"],
     ]
 }
 
 extension Staging {
     static let furtherFilms: [String: Staging] = [
+        "secret1": Staging(moves: [], wants: [
+            "a": "You are Parvin. You want to act in films, and you want Parviz. Your father must hear of neither.",
+            "b": "You are Parviz. You have promised her more than you can do, and you have the beginning of a plan. Let nobody hear it.",
+        ], acts: [
+            0: Act(lean: 0.34, left: SIMD3(0.1, 0.775, 0.42), right: SIMD3(-0.12, 0.775, 0.43), looks: SIMD3(1.9, 1.5, 1.6)), 1: Act("idle_look_around_01"),
+            // They put their heads together, and their hands meet on the table.
+            3: Act(lean: 0.42, left: SIMD3(0.07, 0.785, 0.54), right: SIMD3(-0.08, 0.785, 0.55)), 4: Act(lean: 0.3, left: SIMD3(0.07, 0.785, 0.5), right: SIMD3(-0.08, 0.785, 0.5)),
+            5: Act(lean: 0.42, left: SIMD3(0.07, 0.785, 0.54), right: SIMD3(-0.08, 0.785, 0.55)), 6: Act(lean: 0.38, left: SIMD3(0.07, 0.785, 0.54), right: SIMD3(-0.08, 0.785, 0.55)),
+        ], rests: [
+            "right": Act(lean: 0.28, left: SIMD3(0.1, 0.775, 0.42), right: SIMD3(-0.12, 0.775, 0.43)),
+            "left": Act(lean: 0.28, left: SIMD3(0.1, 0.775, 0.42), right: SIMD3(-0.12, 0.775, 0.43)),
+        ]),
+        "screen1": Staging(moves: [], wants: [
+            "a": "You are Haji Agha. You have come to see what this cinema is that everybody talks about. Then the man on the screen turns round, and it is you.",
+            "b": "You sit in the row behind him. You know the man on the screen, and he is right in front of you. Say it a little too loudly.",
+        ], acts: [
+            0: Act(looks: SIMD3(4.2, 2.4, -0.6)), 1: Act(lean: 0.18, looks: SIMD3(4.2, 2.4, -0.6)), 3: Act(lean: 0.2, looks: SIMD3(4.2, 2.4, -0.6)), 5: Act("idle_look_around_01"), 7: Act("idle_nervous_01"),
+        ], rests: [
+            "box": Act(looks: SIMD3(4.2, 2.4, -0.6)), "behind": Act(lean: 0.12, looks: SIMD3(4.2, 2.4, -0.6)),
+        ], extras: [
+            Extra("parviz", "Parviz, who knows what is coming", played: "navid", at: "beside", [0: Act(looks: SIMD3(4.2, 2.4, -0.6)), 2: Act(looks: SIMD3(-0.4, 1.3, 0.5)), 4: Act(looks: SIMD3(0, 1.7, 0.5))]),
+            Extra("parvin", "Parvin, who is afraid of it", played: "laleh", at: "flowers", [0: Act(looks: SIMD3(4.2, 2.4, -0.6)), 2: Act(lean: 0.2, looks: SIMD3(-0.4, 1.3, 0.5)), 4: Act(lean: 0.1, looks: SIMD3(0, 1.7, 0.5))]),
+            Extra("guest", "Somebody in the last row", played: "otis", at: "last", [0: Act(looks: SIMD3(4.2, 2.4, -0.6)), 4: Act(lean: 0.1, looks: SIMD3(0, 1.7, 0.5))]),
+        ]),
+        "cure1": Staging(moves: [], wants: [
+            "a": "You are Haji Agha. You have seen yourself on the screen, and you were wrong about the cinema. You want to say so, and to say it like a man of honour.",
+            "b": "You are the Director. Your film is finished, and its enemy is its best advertisement. Tell him the rest before somebody else does.",
+        ], acts: [
+            1: Act("gestic_talk_excited_01", from: 2), 2: Act("claphands_01", from: 0.3), 4: Act("gestic_presentation_left_01", from: 0.5), 6: Act("gestic_presentation_right_01", from: 0.5, looks: SIMD3(-0.4, 1.5, -1.7)), 8: Act("gestic_talk_excited_01", from: 5),
+            // He joins their hands.
+            9: Act(lean: 0.18, left: SIMD3(0.12, 1.02, 0.42), right: SIMD3(-0.1, 1.02, 0.44)),
+        ], extras: [
+            Extra("puri", "Puri, who used to be his servant", played: "theo", at: "third", [0: Act("idle_breathe_03"), 2: Act("claphands_01", from: 0.2), 4: Act("gestic_shrug_01")]),
+            Extra("parvin", "Parvin, who calls: Well done", played: "laleh", at: "cloth.left", [0: Act("idle_breathe_03", looks: SIMD3(0.2, 1.5, 0.4)), 2: Act("claphands_01", from: 0.3, looks: SIMD3(0.2, 1.5, 0.4)), 5: Act(looks: SIMD3(-0.24, 1.55, -1.72)), 7: Act(looks: SIMD3(0.3, 1.6, -1.8))]),
+            Extra("parviz", "Parviz, whose plan has worked", played: "navid", at: "cloth.right", [0: Act("idle_breathe_03", looks: SIMD3(0.2, 1.5, 0.4)), 2: Act("claphands_01", from: 0.8, looks: SIMD3(0.2, 1.5, 0.4)), 5: Act(looks: SIMD3(-0.62, 1.45, -1.72)), 7: Act(looks: SIMD3(0.3, 1.6, -1.8))]),
+        ]),
         "suitor1": Staging(moves: [], wants: [
             "a": "You are Haji Agha. Your house, your daughter, your beard. You want this young man out, and nobody in the street should hear why.",
             "b": "You are Parviz. You want Parvin, and you want her father to see that a film is nothing to be ashamed of.",
@@ -360,6 +449,34 @@ extension Staging {
 
 extension Original {
     static let furtherFilms: [String: Original] = [
+        "secret1": Original(from: 966, to: 1034, views: [
+            View("Parvin, who waits", .closeA, from: SIMD3(-0.95, 1.3, 1.0), to: SIMD3(0.3, 1.02, -0.3), lens: 45),
+            View("Parviz, who waits", .closeB, from: SIMD3(0.5, 1.5, 0.75), to: SIMD3(2.05, 1.38, 1.78), lens: 42),
+            View("Both at the table", .master, from: SIMD3(-0.3, 1.28, 1.75), to: SIMD3(-0.26, 1.02, -0.35), lens: 42),
+            View("He goes, and she stays", .master, from: SIMD3(-1.25, 1.4, -1.35), to: SIMD3(1.5, 1.15, 1.25), lens: 30),
+        ], cuts: [Cut(.opening, 0, film: 977),
+                  Cut(.before(3, 5.4), 1, film: 979.5, why: "She waits in here, and he waits over there. The film goes from one to the other, and so the two belong together before they are together."),
+                  Cut(.before(3, 1.9), 2, film: 989.6, why: "Now they have a secret, and a secret needs two people. So the film stays with this one picture, whoever is speaking."),
+                  Cut(.after(7, 1.8), 3, film: 1031.6, why: "He has a plan, and he goes to carry it out. The film goes with the one who does something.")], cards: [3: 5.2, 5: 6, 7: 4.4], brightness: -0.6),
+        "screen1": Original(from: 3745, to: 3774, views: [
+            View("What they see", .insert, from: SIMD3(-1.3, 1.78, 0.05), to: SIMD3(4.3, 2.28, -0.6), lens: 38),
+            View("The whole hall", .master, from: SIMD3(3.5, 1.75, -0.1), to: SIMD3(-1.9, 1.42, -0.2), lens: 30),
+            View("The front box", .closeA, from: SIMD3(1.75, 1.5, 0.35), to: SIMD3(-0.35, 1.34, 0.0), lens: 35),
+        ], cuts: [Cut(.opening, 0, film: 3747),
+                  Cut(.before(2, 2.2), 1, film: 3751, why: "We have seen what they see. Now the film turns round and shows who is looking, and all at once we sit in this hall ourselves."),
+                  Cut(.after(2, 0.2), 2, film: 3762, why: "Somebody has said his name. There is only one face in the whole hall that we want to see now."),
+                  Cut(.after(6, 0.4), 1, film: 3771, why: "He is the only one who stands. One can feel that only when all the others are in the picture too, and sit.")], cards: [2: 2.7, 6: 5.2], brightness: -0.2),
+        "cure1": Original(from: 3960, to: 4096, views: [
+            View("Haji Agha", .closeA, from: SIMD3(-0.25, 1.5, 1.75), to: SIMD3(0.22, 1.42, 0.2), lens: 48),
+            View("Those who listen", .insert, from: SIMD3(-0.05, 1.5, 0.55), to: SIMD3(-0.42, 1.36, -1.72), lens: 45),
+            View("Both, before the cloth", .master, from: SIMD3(-0.05, 1.45, 2.45), to: SIMD3(-0.08, 1.28, 0.1), lens: 42),
+            View("All three", .master, from: SIMD3(-0.15, 1.45, 2.55), to: SIMD3(-0.42, 1.22, 0.1), lens: 32),
+            View("At the cloth", .master, from: SIMD3(-0.2, 1.5, 0.75), to: SIMD3(-0.16, 1.32, -1.75), lens: 38),
+        ], cuts: [Cut(.opening, 0, film: 3961),
+                  Cut(.after(1, 0.2), 1, film: 3990, why: "He has made a speech. How large it was, one sees on the faces of those who have heard it, and so the film looks at them."),
+                  Cut(.before(4, 1.4), 2, film: 4010, why: "Now two people have business with each other. One picture is enough for that, and the film stays in it for a long time."),
+                  Cut(.during(4), 3, film: 4043, why: "A third one is called in, and the picture has to make room for him. Yesterday he was the servant, and now he stands in the same line."),
+                  Cut(.after(4, 3.6), 4, film: 4076.6, why: "We see what they have kept from him, and only then does he say what he thinks of it. The joke comes before the answer.")], cards: [1: 11.5, 4: 6, 8: 11], brightness: 0.5),
         "suitor1": Original(from: 1050, to: 1141, views: [
             View("Both, standing", .master, from: SIMD3(-0.4, 1.5, 3.4), to: SIMD3(-0.45, 1.25, 0.6), lens: 40),
             View("Side by side on the sofa", .master, from: SIMD3(-0.35, 1.2, 0.35), to: SIMD3(0.36, 0.98, -2.3), lens: 38),

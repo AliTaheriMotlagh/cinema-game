@@ -25,7 +25,7 @@ Their words, pictures and cuts are those of the film, and why nobody has to be a
 | Girl Shy (دخترگریز) | 1924 | Fred C. Newmeyer and Sam Taylor | “Girl Shy: The Publisher”, “Girl Shy: Under the Tree” | An American film of 1924. In the United States everything that came out before 1931 is free. |
 | The Phantom of the Opera (شبح اپرا) | 1925 | Rupert Julian | “The Phantom of the Opera: On the Roof” | An American film of 1925, in the version of 1929. In the United States everything that came out before 1931 is free. |
 | The General (ژنرال) | 1926 | Buster Keaton and Clyde Bruckman | “The General: The Recruiting Office”, “The General: Annabelle” | An American film of 1926. In the United States everything that came out before 1931 is free. |
-| Haji Agha, the Cinema Actor (حاجی آقا، آکتور سینما) | 1933 | Ovanes Ohanian | “Haji Agha: The Subject”, “Haji Agha: The Suitor”, “Haji Agha: The Film School” | Iran protects a film for thirty years after it was first shown, and a script for fifty years after its writer has died. Ohanian died in 1961 at the latest. Iran and the United States have no treaty about copyright. |
+| Haji Agha, the Cinema Actor (حاجی آقا، آکتور سینما) | 1933 | Ovanes Ohanian | “Haji Agha: The Subject”, “Haji Agha: Parvin and Parviz”, “Haji Agha: The Suitor”, “Haji Agha: The Film School”, “Haji Agha: In the Cinema”, “Haji Agha: The Cure” | Iran protects a film for thirty years after it was first shown, and a script for fifty years after its writer has died. Ohanian died in 1961 at the latest. Iran and the United States have no treaty about copyright. |
 | His Girl Friday (منشی همه‌کاره‌ی او) | 1940 | Howard Hawks | “His Girl Friday: The Ring” | An American film of 1940. Its copyright was not renewed. The play is of 1928, and its copyright ended with the year 2023. |
 | D.O.A. (مرده هنگام ورود) | 1950 | Rudolph Maté | “D.O.A.: I Want to Report a Murder” | An American film of 1950. Its copyright was not renewed in time, and so it ended after twenty-eight years. |
 | Night of the Living Dead (شب مردگان زنده) | 1968 | George A. Romero | “Night of the Living Dead: The Cemetery” | An American film of 1968. The cinemas got it without a copyright notice, and by the law of that time it was free from the first evening. |
@@ -41,7 +41,7 @@ or leaves it out. What would have come of the other ways nobody knows, and the g
 
 | Film | Year | Director | In the game |
 |---|---|---|---|
-| Haji Agha, the Cinema Actor (حاجی آقا، آکتور سینما) | 1933 | Ovanes Ohanian | scene “Haji Agha: The Subject”; scene “Haji Agha: The Suitor”; scene “Haji Agha: The Film School” |
+| Haji Agha, the Cinema Actor (حاجی آقا، آکتور سینما) | 1933 | Ovanes Ohanian | scene “Haji Agha: The Subject”; scene “Haji Agha: Parvin and Parviz”; scene “Haji Agha: The Suitor”; scene “Haji Agha: The Film School”; scene “Haji Agha: In the Cinema”; scene “Haji Agha: The Cure” |
 | The House Is Black (خانه سیاه است) | 1963 | Forugh Farrokhzad | working day of the Archive Researcher |
 | Brick and Mirror (خشت و آینه) | 1966 | Ebrahim Golestan | working day of the Production Sound Mixer |
 | The Cow (گاو) | 1969 | Dariush Mehrjui | lesson “Who knows it first?” (Screenwriter) |

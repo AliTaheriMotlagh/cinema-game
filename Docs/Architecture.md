@@ -241,11 +241,13 @@ and `cook_mouths.py` for people (`cook_all_actors.sh` runs all three), `cook_set
    not more than five practicals, because 16 lights have to be enough for the set and for everything that the crew brings. A room gets
    an item "wild wall" towards the camera; the studio round it comes by itself (`HallBuilder`). A lamp that stands for many flames or
    bulbs is `many=True`, so that it makes no highlight of its own. New models and surfaces go into `manifest.json` and
-   `THIRD_PARTY.md`.
+   `THIRD_PARTY.md`. A model whose source is not at hand comes out of a place that is cooked already:
+   `b.borrow("living", "dining chairs", x, z, yaw=78, only=[0])`. A surface needs its source only once: what lies in `Content/textures` is used as it is.
 2. **Cook it:** `Blender --background --factory-startup --disable-autoexec --python Tools/AssetPipeline/cook_set.py -- <cache> <content> <id>`. It
-   takes about six seconds, with the light that the walls throw back.
+   takes about six seconds, with the light that the walls throw back. It runs on any computer. Only a new texture needs a Mac: elsewhere its picture goes
+   to `Tools/AssetPipeline/waiting`, and the phase `textures` of the workshop gives back what belongs into `Content/textures`.
 3. **Look at it:** `stageshot place <id> x.jpg --hour 21 --who theo:0.5,0,90` with people in it, `stageshot ground <id>.hall x.png` for where
-   a body fits, `stageshot floor <id> x.jpg` for the studio round it.
+   a body fits, `stageshot floor <id> <folder>` for the studio round it. The phase `look-<id>` of the workshop does all of it.
 4. **Tell the game what it is:** room tone, echo and steps in `SoundLab` (`Ambience`, `Room`, `Foley`, `SoundKit`), chairs in
    `FloorPlan.furniture` and flat tops in `FloorPlan.surfaces`, both measured in the cooked set. A place in the open needs a plan of its
    own in `FloorPlan`, because no hall stands round it.

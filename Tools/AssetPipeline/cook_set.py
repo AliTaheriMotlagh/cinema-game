@@ -7,6 +7,7 @@ Layouts live in set_layouts.py and places.py. Positions are game coordinates: me
 import json
 import math
 import pathlib
+import struct
 import sys
 
 import bpy
@@ -48,6 +49,19 @@ def linear(c):
     return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
 
 
+def mean_of_cooked(path):
+    """The mean colour of a texture that is cooked already. Its smallest level is one block of a single colour, and that
+    stands in the block as four numbers. So a new place can use what the game has without the picture it was made from."""
+    data = path.read_bytes()
+    at, level = 64 + struct.unpack("<I", data[60:64])[0], b""
+    while at < len(data):
+        size = struct.unpack("<I", data[at:at + 4])[0]
+        level, at = data[at + 4:at + 4 + size], at + 4 + (size + 3) // 4 * 4
+    if int.from_bytes(level[:2], "little") & 0x1FF != 0x1FC:
+        raise RuntimeError(f"{path.name}: its smallest level is not one colour")
+    return linear(np.array(struct.unpack("<3H", level[8:14])) / 65535)
+
+
 class Library:
     """Textures and prop meshes, shared by all sets cooked in one run."""
 
@@ -59,6 +73,11 @@ class Library:
     def texture(self, source, kind, size):
         source = pathlib.Path(source)
         name = source.stem.replace("_1k", "").replace("_gl", "")
+        cooked = self.out / "textures" / f"{name}.ktx"
+        if not source.exists() and cooked.exists():
+            if kind == "color" and name not in self.means:
+                self.means[name] = mean_of_cooked(cooked)
+            return name
         if name not in self.jobs:
             path = source
             if kind == "data" and "_arm" not in source.stem:
@@ -220,6 +239,36 @@ class Builder:
                 n, t, sign, uv = (np.concatenate([v, v[source]]) for v in (n, t, sign, uv))
             mesh, shape = self.add_mesh((prop, i, budget, piece, index), index, position, n, t, sign, uv, triangles)
             self.add_instance(mesh, shape, matrix, item or prop, casts, index, prop not in set_layouts.FOLIAGE)
+
+    def borrow(self, place, piece, x, z, y=0.0, yaw=0.0, scale=1.0, item=None, only=None, lamps=None, casts=True, **changes):
+        """A thing out of a place that is cooked already, for whoever does not have the model any more. It comes to stand with the
+        middle of its foot at the point. `only` picks some of the pieces that have this name there, by their number, and `lamps`
+        is the practical of this place to which its flames belong."""
+        folder = self.library.out / "sets"
+        there, blob = json.loads((folder / f"{place}.json").read_text()), (folder / f"{place}.bin").read_bytes()
+        kind = np.dtype([("p", "<f4", 3), ("n", "<u4"), ("t", "<u4"), ("uv", "<f4", 2)])
+        vertices = np.frombuffer(blob, kind, there["vertexCount"])
+        indices = np.frombuffer(blob, "<u4", there["indexCount"], there["vertexCount"] * kind.itemsize)
+        found = [i for i in there["instances"] if i["item"] == piece]
+        parts = []
+        for entry in [found[i] for i in only] if only else found:
+            m, old = there["meshes"][entry["mesh"]], np.array(entry["transform"], float).reshape(4, 4).T
+            triangles = indices[m["indexStart"]:m["indexStart"] + m["indexCount"]].astype(np.int64).reshape(-1, 3)
+            used, triangles = np.unique(triangles, return_inverse=True)
+            v = vertices[used + m["vertexStart"]]
+            n, t = (np.stack([(v[key] >> shift & 1023) / 1023 * 2 - 1 for shift in (0, 10, 20)], 1) for key in ("n", "t"))
+            turn = old[:3, :3] / np.linalg.norm(old[:3, 0])
+            parts.append((entry, there["materials"][m["material"]], v["p"] @ old[:3, :3].T + old[:3, 3], n @ turn.T, t @ turn.T, np.where(v["t"] >> 30 > 1, 1.0, -1.0), v["uv"], triangles.reshape(-1, 3)))
+        low, high = (f(np.stack([f(part[2], axis=0) for part in parts]), axis=0) for f in (np.min, np.max))
+        foot = np.array([(low[0] + high[0]) / 2, low[1], (low[2] + high[2]) / 2])
+        matrix = transform(x, y, z, yaw, 0, scale)
+        for entry, m, position, n, t, sign, uv, triangles in parts:
+            m = {**m, **changes}
+            if m.pop("practical", None) and lamps:
+                m["practical"] = lamps
+            index = self.material(m)
+            mesh, shape = self.add_mesh((place, piece, len(self.meshes)), index, (position - foot).astype(np.float32), kit.normalize(n), kit.normalize(t), sign, uv, triangles)
+            self.add_instance(mesh, shape, matrix, item or piece, casts and entry.get("castsShadow", True), index, m["model"] != "emissive")
 
     def quads(self, material, quads, item="set", tile=1.0, casts=True, smooth=None, baked=True):
         """Flat four-sided faces given counter-clockwise from the front. Textures repeat every `tile` metres."""

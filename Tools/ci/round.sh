@@ -184,6 +184,27 @@ for phase in $left; do
         ( cd Packages/CinemaKit && swift build -c release --product stageshot && .build/release/stageshot film "$OLDPWD/$out/films" --width 1280 ) > "$out/films.log" 2>&1 && passed films || failed films
         grep "error:" "$out/films.log" | tee -a "$out/summary.txt"
         for f in "$out"/films/*.png; do sips -s format jpeg -s formatOptions 84 "$f" --out "${f%.png}.jpg" > /dev/null 2>&1 && rm "$f"; done;;
+    films-*)
+        # Some of the films, every cut and a picture every four seconds: "films-secret+screen".
+        mkdir -p "$out/$phase"; names=${phase#films-}
+        ( cd Packages/CinemaKit && swift build -c release --product stageshot && .build/release/stageshot film "$OLDPWD/$out/$phase" ${names//+/ } --width 960 && .build/release/stageshot film "$OLDPWD/$out/$phase" ${names//+/ } --width 640 --every 4 ) > "$out/$phase.log" 2>&1 && passed "$phase" || failed "$phase"
+        grep "error:" "$out/$phase.log" | tee -a "$out/summary.txt"
+        for f in "$out/$phase"/*.png; do sips -s format jpeg -s formatOptions 82 "$f" --out "${f%.png}.jpg" > /dev/null 2>&1 && rm "$f"; done;;
+    look-*)
+        # A new place, by day, by night and from above, with the crew's studio round it: "look-cinema".
+        mkdir -p "$out/$phase/floor"; place=${phase#look-}; to="$PWD/$out/$phase"
+        ( cd Packages/CinemaKit && swift build -c release --product stageshot && shot=.build/release/stageshot && $shot place "$place" "$to/day.jpg" --hour 13 && $shot place "$place" "$to/night.jpg" --hour 21 &&
+            $shot floor "$place" "$to/floor" && $shot ground "$place.hall" "$to/ground.png" ) > "$out/$phase.log" 2>&1 && passed "$phase" || failed "$phase"
+        grep "error:" "$out/$phase.log" | tee -a "$out/summary.txt";;
+    textures)
+        # What a computer without TextureConverter has cooked waits in a folder. The textures come back with the results.
+        mkdir -p "$out/textures"; good=0 all=0
+        while read -r file kind quality size; do
+            all=$((all + 1)); flags=(--compression_format="$quality" --file_format=KTX --compression_quality=Production --disable_annotation --wrap_mode=Repeat)
+            [ "$kind" = color ] && flags+=(--gamma_in=sRGB --gamma_out=sRGB --srgb_format); [ "$kind" = normal ] && flags+=(--normal_map); [ "${size:-0}" = 0 ] || flags+=(--max_extent="$size")
+            xcrun TextureConverter "${flags[@]}" --output="$out/textures/${file%.*}.ktx" "Tools/AssetPipeline/waiting/$file" >> "$out/textures.log" 2>&1 && cp "$out/textures/${file%.*}.ktx" Content/textures/ && good=$((good + 1))
+        done < Tools/AssetPipeline/waiting/jobs.txt
+        say "$good of $all textures"; [ $good = $all ] && passed textures || failed textures;;
     job-*)
         # One job on the set, played by a machine and photographed every few seconds: "job-match-murder1".
         IFS=- read -r _ what where <<< "$phase"; mkdir -p "$out/$phase"

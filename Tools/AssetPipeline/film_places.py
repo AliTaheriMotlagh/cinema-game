@@ -2,17 +2,19 @@
 
 Same rules as in places.py: game coordinates, metres, Y up, and the camera usually looks towards -Z.
 """
+import json
 import math
 import random
 
 import numpy as np
 
-from places import RIGHT, along_walls, balls, hang_view, picture, place_on, plain, painting, shape, sheet, studio_room, tubes  # noqa: F401
+from places import RIGHT, along_walls, arcade, balls, hang_view, picture, place_on, plain, painting, pillow, rounded, shape, sheet, studio_room, tubes, wall  # noqa: F401
 from set_layouts import BACKINGS, glowing, mark, practical
 import stagekit as kit
 
 BACKINGS |= {
     "bureau": {"name": "street", "item": "street", "glow": 26, "isCut": True, "replaces": [], "corners": [(9.0, -5.0, -11), (9.0, -5.0, 11), (9.0, 7.0, 11), (9.0, 7.0, -11)]},
+    "parlour": {"name": "street", "item": "street", "glow": 26, "isCut": True, "replaces": [], "corners": [(-12.5, -5.0, -10.0), (10.0, -5.0, -10.0), (10.0, 7.0, -10.0), (-12.5, 7.0, -10.0)]},
 }
 
 
@@ -32,12 +34,12 @@ def drape(b, material, corner, across, down, columns, rows, fold, item, tile=0.5
     shape(b, material, points.reshape(-1, 3), normal, kit.normalize(along.reshape(-1, 3)), uv, np.concatenate([np.stack([a, e, d], 1), np.stack([a, d, c], 1)]), item, casts, baked)
 
 
-def slat_chair(b, material, x, z, yaw, item="chairs"):
+def slat_chair(b, material, x, z, yaw, item="chairs", up=0.0):
     """A plain chair with a straight rail and slats that open like a fan, as offices had them about 1930."""
     a = math.radians(yaw)
 
     def at(dx, y, dz):
-        return (x + dx * math.cos(a) + dz * math.sin(a), y, z - dx * math.sin(a) + dz * math.cos(a))
+        return (x + dx * math.cos(a) + dz * math.sin(a), y + up, z - dx * math.sin(a) + dz * math.cos(a))
 
     boxes = [(at(0, 0.45, 0.0), (0.42, 0.028, 0.41), yaw), (at(0, 0.42, 0.18), (0.37, 0.05, 0.02), yaw), (at(0, 0.42, -0.18), (0.37, 0.05, 0.02), yaw)]
     boxes += [(at(dx, 0.42, 0), (0.02, 0.05, 0.36), yaw) for dx in (-0.185, 0.185)] + [(at(dx, 0.215, 0.18), (0.036, 0.43, 0.036), yaw) for dx in (-0.185, 0.185)]
@@ -92,7 +94,9 @@ class Bureau:
     probes = {"low": [-2.5, 0.2, -2.0], "high": [1.2, 2.8, 2.5], "spacing": 0.5, "rays": 144, "patch": 0.26}
     marks = [mark("desk", "Behind the table, on the left", -0.26, -1.22, 14, "sit"), mark("guest", "Behind the table, on the right", 0.30, -1.22, -14, "sit"), mark("wall", "At the wall behind the table", -0.42, -1.74, 176),
              mark("beside", "Beside the wall", 0.32, -1.8, -80), mark("door", "At the door", 0.86, 1.35, -140), mark("front", "In front of the table", 0.1, 0.45, 180), mark("window", "At the window", 0.86, 0.3, 140),
-             mark("typist", "At the typewriter", -1.87, -0.72, 180, "sit"), mark("centre", "Centre of the room", -0.5, 0.95, 0)]
+             mark("typist", "At the typewriter", -1.87, -0.72, 180, "sit"), mark("centre", "Centre of the room", -0.5, 0.95, 0),
+             mark("pair.left", "Before the table, on the left", -0.45, 0.35, 38), mark("pair.right", "Before the table, on the right", 0.25, 0.35, -38), mark("third", "Before the table, further to the left", -1.15, 0.28, 62),
+             mark("cloth.left", "At the cloth, on the left", -0.62, -1.72, 68), mark("cloth.right", "At the cloth, on the right", -0.24, -1.72, -68)]
     practicals = [practical("window", "Window", [1.28, 1.86, -1.22], [-1, 0, 0], (1.5, 1.5), 0, 6500, 170, window=True, shadow=True),
                   practical("lamp", "Lamp over the table", [0.05, 2.32, -0.45], [0, -1, 0], (0.24, 0.24), 1500, 2700, 160),
                   practical("typing", "Oil lamp of the typist", [-2.39, 1.08, -1.38], [0.2, 0.1, 1], (0.05, 0.07), 90, 2000, 360, shadow=False)]
@@ -182,4 +186,296 @@ class Bureau:
         b.place("wall_clock", -1.86, -2.14, y=2.5, item="clock", budget=3000, scale=0.95)
 
 
-ALL = {"bureau": Bureau()}
+
+class Cinema:
+    """The picture house at the end of Haji Agha, the Cinema Actor (Tehran, 1933), after the pictures of that scene: boxes with
+    white walls one behind the other, white half columns with teeth, dark curtains in round arches, and opposite all of it the screen.
+    The audience looks to +X, so that the camera sees the boxes from the screen and, from the side, a row of faces in its light."""
+    name, note, is_exterior = "Picture house, 1933", "Boxes with white walls, a piano below the screen, and an audience that knows somebody up there.", False
+    low, high, centre = [-4.1, 0.2, -3.05], [4.0, 4.2, 5.0], [0.9, 1.5, -0.4]
+    facing = 180
+    mirror = None
+    probes = {"low": [-4.25, 0.2, -3.2], "high": [4.25, 4.25, 2.6], "spacing": 0.75, "rays": 144, "patch": 0.34}
+    ROWS = ((-0.45, 0.0, (1.22, 0.5, -0.22, -0.94, -1.66, -2.34, -2.98)), (-1.78, 0.24, (0.86, 0.14, -0.58, -1.30, -2.0, -2.68)), (-3.08, 0.48, (1.22, 0.5, -0.22, -0.94, -1.66, -2.34)))
+    marks = [mark("box", "In the front box", -0.45, 0.5, 90, "sit"), mark("beside", "In the front box, beside him", -0.45, -0.22, 90, "sit"), mark("flowers", "In the front box, the third seat", -0.45, -0.94, 90, "sit"),
+             mark("behind", "In the second row", -1.78, 0.14, 90, "sit", y=0.24), mark("second", "In the second row, further in", -1.78, -0.58, 90, "sit", y=0.24), mark("left", "In the second row, at the aisle", -1.78, 0.86, 90, "sit", y=0.24),
+             mark("last", "In the last row", -3.08, -0.94, 90, "sit", y=0.48), mark("rail", "At the front wall of the box", -0.02, 0.5, 90), mark("aisle", "In the aisle", -0.3, 2.1, 90), mark("door", "At the door", -3.7, 2.1, 90),
+             mark("screen", "Before the screen", 3.1, -0.4, -90), mark("centre", "Between the boxes and the screen", 1.8, 0.4, -90)]
+    practicals = [practical("screen", "Light of the screen", [4.2, 2.4, -0.6], [-1, -0.12, 0], (3.9, 2.9), 1500, 5300, 172, shadow=True),
+                  practical("projector", "Beam of the projector", [-4.2, 3.72, -0.6], [8.5, -1.32, 0], (0.1, 0.1), 900, 5300, 27, shadow=True),
+                  practical("sconces", "Lamps on the walls", [-1.0, 2.5, -3.1], [0, -0.15, 1], (4.8, 0.25), 420, 2200, 174, shadow=False, many=True),
+                  practical("piano", "Lamp on the piano", [3.28, 1.52, 1.72], [0, -1, 0], (0.1, 0.1), 130, 2250, 170, shadow=False)]
+
+    def build(self, b, lib):
+        x0, x1, z0, z1, h, e = -4.35, 4.35, -3.3, 2.7, 4.4, 0.05
+        plaster = lib.surface("plastered_wall_02", tint=[1.08, 1.06, 1.0], paint="walls", metallic=0)
+        boards = lib.surface("wood_floor_worn", tint=[0.5, 0.4, 0.33], paint="floor", metallic=0)
+        wood = lib.surface("dark_wooden_planks", tint=[0.4, 0.3, 0.25], paint="wood", metallic=0)
+        white, dark = plain("white paint", [0.74, 0.73, 0.69], 0.55, paint="trim"), plain("dark inside", [0.02, 0.018, 0.017], 0.95)
+        brass = plain("brass", [0.66, 0.46, 0.18], 0.26, 1.0)
+        red = lib.surface("velour_velvet", tint=[0.5, 0.06, 0.055], model="fabric", metallic=0, doubleSided=True)
+        green = lib.surface("velour_velvet", tint=[0.1, 0.13, 0.11], model="fabric", metallic=0, doubleSided=True)
+
+        b.quads(boards, [[(x0 - e, 0, z1 + e), (x1 + e, 0, z1 + e), (x1 + e, 0, z0 - e), (x0 - e, 0, z0 - e)]], item="floor", tile=2.2)
+        b.quads(plain("ceiling", [0.6, 0.58, 0.53], 0.95), [[(x0 - e, h, z0 - e), (x1 + e, h, z0 - e), (x1 + e, h, z1 + e), (x0 - e, h, z1 + e)]], item="ceiling", tile=2.0)
+        wall(b, plaster, "z", z0, x0 - e, x1 + e, -e, h + e), wall(b, plaster, "-x", x1, z0 - e, z1 + e, -e, h + e), wall(b, plaster, "-z", z1, x0 - e, x1 + e, -e, h + e, item="wild wall", casts=False)
+        # The wall behind the audience: the door of the boxes, the door of the aisle, and white half columns with teeth.
+        doors = [(0.62, 1.2, 2.72, 0.6, 0.3, dark), (2.05, 0.86, 2.0, 0.43, 0.3, dark)]
+        arcade(b, plaster, plaster, "x", x0, z0 - e, z1 + e, h + e, doors, tile=2.0, base=-e, bow=rounded)
+        for middle, width, spring, rise, _, _ in doors:
+            tubes(b, white, [([(x0 + 0.01, 0, middle + s * (width / 2 + 0.05)) for s in (1,)] + [(x0 + 0.01, y, middle + d * (1 + 0.1 / width)) for d, y in rounded(width, spring, rise)] +
+                              [(x0 + 0.01, y, middle - d * (1 + 0.1 / width)) for d, y in rounded(width, spring, rise)[::-1][1:]] + [(x0 + 0.01, 0, middle - width / 2 - 0.05)], 0.035)], "arches", 8, baked=True)
+            drape(b, green, (x0 - 0.1, spring, middle + width / 2), (0, 0, -width), (0, 0.02 - spring, 0), 40, 10, lambda u, v: 0.03 * math.sin(u * 46) * (0.5 + 0.5 * v) + 0.012 * math.sin(u * 19 + 1), "door curtains", 0.8)
+            tubes(b, brass, [([(x0 - 0.06, spring + 0.01, middle - width / 2), (x0 - 0.06, spring + 0.01, middle + width / 2)], 0.012)], "door curtains")
+        m, width, spring, rise, *_ = doors[0]
+        b.quads(glowing("fanlight", [1.7, 1.15, 0.62]), [[(x0 - 0.2, spring + 0.03, m + 0.6), (x0 - 0.2, spring + 0.03, m - 0.6), (x0 - 0.2, spring + 0.62, m - 0.6), (x0 - 0.2, spring + 0.62, m + 0.6)]], item="fanlight", tile=0, casts=False, baked=False)
+        tubes(b, wood, [([(x0 - 0.14, spring + 0.02, m), (x0 - 0.14, spring + 0.6 * math.sin(a), m + 0.6 * math.cos(a))], 0.014) for a in np.linspace(math.pi / 5, 4 * math.pi / 5, 4)] +
+              [([(x0 - 0.14, spring + r * math.sin(a), m + r * math.cos(a)) for a in np.linspace(0, math.pi, 17)], 0.012) for r in (0.2, 0.58)] + [([(x0 - 0.14, spring, m - 0.6), (x0 - 0.14, spring, m + 0.6)], 0.022)], "fanlight", 6)
+        teeth = [(0.001, 0.0), (0.15, 0.0), (0.15, 0.1), (0.08, 0.13)] + [(r, 0.15 + i * 0.17 + up) for i in range(21) for r, up in ((0.075, 0.0), (0.13, 0.12))] + [(0.08, 3.74), (0.16, 3.82), (0.17, 3.95), (0.001, 3.95)]
+        for z in (2.58, 1.44, -0.18):
+            b.turned(white, (x0 + 0.02, 0, z), teeth, sides=18, item="half columns")
+        b.boxes(wood, [((x0 + 0.03, 1.62, z), (0.07, 2.3, 0.08)) for z in (-3.14, -2.06)] + [((x0 + 0.03, 2.78, -2.6), (0.07, 0.09, 1.16))], item="side door", tile=0.8)
+        drape(b, green, (x0 + 0.02, 2.74, -2.1), (0, 0, -1.0), (0, -2.26, 0), 36, 8, lambda u, v: 0.03 + 0.024 * math.sin(u * 40), "side door", 0.8)
+
+        # The boxes: three rows, each a step higher, with a white wall before each of them.
+        end, middle = 1.62, (1.62 + z0) / 2
+        long = end - z0
+        b.boxes(boards, [((-1.8, 0.12, middle), (1.3, 0.24, long)), (((x0 - 2.45) / 2, 0.24, middle), (-2.45 - x0, 0.48, long)), ((-1.75, 0.06, end + 0.15), (0.9, 0.12, 0.3)), ((-3.2, 0.06, end + 0.45), (1.0, 0.12, 0.3)), ((-3.2, 0.14, end + 0.15), (1.0, 0.28, 0.3))], item="steps", tile=1.3)
+        walls = [(0.32, 0.86), (-1.15, 1.06), (-2.45, 1.30)]
+        b.boxes(plaster, [((x, top / 2, middle), (0.07, top, long)) for x, top in walls] + [((-0.415, 0.44, -1.30), (1.4, 0.88, 0.05)), ((-1.8, 0.66, -0.94), (1.24, 0.84, 0.05)), ((-2.98, 0.9, -1.30), (1.0, 0.84, 0.05))], item="boxes", tile=1.6)
+        trim = [((x, top + 0.02, middle), (0.16, 0.045, long + 0.06)) for x, top in walls] + [((-0.415, 0.9, -1.30), (1.4, 0.04, 0.1)), ((-1.8, 1.1, -0.94), (1.24, 0.04, 0.1)), ((-2.98, 1.34, -1.30), (1.0, 0.04, 0.1))]
+        # Panels on the side that the screen sees.
+        for x, top in walls:
+            foot = {0.32: 0.0, -1.15: 0.0, -2.45: 0.24}[x]
+            for i in range(4):
+                a, c = z0 + 0.14 + i * long / 4, z0 - 0.1 + (i + 1) * long / 4
+                y0, y1 = foot + 0.14, top - 0.12
+                trim += [((x + 0.04, (y0 + y1) / 2, z), (0.016, y1 - y0, 0.035)) for z in (a, c)] + [((x + 0.04, y, (a + c) / 2), (0.016, 0.035, c - a)) for y in (y0, y1)]
+            trim += [((x, top / 2 + 0.03, end), (0.13, top + 0.06, 0.13))]
+        b.boxes(white, trim, item="boxes", tile=0.9)
+        balls(b, white, [(x, top + 0.11, end) for x, top in walls], 0.062, "boxes", 18, baked=True)
+        seat = plain("white chair", [0.74, 0.71, 0.63], 0.45)
+        for x, up, places in self.ROWS:
+            for z in places:
+                slat_chair(b, seat, x - 0.03, z, 90, up=up)
+        # Salted seeds in a cone of newspaper. Somebody asks what the difference is.
+        news, r = plain("newspaper", [0.66, 0.63, 0.55], 0.9, doubleSided=True), random.Random(6)
+        for z in (-0.05, -1.5):
+            b.turned(news, (0.32, 0.905, z), [(0.018, 0), (0.05, 0.11), (0.049, 0.11), (0.002, 0.07)], sides=20, item="seeds", baked=False)
+            balls(b, plain("seeds", [0.55, 0.47, 0.34], 0.6), [(0.32 + r.uniform(-0.03, 0.03), 1.0 + r.uniform(0, 0.02), z + r.uniform(-0.03, 0.03)) for _ in range(26)], 0.0075, "seeds", 8, squash=0.5)
+        runner = lib.surface("cotton_jersey", tint=[0.34, 0.06, 0.055], metallic=0, model="fabric")
+        b.quads(runner, [[(x0 + 0.05, 0.006, 2.5), (2.6, 0.006, 2.5), (2.6, 0.006, 2.02), (x0 + 0.05, 0.006, 2.02)]], item="runner", tile=0.5, casts=False)
+
+        # The screen: painted cloth in a white frame, between curtains, over a low stage.
+        zc, yc, wide, tall = -0.6, 2.4, 3.9, 2.9
+        picture(b, plain("black border", [0.012, 0.012, 0.012], 0.9), "-x", x1 - 0.05, zc, yc, wide + 0.3, tall + 0.3, "screen")
+        film = {**painting(lib, "painted_on_the_screen"), "name": "on the screen", "model": "emissive", "emissive": [46, 46, 44], "practical": "screen"}
+        picture(b, film, "-x", x1 - 0.06, zc, yc, wide, tall, "screen", casts=False, baked=False)
+        half, rise = wide / 2 + 0.24, tall / 2 + 0.24
+        b.boxes(white, [((x1 - 0.05, yc, zc + s * half), (0.14, 2 * rise + 0.18, 0.18)) for s in (-1, 1)] + [((x1 - 0.05, yc + s * rise, zc), (0.14, 0.18, 2 * half)) for s in (-1, 1)] +
+                [((x1 - 0.13, yc, zc + s * half), (0.04, 2 * rise, 0.05)) for s in (-1, 1)] + [((x1 - 0.13, yc + s * rise, zc), (0.04, 0.05, 2 * half)) for s in (-1, 1)], item="screen frame", tile=0.9)
+        for a, c in ((1.5, 2.45), (-3.27, -2.72)):
+            drape(b, red, (x1 - 0.3, 4.15, a), (0, 0, c - a), (0, -3.74, 0), int(60 * (c - a)), 12, lambda u, v, w=c - a: 0.055 * math.sin(u * w * 46) * (0.55 + 0.45 * v) + 0.02 * math.sin(u * w * 17 + 2), "screen curtains", 0.9)
+        drape(b, red, (x1 - 0.36, 4.3, -3.27), (0, 0, 5.72), (0, -0.42, 0), 190, 4, lambda u, v: 0.035 * math.sin(u * 230) * (0.3 + 0.7 * v) + 0.02 * math.sin(u * 60), "screen curtains", 0.9)
+        b.boxes(plain("gold braid", [0.6, 0.42, 0.16], 0.4, 0.7), [((x1 - 0.37, 3.885, -0.41), (0.03, 0.035, 5.7))], item="screen curtains", baked=False)
+        b.boxes(wood, [((x1 - 0.35, 0.2, -0.41), (0.7, 0.4, 5.72)), ((x1 - 0.7, 0.4, -0.41), (0.06, 0.05, 5.76))], item="low stage", tile=1.0)
+        self.piano(b, lib, wood, brass, 3.3, 1.98)
+
+        # High up behind the audience, the window of the man who turns the film.
+        b.boxes(white, [((x0 + 0.02, 3.72 + s * 0.17, -0.6), (0.08, 0.05, 0.5)) for s in (-1, 1)] + [((x0 + 0.02, 3.72, -0.6 + s * 0.23), (0.08, 0.38, 0.05)) for s in (-1, 1)], item="projection window")
+        picture(b, dark, "x", x0 + 0.01, -0.6, 3.72, 0.42, 0.3, "projection window", casts=False)
+        b.turned(glowing("lens of the projector", [900, 880, 820], "projector"), (x0 + 0.02, 3.69, -0.6), [(0.001, 0), (0.03, 0.01), (0.036, 0.03), (0.03, 0.05), (0.001, 0.06)], sides=20, item="projection window", casts=False, baked=False)
+
+        # Lamps on the walls. They are turned down while the film runs.
+        glass = glowing("globes", [120, 66, 24], "sconces")
+        spots = [((x, 2.5, z0 + 0.17), (x, 2.38, z0), (x, 2.36, z0 + 0.15)) for x in (-3.3, -1.0, 1.3)] + [((x0 + 0.17, 2.62, -1.2), (x0, 2.5, -1.2), (x0 + 0.15, 2.48, -1.2))]
+        balls(b, glass, [s[0] for s in spots], 0.085, "wall lamps", 20, casts=False)
+        tubes(b, brass, [([foot, knee, (top[0], top[1] - 0.07, top[2])], 0.011) for top, foot, knee in spots], "wall lamps")
+        b.boxes(brass, [((foot[0] + (0.01 if foot[0] == x0 else 0), foot[1], foot[2] + (0.01 if foot[0] != x0 else 0)), (0.02, 0.2, 0.07) if foot[0] == x0 else (0.07, 0.2, 0.02)) for _, foot, _ in spots], item="wall lamps", baked=False)
+        # Beams, a skirting and a rail for pictures.
+        b.boxes(white, [((x, h - 0.1, -0.3), (0.2, 0.2, 6.1)) for x in (-2.45, 0.32)] + [((0, 3.5, z0 + 0.02), (8.7, 0.06, 0.05)), ((0, 0.09, z0 + 0.015), (8.7, 0.18, 0.03)), ((0, h - 0.06, z0 + 0.06), (8.7, 0.12, 0.12))], item="trim", tile=0.9)
+
+    @staticmethod
+    def piano(b, lib, wood, brass, x, z):
+        """An upright for whoever plays to the film, with its back to the wall of the screen: one reads the notes and sees the picture over them."""
+        black = plain("piano black", [0.022, 0.018, 0.016], 0.16)
+        b.boxes(black, [((x + 0.2, 0.62, z), (0.36, 1.2, 1.36)), ((x + 0.17, 1.235, z), (0.46, 0.03, 1.42)), ((x - 0.11, 0.66, z), (0.34, 0.08, 1.36)), ((x - 0.13, 0.33, z - 0.62), (0.08, 0.6, 0.08)), ((x - 0.13, 0.33, z + 0.62), (0.08, 0.6, 0.08)),
+                        ((x + 0.03, 0.05, z), (0.56, 0.1, 1.36)), ((x - 0.11, 0.71, z - 0.65), (0.34, 0.06, 0.06)), ((x - 0.11, 0.71, z + 0.65), (0.34, 0.06, 0.06)), ((x + 0.0, 0.8, z), (0.03, 0.16, 1.24), 0, 0)], item="piano")
+        b.boxes(plain("piano keys", [0.78, 0.76, 0.69], 0.25), [((x - 0.18, 0.715, z - 0.6 + 0.0236 * (i + 0.5)), (0.14, 0.02, 0.0222)) for i in range(51)], item="piano", baked=False)
+        b.boxes(plain("black keys", [0.02, 0.02, 0.02], 0.25), [((x - 0.15, 0.73, z - 0.6 + 0.0236 * (i + 1)), (0.09, 0.022, 0.011)) for i in range(50) if i % 7 in (0, 1, 3, 4, 5)], item="piano", baked=False)
+        paper = plain("sheet music", [0.8, 0.77, 0.68], 0.9, doubleSided=True)
+        for s in (-1, 1):
+            drape(b, paper, (x + 0.0, 1.2, z + s * 0.11 - 0.1), (0, 0, 0.2), (-0.05, -0.29, 0), 6, 3, lambda u, v, s=s: 0.01 * (u if s < 0 else 1 - u), "piano", baked=False)
+        b.turned(brass, (x + 0.02, 1.25, z - 0.26), [(0.05, 0), (0.052, 0.012), (0.012, 0.02), (0.01, 0.2), (0.014, 0.21)], sides=20, item="piano lamp", baked=False)
+        b.turned(plain("green shade", [0.05, 0.16, 0.1], 0.3, doubleSided=True), (x - 0.02, 1.5, z - 0.26), [(0.085, 0), (0.07, 0.06), (0.03, 0.09), (0.001, 0.095)], sides=26, item="piano lamp", casts=False, baked=False)
+        balls(b, glowing("piano bulb", [1300, 700, 260], "piano"), [(x - 0.02, 1.52, z - 0.26)], 0.022, "piano lamp", casts=False)
+        b.turned(black, (x - 0.62, 0, z), [(0.17, 0), (0.17, 0.03), (0.03, 0.06), (0.028, 0.44), (0.16, 0.46), (0.175, 0.475), (0.175, 0.5), (0.15, 0.52), (0.001, 0.52)], sides=30, item="piano stool")
+
+
+
+class Parlour:
+    """A room in Haji Agha's house (Tehran, 1933), as far as the film shows one: dark walls, one window that is too bright for the
+    film of that time, a small table for two, and a stair at the back. In the film the stair is outside. What stands in the room has been carried over from other places."""
+    name, note, is_exterior = "Haji Agha’s house, 1933", "Dark walls, one bright window, a table for two, and a stair on which somebody may be listening.", False
+    low, high, centre = [-2.4, 0.2, -2.3], [2.4, 3.3, 5.4], [-0.1, 1.5, 0.4]
+    facing = 180
+    mirror = None
+    probes = {"low": [-2.45, 0.2, -2.35], "high": [2.45, 3.3, 2.85], "spacing": 0.6, "rays": 144, "patch": 0.28}
+    marks = [mark("left", "At the table, on the left", -0.86, -0.28, 78, "sit"), mark("right", "At the table, on the right", 0.34, -0.28, -78, "sit"), mark("window", "At the window", -1.1, -1.75, 180),
+             mark("stair", "At the foot of the stair", 0.15, -1.55, 60), mark("divan", "On the divan", -2.05, 0.75, 90, "sit"), mark("table", "Beside the table", 0.62, 0.55, -140), mark("gramophone", "At the gramophone", 1.45, -0.12, 90),
+             mark("door", "At the door", 2.05, 1.75, -110), mark("centre", "Centre of the room", -0.2, 1.1, 0), mark("mirror", "At the mirror", 1.95, -1.05, 90)]
+    practicals = [practical("window", "Window", [-1.1, 1.75, -2.42], [0, 0, 1], (1.0, 1.7), 0, 6500, 170, window=True, shadow=True),
+                  practical("lamp", "Oil lamp over the table", [-0.26, 1.98, -0.3], [0, -1, 0], (0.3, 0.3), 900, 2250, 165),
+                  practical("night", "Oil lamp on the chest", [2.3, 1.22, 0.86], [-1, 0.1, 0], (0.06, 0.08), 160, 2050, 360, shadow=False)]
+
+    def build(self, b, lib):
+        low, high = (-2.6, 0, -2.5), (2.6, 3.5, 3.0)
+        pane = (-1.6, -0.6, 0.9, 2.6)
+        paper = lib.surface("plastered_wall_02", tint=[0.5, 0.44, 0.33], paint="walls", metallic=0)
+        panel = lib.surface("dark_paneled_wood", tint=[0.4, 0.3, 0.24], metallic=0)
+        studio_room(b, low, high, lib.surface("wood_floor_worn", tint=[0.52, 0.4, 0.32], paint="floor", metallic=0), plain("ceiling", [0.5, 0.46, 0.39], 0.95), paper, panel, 1.02, {"z": [pane]}, wall_tile=2.0, floor_tile=2.2)
+        wood, white = lib.surface("dark_wooden_planks", tint=[0.4, 0.3, 0.24], paint="wood", metallic=0), plain("white paint", [0.66, 0.63, 0.55], 0.5, paint="trim")
+        brass = plain("brass", [0.66, 0.46, 0.18], 0.26, 1.0)
+        gaps = {"z": [(-1.66, -0.54)], "-x": [(1.28, 2.22)]}
+        along_walls(b, wood, low, high, 0.08, 0.16, 0.03, gaps={"-x": gaps["-x"]}), along_walls(b, wood, low, high, 1.02, 0.07, 0.045, gaps=gaps), along_walls(b, wood, low, high, 3.1, 0.05, 0.05)
+        b.boxes(wood, [((x, 3.42, 0.25), (0.16, 0.16, 5.5)) for x in (-1.75, -0.6, 0.6, 1.75)], item="beams", tile=1.2)
+
+        # The window: two wings with small panes, deep in the wall, and a curtain of lace that is drawn halfway.
+        a0, a1, h0, h1 = pane
+        m, w, z = (a0 + a1) / 2, a1 - a0, -2.5
+        b.boxes(white, [((m, h0 - 0.03, z + 0.04), (w + 0.26, 0.06, 0.24)), ((m, h1 + 0.05, z), (w + 0.2, 0.1, 0.16))] + [((x, (h0 + h1) / 2, z), (0.1, h1 - h0 + 0.1, 0.16)) for x in (a0 - 0.05, a1 + 0.05)], item="window frame", tile=0.9)
+        b.boxes(white, [((m + dx, (h0 + h1) / 2, z - 0.03), (wide, h1 - h0, 0.05)) for dx, wide in ((0, 0.1), (-0.25, 0.028), (0.25, 0.028), (-w / 2 + 0.03, 0.06), (w / 2 - 0.03, 0.06))] + [((m, h0 + (h1 - h0) * i / 4, z - 0.03), (w, 0.028 if i % 4 else 0.07, 0.045)) for i in range(5)], item="window frame", tile=0.9)
+        hang_view(b, "parlour")
+        lace = {"name": "lace", "model": "fabric", "tint": [0.8, 0.78, 0.7], "roughness": 0.95, "metallic": 0, "doubleSided": True}
+        for x, way in ((a0 - 0.16, 1), (a1 + 0.16, -1)):
+            drape(b, lace, (x if way > 0 else x - 0.34, h1 + 0.16, z + 0.16), (0.34, 0, 0), (0, h0 - h1 - 0.5, 0), 26, 12, lambda u, v: 0.026 * math.sin(u * 27 + 0.4) * (0.5 + 0.5 * v) + 0.01 * math.sin(u * 61), "curtains", 0.5)
+        tubes(b, brass, [([(a0 - 0.28, h1 + 0.17, z + 0.16), (a1 + 0.28, h1 + 0.17, z + 0.16)], 0.012)], "curtains"), balls(b, brass, [(x, h1 + 0.17, z + 0.16) for x in (a0 - 0.29, a1 + 0.29)], 0.024, "curtains")
+
+        # The stair along the back wall, up to a landing with a curtain before the rooms of the family.
+        rise, run, steps, sx, front = 0.19, 0.215, 8, 0.42, -1.68
+        for i in range(steps):
+            top = rise * (i + 1)
+            x = sx + run * i
+            right = x + run if i < steps - 1 else 2.6
+            b.boxes(wood, [(((x + right) / 2, top / 2, (front + low[2]) / 2), (right - x, top, front - low[2])), (((x + right) / 2 - 0.012, top - 0.012, (front + low[2]) / 2 + 0.014), (right - x + 0.03, 0.026, front - low[2] + 0.03))], item="stair", tile=0.9)
+        red = painting(lib, "painted_rug", model="fabric", roughness=0.95)
+        for i in range(steps - 1):
+            x, top = sx + run * i, rise * (i + 1)
+            y0, part = top - rise + (0.003 if i else 0.003), (0.1, i / 8, 0.9, i / 8 + 1 / 16)
+            sheet(b, red, [(x - 0.03, y0, -2.36), (x - 0.03, y0, -1.84), (x - 0.03, top + 0.004, -1.84), (x - 0.03, top + 0.004, -2.36)][::1], "stair carpet", part)
+            sheet(b, red, [(x - 0.03, top + 0.004, -2.36), (x - 0.03, top + 0.004, -1.84), (x + run - 0.02, top + 0.004, -1.84), (x + run - 0.02, top + 0.004, -2.36)], "stair carpet", (0.1, i / 8 + 1 / 16, 0.9, i / 8 + 1 / 8))
+        post = [(0.03, 0), (0.034, 0.02), (0.022, 0.05), (0.016, 0.1), (0.027, 0.24), (0.03, 0.3), (0.018, 0.42), (0.014, 0.6), (0.022, 0.7), (0.026, 0.74), (0.001, 0.74)]
+        for i in range(steps + 2):
+            x = sx + run * (i + 0.45)
+            b.turned(wood, (x, rise * min(i + 1, steps), front + 0.045 - 0.05), post, sides=14, item="banister")
+        b.turned(wood, (sx - 0.09, 0, front - 0.005), [(0.07, 0), (0.07, 0.16), (0.05, 0.2), (0.045, 0.3), (0.06, 0.62), (0.045, 0.9), (0.066, 0.98), (0.066, 1.06), (0.03, 1.08), (0.058, 1.13), (0.062, 1.18), (0.04, 1.23), (0.001, 1.245)], sides=26, item="banister")
+        tubes(b, wood, [([(sx - 0.09, 1.0, front - 0.005), (sx + run * 0.45, rise + 0.76, front - 0.005), (sx + run * (steps - 0.55), rise * steps + 0.76, front - 0.005), (2.58, rise * steps + 0.76, front - 0.005)], 0.032)], "banister", 12, baked=True)
+        up = rise * steps
+        cloth = lib.surface("velour_velvet", tint=[0.3, 0.05, 0.045], model="fabric", metallic=0, doubleSided=True)
+        picture(b, plain("dark inside", [0.02, 0.018, 0.017], 0.95), "-x", 2.595, -2.08, up + 0.92, 0.7, 1.84, "landing curtain", casts=False)
+        b.boxes(wood, [((2.57, up + 0.92, -2.08 + s * 0.39), (0.06, 1.9, 0.08)) for s in (-1, 1)] + [((2.57, up + 1.88, -2.08), (0.06, 0.08, 0.86))], item="landing curtain", tile=0.8)
+        drape(b, cloth, (2.55, up + 1.82, -2.44), (0, 0, 0.44), (0, -1.78, 0), 22, 9, lambda u, v: 0.03 * math.sin(u * 26) * (0.5 + 0.5 * v), "landing curtain", 0.8)
+
+        # The table for two, with a cloth on it, tea, pomegranates and a few flowers.
+        tx, tz, top, half = -0.26, -0.3, 0.74, 0.34
+        b.boxes(wood, [((tx, top - 0.02, tz), (2 * half, 0.035, 2 * half))] + [((tx + s * (half - 0.05), 0.36, tz + t * (half - 0.05)), (0.045, 0.72, 0.045)) for s in (-1, 1) for t in (-1, 1)], item="table", tile=0.9)
+        linen = lib.surface("cotton_jersey", tint=[0.9, 0.87, 0.78], model="fabric", metallic=0, doubleSided=True)
+        e = half + 0.012
+        drape(b, linen, (tx - e, top, tz - e), (2 * e, 0, 0), (0, 0, 2 * e), 10, 10, lambda u, v: 0.002, "tablecloth", 0.7)
+        for corner, across in (((tx - e, top, tz + e), (2 * e, 0, 0)), ((tx + e, top, tz - e), (-2 * e, 0, 0)), ((tx + e, top, tz + e), (0, 0, -2 * e)), ((tx - e, top, tz - e), (0, 0, 2 * e))):
+            drape(b, linen, corner, across, (0, -0.3, 0), 30, 6, lambda u, v: 0.003 + v * (0.014 + 0.014 * math.sin(u * 17 + 1)), "tablecloth", 0.7)
+        b.borrow("yard", "tea", tx, tz + 0.22, y=top + 0.004, yaw=-16, item="tea")
+        b.borrow("yard", "pomegranates", tx - 0.17, tz - 0.21, y=top + 0.004, yaw=35, scale=0.66, only=self.near("yard", "pomegranates", (2.6, 0.5, -2.67), lib), item="pomegranates")
+        b.borrow("living", "vase", tx + 0.16, tz - 0.23, y=top + 0.004, item="vase", scale=0.72)
+        r = random.Random(12)
+        stems, heads = [], []
+        for i in range(11):
+            a, out, high_up = i * 2.4, r.uniform(0.03, 0.11), r.uniform(0.33, 0.43)
+            foot, head = (tx + 0.16, top + 0.2, tz - 0.23), (tx + 0.16 + out * math.cos(a), top + high_up, tz - 0.23 + out * math.sin(a))
+            stems.append(([foot, ((foot[0] * 0.6 + head[0] * 0.4), (foot[1] + head[1]) / 2 + 0.02, (foot[2] * 0.6 + head[2] * 0.4)), head], 0.0016)), heads.append(head)
+        tubes(b, plain("stems", [0.1, 0.17, 0.06], 0.7), stems, "flowers", 6)
+        for i, tint in enumerate(([0.82, 0.8, 0.72], [0.62, 0.16, 0.14])):
+            balls(b, plain(f"petals {i}", tint, 0.8), [(h[0] + d * 0.011 * math.cos(k * 1.05), h[1] + 0.004 * d, h[2] + d * 0.011 * math.sin(k * 1.05)) for h in heads[i::2] for d, ks in ((0, 1), (1, 6), (1.8, 6)) for k in range(ks)], 0.0095, "flowers", 8, squash=0.6)
+        b.borrow("living", "dining chairs", -0.9, -0.28, yaw=self.turn(0, 78), only=[0], item="chairs"), b.borrow("living", "dining chairs", 0.38, -0.28, yaw=self.turn(1, -78), only=[1], item="chairs")
+
+        # The lamp over the table: oil, in white glass, on a chain.
+        glass = glowing("lamp globe", [34, 21, 9], "lamp")
+        b.turned(glass, (tx, 1.9, tz), [(0.05, 0), (0.09, 0.02), (0.115, 0.07), (0.115, 0.11), (0.09, 0.16), (0.045, 0.19), (0.036, 0.21)], sides=36, item="hanging lamp", casts=False, baked=False)
+        b.turned(brass, (tx, 1.8, tz), [(0.001, 0), (0.012, 0.005), (0.03, 0.03), (0.075, 0.06), (0.082, 0.085), (0.06, 0.1), (0.052, 0.11)], sides=36, item="hanging lamp", baked=False)
+        b.turned(brass, (tx, 2.17, tz), [(0.17, 0), (0.12, 0.05), (0.03, 0.09), (0.012, 0.1), (0.012, 0.13), (0.001, 0.135)], sides=36, item="hanging lamp", baked=False)
+        tubes(b, brass, [([(tx + 0.08 * math.cos(a), 1.88, tz + 0.08 * math.sin(a)), (tx + 0.165 * math.cos(a), 2.04, tz + 0.165 * math.sin(a)), (tx + 0.165 * math.cos(a), 2.17, tz + 0.165 * math.sin(a))], 0.004) for a in (0.5, 2.6, 4.7)] + [([(tx, 2.29, tz), (tx, 3.5, tz)], 0.005)], "hanging lamp", 8)
+
+        # The divan under the left wall: a carpet over it, and cushions.
+        b.boxes(wood, [((-2.18, 0.2, 0.75), (0.78, 0.34, 2.0)), ((-2.18, 0.38, 0.75), (0.84, 0.04, 2.06))], item="divan", tile=0.9)
+        sheet(b, red, [(-1.752, 0.406, 1.76), (-1.752, 0.406, -0.26), (-2.58, 0.406, -0.26), (-2.58, 0.406, 1.76)], "divan", (0, 0, 1, 1)), sheet(b, red, [(-1.752, 0.14, 1.76), (-1.752, 0.14, -0.26), (-1.752, 0.406, -0.26), (-1.752, 0.406, 1.76)], "divan", (0, 0.0, 1, 0.2))
+        dark_red, blue = lib.surface("velour_velvet", tint=[0.46, 0.07, 0.055], model="fabric", metallic=0), lib.surface("velour_velvet", tint=[0.07, 0.18, 0.2], model="fabric", metallic=0)
+        for z_, cloth_, turn in ((0.06, blue, 88), (0.74, dark_red, 92), (1.42, blue, 90)):
+            pillow(b, cloth_, (-2.45, 0.63, z_), (0.62, 0.45, 0.2), turn, -13)
+
+        # Along the walls: the clock, the chest with a lamp, the mirror, the gramophone, pictures and a carpet.
+        b.borrow("living", "grandfather clock", -2.33, -1.35, yaw=90, item="grandfather clock")
+        chest = 0.925
+        b.borrow("office", "drawers", 2.2, 0.3, scale=0.85, item="chest")
+        b.borrow("yard", "oil lamp", 2.3, 0.86, y=chest, item="oil lamp", lamps="night")
+        b.borrow("yard", "samovar", 2.28, 0.44, y=chest, yaw=-90, item="samovar", scale=0.85)
+        self.gramophone(b, wood, brass, 2.27, -0.12, chest)
+        b.borrow("living", "mirror", 2.575, -1.0, y=1.3, yaw=-90, item="mirror")
+        b.borrow("living", "pictures", -2.56, 0.75, y=1.5, yaw=90, item="pictures")
+        b.borrow("office", "suitcase", -2.28, 2.35, yaw=8, only=self.near("office", "suitcase", (-2.5, 0.7, -0.1), lib), item="suitcase")
+        sheet(b, red, [(-1.55, 0.008, 1.5), (1.35, 0.008, 1.5), (1.35, 0.008, -1.25), (-1.55, 0.008, -1.25)], "rug", (0, 0, 1, 1), casts=False)
+
+        # The door to the street.
+        d0, d1 = 1.3, 2.2
+        b.boxes(wood, [((2.585, 1.04, (d0 + d1) / 2), (0.05, 2.08, d1 - d0))] + [((2.555, 1.07, d), (0.1, 2.16, 0.09)) for d in (d0 - 0.02, d1 + 0.02)] + [((2.555, 2.15, (d0 + d1) / 2), (0.1, 0.09, d1 - d0 + 0.13))], item="door", tile=0.8)
+        b.boxes(panel, [((2.552, h, (d0 + d1) / 2 + dz), (0.014, tall, 0.3)) for dz in (-0.2, 0.2) for h, tall in ((0.52, 0.66), (1.42, 0.92))], item="door", baked=False)
+        b.turned(brass, (2.5, 0.99, d0 + 0.1), [(0.001, 0), (0.02, 0.006), (0.028, 0.025), (0.02, 0.045), (0.001, 0.05)], sides=20, item="door", baked=False)
+
+    @staticmethod
+    def near(place, piece, point, lib, reach=0.45):
+        """The numbers of the pieces of this name that stand round a point of their old place."""
+        there = json.loads((lib.out / f"sets/{place}.json").read_text())
+        out = []
+        for n, entry in enumerate(i for i in there["instances"] if i["item"] == piece):
+            m, t = there["meshes"][entry["mesh"]], np.array(entry["transform"], float).reshape(4, 4).T
+            middle = t[:3, :3] @ ((np.array(m["low"]) + m["high"]) / 2) + t[:3, 3]
+            if np.hypot(middle[0] - point[0], middle[2] - point[2]) < reach:
+                out.append(n)
+        return out
+
+    @staticmethod
+    def turn(n, yaw):
+        """The two dining chairs looked elsewhere where they come from."""
+        return yaw - (120, -80)[n]
+
+    @staticmethod
+    def gramophone(b, wood, brass, x, z, y):
+        """A box that is wound up, a disc, and a horn that looks into the room."""
+        black = plain("shellac", [0.02, 0.018, 0.018], 0.2)
+        b.boxes(wood, [((x, y + 0.085, z), (0.36, 0.15, 0.36)), ((x, y + 0.012, z), (0.4, 0.024, 0.4)), ((x, y + 0.166, z), (0.38, 0.016, 0.38))], item="gramophone", tile=0.6)
+        b.turned(black, (x - 0.02, y + 0.176, z), [(0.125, 0), (0.125, 0.006), (0.04, 0.007), (0.001, 0.007)], sides=48, item="gramophone", baked=False)
+        b.turned(plain("label", [0.5, 0.1, 0.07], 0.6), (x - 0.02, y + 0.183, z), [(0.04, 0), (0.04, 0.001), (0.005, 0.001), (0.004, 0.01), (0.001, 0.011)], sides=30, item="gramophone", baked=False)
+        # The horn is a tube that opens, and its inside is seen as well.
+        ts = np.linspace(0, 1, 26)
+        way = [(x + 0.13 - 0.04 * math.sin(t * math.pi) - 0.42 * t ** 2.2, y + 0.3 + 0.36 * math.sin(t * math.pi * 0.62), z + 0.02) for t in ts]
+        radii = [0.014 + 0.012 * t + 0.19 * t ** 4.2 for t in ts]
+        horn = {**brass, "name": "horn", "doubleSided": True}
+        position, normal, tangent, uv, triangles = [], [], [], [], []
+        sides, p = 40, np.array(way)
+        forward = kit.normalize(np.gradient(p, axis=0))
+        for i in range(len(p)):
+            side = np.array((0.0, 0.0, 1.0))
+            other = np.cross(forward[i], side)
+            a = np.linspace(0, 2 * math.pi, sides + 1)
+            petals = 1 + 0.05 * np.abs(np.sin(a * 4)) * ts[i] ** 4
+            out = np.cos(a)[:, None] * side + np.sin(a)[:, None] * other
+            position.append(p[i] + out * (radii[i] * petals)[:, None]), normal.append(out - forward[i] * min(1.2, 3.2 * ts[i] ** 4)), tangent.append(np.repeat(forward[i][None], sides + 1, 0)), uv.append(np.stack([a / 6.28, np.full(sides + 1, ts[i])], 1))
+            if i:
+                c = (i - 1) * (sides + 1) + np.arange(sides)
+                d = c + sides + 1
+                triangles += [np.stack([c, c + 1, d + 1], 1), np.stack([c, d + 1, d], 1)]
+        shape(b, horn, np.concatenate(position), kit.normalize(np.concatenate(normal)), np.concatenate(tangent), np.concatenate(uv), np.concatenate(triangles), "gramophone", baked=False)
+        tubes(b, brass, [([(x + 0.13, y + 0.17, z + 0.02), (x + 0.13, y + 0.31, z + 0.02)], 0.014), ([(x + 0.13, y + 0.235, z + 0.02), (x + 0.08, y + 0.24, z + 0.06), (x + 0.02, y + 0.215, z + 0.075)], 0.007), ([(x, y + 0.09, z + 0.18), (x, y + 0.09, z + 0.25), (x + 0.06, y + 0.06, z + 0.25), (x + 0.06, y + 0.06, z + 0.3)], 0.006)], "gramophone", 10)
+        balls(b, brass, [(x + 0.01, y + 0.208, z + 0.078)], 0.022, "gramophone", 14, squash=0.5)
+
+
+ALL = {"bureau": Bureau(), "cinema": Cinema(), "parlour": Parlour()}

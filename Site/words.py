@@ -5,7 +5,7 @@ CLONE = "git clone --depth 1 https://github.com/{repo}.git ~/RollCredits\n~/Roll
 FA = {
     "lang": "fa", "dir": "rtl", "other_lang": "en", "other_name": "English",
     "title_tail": "دانلود و نصب",
-    "lead": "یک بازی برای یاد گرفتن فیلم‌سازی با خودِ فیلم ساختن: ۳۱ شغل، ۱۱۳ درس، برای هر شغل یک روز کاریِ واقعی، و دوازده سکانس از هشت فیلم واقعی که می‌توانی داخلشان راه بروی، عوضشان کنی و از انتخاب بازیگر تا اکران خودت بسازی. هر درس از یک فیلم معروف یاد گرفته است، از «گاو» و «کلوزآپ» تا «همشهری کین» و «پدرخوانده». کامل به فارسی و انگلیسی.",
+    "lead": "یک بازی برای یاد گرفتن فیلم‌سازی با خودِ فیلم ساختن: ۳۱ شغل، ۱۱۳ درس، برای هر شغل یک روز کاریِ واقعی، و پانزده سکانس از هشت فیلم واقعی که می‌توانی داخلشان راه بروی، عوضشان کنی و از انتخاب بازیگر تا اکران خودت بسازی. هر درس از یک فیلم معروف یاد گرفته است، از «گاو» و «کلوزآپ» تا «همشهری کین» و «پدرخوانده». کامل به فارسی و انگلیسی.",
     "hero_alt": "صحنه‌ای از بازی: دو بازیگر کنار ماشین در کویر، نزدیک غروب",
     "nav_install": "نصب", "nav_new": "تازه‌ها", "nav_tested": "آزمون‌ها",
     "download_button": "دانلود برای مک", "other_devices": "نصب روی آیفون و آیپد",
@@ -52,7 +52,7 @@ FA = {
 EN = {
     "lang": "en", "dir": "ltr", "other_lang": "fa", "other_name": "فارسی",
     "title_tail": "download and install",
-    "lead": "Learn filmmaking by making films: 31 jobs, 113 lessons, a real working day for every job, and twelve scenes from eight real films to walk about in, to change, and to make yourself from casting to release. Every lesson has learnt from a famous film, from The Cow and Close-Up to Citizen Kane and The Godfather. In English and in Persian throughout.",
+    "lead": "Learn filmmaking by making films: 31 jobs, 113 lessons, a real working day for every job, and fifteen scenes from eight real films to walk about in, to change, and to make yourself from casting to release. Every lesson has learnt from a famous film, from The Cow and Close-Up to Citizen Kane and The Godfather. In English and in Persian throughout.",
     "hero_alt": "A scene from the game: two actors by a car in the desert, close to sunset",
     "nav_install": "Install", "nav_new": "What’s new", "nav_tested": "Tests",
     "download_button": "Download for Mac", "other_devices": "Install on iPhone and iPad",

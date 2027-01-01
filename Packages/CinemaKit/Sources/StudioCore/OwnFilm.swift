@@ -183,12 +183,14 @@ public extension ScriptScene {
         case "ward": "A hospital corridor"
         case "yard": "An old courtyard"
         case "bureau": "A film company of 1933"
+        case "parlour": "A house of 1933"
+        case "cinema": "A picture house of 1933"
         case "roof": "A roof over the city"
         default: "An empty stage"
         }
     }
 
-    static let sets = ["living", "office", "cafe", "school", "interview", "ward", "bureau", "yard", "roof", "alley", "desert", "stage"]
+    static let sets = ["living", "office", "cafe", "school", "interview", "ward", "bureau", "parlour", "cinema", "yard", "roof", "alley", "desert", "stage"]
 }
 
 public extension ScriptScene {

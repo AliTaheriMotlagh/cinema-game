@@ -1,0 +1,1 @@
+painted_on_the_screen.png color ASTC6x6 2048

@@ -192,7 +192,7 @@ class Living:
             b.quads(cloth, folds, item="curtains", tile=0.5)
 
         b.place("Sofa_01", 0.35, -2.35, item="sofa", scale=1.18)
-        b.place("throw_pillows_01", 0.25, -2.3, y=0.66, item="sofa", budget=4000, scale=0.85)
+        b.place("throw_pillows_01", 0.25, -2.3, y=0.66, item="sofa cushions", budget=4000, scale=0.85)
         b.place("ArmChair_01", -1.75, 0.95, yaw=115, item="armchair")
         b.place("CoffeeTable_01", 0.15, -0.35, item="coffee table", budget=7000, scale=0.8)
         b.place("tea_set_01", 0.15, -0.35, y=0.415, item="tea set", budget=16000, scale=0.75)
