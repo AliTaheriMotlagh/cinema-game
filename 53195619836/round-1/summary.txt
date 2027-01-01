@@ -1,3 +1,4 @@
 ac882cf The Phantom is small in his own vault, and the director asks for it [skip ci]
 PASS films-mask+oath (313 s)
 PASS scenes (33 s)
+PASS look-vault (7 s)

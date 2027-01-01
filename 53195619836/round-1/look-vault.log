@@ -1,0 +1,22 @@
+Building for production...
+[0/2] Write swift-version-7974D3F7F03D5E95.txt
+Build of product 'stageshot' complete! (0.25s)
+vault village.1 front room 1.8363584 
+vault village.2 front room 1.7316477 
+vault mirror front room 0.6 
+vault organ front room 0.26219088 
+vault one moment of the floor takes 0.01 ms
+vault nine poses take 0.04 ms
+vault.hall 40 ms, 300 by 322 cells
+organ → behind -0.0 -1.3 0.1 ms
+behind → listening -0.5 -1.3 0.1 ms
+listening → door -2.0 -2.2 0.0 ms
+door → curtain -1.0 -1.0 0.0 ms
+curtain → stand -0.7 -1.8 0.0 ms
+stand → before 0.0 -0.6 0.0 ms
+before → edge -0.5 -0.2 0.0 ms
+edge → steps -0.4 0.4 0.0 ms
+steps → rug -0.8 1.0 0.0 ms
+rug → pillar 2.0 0.8 0.0 ms
+pillar → candles 1.1 1.2 0.0 ms
+candles → centre 0.3 1.6 0.0 ms
