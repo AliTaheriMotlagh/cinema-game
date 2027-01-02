@@ -17,6 +17,7 @@ from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import film_places  # noqa: E402
+import streets  # noqa: E402
 import places  # noqa: E402
 import set_layouts  # noqa: E402
 import stagekit as kit  # noqa: E402
@@ -441,7 +442,7 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     library = Library(cache, out)
     for name in names:
-        layout = {**set_layouts.ALL, **places.ALL, **film_places.ALL}[name]
+        layout = {**set_layouts.ALL, **places.ALL, **film_places.ALL, **streets.ALL}[name]
         builder = Builder(library, layout)
         layout.build(builder, library)
         builder.write(out, name)
