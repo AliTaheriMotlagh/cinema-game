@@ -1,0 +1,4 @@
+f066446 One comes into the castle before its stairs, where one sees both of them [skip ci]
+PASS mac (472 s)
+Packages/CinemaKit/Sources/StageModel/Stairs.swift:30:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+Packages/CinemaKit/Sources/StageModel/Stairs.swift:36:5: warning: 'public' modifier is redundant for instance method declared in a public extension
