@@ -65,7 +65,7 @@ public struct FilmLook: Codable, Hashable, Identifiable, Sendable {
                  shadow: .zero, highlight: RGB(0.008, 0.002, -0.004), blackLevel: 0.006, saturation: 1.2, contrast: 1.2, separation: 0,
                  halation: 0.04, grain: 0.7, grainSize: 1.7, shoulder: 0.9, twoStrip: 1),
         FilmLook(id: "threestrip", name: "Three strips", note: "The colour of the late thirties: red, green and blue on a strip each. Nothing in it is shy.",
-                 shadow: RGB(0, -0.002, 0.004), highlight: RGB(0.010, 0.004, -0.008), blackLevel: 0.004, saturation: 1.52, contrast: 1.22, separation: 0.1,
+                 shadow: RGB(0, -0.002, 0.004), highlight: RGB(0.010, 0.004, -0.008), blackLevel: 0.004, saturation: 1.3, contrast: 1.18, separation: 0.1,
                  halation: 0.04, grain: 0.45, grainSize: 1.5, shoulder: 0.9),
     ]
 

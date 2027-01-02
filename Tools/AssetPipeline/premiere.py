@@ -81,17 +81,20 @@ class Premiere:
     marks = [mark("car", "Where the car stopped", -0.25, -8.6, 0), mark("carB", "Beside her, where the car stopped", 0.22, -8.75, 0), mark("slab", "Before the slab", -0.30, -3.95, 4), mark("slabB", "Beside her, before the slab", 0.10, -4.08, -14),
              mark("stand", "Behind the microphone, on his arm", -0.42, 1.08, 76), mark("standB", "Beside her, behind the microphone", -0.35, 0.58, 68), mark("mike", "At the microphone", 0.12, 1.24, 89), mark("announcer", "On the other side of the microphone", 1.40, 0.80, -69), mark("lettie", "With her back to the camera", 1.50, 2.22, -118),
              mark("rope", "At the rope", -2.05, -6.2, -90), mark("doors", "Before the doors", 0.5, 4.2, 180), mark("plants", "Before the bushes", -2.55, 2.2, 90), mark("press", "Where the press stands", 3.2, 2.9, -140), mark("walk", "Under the awning", 0.05, -6.1, 0)]
-    practicals = [practical("awning", "Lamps under the awning", [0, 2.72, -5.6], [0, -1, 0], (0.5, 12.0), 9000, 3000, 165, shadow=False, many=True),
+    practicals = [practical("awning", "Lamps under the awning, near the doors", [0, 2.74, -3.3], [0, -1, 0], (0.5, 3.4), 7000, 3000, 140, shadow=False, many=True),
+                  practical("awningB", "Lamps under the awning, in the middle", [0, 2.74, -6.7], [0, -1, 0], (0.5, 3.4), 7000, 3000, 140, shadow=False, many=True),
+                  practical("awningC", "Lamps under the awning, near the street", [0, 2.74, -10.1], [0, -1, 0], (0.5, 3.4), 7000, 3000, 140, shadow=False, many=True),
                   practical("arc", "An arc lamp on a stand", [3.55, 3.35, -0.9], [-3.2, -1.75, 2.35], (0.34, 0.34), 16000, 3600, 46, shadow=True),
+                  practical("beam", "An arc lamp beside the doors", [-2.3, 2.55, 4.3], [2.2, -1.2, -9.7], (0.34, 0.34), 13000, 3600, 20, shadow=True),
                   practical("foot", "Lamps at the foot of the wall", [-4.0, 0.35, 1.3], [-0.45, 1, 0], (0.3, 4.6), 5200, 2900, 130, shadow=False, many=True),
-                  practical("marquee", "Lamps of the theatre", [0, 3.55, 4.95], [0, -0.75, -1], (5.0, 0.3), 7000, 2950, 160, shadow=False, many=True),
-                  practical("street", "Lights of the street", [0, 4.6, -15.4], [0, -0.55, 1], (6.0, 0.5), 9000, 3400, 150, shadow=False, many=True)]
+                  practical("marquee", "Lamps of the theatre", [0, 3.55, 4.95], [0, -0.75, -1], (5.0, 0.3), 9000, 2950, 160, shadow=False, many=True),
+                  practical("street", "Lights of the street", [0, 4.6, -15.4], [0, -0.55, 1], (6.0, 0.5), 16000, 3400, 150, shadow=False, many=True)]
 
     def build(self, b, lib):
         r = random.Random(1937)
         concrete = lib.surface("concrete_wall_008", tint=[0.72, 0.68, 0.62], metallic=0, paint="walls")
         stucco = lib.surface("plastered_wall_02", tint=[0.72, 0.62, 0.50], metallic=0, paint="walls")
-        paving = lib.surface("smooth_concrete_floor", tint=[0.66, 0.66, 0.65], metallic=0, paint="floor", model="ground", wet=0.10)
+        paving = lib.surface("grey_plaster_03", tint=[0.64, 0.79, 1.08], metallic=0, paint="floor", model="ground", wet=0.10)
         asphalt = lib.surface("asphalt_02", tint=[0.7, 0.7, 0.7], model="ground", wet=0.25)
         cloth = lib.surface("cotton_jersey", tint=[0.035, 0.155, 0.085], metallic=0, model="fabric", doubleSided=True)
         green, brass = plain("green paint", [0.030, 0.125, 0.070], 0.42, paint="trim"), plain("brass", [0.72, 0.52, 0.22], 0.28, 1.0)
@@ -107,7 +110,9 @@ class Premiere:
         self.theatre(b, lib, m)
         self.microphone(b, m, 0.60, 1.33)
         self.ropes(b, m)
-        self.lamp(b, m, 3.72, -1.02)
+        self.lamp(b, m, 3.72, -1.02, (3.55, 3.35, -0.9), (-3.2, -1.75, 2.35), "arc")
+        # The one that goes before them down the awning. It stands where no camera of the film looks.
+        self.lamp(b, m, -2.36, 4.42, (-2.3, 2.55, 4.3), (2.2, -1.2, -9.7), "beam")
         self.searchlight(b, m, 5.6, -16.6)
         self.street(b, lib, m, r)
         self.car(b, m, -0.15, -15.9)
@@ -161,7 +166,8 @@ class Premiere:
         p = np.stack([np.stack([t * (half + 0.06), ridge + 0.02 - (ridge - eave) * np.abs(t) - k * (0.18 + 0.07 * np.abs(np.sin(np.pi * t * 5.5))), np.full_like(t, near + 0.25)], -1) for k in np.linspace(0, 1, 5)])
         self.net(b, m["cloth"], p, "awning cloth")
         bulbs = np.arange(far + 0.7, near, 0.98)
-        balls(b, glowing("awning bulbs", [30, 22, 12.5], "awning"), [(0, ridge - 0.16, q) for q in bulbs], 0.042, "awning bulbs", 12, casts=False)
+        for name, low, high in (("awning", -5.0, 9), ("awningB", -8.4, -5.0), ("awningC", -99, -8.4)):
+            balls(b, glowing(f"{name} bulbs", [84, 43, 16], name), [(0, ridge - 0.16, q) for q in bulbs if low <= q < high], 0.042, "awning bulbs", 12, casts=False)
         tubes(b, m["brass"], [([(0, ridge - 0.03, q), (0, ridge - 0.11, q)], 0.014) for q in bulbs], "awning bulbs", 8, casts=False)
 
     @staticmethod
@@ -253,7 +259,7 @@ class Premiere:
         b.boxes(m["green"], [((0, y, z - deep / 2), (7.9, 0.34, deep)), ((0, y + 0.95, z - 0.12), (7.3, 1.35, 0.16))], item="marquee", tile=1.0)
         b.boxes(m["brass"], [((0, y + 0.19, z - deep), (7.98, 0.04, 0.05)), ((0, y - 0.18, z - deep), (7.98, 0.04, 0.05)), ((0, y + 1.64, z - 0.12), (7.4, 0.05, 0.22)), ((0, y + 0.27, z - 0.12), (7.4, 0.05, 0.22))], item="marquee", baked=False)
         letters(b, glowing("sign", [16, 10.5, 4.6], "marquee"), "WORLD PREMIERE", (0, y + 0.95, z - 0.225), "-z", 0.72, 0.03, "sign", casts=False)
-        balls(b, glowing("marquee bulbs", [26, 18, 9.5], "marquee"), [(x, y, z - deep - 0.045) for x in np.arange(-3.8, 3.81, 0.38)], 0.040, "marquee", 10, casts=False)
+        balls(b, glowing("marquee bulbs", [72, 36, 13], "marquee"), [(x, y, z - deep - 0.045) for x in np.arange(-3.8, 3.81, 0.38)], 0.040, "marquee", 10, casts=False)
 
     @staticmethod
     def microphone(b, m, x, z):
@@ -288,13 +294,12 @@ class Premiere:
         tubes(b, {**m["velvet"], "doubleSided": False}, ropes, "ropes", 10)
 
     @staticmethod
-    def lamp(b, m, x, z):
+    def lamp(b, m, x, z, at, way, name):
         """An arc lamp on a stand with three legs, as the newsreels brought them."""
-        tubes(b, m["iron"], [([(x, 0.55, z), (x + math.sin(a) * 0.42, 0.02, z + math.cos(a) * 0.42)], 0.014) for a in (0.3, 2.4, 4.5)] + [([(x, 0.5, z), (x, 2.95, z)], 0.020), ([(x, 1.7, z), (x, 2.95, z)], 0.015)], "arc lamp", 10)
-        way = np.array((-3.2, -1.75, 2.35)) / np.linalg.norm((-3.2, -1.75, 2.35))
-        at = np.array((3.55, 3.35, -0.9))
-        tubes(b, m["iron"], [([at - way * 0.50, at - way * 0.46, at - way * 0.05, at + way * 0.02], [0.10, 0.20, 0.215, 0.22]), ([at - way * 0.30 + (0, 0.17, 0), at - way * 0.30 + (0, 0.34, 0)], 0.05), ([(x, 2.95, z), at - way * 0.25], 0.018)], "arc lamp", 22)
-        disc(b, glowing("arc light", [150, 118, 84], "arc"), at + way * 0.024, way, 0.185, 0.004, "arc lamp", 32, casts=False, baked=False)
+        tubes(b, m["iron"], [([(x, 0.55, z), (x + math.sin(a) * 0.42, 0.02, z + math.cos(a) * 0.42)], 0.014) for a in (0.3, 2.4, 4.5)] + [([(x, 0.5, z), (x, at[1] - 0.40, z)], 0.020), ([(x, 1.5, z), (x, at[1] - 0.40, z)], 0.015)], "arc lamp", 10)
+        way, at = np.array(way) / np.linalg.norm(way), np.array(at)
+        tubes(b, m["iron"], [([at - way * 0.50, at - way * 0.46, at - way * 0.05, at + way * 0.02], [0.10, 0.20, 0.215, 0.22]), ([at - way * 0.30 + (0, 0.17, 0), at - way * 0.30 + (0, 0.34, 0)], 0.05), ([(x, at[1] - 0.40, z), at - way * 0.25], 0.018)], "arc lamp", 22)
+        disc(b, glowing(f"{name} light", [150, 92, 45], name), at + way * 0.024, way, 0.185, 0.004, "arc lamp", 32, casts=False, baked=False)
 
     @staticmethod
     def searchlight(b, m, x, z):

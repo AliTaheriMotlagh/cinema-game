@@ -33,11 +33,10 @@ public struct BoomGame: FloorGame {
     init(_ film: SceneWork, story: Story, cast: String) { (run, self.cast) = (SceneRun(film, story: story, player: .sound), cast) }
 
     /// Somebody who begins far from where they speak is out of reach of any pole, and so is a picture of them alone.
-    private var setups: [AutoCrew.Angle] {
-        SceneRun.setups(run.talker, isAlone: run.script.marks.count < 2).filter { angle in
-            guard let part = angle.favours, let begins = run.opening[part], let speaks = run.speaking[part] else { return true }
-            return simd_distance(begins.chest, speaks.chest) < 1
-        }
+    private var setups: [AutoCrew.Angle] { SceneRun.setups(run.talker, isAlone: run.script.marks.count < 2).filter { $0.favours.map(isHere) ?? true } }
+    private func isHere(_ part: String) -> Bool {
+        guard let begins = run.opening[part], let speaks = run.speaking[part] else { return true }
+        return simd_distance(begins.chest, speaks.chest) < 1
     }
     public var play: ScenePlay? { run.play }
     public var isBusy: Bool { phase != .microphone && phase != .notes }
@@ -233,7 +232,7 @@ public struct BoomGame: FloorGame {
         guard let fault = Self.fault(at: world.place, world, run) else {
             world.goal = nil
             phase = .edge
-            world.title = say("Lift it, and come down slowly over \(run.story.character(run.angle.favours ?? run.talker).said)")
+            world.title = say("Lift it, and come down slowly over \(run.story.character(favoured).said)")
             world.hint = "Look to lead the microphone. Up and down is its height."
             lift(&world)
             world.perform([.line("leo", "Yes. From here. Arms up, and come down slowly until Bruno sees you.".said, .warm)])
@@ -258,7 +257,11 @@ public struct BoomGame: FloorGame {
     }
 
     /// The face that this picture is for. Over anybody else the edge is somewhere else.
-    private var seen: String { run.parts[run.angle.favours ?? run.talker] ?? run.parts.values.min() ?? FloorWorld.player }
+    private var seen: String { run.parts[favoured] ?? run.parts.values.min() ?? FloorWorld.player }
+    private var favoured: String {
+        let wanted = run.angle.favours ?? run.talker
+        return isHere(wanted) ? wanted : run.script.marks.keys.sorted().first(where: isHere) ?? wanted
+    }
 
     private mutating func goBack(_ dt: Float, _ world: inout FloorWorld) {
         guard let boom = world.boom, let face = world.people[seen] else { return }
