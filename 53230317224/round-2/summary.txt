@@ -2,3 +2,8 @@
 PASS ios (366 s)
 Packages/CinemaKit/Sources/StageModel/Stairs.swift:30:5: warning: 'public' modifier is redundant for instance method declared in a public extension
 Packages/CinemaKit/Sources/StageModel/Stairs.swift:36:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+tour-inside.flower1-fa-lying-on-small on iPhone 17e, iOS-26-5
+24 pictures
+frames: 24 a second on average, 0 at worst
+graphics memory: 0 MB at most
+PASS tour-inside.flower1-fa-lying-on-small (421 s)
