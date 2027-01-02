@@ -10,3 +10,27 @@ frames: 31 a second on average, 11 at worst
 graphics memory: 317 MB at most
 Tools/tour.sh: line 103: 35356 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
 PASS tour-inside.alive1-fa-lying-on-mac (107 s)
+FAIL package (875 s)
+Packages/CinemaKit/Tests/StageModelTests/StageModelTests.swift:123:13: warning: immutable value 'offers' was never used; consider replacing with '_' or removing it [#no-usage]
+    |             `- warning: immutable value 'offers' was never used; consider replacing with '_' or removing it [#no-usage]
+Packages/CinemaKit/Tests/StageModelTests/StageModelTests.swift:123:73: warning: immutable value 'takes' was never used; consider replacing with '_' or removing it [#no-usage]
+    |                                                                         `- warning: immutable value 'takes' was never used; consider replacing with '_' or removing it [#no-usage]
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✘ Test "Every story can be finished without the player, and the critics watch it" recorded an issue with 1 argument id → "alive" at FilmTests.swift:109:9: Expectation failed: try #require(report.crafts.first { $0.name == "Camera" }?.score) >= 75
+✘ Test "Every story can be finished without the player, and the critics watch it" with 20 test cases failed after 179.337 seconds with 1 issue.
+✘ Suite "The crew makes a film" failed after 185.898 seconds with 1 issue.
+✘ Test "The director asks for something that the film does not do already, and there is always more than one way to it" recorded an issue with 1 argument id → "alive1" at InsideTests.swift:240:41: Expectation failed: (asked == InsideWish.of(inside.work.script) → false) && (asked.count == 4 → <not evaluated>)
+✘ Test "The director asks for something that the film does not do already, and there is always more than one way to it" with 20 test cases failed after 16.810 seconds with 1 issue.
+✘ Suite "Inside a scene" failed after 288.083 seconds with 1 issue.
+↳ /// A scene that somebody walks into and changes. Whatever the desk offers is there to be seen, does what the words under it say,
+↳ /// and answers the questions of the director in more than one way.
+✘ Test "A machine that knows the trade finishes every job" recorded an issue with 1 argument one → (task: "set.mixer", scene: "cemetery1") at FloorTests.swift:110:45: Expectation failed: (seconds → 6.600000000000003) < (6 → 6.0)
+↳ player was in the picture for 6.600000000000003 seconds
+✘ Test "A machine that knows the trade finishes every job" with 75 test cases failed after 194.997 seconds with 1 issue.
+✘ Suite "On set" failed after 789.823 seconds with 1 issue.
+↳ /// A machine works on the walkable set the way a player does: it walks, looks, turns and presses.
+✘ Test run with 376 tests in 66 suites failed after 789.826 seconds with 3 issues.
