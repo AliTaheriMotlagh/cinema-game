@@ -38,3 +38,10 @@ PASS scenes (30 s)
 PASS mac (412 s)
 Packages/CinemaKit/Sources/StageModel/Stairs.swift:30:5: warning: 'public' modifier is redundant for instance method declared in a public extension
 Packages/CinemaKit/Sources/StageModel/Stairs.swift:36:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+tour-inside.star1-fa-lying-on-mac on mac
+29 pictures
+voices star1: 4 lines, 0.7 6.4 1.7 1.9 seconds, 4 with lips
+frames: 34 a second on average, 11 at worst
+graphics memory: 337 MB at most
+Tools/tour.sh: line 103: 68803 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
+PASS tour-inside.star1-fa-lying-on-mac (123 s)
