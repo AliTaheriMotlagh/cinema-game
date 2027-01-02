@@ -1,3 +1,5 @@
 f53515c What is on the glass belongs to no test, so that it can be told from anywhere [skip ci]
 PASS ios (469 s)
 play-small on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInEnglish]' passed (242.624 seconds).
+FAIL play-small (629 s)
