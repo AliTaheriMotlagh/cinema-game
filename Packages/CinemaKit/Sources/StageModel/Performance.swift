@@ -798,6 +798,11 @@ public struct PerformanceBuilder: Sendable {
             }
             if let sight = one.act.sight { track.gazes.append(.init(time: one.from, target: .point(sight))) }
         }
+        // What they look at from this mark, unless they come to it with something else in their eyes.
+        for one in staying {
+            guard let sight = one.act.sight, !acts.contains(where: { $0.from <= one.from && one.from < $0.to && $0.act.sight != nil }) else { continue }
+            track.gazes.append(.init(time: one.from, target: .point(sight)))
+        }
         // The back and the hands: as at this mark, unless something else is being done.
         var leans: [ActorTrack.Lean] = [], hands: [ActorTrack.Grasp] = [], bent: Float = 0, held: [ActorTrack.Grasp.Hand: SIMD3<Float>] = [:]
         for time in Set((acts + staying).flatMap { [$0.from, $0.to] }).filter({ $0 < end }).sorted() {

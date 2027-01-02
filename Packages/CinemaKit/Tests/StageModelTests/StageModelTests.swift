@@ -205,6 +205,18 @@ import Testing
         #expect(hands.compactMap(\.place).allSatisfy { abs(abs($0.x) - 0.2) <= 0.101 && (0.799 ... 0.841).contains($0.y) } && Set(hands.compactMap { $0.place?.x }).count > 8)
     }
 
+    @Test("Somebody looks from their mark at what they came for, unless they do something else there")
+    func sights() throws {
+        let hand: SIMD3<Float> = [0.6, 1.1, 0.2], roof: SIMD3<Float> = [0, 5, 0], floor = Mark(id: "rug", label: "", position: [0, 0, 1], facing: 0)
+        var builder = PerformanceBuilder(actors: [ActorState(id: "a", cast: "ruth", position: .zero, facing: 0), ActorState(id: "b", cast: "anton", position: [1, 0, 1], facing: 0)], isFemale: ["ruth": true])
+        builder.rests = ["rug": Act("crouch_idle", looks: hand)]
+        let way = SceneCue("a", .walk(to: floor, gait: .normal, overlaps: false), .afraid), play = builder.build([way, SceneCue("a", .pause(3), .afraid), SceneCue("a", .pause(3), .afraid, act: Act(looks: roof))])
+        let track = try #require(play.tracks["a"]), arrived = try #require(track.moves.first?.end)
+        func eyes(_ time: Double) -> ActorTrack.Gaze.Target? { track.gazes.last { $0.time <= time }?.target }
+        #expect(eyes(arrived - 0.3) != .point(hand) && eyes(arrived + 0.2) == .point(hand) && eyes(arrived + 2.5) == .point(hand), "They look at \(String(describing: eyes(arrived + 0.2)))")
+        #expect(eyes(arrived + 3.5) == .point(roof))
+    }
+
     @Test("Walking gets there and stops")
     func walk() throws {
         let mark = Mark(id: "m", label: "M", position: SIMD3(3, 0, 0), facing: 1)
