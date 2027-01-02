@@ -37,3 +37,9 @@ macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'fl
 PASS ios (414 s)
 Packages/CinemaKit/Sources/StageModel/Stairs.swift:30:5: warning: 'public' modifier is redundant for instance method declared in a public extension
 Packages/CinemaKit/Sources/StageModel/Stairs.swift:36:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+tour-inside.alive1-fa-lying-on-small on iPhone 17e, iOS-26-5
+22 pictures
+voices alive1: 6 lines, 0.8 1.1 0.7 1.9 2.3 1.4 seconds, 6 with lips
+frames: 22 a second on average, 1 at worst
+graphics memory: 0 MB at most
+PASS tour-inside.alive1-fa-lying-on-small (532 s)

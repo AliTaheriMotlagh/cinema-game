@@ -1,0 +1,4 @@
+22 pictures
+voices alive1: 6 lines, 0.8 1.1 0.7 1.9 2.3 1.4 seconds, 6 with lips
+frames: 22 a second on average, 1 at worst
+graphics memory: 0 MB at most
