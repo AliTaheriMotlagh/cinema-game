@@ -325,6 +325,7 @@ public struct SetDay: Sendable {
         case "set.looks": { LooksGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.focus": { FocusGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.mixer": { MixerGame($0.film, story: $0.story, cast: $0.cast) }
+        case "set.check": { CheckGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.dolly": { DollyGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.run": { RunGame($0.film, story: $0.story, cast: $0.cast) }
         case "set.inside": { InsideGame($0.film, story: $0.story, cast: $0.cast, scene: $0.scene) }

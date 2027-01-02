@@ -293,7 +293,7 @@ puts them together), `cook_set.py` for sets, `paint_backings.py` and
 
 ## Adding a job on the set
 
-1. **The game:** a `FloorGame` in `StudioCore/Floor` (`MixerGame.swift` is the newest, `FocusGame.swift` one of the shortest, `MatchGame.swift` the one with things to carry, `LooksGame.swift` the one that is done with the hands
+1. **The game:** a `FloorGame` in `StudioCore/Floor` (`CheckGame.swift` is the newest, `MixerGame.swift` the one with a hand on something during a whole take, `FocusGame.swift` one of the shortest, `MatchGame.swift` the one with things to carry, `LooksGame.swift` the one that is done with the hands
    in a large picture). It needs a line in `SetDay.make`, at least three steps in `FloorTask.steps`, symbols in `FloorScreen.symbol(for:)`, a homage in
    `ClassicScenes.swift` to a film that lives from this job, and its Persian.
 2. **Its expert** plays it for "Show me how" and for the tests, and a careless player gets a rule in `FloorBot`. `FloorTests` then plays it in every scene, well and

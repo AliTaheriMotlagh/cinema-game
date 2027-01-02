@@ -21,8 +21,8 @@ one thing at a time: package tests, or one simulator, or one build.
 ## What works
 
 **On set** (`App/Floor`, `StudioCore/Floor`) is a studio to walk about in with a body of one's own, on glass, with keys, a mouse or
-a controller. Fifteen jobs can be done there in nineteen real scenes: walking into the scene and changing it, finding the place of the film's own camera, acting, fetching, slate, boom, key
-light, camera, pulling focus, pushing the dolly, getting the set ready and calling the roll, matching the last take, last looks, and directing. Each has its steps, somebody who shows it, a verdict by the crew, dailies on
+a controller. Sixteen jobs can be done there in nineteen real scenes: walking into the scene and changing it, finding the place of the film's own camera, acting, fetching, slate, boom, key
+light, camera, pulling focus, watching the picture and bringing the card home, pushing the dolly, getting the set ready and calling the roll, matching the last take, last looks, and directing. Each has its steps, somebody who shows it, a verdict by the crew, dailies on
 the monitor, and a way into the film builder.
 
 Seven kinds of lesson, 113 lessons for 31 jobs, the director's road with five shooting days, a working day for each of the
@@ -186,7 +186,7 @@ renderer does when one of them is not is in `Pace.swift` and `Fineness`.
 The road map has the details and a design for each of these. In short:
 
 1. **On the real phone:** the screens beside the walkable set, microphone, haptics, half an hour without a cable.
-2. **More jobs on the walkable set:** wardrobe, digital imaging. Fifteen are there.
+2. **More jobs on the walkable set:** wardrobe, producer. Sixteen are there.
 3. **More real films, and the places they need:** more of the eight, one that was made in colour, famous silent ones, and a street that joins all sets.
 4. **Decisions change real films:** eighteen real ones can be made since 2.6. Next: playing the way that nobody took.
 5. **Walk into the scene, what comes next:** carrying a lamp by hand, another way to play it, two takes side by side.

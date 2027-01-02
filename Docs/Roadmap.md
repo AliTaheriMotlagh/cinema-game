@@ -45,9 +45,9 @@ come late for five seconds.
 
 ## 2. More jobs on the set
 
-Fifteen jobs can be done since 2.9, and the recorder (`MixerGame`: small microphones, a level for everybody, the fader during a take, room tone) is the newest. How another one gets in is in [Architecture.md](Architecture.md), "Adding a job on the set".
+Sixteen jobs can be done since 3.4. The newest is the one at the monitor (`CheckGame`: say at once what is wrong with the picture while the camera rolls, then copy the card, guard it, and compare the numbers). How another one gets in is in [Architecture.md](Architecture.md), "Adding a job on the set".
 
-**Next:** a dolly that goes along beside somebody who walks, digital imaging, wardrobe, producer, and the rooms of the editors. A
+**Next:** a dolly that goes along beside somebody who walks (few scenes have a walk of more than three metres with room for rails beside it: *Girl Shy*, *Dracula*, *Safety Last!*), wardrobe, producer, and the rooms of the editors. A
 mirror, a make-up table and folding chairs in the hall. Speaking to the crew with one's own voice (hold a button, `Ear`
 listens). A free set where the player puts up whatever is in the rental house. A power cut.
 

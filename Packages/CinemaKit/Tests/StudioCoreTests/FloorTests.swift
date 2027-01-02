@@ -274,6 +274,17 @@ import Wording
         #expect(still.score < Scoring.pass, "\(scene): \(still.score) without touching it: \(still.parts.map { "\($0.name) \($0.share)" })")
     }
 
+    @Test("At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards", arguments: ScriptScene.onSet.map(\.id))
+    func monitor(in scene: String) throws {
+        let good = try Self.work("set.check", in: scene), seen = try #require(good.sheets.first, "Nobody ever watched a take").parts
+        #expect(seen[0].share > 0.99 && seen[1].share > 0.9 && seen[2].share > 0.99, "\(scene): \(seen.map { "\($0.name) \($0.share) \($0.note)" })")
+        #expect(good.verdict?.parts.last?.share == 1, "The card did not come home")
+        let level = good.day.world.camera.orientation.act(SIMD3(1, 0, 0)).y
+        #expect(abs(level) < 0.02, "The camera still leans by \(level)")
+        let bad = try #require(Self.work("set.check", in: scene, skill: 0).sheets.first)
+        #expect(bad.score < Scoring.pass, "\(scene): \(bad.score) for somebody who looks at the actors: \(bad.parts.map { "\($0.name) \($0.note)" })")
+    }
+
     /// With the back to a wall there is hardly room for an eye behind the shoulder. It used to stand outside then, and the wall was the whole picture.
     @Test("The eye behind somebody never leaves the studio, wherever they stand and look", arguments: Set(ScriptScene.onSet.map(\.set)).sorted())
     func indoors(_ set: String) throws {
