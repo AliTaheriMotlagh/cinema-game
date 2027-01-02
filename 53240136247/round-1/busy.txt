@@ -1,14 +1,14 @@
-42685 1583744  47.9   06:51 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
-  298  20560  12.8   30:03 /System/Library/PrivateFrameworks/GeoServices.framework/Versions/A/XPCServices/com.apple.geod.xpc/Contents/MacOS/com.apple.geod
-  301  16416   9.4   30:03 /usr/libexec/trustd
-  117   9824   8.7   30:09 /usr/libexec/diskarbitrationd
-    1  18240   7.8   30:13 /sbin/launchd
-  187  14128   3.6   30:07 /System/Library/Frameworks/Security.framework/Versions/A/XPCServices/authd.xpc/Contents/MacOS/authd
+42685 1210544  69.0   11:07 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+  126  26304   1.4   34:25 /usr/libexec/opendirectoryd
+    1  18560   0.5   34:29 /sbin/launchd
+  114  52064   0.4   34:25 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+  479  19280   0.1   34:08 /usr/libexec/findmylocateagent
+   90  10048   0.1   34:25 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                    20585.
-Pages active:                                 140258.
-Pages inactive:                               138604.
-Pages speculative:                              1184.
+Pages free:                                    26230.
+Pages active:                                 125117.
+Pages inactive:                               118705.
+Pages speculative:                              6181.
 Pages throttled:                                   0.
-Pages wired down:                              93766.
-Pages purgeable:                                3011.
+Pages wired down:                              94576.
+Pages purgeable:                                2114.
