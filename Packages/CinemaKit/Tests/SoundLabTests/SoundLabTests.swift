@@ -55,7 +55,7 @@ private func tone(_ frequency: Double, gain: Float, seconds: Double = 3) -> Audi
         #expect(Foley.footstep(surface, seed: 1) != Foley.footstep(surface, seed: 2))
     }
 
-    @Test("Every place has a room tone, quieter than speech", arguments: ["office", "living", "alley", "desert", "stage", "cafe", "interview", "ward", "school", "yard", "bureau", "parlour", "cinema", "vault", "castle", "roof"])
+    @Test("Every place has a room tone, quieter than speech", arguments: ["office", "living", "alley", "desert", "stage", "cafe", "interview", "ward", "school", "yard", "bureau", "parlour", "cinema", "vault", "castle", "florist", "roof"])
     func beds(set: String) {
         let level = Loudness.integrated(Ambience.bed(set: set, isNight: true, seconds: 6))
         #expect(level > -62 && level < -26, "\(set) reads \(level)")

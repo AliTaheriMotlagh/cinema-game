@@ -39,6 +39,8 @@ public extension Story {
               parts: ["a": "Christine Daaé, singer", "b": "Raoul, who loves her"], scenes: [rooftopNight], look: "cloak"),
         Story(id: "arrival", title: "Dracula: The Arrival", logline: "He has come a long way to sell somebody a house. His client comes down the stairs with a candle, and outside the wolves howl.", genre: "Horror",
               parts: ["a": "Renfield, who sells houses", "b": "Count Dracula, who buys one"], scenes: [arrivalHall], look: "nitrate"),
+        Story(id: "flower", title: "City Lights: The Flower", logline: "She was blind, and somebody has paid for her eyes. Now she gives a rose to a tramp, and her hand knows his.", genre: "Silent drama",
+              parts: ["a": "The girl with the flower shop", "b": "The tramp, who would rather go"], scenes: [flowerCorner], look: "nitrate"),
         Story(id: "cemetery", title: "Night of the Living Dead: The Cemetery", logline: "A brother frightens his sister at their father’s grave, as he did when they were small. A man walks between the stones.", genre: "Horror",
               parts: ["a": "Barbra", "b": "Johnny, her brother"], scenes: [cemeteryHill], look: "nitrate"),
     ]
@@ -350,6 +352,30 @@ private extension Story {
         ]
     )
 
+    /// She has looked at him as at somebody in a window, and then she gets hold of his hand.
+    static let flowerCorner = ScriptScene(
+        id: "flower1", set: "florist", heading: "EXT. FLOWER SHOP AT A CORNER — DAY", action: "The girl can see now, and she has a shop of her own. She waits for a rich man, because only a rich man can have paid for her eyes. A TRAMP in rags has stopped before her window and cannot stop looking at her, and that makes her laugh. He wants to get away. She steps into the door with a rose for him, and a coin.",
+        hour: 14, mood: .day, marks: ["a": "door", "b": "window"], beats: [
+            p("a", 2.4, .amused),
+            w("b", "rose", .nervous),
+            p("b", 1.3, .tender),
+            w("a", "step", .amused),
+            p("a", 3, .amused),
+            p("a", 6, .neutral),
+            p("a", 4.5, .nervous),
+            p("b", 3.4, .nervous),
+            p("a", 3, .sad),
+            l("a", "You?", .tender),
+            p("b", 7.5, .warm),
+            l("b", "You can see now?", .nervous),
+            p("b", 1.8, .warm),
+            p("a", 2.8, .tender),
+            l("a", "Yes, I can see now.", .tender),
+            p("a", 10, .tender),
+            p("b", 5, .warm),
+        ]
+    )
+
     static let cemeteryHill = ScriptScene(
         id: "cemetery1", set: "desert", heading: "EXT. CEMETERY — EVENING", action: "BARBRA has prayed. JOHNNY stands under the tree, bored, and wants to go home. Far behind them a man walks slowly.",
         hour: 17.2, mood: .day, marks: ["a": "stone", "b": "tree"], beats: [
@@ -397,6 +423,11 @@ extension FilmSource {
             freedom: "An American film of 1931. In the United States everything that came out before 1932 is free. The novel is of 1897. The play never leaves England, so nothing of this scene comes from it.",
             witness: "Seen in the film, second by second, and read on Wikiquote."
         ),
+        "flower": FilmSource(
+            "citylights", writers: "Written by Charlie Chaplin. He wrote the music too.", language: .english,
+            freedom: "An American film of 1931, and no book and no play is behind it. In the United States everything that came out before 1932 is free. Many other countries protect it longer.",
+            witness: "Read from the cards of the film, second by second.", isSilent: true
+        ),
         "cemetery": FilmSource(
             "livingdead", writers: "Written by John Russo and George A. Romero.", language: .english,
             freedom: "An American film of 1968. The cinemas got it without a copyright notice, and by the law of that time it was free from the first evening.", witness: "Heard in the film and compared with the text on Wikisource."
@@ -425,7 +456,8 @@ extension Critics {
         "author": ["a": (56, 0.45, 0.6, 0.6), "b": (26, 0.8, 0.2, 0.4)], "park": ["a": (26, 0.8, 0.2, 0.5), "b": (26, 0.8, 0.2, 0.4)],
         "murder": ["a": (45, 0.45, 0.6, 0.7), "b": (36, 0.45, 0.6, 0.7)], "ring": ["a": (36, 0.6, 0.6, 0.4), "b": (32, 0.55, 0.5, 0.5)],
         "thousand": ["a": (54, 0.45, 0.65, 0.6), "b": (26, 0.8, 0.2, 0.4)], "mask": ["a": (27, 0.75, 0.2, 0.5), "b": (46, 0.3, 0.95, 0.85)], "oath": ["a": (27, 0.75, 0.2, 0.5), "b": (46, 0.35, 0.9, 0.85)],
-        "rooftop": ["a": (27, 0.75, 0.2, 0.5), "b": (32, 0.65, 0.35, 0.6)], "arrival": ["a": (29, 0.75, 0.25, 0.45), "b": (45, 0.3, 0.95, 0.9)], "cemetery": ["a": (25, 0.75, 0.2, 0.5), "b": (26, 0.6, 0.4, 0.3)],
+        "rooftop": ["a": (27, 0.75, 0.2, 0.5), "b": (32, 0.65, 0.35, 0.6)], "arrival": ["a": (29, 0.75, 0.25, 0.45), "b": (45, 0.3, 0.95, 0.9)],
+        "flower": ["a": (25, 0.85, 0.1, 0.65), "b": (36, 0.85, 0.1, 0.5)], "cemetery": ["a": (25, 0.75, 0.2, 0.5), "b": (26, 0.6, 0.4, 0.3)],
     ]
 }
 
@@ -569,6 +601,23 @@ extension Staging {
         ], gaits: [0: .slow, 9: .slow, 12: .slow, 14: .slow], together: [0, 14], noises: [
             .init("howl", .after(7, 0.5), gain: -4), .init("howl", .after(10, 0.3), gain: -7),
         ]),
+        "flower1": Staging(moves: [], wants: [
+            "a": "You are the girl. He is funny, and you are in a good mood. You want to give him something. And then you hold a hand that you know.",
+            "b": "You are the tramp. She sees you as you are, and that must not be. You want to go, and you cannot take your eyes off her.",
+        ], acts: [
+            0: Act("idle_breathe_03", again: 20, right: SIMD3(-0.05, 1.28, 0.55)),
+            // He takes it, and she has it no more.
+            2: Act("idle_breathe_03", left: SIMD3(0.06, 1.12, 0.24), right: SIMD3(0.14, 1.27, 0.52), wears: "caspar_rose", gives: "stella"),
+            // Her hand goes up his sleeve and lies on his coat, as it did when she could not see.
+            6: Act("idle_breathe_03", left: SIMD3(0.03, 1.36, 0.52), right: SIMD3(-0.04, 1.09, 0.36)),
+            8: Act("idle_breathe_03", left: SIMD3(0.085, 1.5, 0.08), right: SIMD3(-0.04, 1.08, 0.36)),
+            // She holds his hand as one holds something that must not get lost again.
+            15: Act("idle_breathe_03", left: SIMD3(0.03, 1.18, 0.3), right: SIMD3(-0.04, 1.21, 0.28)),
+        ], rests: [
+            "step": Act("idle_breathe_03", left: SIMD3(0.04, 1.05, 0.36), right: SIMD3(-0.04, 1.09, 0.36)),
+            // The rose at his mouth, and the other hand in hers.
+            "rose": Act("idle_breathe_03", left: SIMD3(0.05, 1.06, 0.33), right: SIMD3(-0.05, 1.53, 0.17)),
+        ], wears: ["a": "stella_rose"], gaits: [1: .slow, 3: .slow]),
         "cemetery1": Staging(moves: [], wants: [
             "a": "You are Barbra. You have always been afraid here. You want him to stop, and you want to go home.",
             "b": "You are Johnny. You have driven for three hours and you are bored. You want to see her jump, as she used to.",
@@ -762,6 +811,22 @@ extension Original {
             Cut(.before(17, 1.5), 9, film: 687, why: "First we see the spider, and then he speaks of it. So we know at once who of the two is the fly."),
             Cut(.before(17, 0.3), 7, film: 690), Cut(.after(17, 0.3), 8, film: 697), Cut(.after(19, 0.6), 7, film: 700),
         ], brightness: 0),
+        "flower1": Original(from: 5056, to: 5140, views: [
+            View("Both before the shop", .master, from: SIMD3(0.35, 1.35, 3.1), to: SIMD3(0.35, 1.1, -1.6), lens: 35),
+            View("The girl, over his shoulder", .overA, from: SIMD3(-0.88, 1.64, -0.72), to: SIMD3(0.56, 1.4, -1.44), lens: 42),
+            View("The hands", .insert, from: SIMD3(1.14, 1.48, -0.62), to: SIMD3(0.2, 1.14, -1.42), lens: 46),
+            View("The tramp with the rose", .closeB, from: SIMD3(1.24, 1.56, -0.72), to: SIMD3(0.06, 1.58, -1.42), lens: 44),
+            View("The girl, nearer", .closeA, from: SIMD3(-0.72, 1.62, -0.88), to: SIMD3(0.64, 1.5, -1.44), lens: 52),
+            View("The tramp, from the front", .overB, from: SIMD3(1.4, 1.58, -1.02), to: SIMD3(0.0, 1.57, -1.42), lens: 50),
+        ], cuts: [
+            Cut(.opening, 0, film: 5056),
+            Cut(.before(9, 19.9), 1, film: 5074.7, why: "She laughs at him, and she takes his hand to give him the coin. Now the film stays on her face for thirteen seconds and waits until the laugh has gone out of it. Nothing else happens."),
+            Cut(.before(9, 10.9), 2, film: 5088, why: "She has never seen this man, but for a whole film she has held this hand. So the film goes to the hands: they know it first."),
+            Cut(.before(9, 6.4), 3, film: 5093.5, why: "In the film this is no cut. Her hand goes up his arm, and the camera goes up with it until it has found his face."),
+            Cut(.before(9, 3), 1, film: 5097), Cut(.during(9), 3, film: 5103, why: "One word on a card, and his face is the answer. He nods, because he cannot say it either."),
+            Cut(.after(11, 2.1), 4, film: 5117, why: "The same place, and nearer. They have both understood it, so there is nothing left to see but their eyes."),
+            Cut(.after(14, 10.3), 5, film: 5134.5, why: "The last picture is his. We see a man who hopes, and then it is dark. What she says to it, Chaplin does not tell us, and for that reason one thinks about it for so long."),
+        ], cards: [9: 2.5, 11: 3, 14: 3], brightness: 0.2),
         "cemetery1": Original(from: 327, to: 396, views: [
             View("Johnny under the tree", .closeB, from: SIMD3(2.35, 1.4, 1.0), to: SIMD3(4.0, 1.42, 0.6), lens: 40),
             View("Barbra", .closeA, from: SIMD3(4.0, 1.55, 1.3), to: SIMD3(2.9, 1.45, 0.45), lens: 42),

@@ -182,6 +182,25 @@ public extension Crossroad {
             source: "https://en.wikipedia.org/wiki/Dracula_(1931_Spanish-language_film)"
         ),
 
+        Crossroad(
+            "citylights.voice", "You are Charlie Chaplin, Hollywood, 1928.",
+            "You write a film about a tramp and a blind girl. Meanwhile the cinemas put up loudspeakers, and everybody wants to hear people talk. Your tramp has never said a word, and the whole world understands him. What do you do?",
+            [took("Not one word, but music and noises on the film", "The words stood on cards. For the music he hummed his tunes, and Arthur Johnston wrote them down: more than a hundred pieces, and the first score of his own. He gave the talking films three years. In that he was wrong, and his silent film still brought in more than four million dollars."),
+             perhaps("Let them all speak, the tramp too", "Perhaps people would have come to hear him once. But he belongs to no country, and with his first sentence he would have come from somewhere. Chaplin was worried about that himself."),
+             perhaps("Let the others speak, and only he is silent", "Perhaps it would have been the clever way between the two. But then he is a man who cannot speak, and no longer one who does not have to.")],
+            lesson: "What is new is no order. Ask what your story gains by it and what it loses. And see to it that the answer is yours to give: Chaplin could say no, because he paid for his film himself, and a part of the company that showed it was his.",
+            source: "https://en.wikipedia.org/wiki/City_Lights"
+        ),
+        Crossroad(
+            "citylights.girl", "You are Charlie Chaplin, November 1929.",
+            "You have been filming for almost a year. In the middle of a scene your leading lady asks whether she may go, because she has an appointment with her hairdresser. She is the girl on whom the whole film depends, and the two of you do not like each other. What do you do?",
+            [took("Call her back, and pay her more", "Virginia Cherrill came back, asked for more money and got 75 dollars a week. Then they shot the end, and with that Chaplin was happy, and with her."),
+             tried("Take somebody else for the part", "He did that first. He sent her away and tried it with Georgia Hale, and seven minutes of it still exist. But with a new girl he would have had to shoot a year of work again."),
+             perhaps("Say nothing, and let her go for an hour", "Perhaps the day would have been saved. Nobody knows whether she would have asked again the next day.")],
+            lesson: "What is on film already weighs more than who was right. Before you send somebody away, count the scenes in which one can see them.",
+            source: "https://en.wikipedia.org/wiki/City_Lights"
+        ),
+
         // MARK: Haji Agha
 
         Crossroad(

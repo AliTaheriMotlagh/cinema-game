@@ -71,13 +71,13 @@ extension ChipTests {
             #expect(abs(open - closed - 1) < 0.12)
         }
 
-        @Test("Every set renders a picture with something in it", arguments: ["office", "living", "alley", "desert", "stage", "cafe", "interview", "ward", "school", "yard", "bureau", "parlour", "cinema", "vault", "castle", "roof"])
+        @Test("Every set renders a picture with something in it", arguments: ["office", "living", "alley", "desert", "stage", "cafe", "interview", "ward", "school", "yard", "bureau", "parlour", "cinema", "vault", "castle", "florist", "roof"])
         func sets(id: String) throws {
-            let manifest = try bench.content.manifest(id), isByDay = ["living", "desert", "yard", "school"].contains(id)
+            let manifest = try bench.content.manifest(id), isByDay = ["living", "desert", "yard", "school", "florist"].contains(id)
             #expect(manifest.marks.count >= 4)
             var c = CameraState(position: SIMD3(0.3, 1.5, 4), focalLength: 28)
             c.aim(at: SIMD3(0, 1.3, -1))
-            c.exposure = ExposureSettings(tStop: 4, exposureIndex: 800, neutralDensity: id == "desert" || id == "yard" ? 5 : id == "living" || id == "school" ? 2 : 0)
+            c.exposure = ExposureSettings(tStop: 4, exposureIndex: 800, neutralDensity: id == "desert" || id == "yard" || id == "florist" ? 5 : id == "living" || id == "school" ? 2 : 0)
             let state = StageState(set: id, camera: c, atmosphere: Atmosphere(hour: isByDay || id == "stage" ? 15 : 23))
             let image = try bench.photograph(Setup(state: state), people: [:], poses: [:], width: 320)
             #expect(image.width == 320)
@@ -217,7 +217,7 @@ extension ChipTests {
         }
 
         /// The two spare bits of a normal say how little light gets there. Without them the sky shines on teeth from inside.
-        @Test("No light gets into a mouth from the inside", arguments: ["anna", "bruno", "kian", "navid", "yusef", "laleh", "anton", "bare", "magnus", "felix", "frank", "helen", "ines", "julian", "leo", "mara", "mina", "nora", "otis", "ruth", "sam", "theo", "viktor", "walter"])
+        @Test("No light gets into a mouth from the inside", arguments: ["anna", "bruno", "kian", "navid", "yusef", "laleh", "anton", "bare", "magnus", "felix", "stella", "caspar", "stella_rose", "caspar_rose", "frank", "helen", "ines", "julian", "leo", "mara", "mina", "nora", "otis", "ruth", "sam", "theo", "viktor", "walter"])
         func mouths(_ cast: String) throws {
             struct Listing: Decodable { var vertexCount: Int }
             let folder = StageContent.locate().appending(path: "actors"), count = try JSONDecoder().decode(Listing.self, from: Data(contentsOf: folder.appending(path: "\(cast).json"))).vertexCount

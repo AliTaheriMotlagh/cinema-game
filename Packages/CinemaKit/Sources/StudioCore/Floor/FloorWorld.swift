@@ -522,7 +522,7 @@ public struct FloorWorld: Sendable {
         out.grip = film.grip.filter { !laidAside.contains($0.id) }
         if let look { (out.atmosphere, out.practicals) = (look.atmosphere, look.practicals) }
         // Outside, and on a stage without a hall, somebody puts a lantern up, so that nobody falls over a cable in the dark.
-        let isSunny = ["desert", "yard", "roof"].contains(manifest.id) && (6.8 ... 17.6).contains(out.atmosphere.hour)
+        let isSunny = ["desert", "yard", "roof", "florist"].contains(manifest.id) && (6.8 ... 17.6).contains(out.atmosphere.hour)
         if isWorkLit, manifest.hall == nil, !isSunny { out.lights += plan.work }
         // Whoever works here is drawn as somebody who works here, and not as the cast of a scene.
         out.actors = living?.actors ?? []

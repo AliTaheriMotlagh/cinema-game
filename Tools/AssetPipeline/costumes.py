@@ -468,7 +468,7 @@ ALL = {"kian": director, "yusef": haji, "erik": phantom, "julian": evening, "ant
 FELT = {"yusef": [(98, 566, 784, 702), (628, 640, 900, 900)], "erik": [(98, 566, 784, 702), (628, 640, 900, 900)], "anton": [(98, 566, 784, 702), (628, 640, 900, 900), MASK], "bare": [(98, 566, 784, 702), (628, 640, 900, 900), MASK]}
 
 
-def grid(points, uvs, weights, turned=False):
+def grid(points, uvs, weights, turned=False, thick=0.004):
     """A cloth that is a net of points, seen from both sides. `points` is rows x columns x 3."""
     rows, columns = points.shape[:2]
     along, down = np.gradient(points, axis=1), np.gradient(points, axis=0)
@@ -482,7 +482,7 @@ def grid(points, uvs, weights, turned=False):
         faces = faces[:, ::-1]
     flat, count = points.reshape(-1, 3), rows * columns
     return {
-        "points": np.concatenate([flat, flat - normal * 0.004]), "normals": np.concatenate([normal, -normal]),
+        "points": np.concatenate([flat, flat - normal * thick]), "normals": np.concatenate([normal, -normal]),
         "uvs": np.concatenate([uvs.reshape(-1, 2)] * 2), "faces": np.concatenate([faces, faces[:, ::-1] + count]), "weights": weights * 2,
     }
 
@@ -822,7 +822,7 @@ def flower_girl(head, body, uv, vertex, world):
     lay(head, np.clip(chest * np.maximum(np.maximum(grey, stone), chain), 0, 1), skin)
     green = np.clip((head[:, :, 1] - head[:, :, 0] - 0.03) / 0.05, 0, 1)
     lay(head, green, (0.80, 0.78, 0.72))
-    swatches(head, {SILK: (0.86, 0.84, 0.79)})
+    swatches(head, {SILK: (0.90, 0.85, 0.76), GOLD: (0.070, 0.125, 0.045)})
 
 
 def vagabond(head, body, uv, vertex, world):
@@ -868,7 +868,7 @@ def vagabond(head, body, uv, vertex, world):
     chin = np.clip(spot(head, 448, 430, 190, 95, 0.9) - 0.9 * spot(head, 448, 372, 60, 20, 0.7), 0, 1)
     dots = np.random.default_rng(7).random(head.shape[:2])
     head[:, :, :3] *= (1 - chin * (0.10 + 0.30 * (dots > 0.62)))[..., None]
-    swatches(head, {STRAW: (0.115, 0.10, 0.085), RIBBON: (0.045, 0.04, 0.038)})
+    swatches(head, {STRAW: (0.115, 0.10, 0.085), RIBBON: (0.045, 0.04, 0.038), SILK: (0.90, 0.85, 0.76), GOLD: (0.070, 0.125, 0.045)})
 
 
 def old_hat(world, _, bones):
@@ -926,7 +926,62 @@ def long_skirt(world, _, bones):
     return [outward(grid(points, uvs, weights), np.array((0, 0.7, 0)))]
 
 
+def rose(hand, palm):
+    """A white rose with a short stem, half open: seven petals round a bud, a green cup under them, and two leaves."""
+    def curve(t):
+        return np.stack([0.010 * np.sin(t * 2.2) - 0.004 * t, -0.085 + 0.150 * t, 0.006 * t ** 2], -1)
+
+    out, t, a = [], np.linspace(0, 1, 9), np.linspace(0, 2 * np.pi, 9)
+    middle, top = curve(t), curve(np.array([1.0]))[0]
+    corner = lambda u, v, c: np.stack([(c[0] + (c[2] - c[0]) * np.clip(u, 0, 1)) / 900, 1 - (c[1] + (c[3] - c[1]) * np.clip(v, 0, 1)) / 900], -1)
+    thick = 0.0021 + 0.0008 * (np.arange(9) % 3 == 1)
+    points = middle[:, None] + np.stack([np.sin(a) * thick[:, None], np.zeros((9, 9)), np.cos(a) * thick[:, None]], -1)
+    out.append(outward(grid(points, corner(*np.meshgrid(a / 6.3, t), GOLD), [hand] * 81, thick=0.0004), middle.mean(axis=0)))
+
+    for foot, way, long in ((0.30, 0.6, 0.040), (0.52, 3.9, 0.034)):
+        start, ahead = curve(np.array([foot]))[0], np.array((np.sin(way), 0.55, np.cos(way)))
+        ahead /= np.linalg.norm(ahead)
+        across = np.cross(ahead, (0, 1, 0))
+        across /= np.linalg.norm(across)
+        up = np.cross(across, ahead)
+        u, v = np.meshgrid(np.linspace(0, 1, 8), np.linspace(-1, 1, 5))
+        half = long * 0.34 * np.sin(np.pi * np.clip(u * 0.94 + 0.06, 0, 1)) ** 0.8
+        points = start + (u * long)[..., None] * ahead + (v * half)[..., None] * across + (np.abs(v) * half * 0.35 - long * 0.22 * u ** 2)[..., None] * up
+        out.append(grid(points, corner(u, (v + 1) / 2, GOLD), [hand] * u.size, thick=0.0006))
+
+    # The petals: inside they are rolled round each other, and the further out, the further they have fallen open. Each one is a bowl with a round rim.
+    lean = np.array([[1, 0, 0], [0, np.cos(0.42), np.sin(0.42)], [0, -np.sin(0.42), np.cos(0.42)]])
+    rings = (
+        (2, 1.25, [(0.001, 0.004), (0.0055, 0.012), (0.0060, 0.024), (0.0042, 0.033)]), (3, 1.35, [(0.001, 0.002), (0.0095, 0.009), (0.0110, 0.022), (0.0085, 0.034)]),
+        (4, 1.30, [(0.001, 0.0), (0.0135, 0.006), (0.0165, 0.019), (0.0160, 0.034)]), (5, 1.28, [(0.001, -0.001), (0.0165, 0.003), (0.0220, 0.015), (0.0245, 0.029), (0.0275, 0.031)]),
+        (5, 1.22, [(0.001, -0.002), (0.0180, -0.001), (0.0275, 0.007), (0.0340, 0.018), (0.0385, 0.017)]),
+    )
+    for ring, (many, over, bowl) in enumerate(rings):
+        bowl = np.array(bowl)
+        steps = np.r_[0, np.cumsum(np.hypot(*np.diff(bowl, axis=0).T))]
+        steps /= steps[-1]
+        for k in range(many):
+            way = 2 * np.pi * (k + 0.41 * ring) / many + 0.18 * np.sin(5 * k + 3 * ring)
+            u, v = np.meshgrid(np.linspace(-1, 1, 13 if ring > 2 else 9), np.linspace(0, 1, 9))
+            along = v * (1 - 0.24 * np.abs(u) ** 2.6) * (1 + 0.03 * np.sin(7 * k + ring))
+            smooth = lambda column: np.interp(np.clip(along, 0, 1), np.linspace(0, 1, 25), np.convolve(np.pad(np.interp(np.linspace(0, 1, 25), steps, bowl[:, column]), 2, "edge"), np.ones(5) / 5, "valid"))
+            r, y = smooth(0) * (1 + 0.05 * np.abs(u) ** 2), smooth(1)
+            angle = way + u * over * np.pi / many * np.sin(np.pi * np.clip(0.16 + 0.62 * v, 0, 1)) ** 0.5
+            points = np.stack([np.sin(angle) * r, y, np.cos(angle) * r], -1) @ lean + top
+            out.append(grid(points, corner((u + 1) / 2, v, SILK), [hand] * u.size, thick=0.0005))
+    cup = spun([(0.0022, -0.006), (0.0052, -0.002), (0.0072, 0.004), (0.0068, 0.009), (0.002, 0.010)], (0, 0, 0), GOLD, hand, 12, tilt=lean.T)
+    out.append({**cup, "points": cup["points"] + top})
+    return [{**piece, "points": piece["points"] + np.asarray(palm), "picture": "head", "part": "things"} for piece in out]
+
+
 ALL |= {"stella": flower_girl, "caspar": vagabond}
 SEWN |= {"stella": long_skirt, "caspar": old_hat}
-STUFF |= {"stella": {SILK: (0.8, 0)}, "caspar": {STRAW: (0.92, 0), RIBBON: (0.7, 0)}}
+STUFF |= {"stella": {SILK: (0.62, 0), GOLD: (0.55, 0)}, "caspar": {STRAW: (0.92, 0), RIBBON: (0.7, 0), SILK: (0.62, 0), GOLD: (0.55, 0)}}
 FELT |= {"stella": CORNERS, "caspar": CORNERS}
+# The same person with something in their hand: every picture is the one of the person without it.
+SAME = {"stella_rose": "stella", "caspar_rose": "caspar"}
+CARRIES |= {"stella_rose": {"bone": "Carried", "at": [-0.19, 1.14, 0.30]}, "caspar_rose": {"bone": "Carried", "at": [-0.17, 1.16, 0.28]}}
+for other, person in SAME.items():
+    SEWN[other] = lambda world, faces, bones, other=other, person=person: SEWN[person](world, faces, bones) + rose({"Carried": 1.0}, CARRIES[other]["at"])
+    for table in (ALL, BODIES):
+        table[other] = table[person]

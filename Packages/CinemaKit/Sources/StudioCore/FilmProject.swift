@@ -402,7 +402,7 @@ public extension AutoCrew {
             let isLow = scene.hour < 8 || scene.hour > 16.4
             c.exposure = ExposureSettings(tStop: isDay && !isLow ? 4 : 2.8, exposureIndex: 800, neutralDensity: isDay && !isLow ? 6 : isDay && scene.hour < 12 ? 3 : 0)
             c.whiteBalance = isDay && !isLow ? 5600 : isDay && scene.hour < 12 ? 5200 : 4000
-        case "roof":
+        case "roof", "florist":
             c.exposure = ExposureSettings(tStop: isDay ? 4 : 2, exposureIndex: 800, neutralDensity: isDay ? 6 : 0)
             if isDay { c.whiteBalance = 5600 }
         default: break

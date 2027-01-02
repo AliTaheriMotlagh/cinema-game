@@ -21,6 +21,9 @@ public extension Timbre {
         // Every word by itself, as if he had all eternity for the next one.
         "magnus": Timbre(english: ["M2": 1.3, "F2": -0.3], Build(length: 1.07, pitch: -7, edge: 0.2), persian: ["parisa": 1], Build(length: 1.19, pitch: -10.5, edge: 0.2), pace: 0.78, range: 1.1),
         "felix": Timbre(english: ["M2": 0.95, "F2": 0.05], Build(length: 0.99, pitch: -4), persian: ["parisa": 0.7, "mana": 0.3], Build(length: 1.11, pitch: -7.5), pace: 1.05, range: 1.15),
+        // She asks as if she were afraid of the answer, and he answers as if nobody had asked him anything for years.
+        "stella": Timbre(english: ["F2": 0.8, "en_f2": 0.2], Build(length: 0.97, pitch: -1, breath: 0.6), persian: ["mana": 0.5, "parisa": 0.5], Build(length: 0.96, pitch: 0.8, breath: 0.6), pace: 0.96, range: 1),
+        "caspar": Timbre(english: ["M2": 0.9, "F2": 0.1], Build(length: 1, pitch: -4, breath: 0.5), persian: ["parisa": 0.6, "mana": 0.4], Build(length: 1.11, pitch: -7, breath: 0.5), pace: 0.98, range: 1.05),
         // Sixty years old, forty of them on a stage.
         "walter": Timbre(english: ["M2": 1.15, "F2": -0.15], Build(length: 1.04, pitch: -7, edge: -0.5, grain: 0.12), persian: ["parisa": 1], Build(length: 1.18, pitch: -11, edge: -0.5, grain: 0.12), pace: 0.9, range: 0.8),
         // Nobody in particular, close to the ear: the voices as they are, because they are at their best then.

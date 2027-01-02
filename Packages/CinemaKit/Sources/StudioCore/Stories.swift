@@ -248,7 +248,7 @@ public extension ScriptScene {
     static let defaultCast: [String: [String: String]] = [
         "subject1": ["a": "kian", "b": "navid"], "secret1": ["a": "laleh", "b": "navid"], "suitor1": ["a": "yusef", "b": "navid"], "screen1": ["a": "yusef", "b": "sam"], "cure1": ["a": "yusef", "b": "kian"], "lesson1": ["a": "kian", "b": "laleh"], "enlist1": ["a": "otis", "b": "navid"], "uniform1": ["a": "ruth", "b": "navid"],
         "author1": ["a": "walter", "b": "theo"], "park1": ["a": "ruth", "b": "theo"], "murder1": ["a": "otis", "b": "julian"], "ring1": ["a": "julian", "b": "ines"], "thousand1": ["a": "walter", "b": "theo"], "mask1": ["a": "ruth", "b": "anton"], "oath1": ["a": "ruth", "b": "anton"], "rooftop1": ["a": "ruth", "b": "julian"],
-        "arrival1": ["a": "felix", "b": "magnus"], "cemetery1": ["a": "ruth", "b": "sam"],
+        "arrival1": ["a": "felix", "b": "magnus"], "flower1": ["a": "stella", "b": "caspar"], "cemetery1": ["a": "ruth", "b": "sam"],
         "reel1": ["a": "walter", "b": "ines"], "reel2": ["a": "walter", "b": "ines"], "inventory1": ["a": "mara", "b": "sam"],
         "salt1": ["a": "ruth", "b": "otis"], "salt2": ["a": "ruth", "b": "otis"], "notes1": ["a": "sam", "b": "otis"], "chair1": ["a": "mara", "b": "walter"], "chair2": ["a": "mara", "b": "walter"],
         "cafe1": ["a": "ruth", "b": "theo"], "cafe2": ["a": "ruth", "b": "theo"], "inter1": ["a": "ines", "b": "julian"], "inter2": ["a": "ines", "b": "julian"], "ward1": ["a": "walter", "b": "mara"],

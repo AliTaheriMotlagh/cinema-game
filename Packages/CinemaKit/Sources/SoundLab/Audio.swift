@@ -164,6 +164,7 @@ public struct Room: Hashable, Sendable {
         case "vault": Room(seconds: 1.9, size: 1.5, brightness: 0.42, wet: 0.24)
         case "castle": Room(seconds: 2.4, size: 1.8, brightness: 0.38, wet: 0.24)
         case "cinema": Room(seconds: 0.95, size: 1.15, brightness: 0.35, wet: 0.17)
+        case "florist": Room(seconds: 0.5, size: 1.6, brightness: 0.45, wet: 0.07)
         case "roof": Room(seconds: 0.35, size: 1.7, brightness: 0.35, wet: 0.05)
         default: stage
         }

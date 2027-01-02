@@ -36,7 +36,7 @@ public struct BoomGame: FloorGame {
     public var play: ScenePlay? { run.play }
     public var isBusy: Bool { phase != .microphone && phase != .notes }
 
-    static func isInside(_ manifest: SetManifest) -> Bool { !["alley", "desert", "yard", "roof"].contains(manifest.id) }
+    static func isInside(_ manifest: SetManifest) -> Bool { !["alley", "desert", "yard", "roof", "florist"].contains(manifest.id) }
 
     // MARK: Getting ready
 

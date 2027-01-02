@@ -65,6 +65,7 @@ public struct FloorPlan: Sendable {
             case "desert": desert()
             case "yard": yard()
             case "roof": roof()
+            case "florist": florist()
             default: stage()
             }
         }
@@ -252,6 +253,35 @@ public struct FloorPlan: Sendable {
         bring("sandbag", "bag", 3.6, 3.4, turn: 0.4)
         bring("makeup", "kit", 3.75, 9.1, turn: .pi, up: 0.2)
         bring("applebox", "full", 3.75, 9.1, turn: .pi)
+    }
+
+    /// The corner with the flower shop: the scene plays along the front of the house, and the whole street behind the camera belongs to the crew.
+    private mutating func florist() {
+        posts = [
+            "bruno": Post(0.15, 4.5), "mina": Post(-0.75, 4.1, facing: 2.9), "frank": Post(2.6, 6.1, facing: -2.9), "anna": Post(3.5, 6.1, facing: -2.7), "nora": Post(1.35, 5.4, facing: -3.0),
+            "leo": Post(-2.6, 3.8, facing: 2.6), "viktor": Post(-4.0, 2.5, facing: 2.1), "helen": Post(4.5, 7.6, facing: -2.6),
+        ]
+        camera = SIMD3(0.75, 1.5, 3.4)
+        door = Post(0.3, 9.0)
+        village = Post(2.8, 6.0)
+        mirror = Post(5.3, 7.9, facing: 0)
+        corner = Post(3.2, 8.2)
+        (bell, power) = (SIMD3(1.35, 1.5, 5.4), SIMD3(-4.9, 0.6, 8.7))
+        lantern(1.8, 7.1, height: 3)
+        tables = [Post(-1.5, 8.9), Post(-2.6, 8.9)]
+        stores = [SIMD2(-4.3, 7.5), SIMD2(-4.3, 6.5), SIMD2(1.6, 9.0), SIMD2(2.6, 9.0)]
+        bring("monitor", "director", 2.8, 5.1, turn: -0.2)
+        bring("recorder", "cart", -3.0, 4.9, turn: 0.3)
+        bring("butterfly", "twelve", 5.4, 5.9, turn: -0.3)
+        bring("wardrobe", "rail", 5.9, 7.0, turn: -.pi / 2)
+        bring("power", "generator", -4.9, 8.7, turn: 0.8)
+        bring("daylight", "4k", -4.8, 3.7, turn: -2.4)
+        bring("reflector", "round", -3.4, 3.0, turn: -2.5)
+        bring("applebox", "set", 4.5, 4.5, turn: 0.3)
+        bring("cstand", "forty", 4.9, 3.5, turn: -2.4)
+        bring("sandbag", "bag", 4.3, 3.2, turn: 0.4)
+        bring("makeup", "kit", 5.3, 8.5, turn: .pi, up: 0.2)
+        bring("applebox", "full", 5.3, 8.5, turn: .pi)
     }
 
     private mutating func roof() {

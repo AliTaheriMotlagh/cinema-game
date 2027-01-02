@@ -10,7 +10,7 @@ public enum Foley {
             switch set.setFamily {
             case "alley": .wet
             case "desert": .sand
-            case "stage", "cafe", "interview", "ward", "yard", "vault", "castle": .concrete
+            case "stage", "cafe", "interview", "ward", "yard", "vault", "castle", "florist": .concrete
             case "roof": .wet
             default: .wood
             }
@@ -372,6 +372,12 @@ public enum Ambience {
             // And in the hills round it somebody makes music. Only at night, of course.
             if isNight { sprinkle(every: 6.5, seed: 143) { dice in (howl(seed: UInt64(dice.next() * 9999)), dice.pick(0.02 ... 0.055)) } }
             out = Room(seconds: 2.8, size: 1.9, brightness: 0.35, wet: 0.3).apply(out)
+        case "florist":
+            // A street of 1931 by day: motors that one hears one by one, sparrows, and the town behind them.
+            pour(.lowPass(170), .lowPass(160), gain: 0.065, seed: 151, swing: 0.3, period: 13)
+            pour(.bandPass(700, q: 0.5), .bandPass(640, q: 0.5), gain: 0.011, seed: 152, swing: 0.4, period: 7.1)
+            sprinkle(every: 5.5, seed: 153) { dice in (car(seconds: 5, seed: UInt64(dice.next() * 999)), dice.pick(0.07 ... 0.18)) }
+            if !isNight { sprinkle(every: 1.9, seed: 154) { dice in (bird(seed: UInt64(dice.next() * 9999)), dice.pick(0.012 ... 0.035)) } }
         case "yard":
             pour(.bandPass(420, q: 0.5), .bandPass(380, q: 0.5), gain: 0.022, seed: 91, swing: 0.5, period: 9.1)
             pour(.lowPass(150), .lowPass(140), gain: 0.035, seed: 92)

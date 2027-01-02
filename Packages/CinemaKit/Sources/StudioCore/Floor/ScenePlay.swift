@@ -177,6 +177,7 @@ public struct ScenePlay: Sendable {
         let item = scene.beats[beat], isMine = item.part == part, now = world.time
         // A mask comes off where it does in the film.
         if !isSaid, let face = staging.acts[beat]?.wears { world.floor.change(who(item.part)) { $0.cast = Act.face(of: CastMember.named($0.cast).id, wearing: face) } }
+        if !isSaid, let face = staging.acts[beat]?.gives, let other = other(item.part) { world.floor.change(other) { $0.cast = Act.face(of: CastMember.named($0.cast).id, wearing: face) } }
         switch item.kind {
         case .line where reading[beat].isCut && !isMine:
             // The words are gone, and a look stays in their place.

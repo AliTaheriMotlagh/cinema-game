@@ -581,16 +581,21 @@ public struct Act: Codable, Hashable, Sendable {
     public var wander: SIMD3<Float>?
     /// The face that they show from here on, by the name of its files. Whoever has no such face keeps their own.
     public var wears: String?
+    /// The face that the one opposite shows from here on: when somebody takes a flower, the other one does not have it any more.
+    public var gives: String?
 
-    public init(_ motion: String? = nil, from offset: Double = 0, again: Double? = nil, lean: Float? = nil, rise: Float? = nil, left: SIMD3<Float>? = nil, right: SIMD3<Float>? = nil, wander: SIMD3<Float>? = nil, looks sight: SIMD3<Float>? = nil, wears: String? = nil) {
-        (self.motion, self.offset, self.again, self.lean, self.rise, self.left, self.right, self.wander, self.sight, self.wears) = (motion, offset, again, lean, rise, left, right, wander, sight, wears)
+    public init(_ motion: String? = nil, from offset: Double = 0, again: Double? = nil, lean: Float? = nil, rise: Float? = nil, left: SIMD3<Float>? = nil, right: SIMD3<Float>? = nil, wander: SIMD3<Float>? = nil, looks sight: SIMD3<Float>? = nil, wears: String? = nil, gives: String? = nil) {
+        (self.motion, self.offset, self.again, self.lean, self.rise, self.left, self.right, self.wander, self.sight, self.wears, self.gives) = (motion, offset, again, lean, rise, left, right, wander, sight, wears, gives)
     }
 
-    /// Who has a second face: an actor with a mask, and what is under it. Both have the same body.
-    public static let faces: [String: Set<String>] = ["anton": ["bare"]]
+    /// Who has a second face: an actor with a mask, and what is under it, or somebody with a rose in their hand. Both have the same body.
+    public static let faces: [String: Set<String>] = ["anton": ["bare"], "stella": ["stella_rose"], "caspar": ["caspar_rose"]]
 
-    /// The files of somebody who shows a certain face. Whoever does not have it keeps their own.
-    public static func face(of member: String, wearing face: String?) -> String { face.flatMap { faces[member]?.contains($0) == true ? $0 : nil } ?? member }
+    /// The files of somebody who shows a certain face. Whoever does not have it keeps their own. Their first face is one of theirs too.
+    public static func face(of member: String, wearing face: String?) -> String {
+        let first = faces.first { $0.value.contains(member) }?.key ?? member
+        return face.flatMap { $0 == first || faces[first]?.contains($0) == true ? $0 : nil } ?? member
+    }
 
     /// Women and men do not have quite the same motions. Whoever lacks one does what comes nearest to it.
     public static func clip(_ motion: String, female: Bool) -> String {
@@ -738,7 +743,9 @@ public struct PerformanceBuilder: Sendable {
         }
         for id in tracks.keys { lay(doings[id] ?? [], staying: stays[id] ?? [], on: &tracks[id]!, isExtra: extras[id] != nil, until: busyUntil + Self.handle) }
         for actor in actors {
-            let changes = (doings[actor.id] ?? []).compactMap { one in one.act.wears.flatMap { face in Act.face(of: actor.cast, wearing: face) == face ? ActorTrack.Change(time: one.from, cast: face) : nil } }
+            let own = (doings[actor.id] ?? []).compactMap { one in one.act.wears.map { (one.from, $0) } }
+            let given = extras[actor.id] != nil ? [] : doings.filter { $0.key != actor.id && extras[$0.key] == nil }.flatMap(\.value).compactMap { one in one.act.gives.map { (one.from, $0) } }
+            let changes = (own + given).compactMap { time, face in Act.face(of: actor.cast, wearing: face) == face ? ActorTrack.Change(time: time, cast: face) : nil }
             if !changes.isEmpty { tracks[actor.id]?.changes = changes.sorted { $0.time < $1.time } }
         }
         return Performance(duration: busyUntil + Self.handle, tracks: tracks)

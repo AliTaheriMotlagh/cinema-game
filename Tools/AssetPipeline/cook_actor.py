@@ -318,7 +318,7 @@ def main():
         chosen = faces[part == number]
         if not len(chosen):
             continue
-        submeshes.append({"name": name, "model": model, "texture": f"{costumes.CLOTHES.get(actor, actor) if texture == 'body' else actor}_{texture}",
+        submeshes.append({"name": name, "model": model, "texture": f"{costumes.SAME.get(actor) or (costumes.CLOTHES.get(actor, actor) if texture == 'body' else actor)}_{texture}",
                           "indexStart": offset, "indexCount": int(chosen.size)} | ({"glow": costumes.GLOW} if name == "flame" else {}))
         indices.append(chosen.reshape(-1))
         offset += chosen.size
@@ -340,7 +340,7 @@ def main():
     # Textures: gloss maps become roughness, everything goes to ASTC.
     temporary = pathlib.Path(bpy.app.tempdir)
     jobs = []
-    for name in ("head", "body"):  # cook_hair.py makes the cut-out hair
+    for name in ("head", "body") if actor not in costumes.SAME else ():  # cook_hair.py makes the cut-out hair
         if name == "body" and actor in costumes.CLOTHES:
             continue
         stem = str(textures[name])

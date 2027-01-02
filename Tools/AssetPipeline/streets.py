@@ -131,7 +131,7 @@ class Florist:
     probes = {"low": [-5.4, 0.3, -5.2], "high": [6.4, 4.6, 8.6], "spacing": 1.05, "rays": 128, "patch": 0.5}
     FRONT = -2.4
     marks = [mark("corner", "At the corner of the house", -2.75, -1.35, 90), mark("window", "Before the window", -0.62, -1.38, 92), mark("rose", "An arm’s length from the door", -0.02, -1.42, 90),
-             mark("door", "In the door of the shop", 1.14, -1.86, -72), mark("with", "Close to the one at the window", 0.06, -1.36, -88), mark("step", "One step out of the door", 0.86, -1.44, -88),
+             mark("door", "In the door of the shop", 1.14, -1.86, -72), mark("with", "Close to the one at the window", 0.06, -1.36, -88), mark("step", "One step out of the door", 0.68, -1.44, -88),
              mark("kerb", "At the kerb", -1.5, 0.75, 160), mark("lamppost", "Beside the lamp post", -4.2, 0.35, 110), mark("display", "Before the small window", 3.1, -1.4, -96), mark("shop", "In the shop", 1.3, -3.7, 0),
              mark("street", "In the street", 1.2, 2.6, 180)]
     practicals = [practical("shop", "Lamp in the shop", [1.15, 2.42, -3.95], [0, -1, 0], (0.3, 0.3), 2600, 2850, 170), practical("display", "Lamps over the flowers", [-0.95, 2.74, -2.95], [0, -1, 0.12], (2.6, 0.2), 2400, 3000, 150, shadow=False, many=True)]
