@@ -3,3 +3,34 @@ e7dee7f Merge 3.5 [skip ci]
 PASS textures (57 s)
 PASS films-star (359 s)
 PASS look-premiere (10 s)
+FAIL package (895 s)
+Packages/CinemaKit/Tests/StageModelTests/StageModelTests.swift:123:13: warning: immutable value 'offers' was never used; consider replacing with '_' or removing it [#no-usage]
+    |             `- warning: immutable value 'offers' was never used; consider replacing with '_' or removing it [#no-usage]
+Packages/CinemaKit/Tests/StageModelTests/StageModelTests.swift:123:73: warning: immutable value 'takes' was never used; consider replacing with '_' or removing it [#no-usage]
+    |                                                                         `- warning: immutable value 'takes' was never used; consider replacing with '_' or removing it [#no-usage]
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✘ Test "A camera that moves keeps the face in the picture, and it moves without a jump" recorded an issue with 1 argument id → "star1" at InsideTests.swift:120:13: Expectation failed: (lost → 2) == 0
+↳ star1 hand loses the face 2 times
+✘ Test "A camera that moves keeps the face in the picture, and it moves without a jump" with 21 test cases failed after 5.160 seconds with 1 issue.
+✘ Test "A machine that knows its lines plays every part of every scene" recorded an issue with 1 argument one → (scene: "star1", part: "b") at FloorTests.swift:99:9: Expectation failed: (verdict.score → 85) >= 90
+↳ 85 for a good take: ["The silence 0.4682266746411482", "In the frame 1.0", "Something to play 1.0"]
+✘ Test "A machine that knows its lines plays every part of every scene" with 42 test cases failed after 208.502 seconds with 1 issue.
+✘ Test "A version that somebody takes home shows what they saw on the set, from the first word to the last" recorded an issue with 1 argument id → "star1" at InsideTests.swift:354:13: Expectation failed: (Double(jumps) → 6.0) <= (1 + (range.upperBound - range.lowerBound) / 15 → 4.152517008718535)
+↳ star1, move.circle : the picture jumps 6 times without a cut
+✘ Test "A version that somebody takes home shows what they saw on the set, from the first word to the last" with 21 test cases failed after 12.382 seconds with 1 issue.
+✘ Suite "Inside a scene" failed after 282.011 seconds with 2 issues.
+↳ /// A scene that somebody walks into and changes. Whatever the desk offers is there to be seen, does what the words under it say,
+↳ /// and answers the questions of the director in more than one way.
+✘ Test "A machine that knows the trade finishes every job" recorded an issue with 1 argument one → (task: "set.lamp", scene: "star1") at FloorTests.swift:109:83: Expectation failed: (out → Outcome(day: StudioCore.SetDay(world: StudioCore.FloorWorld(manifest: StageModel.SetManifest(id: "premiere", name: "A premiere in Hollywood, 1937", note: "A green awning from the street to the theatre, poinsettias, a crowd behind a rope, and a microphone for the radio.", isExterior: true, low: SIMD3<Float>(-4.4, 0.2, -13.6), high: SIMD3<Float>(10.6, 5.2, 5.0), reflectionCentre: SIMD3<Float>(0.6, 1.6, 1.2), materials: [StageModel.SetManifest.Material(name: "smooth_concrete_floor", model: "ground", base: Optional("smooth_concrete_floor_diff"), normal: Optional("smooth_concrete_floor_nor"), surface: Optional("smooth_concrete_floor_arm"), tint: [0.66, 0.66, 0.65], emissive: nil, roughness: 1.0, metallic: 0
+↳ The day never ended
+✘ Test "A machine that knows the trade finishes every job" with 79 test cases failed after 202.457 seconds with 1 issue.
+✘ Test "Everybody has a place on the set, and there is a way to it" recorded an issue with 1 argument set → "premiere" at FloorTests.swift:321:13: Expectation failed: (ground → Ground(origin: SIMD2<Float>(-4.75, -13.950001), cell: 0.05, width: 314, depth: 387, bodies: [0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 
+↳ No room for anna
+✘ Test "Everybody has a place on the set, and there is a way to it" with 15 test cases failed after 9.159 seconds with 1 issue.
+✘ Suite "On set" failed after 780.189 seconds with 3 issues.
+↳ /// A machine works on the walkable set the way a player does: it walks, looks, turns and presses.
+✘ Test run with 379 tests in 66 suites failed after 780.192 seconds with 5 issues.
