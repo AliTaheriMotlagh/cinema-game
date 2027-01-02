@@ -10,17 +10,23 @@ import numpy as np
 def inside(pixels, points, soft=1.5):
     """How much of every pixel lies within an outline, with an edge that is `soft` pixels wide."""
     h, w = pixels.shape[:2]
-    y, x = np.mgrid[0:h, 0:w]
+    p, out = np.asarray(points, float) * (w, h), np.zeros((h, w))
+    # Only as much of the picture as the outline can reach.
+    (x0, y0), (x1, y1) = np.floor(p.min(axis=0) - soft - 1).astype(int), np.ceil(p.max(axis=0) + soft + 1).astype(int)
+    x0, x1, r0, r1 = max(0, x0), min(w, x1), max(0, h - y1), min(h, h - y0)
+    if x0 >= x1 or r0 >= r1:
+        return out
+    y, x = np.mgrid[r0:r1, x0:x1]
     x, y = (x + 0.5), (h - y - 0.5)
-    p = np.asarray(points, float) * (w, h)
-    odd, near = np.zeros((h, w), bool), np.full((h, w), 1e9)
+    odd, near = np.zeros(x.shape, bool), np.full(x.shape, 1e9)
     for (ax, ay), (bx, by) in zip(p, np.roll(p, -1, axis=0)):
         if ay != by:
             odd ^= ((ay > y) != (by > y)) & (x < (bx - ax) * (y - ay) / (by - ay) + ax)
         dx, dy = bx - ax, by - ay
         t = np.clip(((x - ax) * dx + (y - ay) * dy) / max(dx * dx + dy * dy, 1e-9), 0, 1)
         near = np.minimum(near, np.hypot(x - ax - t * dx, y - ay - t * dy))
-    return np.clip(0.5 + np.where(odd, near, -near) / soft, 0, 1)
+    out[r0:r1, x0:x1] = np.clip(0.5 + np.where(odd, near, -near) / soft, 0, 1)
+    return out
 
 
 def box(pixels, x0, y0, x1, y1):
@@ -770,3 +776,157 @@ FELT |= {"magnus": CORNERS + [(0, 0, 900, 120)], "felix": CORNERS}
 BODIES = {"stella": "Female_Adult_11", "caspar": "Business_Male_02"}
 # Whoever is the same person in another state wears the same clothes, and needs no pictures of their own for them.
 CLOTHES = {"bare": "anton"}
+
+
+def flower_girl(head, body, uv, vertex, world):
+    """The girl with the flower shop (City Lights, 1931): a dress of soft grey blue with a white collar, light stockings and dark shoes."""
+    n = 900
+    h, w = body.shape[:2]
+    light = body[:, :, :3].mean(axis=2)
+    v, u = np.mgrid[0:h, 0:w]
+    y = (h - v - 0.5) / h * n
+    # Wool that was brown. The skin and the hands keep their colour, and the belt becomes a sash of the same cloth.
+    warm = np.clip((body[:, :, 0] - body[:, :, 2] * 1.25) / 0.12, 0, 1) * np.clip((light - 0.30) / 0.10, 0, 1)
+    legs = box(body, 0, 540 / n, 300 / n, 780 / n) + box(body, 604 / n, 540 / n, 1, 780 / n)
+    boots = box(body, 0, 780 / n, 300 / n, 1) + box(body, 604 / n, 780 / n, 1, 1)
+    hands = box(body, 0, 0, 172 / n, 242 / n) + box(body, 732 / n, 0, 1, 242 / n)
+    shoes = box(body, 130 / n, 100 / n, 302 / n, 262 / n) + box(body, 606 / n, 100 / n, 780 / n, 262 / n)
+    sash = box(body, 0, 258 / n, 302 / n, 372 / n) + box(body, 604 / n, 258 / n, 1, 372 / n)
+    neck = inside(body, [(a / n, b / n) for a, b in ((418, 474), (440, 458), (466, 458), (490, 474), (488, 492), (455, 548), (420, 492))], 3)
+    wool = np.clip(1 - legs - boots - hands - shoes - sash - neck, 0, 1)
+    dye(body, wool, (0.36, 0.42, 0.50), 0.17)
+    lay(body, np.clip(sash, 0, 1), (0.24, 0.29, 0.36))
+    for part in (legs, boots):
+        lay(body, np.clip(part, 0, 1), (0.66, 0.52, 0.42))
+    dye(body, np.clip(shoes, 0, 1), (0.07, 0.05, 0.045), 0.20)
+    # The collar lies round the opening, wide at the sides and pointed in front, and its edge is scalloped.
+    a = np.linspace(0, 2 * np.pi, 241)[:-1]
+    wide = 1 + 0.035 * np.abs(np.sin(a * 11))
+    edge = [((455 + 74 * np.sin(t) * k) / n, (492 - 62 * np.cos(t) * k + (34 * max(0, -np.cos(t)) ** 3)) / n) for t, k in zip(a, wide)]
+    collar = np.clip(inside(body, edge, 2.5) - neck, 0, 1)
+    shade = inside(body, [(x + 1.5 / n, y_ + 3.0 / n) for x, y_ in edge], 9)
+    body[:, :, :3] *= (1 - 0.35 * np.clip(shade - collar - neck, 0, 1))[..., None]
+    x = (u + 0.5) / w * n
+    weave = 0.84 + 0.035 * np.sin(x * 2.4) * np.sin(y * 2.4)
+    lay(body, collar, (0, 0, 0))
+    body[:, :, :3] += (collar * weave)[..., None] * np.array((1.0, 0.985, 0.94))
+    # No chain, no stone, and no green rings in her ears.
+    hh, hw = head.shape[:2]
+    hv, hu = np.mgrid[0:hh, 0:hw]
+    hx, hy = (hu + 0.5) / hw * n, (hh - hv - 0.5) / hh * n
+    skin = head[int(hh * (1 - 0.56)), int(hw * 0.5), :3].copy()
+    chest = np.clip((hy - 500) / 30, 0, 1) * inside(head, [(a / n, b / n) for a, b in ((0, 500), (900, 500), (900, 600), (560, 712), (470, 750), (330, 715), (200, 640), (0, 560))], 8)
+    grey = np.clip((0.10 - (head[:, :, 0] - head[:, :, 2])) / 0.05, 0, 1)
+    stone = inside(head, [(a / n, b / n) for a, b in ((412, 630), (478, 630), (478, 705), (412, 705))], 6)
+    chain = np.exp(-((hy - np.interp(hx, [0, 200, 330, 440, 560, 700, 900], [537, 548, 590, 648, 592, 550, 536])) / 9) ** 2) * (hx > 0)
+    lay(head, np.clip(chest * np.maximum(np.maximum(grey, stone), chain), 0, 1), skin)
+    green = np.clip((head[:, :, 1] - head[:, :, 0] - 0.03) / 0.05, 0, 1)
+    lay(head, green, (0.80, 0.78, 0.72))
+    swatches(head, {SILK: (0.86, 0.84, 0.79)})
+
+
+def vagabond(head, body, uv, vertex, world):
+    """A man without a home (City Lights, 1931): a suit that was once black, worn through at the elbows and patched, a collar that nobody has washed."""
+    n = 900
+    h, w = body.shape[:2]
+    light = body[:, :, :3].mean(axis=2)
+    v, u = np.mgrid[0:h, 0:w]
+    x, y = (u + 0.5) / w * n, (h - v - 0.5) / h * n
+    cloth = np.clip((0.24 - light) / 0.06, 0, 1)
+    hands = box(body, 0, 740 / n, 215 / n, 1) + box(body, 690 / n, 740 / n, 1, 1)
+    cloth = np.clip(cloth * (1 - np.clip(hands, 0, 1)), 0, 1)
+    dye(body, cloth, (0.135, 0.120, 0.105), 0.115)
+    r = np.random.default_rng(1931)
+
+    def cloudy(size):
+        small = r.random((size, size))
+        iy, ix = np.linspace(0, size - 1.001, h), np.linspace(0, size - 1.001, w)
+        y0, x0 = iy.astype(int), ix.astype(int)
+        fy, fx = (iy - y0)[:, None], (ix - x0)[None, :]
+        return (small[y0][:, x0] * (1 - fy) + small[y0 + 1][:, x0] * fy) * (1 - fx) + (small[y0][:, x0 + 1] * (1 - fy) + small[y0 + 1][:, x0 + 1] * fy) * fx
+    dust = np.clip(cloudy(9) * 0.5 + cloudy(37) * 0.35 + cloudy(150) * 0.25 - 0.52, 0, 1) * 2.2
+    lay(body, np.clip(cloth * dust * 0.55, 0, 1), (0.34, 0.29, 0.23))
+    # Patches of other cloth, with long stitches round them.
+    for px, py, size, turn, colour in ((118, 560, 30, 0.2, (0.23, 0.19, 0.15)), (790, 600, 28, -0.3, (0.16, 0.17, 0.19)), (100, 190, 34, 0.1, (0.20, 0.17, 0.12)), (770, 250, 36, -0.15, (0.24, 0.20, 0.16)), (520, 700, 24, 0.3, (0.21, 0.18, 0.16))):
+        corners = [(px + size * (a * np.cos(turn) - b * np.sin(turn)), py + size * (a * np.sin(turn) + b * np.cos(turn))) for a, b in ((-1, -0.9), (0.95, -1), (1, 0.9), (-0.9, 1))]
+        patch = inside(body, [(a / n, b / n) for a, b in corners], 3)
+        big = inside(body, [(px / n + (a - px) * 1.10 / n, py / n + (b - py) * 1.10 / n) for a, b in corners], 3)
+        lay(body, patch * 0.9, colour)
+        stitch = np.clip(big - patch, 0, 1) * (np.sin((x + y) * 1.6) > 0.1)
+        lay(body, stitch * 0.8, (0.40, 0.35, 0.28))
+    # The shirt is grey by now, and his tie is a string of black cloth.
+    shirt = box(body, 405 / n, 385 / n, 500 / n, 520 / n) * np.clip((light - 0.25) / 0.1, 0, 1)
+    sides = (box(body, 230 / n, 370 / n, 330 / n, 560 / n) + box(body, 575 / n, 370 / n, 680 / n, 560 / n) + box(body, 255 / n, 110 / n, 325 / n, 285 / n) + box(body, 580 / n, 110 / n, 650 / n, 285 / n)) * np.clip((light - 0.25) / 0.1, 0, 1)
+    dye(body, np.clip(shirt + sides, 0, 1), (0.50, 0.46, 0.38), 0.66)
+    lay(body, box(body, 300 / n, 765 / n, 590 / n, 1) * 0.9, (0.05, 0.045, 0.045))
+    # Days without a razor, and no band round his neck.
+    hh, hw = head.shape[:2]
+    hv, hu = np.mgrid[0:hh, 0:hw]
+    hx, hy = (hu + 0.5) / hw * n, (hh - hv - 0.5) / hh * n
+    band = np.clip((0.35 - head[:, :, :3].mean(axis=2)) / 0.1, 0, 1) * np.clip((hy - 535) / 8, 0, 1) * np.clip((640 - hy) / 8, 0, 1)
+    lay(head, np.clip(band * 1.6, 0, 1), head[int(hh * (1 - 0.55)), int(hw * 0.5), :3].copy())
+    chin = np.clip(spot(head, 448, 430, 190, 95, 0.9) - 0.9 * spot(head, 448, 372, 60, 20, 0.7), 0, 1)
+    dots = np.random.default_rng(7).random(head.shape[:2])
+    head[:, :, :3] *= (1 - chin * (0.10 + 0.30 * (dots > 0.62)))[..., None]
+    swatches(head, {STRAW: (0.115, 0.10, 0.085), RIBBON: (0.045, 0.04, 0.038)})
+
+
+def old_hat(world, _, bones):
+    """A soft felt hat that has been slept on: the crown is dented, and the brim hangs where it wants."""
+    head = {"Bip01 Head": 1.0}
+    middle = np.array((0.0, 1.742, 0.010))
+    rings = [(0.170, -0.004), (0.150, 0.000), (0.130, 0.002), (0.118, 0.006), (0.116, 0.030), (0.113, 0.060), (0.106, 0.088), (0.092, 0.106), (0.066, 0.113), (0.034, 0.108), (0.002, 0.104)]
+    columns = 61
+    a = np.linspace(0, 2 * np.pi, columns)
+    points, uvs = np.zeros((len(rings), columns, 3)), np.zeros((len(rings), columns, 2))
+    for i, (r, y) in enumerate(rings):
+        high = np.clip((y - 0.05) / 0.06, 0, 1)
+        out = np.clip((r - 0.118) / 0.052, 0, 1) * (i < 4)
+        bent = 1 + 0.05 * high * np.sin(2 * a + 0.6) + 0.03 * out * np.sin(3 * a)
+        points[i, :, 0], points[i, :, 2] = np.sin(a) * r * bent * 0.96, np.cos(a) * r * bent * 1.12
+        points[i, :, 1] = y + out ** 1.3 * (0.016 * np.sin(2 * a + 1.1) + 0.008 * np.sin(5 * a) - 0.010 * np.cos(a)) - high * 0.020 * np.exp(-((points[i, :, 0]) / 0.03) ** 2) - high * 0.012 * np.clip(np.cos(a), 0, 1)
+        uvs[i, :, 0] = (STRAW[0] + (STRAW[2] - STRAW[0]) * a / (2 * np.pi)) / 900
+        uvs[i, :, 1] = 1 - (STRAW[1] + (STRAW[3] - STRAW[1]) * i / (len(rings) - 1)) / 900
+    tilt = np.array([[1, 0, 0], [0, np.cos(0.10), np.sin(0.10)], [0, -np.sin(0.10), np.cos(0.10)]])
+    out = [outward(grid(points, uvs, [head] * (len(rings) * columns)), np.array((0, 0.02, 0)))]
+    band = np.zeros((2, columns, 3))
+    for i, (r, y) in enumerate(((0.1195, 0.006), (0.1180, 0.028))):
+        band[i, :, 0], band[i, :, 1], band[i, :, 2] = np.sin(a) * r * 0.96, y, np.cos(a) * r * 1.12
+    flat_uv = np.zeros((2, columns, 2))
+    flat_uv[:, :, 0], flat_uv[:, :, 1] = np.linspace(RIBBON[0] + 5, RIBBON[2] - 5, columns) / 900, 1 - np.array([[RIBBON[1] + 20], [RIBBON[3] - 20]]) / 900
+    out.append(outward(grid(band, flat_uv, [head] * (2 * columns)), np.array((0, 0.02, 0))))
+    for piece in out:
+        piece |= {"points": piece["points"] @ tilt + middle, "normals": piece["normals"] @ tilt, "picture": "head", "part": "things"}
+    return out
+
+
+def long_skirt(world, _, bones):
+    """Her skirt goes on below the knee, as skirts did in 1931: cloth that falls from the hips, with a few soft pleats, and that goes with both thighs."""
+    n = 900
+    heights = np.array([1.02, 0.98, 0.93, 0.87, 0.80, 0.72, 0.64, 0.56, 0.48, 0.41, 0.36, 0.345])
+    columns, a = 97, np.linspace(0, 2 * np.pi, 97)
+    points, uvs, weights = np.zeros((len(heights), columns, 3)), np.zeros((len(heights), columns, 2)), []
+    for i, y in enumerate(heights):
+        ring = world[(np.abs(world[:, 1] - y) < 0.025) & (np.abs(world[:, 0]) < 0.30)]
+        low = np.clip((0.98 - y) / 0.62, 0, 1)
+        middle = (ring.min(axis=0) + ring.max(axis=0)) / 2
+        turn = np.arctan2(ring[:, 0], ring[:, 2] - middle[2])
+        far = np.hypot(ring[:, 0], ring[:, 2] - middle[2])
+        for j, t in enumerate(a):
+            # As far out as the body there, and never nearer than an even fall of the cloth.
+            near = np.abs(np.angle(np.exp(1j * (turn - t)))) < 0.22
+            body = far[near].max() if near.any() else 0.0
+            fall = np.hypot(np.sin(t) * (0.185 + 0.035 * low), np.cos(t) * (0.135 + 0.055 * low))
+            r = max(body + 0.006, fall * (1 if y < 0.93 else 0)) * (1 + low * 0.045 * np.sin(11 * t + 0.5 * np.sin(2 * t)))
+            points[i, j] = (np.sin(t) * r, y, middle[2] * (1 - 0.5 * low) + np.cos(t) * r)
+            hip = float(np.interp(y, [0.62, 1.0], [0.25, 1.0]))
+            left = float(np.clip(0.5 + np.sin(t) * 0.8, 0, 1))
+            weights.append({k: w for k, w in (("Bip01 Pelvis", hip), ("Bip01 L Thigh", (1 - hip) * left), ("Bip01 R Thigh", (1 - hip) * (1 - left))) if w > 1e-3})
+        uvs[i, :, 0], uvs[i, :, 1] = np.linspace(335, 570, columns) / n, 1 - (722 + 165 * i / (len(heights) - 1)) / n
+    return [outward(grid(points, uvs, weights), np.array((0, 0.7, 0)))]
+
+
+ALL |= {"stella": flower_girl, "caspar": vagabond}
+SEWN |= {"stella": long_skirt, "caspar": old_hat}
+STUFF |= {"stella": {SILK: (0.8, 0)}, "caspar": {STRAW: (0.92, 0), RIBBON: (0.7, 0)}}
+FELT |= {"stella": CORNERS, "caspar": CORNERS}
