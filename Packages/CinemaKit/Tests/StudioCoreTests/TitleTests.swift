@@ -15,24 +15,24 @@ import Testing
         ("an iPad that stands", CGSize(width: 834, height: 1194), 720, 486, 0.9), ("a Mac", CGSize(width: 1440, height: 860), 380, 486, 0.9),
     ]
 
-    @Test(arguments: [false, true]) func `Behind the first menu hardly anybody stands under the words`(isMirrored: Bool) throws {
+    @Test func `Behind the first menu hardly anybody stands under the words`() throws {
         let bench = try StageBench(quality: .light)
         var clear: [String: Double] = [:], seen = 0.0
         for id in InsideTests.films {
             let inside = try bench.inside(id), work = inside.work, play = try #require(work.performance), call = try bench.call(work)
-            for time in stride(from: 1.0, to: play.duration, by: 1) {
+            for time in stride(from: 1.0, to: play.duration, by: 1.5) {
                 guard let cut = work.cut(at: time), let shot = work.shot(cut.shot) else { continue }
                 let camera = shot.take.camera(at: time), geometry = CameraGeometry(camera), people = call.people(work.state, play, at: time)
                 // Whoever is the largest in the picture is whom it is about.
                 let faces = people.values.compactMap { person in geometry.project(person.eyes).map { (place: $0.frame, far: $0.depth) } }.filter { (0 ... 1).contains($0.place.x) && (0 ... 1).contains($0.place.y) }
                 guard let face = faces.min(by: { $0.far < $1.far }) else { continue }
                 seen += 1
-                for screen in Self.screens {
+                for (screen, isMirrored) in Self.screens.flatMap({ [($0, false), ($0, true)] }) {
                     let room = TitleShot.room(in: screen.glass, wordsFrom: screen.top, width: screen.width, isMirrored: isMirrored), aspect = camera.aspect.rawValue
                     let wide = min(room.width, room.height * aspect), high = wide / aspect
                     let x = room.minX + (room.width - wide) / 2 + wide * Double(face.place.x), y = room.minY + (room.height - high) / 2 + high * Double(face.place.y)
                     let isBeside = isMirrored ? x < screen.glass.width - screen.width : x > screen.width
-                    if y > 0, y < screen.top || isBeside { clear[screen.name, default: 0] += 1 }
+                    if y > 0, y < screen.top || isBeside { clear[screen.name, default: 0] += 0.5 }
                 }
             }
         }

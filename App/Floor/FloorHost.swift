@@ -343,7 +343,7 @@ final class FloorHost {
         }
         guard let happened = day?.step(dt, lead: Walker.Wish(go: go, isRunning: isRunning), yaw: eye.yaw, pitch: eye.pitch, turned: wheel), let world = day?.world, let me = world.player, let body = world.people[FloorWorld.player] else { return }
         let neck = SIMD3(me.place.x, body.chin.y - 0.08, me.place.y), interest = day?.partner.flatMap { world.people[$0]?.eyes }
-        eye.follow(neck, velocity: me.walker.velocity, interest: interest, isLed: world.bound != nil, dt: dt, ground: world.floor.ground, ceiling: world.manifest.hall == nil ? 6 : 5)
+        eye.follow(neck, velocity: me.walker.velocity, interest: interest, isLed: world.bound != nil, dt: dt, ground: world.floor.ground, ceiling: world.manifest.hall == nil ? 6 : 5, lamps: world.bulks)
         for thing in happened { hear(thing) }
         if let far = life.step(dt, world) { game.sound.play(far.noise.audio(.shared, seed: UInt64(steps + 1)), at: far.place, gain: far.gain) }
         if bot == nil, hands.walk != .zero { first?.walk(metres: simd_length(me.walker.velocity) * dt) }

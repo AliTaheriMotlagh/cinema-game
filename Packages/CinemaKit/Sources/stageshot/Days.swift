@@ -47,7 +47,7 @@ enum Days {
             let happened = day.step(dt, lead: .init(go: hands.go), yaw: eye.yaw, pitch: eye.pitch, turned: hands.wheel)
             work += Date().timeIntervalSince(last)
             steps += 1
-            if let me = day.world.player, let neck = day.world.people[FloorWorld.player] { eye.follow(SIMD3(me.place.x, neck.chin.y - 0.08, me.place.y), velocity: me.walker.velocity, interest: day.partner.flatMap { day.world.people[$0]?.eyes }, isLed: day.world.bound != nil, dt: dt, ground: day.world.floor.ground, ceiling: ceiling) }
+            if let me = day.world.player, let neck = day.world.people[FloorWorld.player] { eye.follow(SIMD3(me.place.x, neck.chin.y - 0.08, me.place.y), velocity: me.walker.velocity, interest: day.partner.flatMap { day.world.people[$0]?.eyes }, isLed: day.world.bound != nil, dt: dt, ground: day.world.floor.ground, ceiling: ceiling, lamps: day.world.bulks) }
             var isOver = false
             for thing in happened {
                 switch thing {
@@ -184,7 +184,7 @@ enum Days {
             for case let .look(yaw, pitch) in day.step(dt, lead: .init(go: hands.go), yaw: eye.yaw, pitch: eye.pitch, turned: hands.wheel) { (eye.yaw, eye.pitch) = (yaw, pitch) }
             guard let me = day.world.player, let body = day.world.people[FloorWorld.player] else { return }
             let neck = SIMD3<Float>(me.place.x, body.chin.y - 0.08, me.place.y), interest = day.partner.flatMap { day.world.people[$0]?.eyes }
-            eye.follow(neck, velocity: me.walker.velocity, interest: interest, isLed: day.world.bound != nil, dt: dt, ground: day.world.floor.ground, ceiling: ceiling)
+            eye.follow(neck, velocity: me.walker.velocity, interest: interest, isLed: day.world.bound != nil, dt: dt, ground: day.world.floor.ground, ceiling: ceiling, lamps: day.world.bulks)
         }
         while let at = moments.first {
             moments.removeFirst()
@@ -258,7 +258,7 @@ enum Days {
                 for act in hands.acts { day.act(act) }
                 eye.turn(hands.turn)
                 for case let .look(yaw, pitch) in day.step(dt, lead: .init(go: hands.go), yaw: eye.yaw, pitch: eye.pitch, turned: hands.wheel) { (eye.yaw, eye.pitch) = (yaw, pitch) }
-                if let me = day.world.player, let neck = day.world.people[FloorWorld.player] { eye.follow(SIMD3(me.place.x, neck.chin.y - 0.08, me.place.y), velocity: me.walker.velocity, dt: dt, ground: day.world.floor.ground, ceiling: 5) }
+                if let me = day.world.player, let neck = day.world.people[FloorWorld.player] { eye.follow(SIMD3(me.place.x, neck.chin.y - 0.08, me.place.y), velocity: me.walker.velocity, dt: dt, ground: day.world.floor.ground, ceiling: 5, lamps: day.world.bulks) }
                 if day.world.time >= metered {
                     metered = day.world.time + 0.5
                     _ = try bench.photograph(day, from: nil, width: 192)

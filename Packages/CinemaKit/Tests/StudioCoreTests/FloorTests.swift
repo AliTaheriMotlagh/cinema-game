@@ -294,8 +294,12 @@ import Wording
             let here = ground.nearest(place)
             for turn in 0 ..< 16 {
                 var eye = Companion(behind: Float(turn) * .pi / 8)
-                for _ in 0 ..< 60 { eye.follow(SIMD3(here.x, 1.5, here.y), isLed: true, dt: 1 / 30, ground: ground, ceiling: 5) }
+                for _ in 0 ..< 60 { eye.follow(SIMD3(here.x, 1.5, here.y), isLed: true, dt: 1 / 30, ground: ground, ceiling: 5, lamps: world.bulks) }
                 let at = SIMD2(eye.camera.position.x, eye.camera.position.z), wall: Float = 0.2
+                // Nor does it stand in a lamp, unless the player has their head in it as well.
+                for lamp in world.bulks where simd_distance(SIMD3(lamp.x, lamp.y, lamp.z), SIMD3(here.x, 1.6, here.y)) > lamp.w + 1.1 {
+                    #expect(simd_distance(SIMD3(lamp.x, lamp.y, lamp.z), eye.camera.position) > lamp.w - 0.06, "From \(here) the eye goes into the lamp at \(lamp)")
+                }
                 #expect(at.x > hall.low.x - wall && at.x < hall.high.x + wall && at.y > hall.low.z - wall && at.y < hall.high.z + wall, "From \(here) the eye goes to \(at)")
                 // It looks past the shoulder, so a corner beside the head does not count.
                 let yaw = Float(turn) * .pi / 8 + .pi, shoulders = [0, 0.2, 0.42].map { here + SIMD2(cos(yaw), -sin(yaw)) * $0 }

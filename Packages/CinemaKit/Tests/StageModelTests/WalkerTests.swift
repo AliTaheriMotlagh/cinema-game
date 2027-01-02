@@ -65,6 +65,20 @@ struct WalkerTests {
         #expect(Companion.hidden(by: SIMD2(0.1, 0.3), from: SIMD2(0.2, 0.6), to: me) == 0)
     }
 
+    @Test func `The eye behind somebody goes round no corner, but it keeps out of a lamp`() {
+        func eye(_ lamps: [SIMD4<Float>]) -> SIMD3<Float> {
+            var eye = Companion(behind: .pi)
+            for _ in 0 ..< 90 { eye.follow([0, 1.5, 0], dt: 1 / 30, ground: Self.floor([]), ceiling: 5, lamps: lamps) }
+            return eye.camera.position
+        }
+        let free = eye([]), softbox = SIMD4<Float>(free.x + 0.1, free.y + 0.1, free.z - 0.2, 0.7)
+        #expect(free.z > 2.3)
+        let now = eye([softbox])
+        #expect(simd_distance(now, [softbox.x, softbox.y, softbox.z]) > 0.69 && now.z > 0.9, "The eye is at \(now)")
+        #expect(eye([SIMD4(free.x + 1.5, free.y, free.z, 0.7)]) == free, "A lamp beside the way is in nobody's way")
+        #expect(eye([SIMD4(0.4, 1.6, 0.6, 0.5)]) == free, "Whoever stands with the head in a lamp sees it anyway")
+    }
+
     @Test func `The way leads round whatever stands there`() throws {
         let table = (at: SIMD2<Float>(0, 0), radius: Float(1)), ground = Self.floor([table]), start = SIMD2<Float>(-3, 0.1), goal = SIMD2<Float>(3, -0.1)
         #expect(!ground.isClear(from: start, to: goal) && ground.isFree(start) && !ground.isFree(.zero))

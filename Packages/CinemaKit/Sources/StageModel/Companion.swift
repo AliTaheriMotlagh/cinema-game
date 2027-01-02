@@ -46,7 +46,8 @@ public struct Companion: Sendable {
 
     /// One moment further on. `neck` is where the neck of the walker is, `ceiling` how high the eye may go, and `interest`
     /// somebody they are talking to, who belongs in the picture as well. `isLed` is for eyes that lead something: they only turn by hand.
-    public mutating func follow(_ neck: SIMD3<Float>, velocity: SIMD2<Float> = .zero, interest: SIMD3<Float>? = nil, isLed: Bool = false, dt: Float, ground: Ground, ceiling: Float) {
+    /// `lamps` are the balls of air that lamps on their stands take up, with their radius last: no floor plan knows of them.
+    public mutating func follow(_ neck: SIMD3<Float>, velocity: SIMD2<Float> = .zero, interest: SIMD3<Float>? = nil, isLed: Bool = false, dt: Float, ground: Ground, ceiling: Float, lamps: [SIMD4<Float>] = []) {
         rest += dt
         let speed = simd_length(velocity)
         closeness += ((interest == nil ? 0 : 1) - closeness) * (1 - exp(-dt * 2))
@@ -82,13 +83,25 @@ public struct Companion: Sendable {
         let shoulder = floor + right * aside, back = SIMD2(sin(yaw), cos(yaw)) * cos(pitch)
         // A little shorter than the way to the wall. In at once, out again in its own time.
         let distance = distance * (1 - closeness * 0.36)
-        let open = ground.sight(from: shoulder, to: shoulder + back * distance, margin: 0.16) * distance
+        var open = ground.sight(from: shoulder, to: shoulder + back * distance, margin: 0.16) * distance
+        let start = SIMD3(shoulder.x, at.y + 0.1, shoulder.y), way = SIMD3(back.x, -sin(pitch), back.y)
+        for lamp in lamps { if let hit = Self.meets(lamp, from: start, way: way), hit > Self.nearLamp { open = min(open, hit) } }
         // With a wall at one's back the eye comes right up to the head, and never through the wall.
         let nearest = Self.nearest(from: shoulder, back: back, ground: ground), wanted = max(nearest, min(distance, open))
         reach += (wanted - reach) * (1 - exp(-dt * (wanted < reach ? 22 : 2.4)))
         if reach > open { reach = max(nearest, open) }
         top = ceiling
         base = ground.height(at: shoulder + back * reach) + 0.22
+    }
+
+    /// A lamp that is nearer than this does not push the eye into the head.
+    private static let nearLamp: Float = 0.9
+
+    /// Metres along a way until it enters a ball, if it does.
+    private static func meets(_ ball: SIMD4<Float>, from start: SIMD3<Float>, way: SIMD3<Float>) -> Float? {
+        let gap = SIMD3(ball.x, ball.y, ball.z) - start, along = simd_dot(gap, way), beside = simd_length_squared(gap) - along * along
+        guard along > 0, beside < ball.w * ball.w else { return nil }
+        return along - (ball.w * ball.w - beside).squareRoot()
     }
 
     /// Where the eye comes to rest behind somebody who stands there and looks that way.

@@ -513,6 +513,14 @@ public struct FloorWorld: Sendable {
         }
     }
 
+    /// The air that the lamps take up, for the eye behind the player: in the middle of a softbox one sees nothing but cloth.
+    public var bulks: [SIMD4<Float>] {
+        lamps.map { lamp in
+            let kind = Fixture.named(lamp.fixture)
+            return SIMD4(lamp.position, Float(max(kind.width, kind.height)) / 2 + 0.14)
+        }
+    }
+
     /// The set as it burns right now, for whoever draws it: the lamps that are up, the lights of the hall, the camera where it stands.
     public func state(like film: StageState) -> StageState {
         var out = film

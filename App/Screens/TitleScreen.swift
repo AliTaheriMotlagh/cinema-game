@@ -127,7 +127,7 @@ struct TitleScreen: View {
         if reduceMotion { projector.glance(at: projector.duration * 0.4) } else { projector.play(isSilent: true) }
         frame()
         projector.onEnd = { Task { await rewind() } }
-        LaunchPlan.log("the title shows \(scene.id)")
+        LaunchPlan.log("the title shows \(scene.id)\(reduceMotion ? ", and nothing moves" : "")")
         withAnimation(.easeOut(duration: 1.2)) { isLit = true }
     }
 

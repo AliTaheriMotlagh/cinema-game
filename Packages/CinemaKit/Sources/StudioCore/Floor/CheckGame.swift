@@ -73,10 +73,20 @@ public struct CheckGame: FloorGame {
 
     private mutating func getReady(_ world: inout FloorWorld) {
         phase = .ready
+        turnToCart(&world)
         world.goal = nil
         world.choices = []
         world.title = "Your eyes stay on the picture"
         world.hint = "First the eyes of the actor, then the brightest place, then the darkest, then the edges. And again from the beginning."
+    }
+
+    /// The player and their eye turn to the table with the drives, so that they see what they are working on.
+    private func turnToCart(_ world: inout FloorWorld) {
+        guard let cart = world.plan.equipment.first(where: { $0.item == "drives" }) else { return }
+        let gap = SIMD2(cart.position.x, cart.position.z) - world.place
+        guard simd_length(gap) > 0.2 else { return }
+        world.floor.command(FloorWorld.player, [.face(atan2(gap.x, gap.y))])
+        world.happenings.append(.look(yaw: atan2(-gap.x, -gap.y) + 0.2, pitch: -0.2))
     }
 
     private mutating func wait(_ world: inout FloorWorld) {
@@ -249,6 +259,7 @@ public struct CheckGame: FloorGame {
     private mutating func takeCard(_ world: inout FloorWorld) {
         phase = .copy
         world.stopPerforming()
+        turnToCart(&world)
         world.title = "How do you copy it?"
         world.hint = "Red tape on the card means: this is the only one."
         world.perform([.line("mina", "Here is the card. Everything that we have shot is on it, and nowhere else.".said, .determined)])
