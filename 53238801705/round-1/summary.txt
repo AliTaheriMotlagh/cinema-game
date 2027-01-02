@@ -1,0 +1,2 @@
+4822b66 The test that talks to Frank looks round until he stands beside the keys, and does not press a key that lies over him
+try-InsideLyingInPersian on iPhone 17e, iOS-26-5
