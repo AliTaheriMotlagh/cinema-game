@@ -3,3 +3,6 @@ f48ce60 The sun gets under the brim of his hat
 PASS textures (12 s)
 PASS films-flower (289 s)
 PASS scenes (10 s)
+PASS mac (378 s)
+Packages/CinemaKit/Sources/StageModel/Stairs.swift:30:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+Packages/CinemaKit/Sources/StageModel/Stairs.swift:36:5: warning: 'public' modifier is redundant for instance method declared in a public extension
