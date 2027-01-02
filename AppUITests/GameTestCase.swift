@@ -5,30 +5,17 @@ import XCTest
 @MainActor
 class GameTestCase: XCTestCase {
     private nonisolated(unsafe) var isStuck = false
-    private var game: XCUIApplication?
 
     override nonisolated func record(_ issue: XCTIssue) {
         if issue.compactDescription.contains("Failed to terminate") { isStuck = true; return }
         // Whoever reads the log of a check has no picture of it, so the fault says what there was on the glass.
         var told = issue
-        if Thread.isMainThread { told.compactDescription += MainActor.assumeIsolated { onTheGlass() } }
+        if Thread.isMainThread { told.compactDescription += MainActor.assumeIsolated { Glass.names() } }
         super.record(told)
     }
 
-    /// The names of everything that is to be seen just now.
-    private func onTheGlass() -> String {
-        guard let game, let all = try? game.snapshot() else { return "" }
-        var names: [String] = []
-        func look(_ one: any XCUIElementSnapshot) {
-            if !one.identifier.isEmpty, one.frame.width > 1, !names.contains(one.identifier) { names.append(one.identifier) }
-            one.children.forEach(look)
-        }
-        look(all)
-        return " — on the glass: " + String(names.joined(separator: ", ").prefix(900))
-    }
-
     func start(_ app: XCUIApplication) {
-        game = app
+        Glass.game = app
         for _ in 1 ... 3 {
             isStuck = false
             app.launch()
@@ -46,5 +33,23 @@ class GameTestCase: XCTestCase {
             if XCTWaiter().wait(for: [isListening], timeout: 5) == .completed { break }
         }
         field.typeText(text)
+    }
+}
+
+/// What there is on the glass of the game that is being tried. It belongs to no test, because a fault can be told from anywhere.
+@MainActor
+private enum Glass {
+    static var game: XCUIApplication?
+
+    /// The names of everything that is to be seen just now.
+    static func names() -> String {
+        guard let game, let all = try? game.snapshot() else { return "" }
+        var names: [String] = []
+        func look(_ one: any XCUIElementSnapshot) {
+            if !one.identifier.isEmpty, one.frame.width > 1, !names.contains(one.identifier) { names.append(one.identifier) }
+            one.children.forEach(look)
+        }
+        look(all)
+        return " — on the glass: " + String(names.joined(separator: ", ").prefix(900))
     }
 }
