@@ -1,14 +1,14 @@
-42685 1524608 132.5   02:41 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
- 1990   2256   1.8   23:59 /bin/bash
-47592   1888   0.7   00:00 ps
-    1  18800   0.7   26:03 /sbin/launchd
-  126  23872   0.6   25:59 /usr/libexec/opendirectoryd
- 1006  19456   0.2   24:55 /opt/hca/hosted-compute-agent
+42685 1583744  47.9   06:51 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+  298  20560  12.8   30:03 /System/Library/PrivateFrameworks/GeoServices.framework/Versions/A/XPCServices/com.apple.geod.xpc/Contents/MacOS/com.apple.geod
+  301  16416   9.4   30:03 /usr/libexec/trustd
+  117   9824   8.7   30:09 /usr/libexec/diskarbitrationd
+    1  18240   7.8   30:13 /sbin/launchd
+  187  14128   3.6   30:07 /System/Library/Frameworks/Security.framework/Versions/A/XPCServices/authd.xpc/Contents/MacOS/authd
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                     3958.
-Pages active:                                 138977.
-Pages inactive:                               137583.
-Pages speculative:                               861.
+Pages free:                                    20585.
+Pages active:                                 140258.
+Pages inactive:                               138604.
+Pages speculative:                              1184.
 Pages throttled:                                   0.
-Pages wired down:                             114647.
-Pages purgeable:                                 469.
+Pages wired down:                              93766.
+Pages purgeable:                                3011.
