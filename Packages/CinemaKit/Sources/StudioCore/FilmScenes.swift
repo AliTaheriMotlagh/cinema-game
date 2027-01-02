@@ -642,7 +642,7 @@ extension Staging {
             11: Act(lean: 0.08, left: SIMD3(0.18, 1.3, 0.52), right: SIMD3(-0.2, 1.34, 0.52)),
             12: Act(lean: -0.04, left: SIMD3(0.28, 1.34, 0.34), right: SIMD3(-0.28, 1.38, 0.34)),
         ], averted: ["a"], backs: ["hand", "table", "chest"], rests: [
-            "hand": Act("crouch_idle", looks: SIMD3(0.40, 0.95, 0.12)),
+            "hand": Act("crouch_idle", looks: SIMD3(0.62, 1.16, 0.22)),
         ], extras: [
             Extra("fritz", "Fritz, who helps him", played: "kian", at: "behind", [0: Act("idle_breathe_03", lean: 0.22, looks: SIMD3(0.45, 0.95, 0.1)), 8: Act("idle_nervous_01", lean: 0.16)]),
             // Left, up and ahead are those of somebody who lies on their back here: away from the camera, towards the head, and up to the roof.

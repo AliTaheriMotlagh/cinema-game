@@ -75,7 +75,7 @@ square_brick_paving, square_tiled_wall, terrazzo_tiles, wood_floor, yellow_brick
 
 ## Actors and movement: Microsoft Rocketbox
 
-Source: https://github.com/microsoft/Microsoft-Rocketbox, revision `0943055db6ec570bcef9f2c8b41c9e5467c808f9`. Licence: MIT. Twenty-five of its avatars
+Source: https://github.com/microsoft/Microsoft-Rocketbox, revision `0943055db6ec570bcef9f2c8b41c9e5467c808f9`. Licence: MIT. Twenty-six of its avatars
 play the cast and the crew under names of our own, and its motion clips are the base of their movement. The library asks research work
 to cite Gonzalez-Franco et al., "The Rocketbox Library and the Utility of Freely Available Rigged Avatars", Frontiers in
 Virtual Reality, 2020, doi 10.3389/frvir.2020.561558.
