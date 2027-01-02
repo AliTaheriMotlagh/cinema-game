@@ -4,7 +4,8 @@ import simd
 
 /// A place an actor can be told to stand or sit.
 public struct Mark: Codable, Hashable, Identifiable, Sendable {
-    public enum Posture: String, Codable, Sendable { case stand, sit }
+    /// Whoever lies is on their back, with the feet at the mark and the head behind them.
+    public enum Posture: String, Codable, Sendable { case stand, sit, lie }
 
     public var id: String
     public var label: String

@@ -90,6 +90,7 @@ public struct FloorPlan: Sendable {
         "cinema": [Shelf(0.42, 0.903, 1.0, turn: 1.4), Shelf(0.42, 0.903, -0.7, turn: 1.7), Shelf(-0.95, 1.103, 0.5, turn: 1.5)],
         "vault": [Shelf(2.62, 1.007, 1.0, turn: 1.4), Shelf(-2.86, 1.265, -1.4, turn: 1.3), Shelf(1.74, 1.414, -0.72, turn: 1.8)],
         "castle": [Shelf(2.72, 0.787, 2.28, turn: 0.4), Shelf(3.2, 0.787, 2.45, turn: -0.5)],
+        "tower": [Shelf(2.88, 0.843, 1.1, turn: -0.4), Shelf(3.06, 0.843, 0.95, turn: 0.5)],
         "roof": [Shelf(-5.62, 0.47, -0.62, turn: 0.5), Shelf(-3.3, 0.321, 0.72, turn: 0.2)],
     ]
 
@@ -374,6 +375,7 @@ public struct FloorPlan: Sendable {
         ],
         "vault": [Seat("organ", SIMD3(0.5, 0.26, -1.3), facing: .pi / 2, from: SIMD2(-0.06, -1.3))],
         "castle": [Seat("chair", SIMD3(3.35, 0, 1.25), facing: -2.06, from: SIMD2(2.85, 0.85))],
+        "tower": [Seat("bench", SIMD3(-2.98, 0, 1.35), facing: 1.9548, from: SIMD2(-2.45, 1.2)), Seat("bench2", SIMD3(-2.98, 0, 2.05), facing: 2.0595, from: SIMD2(-2.45, 1.95))],
         "roof": [Seat("chair.left", SIMD3(2.33, -0.01, 0.92), facing: -2.62), Seat("chair.right", SIMD3(3.5, -0.01, 0.75), facing: -0.35)],
     ]
 }

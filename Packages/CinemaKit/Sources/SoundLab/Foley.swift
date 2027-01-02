@@ -10,7 +10,7 @@ public enum Foley {
             switch set.setFamily {
             case "alley": .wet
             case "desert": .sand
-            case "stage", "cafe", "interview", "ward", "yard", "vault", "castle", "florist": .concrete
+            case "stage", "cafe", "interview", "ward", "yard", "vault", "castle", "tower", "florist": .concrete
             case "roof": .wet
             default: .wood
             }
@@ -372,6 +372,14 @@ public enum Ambience {
             // And in the hills round it somebody makes music. Only at night, of course.
             if isNight { sprinkle(every: 6.5, seed: 143) { dice in (howl(seed: UInt64(dice.next() * 9999)), dice.pick(0.02 ... 0.055)) } }
             out = Room(seconds: 2.8, size: 1.9, brightness: 0.35, wet: 0.3).apply(out)
+        case "tower":
+            // The storm moves away over the hills. In here the machines have been switched off, and their copper still hums and ticks.
+            rain(0.30)
+            pour(.lowPass(120), .lowPass(130), gain: 0.07, seed: 161, swing: 0.5, period: 15)
+            hum(60, gain: 0.0030)
+            sprinkle(every: 3.6, seed: 162) { dice in (spark(seed: UInt64(dice.next() * 9999)), dice.pick(0.012 ... 0.04)) }
+            sprinkle(every: 13, seed: 163) { dice in (Foley.made(.thunder), dice.pick(0.05 ... 0.12)) }
+            out = Room(seconds: 1.9, size: 1.6, brightness: 0.45, wet: 0.25).apply(out)
         case "florist":
             // A street of 1931 by day: motors that one hears one by one, sparrows, and the town behind them.
             pour(.lowPass(170), .lowPass(160), gain: 0.065, seed: 151, swing: 0.3, period: 13)
@@ -418,6 +426,22 @@ public enum Ambience {
             return Float(sin(2 * .pi * 880 * t) * shape)
         }
         return Audio(mono: samples, pan: -0.5)
+    }
+
+    /// What is left in a machine finds its way out: a handful of tiny cracks, each quicker than the last.
+    private static func spark(seed: UInt64) -> Audio {
+        var dice = Dice(seed), out = Audio(seconds: 0.5), t = 0.01, gap = 0.07
+        while t < 0.42 {
+            let f = Double(dice.pick(2600 ... 6400)), loud = dice.pick(0.35 ... 1)
+            let samples = (0 ..< Int(0.012 * Audio.rate)).map { i -> Float in
+                let s = Double(i) / Audio.rate
+                return (Float(sin(2 * .pi * f * s)) * 0.5 + dice.noise()) * Float(exp(-s / 0.0016)) * loud
+            }
+            out.add(Audio(mono: samples, pan: Double(seed % 160) / 100 - 0.8), at: t, gain: 1)
+            t += gap * Double(dice.pick(0.5 ... 1.5))
+            gap *= 0.86
+        }
+        return out
     }
 
     private static func drop(_ frequency: Float, seed: UInt64) -> Audio {

@@ -162,6 +162,7 @@ public struct Room: Hashable, Sendable {
         case "bureau": Room(seconds: 0.38, size: 0.4, brightness: 0.35, wet: 0.13)
         case "parlour": Room(seconds: 0.45, size: 0.55, brightness: 0.35, wet: 0.14)
         case "vault": Room(seconds: 1.9, size: 1.5, brightness: 0.42, wet: 0.24)
+        case "tower": Room(seconds: 1.7, size: 1.5, brightness: 0.5, wet: 0.2)
         case "castle": Room(seconds: 2.4, size: 1.8, brightness: 0.38, wet: 0.24)
         case "cinema": Room(seconds: 0.95, size: 1.15, brightness: 0.35, wet: 0.17)
         case "florist": Room(seconds: 0.5, size: 1.6, brightness: 0.45, wet: 0.07)

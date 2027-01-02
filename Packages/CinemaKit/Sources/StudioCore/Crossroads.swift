@@ -182,6 +182,17 @@ public extension Crossroad {
             source: "https://en.wikipedia.org/wiki/Dracula_(1931_Spanish-language_film)"
         ),
 
+        // MARK: Frankenstein
+
+        Crossroad(
+            "frankenstein.again", "You work for Universal, 1937.",
+            "Six years ago Frankenstein filled the cinemas, and you want to show it once more. But since 1934 no film comes out without the seal of an office, and the office wants to have things out of it: every sentence with the word God, a part of the scene with the torch, and the moment in which the girl falls into the lake. What do you do?",
+            [took("Do it, and cut it out of the only negative", "The film came out again, and what had been cut away was gone for about fifty years. Then it came back piece by piece: the lake was found in an archive in Britain in the eighties, and all of what Henry screams after “It’s alive” is heard again only since 1999."),
+             perhaps("Cut a copy, and leave the negative as it is", "Perhaps it would have cost a few hundred dollars more, and a shelf. Nobody would have had to search for fifty years. Today everybody does it like this, and a file is copied more quickly than a film."),
+             perhaps("Leave it as it is, and do not show it", "Perhaps the film would have stayed whole, and forgotten. Instead a new audience saw it, and two years later Universal made the next one.")],
+            lesson: "Whoever pays may ask for another version, and often you have to make it. But it is a version. What you have shot stays where it is, whole, and somewhere else a second time.",
+            source: "https://catalog.afi.com/Film/3925-FRANKENSTEIN"
+        ),
         Crossroad(
             "citylights.voice", "You are Charlie Chaplin, Hollywood, 1928.",
             "You write a film about a tramp and a blind girl. Meanwhile the cinemas put up loudspeakers, and everybody wants to hear people talk. Your tramp has never said a word, and the whole world understands him. What do you do?",

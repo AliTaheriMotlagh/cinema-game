@@ -284,8 +284,14 @@ public final class ActorRig: Sendable {
         }
     }
 
+    /// From the space of a body into the room. Whoever lies on their back looks up, and their head is where their back was.
+    static func turn(_ facing: Float, lies: Bool) -> simd_quatf {
+        let upright = simd_quatf(angle: facing, axis: SIMD3(0, 1, 0))
+        return lies ? upright * simd_quatf(angle: -.pi / 2, axis: SIMD3(1, 0, 0)) : upright
+    }
+
     public func pose(
-        blends: [Blend], over gestures: [Blend] = [], library: ClipLibrary, position: SIMD3<Float>, facing: Float, lean: Float = 0, look: Look?, reaches: [Reach] = [], grip: Float? = nil, treads: [Tread] = [], footing: Footing? = nil, morphs: [Float]
+        blends: [Blend], over gestures: [Blend] = [], library: ClipLibrary, position: SIMD3<Float>, facing: Float, lean: Float = 0, lies: Bool = false, look: Look?, reaches: [Reach] = [], grip: Float? = nil, treads: [Tread] = [], footing: Footing? = nil, morphs: [Float]
     ) -> BodyPose {
         var root = SIMD3<Float>.zero
         var local: [simd_quatf]?
@@ -309,7 +315,7 @@ public final class ActorRig: Sendable {
             for (i, slot) in clipBone.enumerated() where upper[i] && slot >= 0 { current[slot] = simd_slerp(current[slot], s.rotations[slot], gesture.weight) }
             local = current
         }
-        let turn = simd_quatf(angle: facing, axis: SIMD3(0, 1, 0))
+        let turn = Self.turn(facing, lies: lies)
         let count = manifest.bones.count
         var positions = [SIMD3<Float>](repeating: .zero, count: count)
         var rotations = [simd_quatf](repeating: turn, count: count)

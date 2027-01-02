@@ -284,6 +284,8 @@ puts them together), `cook_set.py` for sets, `paint_backings.py` and
    head, named in `Act.faces`. `Act(wears:)` shows it from that beat on, and `Staging.wears` from the beginning. Put the cut on the same moment.
    Everybody turns to the other one at their mark. Where the film wants a back, the mark goes into `Staging.backs`.
    `gaits` says who walks slowly, `together` during which walk the next beat begins, and `noises` what is heard in the film besides words and steps.
+   A mark with the posture `lie` is for somebody who lies on their back: the feet are at the mark, the head is behind them, and `left`, `up` and `ahead` of an
+   `Act` go with the body, so `ahead` is the ceiling. They do not breathe, and an arm that they lift goes up slowly.
    Something that an actor always has in the right hand belongs to the costume: `CARRIES` in `costumes.py` says where the hand holds it, and where its flame is.
 5. **Compare.** `stageshot film <folder> <story>` shoots it. Lay its pictures beside those of the film, shot by shot. The crew lights from
    the side where there is more room. When the faces are dark from where the film stood, `isLitForViews` brings the light round to its cameras.

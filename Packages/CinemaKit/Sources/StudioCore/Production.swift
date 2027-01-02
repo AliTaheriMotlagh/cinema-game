@@ -163,6 +163,7 @@ public extension FilmProject {
         case "thousand": ScoreSettings(tempo: 104, minor: 0.15, tension: 0.15, density: 0.4, seed: 151)
         case "rooftop": ScoreSettings(tempo: 60, minor: 0.85, tension: 0.4, density: 0.3, seed: 157)
         case "arrival": ScoreSettings(tempo: 50, minor: 0.95, tension: 0.5, density: 0.18, seed: 197)
+        case "alive": ScoreSettings(tempo: 56, minor: 0.9, tension: 0.6, density: 0.2, seed: 211)
         case "flower": ScoreSettings(tempo: 62, minor: 0.35, tension: 0.05, density: 0.4, seed: 199)
         case "cemetery": ScoreSettings(tempo: 54, minor: 0.95, tension: 0.65, density: 0.15, seed: 163)
         // Scripts that are offered to nobody any more.

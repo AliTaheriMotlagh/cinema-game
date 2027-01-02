@@ -223,8 +223,14 @@ public struct InsideWish: Hashable, Identifiable, Sendable {
             InsideWish(.listener, "b", "She speaks of a monster, and he does not know yet whether he believes her. Show me his face while she tells him."),
             InsideWish(.wrong, "a", "Below this roof lives a monster, and it is listening. Even the stones should know it."),
         ],
+        "alive1": [
+            InsideWish(.strong, "a", "For half a minute he is the most powerful man in the world. Let me look up to him."),
+            InsideWish(.listener, "b", "Everybody looks at the hand. Show me the one who only looks at his friend."),
+            InsideWish(.wrong, "a", "He is happy, and it will cost him everything. I want to feel it before he does."),
+            InsideWish(.doubt, "b", "Is he afraid for his friend, or is he afraid of him? He could not tell you himself. Leave it open."),
+        ],
         "flower1": [
-            InsideWish(.thought, "a", "She holds his hand, and she stops laughing. I want to be so near that I see it when she knows."),
+            InsideWish(.doubt, "a", "“Yes, I can see now.” Is she happy, or had she hoped for somebody else? She does not know it herself. Do not tell me."),
             InsideWish(.small, "b", "He stands before her in rags, and he would like to sink into the ground. Make him as small as he feels."),
             InsideWish(.listener, "b", "“You?” It is her word, and his face is the answer. I want to see him while she says it."),
             InsideWish(.stranger, "b", "For her he is a hat and an old coat, and nothing else. Show him to me as she sees him before she takes his hand."),

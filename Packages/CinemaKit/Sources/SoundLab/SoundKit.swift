@@ -96,7 +96,7 @@ public final class SoundKit: @unchecked Sendable {
         guard let bed = recorded("beds/\(name).flac") else { return Ambience.bed(set: set, isNight: isNight, seconds: seconds) }
         var out = bed
         // The living room has a clock, and everyone who ever recorded there knows it.
-        if ["cafe", "school", "yard", "roof", "interview", "ward", "cinema", "vault", "castle", "florist"].contains(set) { out.add(Ambience.bed(set: set, isNight: isNight, seconds: out.duration, isBare: true), at: 0) }
+        if ["cafe", "school", "yard", "roof", "interview", "ward", "cinema", "vault", "castle", "tower", "florist"].contains(set) { out.add(Ambience.bed(set: set, isNight: isNight, seconds: out.duration, isBare: true), at: 0) }
         if set == "living" || set == "parlour" { for i in stride(from: 0.0, to: out.duration - 0.2, by: 1) { out.add(Ambience.tick(Int(i).isMultiple(of: 2)), at: i, gain: 0.05) } }
         return out.duration < seconds ? out.looped(to: seconds) : out
     }

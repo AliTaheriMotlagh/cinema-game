@@ -25,9 +25,9 @@ public final class Troupe: Sendable {
         for actor in actors {
             guard let rig = rigs[actor.cast] else { continue }
             let place = performance.tracks[actor.id]?.place(at: time) ?? (actor.position, actor.facing, 0, 0, .normal)
-            let isSeated = (performance.tracks[actor.id]?.stance(at: time) ?? actor.posture) == .sit && place.stride == 0
+            let stance = performance.tracks[actor.id]?.stance(at: time) ?? actor.posture, isSeated = stance == .sit && place.stride == 0
             let isLow = place.stride == 0 && performance.tracks[actor.id]?.clips.last { $0.time <= time }?.clip.contains("crouch") == true
-            heads[actor.id] = place.position + SIMD3(0, rig.manifest.height * (isSeated ? 0.66 : isLow ? 0.6 : 0.935), 0)
+            heads[actor.id] = stance == .lie ? place.position - SIMD3(sin(place.facing), 0, cos(place.facing)) * (rig.manifest.height * 0.935) : place.position + SIMD3(0, rig.manifest.height * (isSeated ? 0.66 : isLow ? 0.6 : 0.935), 0)
         }
         var poses: [String: BodyPose] = [:]
         for (order, actor) in actors.enumerated() {
@@ -78,13 +78,16 @@ public final class Troupe: Sendable {
                 blends.append(.init(clip: clip, time: place.walked / speed, weight: place.stride))
             }
         }
-        let look = look(track, time: time, heads: heads, own: own, seed: seed, walking: place.stride)
+        // Whoever lies there does not shift from one leg to the other, and looks at nobody.
+        let lies = track.stance(at: time) == .lie
+        if lies { for i in blends.indices { blends[i].time = track.clips.first?.offset ?? 0 } }
+        let look = lies ? nil : look(track, time: time, heads: heads, own: own, seed: seed, walking: place.stride)
         let gestures = (track.gestures ?? []).filter { time > $0.time && time < $0.time + $0.duration }.map {
             ActorRig.Blend(clip: $0.clip, time: time - $0.time + $0.offset, weight: $0.weight(at: time))
         }
         return rig.pose(
-            blends: blends, over: gestures, library: library, position: place.position, facing: place.facing, lean: track.lean(at: time) * (1 - place.stride), look: look,
-            reaches: grasps(track, time: time, position: place.position, facing: place.facing), grip: grip, treads: track.treads ?? [], footing: footing, morphs: track.face(at: time, seed: seed)
+            blends: blends, over: gestures, library: library, position: place.position, facing: place.facing, lean: lies ? 0 : track.lean(at: time) * (1 - place.stride), lies: lies, look: look,
+            reaches: grasps(track, time: time, position: place.position, facing: place.facing, lies: lies), grip: grip, treads: lies ? [] : track.treads ?? [], footing: footing, morphs: track.face(at: time, seed: seed)
         )
     }
 
@@ -127,13 +130,14 @@ public final class Troupe: Sendable {
     }
 
     /// Where the hands are that hold on to something.
-    private func grasps(_ track: ActorTrack, time: Double, position: SIMD3<Float>, facing: Float) -> [ActorRig.Reach] {
+    private func grasps(_ track: ActorTrack, time: Double, position: SIMD3<Float>, facing: Float, lies: Bool) -> [ActorRig.Reach] {
         guard let grasps = track.grasps else { return [] }
-        let turn = simd_quatf(angle: facing, axis: SIMD3(0, 1, 0))
+        // An arm that somebody lifts who lies there goes up slowly.
+        let turn = ActorRig.turn(facing, lies: lies), pace = lies ? 2.6 : 0.4
         return [ActorTrack.Grasp.Hand.left, .right].compactMap { hand in
             guard let i = grasps.lastIndex(where: { $0.hand == hand && $0.time <= time }) else { return nil }
             let now = grasps[i], last = grasps[..<i].last { $0.hand == hand }, before = last?.place
-            let x = Float(min(1, (time - now.time) / 0.4)), eased = x * x * (3 - 2 * x)
+            let x = Float(min(1, (time - now.time) / pace)), eased = x * x * (3 - 2 * x)
             guard let place = now.place ?? before else { return nil }
             let from = now.place != nil ? before : nil, at = from.map { $0 + (place - $0) * eased } ?? place
             let weight: Float = now.place == nil ? 1 - eased : before == nil ? eased : 1

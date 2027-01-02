@@ -145,6 +145,23 @@ import Testing
         #expect(owners == ["a", "b"])
     }
 
+    @Test("Whoever lies on a table lies still on their back, feet at the mark, and an arm that goes up goes up slowly")
+    func lies() throws {
+        let troupe = try Troupe(content: LocationTests.folder.deletingLastPathComponent(), cast: ["adam"]), id = ActorState.extra + "body", bed: SIMD3<Float> = [1, 0.9, 0]
+        let actor = ActorState(id: id, cast: "adam", position: bed, facing: .pi / 2, posture: .lie)
+        var builder = PerformanceBuilder(actors: [actor, ActorState(id: "a", cast: "adam", position: [0, 0, 2], facing: 0)], isFemale: [:])
+        builder.extras = [id: [0: Act(right: [-0.58, 1.01, -0.1]), 1: Act(right: [-0.4, 1.08, 0.22])]]
+        let play = builder.build([SceneCue("a", .pause(3), .nervous), SceneCue("a", .pause(5), .afraid)]), rig = try #require(troupe.rigs["adam"])
+        func pose(_ time: Double) throws -> BodyPose { try #require(troupe.poses([actor], performance: play, time: time)[id]) }
+        let first = try pose(0.5), head = first.positions[rig.head], foot = first.positions[rig.legs[0][2]]
+        #expect(head.x < bed.x - 1.4 && abs(head.z - bed.z) < 0.15 && abs(head.y - bed.y) < 0.15, "The head is at \(head)")
+        #expect(abs(foot.x - bed.x) < 0.2 && abs(foot.y - bed.y) < 0.15, "A foot is at \(foot)")
+        let late = try pose(7.5), hands = try stride(from: 0.5, to: 7.5, by: 0.1).map { try pose($0).positions[rig.rightHand] }
+        #expect(simd_distance(head, late.positions[rig.head]) < 0.005, "Nobody breathes on this table, and nobody shifts their weight")
+        #expect(hands[0].z > bed.z + 0.4 && hands.last!.y > hands[0].y + 0.25, "The hand hangs over the edge at \(hands[0]), and goes up to \(hands.last!)")
+        #expect(zip(hands, hands.dropFirst()).allSatisfy { simd_distance($0, $1) < 0.05 }, "The hand jumps")
+    }
+
     @Test("Hands on keys are never still, and somebody who has fallen stays down whatever is said")
     func stays() throws {
         let floor = Mark(id: "rug", label: "", position: [0, 0, 1], facing: 0), keys = Act(left: [0.2, 0.8, 0.4], right: [-0.2, 0.8, 0.4], wander: [0.1, 0.04, 0.03])

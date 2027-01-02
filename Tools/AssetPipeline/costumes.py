@@ -609,6 +609,87 @@ def traveller(head, body, uv, vertex, world):
     swatches(head, {STRAW: (0.60, 0.55, 0.46), RIBBON: (0.02, 0.018, 0.02)})
 
 
+def blurred(pixels, reach):
+    """The colours of a picture without what is smaller than `reach` pixels."""
+    out = pixels[:, :, :3].astype(float)
+    for axis in (0, 1, 0, 1):
+        sums = np.cumsum(np.concatenate([np.take(out, [0] * (reach + 1), axis=axis), out, np.take(out, [-1] * reach, axis=axis)], axis=axis), axis=axis)
+        k = 2 * reach + 1
+        out = (np.take(sums, range(k, sums.shape[axis]), axis=axis) - np.take(sums, range(sums.shape[axis] - k), axis=axis)) / k
+    return out
+
+
+def maker(head, body, uv, vertex, world):
+    """Henry Frankenstein (1931): a white coat over dark trousers, and a smooth, pale face that has not slept."""
+    n = 900
+    h, w = head.shape[:2]
+    # The beard goes: skin from the forehead comes to the chin, in the shade that the chin is in.
+    k, up = w / n, 252
+    rows, columns = slice(int(h - 470 * k), int(h - 392 * k)), slice(int(340 * k), int(560 * k))
+    higher = slice(rows.start + int(up * k), rows.stop + int(up * k))
+    chin = head.copy()
+    chin[rows, columns, :3] = head[higher, columns, :3][::-1] * np.array((0.80, 0.79, 0.80))
+    beard = inside(head, [(a / n, b / n) for a, b in ((345, 428), (375, 418), (420, 405), (448, 417), (470, 405), (512, 418), (552, 430), (548, 452), (450, 458), (352, 452))], 16)
+    lay_over = lambda amount, what: head.__setitem__((slice(None), slice(None), slice(0, 3)), head[:, :, :3] + (what[:, :, :3] - head[:, :, :3]) * amount[..., None])
+    lay_over(beard, chin)
+    # What was left of it on the cheeks and the neck is shaved.
+    jaw = inside(head, [(a / n, b / n) for a, b in ((262, 335), (380, 345), (400, 322), (495, 322), (515, 345), (610, 350), (640, 420), (560, 500), (450, 520), (330, 500), (245, 420))], 22)
+    lips = spot(head, 449, 364, 50, 20, 0.35)
+    smooth = blurred(head, 9)
+    shaved = jaw * (1 - lips)
+    lay_over(0.82 * shaved, smooth)
+    lay_over(0.45 * shaved, np.broadcast_to(np.array((0.66, 0.50, 0.41)), head[:, :, :3].shape))
+    v, u = np.mgrid[0:h, 0:w]
+    x, y = (u + 0.5) / w * n, (h - v - 0.5) / h * n
+    light = head[:, :, :3].mean(axis=2)
+    warm = np.clip((head[:, :, 0] - head[:, :, 2] * 1.18) / 0.06, 0, 1) * np.clip((light - 0.30) / 0.15, 0, 1) * np.clip((640 - y) / 10, 0, 1)
+    grey = head[:, :, :3] @ np.array((0.3, 0.55, 0.15))
+    for c, tone in enumerate((1.10, 1.0, 0.90)):
+        head[:, :, c] += (grey * tone - head[:, :, c]) * 0.35 * warm
+    for side in (-1, 1):
+        head[:, :, :3] *= (1 - 0.22 * spot(head, 449 + side * 62, 272, 44, 17, 0.9) - 0.12 * spot(head, 449 + side * 105, 345, 44, 60, 0.9))[..., None]
+
+    # Dark trousers and black shoes under the coat, and no pen in its pocket.
+    h, w = body.shape[:2]
+    v, u = np.mgrid[0:h, 0:w]
+    x, y = (u + 0.5) / w * n, (h - v - 0.5) / h * n
+    legs = np.clip(box(body, 0, 0, 262 / n, 388 / n) + box(body, 637 / n, 0, 1, 388 / n), 0, 1)
+    dye(body, legs, (0.10, 0.095, 0.09), 0.80)
+    shoes = np.clip(box(body, 190 / n, 750 / n, 310 / n, 1) + box(body, 592 / n, 750 / n, 711 / n, 1) + box(body, 310 / n, 797 / n, 346 / n, 1) + box(body, 554 / n, 797 / n, 592 / n, 1), 0, 1) * np.clip((body[:, :, 2] * 1.12 - body[:, :, 0]) / 0.05 + 0.5, 0, 1)
+    dye(body, shoes, (0.035, 0.03, 0.028), 0.78)
+    pen = box(body, 534 / n, 514 / n, 545 / n, 541 / n)
+    lay(body, pen, body[int(h - 528 * h / n), int(552 * w / n), :3])
+
+
+def made(head, body, uv, vertex, world):
+    """Whoever lies on the table in Frankenstein (1931): a dark shirt, skin without blood in it, and a seam round each wrist. The face is nobody's,
+    because it lies under a cloth. Not the make-up of the film: that belongs to those who made it."""
+    n = 900
+    for picture in (head, body):
+        light = picture[:, :, :3].mean(axis=2)
+        skin = np.clip((picture[:, :, 0] - picture[:, :, 2] * 1.14) / 0.06, 0, 1) * np.clip((light - 0.22) / 0.12, 0, 1)
+        grey = picture[:, :, :3] @ np.array((0.3, 0.55, 0.15))
+        for c, tone in enumerate((0.98, 1.0, 0.88)):
+            picture[:, :, c] += (grey * tone - picture[:, :, c]) * 0.72 * skin
+    light = body[:, :, :3].mean(axis=2)
+    dye(body, np.clip((body[:, :, 2] - body[:, :, 0] - 0.03) / 0.05, 0, 1) * np.clip((light - 0.2) / 0.1, 0, 1), (0.050, 0.048, 0.050), 0.60)
+    h, w = body.shape[:2]
+    v, u = np.mgrid[0:h, 0:w]
+    x, y = (u + 0.5) / w * n, (h - v - 0.5) / h * n
+    for side in (0, 1):
+        across = np.abs(side * n - x)
+        arm = np.clip((across - 20) / 3, 0, 1) * np.clip((222 - across) / 3, 0, 1)
+        seam = 749 + 1.6 * np.sin(across * 0.17) + 0.9 * np.sin(across * 0.41 + 1) - y
+        # Sore skin on both sides, a dark cut in the middle, and thread across it.
+        body[:, :, :3] *= 1 - (arm * np.exp(-(seam / 5.5) ** 2))[..., None] * np.array((0.18, 0.42, 0.36))
+        lay(body, 0.35 * arm * np.exp(-((np.abs(seam) - 3.4) / 1.3) ** 2), (0.72, 0.66, 0.60))
+        lay(body, 0.9 * arm * np.clip(1.4 - np.abs(seam) / 0.8, 0, 1), (0.055, 0.018, 0.018))
+        k = np.round(across / 8.6)
+        lean = np.sin(k * 7.3) * 0.16
+        thread = np.clip(1.5 - np.abs(across - k * 8.6 - lean * seam) / 0.62, 0, 1) * np.clip((5.6 + np.sin(k * 3.1) - np.abs(seam)) / 0.6, 0, 1)
+        lay(body, 0.95 * arm * thread, (0.030, 0.026, 0.024))
+
+
 def spun(profile, middle, swatch, weights, sides=20, tilt=None, **more):
     """A thing off a lathe: (radius, height) from below. All of it has the colour of one corner of the picture."""
     import stagekit as kit
@@ -763,13 +844,13 @@ GLOW = [2600, 1250, 420]
 # What lies in those corners: how rough it is, and whether it is metal.
 STUFF = {"magnus": {WAX: (0.42, 0), IRON: (0.50, 0), FLAME: (0.9, 0), GOLD: (0.30, 1), RIBBON: (0.66, 0), SILK: (0.55, 0)}, "felix": {RIBBON: (0.60, 0), STRAW: (0.88, 0)}}
 # What a costume takes off: triangles of the body whose middle lies in such a corner of its picture, and above such a height.
-GONE = {"magnus": ((318, 748, 560, 900), 0.9)}
+GONE = {"magnus": ((318, 748, 560, 900), 0.9), "conrad": ((383, 793, 562, 864), 0.9)}
 # Whoever has no loose hair.
 SMOOTH = {"magnus"}
 
 # Pieces that hang on an actor besides what the model came with.
 SEWN = {"erik": cloak_and_brim, "anton": papier_mache, "bare": scalp, "magnus": cape_and_candle, "felix": hat_in_hand}
-ALL |= {"magnus": count, "felix": traveller}
+ALL |= {"magnus": count, "felix": traveller, "conrad": maker, "adam": made}
 CORNERS = [(*WAX[:2], *STRAW[2:])]
 FELT |= {"magnus": CORNERS + [(0, 0, 900, 120)], "felix": CORNERS}
 # Whoever has the body of another model under their head, with its clothes.

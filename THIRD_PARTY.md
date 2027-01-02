@@ -5,13 +5,16 @@ except where it says otherwise.
 
 ## The films that can be played
 
-Eighteen scenes of the game come from nine real films. Their words, their cards and the way they were cut are those of the film. The
+Twenty scenes of the game come from eleven real films. Their words, their cards and the way they were cut are those of the film. The
 pictures are not: they are made on the device, with actors, sets and clothes of our own. Nobody has to be asked for these films:
 
 - Safety Last! (1923), Girl Shy (1924), The Phantom of the Opera (1925, in the version of 1929) and The General (1926) came out
   before 1932 and are free in the United States.
 - Dracula (1931) is free there since 1 January 2027. The novel by Bram Stoker is of 1897. The play by Hamilton Deane and John L. Balderston
   (1924 and 1927) has no scene outside of England, so the scene in the castle takes nothing from it.
+- Frankenstein (1931) is free there since 1 January 2027. The novel by Mary Shelley is of 1818. The play by Peggy Webling, which John L. Balderston had worked
+  over, had been sold for the film and had not been printed: what the film shows of it came out with the film. The make-up of the creature and the face of
+  Boris Karloff stay out of the game: whoever lies on the table is of our own making, with a cloth over the face.
 - City Lights (1931) is free there since 1 January 2027, and Charlie Chaplin wrote it without a book or a play. Other countries protect it until the
   end of 2047, seventy years after his death. The owners claim the figure of the tramp, with his bowler hat, moustache and cane, as a trade mark: nobody
   in the game looks like him, the people of this scene are our own, and the music is ours too.

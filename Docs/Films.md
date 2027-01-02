@@ -1,13 +1,13 @@
 # The famous films in the game
 
-155 films, 32 of them Iranian. Ten of them can be played: their scenes, words, cards and cuts are in the game, because nobody has to be
+156 films, 32 of them Iranian. Eleven of them can be played: their scenes, words, cards and cuts are in the game, because nobody has to be
 asked for them. For every other film the game holds the title, the Persian title, the year of its first showing, the director, and
 where somebody learns from it. It holds none of their pictures, sounds, lines or music.
 
 Nobody finds a film here because it can be watched on the internet. Many films stand on YouTube without being free, and nearly every
 famous Iranian film has an owner. *Haji Agha, the Cinema Actor*, the only silent film of Iran that is left, is so old that by the law of Iran it has none any more.
 
-The words of the ten films lie in [Transcripts](Transcripts), with the time at which each of them comes and with a mark on whatever nobody is sure of.
+The words of the eleven films lie in [Transcripts](Transcripts), with the time at which each of them comes and with a mark on whatever nobody is sure of.
 How another one gets into the game is in [Architecture.md](Architecture.md), under "Adding a scene of a real film".
 
 Titles, years, directors and what is told about how a film was made were read on 30 and 31 December 2026, mostly on the page of each film in the
@@ -26,6 +26,7 @@ Their words, pictures and cuts are those of the film, and why nobody has to be a
 | The Phantom of the Opera (شبح اپرا) | 1925 | Rupert Julian | “The Phantom of the Opera: The Mask”, “The Phantom of the Opera: The Oath”, “The Phantom of the Opera: On the Roof” | An American film of 1925, in the version of 1929. In the United States everything that came out before 1932 is free. |
 | The General (ژنرال) | 1926 | Buster Keaton and Clyde Bruckman | “The General: The Recruiting Office”, “The General: Annabelle” | An American film of 1926. In the United States everything that came out before 1932 is free. |
 | Dracula (دراکولا) | 1931 | Tod Browning | “Dracula: The Arrival” | An American film of 1931. In the United States everything that came out before 1932 is free. The novel is of 1897. The play never leaves England, so nothing of this scene comes from it. |
+| Frankenstein (فرانکنشتاین) | 1931 | James Whale | “Frankenstein: It’s Alive” | An American film of 1931. In the United States everything that came out before 1932 is free. The novel is of 1818. The play had not been printed then, and its authors had sold it for this film: whatever the film shows of it came out with the film and is as free as the film. |
 | City Lights (روشنایی‌های شهر) | 1931 | Charlie Chaplin | “City Lights: The Flower” | An American film of 1931, and no book and no play is behind it. In the United States everything that came out before 1932 is free. Many other countries protect it longer. |
 | Haji Agha, the Cinema Actor (حاجی آقا، آکتور سینما) | 1933 | Ovanes Ohanian | “Haji Agha: The Subject”, “Haji Agha: Parvin and Parviz”, “Haji Agha: The Suitor”, “Haji Agha: The Film School”, “Haji Agha: In the Cinema”, “Haji Agha: The Cure” | Iran protects a film for thirty years after it was first shown, and a script for fifty years after its writer has died. Ohanian died in 1961 at the latest. Iran and the United States have no treaty about copyright. |
 | His Girl Friday (منشی همه‌کاره‌ی او) | 1940 | Howard Hawks | “His Girl Friday: The Ring” | An American film of 1940. Its copyright was not renewed. The play is of 1928, and its copyright ended with the year 2023. |
@@ -34,8 +35,8 @@ Their words, pictures and cuts are those of the film, and why nobody has to be a
 
 ## What was decided while they were made
 
-Twenty-one decisions behind these ten films can be made in the game (`Crossroads.swift`). They were read on 31 December 2026 and 1 January 2027 at these places, and each decision names its own:
-silentfilm.org and the catalog of the American Film Institute (*Safety Last!*), the American Society of Cinematographers (*The Phantom*), the Oregon Encyclopedia and Turner Classic Movies
+Twenty-two decisions behind these eleven films can be made in the game (`Crossroads.swift`). They were read on 31 December 2026 and 1 January 2027 at these places, and each decision names its own:
+silentfilm.org and the catalog of the American Film Institute (*Safety Last!*, *Frankenstein*), the American Society of Cinematographers (*The Phantom*), the Oregon Encyclopedia and Turner Classic Movies
 (*The General*, *His Girl Friday*), Mental Floss (*Night of the Living Dead*) and the pages of the films in the English Wikipedia. Where the sources do not agree, the game says "it is said"
 or leaves it out. What would have come of the other ways nobody knows, and the game calls it a guess.
 
@@ -95,6 +96,7 @@ or leaves it out. What would have come of the other ways nobody knows, and the g
 | Steamboat Bill, Jr. (کشتی بخار بیل جونیور) | 1928 | Charles Reisner | lesson “Do the sum first” (Stunt Coordinator) |
 | The Cameraman (فیلم‌بردار) | 1928 | Edward Sedgwick | job on the set: Hold the frame |
 | Dracula (دراکولا) | 1931 | Tod Browning | scene “Dracula: The Arrival” |
+| Frankenstein (فرانکنشتاین) | 1931 | James Whale | scene “Frankenstein: It’s Alive” |
 | City Lights (روشنایی‌های شهر) | 1931 | Charlie Chaplin | scene “City Lights: The Flower” |
 | M (ام) | 1931 | Fritz Lang | lesson “Heard, not seen” (Sound Designer) |
 | The Thief of Bagdad (دزد بغداد) | 1940 | Ludwig Berger, Michael Powell and Tim Whelan | lesson “Pull the green” (VFX Compositor) |

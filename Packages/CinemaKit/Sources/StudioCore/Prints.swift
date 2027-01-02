@@ -41,6 +41,7 @@ public extension Story {
         "mask": "In the copy that everybody can watch today this scene is black and white. A white mask, a black coat, and darkness all round them: there is one thing in the picture to look at, and everybody waits for what is behind it.",
         "oath": "In the copy that everybody can watch today this scene is black and white. Her dress is the brightest thing down here, and his coat is as dark as the room. So one sees who belongs to this place and who does not.",
         "dracula": "The film is from 1931, and it is black and white. A white face over a black cape: the face seems to come down the stairs by itself, and the dark does the rest.",
+        "frankenstein": "The film is from 1931, and it is black and white. Nearly everything is black: one lamp from the side is enough for a hand, a white coat and a few bands of metal. What you do not see in this room, you imagine.",
         "citylights": "The film is from 1931, and it is black and white. Everything he wears is dark, and the rose is white. So your eyes find it in every picture, and they find his hand with it.",
         "friday": "The film is from 1940. Colour existed by then, but it cost so much that most films did without it. Here people talk faster than anywhere else, and nothing bright pulls your eyes away from them.",
         "doa": "The film is from 1950. Colour cost much more, and a story as dark as this one does not miss it: in black and white the night may be really black.",

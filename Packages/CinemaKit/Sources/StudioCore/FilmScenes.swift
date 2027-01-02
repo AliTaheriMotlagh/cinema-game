@@ -39,6 +39,8 @@ public extension Story {
               parts: ["a": "Christine Daaé, singer", "b": "Raoul, who loves her"], scenes: [rooftopNight], look: "cloak"),
         Story(id: "arrival", title: "Dracula: The Arrival", logline: "He has come a long way to sell somebody a house. His client comes down the stairs with a candle, and outside the wolves howl.", genre: "Horror",
               parts: ["a": "Renfield, who sells houses", "b": "Count Dracula, who buys one"], scenes: [arrivalHall], look: "nitrate"),
+        Story(id: "alive", title: "Frankenstein: It’s Alive", logline: "He has sewn a man together and held him up into the storm. Now the man lies there again, and everybody looks at his hand.", genre: "Horror",
+              parts: ["a": "Henry Frankenstein, who made him", "b": "Victor Moritz, who is afraid for his friend"], scenes: [aliveTower], look: "nitrate"),
         Story(id: "flower", title: "City Lights: The Flower", logline: "She was blind, and somebody has paid for her eyes. Now she gives a rose to a tramp, and her hand knows his.", genre: "Silent drama",
               parts: ["a": "The girl with the flower shop", "b": "The tramp, who would rather go"], scenes: [flowerCorner], look: "nitrate"),
         Story(id: "cemetery", title: "Night of the Living Dead: The Cemetery", logline: "A brother frightens his sister at their father’s grave, as he did when they were small. A man walks between the stones.", genre: "Horror",
@@ -352,6 +354,26 @@ private extension Story {
         ]
     )
 
+    /// The storm is over, and nobody says a word. Then a hand moves, all by itself.
+    static let aliveTower = ScriptScene(
+        id: "alive1", set: "tower", heading: "INT. OLD WATCHTOWER, LABORATORY — NIGHT", action: "The table has come down out of the storm. Somebody lies on it, held by three bands of metal, with a cloth over the face and one hand over the edge. HENRY kneels beside the hand and does not take his eyes off it. FRITZ stands behind the table, and VICTOR sits by the wall, as he was told.",
+        hour: 23, mood: .night, marks: ["a": "hand", "b": "bench"], beats: [
+            p("a", 5, .nervous),
+            p("a", 11, .nervous),
+            p("a", 7.5, .afraid),
+            w("a", "table", .nervous),
+            l("a", "Look! It’s moving.", .nervous),
+            l("a", "It’s sha … it’s … it’s alive.", .afraid),
+            p("a", 1.4, .tender),
+            l("a", "It’s alive …", .tender),
+            l("a", "It’s alive, it’s moving, it’s alive!", .warm),
+            w("b", "chest", .afraid),
+            l("a", "It’s alive, it’s alive, it’s alive! It’s ALIVE!", .amused),
+            l("b", "Henry — in the name of God!", .afraid),
+            p("a", 2.4, .amused),
+        ]
+    )
+
     /// She has looked at him as at somebody in a window, and then she gets hold of his hand.
     static let flowerCorner = ScriptScene(
         id: "flower1", set: "florist", heading: "EXT. FLOWER SHOP AT A CORNER — DAY", action: "The girl can see now, and she has a shop of her own. She waits for a rich man, because only a rich man can have paid for her eyes. A TRAMP in rags has stopped before her window and cannot stop looking at her, and that makes her laugh. He wants to get away. She steps into the door with a rose for him, and a coin.",
@@ -423,6 +445,11 @@ extension FilmSource {
             freedom: "An American film of 1931. In the United States everything that came out before 1932 is free. The novel is of 1897. The play never leaves England, so nothing of this scene comes from it.",
             witness: "Seen in the film, second by second, and read on Wikiquote."
         ),
+        "alive": FilmSource(
+            "frankenstein", writers: "Written by Garrett Fort and Francis Edward Faragoh after the novel by Mary Shelley of 1818 and the play by Peggy Webling, which John L. Balderston had worked over.", language: .english,
+            freedom: "An American film of 1931. In the United States everything that came out before 1932 is free. The novel is of 1818. The play had not been printed then, and its authors had sold it for this film: whatever the film shows of it came out with the film and is as free as the film.",
+            witness: "Seen in the film, second by second, and read on Wikiquote."
+        ),
         "flower": FilmSource(
             "citylights", writers: "Written by Charlie Chaplin. He wrote the music too.", language: .english,
             freedom: "An American film of 1931, and no book and no play is behind it. In the United States everything that came out before 1932 is free. Many other countries protect it longer.",
@@ -457,7 +484,7 @@ extension Critics {
         "murder": ["a": (45, 0.45, 0.6, 0.7), "b": (36, 0.45, 0.6, 0.7)], "ring": ["a": (36, 0.6, 0.6, 0.4), "b": (32, 0.55, 0.5, 0.5)],
         "thousand": ["a": (54, 0.45, 0.65, 0.6), "b": (26, 0.8, 0.2, 0.4)], "mask": ["a": (27, 0.75, 0.2, 0.5), "b": (46, 0.3, 0.95, 0.85)], "oath": ["a": (27, 0.75, 0.2, 0.5), "b": (46, 0.35, 0.9, 0.85)],
         "rooftop": ["a": (27, 0.75, 0.2, 0.5), "b": (32, 0.65, 0.35, 0.6)], "arrival": ["a": (29, 0.75, 0.25, 0.45), "b": (45, 0.3, 0.95, 0.9)],
-        "flower": ["a": (25, 0.85, 0.1, 0.65), "b": (36, 0.85, 0.1, 0.5)], "cemetery": ["a": (25, 0.75, 0.2, 0.5), "b": (26, 0.6, 0.4, 0.3)],
+        "alive": ["a": (34, 0.45, 0.6, 0.35), "b": (34, 0.75, 0.3, 0.5)], "flower": ["a": (25, 0.85, 0.1, 0.65), "b": (36, 0.85, 0.1, 0.5)], "cemetery": ["a": (25, 0.75, 0.2, 0.5), "b": (26, 0.6, 0.4, 0.3)],
     ]
 }
 
@@ -600,6 +627,31 @@ extension Staging {
             "flight": Act("idle_breathe_03", right: SIMD3(-0.28, 1.4, 0.4)),
         ], gaits: [0: .slow, 9: .slow, 12: .slow, 14: .slow], together: [0, 14], noises: [
             .init("howl", .after(7, 0.5), gain: -4), .init("howl", .after(10, 0.3), gain: -7),
+        ]),
+        "alive1": Staging(moves: [], wants: [
+            "a": "You are Henry Frankenstein. They have called you mad, all of them. You want this one finger to move, and nothing else in the world.",
+            "b": "You are Victor. He is your friend, and he frightens you. You want to take him home, and you cannot look away either.",
+        ], acts: [
+            // He comes up with both fists, and he cannot keep still.
+            4: Act("idle_nervous_01", lean: 0.42, left: SIMD3(0.16, 1.02, 0.36), right: SIMD3(-0.16, 1.04, 0.38)),
+            5: Act("idle_nervous_01", lean: 0.34, left: SIMD3(0.14, 1.1, 0.34), right: SIMD3(-0.14, 1.12, 0.36)),
+            7: Act("idle_nervous_01", lean: 0.24, left: SIMD3(0.13, 1.16, 0.33), right: SIMD3(-0.13, 1.18, 0.34)),
+            8: Act("gestic_talk_excited_01", from: 1),
+            10: Act(lean: -0.06, left: SIMD3(0.3, 1.42, 0.34), right: SIMD3(-0.3, 1.46, 0.34), looks: SIMD3(0.55, 4.6, -0.4)),
+            // He gets hold of his friend from behind.
+            11: Act(lean: 0.08, left: SIMD3(0.18, 1.3, 0.52), right: SIMD3(-0.2, 1.34, 0.52)),
+            12: Act(lean: -0.04, left: SIMD3(0.28, 1.34, 0.34), right: SIMD3(-0.28, 1.38, 0.34)),
+        ], averted: ["a"], backs: ["hand", "table", "chest"], rests: [
+            "hand": Act("crouch_idle", looks: SIMD3(0.3, 0.93, 0.43)),
+        ], extras: [
+            Extra("fritz", "Fritz, who helps him", played: "kian", at: "behind", [0: Act("idle_breathe_03", lean: 0.22, looks: SIMD3(0.45, 0.95, 0.1)), 8: Act("idle_nervous_01", lean: 0.16)]),
+            // Left, up and ahead are those of somebody who lies on their back here: away from the camera, towards the head, and up to the roof.
+            Extra("body", "Somebody under a cloth", played: "adam", at: "body", [
+                0: Act(right: SIMD3(-0.58, 1.01, -0.10)), 1: Act(right: SIMD3(-0.585, 1.01, -0.085)), 2: Act(right: SIMD3(-0.575, 1.02, -0.06)),
+                4: Act(right: SIMD3(-0.50, 1.05, 0.10)), 7: Act(right: SIMD3(-0.44, 1.07, 0.17)), 10: Act(right: SIMD3(-0.38, 1.09, 0.235)),
+            ]),
+        ], gaits: [3: .slow, 9: .fast], together: [9], noises: [
+            .init("thunder", .before(4, 20), gain: -9), .init("thunder", .after(8, 0.6), gain: -6),
         ]),
         "flower1": Staging(moves: [], wants: [
             "a": "You are the girl. He is funny, and you are in a good mood. You want to give him something. And then you hold a hand that you know.",
@@ -810,6 +862,15 @@ extension Original {
             Cut(.after(10, 4.5), 2, film: 660), Cut(.after(10, 7.0), 7, film: 670), Cut(.after(10, 10.2), 8, film: 674),
             Cut(.before(17, 1.5), 9, film: 687, why: "First we see the spider, and then he speaks of it. So we know at once who of the two is the fly."),
             Cut(.before(17, 0.3), 7, film: 690), Cut(.after(17, 0.3), 8, film: 697), Cut(.after(19, 0.6), 7, film: 700),
+        ], brightness: 0),
+        "alive1": Original(from: 1574, to: 1635, views: [
+            View("The hand", .insert, from: SIMD3(0.70, 1.02, 0.86), to: SIMD3(0.43, 0.945, 0.10), lens: 54),
+            View("Henry behind the hand", .closeA, from: SIMD3(1.22, 1.0, 0.66), to: SIMD3(0.18, 1.03, 0.28), lens: 38),
+            View("The table, and all of them", .master, from: SIMD3(0.24, 1.52, 3.12), to: SIMD3(0.14, 1.2, -0.5), lens: 25.5),
+        ], cuts: [
+            Cut(.opening, 0, film: 1574, why: "For twenty seconds there is nothing but a hand, and it does nothing. Nobody is allowed to look anywhere else. When it moves at last, you have waited for it as long as he has."),
+            Cut(.before(4, 9.4), 1, film: 1598, why: "The hand is still in the picture, and now his face is behind it. One of them moves, and the other does not dare to."),
+            Cut(.before(4, 0.5), 2, film: 1608, why: "From here on the film does not cut any more. The arm goes up, he gets louder and louder, and his friends have to hold him. Every cut would let you take a breath."),
         ], brightness: 0),
         "flower1": Original(from: 5056, to: 5140, views: [
             View("Both before the shop", .master, from: SIMD3(0.35, 1.35, 3.1), to: SIMD3(0.35, 1.1, -1.6), lens: 35),
