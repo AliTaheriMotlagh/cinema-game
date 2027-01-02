@@ -1,0 +1,27 @@
+[0/1] Planning build
+Building for production...
+[0/2] Write swift-version-7974D3F7F03D5E95.txt
+[1/3] Copying fa.json
+[2/4] Write sources
+[4/5] Compiling StudioCore Breakdown.swift
+[5/6] Compiling StageBench StageBench.swift
+[6/8] Compiling stageshot Days.swift
+[6/8] Write Objects.LinkFileList
+[7/8] Linking stageshot
+Build of product 'stageshot' complete! (186.63s)
+alive1 44.8 s, T3.5 EI800 ND2
+    0.4 The hand face -3.3 ratio 1.3
+   15.9 Henry behind the hand face -3.3 ratio 1.2
+   24.8 The table, and all of them face -2.6 ratio 2.5
+Frankenstein: It’s Alive 77 4 Story 86, Direction 99, Camera 88, Light 58, Editing 69, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("One mood from first frame to last."), Wording.Phrase.Part.text("Frankenstein: It’s Alive")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   3 Row F Phrase(key: "Good scenes. I could feel the scissors.", parts: [])
+alive1 44.8 s, T3.5 EI800 ND2
+    0.4 The hand face -3.3 ratio 1.3
+   15.9 Henry behind the hand face -3.3 ratio 1.2
+   24.8 The table, and all of them face -2.6 ratio 2.5
+Frankenstein: It’s Alive 77 4 Story 86, Direction 99, Camera 88, Light 58, Editing 69, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("One mood from first frame to last."), Wording.Phrase.Part.text("Frankenstein: It’s Alive")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   3 Row F Phrase(key: "Good scenes. I could feel the scissors.", parts: [])
