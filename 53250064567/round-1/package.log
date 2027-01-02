@@ -2091,4 +2091,200 @@ PLAY cemetery1 ["camera.eyes", "camera.far", "camera.high", "camera.low", "camer
 ◇ Test "Care is worth something, and whoever has none gets home as well" started.
 ◇ Test case passing 1 argument task → "set.act" to "Care is worth something, and whoever has none gets home as well" started.
 ◇ Test case passing 1 argument task → "set.run" to "Care is worth something, and whoever has none gets home as well" started.
-◇ Test case passing 1 argument task → "set.slate" to "Care is worth something, and whoever has 
+◇ Test case passing 1 argument task → "set.slate" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.boom" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.lamp" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.frame" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.match" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.call" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.looks" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.direct" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.inside" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.focus" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.mixer" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.check" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.dolly" to "Care is worth something, and whoever has none gets home as well" started.
+◇ Test case passing 1 argument task → "set.finder" to "Care is worth something, and whoever has none gets home as well" started.
+✔ Test "Care is worth something, and whoever has none gets home as well" with 16 test cases passed after 94.422 seconds.
+◇ Test "A fader that stays where it was found loses words wherever two people talk" started.
+◇ Test case passing 1 argument scene → "subject1" to "A fader that stays where it was found loses words wherever two people talk" started.
+◇ Test case passing 1 argument scene → "secret1" to "A fader that stays where it was found loses words wherever two people talk" started.
+◇ Test case passing 1 argument scene → "suitor1" to "A fader that stays where it was found loses words wherever two people talk" started.
+◇ Test case passing 1 argument scene → "lesson1" to "A fader that stays where it was found loses words wherever two people talk" started.
+◇ Test case passing 1 argument scene → "screen1" to "A fader that stays where it was found loses words wherever two people talk" started.
+◇ Test case passing 1 argument scene → "cure1" to "A fader that stays where it was found loses words wherever two people talk" started.
+◇ Test case passing 1 argument scene → "enlist1" to "A fader that stays where it was found loses words wherever two people talk" started.
+◇ Test case passing 1 argument scene → "uniform1" to "A fader that stays where it was found loses words wherever two people talk" started.
+◇ Test case passing 1 argument scene → "author1" to "A fader that stays where it was found loses words wherever two people talk" started.
+◇ Test case passing 1 argument scene → "park1" to "A fader that stays where it was found loses words wherever two people talk" started.
+◇ Test case passing 1 argument scene → "murder1" to "A fader that stays where it was found loses words wherever two people talk" started.
+◇ Test case passing 1 argument scene → "ring1" to "A fader that stays where it was found loses words wherever two people talk" started.
+◇ Test case passing 1 argument scene → "thousand1" to "A fader that stays where it was found loses words wherever two people talk" started.
+◇ Test case passing 1 argument scene → "mask1" to "A fader that stays where it was found loses words wherever two people talk" started.
+◇ Test case passing 1 argument scene → "oath1" to "A fader that stays where it was found loses words wherever two people talk" started.
+◇ Test case passing 1 argument scene → "rooftop1" to "A fader that stays where it was found loses words wherever two people talk" started.
+◇ Test case passing 1 argument scene → "arrival1" to "A fader that stays where it was found loses words wherever two people talk" started.
+◇ Test case passing 1 argument scene → "alive1" to "A fader that stays where it was found loses words wherever two people talk" started.
+◇ Test case passing 1 argument scene → "flower1" to "A fader that stays where it was found loses words wherever two people talk" started.
+◇ Test case passing 1 argument scene → "cemetery1" to "A fader that stays where it was found loses words wherever two people talk" started.
+✔ Test "A fader that stays where it was found loses words wherever two people talk" with 20 test cases passed after 34.416 seconds.
+◇ Test "At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards" started.
+◇ Test case passing 1 argument scene → "subject1" to "At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards" started.
+◇ Test case passing 1 argument scene → "secret1" to "At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards" started.
+◇ Test case passing 1 argument scene → "suitor1" to "At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards" started.
+◇ Test case passing 1 argument scene → "lesson1" to "At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards" started.
+◇ Test case passing 1 argument scene → "screen1" to "At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards" started.
+◇ Test case passing 1 argument scene → "cure1" to "At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards" started.
+◇ Test case passing 1 argument scene → "enlist1" to "At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards" started.
+◇ Test case passing 1 argument scene → "uniform1" to "At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards" started.
+◇ Test case passing 1 argument scene → "author1" to "At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards" started.
+◇ Test case passing 1 argument scene → "park1" to "At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards" started.
+◇ Test case passing 1 argument scene → "murder1" to "At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards" started.
+◇ Test case passing 1 argument scene → "ring1" to "At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards" started.
+◇ Test case passing 1 argument scene → "thousand1" to "At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards" started.
+◇ Test case passing 1 argument scene → "mask1" to "At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards" started.
+◇ Test case passing 1 argument scene → "oath1" to "At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards" started.
+◇ Test case passing 1 argument scene → "rooftop1" to "At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards" started.
+◇ Test case passing 1 argument scene → "arrival1" to "At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards" started.
+◇ Test case passing 1 argument scene → "alive1" to "At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards" started.
+◇ Test case passing 1 argument scene → "flower1" to "At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards" started.
+◇ Test case passing 1 argument scene → "cemetery1" to "At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards" started.
+✔ Test "At the monitor everything that goes wrong can be found, whoever is silent finds nothing, and the camera is straight again afterwards" with 20 test cases passed after 49.315 seconds.
+◇ Test "The eye behind somebody never leaves the studio, wherever they stand and look" started.
+◇ Test case passing 1 argument set → "bureau" to "The eye behind somebody never leaves the studio, wherever they stand and look" started.
+◇ Test case passing 1 argument set → "castle" to "The eye behind somebody never leaves the studio, wherever they stand and look" started.
+◇ Test case passing 1 argument set → "cinema" to "The eye behind somebody never leaves the studio, wherever they stand and look" started.
+◇ Test case passing 1 argument set → "desert" to "The eye behind somebody never leaves the studio, wherever they stand and look" started.
+◇ Test case passing 1 argument set → "florist" to "The eye behind somebody never leaves the studio, wherever they stand and look" started.
+◇ Test case passing 1 argument set → "interview" to "The eye behind somebody never leaves the studio, wherever they stand and look" started.
+◇ Test case passing 1 argument set → "living" to "The eye behind somebody never leaves the studio, wherever they stand and look" started.
+◇ Test case passing 1 argument set → "office" to "The eye behind somebody never leaves the studio, wherever they stand and look" started.
+◇ Test case passing 1 argument set → "parlour" to "The eye behind somebody never leaves the studio, wherever they stand and look" started.
+◇ Test case passing 1 argument set → "roof" to "The eye behind somebody never leaves the studio, wherever they stand and look" started.
+◇ Test case passing 1 argument set → "school" to "The eye behind somebody never leaves the studio, wherever they stand and look" started.
+◇ Test case passing 1 argument set → "tower" to "The eye behind somebody never leaves the studio, wherever they stand and look" started.
+◇ Test case passing 1 argument set → "vault" to "The eye behind somebody never leaves the studio, wherever they stand and look" started.
+◇ Test case passing 1 argument set → "yard" to "The eye behind somebody never leaves the studio, wherever they stand and look" started.
+✔ Test "The eye behind somebody never leaves the studio, wherever they stand and look" with 14 test cases passed after 6.927 seconds.
+◇ Test "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "bureau" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "castle" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "cinema" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "desert" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "florist" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "interview" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "living" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "office" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "parlour" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "roof" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "school" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "tower" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "vault" to "Everybody has a place on the set, and there is a way to it" started.
+◇ Test case passing 1 argument set → "yard" to "Everybody has a place on the set, and there is a way to it" started.
+✔ Test "Everybody has a place on the set, and there is a way to it" with 14 test cases passed after 6.919 seconds.
+◇ Test "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "subject1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "secret1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "suitor1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "lesson1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "screen1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "cure1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "enlist1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "uniform1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "author1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "park1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "murder1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "ring1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "thousand1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "mask1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "oath1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "rooftop1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "arrival1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "alive1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "flower1" to "No lamp shuts in whoever has to walk" started.
+◇ Test case passing 1 argument id → "cemetery1" to "No lamp shuts in whoever has to walk" started.
+✔ Test "No lamp shuts in whoever has to walk" with 20 test cases passed after 9.954 seconds.
+◇ Test "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("subject1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("subject1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("secret1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("secret1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("suitor1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("suitor1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("lesson1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("lesson1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("screen1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("screen1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("cure1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("cure1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("enlist1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("enlist1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("uniform1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("uniform1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("author1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("author1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("park1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("park1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("murder1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("murder1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("ring1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("ring1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("thousand1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("thousand1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("mask1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("mask1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("oath1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("oath1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("rooftop1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("rooftop1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("arrival1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("arrival1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("alive1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("alive1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("flower1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("flower1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("cemetery1", "a") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+◇ Test case passing 1 argument one → ("cemetery1", "b") to "Whoever plays somebody on a chair sits on it when the camera runs" started.
+✔ Test "Whoever plays somebody on a chair sits on it when the camera runs" with 40 test cases passed after 9.012 seconds.
+◇ Test "What was shot on the set becomes a scene of a film" started.
+✔ Test "What was shot on the set becomes a scene of a film" passed after 5.043 seconds.
+◇ Test "Films and players from before the set opened are still there" started.
+✔ Test "Films and players from before the set opened are still there" passed after 0.004 seconds.
+◇ Test "The next job is always one that is still open" started.
+✔ Test "The next job is always one that is still open" passed after 0.012 seconds.
+◇ Test "Every job says who gives it, what it is for and how it is done" started.
+✔ Test "Every job says who gives it, what it is for and how it is done" passed after 0.001 seconds.
+◇ Test "A newcomer learns to walk, to look round and to talk, each of them once" started.
+✔ Test "A newcomer learns to walk, to look round and to talk, each of them once" passed after 0.001 seconds.
+◇ Test "A lamp without a sandbag falls sooner or later, and Viktor says so" started.
+✔ Test "A lamp without a sandbag falls sooner or later, and Viktor says so" passed after 3.774 seconds.
+◇ Test "The lamp that somebody has set burns in the film as well" started.
+✔ Test "The lamp that somebody has set burns in the film as well" passed after 2.022 seconds.
+◇ Test "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .bell to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .bells to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .breaker to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .clap to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .radio to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .tape to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .lift to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .put to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .powder to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .shutter to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .thunder to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .plane to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .rustle to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .fridge to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .hammer to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .trolley to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .creak to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .crash to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .ring to "Whatever happens on the set can be heard" started.
+◇ Test case passing 1 argument noise → .tune to "Whatever happens on the set can be heard" started.
+✔ Test "Whatever happens on the set can be heard" with 20 test cases passed after 0.086 seconds.
+◇ Test "The studio lives between two takes, and holds its breath under the red lamp" started.
+✔ Test "The studio lives between two takes, and holds its breath under the red lamp" passed after 0.300 seconds.
+◇ Test "Nobody plays against their own face" started.
+✔ Test "Nobody plays against their own face" passed after 0.001 seconds.
+✔ Suite "On set" passed after 605.484 seconds.
+✘ Test run with 377 tests in 66 suites failed after 605.485 seconds with 1 issue.

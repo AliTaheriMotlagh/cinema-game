@@ -1,2 +1,18 @@
 1178081 Whoever comes to a mark looks at what they came for; the cover and the picture of the laboratory [skip ci]
 PASS films-alive+screen+enlist+oath (346 s)
+FAIL package (682 s)
+Packages/CinemaKit/Tests/StageModelTests/StageModelTests.swift:123:13: warning: immutable value 'offers' was never used; consider replacing with '_' or removing it [#no-usage]
+    |             `- warning: immutable value 'offers' was never used; consider replacing with '_' or removing it [#no-usage]
+Packages/CinemaKit/Tests/StageModelTests/StageModelTests.swift:123:73: warning: immutable value 'takes' was never used; consider replacing with '_' or removing it [#no-usage]
+    |                                                                         `- warning: immutable value 'takes' was never used; consider replacing with '_' or removing it [#no-usage]
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✘ Test "The director asks for something that the film does not do already, and there is always more than one way to it" recorded an issue with 1 argument id → "alive1" at InsideTests.swift:240:41: Expectation failed: (asked == InsideWish.of(inside.work.script) → false) && (asked.count == 4 → <not evaluated>)
+✘ Test "The director asks for something that the film does not do already, and there is always more than one way to it" with 20 test cases failed after 11.189 seconds with 1 issue.
+✘ Suite "Inside a scene" failed after 214.313 seconds with 1 issue.
+↳ /// A scene that somebody walks into and changes. Whatever the desk offers is there to be seen, does what the words under it say,
+↳ /// and answers the questions of the director in more than one way.
+✘ Test run with 377 tests in 66 suites failed after 605.485 seconds with 1 issue.
