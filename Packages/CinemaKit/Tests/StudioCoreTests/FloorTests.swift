@@ -21,6 +21,8 @@ import Wording
         var lines: [String] = []
         /// Seconds in which the eye of the player stood behind a wall.
         var blind = 0.0
+        /// Seconds in which whoever has the camera held it through a wall.
+        var walled = 0.0
         /// What was said about each take.
         var sheets: [FloorVerdict] = []
     }
@@ -66,6 +68,7 @@ import Wording
                 if isOutside || world.floor.ground.sight(from: me.place, to: from, margin: 0) < 1 { out.blind += Double(dt) }
             }
             steps += 1
+            if steps.isMultiple(of: 6), world.isRolling, let who = world.operated, let feet = world.floor[who]?.place, world.floor.ground.sight(from: feet, to: SIMD2(world.camera.position.x, world.camera.position.z), margin: 0) < 1 { out.walled += 0.2 }
             if steps.isMultiple(of: 6), world.isRolling, out.day.game?.play != nil { for name in world.intruders { out.strays[name, default: 0] += 0.2 } }
             if steps.isMultiple(of: 15) {
                 for person in world.floor.people {
@@ -107,6 +110,7 @@ import Wording
         #expect(verdict.score >= 75, "\(verdict.score): \(verdict.parts.map { "\($0.name) \($0.share)" })")
         #expect(out.stuck.isEmpty, "\(out.stuck) marched on the spot")
         // Now and then somebody is late, but nobody stays in the picture.
+        #expect(out.walled < 2, "The camera was held through a wall for \(out.walled) seconds")
         for (name, seconds) in out.strays { #expect(seconds < 6, "\(name) was in the picture for \(seconds) seconds") }
         #expect(verdict.parts.allSatisfy { (0 ... 1).contains($0.share) && !$0.note.isEmpty })
         if ["set.frame", "set.direct", "set.focus", "set.dolly"].contains(one.task) { #expect(out.day.kept?.angles.isEmpty == false) }

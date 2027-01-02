@@ -289,9 +289,13 @@ struct Tracking: Sendable {
                 camera.position = SIMD3(face.x + way.x, wanted.position.y, face.z + way.y)
                 camera.aim(at: face)
                 let feet = CameraMount(camera).post(over: ground.height(at: SIMD2(camera.position.x, camera.position.z))).place
+                let lens = SIMD2(camera.position.x, camera.position.z)
                 guard world.isOpen(feet) else { continue }
                 var cost: Float = abs(turn) + abs(log(scale)) * 1.2
                 if AutoCrew.isBlocked(from: camera.position, to: face, world.manifest) { cost += 3 }
+                // Behind the wall of the set there is room, and nothing to see, and nobody holds a camera through it. Rather the other side of the line than that.
+                if ground.sight(from: lens, to: SIMD2(face.x, face.z), margin: 0) < 1 { cost += 4 }
+                if ground.sight(from: feet, to: lens, margin: 0) < 1 { cost += 4 }
                 if side(camera.position) * mine < 0 { cost += 2.5 }
                 // Where it is already is better than another place that is just as good, as long as nobody walks.
                 if settled > 0.5, let spot { cost += min(1, simd_distance(spot.place, camera.position)) * 0.4 }
