@@ -290,7 +290,7 @@ public struct FloorPlan: Sendable {
     private mutating func premiere() {
         let west: Float = -.pi / 2
         posts = [
-            "bruno": Post(4.7, 1.5, facing: west), "mina": Post(4.4, 2.9, facing: west - 0.3), "frank": Post(6.6, -0.7, facing: west + 0.2), "anna": Post(6.6, -1.35, facing: west + 0.3), "nora": Post(5.6, 0.7, facing: west),
+            "bruno": Post(4.7, 1.5, facing: west), "mina": Post(4.4, 2.9, facing: west - 0.3), "frank": Post(6.6, -0.7, facing: west + 0.2), "anna": Post(5.95, -1.05, facing: west + 0.3), "nora": Post(5.6, 0.7, facing: west),
             "leo": Post(4.3, 3.9, facing: west - 0.5), "viktor": Post(3.0, 4.2, facing: west - 1), "helen": Post(8.4, -0.7, facing: west + 0.4),
         ]
         camera = SIMD3(3.4, 1.5, 1.9)

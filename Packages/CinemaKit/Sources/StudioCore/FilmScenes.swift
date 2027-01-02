@@ -935,7 +935,7 @@ extension Original {
             View("Esther and Oliver, and the camera goes before them", .insert, from: SIMD3(-0.04, 1.62, -4.35), to: SIMD3(-0.14, 1.56, -6.8), lens: 52, travels: Travel(.before(4, 10.9), 3.5, to: SIMD3(-0.04, 1.62, -1.55), aim: SIMD3(-0.14, 1.56, -4.0), isSoft: false)),
             View("The name in the pavement", .insert, from: SIMD3(-0.27, 1.5, -3.72), to: SIMD3(-0.28, 0, -3.02), lens: 32),
             View("Close, both of them", .closeA, from: SIMD3(-0.05, 1.60, -2.35), to: SIMD3(-0.18, 1.54, -4.0), lens: 53),
-            View("The microphone, over their shoulders", .overB, from: SIMD3(3.35, 1.68, 2.05), to: SIMD3(0.3, 1.47, 1.2), lens: 35),
+            View("The microphone, over their shoulders", .overB, from: SIMD3(3.35, 1.68, 2.05), to: SIMD3(0.3, 1.47, 1.14), lens: 35),
             View("Esther at the microphone, and nearer", .closeA, from: SIMD3(2.72, 1.48, 1.24), to: SIMD3(0.12, 1.545, 1.24), lens: 75, travels: Travel(.before(11, 0.6), 8.5, to: SIMD3(1.75, 1.48, 1.24), aim: SIMD3(0.12, 1.615, 1.24))),
         ], cuts: [
             Cut(.opening, 0, film: 6595, why: "One look at all of it: the light, the crowd, the black car, and a small white dress coming out of it. After that the film does not have to show the party any more. You hear it."),

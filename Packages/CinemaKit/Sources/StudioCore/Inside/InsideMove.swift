@@ -114,11 +114,23 @@ extension InsideScene {
 
     /// How far a camera can go round somebody on one side, in radians, before a wall, a table or somebody else is in its way.
     private func arc(_ side: Float, _ from: SIMD3<Float>, _ eyes: SIMD3<Float>, past other: Landmarks?) -> Float {
-        var out: Float = 0
-        for turn in stride(from: Float(0.1), through: 0.6, by: 0.1) {
+        func isFree(_ turn: Float) -> Bool {
             let place = eyes + simd_quatf(angle: turn * side, axis: SIMD3(0, 1, 0)).act(from - eyes)
-            guard simd_distance(fitted(place), place) < 0.05, !props.block(place, eyes), passes(place, eyes), hides(other, from: place, eyes) == 0 else { break }
-            out = turn
+            return simd_distance(fitted(place), place) < 0.05 && !props.block(place, eyes) && passes(place, eyes) && hides(other, from: place, eyes) == 0
+        }
+        // From far away a small turn is a long way, and nobody runs with a camera.
+        let most: Float = min(0.6, 2.4 / max(simd_distance(from, eyes), 0.1)), step = most / 6
+        var out: Float = 0, shut: Float?
+        for i in 1 ... 6 {
+            guard isFree(Float(i) * step) else { shut = Float(i) * step; break }
+            out = Float(i) * step
+        }
+        // Right up to what is in the way, and not to the last step before it. Else the camera would jump as soon as that moves a little.
+        if var shut {
+            for _ in 0 ..< 5 {
+                let half = (out + shut) / 2
+                if isFree(half) { out = half } else { shut = half }
+            }
         }
         return out
     }
