@@ -127,8 +127,8 @@ class Florist:
     name, note, is_exterior = "The corner with the flower shop, 1931", "A window full of white flowers, a door beside it, and the sun on a pavement where everybody passes.", True
     low, high, centre = [-5.6, 0.2, -2.25], [6.6, 6.4, 9.4], [0.2, 1.6, -0.9]
     mirror = None
-    # Chaplin shot this in September. At three in the afternoon the sun stands over the street in front of the shop, and it reaches both of their faces.
-    facing, sun = 58, {"latitude": 34, "dayOfYear": 263}
+    # Chaplin shot this in September. In the afternoon the sun stands over the street in front of the shop. It reaches both of their faces, and it is low enough to get under the brim of a hat.
+    facing, sun = 67, {"latitude": 34, "dayOfYear": 263}
     probes = {"low": [-5.4, 0.3, -5.2], "high": [6.4, 4.6, 8.6], "spacing": 1.05, "rays": 128, "patch": 0.5}
     FRONT = -2.4
     marks = [mark("corner", "At the corner of the house", -2.75, -1.35, 90), mark("window", "Before the window", -0.62, -1.38, 92), mark("rose", "An arm’s length from the door", -0.02, -1.42, 90),

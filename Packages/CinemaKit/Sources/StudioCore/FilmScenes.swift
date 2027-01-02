@@ -355,7 +355,7 @@ private extension Story {
     /// She has looked at him as at somebody in a window, and then she gets hold of his hand.
     static let flowerCorner = ScriptScene(
         id: "flower1", set: "florist", heading: "EXT. FLOWER SHOP AT A CORNER — DAY", action: "The girl can see now, and she has a shop of her own. She waits for a rich man, because only a rich man can have paid for her eyes. A TRAMP in rags has stopped before her window and cannot stop looking at her, and that makes her laugh. He wants to get away. She steps into the door with a rose for him, and a coin.",
-        hour: 15, mood: .day, marks: ["a": "door", "b": "window"], beats: [
+        hour: 15.5, mood: .day, marks: ["a": "door", "b": "window"], beats: [
             p("a", 2.4, .amused),
             w("b", "rose", .nervous),
             p("b", 1.3, .tender),
