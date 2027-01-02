@@ -9,3 +9,6 @@ frames: 31 a second on average, 0 at worst
 graphics memory: 311 MB at most
 Tools/tour.sh: line 103: 25706 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
 PASS tour-inside.arrival1-fa-lying-on-mac (125 s)
+PASS ios (353 s)
+Packages/CinemaKit/Sources/StageModel/Stairs.swift:30:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+Packages/CinemaKit/Sources/StageModel/Stairs.swift:36:5: warning: 'public' modifier is redundant for instance method declared in a public extension
