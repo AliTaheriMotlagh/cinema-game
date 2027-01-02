@@ -1,0 +1,4 @@
+9f60873 What was looked at for 3.3
+PASS ios (366 s)
+Packages/CinemaKit/Sources/StageModel/Stairs.swift:30:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+Packages/CinemaKit/Sources/StageModel/Stairs.swift:36:5: warning: 'public' modifier is redundant for instance method declared in a public extension
