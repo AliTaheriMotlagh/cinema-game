@@ -766,5 +766,7 @@ SEWN = {"erik": cloak_and_brim, "anton": papier_mache, "bare": scalp, "magnus": 
 ALL |= {"magnus": count, "felix": traveller}
 CORNERS = [(*WAX[:2], *STRAW[2:])]
 FELT |= {"magnus": CORNERS + [(0, 0, 900, 120)], "felix": CORNERS}
+# Whoever has the body of another model under their head, with its clothes.
+BODIES = {"stella": "Female_Adult_11", "caspar": "Business_Male_02"}
 # Whoever is the same person in another state wears the same clothes, and needs no pictures of their own for them.
 CLOTHES = {"bare": "anton"}

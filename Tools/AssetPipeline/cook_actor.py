@@ -111,24 +111,61 @@ def refine(world, normal, tangent, sign, uv, triangles, vertex, joints, weights,
         np.concatenate([deltas, new_deltas], axis=1))
 
 
+def read(path):
+    """One model: its bones, and its body."""
+    before = set(bpy.data.objects)
+    if bpy.app.version >= (4, 5, 0):
+        bpy.ops.wm.fbx_import(filepath=str(path))
+    else:  # an older Blender reads it with its add-on, and comes to the same bones
+        bpy.ops.import_scene.fbx(filepath=str(path), use_anim=False)
+    new = [o for o in bpy.data.objects if o not in before]
+    return next(o for o in new if o.type == "ARMATURE"), next(o for o in new if o.type == "MESH")
+
+
+def dressed(raw, source, places, index):
+    """The body of another model, clothes and hands, moved bone by bone to where somebody else has those bones: their corners and points, as
+    `mesh_corners` gives them, and which bones they hang on. The pictures of that body lie in the folder of that model."""
+    armature, body = read(raw / f"{source}_facial.fbx")
+    mesh = body.data
+    vertex, position, normal, tangent, sign, uv, triangles, material = kit.mesh_corners(mesh)
+    to_world = np.array(body.matrix_world, dtype=np.float32)
+    turn = to_world[:3, :3] / np.linalg.norm(to_world[:3, 0])
+    world = kit.to_game(position @ to_world[:3, :3].T + to_world[:3, 3]).astype(float)
+    normal, tangent = kit.normalize(kit.to_game(normal @ turn.T)), kit.normalize(kit.to_game(tangent @ turn.T))
+    moves = {}
+    for bone in armature.data.bones:
+        if bone.name in places:
+            here = np.array((kit.AXES @ (armature.matrix_world @ bone.matrix_local)).normalized())
+            moves[bone.name] = places[bone.name] @ np.linalg.inv(here)
+    names = [g.name for g in body.vertex_groups]
+    joints, weights, out, spin = np.zeros((len(mesh.vertices), 4), np.uint32), np.zeros((len(mesh.vertices), 4)), np.zeros_like(world), np.zeros((len(world), 3, 3))
+    for v in mesh.vertices:
+        strongest = sorted((g for g in v.groups if names[g.group] in moves), key=lambda g: -g.weight)[:4]
+        total = sum(g.weight for g in strongest)
+        for slot, g in enumerate(strongest):
+            share, move = g.weight / total, moves[names[g.group]]
+            joints[v.index, slot], weights[v.index, slot] = index[names[g.group]], share
+            out[v.index] += share * (move[:3, :3] @ world[v.index] + move[:3, 3])
+            spin[v.index] += share * move[:3, :3]
+    normal = kit.normalize(np.einsum("nij,nj->ni", spin[vertex], normal)).astype(np.float32)
+    tangent = kit.normalize(np.einsum("nij,nj->ni", spin[vertex], tangent)).astype(np.float32)
+    worn = next(i for i, m in enumerate(mesh.materials) if m.name.endswith("body"))
+    return vertex, out.astype(np.float32), normal, tangent, sign, uv, triangles[material == worn], joints, weights, raw / mesh.materials[worn].name
+
+
 def main():
     raw, source, actor, out, *rest = sys.argv[sys.argv.index("--") + 1:]
     size = int(rest[0]) if rest else 2048
     raw, out = pathlib.Path(raw), pathlib.Path(out)
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    path = str(raw / f"{source}_facial.fbx")
-    if bpy.app.version >= (4, 5, 0):
-        bpy.ops.wm.fbx_import(filepath=path)
-    else:  # an older Blender reads it with its add-on, and comes to the same bones
-        bpy.ops.import_scene.fbx(filepath=path, use_anim=False)
-    armature = next(o for o in bpy.data.objects if o.type == "ARMATURE")
-    body = next(o for o in bpy.data.objects if o.type == "MESH")
+    armature, body = read(raw / f"{source}_facial.fbx")
     mesh = body.data
 
     # Skeleton: parents first, positions in metres.
-    bones, index = [], {}
+    bones, index, frames = [], {}, {}
     for bone in armature.data.bones:
         world = kit.AXES @ (armature.matrix_world @ bone.matrix_local)
+        frames[bone.name] = np.array(world.normalized())
         location, rotation, _ = world.decompose()
         index[bone.name] = len(bones)
         bones.append({
@@ -164,10 +201,20 @@ def main():
     names = [m.name for m in mesh.materials]
     prefix = names[0].rsplit("_", 1)[0]
     textures = {part: raw / f"{prefix}_{part}" for part in ("head", "body", "opacity")}
+    if actor in costumes.BODIES:
+        other = costumes.BODIES[actor]
+        vertex_b, world_b, normal_b, tangent_b, sign_b, uv_b, triangles_b, joints_b, weights_b, textures["body"] = dressed(raw.parent / other, other, frames, index)
     head_color = image(f"{textures['head']}_color.tga")
     body_color = image(f"{textures['body']}_color.tga")
     head_index = next(i for i, n in enumerate(names) if n.endswith("head"))
     body_index = next(i for i, n in enumerate(names) if n.endswith("body"))
+    if actor in costumes.BODIES:
+        # The head stays, and under it goes the other body.
+        kept = material != body_index
+        triangles, material = np.concatenate([triangles[kept], triangles_b + len(vertex)]), np.concatenate([material[kept], np.full(len(triangles_b), body_index, material.dtype)])
+        vertex, world = np.concatenate([vertex, vertex_b + len(world)]), np.concatenate([world, world_b])
+        normal, tangent, sign, uv = np.concatenate([normal, normal_b]), np.concatenate([tangent, tangent_b]), np.concatenate([sign, sign_b]), np.concatenate([uv, uv_b])
+        joints, weights = np.concatenate([joints, joints_b]), np.concatenate([weights, weights_b])
     if actor in costumes.ALL:
         # Only the corners of the head look at its picture.
         of_head = np.zeros(len(vertex), bool)
