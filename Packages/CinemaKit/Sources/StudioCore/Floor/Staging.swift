@@ -56,13 +56,15 @@ public struct Staging: Hashable, Sendable {
         public var role: String
         /// What they do, from the beat on with which it begins.
         public var acts: [Int: Act]
+        /// The marks they go to beside somebody who walks, by the number of that beat.
+        public var steps: [Int: String]
         /// The dye of what they wear.
         public var clothes = RGB.one
         /// From where a small lamp of their own reaches them, in degrees from where they look. Most stand in the light of the room.
         public var lamp: Double?
 
-        init(_ id: String, _ role: String, played cast: String, at mark: String, clothes: RGB = .one, lamp: Double? = nil, _ acts: [Int: Act]) {
-            (self.id, self.role, self.cast, self.mark, self.acts, self.clothes, self.lamp) = (ActorState.extra + id, role, cast, mark, acts, clothes, lamp)
+        init(_ id: String, _ role: String, played cast: String, at mark: String, goes steps: [Int: String] = [:], clothes: RGB = .one, lamp: Double? = nil, _ acts: [Int: Act]) {
+            (self.id, self.role, self.cast, self.mark, self.steps, self.acts, self.clothes, self.lamp) = (ActorState.extra + id, role, cast, mark, steps, acts, clothes, lamp)
         }
     }
 

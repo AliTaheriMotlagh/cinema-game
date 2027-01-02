@@ -53,14 +53,15 @@ listens). A free set where the player puts up whatever is in the rental house. A
 
 ## 3. More real films, and the places they need
 
-Twenty scenes from eleven films are in the game ([Films.md](Films.md)). How another one gets in is in [Architecture.md](Architecture.md), "Adding a scene
+Twenty-one scenes from twelve films are in the game ([Films.md](Films.md)). How another one gets in is in [Architecture.md](Architecture.md), "Adding a scene
 of a real film"; the proof that it is free comes first. Look for many kinds: silent and sound, comedy and horror, Iran and the world.
 
 - **More of the films that are here already**, so that somebody can walk through a whole film: *Haji Agha* has six scenes since 3.0, and the fakir
   (53:59) is left: he needs a turban, and a picture that is exposed twice. *The General*: the end. *The Phantom* has three since 3.1: the mask, the oath and the roof. *Girl Shy*:
   the train. *Safety Last!*: the complaint in the shop. *D.O.A.*: Paula. *Night of the Living Dead*: the house.
-- **One that was made in colour**, so that the player can take the colour away and see what is lost: *A Star Is Born* (1937) is said to be free. Prove
-  it, together with the story it was made from.
+- **One that was made in colour** is here since 3.6, so that the player can take the colour away and see what is lost: the end of *A Star Is Born* (1937), with a crowd that
+  rocks on its feet, people who walk beside the one who speaks, and a camera that moves by itself ([proof](Transcripts/starisborn.md)). More of it is worth having: Central Casting
+  (12:46), where somebody tells her that she has one chance in a hundred thousand, and the kitchen with the plates (30:06).
 - **Silent films with famous pictures:** *Nosferatu* (the supper), *The Cabinet of Dr. Caligari*, *Sherlock Jr.*, *Sunrise*, *The Freshman*, *Steamboat Bill, Jr.*,
   *It*, *The Mark of Zorro*, *Greed*. In the United States they are free. A film from Germany or France has to be free there too, seventy years
   after the last of its makers has died, so Lang, Dreyer and the French ones wait.
@@ -116,7 +117,7 @@ Six more places were designed before the new rule, and their models and surfaces
 The invented films are gone since 2.3 (`Story.retired`). What is left of them is a place: the picture behind the title, the camera test and the face in the dubbing room
 use the office and the alley of an old script, without a word of it.
 
-**What is there since 2.6:** twenty-two decisions behind the eleven films (`StudioCore/Crossroads.swift`, `CrossroadScreen`), each with three ways, what they did, what came
+**What is there since 2.6:** twenty-three decisions behind the twelve films (`StudioCore/Crossroads.swift`, `CrossroadScreen`), each with three ways, what they did, what came
 of it, a lesson and a source. What nobody did is called a guess. There is no clock on them: whoever has to read first cannot be hurried.
 
 - **More of them.** Every new film brings its own. Worth looking up, and to be read at a source first: the cloak of the Phantom that was coloured by hand, and the forest that caught fire

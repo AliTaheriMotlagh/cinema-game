@@ -4,7 +4,7 @@ import Testing
 
 /// Where a small thing can lie on a set. A thing that hangs in the air, or in a wall, would be seen by everybody.
 struct SurfacesTests {
-    static let sets = ["office", "living", "alley", "desert", "stage", "cafe", "interview", "ward", "yard", "school", "roof", "bureau", "parlour", "cinema", "vault", "castle", "tower", "florist"]
+    static let sets = ["office", "living", "alley", "desert", "stage", "cafe", "interview", "ward", "yard", "school", "roof", "bureau", "parlour", "cinema", "vault", "castle", "tower", "florist", "premiere"]
 
     @Test(arguments: sets)
     func `Whatever is offered as a place carries something, and has air over it`(_ id: String) throws {

@@ -4,6 +4,8 @@ A costume gets the pictures of head and body (bottom row first, as Blender reads
 place in the picture, and the points of the model. It changes them in place. Places are fractions of the picture, from its
 top left corner, the way one sees it in a picture viewer. What a model has not got at all is sewn: see SEWN.
 """
+import math
+
 import numpy as np
 
 
@@ -542,6 +544,31 @@ def swatches(head, colours):
         lay(head, box(head, (x0 - 8) / n, (y0 - 8) / n, (x1 + 8) / n, (y1 + 8) / n), colour)
 
 
+def white_waistcoat(body):
+    """Evening dress: the suit is black, and where it is open there is a waistcoat of white pique over a starched shirt."""
+    n = 900
+    light = body[:, :, :3].mean(axis=2)
+    cloth = np.clip((0.26 - light) / 0.06, 0, 1)
+    body[:, :, :3] *= (1 - 0.55 * cloth)[..., None]
+    shirt = inside(body, [(a / n, b / n) for a, b in ((398, 405), (420, 398), (480, 398), (502, 405), (502, 470), (480, 520), (452, 560), (420, 520), (398, 470))], 3)
+    dye(body, shirt * np.clip((light - 0.25) / 0.1, 0, 1), (0.86, 0.85, 0.82), 0.62)
+    cuffs = np.clip((light - 0.30) / 0.08, 0, 1) * (box(body, 250 / n, 110 / n, 340 / n, 275 / n) + box(body, 560 / n, 110 / n, 650 / n, 275 / n) + box(body, 270 / n, 345 / n, 352 / n, 500 / n) + box(body, 548 / n, 345 / n, 632 / n, 500 / n))
+    dye(body, np.clip(cuffs, 0, 1), (0.84, 0.83, 0.80), 0.62)
+    front = [(a / n, b / n) for a, b in ((430, 497), (450, 556), (470, 497), (494, 492), (501, 560), (500, 628), (482, 654), (466, 640), (451, 662), (436, 640), (420, 654), (402, 628), (400, 560), (407, 492))]
+    white = inside(body, front, 3)
+    h, w = body.shape[:2]
+    bv, bu = np.mgrid[0:h, 0:w]
+    bx, by = (bu + 0.5) / w * n, (h - bv - 0.5) / h * n
+    pique = 0.84 + 0.05 * np.sin(bx * 2.6) * np.sin(by * 2.6)
+    round_it = 1 - 0.30 * np.clip(np.abs(bx - 450) / 52, 0, 1) ** 3
+    lay(body, white, (0, 0, 0))
+    body[:, :, :3] += (white * pique * round_it)[..., None] * np.array((1.0, 0.985, 0.95))
+    for edge in (lambda: np.abs(bx - 450), ):
+        body[:, :, :3] *= (1 - 0.35 * white * np.clip(1 - edge() / 1.3, 0, 1) * (by > 556))[..., None]
+    for k in range(4):
+        body[:, :, :3] *= (1 - 0.45 * np.clip(np.hypot(bx - 456, by - 574 - 21 * k) < 3.4, 0, 1) * (np.hypot(bx - 455.4, by - 573.4 - 21 * k) > 2.2))[..., None]
+
+
 def count(head, body, uv, vertex, world):
     """Count Dracula (1931): evening dress with a white waistcoat, black hair that is combed back from a point over the forehead, and a pale face."""
     n = 900
@@ -571,27 +598,7 @@ def count(head, body, uv, vertex, world):
     lay(head, hair, (0, 0, 0))
     head[:, :, :3] += (hair * (0.016 + 0.040 * shade ** 2))[..., None] * np.array((1.0, 0.93, 0.9))
 
-    # The suit is black, and where it is open there is a waistcoat of white pique over a starched shirt.
-    light = body[:, :, :3].mean(axis=2)
-    cloth = np.clip((0.26 - light) / 0.06, 0, 1)
-    body[:, :, :3] *= (1 - 0.55 * cloth)[..., None]
-    shirt = inside(body, [(a / n, b / n) for a, b in ((398, 405), (420, 398), (480, 398), (502, 405), (502, 470), (480, 520), (452, 560), (420, 520), (398, 470))], 3)
-    dye(body, shirt * np.clip((light - 0.25) / 0.1, 0, 1), (0.86, 0.85, 0.82), 0.62)
-    cuffs = np.clip((light - 0.30) / 0.08, 0, 1) * (box(body, 250 / n, 110 / n, 340 / n, 275 / n) + box(body, 560 / n, 110 / n, 650 / n, 275 / n) + box(body, 270 / n, 345 / n, 352 / n, 500 / n) + box(body, 548 / n, 345 / n, 632 / n, 500 / n))
-    dye(body, np.clip(cuffs, 0, 1), (0.84, 0.83, 0.80), 0.62)
-    front = [(a / n, b / n) for a, b in ((430, 497), (450, 556), (470, 497), (494, 492), (501, 560), (500, 628), (482, 654), (466, 640), (451, 662), (436, 640), (420, 654), (402, 628), (400, 560), (407, 492))]
-    white = inside(body, front, 3)
-    h, w = body.shape[:2]
-    bv, bu = np.mgrid[0:h, 0:w]
-    bx, by = (bu + 0.5) / w * n, (h - bv - 0.5) / h * n
-    pique = 0.84 + 0.05 * np.sin(bx * 2.6) * np.sin(by * 2.6)
-    round_it = 1 - 0.30 * np.clip(np.abs(bx - 450) / 52, 0, 1) ** 3
-    lay(body, white, (0, 0, 0))
-    body[:, :, :3] += (white * pique * round_it)[..., None] * np.array((1.0, 0.985, 0.95))
-    for edge in (lambda: np.abs(bx - 450), ):
-        body[:, :, :3] *= (1 - 0.35 * white * np.clip(1 - edge() / 1.3, 0, 1) * (by > 556))[..., None]
-    for k in range(4):
-        body[:, :, :3] *= (1 - 0.45 * np.clip(np.hypot(bx - 456, by - 574 - 21 * k) < 3.4, 0, 1) * (np.hypot(bx - 455.4, by - 573.4 - 21 * k) > 2.2))[..., None]
+    white_waistcoat(body)
     swatches(head, {WAX: (0.80, 0.74, 0.60), IRON: (0.045, 0.042, 0.04), GOLD: (0.78, 0.60, 0.30), RIBBON: (0.10, 0.014, 0.018), SILK: (0.88, 0.87, 0.84), FLAME: (1.0, 0.72, 0.34)})
 
 
@@ -749,6 +756,26 @@ def bow(middle, back, swatch, weights):
     return out
 
 
+def hung(points, weights, bones):
+    """Takes the points of something that lies on both shoulders back to where they have to be while the arms of the model are held away from the body."""
+    # Where the upper arm goes when it hangs: from the way it has in the model to one that is nearly straight down.
+    flat_points = points.reshape(-1, 3)
+    for side in ("L", "R"):
+        shoulder, elbow = (np.array(bones[f"Bip01 {side} {part}"], float) for part in ("UpperArm", "Forearm"))
+        way = (elbow - shoulder) / np.linalg.norm(elbow - shoulder)
+        hang = np.array((np.sign(shoulder[0]) * 0.20, -1.0, 0.02))
+        hang /= np.linalg.norm(hang)
+        axis, cosine = np.cross(way, hang), way @ hang
+        k = np.array([[0, -axis[2], axis[1]], [axis[2], 0, -axis[0]], [-axis[1], axis[0], 0]])
+        rotation = np.eye(3) + k + k @ k / (1 + cosine)
+        for j, bound in enumerate(weights):
+            part = bound.get(f"Bip01 {side} UpperArm", 0)
+            if part:
+                mixed = part * rotation + (1 - part) * np.eye(3)
+                flat_points[j] = np.linalg.solve(mixed, flat_points[j] - part * (shoulder - rotation @ shoulder))
+    return flat_points.reshape(points.shape)
+
+
 def cape(bones):
     """A cape that hangs from the neck over both shoulders and is open in front. It goes along with the arms: whoever spreads them spreads it.
 
@@ -776,22 +803,7 @@ def cape(bones):
             else:
                 rest = 1 - part
                 weights.append({k: w for k, w in (("Bip01 L UpperArm" if on_left else "Bip01 R UpperArm", part), ("Bip01 Spine2", rest * (1 - pelvis)), ("Bip01 Pelvis", rest * pelvis)) if w > 1e-4})
-    # Where the upper arm goes when it hangs: from the way it has in the model to one that is nearly straight down.
-    flat_points = points.reshape(-1, 3)
-    for side in ("L", "R"):
-        shoulder, elbow = (np.array(bones[f"Bip01 {side} {part}"], float) for part in ("UpperArm", "Forearm"))
-        way = (elbow - shoulder) / np.linalg.norm(elbow - shoulder)
-        hang = np.array((np.sign(shoulder[0]) * 0.20, -1.0, 0.02))
-        hang /= np.linalg.norm(hang)
-        axis, cosine = np.cross(way, hang), way @ hang
-        k = np.array([[0, -axis[2], axis[1]], [axis[2], 0, -axis[0]], [-axis[1], axis[0], 0]])
-        rotation = np.eye(3) + k + k @ k / (1 + cosine)
-        for j, bound in enumerate(weights):
-            part = bound.get(f"Bip01 {side} UpperArm", 0)
-            if part:
-                mixed = part * rotation + (1 - part) * np.eye(3)
-                flat_points[j] = np.linalg.solve(mixed, flat_points[j] - part * (shoulder - rotation @ shoulder))
-    return grid(flat_points.reshape(points.shape), uvs, weights)
+    return grid(hung(points, weights, bones), uvs, weights)
 
 
 def cape_and_candle(world, _, bones):
@@ -1114,3 +1126,445 @@ for other, person in SAME.items():
     SEWN[other] = lambda world, faces, bones, other=other, person=person: SEWN[person](world, faces, bones) + rose({"Carried": 1.0}, CARRIES[other]["at"])
     for table in (ALL, BODIES):
         table[other] = table[person]
+
+
+# A Star Is Born (1937) --------------------------------------------------------------------------------------------------
+
+# Where the picture of her body is free, because her dress hides what it showed: fur for the cape lies there, in 900ths.
+FUR = (40, 492, 262, 596)
+BARE["iris"] = [
+    [(330, 150), (350, 138), (400, 124), (450, 117), (500, 105), (540, 104), (562, 120), (582, 155), (597, 195), (606, 240), (625, 275), (652, 292), (655, 272), (690, 266), (725, 282), (740, 330), (748, 385), (800, 425), (900, 408),
+     (900, 515), (745, 552), (700, 583), (662, 598), (613, 634), (610, 684), (590, 707), (505, 727), (455, 762), (425, 757), (380, 728), (315, 712), (290, 685), (285, 634), (235, 596), (195, 582), (155, 552), (65, 530), (20, 528), (0, 505),
+     (0, 412), (95, 420), (150, 398), (160, 310), (170, 278), (205, 266), (242, 283), (254, 300), (280, 275), (292, 240), (300, 205), (315, 172)],
+    [(0, 535), (80, 535), (115, 590), (125, 640), (150, 715), (195, 760), (230, 757), (290, 770), (317, 840), (315, 900), (0, 900)], [(330, 800), (428, 800), (428, 900), (330, 900)], [(330, 735), (440, 765), (440, 800), (330, 800)]]
+HAIR["iris"] = (0.47, 0.205, 0.095)
+# Small things for her, in the free corners of the picture of her head.
+DIAMOND, EMERALD, SILVER, SATIN = (322, 818, 347, 900), (350, 818, 375, 900), (378, 818, 403, 900), (334, 742, 404, 806)
+
+
+def famous(head, body, uv, vertex, world):
+    """Esther on the last night of A Star Is Born (1937): red hair in waves, and a dress of ivory satin under a short cape of white fur."""
+    n = 900
+    h, w = body.shape[:2]
+    v, u = np.mgrid[0:h, 0:w]
+    x, y = (u + 0.5) / w * n, (h - v - 0.5) / h * n
+    light = body[:, :, :3].mean(axis=2)
+    blue = np.clip((body[:, :, 2] - body[:, :, 0] - 0.06) / 0.06, 0, 1) * (x > 280) * (x < 620)
+    grey = np.clip((0.07 - (body[:, :, 0] - body[:, :, 2])) / 0.04, 0, 1) * np.clip((light - 0.30) / 0.1, 0, 1) * (x > 295) * (x < 605) * (y < 760)
+    satin = np.clip(np.maximum(blue, grey), 0, 1)
+    smooth = blurred(np.repeat(light[..., None], 3, 2), 7)[:, :, 0]
+    # The folds of a cotton shirt are small and hard. Satin has few, wide and soft ones.
+    shade = np.clip(1 + (smooth - 0.74) * 0.55, 0.82, 1.08)
+    body[:, :, :3] += (shade[..., None] * np.array((0.885, 0.845, 0.775)) - body[:, :, :3]) * satin[..., None]
+    skirt = inside(body, [(a / n, b / n) for a, b in ((326, 604), (574, 604), (574, 684), (326, 684))], 6)
+    lay(body, skirt, (0.885, 0.845, 0.775))
+    # Where her trousers were, there is fur: short strokes of white, cream and grey, all combed the same way.
+    r = np.random.default_rng(1937)
+    x0, y0, x1, y1 = FUR
+    fur = box(body, (x0 - 8) / n, (y0 - 6) / n, (x1 + 8) / n, (y1 + 6) / n)
+    strokes = r.random((h // 6 + 2, w + 8))
+    lean = (u + (v * 0.28).astype(int)) % w
+    at = strokes[(v + (strokes[0, lean] * 31).astype(int)) // 6 % (h // 6), lean] * 0.6 + strokes[(v // 11) % (h // 6), (lean // 3)] * 0.4
+    cloud = blurred(np.repeat(r.random((h, w, 1)), 3, 2), 5)[:, :, 0]
+    tone = 0.70 + 0.26 * at + 1.6 * (cloud - 0.5)
+    lay(body, fur, (0, 0, 0))
+    body[:, :, :3] += (fur * np.clip(tone, 0.45, 0.97))[..., None] * np.array((1.0, 0.975, 0.93))
+    # The boots are gone under the dress. Shoes of the same satin.
+    lay(body, np.clip(box(body, 100 / n, 90 / n, 300 / n, 270 / n) + box(body, 600 / n, 90 / n, 800 / n, 270 / n), 0, 1) * np.clip((light - 0.45) / 0.1, 0, 1) * np.clip((0.12 - (body[:, :, 0] - body[:, :, 2])) / 0.04, 0, 1), (0.84, 0.80, 0.73))
+
+    # The face for the lamps of Technicolor: even skin, red lips, and brows that are a thin line.
+    hh, hw = head.shape[:2]
+    hv, hu = np.mgrid[0:hh, 0:hw]
+    hx, hy = (hu + 0.5) / hw * n, (hh - hv - 0.5) / hh * n
+    face = np.clip(spot(head, 450, 300, 210, 190, 0.5) - spot(head, 388, 252, 44, 30, 0.6) - spot(head, 512, 252, 44, 30, 0.6) - spot(head, 450, 318, 46, 18, 0.7) - spot(head, 450, 368, 52, 26, 0.5), 0, 1) * (1 - hair_of("iris", head))
+    soft = blurred(head, 7)
+    head[:, :, :3] += (soft - head[:, :, :3]) * (0.62 * face)[..., None]
+    for side in (-1, 1):
+        brow = [(450 + side * a, b) for a, b in ((20, 231), (26, 219), (62, 214), (104, 232), (100, 236), (62, 224), (28, 233))]
+        over = inside(head, [(a / n, b / n) for a, b in brow], 6)
+        lay(head, over, soft[int(hh * (1 - 205 / n)), int(hw * (450 + side * 62) / n)])
+        thin = [(450 + side * a, b) for a, b in ((27, 224), (62, 213), (92, 218), (114, 231), (92, 222), (62, 217), (29, 228))]
+        lay(head, 0.72 * inside(head, [(a / n, b / n) for a, b in thin], 3), (0.25, 0.125, 0.07))
+        # No red studs in her ears.
+        ear = spot(head, 450 + side * 220, 347, 9, 9, 0.4)
+        lay(head, ear, soft[int(hh * (1 - 362 / n)), int(hw * (450 + side * 220) / n)])
+        lay(head, 0.20 * spot(head, 450 + side * 92, 318, 46, 34, 0.95), (0.80, 0.36, 0.31))
+        lay(head, 0.22 * spot(head, 450 + side * 62, 236, 40, 16, 0.9), (0.42, 0.27, 0.22))
+    lips = np.clip((head[:, :, 0] - head[:, :, 1] * 1.33) / 0.10, 0, 1) * spot(head, 450, 368, 56, 26, 0.25)
+    shine = head[:, :, :3].mean(axis=2) / 0.55
+    head[:, :, :3] += (np.clip(shine, 0.4, 1.3)[..., None] * np.array((0.66, 0.145, 0.135)) - head[:, :, :3]) * (0.86 * lips)[..., None]
+    # Clips and plastic bands out of her hair, and all of it in the red of the film.
+    hair = hair_of("iris", head)
+    for bx0, by0, bx1, by1 in ((145, 128, 172, 218), (700, 138, 738, 224), (655, 698, 752, 770), (722, 788, 782, 898)):
+        patch = box(head, bx0 / n, by0 / n, bx1 / n, by1 / n)
+        lay(head, patch * hair, (0.14, 0.085, 0.055))
+    # It was nearly black. Red needs some light in it first.
+    head[:, :, :3] *= (1 + 1.1 * hair)[..., None]
+    tint_hair(head, hair, HAIR["iris"])
+    swatches(head, {DIAMOND: (0.93, 0.94, 0.96), EMERALD: (0.015, 0.20, 0.085), SILVER: (0.80, 0.81, 0.83), SATIN: (0.90, 0.865, 0.80)})
+
+
+def waves(world, faces):
+    """Her hair, as it was worn in 1937: away from the forehead, in waves over the ears, and rolled under at the neck. It lies on the painted hair of
+    the model and hides the bun."""
+    skull = world[np.unique(faces)]
+    skull = skull[(skull[:, 1] > 1.44) & (skull[:, 1] < 1.80)]
+    rows, columns = 24, 79
+    top = skull[:, 1].max()
+    heights = np.linspace(top - 0.016, 1.478, rows)
+    points, uvs = np.zeros((rows, columns, 3)), np.zeros((rows, columns, 2))
+    middle = np.array((0.0, 0.0, 0.5 * (skull[skull[:, 1] > 1.66][:, 2].min() + skull[skull[:, 1] > 1.66][:, 2].max())))
+    angle, far = np.arctan2(skull[:, 0], skull[:, 2] - middle[2]), np.hypot(skull[:, 0], skull[:, 2] - middle[2])
+    for i, y in enumerate(heights):
+        low = i / (rows - 1)
+        # The line of the hair beside the face: from the temple back over the ear, and forward again below it.
+        front = math.radians(float(np.interp(y, [1.478, 1.53, 1.58, 1.62, 1.66, 1.70, top - 0.016], [74, 66, 72, 82, 76, 64, 56])))
+        a = np.linspace(front, 2 * math.pi - front, columns)
+        near = np.abs(skull[:, 1] - y) < 0.014
+        for j, t in enumerate(a):
+            beside = near & (np.abs(np.angle(np.exp(1j * (angle - t)))) < 0.16)
+            r = np.percentile(far[beside], 80) if beside.sum() > 1 else (0.0 if y > 1.65 else 0.05)
+            edge = min(1.0, min(t - front, 2 * math.pi - front - t) / 0.42)
+            thick = float(np.interp(y, [1.478, 1.50, 1.54, 1.60, 1.66, 1.70, top - 0.016], [0.020, 0.034, 0.036, 0.026, 0.017, 0.007, -0.010]))
+            fall = float(np.interp(y, [1.478, 1.50, 1.54, 1.60, 1.66], [0.080, 0.100, 0.106, 0.098, 0.0])) * (1.0 + 0.10 * abs(math.cos(t / 2)) ** 2)
+            wave = float(np.interp(y, [1.50, 1.56, 1.69, 1.73], [0.35, 1, 1, 0]))
+            r = max(r + thick * (0.25 + 0.75 * edge), fall * (0.90 + 0.10 * edge)) + wave * 0.0062 * math.sin((1.748 - y) * 2 * math.pi / 0.062 + 1.1 * math.sin(2 * t) + 0.9 * abs(t - math.pi))
+            r *= 1 + 0.016 * math.sin(23 * t + 9 * low) * (0.3 + low)
+            points[i, j] = (math.sin(t) * r, y, middle[2] + math.cos(t) * r)
+        swing = np.abs((np.linspace(0, 6, columns) + 1) % 2 - 1)
+        uvs[i, :, 0], uvs[i, :, 1] = (22 + 118 * swing) / 900, 1 - (150 + 232 * low) / 900
+    # The ends roll in towards the neck.
+    for i in range(rows - 5, rows):
+        k = (i - (rows - 6)) / 5
+        points[i, :, 1] = points[rows - 6, :, 1] - 0.020 * math.sin(k * math.pi * 0.85)
+        inward = points[rows - 6] - (0, 0, middle[2])
+        inward[:, 1] = 0
+        inward /= np.linalg.norm(inward, axis=1, keepdims=True)
+        points[i, :, (0, 2)] = (points[rows - 6] - inward * 0.034 * (1 - math.cos(k * math.pi * 0.85)) / 2)[:, (0, 2)].T
+    weights = [{"Bip01 Head": float(np.clip((p[1] - 1.47) / 0.07, 0.35, 1))} for p in points.reshape(-1, 3)]
+    weights = [{"Bip01 Head": w["Bip01 Head"], **({"Bip01 Neck": 1 - w["Bip01 Head"]} if w["Bip01 Head"] < 0.999 else {})} for w in weights]
+    return outward(grid(points, uvs, weights, thick=0.006), middle + (0, 1.62, 0)) | {"picture": "head"}
+
+
+def short_cape(bones):
+    """A cape of white fur that ends above the elbow, with a collar that stands up a little. Under it the fur lies in rounds, as the pelts were sewn."""
+    rows = [(1.535, 0.092, 0.0), (1.520, 0.106, 0.05), (1.498, 0.130, 0.1), (1.482, 0.168, 0.15), (1.470, 0.206, 0.2), (1.452, 0.238, 0.3), (1.42, 0.264, 0.4), (1.38, 0.283, 0.55), (1.34, 0.297, 0.65), (1.30, 0.308, 0.75), (1.26, 0.317, 0.85), (1.22, 0.323, 0.95), (1.185, 0.322, 1.0), (1.165, 0.306, 1.0), (1.170, 0.288, 1.0)]
+    columns = 97
+    points, uvs, weights = np.zeros((len(rows), columns, 3)), np.zeros((len(rows), columns, 2)), []
+    x0, y0, x1, y1 = FUR
+    for i, (y, r, low) in enumerate(rows):
+        gap = np.radians(np.interp(y, [1.165, 1.30, 1.42, 1.465, 1.50, 1.535], [26, 20, 12, 9, 22, 46]))
+        a = np.linspace(gap, 2 * np.pi - gap, columns)
+        folds = 1 + low * 0.035 * np.sin(9 * a + 0.6 * np.sin(2 * a)) + 0.022 * np.sin(y * 2 * np.pi / 0.085 + 0.5 * np.sin(5 * a)) * np.clip((1.47 - y) / 0.05, 0, 1)
+        depth = np.interp(y, [1.165, 1.38, 1.47, 1.50, 1.535], [0.70, 0.62, 0.70, 0.92, 1.0])
+        points[i, :, 0], points[i, :, 1], points[i, :, 2] = np.sin(a) * r * folds, y + 0.006 * np.sin(7 * a) * low, np.cos(a) * r * depth * folds - 0.012 - 0.020 * low
+        uvs[i, :, 0], uvs[i, :, 1] = np.linspace(x0, x1, columns) / 900, 1 - (y0 + (y1 - y0) * i / (len(rows) - 1)) / 900
+        side = np.sin(a)
+        share = float(np.interp(y, [1.16, 1.30, 1.42, 1.47], [0.66, 0.62, 0.42, 0.0])) * np.clip((np.abs(side) - 0.35) / 0.5, 0, 1) ** 1.3
+        for part, on_left in zip(share, side > 0):
+            weights.append({"Bip01 Neck": 0.3, "Bip01 Spine2": 0.7} if y > 1.49 else {k: w for k, w in (("Bip01 L UpperArm" if on_left else "Bip01 R UpperArm", part), ("Bip01 Spine2", 1 - part)) if w > 1e-4})
+    return points, uvs, weights
+
+
+def tufts(points, weights, bones, rows, seed=3, many=900, long=(0.030, 0.052), cells=None):
+    """Hair that stands out of a fur: small cards with a few strands on each, rooted in its skin and combed down."""
+    r = np.random.default_rng(seed)
+    along, down = np.gradient(points, axis=1), np.gradient(points, axis=0)
+    normal = np.cross(along, down)
+    normal /= np.maximum(np.linalg.norm(normal, axis=2, keepdims=True), 1e-9)
+    if (normal * (points - points.mean(axis=(0, 1)))).sum() < 0:
+        normal = -normal
+    area = np.linalg.norm(along, axis=2) * np.linalg.norm(down, axis=2)
+    area[:rows[0]] = 0
+    area[rows[1]:] = 0
+    chosen = r.choice(area.size, many, p=area.reshape(-1) / area.sum())
+    p, n, uv, f, w = [], [], [], [], []
+    flat = weights
+    for c in chosen:
+        i, j = divmod(int(c), points.shape[1])
+        at, out = points[i, j] + along[i, j] * r.uniform(-0.5, 0.5) + down[i, j] * r.uniform(-0.5, 0.5), normal[i, j]
+        fall = down[i, j] / max(np.linalg.norm(down[i, j]), 1e-9)
+        way = fall * r.uniform(0.7, 1.0) + out * r.uniform(0.35, 0.95) + np.cross(out, fall) * r.uniform(-0.35, 0.35)
+        way /= np.linalg.norm(way)
+        side = np.cross(way, out)
+        side /= max(np.linalg.norm(side), 1e-9)
+        size, wide, k = r.uniform(*long), r.uniform(0.030, 0.046) / 2, len(p)
+        foot = at - out * 0.004
+        bend = foot + way * size * 0.55 + out * 0.002
+        tip = foot + way * size - out * size * 0.10 + fall * size * 0.10
+        cell = int(r.integers(8))
+        u0, v0, u1, v1 = cells[cell % len(cells)] if cells else ((cell % 4) * 0.25 + 0.01, (cell // 4) * 0.25 + 0.01, (cell % 4) * 0.25 + 0.24, (cell // 4) * 0.25 + 0.24)
+        for row, q in enumerate((foot, bend, tip)):
+            for s in (-1, 1):
+                p.append(q + side * s * wide), uv.append((u0 + (u1 - u0) * (s + 1) / 2, 1 - (v0 + (v1 - v0) * row / 2))), w.append(flat[c])
+                n.append(out * 0.8 + way * 0.35)
+        f += [[k, k + 1, k + 3], [k, k + 3, k + 2], [k + 2, k + 3, k + 5], [k + 2, k + 5, k + 4]]
+    n = np.array(n)
+    return {"points": np.array(p), "normals": n / np.linalg.norm(n, axis=1, keepdims=True), "uvs": np.array(uv), "faces": np.array(f), "weights": w, "part": "loose"}
+
+
+def jewels(places, sizes, swatch, weights, sides=10):
+    """Small cut stones in one piece: eight-sided, flat on top, so that each side catches another lamp."""
+    import stagekit as kit
+    shape, normal, _, _, faces = kit.lathe([(0.001, -0.9), (0.62, -0.42), (1.0, 0.0), (0.62, 0.42), (0.001, 0.46)], sides, 1)
+    p, n, f = [], [], []
+    for at, size, way in zip(places, sizes, weights["ways"]):
+        way = np.asarray(way, float) / np.linalg.norm(way)
+        side = np.cross((0.0, 1.0, 0.0) if abs(way[1]) < 0.9 else (1.0, 0, 0), way)
+        side /= np.linalg.norm(side)
+        frame = np.stack([side, way, np.cross(side, way)], 1)
+        f.append(faces + sum(len(q) for q in p)), p.append(shape @ frame.T * size + at), n.append(normal @ frame.T)
+    points = np.concatenate(p)
+    uv = np.tile(((swatch[0] + swatch[2]) / 1800, 1 - (swatch[1] + swatch[3]) / 1800), (len(points), 1))
+    return {"points": points, "normals": np.concatenate(n), "uvs": uv, "faces": np.concatenate(f), "weights": [weights["bones"]] * len(points), "picture": "head", "part": "things"}
+
+
+def ball_gown(world, where):
+    """A skirt down to the ground. It falls from the waist in a few long folds and spreads behind her. `where` is the corner of the picture of the body with its cloth."""
+    heights = np.array([1.06, 1.02, 0.97, 0.91, 0.84, 0.75, 0.64, 0.52, 0.40, 0.28, 0.17, 0.08, 0.025])
+    columns, a = 109, np.linspace(-np.pi, np.pi, 109)
+    points, uvs, weights = np.zeros((len(heights), columns, 3)), np.zeros((len(heights), columns, 2)), []
+    for i, y in enumerate(heights):
+        ring = next(r for r in (world[(np.abs(world[:, 1] - y) < reach) & (np.abs(world[:, 0]) < 0.30)] for reach in (0.025, 0.05, 0.10, 0.2)) if len(r) > 3)
+        low = float(np.clip((1.0 - y) / 0.98, 0, 1))
+        middle = (ring.min(axis=0) + ring.max(axis=0)) / 2
+        turn, far = np.arctan2(ring[:, 0], ring[:, 2] - middle[2]), np.hypot(ring[:, 0], ring[:, 2] - middle[2])
+        for j, t in enumerate(a):
+            near = np.abs(np.angle(np.exp(1j * (turn - t)))) < 0.22
+            body = far[near].max() if near.any() else 0.0
+            fall = np.hypot(np.sin(t) * (0.178 + 0.125 * low ** 1.5), np.cos(t) * (0.135 + (0.135 + 0.10 * (np.cos(t) < 0)) * low ** 1.5))
+            r = max(body + (0.007 if i else -0.010), fall * (1 if y < 0.95 else 0)) * (1 + low ** 1.3 * 0.060 * np.sin(9 * t + 0.7 * np.sin(2 * t)))
+            points[i, j] = (np.sin(t) * r, y, middle[2] * (1 - 0.6 * low) + np.cos(t) * r)
+            hip = float(np.interp(y, [0.58, 1.0], [0.28, 1.0]))
+            knee = float(np.interp(y, [0.12, 0.55], [0.55, 0.0]))
+            left = float(np.clip(0.5 + np.sin(t) * 0.75, 0, 1))
+            bound = {"Bip01 Pelvis": hip * (1 - knee * 0.3), "Bip01 L Thigh": (1 - hip) * left * (1 - knee), "Bip01 R Thigh": (1 - hip) * (1 - left) * (1 - knee), "Bip01 L Calf": (1 - hip) * left * knee, "Bip01 R Calf": (1 - hip) * (1 - left) * knee}
+            total = sum(bound.values())
+            bound = dict(sorted(bound.items(), key=lambda b: -b[1])[:4])
+            total = sum(bound.values())
+            weights.append({k: w / total for k, w in bound.items() if w / total > 1e-3})
+        uvs[i, :, 0], uvs[i, :, 1] = np.linspace(where[0], where[2], columns) / 900, 1 - (where[1] + (where[3] - where[1]) * i / (len(heights) - 1)) / 900
+    return outward(grid(points, uvs, weights), np.array((0, 0.6, 0))) | {"picture": "body"}
+
+
+def gown_and_fur(world, faces, bones):
+    """What she wears over the dress: a skirt down to the ground, the cape, a necklace with a green stone, and a clip of diamonds in her hair."""
+    out = [waves(world, faces)]
+    out.append(ball_gown(world, (345, 614, 555, 674)))
+    points, uvs, weights = short_cape(bones)
+    fur = tufts(hung(points.copy(), weights, bones), weights, bones, (1, 13))
+    out.append(outward(grid(hung(points, weights, bones), uvs, weights, thick=0.012), np.array((0, 1.35, -0.02))) | {"picture": "body"})
+    out.append(fur)
+    # A bow of satin holds it together in front.
+    chest_front = points[6][np.argmax(points[6][:, 2])][2]
+    for piece in bow((0, 0, 0), 0.30, SATIN, {"Bip01 Spine2": 1.0}):
+        out.append({**piece, "points": piece["points"] * (1.25, 1.45, 1.2) + (0, 1.425, chest_front + 0.026)})
+
+    # Stones round the neck, on the skin of the model, and a green one in front.
+    chest = {"Bip01 Spine2": 0.55, "Bip01 Neck": 0.45}
+    skin = world[np.unique(faces)]
+    places, ways, sizes = [], [], []
+    for t in np.linspace(-2.5, 2.5, 47):
+        y = 1.486 - 0.040 * math.cos(t / 2) ** 6 - 0.006 * math.cos(t) + 0.014 * (abs(t) / 2.5)
+        way = np.array((math.sin(t), 0.0, math.cos(t)))
+        ring = skin[np.abs(skin[:, 1] - y) < 0.014]
+        facing = ring[:, (0, 2)] @ way[[0, 2]]
+        beside = np.abs(ring[:, 0] * way[2] - ring[:, 2] * way[0]) < 0.020
+        r = facing[beside & (facing > 0)].max() if (beside & (facing > 0)).any() else 0.06
+        places.append(way * (r + 0.0035) + (0, y, 0)), ways.append(way + (0, 0.25, 0)), sizes.append(0.0042 + 0.0016 * math.cos(t / 2) ** 4)
+    out.append(jewels(places, sizes, DIAMOND, {"bones": chest, "ways": ways}))
+    front = np.array(places[23])
+    ring = [front + (0.0105 * math.sin(t), -0.014 + 0.0125 * math.cos(t), 0.0012) for t in np.linspace(0, 2 * math.pi, 15)[:-1]]
+    out.append(jewels(ring, [0.0026] * 14, DIAMOND, {"bones": chest, "ways": [(0, 0.2, 1)] * 14}))
+    out.append(jewels([front + (0, -0.014, 0.0015)], [0.0092], EMERALD, {"bones": chest, "ways": [(0, 0.2, 1)]}, sides=8))
+    # The clip sits in the waves over her left temple.
+    hair = out[0]["points"]
+    spot_ = hair[np.argmin(np.linalg.norm(hair - np.array((0.088, 1.690, 0.035)), axis=1))]
+    way = np.array((0.93, 0.25, 0.28))
+    along, across = np.array((-0.10, -0.80, 0.55)), np.cross(way, (-0.10, -0.80, 0.55))
+    clip = [spot_ + way * 0.004 + along * 0.0085 * (k - 2) + across * 0.0085 * (q - 0.5) for k in range(5) for q in range(2)]
+    out.append(jewels(clip, [0.0046] * 10, DIAMOND, {"bones": {"Bip01 Head": 1.0}, "ways": [way] * 10}))
+    drops = [world[np.argmin(np.linalg.norm(world - np.array((s * 0.074, 1.598, -0.004)), axis=1))] + (s * 0.004, -0.004, 0.002) for s in (-1, 1)]
+    out.append(jewels(drops, [0.0058] * 2, DIAMOND, {"bones": {"Bip01 Head": 1.0}, "ways": [(s, 0, 0.5) for s in (-1, 1)]}))
+    return out
+
+
+def fur_strands(size=1024, colour=(0.93, 0.905, 0.86), seed=11):
+    """Eight tufts of fur on a clear ground, in the upper half of a picture: strands that start together at the top and part towards their tips."""
+    r, out = np.random.default_rng(seed), np.zeros((size, size, 4))
+    out[:, :, :3] = np.array(colour) * 0.9
+    cell = size // 4
+    for k in range(8):
+        x0, y0 = (k % 4) * cell, (k // 4) * cell
+        for _ in range(46):
+            start, lean, bend, long = r.uniform(0.18, 0.82), r.normal(0, 0.16), r.normal(0, 0.14), r.uniform(0.55, 0.97)
+            tone = np.array(colour) * r.uniform(0.80, 1.06)
+            t = np.linspace(0, long, int(cell * 1.4))
+            x = (start + lean * t + bend * t ** 2) * cell
+            wide = 2.3 * (1 - (t / long) ** 1.6) + 0.55
+            for dx in range(-2, 3):
+                px, py = (x + dx).astype(int), (t * cell).astype(int)
+                fine = (px >= 4) & (px < cell - 4) & (py < cell - 2)
+                cover = np.clip(wide - np.abs(x + dx - (x + dx).astype(int) + dx * 0.9) + 0.2, 0, 1)
+                q = out[y0 + py[fine], x0 + px[fine]]
+                c = cover[fine][:, None]
+                q[:, :3] += (tone * (0.72 + 0.28 * np.minimum(1, t[fine] / 0.35))[:, None] - q[:, :3]) * c
+                q[:, 3] = np.maximum(q[:, 3], c[:, 0])
+                out[y0 + py[fine], x0 + px[fine]] = q
+    return np.clip(out, 0, 1)
+
+
+ALL |= {"iris": famous}
+SEWN |= {"iris": gown_and_fur}
+BODIES |= {"iris": "Female_Party_01"}
+STUFF |= {"iris": {DIAMOND: (0.10, 0), EMERALD: (0.06, 0), SILVER: (0.20, 1), SATIN: (0.34, 0)}}
+# Which triangles of the loose hair stay: those whose corner of the picture is the one with the lashes. Everything else there is made anew by LOOSE.
+LASHES = {"iris": (690, 600, 900, 715)}
+LOOSE = {"iris": fur_strands}
+# Whose sewn pieces are fine enough already, so that they are not split again with the skin.
+FINE = {"iris": True}
+# How much cloth shines, where it is not what the model wore: corners of the picture of the body, and a gloss.
+GLOSS = {"iris": [((295, 0, 605, 760), 0.40), ((0, 485, 290, 606), 0.02)]}
+
+
+def dinner_hair(head, hair, colour, part=0.0):
+    """Hair combed back flat with a little oil in it, as men wore it then. `part` is where it is divided, in 900ths from the middle."""
+    n = 900
+    v, u = np.mgrid[0:head.shape[0], 0:head.shape[1]]
+    x, y = (u + 0.5) / head.shape[1] * n, (head.shape[0] - v - 0.5) / head.shape[0] * n
+    strands = np.random.default_rng(37).random(4000)
+    way = np.where(np.abs(x - 450) < 150, (x - part) * 2.1 + 0.35 * y * np.sign(x - 450 - part), x * 1.1 + y * 1.5)
+    shade = 0.5 * strands[(way * 2.1).astype(int) % 4000] + 0.5 * strands[(way * 0.5).astype(int) % 4000]
+    light = np.clip(head[:, :, :3].mean(axis=2) / 0.22, 0.5, 1.5)
+    lay(head, hair, (0, 0, 0))
+    head[:, :, :3] += (hair * (0.45 + 0.9 * shade ** 2) * light)[..., None] * np.asarray(colour)
+
+
+def shaved(head, tone, amount=0.8):
+    """Cheeks and chin of somebody who has been at the barber's an hour ago."""
+    n = 900
+    jaw = inside(head, [(a / n, b / n) for a, b in ((262, 318), (380, 345), (400, 322), (500, 322), (520, 345), (640, 318), (665, 420), (570, 500), (450, 525), (330, 500), (235, 420))], 24)
+    lips = spot(head, 449, 364, 52, 20, 0.35)
+    smooth, keep = blurred(head, 10), jaw * (1 - lips)
+    head[:, :, :3] += (smooth - head[:, :, :3]) * (amount * keep)[..., None]
+    lay(head, 0.5 * amount * keep, tone)
+
+
+def announcer(head, body, uv, vertex, world):
+    """The man with the microphone (A Star Is Born, 1937): a dinner jacket, and hair that lies flat."""
+    n = 900
+    shaved(head, (0.71, 0.53, 0.44), 0.9)
+    # His side whiskers end where the ear begins.
+    for side in (-1, 1):
+        lay(head, 0.95 * inside(head, [((450 + side * a) / n, b / n) for a, b in ((158, 296), (202, 300), (200, 392), (160, 392))], 12), (0.72, 0.52, 0.43))
+    light = head[:, :, :3].mean(axis=2)
+    above = inside(head, [(a / n, b / n) for a, b in ((0, 0), (900, 0), (900, 440), (760, 430), (700, 262), (640, 280), (600, 262), (585, 200), (565, 148), (510, 118), (450, 112), (390, 120), (335, 148), (315, 200), (300, 262), (250, 280), (200, 262), (140, 430), (0, 440))], 10)
+    dinner_hair(head, above * np.clip((0.47 - light) / 0.10, 0, 1), (0.105, 0.070, 0.050), part=62)
+    light = body[:, :, :3].mean(axis=2)
+    cloth = np.clip((0.26 - light) / 0.06, 0, 1)
+    body[:, :, :3] *= (1 - 0.50 * cloth)[..., None]
+    shirt = np.clip((light - 0.27) / 0.08, 0, 1) * (1 - box(body, 0, 735 / n, 1, 1))
+    dye(body, shirt, (0.87, 0.86, 0.83), 0.62)
+    for b in (455, 482, 510):  # studs in the shirt
+        body[:, :, :3] *= (1 - 0.75 * spot(body, 450, b, 2.6, 2.6, 0.5))[..., None]
+    # The lapels are of silk, and a handkerchief looks out of the pocket.
+    lay(body, 0.9 * inside(body, [(a / n, b / n) for a, b in ((514, 470), (548, 468), (545, 482), (532, 487), (516, 482))], 2), (0.86, 0.85, 0.82))
+    swatches(head, {SILK: (0.88, 0.87, 0.84), RIBBON: (0.018, 0.017, 0.018)})
+
+
+def producer(head, body, uv, vertex, world):
+    """Oliver Niles, who runs the studio (A Star Is Born, 1937): tails, a white tie, a top hat and yellow gloves."""
+    n = 900
+    shaved(head, (0.74, 0.53, 0.42), 0.55)
+    white_waistcoat(body)
+    light = body[:, :, :3].mean(axis=2)
+    hands = (box(body, 0, 744 / n, 232 / n, 1) + box(body, 672 / n, 744 / n, 1, 1)) * np.clip((light - 0.20) / 0.08, 0, 1)
+    dye(body, np.clip(hands, 0, 1), (0.80, 0.60, 0.27), 0.68)
+    swatches(head, {SILK: (0.90, 0.89, 0.86), IRON: (0.020, 0.019, 0.021), RIBBON: (0.045, 0.043, 0.046), WAX: (0.93, 0.92, 0.88)})
+
+
+def top_hat(world, faces, bones):
+    """A hat of black silk, and a white tie."""
+    head = {"Bip01 Head": 1.0}
+    lean = np.array([[1, 0, 0], [0, np.cos(0.07), np.sin(0.07)], [0, -np.sin(0.07), np.cos(0.07)]]) @ np.diag((0.90, 1.0, 1.10))
+    skull = world[np.unique(faces)]
+    skull = skull[(skull[:, 1] > 1.66) & (np.abs(skull[:, 0]) < 0.11)]
+    middle = np.array((0.0, skull[:, 1].max() - 0.074, (skull[:, 2].min() + skull[:, 2].max()) / 2))
+    crown = [(0.1035, 0.0), (0.1020, 0.030), (0.0985, 0.085), (0.1030, 0.140), (0.1060, 0.152), (0.1040, 0.157), (0.060, 0.159), (0.001, 0.159)]
+    brim = [(0.1035, 0.004), (0.1180, 0.000), (0.1340, 0.004), (0.1450, 0.013), (0.1475, 0.017), (0.1450, 0.0165), (0.1330, 0.001), (0.1170, -0.004), (0.0900, -0.003)]
+    band = [(0.1046, 0.001), (0.1032, 0.030)]
+    out = [spun(crown, middle, IRON, head, 40, tilt=lean, part="things"), spun(brim[::-1], middle, IRON, head, 40, tilt=lean, part="things"), spun(band, middle, RIBBON, head, 40, tilt=lean, part="things")]
+    # The sides of the brim are rolled up a little.
+    points = out[1]["points"]
+    points[:, 1] += 0.020 * np.clip((np.hypot(points[:, 0], points[:, 2] - middle[2]) - 0.10) / 0.045, 0, 1) ** 1.5 * np.clip(np.abs(points[:, 0]) / 0.13, 0, 1) ** 2
+    out += bow((0, 1.480, 0.090), 0.25, SILK, {"Bip01 Spine2": 0.6, "Bip01 Neck": 0.4})
+    return out
+
+
+def black_bow(world, faces, bones):
+    return bow((0, 1.480, 0.090), 0.25, RIBBON, {"Bip01 Spine2": 0.6, "Bip01 Neck": 0.4})
+
+
+BARE["hattie"] = [
+    [(300, 205), (318, 168), (345, 140), (400, 128), (450, 122), (510, 118), (560, 138), (585, 190), (600, 245), (628, 290), (655, 296), (700, 296), (712, 390), (735, 455), (900, 450), (900, 545), (700, 560), (600, 620), (300, 620), (200, 560), (0, 545), (0, 450), (150, 462), (186, 400), (190, 300),
+     (215, 270), (245, 300), (272, 295), (288, 250)],
+    [(0, 535), (80, 535), (115, 590), (125, 640), (150, 715), (195, 760), (230, 757), (290, 770), (317, 840), (315, 900), (0, 900)]]
+HAIR["hattie"] = (0.60, 0.585, 0.56)
+
+
+def grandmother(head, body, uv, vertex, world):
+    """Lettie (A Star Is Born, 1937): white hair, a long dress and a cape of dark red velvet, with a collar of grey fox."""
+    n = 900
+    h, w = body.shape[:2]
+    light = body[:, :, :3].mean(axis=2)
+    skin = (box(body, 0, 0, 182 / n, 240 / n) + box(body, 718 / n, 0, 1, 240 / n)) * np.clip((light - 0.35) / 0.1, 0, 1)
+    dye(body, np.clip(1 - skin, 0, 1), (0.235, 0.018, 0.034), 0.27)
+    lay(body, inside(body, [(a / n, b / n) for a, b in ((345, 20), (556, 20), (556, 384), (345, 384))], 8) * 0.85, (0.215, 0.016, 0.030))
+    x0, y0, x1, y1 = FUR
+    r = np.random.default_rng(8)
+    fur = box(body, (x0 - 8) / n, (y0 - 6) / n, (x1 + 8) / n, (y1 + 6) / n)
+    v, u = np.mgrid[0:h, 0:w]
+    strokes = r.random((h // 7 + 2, w + 8))
+    at = strokes[(v + (strokes[0, u] * 31).astype(int)) // 7 % (h // 7), u] * 0.65 + strokes[(v // 13) % (h // 7), u // 3] * 0.35
+    bands = 0.5 + 0.5 * np.sin(u / w * n * 2 * np.pi / 37)
+    lay(body, fur, (0, 0, 0))
+    body[:, :, :3] += (fur * (0.10 + 0.62 * at ** 1.6 * (0.45 + 0.55 * bands)))[..., None] * np.array((1.0, 0.985, 0.97))
+    # Seventy years: less blood in the lips, lines beside the mouth and under the eyes.
+    grey = head[:, :, :3] @ np.array((0.3, 0.55, 0.15))
+    hair = hair_of("hattie", head)
+    for c, tone in enumerate((1.14, 0.985, 0.86)):
+        head[:, :, c] += (grey * tone - head[:, :, c]) * 0.35 * (1 - hair)
+    lay(head, 0.6 * spot(head, 450, 366, 52, 24, 0.5), (0.58, 0.33, 0.29))
+    for side in (-1, 1):
+        for a, b, c, d, wide in ((40, 318, 66, 372, 5), (44, 272, 84, 276, 4), (40, 284, 80, 292, 4), (112, 250, 134, 244, 3), (112, 256, 134, 262, 3), (30, 398, 52, 420, 4)):
+            lay(head, 0.34 * inside(head, [((450 + side * a) / n, b / n), ((450 + side * c) / n, d / n), ((450 + side * c) / n, (d + wide) / n), ((450 + side * a) / n, (b + wide) / n)], 7), (0.42, 0.25, 0.20))
+    tint_hair(head, hair, HAIR["hattie"])
+
+
+def fox_and_velvet(world, faces, bones):
+    """Her long dress, the cape over it, and round her shoulders a collar of fur as thick as an arm."""
+    out = [ball_gown(world, (350, 30, 550, 330)), cape(bones) | {"picture": "body"}]
+    rows, columns = 13, 73
+    gap = 0.34
+    a, b = np.linspace(gap, 2 * np.pi - gap, columns), np.linspace(-0.4, 2 * np.pi - 0.4, rows)
+    points, uvs, weights = np.zeros((rows, columns, 3)), np.zeros((rows, columns, 2)), []
+    for i, t in enumerate(b):
+        thick = 0.050 * (1 + 0.10 * np.sin(11 * a)) * np.clip((a - gap + 0.25) / 0.5, 0.35, 1) * np.clip((2 * np.pi - gap + 0.25 - a) / 0.5, 0.35, 1)
+        r, y = 0.150 + 0.012 * np.cos(a) + thick * np.cos(t), 1.492 + 0.022 * (1 - np.cos(a)) / 2 - 0.055 * np.clip(np.cos(a), 0, 1) ** 2 + thick * 0.95 * np.sin(t)
+        points[i] = np.stack([np.sin(a) * r * 1.12, y, np.cos(a) * r * 0.86 - 0.015], -1)
+        uvs[i, :, 0], uvs[i, :, 1] = np.linspace(FUR[0], FUR[2], columns) / 900, 1 - (FUR[1] + (FUR[3] - FUR[1]) * i / (rows - 1)) / 900
+        weights += [{"Bip01 Neck": 0.25, "Bip01 Spine2": 0.75}] * columns
+    out.append(outward(grid(points, uvs, weights, thick=0.006), np.array((0, 1.49, -0.015))) | {"picture": "body"})
+    strands = [(0.262, 0.175, 0.322, 0.36), (0.322, 0.175, 0.385, 0.36), (0.148, 0.20, 0.205, 0.40)]
+    out.append(tufts(points, weights, bones, (0, rows), seed=5, many=700, long=(0.034, 0.060), cells=strands))
+    return out
+
+
+ALL |= {"hugo": announcer, "edgar": producer, "hattie": grandmother}
+SEWN |= {"hugo": black_bow, "edgar": top_hat, "hattie": fox_and_velvet}
+BODIES |= {"hugo": "Business_Male_03", "edgar": "Business_Male_03"}
+GONE |= {"hugo": GONE["magnus"], "edgar": GONE["magnus"]}
+FINE |= {"hugo": True, "edgar": True, "hattie": True}
+STUFF |= {"hugo": {RIBBON: (0.42, 0), SILK: (0.55, 0)}, "edgar": {IRON: (0.24, 0), RIBBON: (0.55, 0), SILK: (0.55, 0), WAX: (0.7, 0)}}
+# Glasses and whatever else of a model nobody wore then: parts of it whose name holds this word.
+WITHOUT = {"hattie": "glasses"}

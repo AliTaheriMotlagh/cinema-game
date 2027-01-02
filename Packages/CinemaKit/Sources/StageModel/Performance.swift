@@ -629,6 +629,8 @@ public struct PerformanceBuilder: Sendable {
     public var marks: [String: String] = [:]
     /// What people do who have no part in the scene, from the cue on with which it begins. Nobody talks to them.
     public var extras: [String: [Int: Act]] = [:]
+    /// Where somebody without a part goes with a cue, and as fast: beside whoever walks then.
+    public var companions: [String: [Int: Mark]] = [:]
     /// The steps of the set.
     public var treads: [Tread]?
 
@@ -728,6 +730,13 @@ public struct PerformanceBuilder: Sendable {
                 stays[item.actor] = (stays[item.actor] ?? []).map { Doing(from: $0.from, to: min($0.to, start), act: $0.act) }
                 if let rest = rests[mark.id] { stays[item.actor, default: []].append(Doing(from: start + duration - 0.1, to: .infinity, act: rest)) }
                 keeps[item.actor] = rests[mark.id]?.motion
+                // An arm in another arm, or eyes that are somewhere else than the feet.
+                if let act = item.act { doings[item.actor, default: []].append(Doing(from: start, to: start + duration, act: act)) }
+                for (id, ways) in companions {
+                    guard let place = ways[index], var other = tracks[id] else { continue }
+                    other.moves.append(.init(start: start, end: start + duration, from: other.place(at: start).position, to: place.position, finalFacing: place.facing, gait: gait))
+                    tracks[id] = other
+                }
                 track.clips.append(cue(at: start + duration - 0.25, for: item.actor, item.emotion, .idle, in: track, keeping: keeps[item.actor]))
                 track.moods.append(.init(time: start, emotion: item.emotion, strength: intensity * 0.8))
                 tracks[item.actor] = track

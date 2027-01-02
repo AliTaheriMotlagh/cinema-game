@@ -46,6 +46,10 @@
     "revision": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
     "actors": [
       "Adults/Male_Adult_08",
+      "Adults/Female_Adult_07",
+      "Adults/Male_Adult_14",
+      "Adults/Male_Adult_20",
+      "Professions/Business_Female_02",
       "Professions/Medical_Male_01",
       "Adults/Male_Adult_06",
       "Adults/Female_Party_01",

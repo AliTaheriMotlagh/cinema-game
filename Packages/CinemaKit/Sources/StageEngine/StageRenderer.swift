@@ -29,6 +29,8 @@ struct Drawable {
     var screen: Float?
     /// How much of it whoever walks about does not get to see, because it hangs right before their eyes. It still casts its shadow.
     var missing: Float = 0
+    /// Somebody of a crowd: where they stand, which of them it is, and how restless.
+    var onlooker: (stand: simd_float4x4, seed: Int, unrest: Float)?
 
     /// Everything that is further from an eye than this is there as a whole, and a hand's breadth away there is nothing left of it.
     static func missing(at distance: Float, whole: Float) -> Float { 1 - simd_smoothstep(whole * 0.45, whole, distance) }
@@ -143,6 +145,8 @@ public final class StageRenderer {
     // Scene cache.
     private(set) var set: SetAsset?
     var setDrawables: [Drawable] = []
+    /// The time of the picture before this one, for whoever moves with the clock alone.
+    private var rockedAt: Double?
     /// How many of them are the set itself, before everything that stands about.
     var builtCount = 0
     /// Pieces of the set that are out of the picture, by their names. The film camera may still want them in its own.
@@ -601,8 +605,22 @@ public final class StageRenderer {
         try load(frame.state, dressing: frame.dressing)
         let exposure = frame.viewer == nil ? Float(frame.camera.exposure.luminanceScale) : adaptation, plan = try lighting(frame, exposure: exposure)
         let (movers, moverGlass) = try gatherMovers(frame, plan: plan)
-        let solid = setDrawables.filter { !$0.material.isGlass }, glass = setDrawables.filter(\.material.isGlass) + moverGlass
+        let solid = rock(setDrawables.filter { !$0.material.isGlass }, in: frame), glass = setDrawables.filter(\.material.isGlass) + moverGlass
         return try see(frame, plan: plan, exposure: exposure, solid: solid, movers: movers, glass: glass, targets: targets, lensSample: lensSample, isMaster: isMaster)
+    }
+
+    /// A crowd is a part of the set, and still nobody in it stands like a post. Their shadows stay where they are.
+    private func rock(_ things: [Drawable], in frame: StageFrame) -> [Drawable] {
+        let before = frame.isCut ? frame.time : rockedAt ?? frame.time
+        rockedAt = frame.time
+        return things.map { thing in
+            guard let one = thing.onlooker else { return thing }
+            func place(_ time: Double) -> simd_float4x4 { Onlookers.rock(one.stand, seed: one.seed, unrest: one.unrest, at: time) }
+            let slice = arena.upload(InstanceUniforms(model: place(frame.time), previousModel: place(before), tint: SIMD4(repeating: 1)))
+            var moved = thing
+            (moved.instances, moved.instanceOffset) = (slice.buffer, slice.offset)
+            return moved
+        }
     }
 
     /// Every lamp that burns, as bright as a camera with this exposure sees it.
@@ -803,13 +821,14 @@ public final class StageRenderer {
         for (i, instance) in manifest.instances.enumerated() {
             let mesh = manifest.meshes[instance.mesh]
             let (low, high) = Self.bounds(mesh.low, mesh.high, set.transforms[i])
-            let drawable = Drawable(
+            var drawable = Drawable(
                 vertices: set.vertices, vertexOffset: mesh.vertexStart * MemoryLayout<StageVertex>.stride,
                 previous: set.vertices, previousOffset: mesh.vertexStart * MemoryLayout<StageVertex>.stride,
                 indices: set.indices, indexOffset: mesh.indexStart * 4, indexCount: mesh.indexCount, material: set.materials[mesh.material],
                 instances: buffer, instanceOffset: i * MemoryLayout<InstanceUniforms>.stride, low: low, high: high,
                 castsShadow: instance.castsShadow ?? true
             )
+            if let unrest = Onlookers.unrest(of: instance.item) { drawable.onlooker = (set.transforms[i], i, unrest) }
             if state.struck.contains(instance.item) { away[instance.item, default: []].append(drawable) } else { drawables.append(drawable) }
         }
         struckDrawables = away

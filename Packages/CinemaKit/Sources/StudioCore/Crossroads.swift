@@ -194,6 +194,15 @@ public extension Crossroad {
             source: "https://catalog.afi.com/Film/3925-FRANKENSTEIN"
         ),
         Crossroad(
+            "starisborn.again", "You are George Cukor, Hollywood, 1936.",
+            "David O. Selznick asks you to direct a film about a young woman who becomes a star while her husband drinks himself out of the same business. You know this story. Four years ago you made What Price Hollywood? for him, and it was very nearly the same one. What do you do?",
+            [took("Say no, and say why", "William A. Wellman made it, and it was nominated for seven Oscars. The people at RKO, who owned the older film, thought about going to court, and then they let it be. And Cukor? In 1954 he made A Star Is Born after all, with Judy Garland."),
+             perhaps("Say yes, and change so much that nobody notices", "Perhaps it would have worked. But whoever has to hide something in every scene does not look at the people in it any more. And somebody always notices."),
+             perhaps("Say yes, and hope that nobody goes to court", "A court costs more than a film, and until it has decided nobody can show anything. Selznick was lucky that RKO let it be. Nobody can plan for luck.")],
+            lesson: "Ideas may be told again and again, and this one has been filmed four times under the same title. But ask before you begin: who made it before me, what belongs to them, and what is mine?",
+            source: "https://en.wikipedia.org/wiki/A_Star_Is_Born_(1937_film)"
+        ),
+        Crossroad(
             "citylights.voice", "You are Charlie Chaplin, Hollywood, 1928.",
             "You write a film about a tramp and a blind girl. Meanwhile the cinemas put up loudspeakers, and everybody wants to hear people talk. Your tramp has never said a word, and the whole world understands him. What do you do?",
             [took("Not one word, but music and noises on the film", "The words stood on cards. For the music he hummed his tunes, and Arthur Johnston wrote them down: more than a hundred pieces, and the first score of his own. He gave the talking films three years. In that he was wrong, and his silent film still brought in more than four million dollars."),

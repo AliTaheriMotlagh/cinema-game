@@ -227,13 +227,23 @@ def main():
         at, tall = uv[triangles].mean(axis=1) * 900, world[vertex[triangles], 1].mean(axis=1)
         stays = ~((material == body_index) & (at[:, 0] > x0) & (at[:, 0] < x1) & (900 - at[:, 1] > y0) & (900 - at[:, 1] < y1) & (tall > high))
         triangles, material = triangles[stays], material[stays]
+    if actor in costumes.WITHOUT:
+        stays = ~np.isin(material, [i for i, m in enumerate(names) if costumes.WITHOUT[actor] in m])
+        triangles, material = triangles[stays], material[stays]
+    loose = next((i for i, m in enumerate(names) if m.endswith("opacity")), len(names))
+    if actor in costumes.LASHES:
+        # Of the loose hair only the lashes stay.
+        x0, y0, x1, y1 = costumes.LASHES[actor]
+        at = uv[triangles].mean(axis=1) * 900
+        stays = (material != loose) | ((at[:, 0] > x0) & (at[:, 0] < x1) & (900 - at[:, 1] > y0) & (900 - at[:, 1] < y1))
+        triangles, material = triangles[stays], material[stays]
     # Small things and flames are numbered behind the materials of the model.
     things, flame = len(names), len(names) + 1
-    places = {name: bones[i]["position"] for name, i in index.items()}
+    places, own = {name: bones[i]["position"] for name, i in index.items()}, len(vertex)
     for piece in costumes.SEWN[actor](world, vertex[triangles[material == head_index]], places) if actor in costumes.SEWN else []:
         points, normals, uvs, faces = (np.asarray(piece[k], t) for k, t in (("points", np.float32), ("normals", np.float32), ("uvs", np.float32), ("faces", np.int32)))
         along, turned = kit.tangents(points, normals, uvs, faces)
-        triangles, material = np.concatenate([triangles, faces + len(vertex)]), np.concatenate([material, np.full(len(faces), {"things": things, "flame": flame}.get(piece.get("part"), head_index if piece.get("picture") == "head" else body_index), material.dtype)])
+        triangles, material = np.concatenate([triangles, faces + len(vertex)]), np.concatenate([material, np.full(len(faces), {"things": things, "flame": flame, "loose": loose}.get(piece.get("part"), head_index if piece.get("picture") == "head" else body_index), material.dtype)])
         vertex = np.concatenate([vertex, np.arange(len(points), dtype=vertex.dtype) + len(world)])
         world, normal, tangent = np.concatenate([world, points]), np.concatenate([normal, normals]), np.concatenate([tangent, along])
         sign, uv = np.concatenate([sign, turned]), np.concatenate([uv, uvs])
@@ -250,7 +260,7 @@ def main():
 
     skin_bones = [i for n, i in index.items() if any(key in n for key in SKIN_BONES)]
     face_triangles = (material == head_index) & ~is_eye
-    face_colors = sample(head_color, centre_uv[face_triangles])
+    face_colors = sample(head_color, centre_uv[face_triangles & (triangles < own).all(axis=1)])
     bright = face_colors[face_colors.sum(axis=1) > np.percentile(face_colors.sum(axis=1), 55)]
     tone = np.median(bright, axis=0)
     body_colors = sample(body_color, centre_uv)
@@ -279,8 +289,8 @@ def main():
     deltas = np.stack(deltas)
     # No face moves what was sewn on.
     deltas = np.concatenate([deltas, np.zeros((len(deltas), len(world) - deltas.shape[1], 3), deltas.dtype)], axis=1)
-
-    smooth = np.isin(part, [1, 2, 4])
+    # What was sewn on has as many corners as it needs.
+    smooth = np.isin(part, [1, 2, 4]) & ~((triangles >= own).all(axis=1) & bool(costumes.FINE.get(actor)))
     world, normal, tangent, sign, uv, triangles, vertex, joints, weights, deltas = refine(
         world, normal, tangent, sign, uv, triangles, vertex, joints, weights, deltas, smooth)
     part = np.concatenate([part[~smooth], np.repeat(part[smooth], 4)])
@@ -355,6 +365,8 @@ def main():
         felt = costumes.FELT.get(actor, []) if name == "head" else []
         for x0, y0, x1, y1 in felt:
             gloss *= 1 - costumes.box(gloss[..., None], x0 / 900, y0 / 900, x1 / 900, y1 / 900)
+        for (x0, y0, x1, y1), shine in costumes.GLOSS.get(actor, []) if name == "body" else ():
+            gloss += (shine - gloss) * costumes.box(gloss[..., None], x0 / 900, y0 / 900, x1 / 900, y1 / 900)
         rough = np.clip(0.80 - 0.95 * gloss, 0.40, 0.84) if name == "head" else np.clip(0.93 - 1.5 * gloss, 0.22, 0.95)
         surface = np.stack([np.ones_like(rough), rough, np.zeros_like(rough), np.ones_like(rough)], axis=2)
         png = temporary / f"{actor}_{name}_surface.png"

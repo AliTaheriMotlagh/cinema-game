@@ -10,7 +10,7 @@ public enum Foley {
             switch set.setFamily {
             case "alley": .wet
             case "desert": .sand
-            case "stage", "cafe", "interview", "ward", "yard", "vault", "castle", "tower", "florist": .concrete
+            case "stage", "cafe", "interview", "ward", "yard", "vault", "castle", "tower", "florist", "premiere": .concrete
             case "roof": .wet
             default: .wood
             }
@@ -229,6 +229,60 @@ public enum Foley {
         return out
     }
 
+    /// One voice in a crowd that is glad: a long “ah” or “ee” that goes up and comes down again.
+    static func shout(_ note: Double, seconds: Double, isOpen: Bool, seed: UInt64) -> [Float] {
+        var dice = Dice(seed), phase = 0.0
+        var throat = (Biquad.bandPass(isOpen ? 780 : 360, q: 3.2), Biquad.bandPass(isOpen ? 1250 : 2250, q: 5), Biquad.bandPass(2900, q: 5))
+        return (0 ..< Int(seconds * Audio.rate)).map { i in
+            let t = Double(i) / Audio.rate, way = t / seconds
+            let up: Double = 0.24 * sin(Double.pi * pow(way, 0.7)), tremble: Double = 0.012 * sin(2 * Double.pi * 5.7 * t + note)
+            phase += note * (0.86 + up + tremble) / Audio.rate
+            // Breath and folds together: nobody shouts like a flute.
+            let source = Float(2 * (phase - phase.rounded(.down)) - 1) * 0.6 + dice.noise() * 0.22
+            let voice = throat.0.process(source) * 1.0 + throat.1.process(source) * 0.7 + throat.2.process(source) * 0.25
+            return voice * Float(min(1, t / 0.07) * min(1, (seconds - t) / 0.3))
+        }
+    }
+
+    /// Many people behind a rope who have waited for this: voices, hands, and somebody who can whistle.
+    public static func cheer(seconds: Double = 6.5, seed: UInt64 = 1) -> Audio {
+        var dice = Dice(seed &+ 91), out = Audio(seconds: seconds + 0.6)
+        for _ in 0 ..< 34 {
+            let isHigh = dice.next() > 0.42, note = Double(isHigh ? dice.pick(300 ... 560) : dice.pick(150 ... 290)), long = Double(dice.pick(0.7 ... 2.1))
+            let begin = pow(Double(dice.next()), 1.6) * max(0.1, seconds - long - 0.6)
+            out.add(Audio(mono: shout(note, seconds: long, isOpen: dice.next() > 0.3, seed: UInt64(dice.next() * 99999)), pan: Double(dice.pick(-0.95 ... 0.95))), at: begin, gain: dice.pick(0.05 ... 0.17))
+        }
+        for _ in 0 ..< 26 {
+            // Nobody claps quite like the one beside them.
+            let pace = Double(dice.pick(0.19 ... 0.31)), pitch = Double(dice.pick(900 ... 2100)), loud = dice.pick(0.05 ... 0.16), side = Double(dice.pick(-0.95 ... 0.95))
+            let hands = Audio(mono: burst(0.05, attack: 0.0006, decay: 0.008, seed: UInt64(dice.next() * 99999), filter: .bandPass(pitch, q: 0.9), gain: 1), pan: side)
+            var t = Double(dice.pick(0 ... 0.9)), end = seconds * Double(dice.pick(0.6 ... 1))
+            end = max(end, t + 1)
+            while t < end {
+                out.add(hands, at: t, gain: loud * dice.pick(0.7 ... 1.1) * Float(min(1, (end - t) / 1.2)))
+                t += pace * Double(dice.pick(0.93 ... 1.07))
+            }
+        }
+        for at in [0.9, 3.1] where seconds > 4 {
+            var phase = 0.0
+            let whistle = (0 ..< Int(0.55 * Audio.rate)).map { i -> Float in
+                let t = Double(i) / Audio.rate
+                let up: Double = sin(Double.pi * min(1, t / 0.42)), edge: Double = min(1, t / 0.03) * min(1, (0.55 - t) / 0.12)
+                phase += (1750 + 900 * up) / Audio.rate
+                return Float(sin(2 * Double.pi * phase) * edge * 0.03)
+            }
+            out.add(Audio(mono: whistle, pan: at > 2 ? 0.6 : -0.5), at: at, gain: 1)
+        }
+        // It swells, and it dies down.
+        let n = out.left.count
+        for i in 0 ..< n {
+            let t = Double(i) / Audio.rate, level = Float(min(1, t / 0.35) * min(1, (seconds + 0.6 - t) / 2.2))
+            out.left[i] *= level
+            out.right[i] *= level
+        }
+        return Room(seconds: 0.9, size: 1.7, brightness: 0.5, wet: 0.16).apply(out)
+    }
+
     /// The breath before a line.
     public static func breath() -> Audio {
         Audio(mono: burst(0.4, attack: 0.14, decay: 0.09, seed: 21, filter: .bandPass(1700, q: 0.5), gain: 0.25))
@@ -274,6 +328,7 @@ public enum Foley {
         case "plane": plane(seed: seed)
         case "breath": breath()
         case "howl": Ambience.howl(seed: seed + 6)
+        case "cheer": cheer(seed: seed)
         case "track": track()
         case "step": footstep(surface, seed: seed)
         default: thump()
@@ -380,6 +435,17 @@ public enum Ambience {
             sprinkle(every: 3.6, seed: 162) { dice in (spark(seed: UInt64(dice.next() * 9999)), dice.pick(0.012 ... 0.04)) }
             sprinkle(every: 13, seed: 163) { dice in (Foley.made(.thunder), dice.pick(0.05 ... 0.12)) }
             out = Room(seconds: 1.9, size: 1.6, brightness: 0.45, wet: 0.25).apply(out)
+        case "premiere":
+            // A few hundred people on a warm night in April, and motors behind them. Everybody talks, and nobody can be understood.
+            pour(.lowPass(170), .lowPass(160), gain: 0.06, seed: 171, swing: 0.25, period: 15)
+            pour(.bandPass(480, q: 0.8), .bandPass(540, q: 0.8), gain: 0.028, seed: 172, swing: 0.5, period: 4.3)
+            pour(.bandPass(1150, q: 0.9), .bandPass(1040, q: 0.9), gain: 0.012, seed: 173, swing: 0.6, period: 2.9)
+            sprinkle(every: 0.55, seed: 174) { dice in
+                let note = Double(dice.next() > 0.5 ? dice.pick(190 ... 330) : dice.pick(105 ... 170)), long = Double(dice.pick(0.16 ... 0.5)), seed = UInt64(dice.next() * 9999)
+                return (Audio(mono: Foley.shout(note, seconds: long, isOpen: seed.isMultiple(of: 2), seed: seed), pan: Double(seed % 180) / 100 - 0.9), dice.pick(0.012 ... 0.035))
+            }
+            sprinkle(every: 7, seed: 175) { dice in (car(seconds: 4.5, seed: UInt64(dice.next() * 999)), dice.pick(0.05 ... 0.12)) }
+            sprinkle(every: 4.5, seed: 176) { dice in (Foley.shutter(), dice.pick(0.02 ... 0.05)) }
         case "florist":
             // A street of 1931 by day: motors that one hears one by one, sparrows, and the town behind them.
             pour(.lowPass(170), .lowPass(160), gain: 0.065, seed: 151, swing: 0.3, period: 13)

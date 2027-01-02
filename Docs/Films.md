@@ -1,13 +1,13 @@
 # The famous films in the game
 
-156 films, 32 of them Iranian. Eleven of them can be played: their scenes, words, cards and cuts are in the game, because nobody has to be
+157 films, 32 of them Iranian. Twelve of them can be played: their scenes, words, cards and cuts are in the game, because nobody has to be
 asked for them. For every other film the game holds the title, the Persian title, the year of its first showing, the director, and
 where somebody learns from it. It holds none of their pictures, sounds, lines or music.
 
 Nobody finds a film here because it can be watched on the internet. Many films stand on YouTube without being free, and nearly every
 famous Iranian film has an owner. *Haji Agha, the Cinema Actor*, the only silent film of Iran that is left, is so old that by the law of Iran it has none any more.
 
-The words of the eleven films lie in [Transcripts](Transcripts), with the time at which each of them comes and with a mark on whatever nobody is sure of.
+The words of the twelve films lie in [Transcripts](Transcripts), with the time at which each of them comes and with a mark on whatever nobody is sure of.
 How another one gets into the game is in [Architecture.md](Architecture.md), under "Adding a scene of a real film".
 
 Titles, years, directors and what is told about how a film was made were read on 30 and 31 December 2026, mostly on the page of each film in the
@@ -29,13 +29,14 @@ Their words, pictures and cuts are those of the film, and why nobody has to be a
 | Frankenstein (فرانکنشتاین) | 1931 | James Whale | “Frankenstein: It’s Alive” | An American film of 1931. In the United States everything that came out before 1932 is free. The novel is of 1818. The play had not been printed then, and its authors had sold it for this film: whatever the film shows of it came out with the film and is as free as the film. |
 | City Lights (روشنایی‌های شهر) | 1931 | Charlie Chaplin | “City Lights: The Flower” | An American film of 1931, and no book and no play is behind it. In the United States everything that came out before 1932 is free. Many other countries protect it longer. |
 | Haji Agha, the Cinema Actor (حاجی آقا، آکتور سینما) | 1933 | Ovanes Ohanian | “Haji Agha: The Subject”, “Haji Agha: Parvin and Parviz”, “Haji Agha: The Suitor”, “Haji Agha: The Film School”, “Haji Agha: In the Cinema”, “Haji Agha: The Cure” | Iran protects a film for thirty years after it was first shown, and a script for fifty years after its writer has died. Ohanian died in 1961 at the latest. Iran and the United States have no treaty about copyright. |
+| A Star Is Born (ستاره‌ای متولد می‌شود) | 1937 | William A. Wellman | “A Star Is Born: Mrs. Norman Maine” | An American film of 1937, and no book and no play is behind it. In the United States its protection had to be renewed after 28 years, and nobody did that. In 1978 a court said that it has belonged to everybody since 1965. Many other countries protect it longer. |
 | His Girl Friday (منشی همه‌کاره‌ی او) | 1940 | Howard Hawks | “His Girl Friday: The Ring” | An American film of 1940. Its copyright was not renewed. The play is of 1928, and its copyright ended with the year 2023. |
 | D.O.A. (مرده هنگام ورود) | 1950 | Rudolph Maté | “D.O.A.: I Want to Report a Murder” | An American film of 1950. Its copyright was not renewed in time, and so it ended after twenty-eight years. |
 | Night of the Living Dead (شب مردگان زنده) | 1968 | George A. Romero | “Night of the Living Dead: The Cemetery” | An American film of 1968. The cinemas got it without a copyright notice, and by the law of that time it was free from the first evening. |
 
 ## What was decided while they were made
 
-Twenty-two decisions behind these eleven films can be made in the game (`Crossroads.swift`). They were read on 31 December 2026 and 1 January 2027 at these places, and each decision names its own:
+Twenty-three decisions behind these twelve films can be made in the game (`Crossroads.swift`). They were read on 31 December 2026 and 1 January 2027 at these places, and each decision names its own:
 silentfilm.org and the catalog of the American Film Institute (*Safety Last!*, *Frankenstein*), the American Society of Cinematographers (*The Phantom*), the Oregon Encyclopedia and Turner Classic Movies
 (*The General*, *His Girl Friday*), Mental Floss (*Night of the Living Dead*) and the pages of the films in the English Wikipedia. Where the sources do not agree, the game says "it is said"
 or leaves it out. What would have come of the other ways nobody knows, and the game calls it a guess.

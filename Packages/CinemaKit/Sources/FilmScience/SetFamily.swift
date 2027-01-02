@@ -7,5 +7,5 @@ public extension String {
     var isMeasuredSet: Bool { contains("~") }
 
     /// Whether there is no roof over it.
-    var isOpenAirSet: Bool { ["alley", "desert", "yard", "roof", "florist"].contains(setFamily) }
+    var isOpenAirSet: Bool { ["alley", "desert", "yard", "roof", "florist", "premiere"].contains(setFamily) }
 }

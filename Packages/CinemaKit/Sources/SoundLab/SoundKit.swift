@@ -93,6 +93,8 @@ public final class SoundKit: @unchecked Sendable {
         case "roof": "alley"
         default: "stage"
         }
+        // No recording has a crowd like this one in it.
+        if set == "premiere" { return Ambience.bed(set: set, isNight: isNight, seconds: seconds) }
         guard let bed = recorded("beds/\(name).flac") else { return Ambience.bed(set: set, isNight: isNight, seconds: seconds) }
         var out = bed
         // The living room has a clock, and everyone who ever recorded there knows it.

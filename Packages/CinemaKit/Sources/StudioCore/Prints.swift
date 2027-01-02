@@ -27,7 +27,7 @@ public extension Story {
     var prints: [FilmPrint] {
         guard let source else { return [] }
         let first = FilmPrint(look, "As the film was", (Self.reasons[id] ?? Self.reasons[source.film.id])?.said ?? "", isOriginal: true)
-        let others: [FilmPrint] = source.isSilent ? [.grey, .amber, .moon, .twoStrips, .colour] : [.threeStrips, .colour]
+        let others: [FilmPrint] = source.isSilent ? [.grey, .amber, .moon, .twoStrips, .colour] : [.grey, .threeStrips, .colour]
         return [first] + others.filter { $0.id != look && !(look == "cloak" && $0.id == "moon") }
     }
 
@@ -42,6 +42,7 @@ public extension Story {
         "oath": "In the copy that everybody can watch today this scene is black and white. Her dress is the brightest thing down here, and his coat is as dark as the room. So one sees who belongs to this place and who does not.",
         "dracula": "The film is from 1931, and it is black and white. A white face over a black cape: the face seems to come down the stairs by itself, and the dark does the rest.",
         "frankenstein": "The film is from 1931, and it is black and white. Nearly everything is black: one lamp from the side is enough for a hand, a white coat and a few bands of metal. What you do not see in this room, you imagine.",
+        "starisborn": "This film really was in colour, in 1937, when hardly any film was. Three strips of film ran through one camera at the same time, and the set needed far more light than for black and white. Look at it without the colours, and then look at her mouth again.",
         "citylights": "The film is from 1931, and it is black and white. Everything he wears is dark, and the rose is white. So your eyes find it in every picture, and they find his hand with it.",
         "friday": "The film is from 1940. Colour existed by then, but it cost so much that most films did without it. Here people talk faster than anywhere else, and nothing bright pulls your eyes away from them.",
         "doa": "The film is from 1950. Colour cost much more, and a story as dark as this one does not miss it: in black and white the night may be really black.",

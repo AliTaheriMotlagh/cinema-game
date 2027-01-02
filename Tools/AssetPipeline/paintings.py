@@ -660,5 +660,64 @@ def score():
     return k
 
 
-ALL = {"painted_stone_blocks": stone_blocks, "painted_score": score, "painted_on_the_screen": on_the_screen, "painted_printed_cotton": printed_cotton, "painted_globe": globe, "painted_rug": rug, "painted_star_tiles": star_tiles, "painted_coloured_glass": coloured_glass, "painted_blackboard": blackboard, "painted_menu_board": menu_board,
+PRINT = SCRIPT | {
+    "N": (0.86, [[(0.08, 1.0), (0.12, 0.04), (0.70, 0.98), (0.76, 0.02)]]), "M": (1.06, [[(0.04, 1.0), (0.16, 0.04), (0.48, 0.72), (0.82, 0.03), (0.92, 1.0)]]),
+    "e": (0.60, [[(0.10, 0.74), (0.56, 0.68)] + arc(0.32, 0.72, 0.25, 0.27, -12, -310)]), "G": (0.92, [arc(0.46, 0.52, 0.41, 0.49, -48, -345) + [(0.84, 0.62), (0.56, 0.60)]]),
+    "O": (0.96, [arc(0.46, 0.52, 0.41, 0.49, -95, 268)]), "L": (0.72, [[(0.12, 0.03), (0.07, 0.96), (0.62, 0.98)]]), "U": (0.84, [[(0.07, 0.04), (0.06, 0.62)] + arc(0.38, 0.66, 0.31, 0.33, 180, 2) + [(0.72, 0.02)]]),
+    "C": (0.86, [arc(0.46, 0.52, 0.41, 0.49, -50, -310)]), "K": (0.80, [[(0.11, 0.03), (0.06, 1.0)], [(0.68, 0.04), (0.10, 0.56), (0.74, 1.0)]]),
+}
+
+
+def good_luck_depth():
+    """How deep somebody has written into wet cement with a stick, and how deep both shoes have sunk in: a slab of 1.16 by 0.92 metres."""
+    k = Picture(1454, 1152, (0, 0, 0), 37)
+    w = k.w / k.h
+
+    def write(text, x, y, size, width):
+        for letter in text:
+            wide, strokes = PRINT[letter]
+            for stroke in strokes:
+                k.line([(x + (px + 0.16 * (1 - py)) * size * 0.80, y + py * size) for px, py in stroke], width, (1, 1, 1), soft=9)
+            x += wide * size * 0.80
+        return x
+
+    for text, y, size in (("Norman Maine", 0.085, 0.150), ("GOOD LUCK", 0.300, 0.118)):
+        long = sum(PRINT[c][0] for c in text) * 0.80 * size
+        write(text, (w - long) / 2, y, size, 0.0125)
+    deep = k.p[:, :, 0] * 0.75
+    for side, x, lean in ((-1, w / 2 - 0.125, -0.10), (1, w / 2 + 0.125, 0.12)):
+        c, s = math.cos(lean), math.sin(lean)
+        u, v = (k.x - x) * c + (k.y - 0.695) * s, -(k.x - x) * s + (k.y - 0.695) * c
+        # A man's shoe, 0.29 m long: the sole, the waist that hardly touches, and the heel. The outer side is fuller.
+        half = np.interp(v, [-0.158, -0.14, -0.09, -0.03, 0.03, 0.065], [0.0, 0.034, 0.052, 0.050, 0.034, 0.028])
+        sole = np.clip((half - np.abs(u - side * 0.006 * np.cos(v * 12))) * 90, 0, 1) * np.clip((v + 0.158) * 90, 0, 1) * np.clip((0.055 - v) * 60, 0, 1)
+        heel = np.clip((0.037 - np.hypot(u, np.maximum(np.abs(v - 0.112) - 0.018, 0))) * 90, 0, 1)
+        rim = np.exp(-((np.hypot(u / 0.062, (v + 0.01) / 0.175) - 1.0) / 0.07) ** 2)
+        deep += np.maximum(sole, heel) * (0.95 + 0.06 * np.sin(v * 260) * (v < 0.03)) - 0.10 * rim
+    return k, deep
+
+
+def good_luck():
+    k, deep = good_luck_depth()
+    k.p[:] = (0.56, 0.545, 0.515)
+    k.p *= (0.90 + 0.14 * k.noise(4, 5) + 0.08 * k.noise(31, 3))[..., None]
+    k.p *= (0.955 + 0.09 * k.dice.random((k.h, k.w)))[..., None]
+    k.p *= (1 - 0.30 * np.clip(deep, 0, 1))[..., None]
+    for _ in range(90):
+        k.disc(k.dice.uniform(0, k.w / k.h), k.dice.uniform(0, 1), k.dice.uniform(0.0006, 0.0022), (0.34, 0.33, 0.31), k.dice.uniform(0.6, 1), 2.4)
+    return k
+
+
+def good_luck_normal():
+    """The same slab as a map of which way its surface looks. Green is up, as in every normal map of the game."""
+    k, deep = good_luck_depth()
+    height = -deep * 0.0075 * k.h / 0.92 + 0.35 * k.noise(60, 3) + 0.10 * k.dice.random((k.h, k.w))
+    dy, dx = np.gradient(height)
+    n = np.stack([-dx, dy, np.ones_like(dx)], -1)
+    n /= np.linalg.norm(n, axis=2, keepdims=True)
+    k.p[:] = n * 0.5 + 0.5
+    return k
+
+
+ALL = {"painted_good_luck": good_luck, "painted_good_luck_nor": good_luck_normal, "painted_stone_blocks": stone_blocks, "painted_score": score, "painted_on_the_screen": on_the_screen, "painted_printed_cotton": printed_cotton, "painted_globe": globe, "painted_rug": rug, "painted_star_tiles": star_tiles, "painted_coloured_glass": coloured_glass, "painted_blackboard": blackboard, "painted_menu_board": menu_board,
        "painted_drawings": drawings, "painted_way_out": way_out, "painted_table_nine": table_nine}

@@ -286,6 +286,9 @@ puts them together), `cook_set.py` for sets, `paint_backings.py` and
    `gaits` says who walks slowly, `together` during which walk the next beat begins, and `noises` what is heard in the film besides words and steps.
    A mark with the posture `lie` is for somebody who lies on their back: the feet are at the mark, the head is behind them, and `left`, `up` and `ahead` of an
    `Act` go with the body, so `ahead` is the ceiling. They do not breathe, and an arm that they lift goes up slowly.
+   Somebody without a part can walk too: `Staging.Extra(goes:)` names the mark for the beat in which a part walks, and both are as fast. An `Act` for a beat
+   in which somebody walks is for the arms and the eyes. A camera that moved in the film moves here as well: `View(travels:)` says when, for how long and where to.
+   A crowd is a part of the set: whatever is called `crowd` or `waving crowd` rocks on its feet by itself (`Onlookers.swift`), and its shadow does not.
    Something that an actor always has in the right hand belongs to the costume: `CARRIES` in `costumes.py` says where the hand holds it, and where its flame is.
 5. **Compare.** `stageshot film <folder> <story>` shoots it. Lay its pictures beside those of the film, shot by shot. The crew lights from
    the side where there is more room. When the faces are dark from where the film stood, `isLitForViews` brings the light round to its cameras.

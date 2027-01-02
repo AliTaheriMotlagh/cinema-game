@@ -1,4 +1,5 @@
 import Foundation
+import simd
 import StageBench
 import StageModel
 import StudioCore
@@ -63,6 +64,26 @@ import Wording
             }
             #expect(zip(questions, questions.dropFirst()).allSatisfy { $1.time - $0.time > 0.8 })
             #expect(CutGame.score(questions.map(\.answer), questions) == 100 && CutGame.score(questions.map(\.now), questions) == 0)
+        }
+    }
+
+    @Test("A camera that moved in the film moves here too: it starts where the view begins, and it arrives")
+    func travels() throws {
+        let bench = try StageBench(quality: .light)
+        for story in Story.films {
+            for page in story.scenes {
+                guard let original = page.original, original.views.contains(where: { $0.travel != nil }) else { continue }
+                let film = try bench.film(story), work = try #require(film.scenes.first { $0.scene == page.id }), play = try #require(work.performance)
+                for (i, view) in original.views.enumerated() {
+                    let take = try #require(work.shot("film.\(i)")?.take), first = take.camera(at: 0).position, last = take.camera(at: play.duration).position
+                    #expect(simd_distance(first, view.eye) < 0.01, "\(page.id) \(view.name)")
+                    guard let travel = view.travel else { #expect(simd_distance(first, last) < 0.001); continue }
+                    #expect(simd_distance(last, travel.eye) < 0.02, "\(page.id) \(view.name) stops at \(last)")
+                    // It is on its way while the audience sees it.
+                    let cuts = work.cuts.enumerated().filter { $0.element.shot == "film.\(i)" }.map { ($0.element.time, $0.offset + 1 < work.cuts.count ? work.cuts[$0.offset + 1].time : play.duration) }
+                    #expect(cuts.contains { simd_distance(take.camera(at: $0.0).position, take.camera(at: $0.1).position) > 0.4 * simd_distance(view.eye, travel.eye) }, "\(page.id) \(view.name): nobody sees it move")
+                }
+            }
         }
     }
 

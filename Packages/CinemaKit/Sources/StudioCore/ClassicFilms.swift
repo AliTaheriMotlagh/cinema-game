@@ -54,6 +54,7 @@ public extension Classic {
         Classic("dracula", "Dracula|the film", 1931, "Tod Browning", "A count comes down a stair with a candle and says three words. Since then everybody knows what a vampire looks like."),
         Classic("frankenstein", "Frankenstein|the film", 1931, "James Whale", "A man of science makes a man, and forgets to ask what comes after that. At the beginning a hand moves, and a whole kind of film comes alive with it."),
         Classic("citylights", "City Lights|the film", 1931, "Charlie Chaplin", "A tramp loves a blind girl who sells flowers, and she takes him for a rich man. Everybody else had learnt to talk, and this film did not want to."),
+        Classic("starisborn", "A Star Is Born|the film", 1937, "William A. Wellman", "She rises, and the man who loves her falls. Hollywood tells how it works, in colour, and at the end it even shows the last page of its own script."),
         Classic("m", "M|the film", 1931, "Fritz Lang", "A whole city hunts one murderer, and a blind man recognises him by a tune."),
         Classic("bagdad", "The Thief of Bagdad|the film", 1940, "Ludwig Berger, Michael Powell and Tim Whelan", "A flying carpet, a spirit in a bottle, and colours like a box of sweets."),
         Classic("friday", "His Girl Friday|the film", 1940, "Howard Hawks", "An editor wants his best reporter back, who used to be his wife. Nobody has ever talked faster."),

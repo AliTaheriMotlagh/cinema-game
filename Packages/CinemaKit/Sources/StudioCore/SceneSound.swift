@@ -178,6 +178,7 @@ public struct SoundThing: Hashable, Identifiable, Sendable {
         .init(id: "howl", name: "Wolves, far away", kind: .outside, symbol: "moon.stars", isInside: false),
         .init(id: "step", name: "One step", kind: .people, symbol: "shoeprints.fill"),
         .init(id: "breath", name: "A breath", kind: .people, symbol: "lungs"),
+        .init(id: "cheer", name: "A crowd that cheers", kind: .people, symbol: "person.3", isInside: false),
         .init(id: "applause", name: "Applause", kind: .people, symbol: "hands.clap", isInside: false),
     ]
 

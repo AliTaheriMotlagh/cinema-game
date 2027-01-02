@@ -128,7 +128,7 @@ def compress_all(jobs):
 
 
 def write_json(path, value):
-    pathlib.Path(path).write_text(json.dumps(value, separators=(",", ":")))
+    pathlib.Path(path).write_text(json.dumps(value, separators=(",", ":"), allow_nan=False))
 
 
 def lathe(profile, sides=48, crease=50):

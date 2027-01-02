@@ -243,7 +243,7 @@ final class FloorHost {
         hands.drop()
         game.sound.ambience(set: day.world.manifest.hall == nil ? day.world.manifest.id : "stage", isNight: true, gain: 0.35)
         game.sound.theme(isOn: false)
-        game.sound.stand(in: day.world.manifest.hall != nil ? .studio : ["alley", "yard", "florist"].contains(day.world.manifest.id.setFamily) ? .walls : .open)
+        game.sound.stand(in: day.world.manifest.hall != nil ? .studio : ["alley", "yard", "florist", "premiere"].contains(day.world.manifest.id.setFamily) ? .walls : .open)
     }
 
     /// What goes on in the rest of the studio.

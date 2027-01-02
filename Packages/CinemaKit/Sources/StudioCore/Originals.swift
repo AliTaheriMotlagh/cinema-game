@@ -58,8 +58,30 @@ public struct Original: Hashable, Sendable {
         public let eye: SIMD3<Float>
         public let aim: SIMD3<Float>
         public let lens: Double
+        /// Where the camera goes from there while it runs. Nil for one that stays where it is.
+        public let travel: Travel?
 
-        init(_ name: String, _ angle: AutoCrew.Angle, from eye: SIMD3<Float>, to aim: SIMD3<Float>, lens: Double) { (self.name, self.angle, self.eye, self.aim, self.lens) = (name, angle, eye, aim, lens) }
+        init(_ name: String, _ angle: AutoCrew.Angle, from eye: SIMD3<Float>, to aim: SIMD3<Float>, lens: Double, travels travel: Travel? = nil) {
+            (self.name, self.angle, self.eye, self.aim, self.lens, self.travel) = (name, angle, eye, aim, lens, travel)
+        }
+    }
+
+    /// A camera on rails: when it starts, how long it takes, and what it has before it when it has arrived.
+    public struct Travel: Hashable, Sendable {
+        public let at: Moment
+        public let seconds: Double
+        public let eye: SIMD3<Float>
+        public let aim: SIMD3<Float>
+        /// Whether it starts and stops softly. Beside somebody who walks it goes as fast as they do from the first step on.
+        public let isSoft: Bool
+
+        init(_ at: Moment, _ seconds: Double, to eye: SIMD3<Float>, aim: SIMD3<Float>, isSoft: Bool = true) { (self.at, self.seconds, self.eye, self.aim, self.isSoft) = (at, seconds, eye, aim, isSoft) }
+
+        /// How far it has come, 0 to 1.
+        func share(_ seconds: Double) -> Float {
+            let x = Float(min(max(seconds / self.seconds, 0), 1))
+            return isSoft ? x * x * (3 - 2 * x) : x
+        }
     }
 
     public struct Cut: Hashable, Sendable {
@@ -190,8 +212,25 @@ internal extension AutoCrew {
             c.focalLength = view.lens
             c.focusDistance = Double(simd_distance(view.eye, view.aim))
             if (sensor, family) != (c.sensor, c.family) { c.refit(sensor: sensor, family: family) }
-            return Shot(id: "\(Original.mark)\(i)", name: view.name, angle: view.angle, take: CameraTake(locked: c, duration: performance.duration), isPlayers: false)
+            return Shot(id: "\(Original.mark)\(i)", name: view.name, angle: view.angle, take: view.travel.flatMap { Self.ride(c, view, $0, performance) } ?? CameraTake(locked: c, duration: performance.duration), isPlayers: false)
         }
+    }
+
+    /// The camera of the film where it did not stand still.
+    private static func ride(_ start: CameraState, _ view: Original.View, _ travel: Original.Travel, _ performance: Performance) -> CameraTake? {
+        guard let begin = travel.at.time(in: performance) else { return nil }
+        var take = CameraTake(base: start)
+        for i in 0 ... Int((performance.duration * CameraTake.sampleRate).rounded(.up)) {
+            let share = travel.share(Double(i) / CameraTake.sampleRate - begin)
+            var c = start
+            c.position = simd_mix(view.eye, travel.eye, SIMD3(repeating: share))
+            let aim = simd_mix(view.aim, travel.aim, SIMD3(repeating: share))
+            c.aim(at: aim)
+            c.roll = 0
+            c.focusDistance = Double(simd_distance(c.position, aim))
+            take.record(c)
+        }
+        return take
     }
 
     /// The cuts of the film, on the lines of this performance.

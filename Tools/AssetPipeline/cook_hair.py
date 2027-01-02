@@ -29,7 +29,7 @@ import costumes
 
 ACTORS = {
     "theo": "m013", "mara": "f011", "ines": "f014", "ruth": "f018", "walter": "m004", "sam": "m003", "julian": "m016",
-    "kian": "m025", "navid": "m008", "yusef": "m204", "laleh": "f016", "magnus": "m020", "felix": "m005", "stella": "f010", "caspar": "m011", "conrad": "m152", "adam": "m014",
+    "kian": "m025", "navid": "m008", "yusef": "m204", "laleh": "f016", "magnus": "m020", "felix": "m005", "stella": "f010", "caspar": "m011", "conrad": "m152", "adam": "m014", "iris": "f007", "hugo": "m027", "edgar": "m012", "hattie": "f015",
 }
 # The people behind the camera, at half the size: nobody films them in close-up.
 CREW = {
@@ -187,7 +187,13 @@ def cook(actor, folder, target, only_shine):
     cut_out = folder / f"{prefix}_opacity_color.tga"
     if cut_out.exists() and actor not in costumes.SMOOTH:
         picture = Image.open(cut_out).convert("RGBA")
-        if actor in costumes.HAIR:
+        if actor in costumes.LOOSE:
+            # Only the lashes are those of the model. What else is loose on this person has a picture of its own.
+            pixels, new = np.asarray(picture, np.float64) / 255, costumes.LOOSE[actor](picture.width)
+            x0, y0, x1, y1 = (round(v / 900 * picture.width) for v in costumes.LASHES[actor])
+            new[y0:y1, x0:x1] = pixels[y0:y1, x0:x1]
+            picture = Image.fromarray(np.rint(new * 255).astype(np.uint8), "RGBA")
+        elif actor in costumes.HAIR:
             pixels = np.asarray(picture, np.float64) / 255
             costumes.tint_hair(pixels, pixels[:, :, 3], costumes.HAIR[actor])
             picture = Image.fromarray(np.rint(pixels.clip(0, 1) * 255).astype(np.uint8), "RGBA")

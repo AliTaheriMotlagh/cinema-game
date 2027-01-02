@@ -5,7 +5,7 @@ except where it says otherwise.
 
 ## The films that can be played
 
-Twenty scenes of the game come from eleven real films. Their words, their cards and the way they were cut are those of the film. The
+Twenty-one scenes of the game come from twelve real films. Their words, their cards and the way they were cut are those of the film. The
 pictures are not: they are made on the device, with actors, sets and clothes of our own. Nobody has to be asked for these films:
 
 - Safety Last! (1923), Girl Shy (1924), The Phantom of the Opera (1925, in the version of 1929) and The General (1926) came out
@@ -18,6 +18,8 @@ pictures are not: they are made on the device, with actors, sets and clothes of 
 - City Lights (1931) is free there since 1 January 2027, and Charlie Chaplin wrote it without a book or a play. Other countries protect it until the
   end of 2047, seventy years after his death. The owners claim the figure of the tramp, with his bowler hat, moustache and cane, as a trade mark: nobody
   in the game looks like him, the people of this scene are our own, and the music is ours too.
+- A Star Is Born (1937) lost its copyright after twenty-eight years, in 1965, because nobody renewed it. In 1978 a court in the United States said so
+  (Classic Film Museum v. Warner Bros.), and in 1979 the next one agreed. No book and no play is behind it. The later films with the same title are not free.
 - His Girl Friday (1940) and D.O.A. (1950) lost their copyright after twenty-eight years, because nobody renewed it. The play
   behind His Girl Friday, The Front Page (1928), has been free since the end of 2023.
 - Night of the Living Dead (1968) was shown without a copyright notice, and by the law of that time it was free from the first evening.
@@ -75,7 +77,7 @@ square_brick_paving, square_tiled_wall, terrazzo_tiles, wood_floor, yellow_brick
 
 ## Actors and movement: Microsoft Rocketbox
 
-Source: https://github.com/microsoft/Microsoft-Rocketbox, revision `0943055db6ec570bcef9f2c8b41c9e5467c808f9`. Licence: MIT. Twenty-five of its avatars
+Source: https://github.com/microsoft/Microsoft-Rocketbox, revision `0943055db6ec570bcef9f2c8b41c9e5467c808f9`. Licence: MIT. Thirty of its avatars
 play the cast and the crew under names of our own, and its motion clips are the base of their movement. The library asks research work
 to cite Gonzalez-Franco et al., "The Rocketbox Library and the Utility of Freely Available Rigged Avatars", Frontiers in
 Virtual Reality, 2020, doi 10.3389/frvir.2020.561558.

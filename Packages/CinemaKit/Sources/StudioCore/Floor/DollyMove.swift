@@ -34,6 +34,7 @@ struct DollyMove: Sendable {
         "rooftop1": .init("a", 3, 5, "Fear makes a face small. Come to it slowly, as if somebody were listening."),
         "arrival1": .init("b", 15, 17, "He stands high on the stairs, and we look up at him. Come nearer from below: with every step he grows, and we get smaller."),
         "alive1": .init("a", 4, 10, "He whispers it, and in the end he screams it. Come to him as his voice does: slowly at first, and then you are quite near."),
+        "star1": .init("a", 10, 13, "She says two sentences, and they change everything. Begin when she begins, and do not stop before she has stopped smiling."),
         "flower1": .init("a", 3, 9, "She laughs, and then she does not laugh any more. Come to her so slowly that nobody can say when that was."),
         "cemetery1": .init("a", 4, 8, "He is playing, and she is not. With every step nearer it is less of a joke."),
     ]

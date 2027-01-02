@@ -43,6 +43,8 @@ public extension Story {
               parts: ["a": "Henry Frankenstein, who made him", "b": "Victor Moritz, who is afraid for his friend"], scenes: [aliveTower], look: "nitrate"),
         Story(id: "flower", title: "City Lights: The Flower", logline: "She was blind, and somebody has paid for her eyes. Now she gives a rose to a tramp, and her hand knows his.", genre: "Silent drama",
               parts: ["a": "The girl with the flower shop", "b": "The tramp, who would rather go"], scenes: [flowerCorner], look: "nitrate"),
+        Story(id: "star", title: "A Star Is Born: Mrs. Norman Maine", logline: "Her husband is dead, and tonight the whole city looks at her. Somebody holds a microphone before her, and she says who she is.", genre: "Drama",
+              parts: ["a": "Esther, whom the world calls Vicki Lester", "b": "The announcer with the microphone"], scenes: [starPremiere], look: "threestrip"),
         Story(id: "cemetery", title: "Night of the Living Dead: The Cemetery", logline: "A brother frightens his sister at their father’s grave, as he did when they were small. A man walks between the stones.", genre: "Horror",
               parts: ["a": "Barbra", "b": "Johnny, her brother"], scenes: [cemeteryHill], look: "nitrate"),
     ]
@@ -374,6 +376,27 @@ private extension Story {
         ]
     )
 
+    /// She comes down a green awning in white, and stops at a name in the pavement. Then she gives the name to everybody.
+    static let starPremiere = ScriptScene(
+        id: "star1", set: "premiere", heading: "EXT. THEATRE IN HOLLYWOOD, FORECOURT — NIGHT", action: "A premiere. Behind the ropes people shout and wave. ESTHER comes down the green awning in white, on the arm of OLIVER, who runs the studio, and she smiles for everybody. Then she sees what is written in the pavement before her: her husband’s name, his footprints, and “Good luck”. He is dead. At the end of the way LETTIE, her grandmother, and the ANNOUNCER wait behind a microphone.",
+        hour: 21, mood: .night, marks: ["a": "car", "b": "announcer"], beats: [
+            w("a", "slab", .amused),
+            p("a", 1.9, .neutral),
+            p("a", 2.8, .sad),
+            p("a", 2.6, .sad),
+            l("b", "Miss Lester.", .warm),
+            p("a", 2.2, .determined),
+            w("a", "stand", .warm),
+            l("b", "This microphone is on an international hook-up. Throughout the world, your fans are hoping that you’ll say a few words to them.", .warm),
+            p("a", 1.4, .warm),
+            w("a", "mike", .tender),
+            p("a", 1.8, .tender),
+            l("a", "Hello, everybody.", .tender),
+            l("a", "This is Mrs. Norman Maine.", .tender),
+            p("a", 5.5, .warm),
+        ]
+    )
+
     /// She has looked at him as at somebody in a window, and then she gets hold of his hand.
     static let flowerCorner = ScriptScene(
         id: "flower1", set: "florist", heading: "EXT. FLOWER SHOP AT A CORNER — DAY", action: "The girl can see now, and she has a shop of her own. She waits for a rich man, because only a rich man can have paid for her eyes. A TRAMP in rags has stopped before her window and cannot stop looking at her, and that makes her laugh. He wants to get away. She steps into the door with a rose for him, and a coin.",
@@ -450,6 +473,11 @@ extension FilmSource {
             freedom: "An American film of 1931. In the United States everything that came out before 1932 is free. The novel is of 1818. The play had not been printed then, and its authors had sold it for this film: whatever the film shows of it came out with the film and is as free as the film.",
             witness: "Seen in the film, second by second, and read on Wikiquote."
         ),
+        "star": FilmSource(
+            "starisborn", writers: "Written by Dorothy Parker, Alan Campbell and Robert Carson after a story by William A. Wellman and Robert Carson.", language: .english,
+            freedom: "An American film of 1937, and no book and no play is behind it. In the United States its protection had to be renewed after 28 years, and nobody did that. In 1978 a court said that it has belonged to everybody since 1965. Many other countries protect it longer.",
+            witness: "Seen in the film, second by second, and read in its subtitles on Wikimedia Commons."
+        ),
         "flower": FilmSource(
             "citylights", writers: "Written by Charlie Chaplin. He wrote the music too.", language: .english,
             freedom: "An American film of 1931, and no book and no play is behind it. In the United States everything that came out before 1932 is free. Many other countries protect it longer.",
@@ -484,7 +512,7 @@ extension Critics {
         "murder": ["a": (45, 0.45, 0.6, 0.7), "b": (36, 0.45, 0.6, 0.7)], "ring": ["a": (36, 0.6, 0.6, 0.4), "b": (32, 0.55, 0.5, 0.5)],
         "thousand": ["a": (54, 0.45, 0.65, 0.6), "b": (26, 0.8, 0.2, 0.4)], "mask": ["a": (27, 0.75, 0.2, 0.5), "b": (46, 0.3, 0.95, 0.85)], "oath": ["a": (27, 0.75, 0.2, 0.5), "b": (46, 0.35, 0.9, 0.85)],
         "rooftop": ["a": (27, 0.75, 0.2, 0.5), "b": (32, 0.65, 0.35, 0.6)], "arrival": ["a": (29, 0.75, 0.25, 0.45), "b": (45, 0.3, 0.95, 0.9)],
-        "alive": ["a": (34, 0.45, 0.6, 0.35), "b": (34, 0.75, 0.3, 0.5)], "flower": ["a": (25, 0.85, 0.1, 0.65), "b": (36, 0.85, 0.1, 0.5)], "cemetery": ["a": (25, 0.75, 0.2, 0.5), "b": (26, 0.6, 0.4, 0.3)],
+        "alive": ["a": (34, 0.45, 0.6, 0.35), "b": (34, 0.75, 0.3, 0.5)], "star": ["a": (28, 0.85, 0.1, 0.35), "b": (38, 0.75, 0.2, 0.5)], "flower": ["a": (25, 0.85, 0.1, 0.65), "b": (36, 0.85, 0.1, 0.5)], "cemetery": ["a": (25, 0.75, 0.2, 0.5), "b": (26, 0.6, 0.4, 0.3)],
     ]
 }
 
@@ -642,7 +670,7 @@ extension Staging {
             11: Act(lean: 0.08, left: SIMD3(0.18, 1.3, 0.52), right: SIMD3(-0.2, 1.34, 0.52)),
             12: Act(lean: -0.04, left: SIMD3(0.28, 1.34, 0.34), right: SIMD3(-0.28, 1.38, 0.34)),
         ], averted: ["a"], backs: ["hand", "table", "chest"], rests: [
-            "hand": Act("crouch_idle", looks: SIMD3(0.40, 0.95, 0.12)),
+            "hand": Act("crouch_idle", looks: SIMD3(0.62, 1.16, 0.22)),
         ], extras: [
             Extra("fritz", "Fritz, who helps him", played: "kian", at: "behind", [0: Act("idle_breathe_03", lean: 0.22, looks: SIMD3(0.45, 0.95, 0.1)), 8: Act("idle_nervous_01", lean: 0.16)]),
             // Left, up and ahead are those of somebody who lies on their back here: away from the camera, towards the head, and up to the roof.
@@ -652,6 +680,36 @@ extension Staging {
             ]),
         ], gaits: [3: .slow, 9: .fast], together: [9], noises: [
             .init("thunder", .before(4, 20), gain: -9), .init("thunder", .after(8, 0.6), gain: -6),
+        ]),
+        "star1": Staging(moves: [], wants: [
+            "a": "You are Esther. Everybody here loves Vicki Lester, and you love somebody whom they have forgotten. You want them to hear his name.",
+            "b": "You are the announcer. The whole world is listening to your microphone. You want her to say something, anything, and you want to be kind to her.",
+        ], acts: [
+            // Her hand lies on his arm, and she looks at the people behind the rope.
+            0: Act(left: SIMD3(0.30, 1.06, 0.20), looks: SIMD3(-2.6, 1.5, -3.2)),
+            1: Act("idle_breathe_03", left: SIMD3(0.30, 1.06, 0.20), looks: SIMD3(-0.28, 0.02, -3.05)),
+            2: Act("idle_breathe_03", lean: 0.05, left: SIMD3(0.22, 1.10, 0.24), looks: SIMD3(-0.28, 0.02, -3.05)),
+            3: Act("idle_breathe_03", left: SIMD3(0.22, 1.10, 0.24), looks: SIMD3(0.17, 1.62, -4.10)),
+            5: Act("idle_breathe_03", left: SIMD3(0.28, 1.06, 0.22), looks: SIMD3(0.6, 1.9, 2.0)),
+            6: Act(left: SIMD3(0.30, 1.06, 0.20), looks: SIMD3(1.4, 1.55, 0.9)),
+            7: Act("idle_breathe_03", left: SIMD3(0.34, 1.06, 0.18)),
+            9: Act(looks: SIMD3(0.6, 1.25, 1.33)),
+            10: Act("idle_breathe_03", looks: SIMD3(2.3, 1.75, 2.9)),
+            11: Act("idle_breathe_03", looks: SIMD3(3.6, 1.72, 1.9)),
+            // She looks out past all of them, to somewhere of her own.
+            13: Act("idle_breathe_03", looks: SIMD3(5.0, 2.1, 2.2)),
+        ], averted: ["a", "b"], backs: ["slab"], extras: [
+            Extra("oliver", "Oliver Niles, who runs the studio", played: "edgar", at: "carB", goes: [0: "slabB", 6: "standB"], [
+                0: Act("idle_breathe_03", right: SIMD3(-0.13, 1.08, 0.30)),
+                // He puts an arm round her.
+                2: Act("idle_breathe_03", right: SIMD3(-0.50, 1.30, -0.04), looks: SIMD3(-0.30, 1.5, -3.95)),
+                3: Act("idle_breathe_03", left: SIMD3(-0.18, 1.10, 0.28), right: SIMD3(-0.50, 1.30, -0.04), looks: SIMD3(-0.30, 1.5, -3.95)),
+                5: Act("idle_breathe_03", right: SIMD3(-0.13, 1.08, 0.30)),
+                8: Act("idle_breathe_03", looks: SIMD3(0.12, 1.5, 1.24)),
+            ]),
+            Extra("lettie", "Lettie, her grandmother", played: "hattie", at: "lettie", [0: Act("idle_breathe_03", looks: SIMD3(-0.42, 1.5, 1.08)), 9: Act("idle_breathe_03", looks: SIMD3(0.12, 1.5, 1.24))]),
+        ], gaits: [0: .slow, 9: .slow], noises: [
+            .init("cheer", .before(4, 11), gain: -9), .init("cheer", .after(12, 0.35), gain: -1), .init("cheer", .after(12, 2.7), gain: -3),
         ]),
         "flower1": Staging(moves: [], wants: [
             "a": "You are the girl. He is funny, and you are in a good mood. You want to give him something. And then you hold a hand that you know.",
@@ -872,6 +930,21 @@ extension Original {
             Cut(.before(4, 9.4), 1, film: 1598, why: "The hand is still in the picture, and now his face is behind it. One of them moves, and the other does not dare to."),
             Cut(.before(4, 0.5), 2, film: 1608, why: "From here on the film does not cut any more. The arm goes up, he gets louder and louder, and his friends have to hold him. Every cut would let you take a breath."),
         ], brightness: 0),
+        "star1": Original(from: 6595, to: 6634, views: [
+            View("Down the awning", .master, from: SIMD3(0.10, 1.62, 0.9), to: SIMD3(0, 1.25, -7), lens: 30),
+            View("Esther and Oliver, and the camera goes before them", .insert, from: SIMD3(0.02, 1.62, -4.35), to: SIMD3(-0.06, 1.56, -6.8), lens: 52, travels: Travel(.before(4, 10.9), 3.5, to: SIMD3(0.02, 1.62, -1.55), aim: SIMD3(-0.06, 1.56, -4.0), isSoft: false)),
+            View("The name in the pavement", .insert, from: SIMD3(-0.27, 1.5, -3.72), to: SIMD3(-0.28, 0, -3.02), lens: 32),
+            View("Close, both of them", .closeA, from: SIMD3(-0.05, 1.60, -2.35), to: SIMD3(-0.20, 1.54, -4.0), lens: 58),
+            View("The microphone, over their shoulders", .overB, from: SIMD3(3.35, 1.68, 2.05), to: SIMD3(0.3, 1.47, 1.2), lens: 35),
+            View("Esther at the microphone, and nearer", .closeA, from: SIMD3(2.72, 1.48, 1.24), to: SIMD3(0.12, 1.545, 1.24), lens: 75, travels: Travel(.before(11, 0.6), 8.5, to: SIMD3(1.75, 1.48, 1.24), aim: SIMD3(0.12, 1.615, 1.24))),
+        ], cuts: [
+            Cut(.opening, 0, film: 6595, why: "One look at all of it: the light, the crowd, the black car, and a small white dress coming out of it. After that the film does not have to show the party any more. You hear it."),
+            Cut(.before(4, 10.9), 1, film: 6596, why: "The camera goes back exactly as fast as they come. So they stay as big as they are, and only the smile gets smaller."),
+            Cut(.before(4, 7.1), 2, film: 6600, why: "She looks down, and the next picture is what she sees. That is the oldest trick of cutting, and it still works every time: you read it with her eyes."),
+            Cut(.before(4, 5.3), 3, film: 6602, why: "Now it is only about a face. The party goes on behind her, out of focus, and nobody there knows what she has just read."),
+            Cut(.after(4, 2.9), 4, film: 6612, why: "The film leaves out the way to the microphone. Here you can see it. We stand behind those who wait for her, so we wait too."),
+            Cut(.before(11, 2.6), 5, film: 6623, why: "She steps up to it alone, out of the dark. From here on the camera comes nearer and does not stop before the end. The script wrote it down, and the film even shows you the page."),
+        ], brightness: 0, isLitForViews: true),
         "flower1": Original(from: 5056, to: 5140, views: [
             View("Both before the shop", .master, from: SIMD3(0.35, 1.35, 3.1), to: SIMD3(0.35, 1.1, -1.6), lens: 35),
             View("The girl, over his shoulder", .overA, from: SIMD3(-1.02, 1.68, -0.62), to: SIMD3(0.5, 1.44, -1.44), lens: 38),

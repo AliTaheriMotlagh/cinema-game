@@ -21,17 +21,17 @@ one thing at a time: package tests, or one simulator, or one build.
 ## What works
 
 **On set** (`App/Floor`, `StudioCore/Floor`) is a studio to walk about in with a body of one's own, on glass, with keys, a mouse or
-a controller. Sixteen jobs can be done there in twenty real scenes: walking into the scene and changing it, finding the place of the film's own camera, acting, fetching, slate, boom, key
+a controller. Sixteen jobs can be done there in twenty-one real scenes: walking into the scene and changing it, finding the place of the film's own camera, acting, fetching, slate, boom, key
 light, camera, pulling focus, watching the picture and bringing the card home, pushing the dolly, getting the set ready and calling the roll, matching the last take, last looks, and directing. Each has its steps, somebody who shows it, a verdict by the crew, dailies on
 the monitor, and a way into the film builder.
 
 Seven kinds of lesson, 113 lessons for 31 jobs, the director's road with five shooting days, a working day for each of the
-31 jobs, twenty stories from eleven real films, ten jobs in the film builder with a call to answer after each, premiere,
+31 jobs, twenty-one stories from twelve real films, ten jobs in the film builder with a call to answer after each, premiere,
 reviews, credits, export and sharing. All of it in English and in Persian, with one switch on the first screen. The actors and the crew speak both
 languages, with voices that the game brings along and makes on the device (`SoundLab/Speech`, `Content/voices`).
 
 **Real films** (`FilmStories.swift`, `FilmScenes.swift`, `Originals.swift`, `Prints.swift`, `CutGame.swift`) are new since 31 December 2026, and they are what the
-owner of the game wants above all: no invented story, no invented line. Twenty scenes from eleven films that nobody has to be asked for are played
+owner of the game wants above all: no invented story, no invented line. Twenty-one scenes from twelve films that nobody has to be asked for are played
 word for word, with the cards of the silent ones, the places of the camera and the cuts of the film, and for many cuts a sentence on why. The words are
 compared with `Docs/Transcripts` by a test. Each film hangs on the projector in several prints (as it was, black and white, the baths of the
 twenties, two and three strips, in colour), each with its reason, and the screen says which colours are ours. `CutGame` stops the film at its cuts and
@@ -57,7 +57,7 @@ A small glass, and an iPad that stands, have a desk of their own (`App/Floor/Ins
 do next along the lower edge, and the key to begin with glows. The key that glows leads on until the wish is met, also after somebody has changed everything
 (`InsideGame.help`). A phone keeps the game on its side, so the upright form of this desk is for an iPad and its narrow windows.
 
-**What would you have done?** (`Crossroads.swift`, `CrossroadScreen.swift`, new in 2.6). Twenty-two things that really had to be decided while the eleven films were made. The player stands in the
+**What would you have done?** (`Crossroads.swift`, `CrossroadScreen.swift`, new in 2.6). Twenty-three things that really had to be decided while the twelve films were made. The player stands in the
 place of Keaton or Ohanian, takes one of three ways, and then reads what they did, what came of it, what can be learnt from it and where it was read. `Way.Kind` keeps apart what they
 did, what they tried first, and what is only a guess; the screen says which is which. There are no points, only how often somebody went the same way. The doors are on the shelf, on the card of a film
 and on the board of a film that is being made. `-openCrossroads general` opens one, and `tour-decisions-fa-standing-on-pro` photographs all of them. Whoever adds one reads the facts at a source first

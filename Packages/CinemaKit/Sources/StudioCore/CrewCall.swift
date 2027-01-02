@@ -39,6 +39,7 @@ public struct CrewCall: Sendable {
         )
         (builder.marks, builder.rests, builder.treads) = (work.script.marks, staging.rests, manifest.treads)
         builder.extras = Dictionary(uniqueKeysWithValues: staging.extras.map { ($0.id, $0.acts) })
+        builder.companions = Dictionary(uniqueKeysWithValues: staging.extras.filter { !$0.steps.isEmpty }.map { ($0.id, $0.steps.compactMapValues(manifest.mark)) })
         return builder.build(cues)
     }
 

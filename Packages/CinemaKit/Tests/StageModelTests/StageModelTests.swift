@@ -145,6 +145,36 @@ import Testing
         #expect(owners == ["a", "b"])
     }
 
+    @Test("Nobody in a crowd stands quite still, nobody leaves their place, and no two of them move together")
+    func crowd() {
+        let stand = simd_float4x4(translation: SIMD3(2, 0, -3)), head = SIMD4<Float>(0, 1.7, 0, 1), feet = SIMD4<Float>(0, 0, 0, 1)
+        func way(_ seed: Int, _ unrest: Float) -> [SIMD4<Float>] { stride(from: 0.0, to: 20, by: 0.1).map { Onlookers.rock(stand, seed: seed, unrest: unrest, at: $0) * head } }
+        for seed in 0 ..< 30 {
+            let heads = way(seed, 1), glad = way(seed, 2.6)
+            #expect((0 ..< 200).allSatisfy { simd_distance(Onlookers.rock(stand, seed: seed, unrest: 1, at: Double($0) / 10) * feet, stand * feet) < 1e-5 }, "The feet slide")
+            #expect(heads.allSatisfy { simd_distance($0, stand * head) < 0.06 } && glad.allSatisfy { simd_distance($0, stand * head) < 0.16 }, "Somebody falls over")
+            #expect(zip(heads, heads.dropFirst()).allSatisfy { simd_distance($0, $1) < 0.012 }, "Somebody twitches")
+            #expect(heads.map(\.x).max()! - heads.map(\.x).min()! > 0.02, "Somebody stands like a post")
+            #expect(zip(heads, way(seed + 1, 1)).contains { simd_distance($0, $1) > 0.01 })
+        }
+        #expect(Onlookers.unrest(of: "ropes") == nil)
+    }
+
+    @Test("Somebody without a part walks beside the one who has the part: both leave together, and both are there together")
+    func companions() throws {
+        let id = ActorState.extra + "friend"
+        var builder = PerformanceBuilder(actors: [ActorState(id: "a", cast: "adam", position: [0, 0, -4], facing: 0), ActorState(id: id, cast: "adam", position: [0.6, 0, -4.1], facing: 0)], isFemale: [:])
+        let far = Mark(id: "far", label: "", position: [0, 0, 1], facing: 0, posture: .stand), beside = Mark(id: "beside", label: "", position: [0.6, 0, 0.9], facing: 0.7, posture: .stand)
+        builder.companions = [id: [1: beside]]
+        let play = builder.build([SceneCue("a", .pause(1), .neutral), SceneCue("a", .walk(to: far, gait: .normal, overlaps: false), .warm), SceneCue("a", .pause(2), .warm)])
+        let mine = try #require(play.tracks["a"]?.moves.first), theirs = try #require(play.tracks[id]?.moves.first)
+        #expect(mine.start == theirs.start && mine.end == theirs.end && play.tracks[id]?.moves.count == 1)
+        for time in stride(from: 0.0, to: play.duration, by: 0.2) {
+            let a = try #require(play.tracks["a"]).place(at: time).position, b = try #require(play.tracks[id]).place(at: time).position
+            #expect(simd_distance(a, b) < 0.75, "They lose each other at \(time)")
+        }
+    }
+
     @Test("Whoever lies on a table lies still on their back, feet at the mark, and an arm that goes up goes up slowly")
     func lies() throws {
         let troupe = try Troupe(content: LocationTests.folder.deletingLastPathComponent(), cast: ["adam"]), id = ActorState.extra + "body", bed: SIMD3<Float> = [1, 0.9, 0]
