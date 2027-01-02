@@ -355,7 +355,7 @@ private extension Story {
     /// She has looked at him as at somebody in a window, and then she gets hold of his hand.
     static let flowerCorner = ScriptScene(
         id: "flower1", set: "florist", heading: "EXT. FLOWER SHOP AT A CORNER — DAY", action: "The girl can see now, and she has a shop of her own. She waits for a rich man, because only a rich man can have paid for her eyes. A TRAMP in rags has stopped before her window and cannot stop looking at her, and that makes her laugh. He wants to get away. She steps into the door with a rose for him, and a coin.",
-        hour: 14, mood: .day, marks: ["a": "door", "b": "window"], beats: [
+        hour: 15, mood: .day, marks: ["a": "door", "b": "window"], beats: [
             p("a", 2.4, .amused),
             w("b", "rose", .nervous),
             p("b", 1.3, .tender),
@@ -813,10 +813,10 @@ extension Original {
         ], brightness: 0),
         "flower1": Original(from: 5056, to: 5140, views: [
             View("Both before the shop", .master, from: SIMD3(0.35, 1.35, 3.1), to: SIMD3(0.35, 1.1, -1.6), lens: 35),
-            View("The girl, over his shoulder", .overA, from: SIMD3(-0.88, 1.64, -0.72), to: SIMD3(0.56, 1.4, -1.44), lens: 42),
-            View("The hands", .insert, from: SIMD3(1.14, 1.48, -0.62), to: SIMD3(0.2, 1.14, -1.42), lens: 46),
+            View("The girl, over his shoulder", .overA, from: SIMD3(-1.02, 1.68, -0.62), to: SIMD3(0.5, 1.44, -1.44), lens: 38),
+            View("The hands", .insert, from: SIMD3(1.14, 1.46, -0.62), to: SIMD3(0.27, 1.11, -1.42), lens: 50),
             View("The tramp with the rose", .closeB, from: SIMD3(1.24, 1.56, -0.72), to: SIMD3(0.06, 1.58, -1.42), lens: 44),
-            View("The girl, nearer", .closeA, from: SIMD3(-0.72, 1.62, -0.88), to: SIMD3(0.64, 1.5, -1.44), lens: 52),
+            View("The girl, nearer", .closeA, from: SIMD3(-0.6, 1.63, -0.72), to: SIMD3(0.64, 1.5, -1.44), lens: 50),
             View("The tramp, from the front", .overB, from: SIMD3(1.4, 1.58, -1.02), to: SIMD3(0.0, 1.57, -1.42), lens: 50),
         ], cuts: [
             Cut(.opening, 0, film: 5056),
@@ -826,7 +826,7 @@ extension Original {
             Cut(.before(9, 3), 1, film: 5097), Cut(.during(9), 3, film: 5103, why: "One word on a card, and his face is the answer. He nods, because he cannot say it either."),
             Cut(.after(11, 2.1), 4, film: 5117, why: "The same place, and nearer. They have both understood it, so there is nothing left to see but their eyes."),
             Cut(.after(14, 10.3), 5, film: 5134.5, why: "The last picture is his. We see a man who hopes, and then it is dark. What she says to it, Chaplin does not tell us, and for that reason one thinks about it for so long."),
-        ], cards: [9: 2.5, 11: 3, 14: 3], brightness: 0.2),
+        ], cards: [9: 2.5, 11: 3, 14: 3], brightness: 0.35),
         "cemetery1": Original(from: 327, to: 396, views: [
             View("Johnny under the tree", .closeB, from: SIMD3(2.35, 1.4, 1.0), to: SIMD3(4.0, 1.42, 0.6), lens: 40),
             View("Barbra", .closeA, from: SIMD3(4.0, 1.55, 1.3), to: SIMD3(2.9, 1.45, 0.45), lens: 42),

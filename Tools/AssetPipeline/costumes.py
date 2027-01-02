@@ -778,6 +778,53 @@ BODIES = {"stella": "Female_Adult_11", "caspar": "Business_Male_02"}
 CLOTHES = {"bare": "anton"}
 
 
+# What is not hair in the picture of a head whose hair cannot be told from the skin by its colour: face and shoulders, mouth and eye, and the corners in one colour.
+BARE = {"stella": [
+    [(318, 128), (345, 124), (400, 121), (480, 119), (530, 123), (555, 138), (590, 185), (618, 232), (640, 262), (662, 300), (672, 328), (700, 322), (735, 345), (742, 385), (800, 432), (850, 452), (900, 436), (900, 598),
+     (830, 605), (770, 612), (690, 640), (620, 672), (560, 728), (480, 755), (440, 742), (330, 728), (262, 700), (220, 672), (205, 655), (130, 622), (60, 570), (0, 562), (0, 462), (100, 462), (160, 425), (176, 385), (200, 280),
+     (222, 238), (250, 228), (272, 205), (290, 160)],
+    [(0, 560), (62, 568), (132, 620), (225, 655), (200, 752), (195, 790), (290, 800), (310, 900), (0, 900)],
+    [(574, 652), (658, 652), (658, 757), (574, 757)], [(734, 652), (818, 652), (818, 757), (734, 757)], [(0, 372), (132, 372), (136, 460), (0, 466)]]}
+# The colour that their hair has in the film, and no other roots than that.
+HAIR = {"stella": (0.69, 0.53, 0.345)}
+
+
+def blur(values, sigma):
+    reach = int(3 * sigma)
+    kernel = np.exp(-0.5 * (np.arange(-reach, reach + 1) / sigma) ** 2)
+    kernel /= kernel.sum()
+    for axis in (0, 1):
+        padding = [(0, 0), (0, 0)]
+        padding[axis] = (reach, reach)
+        out = np.zeros_like(values)
+        padded, length = np.pad(values, padding, "edge"), values.shape[axis]
+        for i, k in enumerate(kernel):
+            out += k * np.take(padded, range(i, i + length), axis)
+        values = out
+    return values
+
+
+def tint_hair(pixels, amount, colour):
+    """Every strand keeps its light and its shade, and the whole head has one colour. Lashes and brows stay as they are."""
+    rgb = np.clip(pixels[:, :, :3], 0, 1)
+    light = (np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4)) @ np.array([0.2126, 0.7152, 0.0722])
+    usual = blur(light * amount, 22) / np.maximum(blur(amount.astype(float), 22), 1e-3)
+    wanted = np.asarray(colour, float)
+    wanted = np.where(wanted <= 0.04045, wanted / 12.92, ((wanted + 0.055) / 1.055) ** 2.4)
+    new = wanted * np.clip(light / np.maximum(usual, 1e-3), 0.14, 2.3)[..., None] ** 1.1
+    new = np.where(new <= 0.0031308, new * 12.92, 1.055 * np.maximum(new, 0) ** (1 / 2.4) - 0.055)
+    isHair = amount * np.clip((usual - 0.02) / 0.03, 0, 1)
+    pixels[:, :, :3] += (np.clip(new, 0, 1) - pixels[:, :, :3]) * isHair[..., None]
+
+
+def hair_of(actor, pixels, soft=10):
+    """Where the painted head of somebody in BARE is hair. Bottom row first, like every picture here."""
+    bare = np.zeros(pixels.shape[:2])
+    for outline in BARE[actor]:
+        bare = np.maximum(bare, inside(pixels, [(x / 900, y / 900) for x, y in outline], soft))
+    return 1 - bare
+
+
 def flower_girl(head, body, uv, vertex, world):
     """The girl with the flower shop (City Lights, 1931): a dress of soft grey blue with a white collar, light stockings and dark shoes."""
     n = 900
@@ -822,6 +869,7 @@ def flower_girl(head, body, uv, vertex, world):
     lay(head, np.clip(chest * np.maximum(np.maximum(grey, stone), chain), 0, 1), skin)
     green = np.clip((head[:, :, 1] - head[:, :, 0] - 0.03) / 0.05, 0, 1)
     lay(head, green, (0.80, 0.78, 0.72))
+    tint_hair(head, hair_of("stella", head), HAIR["stella"])
     swatches(head, {SILK: (0.90, 0.85, 0.76), GOLD: (0.070, 0.125, 0.045)})
 
 

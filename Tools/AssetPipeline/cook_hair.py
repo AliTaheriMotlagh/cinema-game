@@ -172,7 +172,7 @@ def cook(actor, folder, target, only_shine):
     painted = folder / f"{actor}_head_painted.png"  # somebody whose hair was painted over for a film
     head = picture_of(painted if painted.exists() else folder / f"{prefix}_head_color.tga", "RGB")
     across, along, single = strands(head)
-    hair = hair_on_head(actor, encoded(halve(linear(head))))
+    hair = halve(costumes.hair_of(actor, head[::-1])[::-1, :, None])[:, :, 0] if actor in costumes.BARE else hair_on_head(actor, encoded(halve(linear(head))))
     gloss = halve(picture_of(folder / f"{prefix}_head_specular.tga", "RGB")).mean(2)
     skin = np.clip(0.80 - 0.95 * gloss, 0.40, 0.84)
     surface = np.stack([across * 0.5 + 0.5, skin + (single - skin) * hair, hair, along * 0.5 + 0.5], 2)
@@ -187,6 +187,10 @@ def cook(actor, folder, target, only_shine):
     cut_out = folder / f"{prefix}_opacity_color.tga"
     if cut_out.exists() and actor not in costumes.SMOOTH:
         picture = Image.open(cut_out).convert("RGBA")
+        if actor in costumes.HAIR:
+            pixels = np.asarray(picture, np.float64) / 255
+            costumes.tint_hair(pixels, pixels[:, :, 3], costumes.HAIR[actor])
+            picture = Image.fromarray(np.rint(pixels.clip(0, 1) * 255).astype(np.uint8), "RGBA")
         if actor in CREW:
             picture = picture.resize((picture.width // 2, picture.height // 2), Image.Resampling.BOX)
         if not only_shine:
