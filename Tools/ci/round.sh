@@ -228,7 +228,7 @@ for phase in $left; do
     job-*)
         # One job on the set, played by a machine and photographed every few seconds: "job-match-murder1".
         IFS=- read -r _ what where <<< "$phase"; mkdir -p "$out/$phase"
-        ( cd Packages/CinemaKit && swift build -c release --product stageshot && .build/release/stageshot day "$where" "$OLDPWD/$out/$phase" --task "set.$what" --every 6 ) > "$out/$phase.log" 2>&1 && passed "$phase" || failed "$phase"
+        ( cd Packages/CinemaKit && swift build -c release --product stageshot && .build/release/stageshot day "$where" "$OLDPWD/$out/$phase" --task "set.$what" --every "$([ "$what" = check ] && echo 1.2 || echo 6)" ) > "$out/$phase.log" 2>&1 && passed "$phase" || failed "$phase"
         grep -E "error:|VERDICT" "$out/$phase.log" | tee -a "$out/summary.txt"
         for f in "$out/$phase"/*.png; do sips -s format jpeg -s formatOptions 82 "$f" --out "${f%.png}.jpg" > /dev/null 2>&1 && rm "$f"; done;;
     scenes)
