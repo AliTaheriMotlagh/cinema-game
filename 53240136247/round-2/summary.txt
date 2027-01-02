@@ -8,3 +8,10 @@ frames: 32 a second on average, 9 at worst
 graphics memory: 336 MB at most
 Tools/tour.sh: line 103: 12286 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
 PASS tour-inside.alive1-fa-lying-on-mac (422 s)
+PASS package (876 s)
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 376 tests in 66 suites passed after 804.188 seconds.
