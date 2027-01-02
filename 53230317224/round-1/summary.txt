@@ -1,0 +1,3 @@
+f48ce60 The sun gets under the brim of his hat
+4 of 4 textures
+PASS textures (12 s)
