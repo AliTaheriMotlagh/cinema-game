@@ -227,7 +227,7 @@ public struct InsideWish: Hashable, Identifiable, Sendable {
             InsideWish(.strong, "a", "For half a minute he is the most powerful man in the world. Let me look up to him."),
             InsideWish(.listener, "b", "Everybody looks at the hand. Show me the one who only looks at his friend."),
             InsideWish(.wrong, "a", "He is happy, and it will cost him everything. I want to feel it before he does."),
-            InsideWish(.doubt, "b", "Is he afraid for his friend, or is he afraid of him? He could not tell you himself. Leave it open."),
+            InsideWish(.small, "b", "He wants to take his friend home, and nobody listens to him. Show me how small he is in this room."),
         ],
         "flower1": [
             InsideWish(.doubt, "a", "“Yes, I can see now.” Is she happy, or had she hoped for somebody else? She does not know it herself. Do not tell me."),
