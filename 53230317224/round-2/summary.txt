@@ -7,3 +7,51 @@ tour-inside.flower1-fa-lying-on-small on iPhone 17e, iOS-26-5
 frames: 24 a second on average, 0 at worst
 graphics memory: 0 MB at most
 PASS tour-inside.flower1-fa-lying-on-small (421 s)
+FAIL package (588 s)
+Packages/CinemaKit/Tests/StageModelTests/StageModelTests.swift:123:13: warning: immutable value 'offers' was never used; consider replacing with '_' or removing it [#no-usage]
+    |             `- warning: immutable value 'offers' was never used; consider replacing with '_' or removing it [#no-usage]
+Packages/CinemaKit/Tests/StageModelTests/StageModelTests.swift:123:73: warning: immutable value 'takes' was never used; consider replacing with '_' or removing it [#no-usage]
+    |                                                                         `- warning: immutable value 'takes' was never used; consider replacing with '_' or removing it [#no-usage]
+macro expansion #expect:1:56: warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+    |  |                                                        `- warning: '#require(_:_:)' is redundant because 'flat.openings.first { !$0.isDoor }' never equals 'nil' (from macro 'require')
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✘ Test "No light gets into a mouth from the inside" recorded an issue with 1 argument cast → "stella" at StageEngineTests.swift:227:13: Expectation failed: (dark > 60 → false) && (open > count / 2 → <not evaluated>)
+↳ 0 points of 23151 are dark, 23151 are open
+✘ Test "No light gets into a mouth from the inside" recorded an issue with 1 argument cast → "caspar" at StageEngineTests.swift:227:13: Expectation failed: (dark > 60 → false) && (open > count / 2 → <not evaluated>)
+↳ 0 points of 15628 are dark, 15628 are open
+✘ Test "No light gets into a mouth from the inside" recorded an issue with 1 argument cast → "stella_rose" at StageEngineTests.swift:227:13: Expectation failed: (dark > 60 → false) && (open > count / 2 → <not evaluated>)
+↳ 0 points of 27375 are dark, 27375 are open
+✘ Test "No light gets into a mouth from the inside" recorded an issue with 1 argument cast → "caspar_rose" at StageEngineTests.swift:227:13: Expectation failed: (dark > 60 → false) && (open > count / 2 → <not evaluated>)
+↳ 0 points of 19852 are dark, 19852 are open
+✘ Test "No light gets into a mouth from the inside" with 28 test cases failed after 0.042 seconds with 4 issues.
+↳ /// The two spare bits of a normal say how little light gets there. Without them the sky shines on teeth from inside.
+✘ Suite "Content" failed after 2.464 seconds with 4 issues.
+✘ Suite "The graphics chip" failed after 148.217 seconds with 4 issues.
+↳ /// Whatever draws stands in one row. Side by side they would count each other's memory, and wait for the same chip anyway.
+✘ Test "What the needles say in the picture is what the director says" recorded an issue with 1 argument id → "flower1" at InsideTests.swift:620:51: Expectation failed: (count → 11) < 9
+↳ flower1 thought.a with light.front is wrong, and in the green for 11 of 12 moments
+✘ Test "What the needles say in the picture is what the director says" recorded an issue with 1 argument id → "flower1" at InsideTests.swift:620:51: Expectation failed: (count → 11) < 9
+↳ flower1 thought.a with light.below is wrong, and in the green for 11 of 12 moments
+✘ Test "What the needles say in the picture is what the director says" recorded an issue with 1 argument id → "flower1" at InsideTests.swift:620:51: Expectation failed: (count → 11) < 9
+↳ flower1 thought.a with lens.wide is wrong, and in the green for 11 of 12 moments
+✘ Test "What the needles say in the picture is what the director says" recorded an issue with 1 argument id → "flower1" at InsideTests.swift:620:51: Expectation failed: (count → 11) < 9
+↳ flower1 thought.a with lens.long is wrong, and in the green for 11 of 12 moments
+✘ Test "What the needles say in the picture is what the director says" recorded an issue with 1 argument id → "flower1" at InsideTests.swift:620:51: Expectation failed: (count → 11) < 9
+↳ flower1 thought.a with hour.morning is wrong, and in the green for 11 of 12 moments
+✘ Test "What the needles say in the picture is what the director says" recorded an issue with 1 argument id → "flower1" at InsideTests.swift:620:51: Expectation failed: (count → 11) < 9
+↳ flower1 thought.a with hour.noon is wrong, and in the green for 11 of 12 moments
+✘ Test "What the needles say in the picture is what the director says" recorded an issue with 1 argument id → "flower1" at InsideTests.swift:620:51: Expectation failed: (count → 11) < 9
+↳ flower1 thought.a with hour.evening is wrong, and in the green for 11 of 12 moments
+✘ Test "What the needles say in the picture is what the director says" recorded an issue with 1 argument id → "flower1" at InsideTests.swift:620:51: Expectation failed: (count → 11) < 9
+↳ flower1 thought.a with hour.dusk is wrong, and in the green for 11 of 12 moments
+✘ Test "What the needles say in the picture is what the director says" recorded an issue with 1 argument id → "flower1" at InsideTests.swift:620:51: Expectation failed: (count → 11) < 9
+↳ flower1 thought.a with hour.fog is wrong, and in the green for 11 of 12 moments
+✘ Test "What the needles say in the picture is what the director says" recorded an issue with 1 argument id → "flower1" at InsideTests.swift:620:51: Expectation failed: (count → 11) < 9
+↳ flower1 thought.a with hour.rain is wrong, and in the green for 11 of 12 moments
+✘ Test "What the needles say in the picture is what the director says" with 19 test cases failed after 5.897 seconds with 10 issues.
+✘ Suite "Inside a scene" failed after 222.106 seconds with 10 issues.
+↳ /// A scene that somebody walks into and changes. Whatever the desk offers is there to be seen, does what the words under it say,
+↳ /// and answers the questions of the director in more than one way.
+✘ Test run with 372 tests in 65 suites failed after 529.961 seconds with 14 issues.
