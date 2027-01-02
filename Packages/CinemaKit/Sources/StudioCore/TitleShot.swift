@@ -12,7 +12,8 @@ public enum TitleShot {
         // Standing in a hand: the picture is above the words, and its lower edge fades out behind the first of them.
         if glass.height > glass.width {
             let height = min(max(top, glass.height * 0.25) + glass.height * 0.05, glass.height)
-            return CGRect(x: 0, y: 0, width: glass.width, height: height)
+            // A little way down, so that nobody in it has their head behind the buttons and the clock.
+            return CGRect(x: 0, y: glass.height * 0.055, width: glass.width, height: height)
         }
         let isLow = width > glass.width * 0.6
         // A phone that lies has words all along its lower half. The heads of a picture are in its upper half, and there they stay in sight.
