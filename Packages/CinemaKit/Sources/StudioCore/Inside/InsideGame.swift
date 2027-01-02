@@ -279,8 +279,9 @@ public struct InsideGame: FloorGame {
         }
         let straight = Walker.angle(from: at, to: SIMD2(main.eyes.x, main.eyes.z)) + .pi, tries = stride(from: Float(-0.6), through: 0.6, by: 0.05).map { straight + $0 }
         func worth(_ look: Float) -> Float { seen(look) - off(look) - abs(Walker.difference(world.yaw, look)) * 0.05 }
-        guard let best = tries.map({ (look: $0, worth: worth($0)) }).max(by: { $0.worth < $1.worth })?.look, seen(best) > now else { return }
-        glance = (best, world.yaw)
+        if let best = tries.map({ (look: $0, worth: worth($0)) }).max(by: { $0.worth < $1.worth })?.look, seen(best) > now { glance = (best, world.yaw); return }
+        // With a pillar at one's back no face is free of one's own shoulder. Then it is enough to look the right way, and not at a wall.
+        if now == 0, abs(Walker.difference(world.yaw, straight)) > 0.6, ground.sight(from: at, to: SIMD2(main.eyes.x, main.eyes.z), margin: 0.02) > 0.97 { glance = (straight + 0.16, world.yaw) }
     }
 
     private mutating func turn(_ dt: Float, _ world: inout FloorWorld) {
@@ -312,6 +313,8 @@ public struct InsideGame: FloorGame {
                     } / Float(max(1, early.count))
                     // With a wall behind the back one sees one's own head and nothing else, and from behind the walls one sees how they are made.
                     if let hall = world.manifest.hall, view.eye.y < hall.roomHigh.z + 0.3, !(hall.roomLow.x + 0.15 ... hall.roomHigh.x - 0.15).contains(view.eye.x) { worth -= 0.6 }
+                    // Nobody begins up on a landing, behind those who have to come there.
+                    if ground.height(at: at) > 0.6 { worth -= 0.6 }
                     worth -= max(0, 2.1 - simd_distance(view.eye, at)) * 0.45 + seen * 0.6 + (gap < 0.9 ? 0.4 : 0) + abs(far - 2.3) * 0.08 + abs(turn) * 0.05 + abs(swing) * 0.05
                     if worth > best?.worth ?? -.infinity { best = (worth, at, look) }
                 }
