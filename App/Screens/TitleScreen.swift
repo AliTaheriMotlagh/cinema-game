@@ -1,10 +1,8 @@
-import QuartzCore
-import StageModel
 import StudioCore
 import SwiftUI
 import Wording
 
-/// Opens on a lit set, with the camera already moving.
+/// Opens on a film that runs already: the one that waits behind "Walk into a film", as it was cut, without its sound.
 struct TitleScreen: View {
     @Environment(Game.self) private var game
     @Environment(Stage.self) private var stage
@@ -12,13 +10,21 @@ struct TitleScreen: View {
     @Environment(\.room) private var room
     @State private var name = ""
     @FocusState private var isTyping: Bool
+    /// Runs the film behind the menu.
+    @State private var projector: FilmPlayer?
+    /// The lamp of the projector. It stays dark until the film is in it.
+    @State private var isLit = false
+    /// Where the whole picture is on the screen, and where the words begin in it.
+    @State private var glass = CGRect.zero
+    @State private var words = CGRect.zero
 
     /// The words stand on the side where reading begins, and the picture makes room for them there.
     private var isMirrored: Bool { game.language.isRightToLeft }
 
     var body: some View {
         ZStack(alignment: .bottomLeading) {
-            StageView().ignoresSafeArea().accessibilityHidden(true)
+            Color.black.ignoresSafeArea()
+            StageView().onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { glass = $0; frame() }.opacity(isLit ? 1 : 0).ignoresSafeArea().accessibilityHidden(true)
             LinearGradient(stops: [.init(color: .black.opacity(0.9), location: 0), .init(color: .black.opacity(0.62), location: 0.4), .init(color: .clear, location: 0.78)], startPoint: isMirrored ? .bottomTrailing : .bottomLeading, endPoint: isMirrored ? .topLeading : .topTrailing).keepsItsSides().ignoresSafeArea().allowsHitTesting(false)
             VStack(alignment: .leading, spacing: px(room.isShallow ? 12 : 18)) {
                 let isLow = room.isShallow && game.progress.hasSeenWelcome
@@ -30,6 +36,7 @@ struct TitleScreen: View {
                 }
                 if game.progress.hasSeenWelcome { menu } else { welcome }
             }
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { words = $0; frame() }
             .padding(.horizontal, px(28)).padding(.bottom, px(room.isShallow ? 16 : 24))
             HStack(spacing: px(8)) {
                 if game.progress.hasSeenWelcome {
@@ -40,10 +47,16 @@ struct TitleScreen: View {
             }
             .padding(px(14)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
         }
-        .onAppear { open(); listen() }
-        // The camera changes sides with the words.
-        .onChange(of: isMirrored) { if game.path.isEmpty { open() } }
-        .onChange(of: game.path.isEmpty) { if !game.path.isEmpty { game.sound.theme(isOn: false) } }
+        .onAppear { listen() }
+        .task(id: game.path.isEmpty) { await run() }
+        // The film changes sides with the words.
+        .onChange(of: isMirrored) { frame() }
+        .onChange(of: game.path.isEmpty) {
+            guard !game.path.isEmpty else { return }
+            game.sound.theme(isOn: false)
+            // What the next screen puts on the stage is its own.
+            projector?.pause()
+        }
     }
 
     /// Five things to do, and below them the rest of the studio by name. Everything is one touch away, and nothing is behind anything.
@@ -100,20 +113,39 @@ struct TitleScreen: View {
         if let first = Curriculum.path.first { game.path = [.career, .lesson(first.id)] }
     }
 
-    private func open() {
-        let isMirrored = isMirrored
-        guard let manifest = try? game.content.manifest(ScriptScene.named("reel1").set) else { return }
-        stage.open(TitleShot.setup(manifest, isMirrored: isMirrored))
-        AutoCrew.light(&stage.setup.state, people: stage.people, manifest: manifest, mood: .night)
-        stage.hidesGear = true
-        stage.allowsCamera = false
-        // Fill the screen: this is a window on the set, not a film frame.
-        stage.setup.camera.aspect = .wide
-        stage.insets = EdgeInsets(top: -60, leading: -60, bottom: -60, trailing: -60)
+    /// Puts the next film into the projector and runs it, over and over. The sets, the people and the light are the ones that somebody walks into
+    /// one touch later, so that what they have seen here is there already.
+    private func run() async {
+        guard game.path.isEmpty, projector == nil else { return }
+        let scene = game.progress.nextInside()
+        guard let made = try? await game.rehearsal(of: scene.id), !Task.isCancelled, game.path.isEmpty else { return }
+        let projector = FilmPlayer(game: game, film: made.film, only: made.index)
+        self.projector = projector
         // An iPad has more height than a film. The set goes on there as bright as it is, and nobody sees where the frame ends.
         stage.monitor.outsideDim = 1
-        let from = stage.setup.camera, still = reduceMotion, started = CACurrentMediaTime()
-        stage.pilot = { _, _ in (TitleShot.camera(from, isMirrored: isMirrored, drift: still ? 0 : Float(sin((CACurrentMediaTime() - started) / 14))), false) }
+        // Whoever wants nothing to move gets one picture of it.
+        if reduceMotion { projector.glance(at: projector.duration * 0.4) } else { projector.play(isSilent: true) }
+        frame()
+        projector.onEnd = { Task { await rewind() } }
+        LaunchPlan.log("the title shows \(scene.id)")
+        withAnimation(.easeOut(duration: 1.2)) { isLit = true }
+    }
+
+    private func rewind() async {
+        withAnimation(.easeIn(duration: 0.8)) { isLit = false }
+        try? await Task.sleep(for: .seconds(1.2))
+        guard let projector, game.path.isEmpty else { return }
+        projector.play(from: 0, isSilent: true)
+        withAnimation(.easeOut(duration: 1.2)) { isLit = true }
+    }
+
+    /// Puts the film where the words leave room for it: above them on a phone that stands, and beside them everywhere else.
+    private func frame() {
+        guard projector != nil, glass.width > 0, words.width > 0 else { return }
+        // On a phone that lies the menu takes the whole width.
+        let width = room.isShallow && room.width > px(620) && game.progress.hasSeenWelcome ? glass.width : px(430 + 28 * 2)
+        let place = TitleShot.room(in: glass.size, wordsFrom: words.minY - glass.minY, width: width, isMirrored: isMirrored)
+        stage.insets = EdgeInsets(top: place.minY, leading: place.minX, bottom: glass.height - place.maxY, trailing: glass.width - place.maxX)
     }
 
     private func listen() {

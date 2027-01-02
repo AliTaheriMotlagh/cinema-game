@@ -36,6 +36,7 @@ import Wording
 ///     -houseTour           walks along the shelves of the rental house
 ///     -floorTour           plays a scene on the walkable set
 ///     -insideTour          walks about in scenes of real films and changes them
+///     -titleTour          the first screen with every film behind it
 ///     -quietTour           turns the music of the first screen off and on again, and measures what is heard
 ///     -lying YES           any of these tours with the phone on its side, and with -standing YES upright
 ///     -heat 2              behaves as on a hot device: 0 is cool, 1 fair, 2 serious, 3 critical

@@ -54,19 +54,6 @@ if CommandLine.arguments.count >= 2, CommandLine.arguments[1] == "sizes" { Plans
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "cost" { try Days.cost(CommandLine.arguments[2]); exit(0) }
 if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "day" { try Days.play(CommandLine.arguments[2], to: CommandLine.arguments[3]); exit(0) }
 
-// stageshot title OUT.jpg [--mirrored yes] [--drift 1]: what stands behind the first menu, in the shape of a phone.
-if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "title" {
-    let bench = try StageBench(quality: .fine), isMirrored = option("mirrored") != nil
-    let manifest = try bench.content.manifest("office")
-    var setup = TitleShot.setup(manifest, isMirrored: isMirrored)
-    let poses = try bench.poses(setup.state.actors), people = try bench.people(setup.state.actors, poses: poses)
-    AutoCrew.light(&setup.state, people: people, manifest: manifest, mood: .night)
-    setup.camera = TitleShot.camera(setup.camera, isMirrored: isMirrored, drift: Float(option("drift") ?? "") ?? 0)
-    setup.camera.aspect = .wide
-    try write(bench.photograph(setup, people: people, poses: poses, width: Int(option("width") ?? "") ?? 1200, samples: 4, hidesGear: true), to: CommandLine.arguments[2])
-    exit(0)
-}
-
 // stageshot lessons FOLDER [ID...]: photographs lessons before and after their solution and prints every goal.
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "lessons" {
     let folder = CommandLine.arguments[2], wanted = Set(CommandLine.arguments.dropFirst(3))

@@ -1,30 +1,22 @@
-import FilmScience
-import simd
-import StageModel
+import Foundation
 
-/// What the game opens on: a man behind his desk at night, and the dark half of the room beside him for the words.
+/// The film that runs behind the first menu, and where on the glass it goes. Nobody reads over a face: the picture stands where the menu leaves
+/// room, and what lies round it is the same set, so that the glass is full to its edges.
 public enum TitleShot {
-    /// Where the camera stands and where it looks. English begins on the left, so the people stand on the right, and the other
-    /// way round in Persian. A picture is never mirrored for that: the camera goes to the other side of the desk.
-    private static func place(isMirrored: Bool) -> (stand: SIMD3<Float>, heart: SIMD3<Float>) {
-        isMirrored ? (SIMD3(2.1, 1.35, 3.6), SIMD3(1.5, 1.25, -1.2)) : (SIMD3(-1.35, 1.35, 3.6), SIMD3(-0.85, 1.25, -1.2))
-    }
-
-    public static func setup(_ manifest: SetManifest, isMirrored: Bool) -> Setup {
-        let script = ScriptScene.named("reel1")
-        var state = StageState(set: script.set, camera: AutoCrew.stock(for: script), actors: script.actors(cast: ScriptScene.defaultCast[script.id] ?? [:], manifest: manifest), atmosphere: script.atmosphere())
-        state.camera.focalLength = 32
-        state.camera.focusDistance = 5
-        state.camera = camera(state.camera, isMirrored: isMirrored)
-        return Setup(state: state, grade: Grade(look: "ember", lookStrength: 1))
-    }
-
-    /// - Parameter drift: From −1 to 1, how far the camera has slid to one side.
-    public static func camera(_ from: CameraState, isMirrored: Bool, drift: Float = 0) -> CameraState {
-        let (stand, heart) = place(isMirrored: isMirrored)
-        var camera = from
-        camera.position = stand + SIMD3(drift * 0.55, 0, -abs(drift) * 0.35)
-        camera.aim(at: heart)
-        return camera
+    /// The part of the glass that the picture has to fit into, from the upper left corner of the glass.
+    /// - Parameters:
+    ///   - top: How far down the words begin.
+    ///   - width: How wide the words are at most.
+    ///   - isMirrored: The words stand on the right, as in Persian.
+    public static func room(in glass: CGSize, wordsFrom top: CGFloat, width: CGFloat, isMirrored: Bool) -> CGRect {
+        // Standing in a hand: the picture is above the words, and its lower edge fades out behind the first of them.
+        if glass.height > glass.width {
+            let height = min(max(top, glass.height * 0.25) + glass.height * 0.05, glass.height)
+            return CGRect(x: 0, y: 0, width: glass.width, height: height)
+        }
+        let isLow = width > glass.width * 0.6
+        // A phone that lies has words all along its lower half. The heads of a picture are in its upper half, and there they stay in sight.
+        let share = isLow ? 0.56 : 1 - width / glass.width, beside = glass.width * share
+        return CGRect(x: isMirrored ? 0 : glass.width - beside, y: isLow ? -glass.height * 0.1 : 0, width: beside, height: glass.height * (isLow ? 0.78 : 1))
     }
 }

@@ -10,7 +10,7 @@ enum Tour {
     private static let samples = ["op.closeup", "dp.nd", "gf.three", "pd.palette", "vx.key", "cl.balance", "di.block", "op.pan", "fp.rack", "so.boom", "op.zolly", "gr.dolly", "ac.clap", "fo.steps", "ad.day", "pr.budget", "sd.mix", "cm.score", "st.fall", "wr.subtext", "sc.continuity", "ca.read", "di.eyes", "di.rhyme", "ed.join", "ar.caption", "wr.secret", "ac.small", "id.pitch", "op.moment", "ed.hold"]
 
     /// Named like the switch on the command line that asks for it.
-    enum Kind: String, CaseIterable { case short = "tour", cutting = "cuttingTour", full = "fullTour", days = "dayTour", own = "ownTour", house = "houseTour", voices = "voiceTour", menus = "menuTour", floor = "floorTour", films = "filmTour", inside = "insideTour", quiet = "quietTour", decisions = "decisionTour", eye = "eyeTour" }
+    enum Kind: String, CaseIterable { case short = "tour", cutting = "cuttingTour", full = "fullTour", days = "dayTour", own = "ownTour", house = "houseTour", voices = "voiceTour", menus = "menuTour", floor = "floorTour", films = "filmTour", inside = "insideTour", quiet = "quietTour", decisions = "decisionTour", eye = "eyeTour", title = "titleTour" }
 
     static func run(_ game: Game, _ kind: Kind) async {
         if let lies = LaunchPlan.current.lies { Device.turn(lies: lies) }
@@ -41,6 +41,7 @@ enum Tour {
         case .quiet: await quiet(game)
         case .decisions: await decisions(game)
         case .eye: await eye(game)
+        case .title: await title(game)
         }
         LaunchPlan.log("tour over")
     }
@@ -134,6 +135,23 @@ enum Tour {
         await until(300) { isOver }
         if !isOver { LaunchPlan.log("problem: the practice for the eye never came to its end") }
         game.guide = nil
+        game.path = []
+        try? await Task.sleep(for: .seconds(1))
+    }
+
+    /// The first screen with every film behind it, one after the other, as somebody meets them who plays them through.
+    private static func title(_ game: Game) async {
+        var films = Set<Classic.ID>()
+        for scene in Story.films.flatMap(\.scenes) {
+            // One scene out of every film is enough to see what it does to the first screen.
+            if let film = Homage.of(.scene(scene.id))?.film.id, films.insert(film).inserted {
+                await visit(game, "90-\(scene.id)-a", [], seconds: 6)
+                await stop("90-\(scene.id)-b", seconds: 5)
+            }
+            game.record("\(FloorTask.inside.id).\(scene.id)", score: 100)
+            game.path = [.notices]
+            try? await Task.sleep(for: .seconds(1))
+        }
         game.path = []
         try? await Task.sleep(for: .seconds(1))
     }
