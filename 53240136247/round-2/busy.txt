@@ -1,0 +1,14 @@
+18938 1564544 189.5    02:58 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+24468  59056  96.4    00:05 /System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app/Contents/PlugIns/CacheDeleteExtension.appex/Contents/MacOS/CacheDeleteExtension
+ 1018  46864   0.2 01:05:58 /Users/runner/actions-runner/cached/bin/Runner.Listener
+89933  20544   0.0    17:59 /System/Library/Frameworks/CoreTelephony.framework/Support/CommCenter
+89923  10912   0.0    18:02 /System/Library/PrivateFrameworks/CommerceKit.framework/Versions/A/Resources/commerce
+89016   8960   0.0    18:55 /System/Library/PrivateFrameworks/EmailDaemon.framework/Versions/A/maild
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     7815.
+Pages active:                                 151506.
+Pages inactive:                               149182.
+Pages speculative:                              8080.
+Pages throttled:                                   0.
+Pages wired down:                             107713.
+Pages purgeable:                                1308.
