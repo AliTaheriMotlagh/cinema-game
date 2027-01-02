@@ -1,0 +1,4 @@
+6fd3710 The eye behind the player keeps out of the lamps, and whoever copies the card looks at the table with the drives [skip ci] [again mac ios tour-check.ring1-fa-lying-on-mac tour-check.ring1-fa-lying-on-small package]
+PASS mac (455 s)
+Packages/CinemaKit/Sources/StageModel/Stairs.swift:30:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+Packages/CinemaKit/Sources/StageModel/Stairs.swift:36:5: warning: 'public' modifier is redundant for instance method declared in a public extension
