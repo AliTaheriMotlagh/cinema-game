@@ -12,6 +12,9 @@ pictures are not: they are made on the device, with actors, sets and clothes of 
   before 1932 and are free in the United States.
 - Dracula (1931) is free there since 1 January 2027. The novel by Bram Stoker is of 1897. The play by Hamilton Deane and John L. Balderston
   (1924 and 1927) has no scene outside of England, so the scene in the castle takes nothing from it.
+- City Lights (1931) is free there since 1 January 2027, and Charlie Chaplin wrote it without a book or a play. Other countries protect it until the
+  end of 2047, seventy years after his death. The owners claim the figure of the tramp, with his bowler hat, moustache and cane, as a trade mark: nobody
+  in the game looks like him, the people of this scene are our own, and the music is ours too.
 - His Girl Friday (1940) and D.O.A. (1950) lost their copyright after twenty-eight years, because nobody renewed it. The play
   behind His Girl Friday, The Front Page (1928), has been free since the end of 2023.
 - Night of the Living Dead (1968) was shown without a copyright notice, and by the law of that time it was free from the first evening.
@@ -69,7 +72,7 @@ square_brick_paving, square_tiled_wall, terrazzo_tiles, wood_floor, yellow_brick
 
 ## Actors and movement: Microsoft Rocketbox
 
-Source: https://github.com/microsoft/Microsoft-Rocketbox, revision `0943055db6ec570bcef9f2c8b41c9e5467c808f9`. Licence: MIT. Twenty-three of its avatars
+Source: https://github.com/microsoft/Microsoft-Rocketbox, revision `0943055db6ec570bcef9f2c8b41c9e5467c808f9`. Licence: MIT. Twenty-five of its avatars
 play the cast and the crew under names of our own, and its motion clips are the base of their movement. The library asks research work
 to cite Gonzalez-Franco et al., "The Rocketbox Library and the Utility of Freely Available Rigged Avatars", Frontiers in
 Virtual Reality, 2020, doi 10.3389/frvir.2020.561558.

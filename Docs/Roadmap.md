@@ -53,7 +53,7 @@ listens). A free set where the player puts up whatever is in the rental house. A
 
 ## 3. More real films, and the places they need
 
-Eighteen scenes from nine films are in the game ([Films.md](Films.md)). How another one gets in is in [Architecture.md](Architecture.md), "Adding a scene
+Nineteen scenes from ten films are in the game ([Films.md](Films.md)). How another one gets in is in [Architecture.md](Architecture.md), "Adding a scene
 of a real film"; the proof that it is free comes first. Look for many kinds: silent and sound, comedy and horror, Iran and the world.
 
 - **More of the films that are here already**, so that somebody can walk through a whole film: *Haji Agha* has six scenes since 3.0, and the fakir
@@ -66,7 +66,8 @@ of a real film"; the proof that it is free comes first. Look for many kinds: sil
   after the last of its makers has died, so Lang, Dreyer and the French ones wait.
 - **Early sound:** *The Jazz Singer* (1927), *Anna Christie*, *All Quiet on the Western Front*, *Animal Crackers* (all 1930). With every new year one more year of
   films becomes free in the United States: 1931 on 1 January 2027. *Dracula* is here since 3.2, with Renfield’s arrival. Its supper (“I never drink … wine”) needs a room with a
-  fireplace. What Dracula and Van Helsing say to each other is in the play of 1927 as well: prove that the play is free before taking it. *Frankenstein* and *The Public Enemy* are still to come.
+  fireplace. What Dracula and Van Helsing say to each other is in the play of 1927 as well: prove that the play is free before taking it. The end of *City Lights* is here since 3.3, with people of our own making: the
+  tramp with his bowler hat and his cane is claimed as a trade mark, and he does not appear. *Frankenstein* and *The Public Enemy* are still to come.
 - **Later films without a copyright:** *Meet John Doe*, *The Stranger*, *The Hitch-Hiker*, *Carnival of Souls*, *House on Haunted Hill*, *The Little Shop of
   Horrors*. Doubtful, and not taken: *Charade*, *Detour*, *My Man Godfrey*, *Scarlet Street*.
 - **Open films** under a licence that allows it: *Sintel*, *Tears of Steel*, *Elephants Dream* (CC BY). *The House Is Black* (1963) is old enough by the
@@ -115,7 +116,7 @@ Six more places were designed before the new rule, and their models and surfaces
 The invented films are gone since 2.3 (`Story.retired`). What is left of them is a place: the picture behind the title, the camera test and the face in the dubbing room
 use the office and the alley of an old script, without a word of it.
 
-**What is there since 2.6:** nineteen decisions behind the nine films (`StudioCore/Crossroads.swift`, `CrossroadScreen`), each with three ways, what they did, what came
+**What is there since 2.6:** twenty-one decisions behind the ten films (`StudioCore/Crossroads.swift`, `CrossroadScreen`), each with three ways, what they did, what came
 of it, a lesson and a source. What nobody did is called a guess. There is no clock on them: whoever has to read first cannot be hurried.
 
 - **More of them.** Every new film brings its own. Worth looking up, and to be read at a source first: the cloak of the Phantom that was coloured by hand, and the forest that caught fire

@@ -17,25 +17,25 @@ it on a live set, then make a whole film with every job at once.
 - **Learn:** 31 jobs and 113 lessons, from the first idea to letting the film go: story, writing, directing, camera, focus,
   light, grip, sound, editing, archive pictures, design, colour and more. Pass every lesson of a job and your name appears
   in the credits.
-- **Play real films:** eighteen scenes from nine films that nobody has to be asked for, from Haji Agha, the Cinema Actor (Tehran 1933) and
-  The General to Dracula and Night of the Living Dead. Every word is the word of the film, a silent film has its cards, and the company shoots
+- **Play real films:** nineteen scenes from ten films that nobody has to be asked for, from Haji Agha, the Cinema Actor (Tehran 1933) and
+  The General to City Lights, Dracula and Night of the Living Dead. Every word is the word of the film, a silent film has its cards, and the company shoots
   and cuts each scene the way the film did, until you do it in your own way. Watch them as they were, or in colour, and read why they looked as
   they did. A game stops the film at its cuts and asks what comes next.
-- **What would you have done?** Nineteen things that really had to be decided while these films were made: drop a real train into the river, once, or film a small one?
+- **What would you have done?** Twenty-one things that really had to be decided while these films were made: drop a real train into the river, once, or film a small one?
   Decide, and read what they did, what came of it and where it was read.
 - **Walk into a scene:** the actors play it round you, as often as you like. Move the light under a face, look up at somebody, let the rain
   come, take the colour away, cut on the one who listens. Four needles show what it does to whoever watches, every choice says why, and
   a director asks you for a feeling and never for a button. On the floor lie crosses where the camera of the film stood.
   One press makes a film of your own out of what you have changed.
 - **From famous films:** every lesson, scene, working day and job names the film that did it first, how it was done there, and what
-  to look out for when you watch it: 154 films from 1902 to 2019, 32 of them Iranian, from Close-Up and The Cow to Citizen Kane
+  to look out for when you watch it: 155 films from 1902 to 2019, 32 of them Iranian, from Close-Up and The Cow to Citizen Kane
   and Parasite. The list says [which of them the game may play and why](Docs/Films.md); of all the others it holds no pictures, lines or music.
 - **Work a day:** every job has a day of its own. Three people want something from you while the clock runs, and once you
   have to mend a set that somebody has spoilt. There is seldom one right answer: everything costs time, money, the crew or
   the film, and what came of it is told after the wrap.
 - **Direct:** the director's road runs through twelve chapters and ends on the floor: five shooting days with a scene, two
   actors, a clock and things that go wrong. Give every line a verb, choose the angle, watch the take, print it or go again.
-- **Make a film:** eighteen scenes of real films, and ten jobs, from casting to release. The
+- **Make a film:** nineteen scenes of real films, and ten jobs, from casting to release. The
   company does every job you leave open. Decide whose scene it is, and give the film a rule of its own: one lens, a camera that
   never moves, two people who never share a picture, no music, or three cuts a scene. After every job of
   yours somebody telephones, and wants a decision. Before you shoot, put two cameras in front of your own scene: change the
