@@ -3088,3 +3088,20 @@ Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInPersian]' started
     t =   473.85s Find the Target Application 'com.rollcredits.game'
     t =   474.23s Added attachment named 'lying fa 17 a film of one's own'
     t =   474.35s Tear Down
+Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInPersian]' passed (477.343 seconds).
+Test Suite 'InsideUITests' passed at 2027-01-02 03:38:58.680.
+	 Executed 1 test, with 0 failures (0 unexpected) in 477.343 (477.346) seconds
+Test Suite 'RollCreditsUITests.xctest' passed at 2027-01-02 03:38:58.681.
+	 Executed 1 test, with 0 failures (0 unexpected) in 477.343 (477.348) seconds
+Test Suite 'Selected tests' passed at 2027-01-02 03:38:58.682.
+	 Executed 1 test, with 0 failures (0 unexpected) in 477.343 (477.351) seconds
+2027-01-02 03:39:03.001 xcodebuild[12734:40005] [MT] IDETestOperationsObserverDebug: 533.442 elapsed -- Testing started completed.
+2027-01-02 03:39:03.002 xcodebuild[12734:40005] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 03:39:03.002 xcodebuild[12734:40005] [MT] IDETestOperationsObserverDebug: 533.442 sec, +533.442 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/cinema-game/cinema-game/out/1-try-InsideLyingInPersian.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

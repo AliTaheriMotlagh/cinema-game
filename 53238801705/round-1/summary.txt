@@ -1,2 +1,7 @@
 4822b66 The test that talks to Frank looks round until he stands beside the keys, and does not press a key that lies over him
 try-InsideLyingInPersian on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInPersian]' passed (477.343 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 477.343 (477.346) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 477.343 (477.348) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 477.343 (477.351) seconds
+PASS try-InsideLyingInPersian (2504 s)
