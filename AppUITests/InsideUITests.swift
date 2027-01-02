@@ -105,9 +105,9 @@ final class InsideUITests: GameTestCase {
 
         // Somebody to talk to in the middle of it, and the desk is there again afterwards.
         XCTAssertNotNil(seen(within: 40) { $0["floorTitle"] }, "\(tour): nobody wants anything any more")
-        for _ in 0 ..< 14 where !element("answer.bye").exists {
-            let frank = element("person.frank")
-            if frank.exists, app.frame.insetBy(dx: 30, dy: 60).contains(CGPoint(x: frank.frame.midX, y: frank.frame.midY)) { frank.tap() } else { push(from: 0.75, 0.5, by: CGVector(dx: -100, dy: 0), for: 0.1) }
+        for _ in 0 ..< 20 where !element("answer.bye").exists {
+            // Whoever stands behind a key is not reached by a finger: it presses the key. One looks round until he stands in the open.
+            if let frank = reach("person.frank") { app.coordinate(withNormalizedOffset: .zero).withOffset(frank).tap() } else { push(from: 0.75, 0.5, by: CGVector(dx: -100, dy: 0), for: 0.1) }
             _ = element("answer.bye").waitForExistence(timeout: 3)
         }
         XCTAssertTrue(element("answer.bye").exists, "\(tour): Frank does not talk")
@@ -209,6 +209,15 @@ final class InsideUITests: GameTestCase {
     private func push(from x: CGFloat, _ y: CGFloat, by way: CGVector, for seconds: TimeInterval) {
         let start = app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y))
         start.press(forDuration: 0.05, thenDragTo: start.withOffset(way), withVelocity: .default, thenHoldForDuration: seconds)
+    }
+
+    /// Where a finger reaches somebody in the picture, and nothing that lies over them.
+    private func reach(_ id: String) -> CGVector? {
+        guard let all = try? things(), let one = all.first(where: { $0.id == id }) else { return nil }
+        let glass = app.frame, over = all.filter { !$0.id.hasPrefix("person.") && $0.place.width * $0.place.height < glass.width * glass.height / 2 }
+        let spots = [0.5, 0.35, 0.2].map { CGPoint(x: one.place.midX, y: one.place.minY + one.place.height * $0) }
+        let free = spots.first { spot in glass.insetBy(dx: 30, dy: 60).contains(spot) && !over.contains { $0.place.insetBy(dx: -6, dy: -6).contains(spot) } }
+        return free.map { CGVector(dx: $0.x, dy: $0.y) }
     }
 
     private func things() throws -> [Thing] {
