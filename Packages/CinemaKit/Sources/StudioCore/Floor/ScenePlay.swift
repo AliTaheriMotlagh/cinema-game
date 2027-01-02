@@ -112,8 +112,12 @@ public struct ScenePlay: Sendable {
         return nil
     }
 
-    /// The other one has finished, and everybody waits for the player.
-    public func isMyCue(at time: Double) -> Bool { state == .playing && nextLine != nil && !isBeingSaid && time >= since }
+    /// The other one has finished, and everybody waits for the player. While somebody still comes to them nobody does.
+    public func isMyCue(at time: Double) -> Bool { state == .playing && nextLine != nil && !isBeingSaid && !isOnTheWay && time >= since }
+    private var isOnTheWay: Bool {
+        guard let next = nextLine, beat < next else { return false }
+        return scene.beats[beat ..< next].contains { if case .walk = $0.kind { $0.part != part } else { false } }
+    }
 
     /// The last thing in the script has been done, and the camera still rolls.
     public var isDone: Bool { !scene.beats.indices.contains(beat) }
