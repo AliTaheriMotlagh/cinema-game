@@ -329,7 +329,7 @@ class Watchtower:
         """A bench of old wood against the wall, for those who came to see a madman."""
         x, z0, z1 = x0 + 0.62, 0.85, 2.55
         b.boxes(m["wood"], [((x, 0.43, (z0 + z1) / 2), (0.46, 0.06, z1 - z0)), ((x - 0.26, 0.78, (z0 + z1) / 2), (0.05, 0.34, z1 - z0))] + [((x + s * 0.17, 0.2, z), (0.07, 0.4, 0.09)) for s in (-1, 1) for z in (z0 + 0.12, z1 - 0.12)] +
-                [((x - 0.25, 0.68, z), (0.06, 0.55, 0.07)) for z in (z0 + 0.12, z1 - 0.12)], item="bench", tile=0.9)
+                [((x - 0.25, 0.68, z), (0.06, 0.55, 0.07)) for z in (z0 + 0.12, z1 - 0.12)], item="wall bench", tile=0.9)
 
     @staticmethod
     def trolley(b, m, x, z):

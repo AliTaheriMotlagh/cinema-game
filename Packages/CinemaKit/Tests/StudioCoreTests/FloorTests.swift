@@ -325,6 +325,9 @@ import Wording
                 let seat = try #require(plan.seats.first { $0.id == mark.id }, "Nothing to sit on at the mark \(mark.id)")
                 #expect(simd_distance(SIMD2(seat.place.x, seat.place.z), place) < 0.2, "The chair is not under the mark \(mark.id)")
                 #expect(ground.path(from: inside, to: seat.front) != nil, "Nobody gets to the chair \(mark.id)")
+            } else if mark.posture == .lie {
+                // Nobody walks there, but somebody has to be able to stand beside them.
+                #expect(world.manifest.marks.contains { $0.posture == .stand && simd_distance(SIMD2($0.position.x, $0.position.z), place) < 1.8 }, "Nobody can stand beside \(mark.id)")
             } else {
                 #expect(ground.isFree(place, radius: Ground.shoulder - 0.03) && ground.path(from: inside, to: place) != nil, "Nobody gets to the mark \(mark.id)")
             }

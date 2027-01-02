@@ -133,11 +133,11 @@ public final class Troupe: Sendable {
     private func grasps(_ track: ActorTrack, time: Double, position: SIMD3<Float>, facing: Float, lies: Bool) -> [ActorRig.Reach] {
         guard let grasps = track.grasps else { return [] }
         // An arm that somebody lifts who lies there goes up slowly.
-        let turn = ActorRig.turn(facing, lies: lies), pace = lies ? 2.6 : 0.4
+        let turn = ActorRig.turn(facing, lies: lies)
         return [ActorTrack.Grasp.Hand.left, .right].compactMap { hand in
             guard let i = grasps.lastIndex(where: { $0.hand == hand && $0.time <= time }) else { return nil }
             let now = grasps[i], last = grasps[..<i].last { $0.hand == hand }, before = last?.place
-            let x = Float(min(1, (time - now.time) / pace)), eased = x * x * (3 - 2 * x)
+            let x = Float(min(1, (time - now.time) / (lies && before != nil ? 2.6 : 0.4))), eased = x * x * (3 - 2 * x)
             guard let place = now.place ?? before else { return nil }
             let from = now.place != nil ? before : nil, at = from.map { $0 + (place - $0) * eased } ?? place
             let weight: Float = now.place == nil ? 1 - eased : before == nil ? eased : 1

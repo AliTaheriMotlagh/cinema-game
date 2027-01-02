@@ -18,6 +18,6 @@ public enum TitleShot {
         let isLow = width > glass.width * 0.6
         // A phone that lies has words all along its lower half. The heads of a picture are in its upper half, and there they stay in sight.
         let share = isLow ? 0.56 : 1 - width / glass.width, beside = glass.width * share
-        return CGRect(x: isMirrored ? 0 : glass.width - beside, y: isLow ? -glass.height * 0.1 : 0, width: beside, height: glass.height * (isLow ? 0.78 : 1))
+        return CGRect(x: isMirrored ? 0 : glass.width - beside, y: isLow ? -glass.height * 0.05 : 0, width: beside, height: glass.height * (isLow ? 0.78 : 1))
     }
 }

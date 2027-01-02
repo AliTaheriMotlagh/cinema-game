@@ -52,7 +52,7 @@ public extension Classic {
         Classic("steamboat", "Steamboat Bill, Jr.|the film", 1928, "Charles Reisner", "Buster Keaton stands still in a storm, and a house falls on him."),
         Classic("cameraman", "The Cameraman|the film", 1928, "Edward Sedgwick", "Buster Keaton buys an old camera for love, and everything that can go wrong does."),
         Classic("dracula", "Dracula|the film", 1931, "Tod Browning", "A count comes down a stair with a candle and says three words. Since then everybody knows what a vampire looks like."),
-        Classic("frankenstein", "Frankenstein", 1931, "James Whale", "A man of science makes a man, and forgets to ask what comes after that. At the beginning a hand moves, and a whole kind of film comes alive with it."),
+        Classic("frankenstein", "Frankenstein|the film", 1931, "James Whale", "A man of science makes a man, and forgets to ask what comes after that. At the beginning a hand moves, and a whole kind of film comes alive with it."),
         Classic("citylights", "City Lights|the film", 1931, "Charlie Chaplin", "A tramp loves a blind girl who sells flowers, and she takes him for a rich man. Everybody else had learnt to talk, and this film did not want to."),
         Classic("m", "M|the film", 1931, "Fritz Lang", "A whole city hunts one murderer, and a blind man recognises him by a tune."),
         Classic("bagdad", "The Thief of Bagdad|the film", 1940, "Ludwig Berger, Michael Powell and Tim Whelan", "A flying carpet, a spirit in a bottle, and colours like a box of sweets."),

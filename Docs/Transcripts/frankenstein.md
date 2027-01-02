@@ -10,8 +10,11 @@ The people of the game are of our own making. Nobody in it wears the make-up of 
 
 - `26:14` (a hand with a seam round the wrist hangs over the edge of the table; at the end it moves)
 - `26:38` (Henry crouches behind the hand and stares at it)
-- `26:48` Look! It’s moving. It’s sha … it’s … it’s alive. (*Henry Frankenstein*)
-- `26:55` (the arm goes up, slowly) It’s alive … It’s alive, it’s moving, it’s alive! (*Henry Frankenstein*)
+- `26:48` Look! It’s moving. (*Henry Frankenstein*)
+- `26:50` It’s sha … it’s … it’s alive. (*Henry Frankenstein*)
+- `26:54` (the arm goes up, slowly)
+- `26:55` It’s alive … (*Henry Frankenstein*)
+- `26:58` It’s alive, it’s moving, it’s alive! (*Henry Frankenstein*)
 - `27:04` It’s alive, it’s alive, it’s alive! It’s ALIVE! (*Henry Frankenstein*; the others hold him)
 - `27:10` Henry — in the name of God! (*Victor Moritz*)
 
