@@ -116,6 +116,19 @@ import Wording
         if ["set.frame", "set.direct", "set.focus", "set.dolly"].contains(one.task) { #expect(out.day.kept?.angles.isEmpty == false) }
     }
 
+    @Test("A lamp and a microphone go where the words are said, not where the car stops")
+    func speaking() throws {
+        for scene in ScriptScene.onSet {
+            let manifest = try Self.openBench().day(scene.id, cast: "theo").world.manifest, near = scene.gathered(in: manifest)
+            let places = near.marks.keys.sorted().compactMap { near.mark($0, in: manifest)?.position }
+            #expect(places.allSatisfy { simd_distance($0, places[0]) < 7 }, "\(scene.id): nobody reaches all of them")
+            #expect((near == scene) == (scene.id != "star1"), "\(scene.id)")
+            #expect(near.beats.filter { if case .line = $0.kind { true } else { false } } == scene.beats.filter { if case .line = $0.kind { true } else { false } })
+        }
+        let out = try Self.work("set.boom", in: "star1", for: 900), verdict = try #require(out.verdict, "Nobody found a place for the pole")
+        #expect(verdict.score >= 75, "\(verdict.score): \(verdict.parts.map { "\($0.name) \($0.share)" })")
+    }
+
     /// Says the line when it is asked for, goes where the scene wants somebody, and touches nothing else.
     @Test("Whoever plays with one finger gets through every real scene, in either part", arguments: Story.all.filter { $0.source != nil }.flatMap(\.scenes).map(\.id), ["a", "b"])
     func playing(_ scene: String, as part: String) throws {

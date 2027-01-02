@@ -25,6 +25,10 @@ public struct SceneRun: Sendable {
     var goHome: [FloorChoice] { number >= 3 ? [FloorChoice("keep", "Enough for today.", "Tomorrow it goes better")] : [] }
     /// Where everybody stands when the scene begins, with stand-ins.
     private(set) var opening: People = [:]
+    /// Where everybody stands when they speak. That is the same, unless somebody comes from far away.
+    private(set) var speaking: People = [:]
+    /// The scene without the way there, for work that needs the faces where the words are said.
+    private var gathered: ScriptScene?
     private(set) var tracking: Tracking?
     /// When the last take began: the moment after "Action!".
     private(set) var began = 0.0
@@ -44,7 +48,7 @@ public struct SceneRun: Sendable {
         booming = Booming(duties[.sound] ?? "leo")
     }
 
-    public var script: ScriptScene { film.script }
+    public var script: ScriptScene { gathered ?? film.script }
     public var angle: AutoCrew.Angle { tracking?.angle ?? .master }
     /// The number of the scene in its film.
     public var scene: Int { (story.scenes.firstIndex { $0.id == film.scene } ?? 0) + 1 }
@@ -118,8 +122,13 @@ public struct SceneRun: Sendable {
 
     /// Everybody has read the page and knows where the scene begins.
     mutating func read(_ world: FloorWorld) {
-        if opening.isEmpty { opening = Tracking.stages(of: script, in: world.manifest).first ?? [:] }
+        guard opening.isEmpty else { return }
+        opening = Tracking.stages(of: script, in: world.manifest).first ?? [:]
+        speaking = Tracking.stages(of: script.gathered(in: world.manifest), in: world.manifest).first ?? opening
     }
+
+    /// Stand-ins wait where the words are said. Called before anybody comes to the set.
+    mutating func gather(_ world: FloorWorld) { gathered = film.script.gathered(in: world.manifest) }
 
     /// A new place for the camera, and nothing in the picture that does not belong there.
     mutating func setUp(_ angle: AutoCrew.Angle, _ world: inout FloorWorld) {
@@ -458,5 +467,25 @@ public struct SceneRun: Sendable {
         world.lower()
         (world.tape, world.inScene) = ([], [])
         (world.laidAside, world.stoodAside, world.shot) = ([], [], [])
+    }
+}
+
+extension ScriptScene {
+    /// The scene as it stands where the words are said, without the way there. Somebody may come from far away, like a star from
+    /// her car, and nobody sets a lamp or holds a microphone over a parking place. Every other scene stays as it is.
+    public func gathered(in manifest: SetManifest) -> ScriptScene {
+        let places = marks.keys.sorted().compactMap { mark($0, in: manifest) }.map { SIMD2($0.position.x, $0.position.z) }
+        guard let first = places.first, places.contains(where: { simd_distance($0, first) > 7 }) else { return self }
+        var near = self, spoken: Set<String> = []
+        near.beats = []
+        for beat in beats {
+            if case let .walk(mark) = beat.kind, !spoken.contains(beat.part) {
+                near.marks[beat.part] = mark
+                continue
+            }
+            if case .line = beat.kind { spoken.insert(beat.part) }
+            near.beats.append(beat)
+        }
+        return near
     }
 }

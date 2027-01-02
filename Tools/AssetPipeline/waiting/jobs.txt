@@ -27,11 +27,6 @@ iris_head_surface.png levels-data ASTC6x6 11
 iris_opacity_base.png levels-color ASTC6x6 12
 iris_opacity_surface.png levels-data ASTC6x6 11
 painted_crowd.png color ASTC6x6 1024
-painted_good_luck.png color ASTC6x6 2048
-painted_good_luck_nor.png color ASTC6x6 2048
-painted_good_luck.png color ASTC6x6 2048
-painted_good_luck_nor.png color ASTC6x6 2048
-painted_crowd.png color ASTC6x6 1024
+painted_good_luck_nor.png normal ASTC6x6 2048
 painted_good_luck.png color ASTC6x6 2048
 painted_crowd.png color ASTC6x6 1024
-painted_good_luck_nor.png color ASTC6x6 2048

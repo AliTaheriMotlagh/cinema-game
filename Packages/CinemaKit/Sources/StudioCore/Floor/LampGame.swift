@@ -90,6 +90,7 @@ public struct LampGame: FloorGame {
     // MARK: What it is for
 
     public mutating func begin(_ world: inout FloorWorld) {
+        run.gather(world)
         run.bringOnEverybody(but: cast, &world)
         run.setUp(angle, &world)
         // In a yard with a pool in the middle there is not room everywhere. Then the camera looks at the other one, and

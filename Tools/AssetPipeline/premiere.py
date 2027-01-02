@@ -9,6 +9,7 @@ import numpy as np
 
 from crowd import Crowd
 from film_places import drape
+import paintings
 from places import balls, letters, painting, plain, shape, sheet, tubes, wall
 from set_layouts import glowing, mark, practical
 from streets import front, leaves
@@ -77,8 +78,8 @@ class Premiere:
     probes = {"low": [-4.3, 0.3, -12.8], "high": [4.3, 4.3, 4.9], "spacing": 1.15, "rays": 128, "patch": 0.5}
     # Half the width of the awning, how high its edge and its ridge are, from where to where it goes; the slab with the two footprints.
     HALF, EAVE, RIDGE, FAR, NEAR, SLAB = 1.55, 2.42, 2.98, -14.0, 0.1, (-0.28, -3.05)
-    marks = [mark("car", "Where the car stopped", -0.25, -8.6, 0), mark("carB", "Beside her, where the car stopped", 0.38, -8.75, 0), mark("slab", "Before the slab", -0.30, -3.95, 4), mark("slabB", "Beside her, before the slab", 0.17, -4.10, -14),
-             mark("stand", "Behind the microphone, on his arm", -0.42, 1.08, 76), mark("standB", "Beside her, behind the microphone", -0.55, 0.36, 68), mark("mike", "At the microphone", 0.12, 1.24, 89), mark("announcer", "On the other side of the microphone", 1.40, 0.80, -69), mark("lettie", "With her back to the camera", 1.50, 2.22, -118),
+    marks = [mark("car", "Where the car stopped", -0.25, -8.6, 0), mark("carB", "Beside her, where the car stopped", 0.22, -8.75, 0), mark("slab", "Before the slab", -0.30, -3.95, 4), mark("slabB", "Beside her, before the slab", 0.10, -4.08, -14),
+             mark("stand", "Behind the microphone, on his arm", -0.42, 1.08, 76), mark("standB", "Beside her, behind the microphone", -0.35, 0.58, 68), mark("mike", "At the microphone", 0.12, 1.24, 89), mark("announcer", "On the other side of the microphone", 1.40, 0.80, -69), mark("lettie", "With her back to the camera", 1.50, 2.22, -118),
              mark("rope", "At the rope", -2.05, -6.2, -90), mark("doors", "Before the doors", 0.5, 4.2, 180), mark("plants", "Before the bushes", -2.55, 2.2, 90), mark("press", "Where the press stands", 3.2, 2.9, -140), mark("walk", "Under the awning", 0.05, -6.1, 0)]
     practicals = [practical("awning", "Lamps under the awning", [0, 2.72, -5.6], [0, -1, 0], (0.5, 12.0), 9000, 3000, 165, shadow=False, many=True),
                   practical("arc", "An arc lamp on a stand", [3.55, 3.35, -0.9], [-3.2, -1.75, 2.35], (0.34, 0.34), 16000, 3600, 46, shadow=True),
@@ -120,7 +121,9 @@ class Premiere:
         x0, x1, z0, z1 = sx - w / 2, sx + w / 2, sz - d / 2, sz + d / 2
         b.quads(paving, [[(-e, 0, z0), (e, 0, z0), (e, 0, kerb), (-e, 0, kerb)], [(-e, 0, 6.2), (e, 0, 6.2), (e, 0, z1), (-e, 0, z1)], [(e, 0, 6.2), (11.2, 0, 6.2), (11.2, 0, -2.2), (e, 0, -2.2)], [(-e, 0, z1), (x0, 0, z1), (x0, 0, z0), (-e, 0, z0)], [(x1, 0, z1), (e, 0, z1), (e, 0, z0), (x1, 0, z0)]], item="ground", tile=2.4)
         b.quads(asphalt, [[(-30, 0, kerb), (30, 0, kerb), (30, 0, -26), (-30, 0, -26)]], item="ground", tile=2.8)
-        wet = {**painting(lib, "painted_good_luck", roughness=0.8), "name": "painted good luck", "normal": lib.texture(painting(lib, "painted_good_luck_nor") and lib.temporary / "painted_good_luck_nor.png", "normal", 2048)}
+        pressed = lib.temporary / "painted_good_luck_nor.png"
+        paintings.ALL["painted_good_luck_nor"]().save(pressed)
+        wet = {**painting(lib, "painted_good_luck", roughness=0.8), "name": "painted good luck", "normal": lib.texture(pressed, "normal", 2048)}
         # Whoever comes from the street can read it.
         sheet(b, wet, [(x1, 0, z0), (x0, 0, z0), (x0, 0, z1), (x1, 0, z1)], "slab with footprints", casts=False)
         joint = plain("joints", [0.085, 0.082, 0.078], 0.95)
@@ -255,11 +258,11 @@ class Premiere:
     @staticmethod
     def microphone(b, m, x, z):
         """A heavy ribbon microphone in a yoke, on a stand with a round foot. Its shape is ours: brown, full of holes, as long as a hand."""
-        iron, brown, mesh = m["iron"], plain("brown crackle paint", [0.060, 0.038, 0.026], 0.5, 0.3), plain("brown mesh", [0.115, 0.075, 0.050], 0.42, 0.7)
+        iron, brown, mesh = m["iron"], plain("brown crackle paint", [0.034, 0.020, 0.013], 0.5, 0.3), plain("brown mesh", [0.050, 0.032, 0.021], 0.42, 0.7)
         b.turned(iron, (x, 0, z), [(0.165, 0), (0.165, 0.018), (0.150, 0.030), (0.060, 0.042), (0.026, 0.060), (0.016, 0.085), (0.0135, 0.95), (0.019, 0.955), (0.019, 0.995), (0.010, 1.0), (0.0095, 1.225)], sides=32, item="microphone")
         y = 1.335
-        rounded(b, mesh, [((x, y + 0.035, z), (0.062, 0.150, 0.098), 0.42)], "microphone", sides=30, baked=False)
-        rounded(b, brown, [((x, y - 0.062, z), (0.072, 0.062, 0.104), 0.35), ((x, y + 0.115, z), (0.058, 0.022, 0.088), 0.5)], "microphone", sides=26, baked=False)
+        rounded(b, mesh, [((x, y + 0.035, z), (0.060, 0.150, 0.088), 0.42)], "microphone", sides=30, baked=False)
+        rounded(b, brown, [((x, y - 0.062, z), (0.070, 0.062, 0.094), 0.35), ((x, y + 0.115, z), (0.056, 0.022, 0.079), 0.5)], "microphone", sides=26, baked=False)
         # The bars that hold the mesh, and the yoke in which it turns.
         bars = []
         for k in range(7):

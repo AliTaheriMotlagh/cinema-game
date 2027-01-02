@@ -686,13 +686,13 @@ extension Staging {
             "b": "You are the announcer. The whole world is listening to your microphone. You want her to say something, anything, and you want to be kind to her.",
         ], acts: [
             // Her hand lies on his arm, and she looks at the people behind the rope.
-            0: Act(left: SIMD3(0.30, 1.06, 0.20), looks: SIMD3(-2.6, 1.5, -3.2)),
-            1: Act("idle_breathe_03", left: SIMD3(0.30, 1.06, 0.20), looks: SIMD3(-0.28, 0.02, -3.05)),
+            0: Act(left: SIMD3(0.31, 1.15, 0.07), looks: SIMD3(-1.9, 1.55, -1.0)),
+            1: Act("idle_breathe_03", left: SIMD3(0.31, 1.15, 0.07), looks: SIMD3(-0.28, 0.02, -3.05)),
             2: Act("idle_breathe_03", lean: 0.05, left: SIMD3(0.22, 1.10, 0.24), looks: SIMD3(-0.28, 0.02, -3.05)),
-            3: Act("idle_breathe_03", left: SIMD3(0.22, 1.10, 0.24), looks: SIMD3(0.17, 1.62, -4.10)),
-            5: Act("idle_breathe_03", left: SIMD3(0.28, 1.06, 0.22), looks: SIMD3(0.6, 1.9, 2.0)),
-            6: Act(left: SIMD3(0.30, 1.06, 0.20), looks: SIMD3(1.4, 1.55, 0.9)),
-            7: Act("idle_breathe_03", left: SIMD3(0.34, 1.06, 0.18)),
+            3: Act("idle_breathe_03", left: SIMD3(0.22, 1.10, 0.24), looks: SIMD3(0.10, 1.66, -4.08)),
+            5: Act("idle_breathe_03", left: SIMD3(0.31, 1.15, 0.07), looks: SIMD3(0.6, 1.9, 2.0)),
+            6: Act(left: SIMD3(0.31, 1.15, 0.07), looks: SIMD3(1.4, 1.55, 0.9)),
+            7: Act("idle_breathe_03", left: SIMD3(0.31, 1.15, 0.07)),
             9: Act(looks: SIMD3(0.6, 1.25, 1.33)),
             10: Act("idle_breathe_03", looks: SIMD3(2.3, 1.75, 2.9)),
             11: Act("idle_breathe_03", looks: SIMD3(3.6, 1.72, 1.9)),
@@ -700,11 +700,11 @@ extension Staging {
             13: Act("idle_breathe_03", looks: SIMD3(5.0, 2.1, 2.2)),
         ], averted: ["a", "b"], backs: ["slab"], extras: [
             Extra("oliver", "Oliver Niles, who runs the studio", played: "edgar", at: "carB", goes: [0: "slabB", 6: "standB"], [
-                0: Act("idle_breathe_03", right: SIMD3(-0.13, 1.08, 0.30)),
+                0: Act("idle_breathe_03", right: SIMD3(-0.10, 1.10, 0.36)),
                 // He puts an arm round her.
                 2: Act("idle_breathe_03", right: SIMD3(-0.50, 1.30, -0.04), looks: SIMD3(-0.30, 1.5, -3.95)),
                 3: Act("idle_breathe_03", left: SIMD3(-0.18, 1.10, 0.28), right: SIMD3(-0.50, 1.30, -0.04), looks: SIMD3(-0.30, 1.5, -3.95)),
-                5: Act("idle_breathe_03", right: SIMD3(-0.13, 1.08, 0.30)),
+                5: Act("idle_breathe_03", right: SIMD3(-0.10, 1.10, 0.36)),
                 8: Act("idle_breathe_03", looks: SIMD3(0.12, 1.5, 1.24)),
             ]),
             Extra("lettie", "Lettie, her grandmother", played: "hattie", at: "lettie", [0: Act("idle_breathe_03", looks: SIMD3(-0.42, 1.5, 1.08)), 9: Act("idle_breathe_03", looks: SIMD3(0.12, 1.5, 1.24))]),
@@ -932,9 +932,9 @@ extension Original {
         ], brightness: 0),
         "star1": Original(from: 6595, to: 6634, views: [
             View("Down the awning", .master, from: SIMD3(0.10, 1.62, 0.9), to: SIMD3(0, 1.25, -7), lens: 30),
-            View("Esther and Oliver, and the camera goes before them", .insert, from: SIMD3(0.02, 1.62, -4.35), to: SIMD3(-0.06, 1.56, -6.8), lens: 52, travels: Travel(.before(4, 10.9), 3.5, to: SIMD3(0.02, 1.62, -1.55), aim: SIMD3(-0.06, 1.56, -4.0), isSoft: false)),
+            View("Esther and Oliver, and the camera goes before them", .insert, from: SIMD3(-0.04, 1.62, -4.35), to: SIMD3(-0.14, 1.56, -6.8), lens: 52, travels: Travel(.before(4, 10.9), 3.5, to: SIMD3(-0.04, 1.62, -1.55), aim: SIMD3(-0.14, 1.56, -4.0), isSoft: false)),
             View("The name in the pavement", .insert, from: SIMD3(-0.27, 1.5, -3.72), to: SIMD3(-0.28, 0, -3.02), lens: 32),
-            View("Close, both of them", .closeA, from: SIMD3(-0.05, 1.60, -2.35), to: SIMD3(-0.20, 1.54, -4.0), lens: 58),
+            View("Close, both of them", .closeA, from: SIMD3(-0.05, 1.60, -2.35), to: SIMD3(-0.18, 1.54, -4.0), lens: 53),
             View("The microphone, over their shoulders", .overB, from: SIMD3(3.35, 1.68, 2.05), to: SIMD3(0.3, 1.47, 1.2), lens: 35),
             View("Esther at the microphone, and nearer", .closeA, from: SIMD3(2.72, 1.48, 1.24), to: SIMD3(0.12, 1.545, 1.24), lens: 75, travels: Travel(.before(11, 0.6), 8.5, to: SIMD3(1.75, 1.48, 1.24), aim: SIMD3(0.12, 1.615, 1.24))),
         ], cuts: [

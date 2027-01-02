@@ -1356,9 +1356,10 @@ def gown_and_fur(world, faces, bones):
     out.append(outward(grid(hung(points, weights, bones), uvs, weights, thick=0.012), np.array((0, 1.35, -0.02))) | {"picture": "body"})
     out.append(fur)
     # A bow of satin holds it together in front.
-    chest_front = points[6][np.argmax(points[6][:, 2])][2]
+    row = points[np.argmin(np.abs(points[:, :, 1].mean(1) - 1.365))]
+    chest_front = row[np.argmax(row[:, 2])][2]
     for piece in bow((0, 0, 0), 0.30, SATIN, {"Bip01 Spine2": 1.0}):
-        out.append({**piece, "points": piece["points"] * (1.25, 1.45, 1.2) + (0, 1.425, chest_front + 0.026)})
+        out.append({**piece, "points": piece["points"] * (1.25, 1.45, 1.2) + (0, 1.350, chest_front + 0.022)})
 
     # Stones round the neck, on the skin of the model, and a green one in front.
     chest = {"Bip01 Spine2": 0.55, "Bip01 Neck": 0.45}

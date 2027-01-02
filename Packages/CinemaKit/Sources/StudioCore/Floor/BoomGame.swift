@@ -32,7 +32,13 @@ public struct BoomGame: FloorGame {
 
     init(_ film: SceneWork, story: Story, cast: String) { (run, self.cast) = (SceneRun(film, story: story, player: .sound), cast) }
 
-    private var setups: [AutoCrew.Angle] { SceneRun.setups(run.talker, isAlone: run.script.marks.count < 2) }
+    /// Somebody who begins far from where they speak is out of reach of any pole, and so is a picture of them alone.
+    private var setups: [AutoCrew.Angle] {
+        SceneRun.setups(run.talker, isAlone: run.script.marks.count < 2).filter { angle in
+            guard let part = angle.favours, let begins = run.opening[part], let speaks = run.speaking[part] else { return true }
+            return simd_distance(begins.chest, speaks.chest) < 1
+        }
+    }
     public var play: ScenePlay? { run.play }
     public var isBusy: Bool { phase != .microphone && phase != .notes }
 
@@ -43,6 +49,7 @@ public struct BoomGame: FloorGame {
     public mutating func begin(_ world: inout FloorWorld) {
         world.title = "Which microphone?"
         run.bringOnEverybody(but: cast, &world)
+        run.read(world)
         run.lightScene(&world, after: 3)
         run.setUp(setups[0], &world)
         _ = turnRound(&world, from: 0)
@@ -132,7 +139,8 @@ public struct BoomGame: FloorGame {
         world.noise(.rustle)
         // The eyes go to whoever speaks first.
         guard let id = run.nextSpeaker, let face = world.people[id] else { return }
-        look(at: face, &world)
+        let isNear = world.distance(to: face.mouth) < PoleHands.longest + 1
+        look(at: isNear ? face : world.people[seen] ?? face, &world)
     }
 
     private func look(at face: Landmarks, _ world: inout FloorWorld) {
@@ -178,14 +186,14 @@ public struct BoomGame: FloorGame {
     /// `isAhead` asks about the picture that is planned, before the camera stands there.
     static func fault(at place: SIMD2<Float>, _ world: FloorWorld, _ run: SceneRun, isAhead: Bool = false, margin: Double = 0) -> Fault? {
         let frames = isAhead ? world.shot : world.frames(isWholeShot: true), camera = isAhead ? world.shot.first?.camera ?? world.camera : world.camera
-        for person in run.opening.values where simd_distance(SIMD2(person.chest.x, person.chest.z), place) < 0.8 { return .near }
+        for person in Array(run.opening.values) + Array(run.speaking.values) where simd_distance(SIMD2(person.chest.x, person.chest.z), place) < 0.8 { return .near }
         if frames.contains(where: { world.sees(place, $0, margin: margin) }) { return .seen }
         let over = world.over(place, 1.94)
-        for (_, person) in run.opening.sorted(by: { $0.key < $1.key }) {
+        for (_, person) in run.speaking.sorted(by: { $0.key < $1.key }) {
             let at = person.mouth + person.facing * 0.22, gap = SIMD2(at.x, at.z) - place
             if simd_length(gap) > PoleHands.longest - 0.1 { return .far }
         }
-        for (_, person) in run.opening.sorted(by: { $0.key < $1.key }) {
+        for (_, person) in run.speaking.sorted(by: { $0.key < $1.key }) {
             let at = person.mouth + person.facing * 0.22, tip = at + SIMD3(0, Booming.height(over: at, camera), 0)
             if BoomScience.shadow(on: person, tip: tip, end: over, lamps: run.film.state.lights) > 0.3 { return .shaded }
         }
@@ -194,7 +202,7 @@ public struct BoomGame: FloorGame {
 
     /// The best place there is, for whoever asks for it and for a machine that plays.
     func goodPlace(_ world: FloorWorld, isAhead: Bool = false) -> SIMD2<Float>? {
-        let mouths = run.opening.values.map(\.mouth)
+        let mouths = run.speaking.values.map(\.mouth)
         guard !mouths.isEmpty else { return nil }
         let middle = mouths.reduce(.zero, +) / Float(mouths.count), centre = SIMD2(middle.x, middle.z), ground = world.floor.ground
         var found: [(place: SIMD2<Float>, cost: Float)] = []
@@ -220,7 +228,7 @@ public struct BoomGame: FloorGame {
         let speed = world.player?.walker.speed ?? 1, isPlaced = run.isFramed(world) && run.isSet(world)
         still = speed < 0.1 ? still + Double(dt) : 0
         // While Bruno still looks for his frame nobody can say where its edge is.
-        guard still > 0.9, isPlaced, !world.isPerforming, world.boom != nil, let centre = run.opening.values.first?.chest, world.distance(to: centre) < 6.5 else { return }
+        guard still > 0.9, isPlaced, !world.isPerforming, world.boom != nil, let centre = run.speaking.values.first?.chest, world.distance(to: centre) < 6.5 else { return }
         still = -2.5
         guard let fault = Self.fault(at: world.place, world, run) else {
             world.goal = nil
