@@ -5,7 +5,7 @@ except where it says otherwise.
 
 ## The films that can be played
 
-Eighteen scenes of the game come from nine real films. Their words, their cards and the way they were cut are those of the film. The
+Nineteen scenes of the game come from ten real films. Their words, their cards and the way they were cut are those of the film. The
 pictures are not: they are made on the device, with actors, sets and clothes of our own. Nobody has to be asked for these films:
 
 - Safety Last! (1923), Girl Shy (1924), The Phantom of the Opera (1925, in the version of 1929) and The General (1926) came out
