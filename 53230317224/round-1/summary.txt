@@ -2,3 +2,4 @@ f48ce60 The sun gets under the brim of his hat
 4 of 4 textures
 PASS textures (12 s)
 PASS films-flower (289 s)
+PASS scenes (10 s)
