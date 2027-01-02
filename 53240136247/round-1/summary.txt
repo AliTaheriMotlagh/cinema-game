@@ -1,2 +1,5 @@
 111e49b The arm hangs there from the first picture on [skip ci] [again films-alive mac tour-inside.alive1-fa-lying-on-mac package ios tour-inside.alive1-fa-lying-on-small]
 PASS films-alive (358 s)
+PASS mac (423 s)
+Packages/CinemaKit/Sources/StageModel/Stairs.swift:30:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+Packages/CinemaKit/Sources/StageModel/Stairs.swift:36:5: warning: 'public' modifier is redundant for instance method declared in a public extension
