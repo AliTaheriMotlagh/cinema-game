@@ -591,6 +591,12 @@ public struct Act: Codable, Hashable, Sendable {
     /// Who has a second face: an actor with a mask, and what is under it, or somebody with a rose in their hand. Both have the same body.
     public static let faces: [String: Set<String>] = ["anton": ["bare"], "stella": ["stella_rose"], "caspar": ["caspar_rose"]]
 
+    /// All faces that somebody can show, whichever of them they show now.
+    public static func all(of member: String) -> Set<String> {
+        let first = faces.first { $0.value.contains(member) }?.key ?? member
+        return (faces[first] ?? []).union([first])
+    }
+
     /// The files of somebody who shows a certain face. Whoever does not have it keeps their own. Their first face is one of theirs too.
     public static func face(of member: String, wearing face: String?) -> String {
         let first = faces.first { $0.value.contains(member) }?.key ?? member

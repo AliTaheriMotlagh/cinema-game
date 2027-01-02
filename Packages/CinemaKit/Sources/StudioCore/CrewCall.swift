@@ -34,7 +34,7 @@ public struct CrewCall: Sendable {
     public func rehearse(_ work: SceneWork, recordings: [Int: PerformanceBuilder.Recording] = [:]) -> Performance {
         let cues = work.cues(manifest: manifest), staging = Staging.of(work.script.id)
         var builder = PerformanceBuilder(
-            actors: work.state.actors, isFemale: Dictionary(CastMember.all.map { ($0.id, $0.isFemale) }, uniquingKeysWith: { a, _ in a }), recordings: work.isSilent ? work.cardLengths(cues) : recordings,
+            actors: work.state.actors, isFemale: Dictionary(CastMember.all.flatMap { one in Act.all(of: one.id).map { ($0, one.isFemale) } }, uniquingKeysWith: { a, _ in a }), recordings: work.isSilent ? work.cardLengths(cues) : recordings,
             intensity: Float(work.intensity)
         )
         (builder.marks, builder.rests, builder.treads) = (work.script.marks, staging.rests, manifest.treads)

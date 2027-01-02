@@ -118,7 +118,7 @@ import Testing
 
     @Test("What goes from hand to hand changes owners when the hands have met, and no hand jumps")
     func givesAndTakes() throws {
-        let folder = LocationTests.folder.deletingLastPathComponent(), troupe = try Troupe(content: folder, cast: ["stella_rose", "stella", "caspar"])
+        let folder = LocationTests.folder.deletingLastPathComponent(), troupe = try Troupe(content: folder, cast: ["stella_rose", "caspar"])
         let actors = [ActorState(id: "a", cast: "stella_rose", position: [-0.5, 0, 0], facing: .pi / 2), ActorState(id: "b", cast: "caspar", position: [0.5, 0, 0], facing: -.pi / 2)]
         let offers = Act("idle_breathe_03", right: [-0.05, 1.28, 0.5]), takes = Act("idle_breathe_03", right: [0.05, 1.28, 0.5], wears: "caspar_rose", gives: "stella")
         var first = SceneCue("a", .pause(1), .tender), second = SceneCue("b", .pause(2), .tender)
@@ -129,7 +129,7 @@ import Testing
             let time = Double(frame) / 30, poses = troupe.poses(actors, performance: play, time: time)
             var holders: [String] = []
             for actor in actors {
-                let pose = try #require(poses[actor.id]), rig = try #require(troupe.rigs[pose.cast ?? actor.cast]), hand = try #require(rig.manifest.bones.firstIndex { $0.name == "R Hand" })
+                let pose = try #require(poses[actor.id]), rig = try #require(troupe.rigs[pose.cast ?? actor.cast], "Nobody is there without a body"), hand = try #require(rig.manifest.bones.firstIndex { $0.name == "R Hand" })
                 // Whoever holds something has a bone more, and the pose has to know it.
                 #expect(pose.positions.count == rig.manifest.bones.count && rig.skinning(pose).count == rig.manifest.bones.count)
                 if rig.manifest.carries != nil { holders.append(actor.id) }

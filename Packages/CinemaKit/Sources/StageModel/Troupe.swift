@@ -12,7 +12,7 @@ public final class Troupe: Sendable {
         self.library = library
         var rigs: [String: ActorRig] = [:]
         // Whoever has a second face may show it at any time.
-        for id in Set(cast + cast.flatMap { Act.faces[$0] ?? [] }) {
+        for id in cast.reduce(into: Set<String>(), { $0.formUnion(Act.all(of: $1)) }) {
             let data = try Data(contentsOf: content.appending(path: "actors/\(id).json"))
             rigs[id] = try ActorRig(manifest: JSONDecoder().decode(ActorManifest.self, from: data), clipBones: library.bones)
         }
