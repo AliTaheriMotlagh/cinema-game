@@ -1,0 +1,14 @@
+42685 1524608 132.5   02:41 /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+ 1990   2256   1.8   23:59 /bin/bash
+47592   1888   0.7   00:00 ps
+    1  18800   0.7   26:03 /sbin/launchd
+  126  23872   0.6   25:59 /usr/libexec/opendirectoryd
+ 1006  19456   0.2   24:55 /opt/hca/hosted-compute-agent
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     3958.
+Pages active:                                 138977.
+Pages inactive:                               137583.
+Pages speculative:                               861.
+Pages throttled:                                   0.
+Pages wired down:                             114647.
+Pages purgeable:                                 469.
