@@ -642,7 +642,7 @@ extension Staging {
             11: Act(lean: 0.08, left: SIMD3(0.18, 1.3, 0.52), right: SIMD3(-0.2, 1.34, 0.52)),
             12: Act(lean: -0.04, left: SIMD3(0.28, 1.34, 0.34), right: SIMD3(-0.28, 1.38, 0.34)),
         ], averted: ["a"], backs: ["hand", "table", "chest"], rests: [
-            "hand": Act("crouch_idle", looks: SIMD3(0.3, 0.93, 0.43)),
+            "hand": Act("crouch_idle", looks: SIMD3(-0.13, 0.93, 0.82)),
         ], extras: [
             Extra("fritz", "Fritz, who helps him", played: "kian", at: "behind", [0: Act("idle_breathe_03", lean: 0.22, looks: SIMD3(0.45, 0.95, 0.1)), 8: Act("idle_nervous_01", lean: 0.16)]),
             // Left, up and ahead are those of somebody who lies on their back here: away from the camera, towards the head, and up to the roof.
@@ -865,7 +865,7 @@ extension Original {
         ], brightness: 0),
         "alive1": Original(from: 1574, to: 1635, views: [
             View("The hand", .insert, from: SIMD3(0.70, 1.02, 0.86), to: SIMD3(0.43, 0.945, 0.10), lens: 54),
-            View("Henry behind the hand", .closeA, from: SIMD3(1.22, 1.0, 0.66), to: SIMD3(0.18, 1.03, 0.28), lens: 38),
+            View("Henry behind the hand", .closeA, from: SIMD3(1.22, 0.94, 0.66), to: SIMD3(0.18, 0.95, 0.28), lens: 38),
             View("The table, and all of them", .master, from: SIMD3(0.24, 1.52, 3.12), to: SIMD3(0.14, 1.2, -0.5), lens: 25.5),
         ], cuts: [
             Cut(.opening, 0, film: 1574, why: "For twenty seconds there is nothing but a hand, and it does nothing. Nobody is allowed to look anywhere else. When it moves at last, you have waited for it as long as he has."),

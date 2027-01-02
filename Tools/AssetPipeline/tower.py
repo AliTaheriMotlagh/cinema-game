@@ -54,7 +54,7 @@ class Watchtower:
     probes = {"low": [-3.55, 0.3, -2.95], "high": [3.55, 5.2, 3.3], "spacing": 0.95, "rays": 144, "patch": 0.42}
     # The table: its middle, how high its top is, how long and how wide.
     TABLE, TOP, LONG, WIDE = (0.55, -0.35), 0.92, 2.36, 0.74
-    marks = [mark("hand", "At the edge of the table, near the hand", -0.02, 0.44, 78), mark("table", "At the head of the table", -0.13, 0.47, 84), mark("chest", "Behind him, at the table", -0.62, 0.80, 121),
+    marks = [mark("hand", "At the edge of the table, near the hand", -0.33, 0.39, 120), mark("table", "At the head of the table", -0.13, 0.47, 84), mark("chest", "Behind him, at the table", -0.62, 0.80, 121),
              mark("body", "On the table", 1.47, -0.35, 90, "lie", y=1.035), mark("behind", "Behind the table", 1.28, -1.22, -30), mark("desk", "At the sloping desk", -2.05, -0.35, -90), mark("board", "Before the switchboard", -0.35, -1.75, 180),
              mark("bench", "On the bench by the wall", -2.98, 1.35, 112, "sit"), mark("bench2", "On the bench, farther along", -2.98, 2.05, 118, "sit"), mark("door", "At the door", 3.0, 2.1, -112), mark("foot", "At the foot of the table", 2.15, 0.15, -110)]
     practicals = [practical("storm", "The night through the hole in the roof", [-1.7, 5.3, 2.3], [2.05, -4.2, -2.55], (0.42, 0.42), 15000, 6800, 42, shadow=True),

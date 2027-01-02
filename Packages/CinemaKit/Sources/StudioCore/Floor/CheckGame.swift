@@ -477,9 +477,11 @@ extension FloorWorld {
         func around(_ distances: [Float]) -> [SIMD2<Float>] {
             distances.flatMap { far in [Float(0), 0.5, -0.5, 1, -1, 1.6, -1.6, 2.3, -2.3, .pi].map { cart + SIMD2(sin(base + $0), cos(base + $0)) * far } }.filter { isClear($0) && reaches($0) }
         }
-        func isUnseen(_ place: SIMD2<Float>) -> Bool { !frames.contains { sees(place, $0, margin: 0.04) } }
-        // In the open one picture can take in the cart and whoever stands at it. Cables are long.
-        let near = around([0.62, 0.85, 1.15])
-        return near.first(where: isUnseen) ?? around([1.7, 2.3, 3, 3.8]).first(where: isUnseen) ?? near.first ?? floor.ground.nearest(cart)
+        func isUnseen(_ place: SIMD2<Float>, by margin: Double) -> Bool { !frames.contains { sees(place, $0, margin: margin) } }
+        // In the open one picture can take in the cart and whoever stands at it. Cables are long. And a camera on a shoulder turns with whoever walks, so a little
+        // room beside the picture is worth some steps.
+        let near = around([0.62, 0.85, 1.15]), far = around([1.7, 2.3, 3, 3.8, 5, 6.5, 8])
+        for margin in [0.16, 0.04] { if let place = near.first(where: { isUnseen($0, by: margin) }) ?? far.first(where: { isUnseen($0, by: margin) }) { return place } }
+        return near.first ?? floor.ground.nearest(cart)
     }
 }
