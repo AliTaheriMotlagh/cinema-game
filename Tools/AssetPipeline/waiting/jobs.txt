@@ -1,4 +1,0 @@
-stella_head_base.png color ASTC6x6 2048
-stella_head_surface.png levels-data ASTC6x6 11
-stella_opacity_base.png levels-color ASTC6x6 12
-stella_opacity_surface.png levels-data ASTC6x6 11
