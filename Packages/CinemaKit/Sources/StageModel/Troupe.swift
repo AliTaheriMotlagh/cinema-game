@@ -137,10 +137,11 @@ public final class Troupe: Sendable {
         return [ActorTrack.Grasp.Hand.left, .right].compactMap { hand in
             guard let i = grasps.lastIndex(where: { $0.hand == hand && $0.time <= time }) else { return nil }
             let now = grasps[i], last = grasps[..<i].last { $0.hand == hand }, before = last?.place
-            let x = Float(min(1, (time - now.time) / (lies && before != nil ? 2.6 : 0.4))), eased = x * x * (3 - 2 * x)
+            let x = Float(min(1, (time - now.time) / (lies ? 2.6 : 0.4))), eased = x * x * (3 - 2 * x)
             guard let place = now.place ?? before else { return nil }
             let from = now.place != nil ? before : nil, at = from.map { $0 + (place - $0) * eased } ?? place
-            let weight: Float = now.place == nil ? 1 - eased : before == nil ? eased : 1
+            // Whoever lies there has lain there before the film begins.
+            let weight: Float = now.place == nil ? 1 - eased : before == nil && !lies ? eased : 1
             return .init(hand: hand, target: position + turn.act(at), weight: weight, along: (now.along ?? (now.place == nil ? last?.along : nil)).map(turn.act))
         }
     }

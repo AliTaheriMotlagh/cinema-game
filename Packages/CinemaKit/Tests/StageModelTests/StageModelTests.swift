@@ -156,7 +156,7 @@ import Testing
         let first = try pose(0.5), head = first.positions[rig.head], foot = first.positions[rig.legs[0][2]]
         #expect(head.x < bed.x - 1.4 && abs(head.z - bed.z) < 0.15 && abs(head.y - bed.y) < 0.15, "The head is at \(head)")
         #expect(abs(foot.x - bed.x) < 0.2 && abs(foot.y - bed.y) < 0.15, "A foot is at \(foot)")
-        let late = try pose(7.5), hands = try stride(from: 0.5, to: 7.5, by: 0.1).map { try pose($0).positions[rig.rightHand] }
+        let late = try pose(7.5), hands = try stride(from: 0.0, to: 7.5, by: 0.1).map { try pose($0).positions[rig.rightHand] }
         #expect(simd_distance(head, late.positions[rig.head]) < 0.005, "Nobody breathes on this table, and nobody shifts their weight")
         #expect(hands[0].z > bed.z + 0.4 && hands.last!.y > hands[0].y + 0.25, "The hand hangs over the edge at \(hands[0]), and goes up to \(hands.last!)")
         #expect(zip(hands, hands.dropFirst()).allSatisfy { simd_distance($0, $1) < 0.05 }, "The hand jumps")
