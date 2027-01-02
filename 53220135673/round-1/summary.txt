@@ -6,3 +6,8 @@ Test Case '-[RollCreditsUITests.RollCreditsUITests testFirstDayOnTheSet]' passed
 	 Executed 1 test, with 0 failures (0 unexpected) in 166.023 (166.032) seconds
 PASS try-testFirstDayOnTheSet (1624 s)
 try-InsideLyingInPersian on iPhone 17e, iOS-26-5
+Test Case '-[RollCreditsUITests.InsideUITests testInsideLyingInPersian]' passed (410.287 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 410.287 (410.293) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 410.287 (410.295) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 410.287 (410.298) seconds
+PASS try-InsideLyingInPersian (729 s)
