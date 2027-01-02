@@ -114,7 +114,7 @@ package struct DollyWay: Sendable {
 
     /// The best line on the floor from which this face can be seen from the first mark to the second one: room for the rails and for whoever pushes,
     /// nobody who walks across them, and nobody in front of the lens.
-    package static func find(to part: String, _ people: People, stages: [People], world: FloorWorld, stock: CameraState) -> DollyWay? {
+    package static func find(to part: String, _ people: People, stages: [People], world: FloorWorld, stock: CameraState, shoulders: Float = 0.55) -> DollyWay? {
         guard let face = people[part] else { return nil }
         let eyes = face.eyes, middle = SIMD2(eyes.x, eyes.z), front = atan2(face.facing.x, face.facing.z), others = people.filter { $0.key != part }.map(\.value.eyes)
         var walks: [(a: SIMD2<Float>, b: SIMD2<Float>)] = []
@@ -164,12 +164,13 @@ package struct DollyWay: Sendable {
                     for other in others {
                         // Half a metre beside the look is enough for a pair of shoulders.
                         let there = other - camera.position, away = simd_length(there), beside = abs(Walker.difference(atan2(look.x, look.z), atan2(there.x, there.z))) * away
-                        if away < far + 0.2, beside < 0.55 { cost += 2.5 }
+                        if away < far + 0.2, beside < shoulders { cost += 2.5 }
                     }
                 }
                 if cost < best?.cost ?? 3.5 { best = (way, cost) }
             }
         }
-        return best?.way
+        // Two people who hold each other's hands leave less room between them. Then a shoulder may stand at the edge of the picture.
+        return best?.way ?? (shoulders > 0.5 ? find(to: part, people, stages: stages, world: world, stock: stock, shoulders: 0.4) : nil)
     }
 }

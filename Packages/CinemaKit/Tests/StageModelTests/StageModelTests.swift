@@ -116,6 +116,35 @@ import Testing
         #expect(Act.face(of: "anton", wearing: "bare") == "bare" && Act.face(of: "julian", wearing: "bare") == "julian" && Act.face(of: "anton", wearing: nil) == "anton")
     }
 
+    @Test("What goes from hand to hand changes owners when the hands have met, and no hand jumps")
+    func givesAndTakes() throws {
+        let folder = LocationTests.folder.deletingLastPathComponent(), troupe = try Troupe(content: folder, cast: ["stella_rose", "stella", "caspar"])
+        let actors = [ActorState(id: "a", cast: "stella_rose", position: [-0.5, 0, 0], facing: .pi / 2), ActorState(id: "b", cast: "caspar", position: [0.5, 0, 0], facing: -.pi / 2)]
+        let offers = Act("idle_breathe_03", right: [-0.05, 1.28, 0.5]), takes = Act("idle_breathe_03", right: [0.05, 1.28, 0.5], wears: "caspar_rose", gives: "stella")
+        var first = SceneCue("a", .pause(1), .tender), second = SceneCue("b", .pause(2), .tender)
+        (first.act, second.act) = (Act("idle_breathe_03", right: [-0.05, 1.28, 0.5]), Act("idle_breathe_03", right: [0.05, 1.28, 0.5], wears: "caspar_rose", gives: "stella"))
+        let play = PerformanceBuilder(actors: actors, isFemale: ["stella_rose": true]).build([first, second, SceneCue("a", .pause(1), .tender)])
+        var before: [String: BodyPose] = [:], owners: [String] = []
+        for frame in 0 ..< Int(play.duration * 30) {
+            let time = Double(frame) / 30, poses = troupe.poses(actors, performance: play, time: time)
+            var holders: [String] = []
+            for actor in actors {
+                let pose = try #require(poses[actor.id]), rig = try #require(troupe.rigs[pose.cast ?? actor.cast]), hand = try #require(rig.manifest.bones.firstIndex { $0.name == "R Hand" })
+                // Whoever holds something has a bone more, and the pose has to know it.
+                #expect(pose.positions.count == rig.manifest.bones.count && rig.skinning(pose).count == rig.manifest.bones.count)
+                if rig.manifest.carries != nil { holders.append(actor.id) }
+                if let was = before[actor.id], frame > 1 { #expect(simd_distance(was.positions[hand], pose.positions[hand]) < 0.14, "\(actor.id) at \(time)") }
+            }
+            if frame > 0 { #expect(holders.count <= 1, "at \(time)") }
+            if let now = holders.first, now != owners.last {
+                if let old = owners.last, let was = before[old], let there = poses[now], let from = was.positions.last, let to = there.positions.last { #expect(simd_distance(from, to) < 0.25, "\(simd_distance(from, to))") }
+                owners.append(now)
+            }
+            before = poses
+        }
+        #expect(owners == ["a", "b"])
+    }
+
     @Test("Hands on keys are never still, and somebody who has fallen stays down whatever is said")
     func stays() throws {
         let floor = Mark(id: "rug", label: "", position: [0, 0, 1], facing: 0), keys = Act(left: [0.2, 0.8, 0.4], right: [-0.2, 0.8, 0.4], wander: [0.1, 0.04, 0.03])

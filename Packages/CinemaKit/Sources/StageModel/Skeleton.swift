@@ -259,9 +259,12 @@ public final class ActorRig: Sendable {
         public var weight: Float
         /// Which way the thing runs that the hand closes round. Nil for a hand that only lies on it.
         public var along: SIMD3<Float>?
+        /// How far the hand is closed round it: 0 while it is still open.
+        public var grip: Float
 
-        public init(hand: ActorTrack.Grasp.Hand, target: SIMD3<Float>, weight: Float, along: SIMD3<Float>? = nil) {
+        public init(hand: ActorTrack.Grasp.Hand, target: SIMD3<Float>, weight: Float, along: SIMD3<Float>? = nil, grip: Float = 1) {
             self.hand = hand
+            self.grip = grip
             self.target = target
             self.weight = weight
             self.along = along
@@ -282,7 +285,7 @@ public final class ActorRig: Sendable {
     }
 
     public func pose(
-        blends: [Blend], over gestures: [Blend] = [], library: ClipLibrary, position: SIMD3<Float>, facing: Float, lean: Float = 0, look: Look?, reaches: [Reach] = [], treads: [Tread] = [], footing: Footing? = nil, morphs: [Float]
+        blends: [Blend], over gestures: [Blend] = [], library: ClipLibrary, position: SIMD3<Float>, facing: Float, lean: Float = 0, look: Look?, reaches: [Reach] = [], grip: Float? = nil, treads: [Tread] = [], footing: Footing? = nil, morphs: [Float]
     ) -> BodyPose {
         var root = SIMD3<Float>.zero
         var local: [simd_quatf]?
@@ -341,12 +344,15 @@ public final class ActorRig: Sendable {
         }
         var reaches = reaches
         if let carries = manifest.carries {
-            // The hand that has something in it never lets go of it. It only goes elsewhere with it.
+            // The hand that has something in it never lets go of it. It only goes elsewhere with it. Whoever has just been given it closes the hand first.
             let own = position + turn.act(carries.at), other = reaches.first { $0.hand == .right }
             if other?.along == nil {
                 reaches.removeAll { $0.hand == .right }
-                reaches.append(Reach(hand: .right, target: own + ((other?.target ?? own) - own) * (other?.weight ?? 0), weight: 1, along: SIMD3(0, 1, 0)))
+                reaches.append(Reach(hand: .right, target: own + ((other?.target ?? own) - own) * (other?.weight ?? 0), weight: max(grip ?? 1, other?.weight ?? 0), along: SIMD3(0, 1, 0), grip: grip ?? 1))
             }
+        } else if let grip, grip > 0, let i = reaches.firstIndex(where: { $0.hand == .right && $0.along == nil }) {
+            // And whoever has just given it away opens the hand again.
+            (reaches[i].along, reaches[i].grip) = (SIMD3(0, 1, 0), grip)
         }
         for reach in reaches where reach.weight > 0.001 { hold(reach, positions: &positions, rotations: &rotations, turn: turn) }
         if let carried { (positions[carried], rotations[carried]) = (positions[rightHand] + rotations[rightHand].act(Self.palm), turn * restRotations[carried]) }
@@ -363,15 +369,15 @@ public final class ActorRig: Sendable {
         guard let along = reach.along, simd_length(along) > 1e-4 else { return }
         let first = palm(reach.hand, on: simd_normalize(along), positions, rotations)
         // From the wrist to the middle of the palm, and half as thick as the thing is.
-        let wrist = reach.target - first * Self.palm
+        let wrist = reach.target - first * Self.palm * reach.grip
         stretch(reach.hand, to: from + (wrist - from) * reach.weight, positions: &positions, rotations: &rotations, turn: turn)
         let lie = simd_quatf(palm(reach.hand, on: simd_normalize(along), positions, rotations)), fingers = reach.hand == .left ? leftFingers : rightFingers
         let bends = fingers.map { rotations[manifest.bones[$0.bone].parent].inverse * rotations[$0.bone] }
-        rotations[hand] = simd_slerp(rotations[hand], lie, reach.weight)
+        rotations[hand] = simd_slerp(rotations[hand], lie, reach.weight * reach.grip)
         for (finger, bend) in zip(fingers, bends) {
             let parent = manifest.bones[finger.bone].parent
             let closed = localRest[finger.bone] * simd_quatf(angle: finger.bend, axis: SIMD3(0, 0, 1))
-            rotations[finger.bone] = rotations[parent] * simd_slerp(bend, closed, reach.weight)
+            rotations[finger.bone] = rotations[parent] * simd_slerp(bend, closed, reach.weight * reach.grip)
             positions[finger.bone] = positions[parent] + rotations[parent].act(localOffsets[finger.bone])
         }
     }

@@ -287,7 +287,7 @@ class Florist:
             b.turned(clay, (x, y, z), [(0.055, 0), (0.078, deep - 0.03), (0.088, deep - 0.03), (0.09, deep), (0.078, deep), (0.07, deep - 0.03), (0.001, deep - 0.03)], sides=20, item="pots", baked=False)
         for x, y, z, deep in tins:
             wide = 0.055 if y else 0.12
-            b.turned(tin, (x, y, z), [(wide * 0.8, 0), (wide, deep), (wide * 1.08, deep + 0.006), (wide * 1.05, deep + 0.012), (wide * 0.93, deep), (wide * 0.9, deep - 0.05), (0.001, deep - 0.05)], sides=24, item="tins", baked=False)
+            b.turned(tin, (x, y, z), [(wide * 0.8, 0), (wide, deep), (wide * 1.08, deep + 0.006), (wide * 1.05, deep + 0.012), (wide * 0.93, deep), (wide * 0.9, deep - 0.05), (0.001, deep - 0.05)], sides=24, item="flower buckets", baked=False)
 
 
 ALL = {"florist": Florist()}

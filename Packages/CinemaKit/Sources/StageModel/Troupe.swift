@@ -34,14 +34,18 @@ public final class Troupe: Sendable {
             guard let rig = rigs[actor.cast] else { continue }
             let track = performance.tracks[actor.id]
                 ?? ActorTrack(start: actor.position, facing: actor.facing, posture: actor.posture, isFemale: false)
-            poses[actor.id] = pose(rig, track: track, time: time, heads: heads, own: actor.id, seed: Double(order) * 2.7 + 1)
-            poses[actor.id]?.cast = track.cast(at: time)
+            // Another face may hold something, and then it has a bone more.
+            let turned = track.changes?.last { $0.time <= time }, before = track.changes?.last { $0.time <= (turned?.time ?? 0) && $0 != turned }?.cast ?? actor.cast
+            let now = turned.flatMap { rigs[$0.cast] } ?? rig, had = rigs[before]?.manifest.carries != nil, has = now.manifest.carries != nil
+            let x = turned.map { $0.time > 0 ? Float(min(1, max(0, (time - $0.time) / 0.3))) : 1 } ?? 1, closed = had == has ? (has ? 1 : 0) : has ? x * x * (3 - 2 * x) : 1 - x * x * (3 - 2 * x)
+            poses[actor.id] = pose(now, track: track, time: time, heads: heads, own: actor.id, seed: Double(order) * 2.7 + 1, grip: closed)
+            poses[actor.id]?.cast = turned?.cast
         }
         return poses
     }
 
     private func pose(
-        _ rig: ActorRig, track: ActorTrack, time: Double, heads: [String: SIMD3<Float>], own: String, seed: Double
+        _ rig: ActorRig, track: ActorTrack, time: Double, heads: [String: SIMD3<Float>], own: String, seed: Double, grip: Float
     ) -> BodyPose {
         let place = track.place(at: time)
         var blends: [ActorRig.Blend] = [], footing: Footing?
@@ -80,7 +84,7 @@ public final class Troupe: Sendable {
         }
         return rig.pose(
             blends: blends, over: gestures, library: library, position: place.position, facing: place.facing, lean: track.lean(at: time) * (1 - place.stride), look: look,
-            reaches: grasps(track, time: time, position: place.position, facing: place.facing), treads: track.treads ?? [], footing: footing, morphs: track.face(at: time, seed: seed)
+            reaches: grasps(track, time: time, position: place.position, facing: place.facing), grip: grip, treads: track.treads ?? [], footing: footing, morphs: track.face(at: time, seed: seed)
         )
     }
 

@@ -743,8 +743,10 @@ public struct PerformanceBuilder: Sendable {
         }
         for id in tracks.keys { lay(doings[id] ?? [], staying: stays[id] ?? [], on: &tracks[id]!, isExtra: extras[id] != nil, until: busyUntil + Self.handle) }
         for actor in actors {
-            let own = (doings[actor.id] ?? []).compactMap { one in one.act.wears.map { (one.from, $0) } }
-            let given = extras[actor.id] != nil ? [] : doings.filter { $0.key != actor.id && extras[$0.key] == nil }.flatMap(\.value).compactMap { one in one.act.gives.map { (one.from, $0) } }
+            // What goes from hand to hand changes owners when the hands have met.
+            func when(_ one: Doing) -> Double { one.act.gives == nil ? one.from : one.from + 0.4 }
+            let own = (doings[actor.id] ?? []).compactMap { one in one.act.wears.map { (when(one), $0) } }
+            let given = extras[actor.id] != nil ? [] : doings.filter { $0.key != actor.id && extras[$0.key] == nil }.flatMap(\.value).compactMap { one in one.act.gives.map { (when(one), $0) } }
             let changes = (own + given).compactMap { time, face in Act.face(of: actor.cast, wearing: face) == face ? ActorTrack.Change(time: time, cast: face) : nil }
             if !changes.isEmpty { tracks[actor.id]?.changes = changes.sorted { $0.time < $1.time } }
         }
