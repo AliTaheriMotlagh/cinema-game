@@ -4,3 +4,10 @@ Packages/CinemaKit/Sources/StageModel/Stairs.swift:30:5: warning: 'public' modif
 Packages/CinemaKit/Sources/StageModel/Stairs.swift:36:5: warning: 'public' modifier is redundant for instance method declared in a public extension
 PASS job-check-ring1 (213 s)
  161.6  VERDICT 100 by mina: You have seen everything. So nobody has to shoot this again tomorrow.
+tour-check.ring1-fa-lying-on-mac on mac
+22 pictures
+voices ring1: 20 lines, 5.2 2.3 1.0 3.1 5.5 0.3 0.7 3.6 0.9 3.0 0.7 0.8 2.0 2.5 3.6 1.0 1.5 3.2 10.7 2.0 seconds, 20 with lips
+frames: 45 a second on average, 6 at worst
+graphics memory: 307 MB at most
+Tools/tour.sh: line 103: 26210 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
+PASS tour-check.ring1-fa-lying-on-mac (152 s)
