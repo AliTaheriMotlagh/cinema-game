@@ -1,0 +1,16 @@
+Building for production...
+[0/2] Write swift-version-7974D3F7F03D5E95.txt
+Build of product 'stageshot' complete! (0.24s)
+florist one moment of the floor takes 0.01 ms
+florist nine poses take 0.10 ms
+florist.hall 48 ms, 414 by 437 cells
+corner → window -0.6 -1.4 0.0 ms
+window → rose -0.0 -1.4 0.0 ms
+rose → door 1.1 -1.9 0.0 ms
+door → with 0.1 -1.4 0.0 ms
+with → step 0.7 -1.4 0.0 ms
+step → kerb -1.5 0.8 0.0 ms
+kerb → lamppost -4.2 0.3 0.0 ms
+lamppost → display 3.1 -1.4 0.0 ms
+display → shop no way 3.3 ms
+shop → street no way 0.0 ms
