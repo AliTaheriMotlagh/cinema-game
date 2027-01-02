@@ -1,0 +1,33 @@
+Building for production...
+[0/14] Write sources
+[7/14] Copying fa.json
+[9/14] Copying Shaders
+[10/14] Write swift-version-7974D3F7F03D5E95.txt
+[11/15] Compiling StageShared shared.c
+[13/15] Compiling Wording Language.swift
+[14/16] Compiling FilmScience ColorScience.swift
+[15/18] Compiling StageModel Bounce.swift
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageModel/Stairs.swift:30:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+ 28 | public extension [Tread] {
+ 29 |     /// How high the floor is.
+ 30 |     public func height(at p: SIMD2<Float>) -> Float {
+    |     `- warning: 'public' modifier is redundant for instance method declared in a public extension
+ 31 |         reduce(0) { $1.low.x <= p.x && p.x <= $1.high.x && $1.low.y <= p.y && p.y <= $1.high.y ? Swift.max($0, $1.height) : $0 }
+ 32 |     }
+
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageModel/Stairs.swift:36:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+ 34 |     /// The same without its edges: the mean height of so many metres of a way. Over the depth of a step that is the straight slope on which a
+ 35 |     /// body goes up, while its feet go from step to step.
+ 36 |     public func slope(at p: SIMD2<Float>, along way: SIMD2<Float>, over width: Float) -> Float {
+    |     `- warning: 'public' modifier is redundant for instance method declared in a public extension
+ 37 |         guard width > 0.005, simd_length(way) > 1e-4 else { return height(at: p) }
+ 38 |         let half = simd_normalize(way) * width / 2, a = p - half, b = p + half
+[16/19] Compiling SoundLab Audio.swift
+[17/20] Compiling StageEngine CameraShelf.swift
+[18/20] Compiling StudioCore Breakdown.swift
+[19/21] Compiling StageBench StageBench.swift
+[20/22] Compiling stageshot Days.swift
+[20/22] Write Objects.LinkFileList
+[21/22] Linking stageshot
+Build of product 'stageshot' complete! (240.49s)
+Tools/ci/round.sh: line 129: 25816 Trace/BPT trap: 5       .build/release/stageshot film "$OLDPWD/$out/$phase" ${names//+/ } --width 960
