@@ -1,0 +1,5 @@
+26 pictures
+voices alive1: 6 lines, 0.8 1.1 0.7 1.9 2.3 1.4 seconds, 6 with lips
+frames: 32 a second on average, 9 at worst
+graphics memory: 336 MB at most
+Tools/tour.sh: line 103: 12286 Terminated: 15          "$app/Contents/MacOS/RollCredits" -freshStart $flag -hush YES -language "$language" ${more[@]+"${more[@]}"} > "$log" 2> "$log.err"
