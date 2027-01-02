@@ -293,10 +293,19 @@ public struct InsideGame: FloorGame {
         glance = (now.to, yaw)
     }
 
+    /// Where two people begin so far from each other that no place shows both of them, somebody has looked for the place: where one stands, and what one looks at.
+    private static let entries: [String: (at: SIMD2<Float>, to: SIMD2<Float>)] = ["arrival1": (SIMD2(1.5, 2.3), SIMD2(-0.7, -1.2))]
+
     /// Where somebody comes into the scene: a few steps away and beside the camera, out of its picture, with every face to be seen past their own shoulder.
     private func entry(_ world: FloorWorld) -> (at: SIMD2<Float>, facing: Float, look: Float) {
         func flat(_ p: SIMD3<Float>) -> SIMD2<Float> { SIMD2(p.x, p.z) }
         let faces = marks.values.map { flat($0.eyes) }, middle = faces.reduce(.zero, +) / Float(max(1, faces.count)), side = flat(scene.wide.position) - middle, front = simd_length(side) > 0.1 ? atan2(side.x, side.y) : 0
+        if let known = Self.entries[film.script.id] {
+            func near(_ k: Int) -> SIMD2<Float> { known.at + SIMD2(sin(Float(k) * 2.4), cos(Float(k) * 2.4)) * (Float(k) * 0.025) }
+            let at = (0 ... 40).first { world.isClear(near($0), radius: 0.3) }.map(near) ?? known.at
+            let way = Walker.angle(from: at, to: known.to)
+            return (at, way, way + .pi)
+        }
         let ground = world.floor.ground, early = moments.prefix(4).flatMap(\.people.values), cameras = moments.map { scene.setup(Version(), at: $0.time, people: $0.people, marks: marks).camera }, others = world.floor.people.first { $0.id != FloorWorld.player }?.place
         var best: (worth: Float, at: SIMD2<Float>, look: Float)?
         for far in [Float(2.3), 1.9, 2.8, 3.4] {
@@ -313,8 +322,6 @@ public struct InsideGame: FloorGame {
                     } / Float(max(1, early.count))
                     // With a wall behind the back one sees one's own head and nothing else, and from behind the walls one sees how they are made.
                     if let hall = world.manifest.hall, view.eye.y < hall.roomHigh.z + 0.3, !(hall.roomLow.x + 0.15 ... hall.roomHigh.x - 0.15).contains(view.eye.x) { worth -= 0.6 }
-                    // Nobody begins up on a landing, behind those who have to come there.
-                    if ground.height(at: at) > 0.6 { worth -= 0.6 }
                     worth -= max(0, 2.1 - simd_distance(view.eye, at)) * 0.45 + seen * 0.6 + (gap < 0.9 ? 0.4 : 0) + abs(far - 2.3) * 0.08 + abs(turn) * 0.05 + abs(swing) * 0.05
                     if worth > best?.worth ?? -.infinity { best = (worth, at, look) }
                 }
