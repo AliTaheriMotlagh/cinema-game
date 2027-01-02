@@ -1,0 +1,58 @@
+Building for production...
+[0/14] Write sources
+[8/14] Copying fa.json
+[9/14] Copying Shaders
+[10/14] Write swift-version-7974D3F7F03D5E95.txt
+[11/15] Compiling StageShared shared.c
+[13/15] Compiling Wording Language.swift
+[14/16] Compiling FilmScience ColorScience.swift
+[15/18] Compiling SoundLab Audio.swift
+[16/18] Compiling StageModel Bounce.swift
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageModel/Stairs.swift:30:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+ 28 | public extension [Tread] {
+ 29 |     /// How high the floor is.
+ 30 |     public func height(at p: SIMD2<Float>) -> Float {
+    |     `- warning: 'public' modifier is redundant for instance method declared in a public extension
+ 31 |         reduce(0) { $1.low.x <= p.x && p.x <= $1.high.x && $1.low.y <= p.y && p.y <= $1.high.y ? Swift.max($0, $1.height) : $0 }
+ 32 |     }
+
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageModel/Stairs.swift:36:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+ 34 |     /// The same without its edges: the mean height of so many metres of a way. Over the depth of a step that is the straight slope on which a
+ 35 |     /// body goes up, while its feet go from step to step.
+ 36 |     public func slope(at p: SIMD2<Float>, along way: SIMD2<Float>, over width: Float) -> Float {
+    |     `- warning: 'public' modifier is redundant for instance method declared in a public extension
+ 37 |         guard width > 0.005, simd_length(way) > 1e-4 else { return height(at: p) }
+ 38 |         let half = simd_normalize(way) * width / 2, a = p - half, b = p + half
+[17/20] Compiling StageEngine CameraShelf.swift
+[18/20] Compiling StudioCore Breakdown.swift
+[19/21] Compiling StageBench StageBench.swift
+[20/22] Compiling stageshot Days.swift
+[20/22] Write Objects.LinkFileList
+[21/22] Linking stageshot
+Build of product 'stageshot' complete! (261.19s)
+flower1 68.8 s, T6.1 EI800 ND6
+    0.4 Both before the shop face 0.5 ratio 11.7
+    7.0 The girl, over his shoulder face 0.4 ratio 10.0
+   16.0 The hands face 0.4 ratio 10.0
+   20.5 The tramp with the rose face 0.2 ratio 11.3
+   23.9 The girl, over his shoulder face 0.4 ratio 10.0
+   29.0 The tramp with the rose face 0.2 ratio 11.3
+   45.5 The girl, nearer face 0.4 ratio 10.0
+   63.2 The tramp, from the front face 0.2 ratio 11.4
+City Lights: The Flower 76 4 Story 70, Direction 79, Camera 98, Light 78, Editing 66, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("One mood from first frame to last."), Wording.Phrase.Part.text("City Lights: The Flower")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   3 Row F Phrase(key: "Good scenes. I could feel the scissors.", parts: [])
+flower1 68.8 s, T6.1 EI800 ND6
+    0.4 Both before the shop face 0.5 ratio 11.7
+    7.0 The girl, over his shoulder face 0.4 ratio 10.0
+   16.0 The hands face 0.4 ratio 10.0
+   20.5 The tramp with the rose face 0.2 ratio 11.3
+   23.9 The girl, over his shoulder face 0.4 ratio 10.0
+   29.0 The tramp with the rose face 0.2 ratio 11.3
+   45.5 The girl, nearer face 0.4 ratio 10.0
+   63.2 The tramp, from the front face 0.2 ratio 11.4
+City Lights: The Flower 76 4 Story 70, Direction 79, Camera 98, Light 78, Editing 66, Sound 45, Colour 100
+   5 The Evening Frame Phrase(key: "{0} “{1}” is a film by someone who has learned to see.", parts: [Wording.Phrase.Part.text("One mood from first frame to last."), Wording.Phrase.Part.text("City Lights: The Flower")])
+   3 Reel Monthly Phrase(key: "{0} Fix that, and there is a real film here.", parts: [Wording.Phrase.Part.text("There is no soundtrack to speak of.")])
+   3 Row F Phrase(key: "Good scenes. I could feel the scissors.", parts: [])
