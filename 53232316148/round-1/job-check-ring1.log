@@ -1,0 +1,158 @@
+Building for production...
+[0/14] Write sources
+[7/14] Copying fa.json
+[9/14] Copying Shaders
+[10/14] Write swift-version-7974D3F7F03D5E95.txt
+[11/15] Compiling StageShared shared.c
+[13/15] Compiling Wording Language.swift
+[14/16] Compiling FilmScience ColorScience.swift
+[15/18] Compiling SoundLab Audio.swift
+[16/18] Compiling StageModel Bounce.swift
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageModel/Stairs.swift:30:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+ 28 | public extension [Tread] {
+ 29 |     /// How high the floor is.
+ 30 |     public func height(at p: SIMD2<Float>) -> Float {
+    |     `- warning: 'public' modifier is redundant for instance method declared in a public extension
+ 31 |         reduce(0) { $1.low.x <= p.x && p.x <= $1.high.x && $1.low.y <= p.y && p.y <= $1.high.y ? Swift.max($0, $1.height) : $0 }
+ 32 |     }
+
+/Users/runner/work/cinema-game/cinema-game/Packages/CinemaKit/Sources/StageModel/Stairs.swift:36:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+ 34 |     /// The same without its edges: the mean height of so many metres of a way. Over the depth of a step that is the straight slope on which a
+ 35 |     /// body goes up, while its feet go from step to step.
+ 36 |     public func slope(at p: SIMD2<Float>, along way: SIMD2<Float>, over width: Float) -> Float {
+    |     `- warning: 'public' modifier is redundant for instance method declared in a public extension
+ 37 |         guard width > 0.005, simd_length(way) > 1e-4 else { return height(at: p) }
+ 38 |         let half = simd_normalize(way) * width / 2, a = p - half, b = p + half
+[17/20] Compiling StageEngine CameraShelf.swift
+[18/20] Compiling StudioCore Breakdown.swift
+[19/21] Compiling StageBench StageBench.swift
+[20/22] Compiling stageshot Days.swift
+[20/22] Write Objects.LinkFileList
+[21/22] Linking stageshot
+Build of product 'stageshot' complete! (167.89s)
+   0.0  prompt: door
+   0.9  prompt: talk.helen
+   1.9  prompt: talk.nora
+   2.8  nora (warm): You must be Sam. I am Nora. I keep the time here.
+   6.9  nora (warm): Have a look round, and talk to whoever you like. Everybody here needs a pair of hands.
+  13.0  [walk(SIMD2<Float>(-1.1982623, 3.1606667))] talk.nora []
+  13.3  prompt: sit.village.2
+  14.3  prompt: talk.frank
+  15.3  prompt: talk.nora
+  16.9  prompt: talk.bruno
+  18.3  prompt: talk.mina
+  18.3  [use] talk.mina []
+  19.5  mina (warm): Scene, shot, take. I dream about it.
+  20.0  [choose(2)]  ["task.set.slate", "task.set.focus", "task.set.check", "tip", "bye"]
+  20.0  title: To the copying station
+  22.7  mina (warm): Today you sit at the monitor. Everybody else looks at the actors, and you look at the picture.
+  23.0  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(1.341585, 2.5317466, -2.4800212)))
+  23.8  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(-0.9561506, 2.5427728, -2.5124705)))
+  24.6  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(-0.41580343, 2.5133767, -2.4449081)))
+  25.4  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(1.6813745, 2.552824, -2.1802292)))
+  26.2  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(-0.43791506, 2.0641847, 0.83170366)))
+  26.2  [walk(SIMD2<Float>(0.36546704, 9.149859))]  []
+  29.3  bruno (neutral): Out of focus, too bright, too dark, or crooked. Say it at once, and say which. After the take it is too late.
+  30.2  title: Your eyes stay on the picture
+  37.3  [choose(0)]  ["roll"]
+  37.4  title: Quiet on set
+  37.4  nora (determined): Quiet on set, please!
+  39.4  · noise(StudioCore.FloorWorld.Noise.bell, at: Optional(SIMD3<Float>(2.5, 2.3, 11.45)))
+  39.4  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(7.1000004, 0.8, 10.75)))
+  39.8  nora (neutral): Roll sound.
+  41.1  leo (neutral): Speed.
+  42.0  nora (neutral): Roll camera.
+  43.5  bruno (neutral): Rolling.
+  48.7  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(-1.1244619, 1.7944305, -0.45154828)))
+  48.7  mina (neutral): Scene 1, shot 5, take 1.
+  50.6  · noise(StudioCore.FloorWorld.Noise.clap, at: Optional(SIMD3<Float>(0.31265193, 1.4, -2.3573356)))
+  52.6  frank (warm): Action!
+  53.8  title: 
+  54.3  cast.b (determined, 0): Walter, I want to show you something. It’s here. It’s a ring. Take a good look at it.
+  58.1  [choose(1)]  ["tool.soft", "tool.bright", "tool.dark", "tool.crooked"]
+  58.1  · noise(StudioCore.FloorWorld.Noise.put, at: nil)
+  61.0  cast.b (determined, 1): Do you know what it is? It’s an engagement ring.
+  62.5  [choose(2)]  ["tool.soft", "tool.bright", "tool.dark", "tool.crooked"]
+  62.5  · noise(StudioCore.FloorWorld.Noise.put, at: nil)
+  65.1  cast.a (suspicious, 2): Engagement ring?
+  66.3  [choose(3)]  ["tool.soft", "tool.bright", "tool.dark", "tool.crooked"]
+  66.3  · noise(StudioCore.FloorWorld.Noise.put, at: nil)
+  68.5  cast.b (warm, 4): I tried to tell you right away, but you would start reminiscing.
+  71.4  [choose(0)]  ["tool.soft", "tool.bright", "tool.dark", "tool.crooked"]
+  71.4  · noise(StudioCore.FloorWorld.Noise.put, at: nil)
+  73.4  cast.b (determined, 5): I’m getting married, Walter, and I’m also getting as far away from the newspaper business as I can get.
+  75.5  [choose(2)]  ["tool.soft", "tool.bright", "tool.dark", "tool.crooked"]
+  75.5  · noise(StudioCore.FloorWorld.Noise.put, at: nil)
+  79.0  [choose(1)]  ["tool.soft", "tool.bright", "tool.dark", "tool.crooked"]
+  79.0  · noise(StudioCore.FloorWorld.Noise.put, at: nil)
+  80.8  cast.a (nervous, 6): What?
+  82.0  cast.b (determined, 7): I’m through.
+  83.5  cast.a (determined, 8): You get married all you want, but you can’t quit the newspaper business.
+  83.7  [choose(3)]  ["tool.soft", "tool.bright", "tool.dark", "tool.crooked"]
+  83.7  · noise(StudioCore.FloorWorld.Noise.put, at: nil)
+  88.8  cast.b (amused, 9): Oh, why not?
+  88.9  [choose(0)]  ["tool.soft", "tool.bright", "tool.dark", "tool.crooked"]
+  88.9  · noise(StudioCore.FloorWorld.Noise.put, at: nil)
+  90.6  cast.a (tender, 10): I know you, Hildy. I know what quitting would mean to you.
+  93.7  [choose(3)]  ["tool.soft", "tool.bright", "tool.dark", "tool.crooked"]
+  93.7  · noise(StudioCore.FloorWorld.Noise.put, at: nil)
+  95.7  cast.b (amused, 11): What would it mean?
+  97.1  [choose(0)]  ["tool.soft", "tool.bright", "tool.dark", "tool.crooked"]
+  97.1  · noise(StudioCore.FloorWorld.Noise.put, at: nil)
+  97.8  cast.a (determined, 12): It would kill you.
+  99.8  cast.b (amused, 13): You can’t sell me that, Walter Burns.
+ 100.9  [choose(1)]  ["tool.soft", "tool.bright", "tool.dark", "tool.crooked"]
+ 100.9  · noise(StudioCore.FloorWorld.Noise.put, at: nil)
+ 103.0  cast.a (determined, 14): Who says I can’t? You’re a newspaper man.
+ 104.0  [choose(2)]  ["tool.soft", "tool.bright", "tool.dark", "tool.crooked"]
+ 104.1  · noise(StudioCore.FloorWorld.Noise.put, at: nil)
+ 106.7  cast.b (warm, 15): That’s why I’m quitting. I want to go someplace where I can be a woman.
+ 108.4  [choose(2)]  ["tool.soft", "tool.bright", "tool.dark", "tool.crooked"]
+ 108.5  · noise(StudioCore.FloorWorld.Noise.put, at: nil)
+ 112.0  cast.a (angry, 16): You mean be a traitor.
+ 113.0  [choose(0)]  ["tool.soft", "tool.bright", "tool.dark", "tool.crooked"]
+ 113.0  · noise(StudioCore.FloorWorld.Noise.put, at: nil)
+ 114.2  cast.b (angry, 17): A traitor? A traitor to what?
+ 117.0  cast.a (determined, 18): A traitor to journalism. You’re a journalist, Hildy.
+ 117.1  [choose(3)]  ["tool.soft", "tool.bright", "tool.dark", "tool.crooked"]
+ 117.1  · noise(StudioCore.FloorWorld.Noise.put, at: nil)
+ 121.3  [choose(1)]  ["tool.soft", "tool.bright", "tool.dark", "tool.crooked"]
+ 121.3  · noise(StudioCore.FloorWorld.Noise.put, at: nil)
+ 121.7  cast.b (angry, 19): A journalist? Now, what does that mean? Peeking through keyholes, chasing after fire engines, waking people up in the middle of the night to ask them if Hitler’s going to start another war, stealing pictures off old ladies.
+ 125.0  [choose(2)]  ["tool.soft", "tool.bright", "tool.dark", "tool.crooked"]
+ 125.0  · noise(StudioCore.FloorWorld.Noise.put, at: nil)
+ 129.8  [choose(1)]  ["tool.soft", "tool.bright", "tool.dark", "tool.crooked"]
+ 129.8  · noise(StudioCore.FloorWorld.Noise.put, at: nil)
+ 135.1  [choose(3)]  ["tool.soft", "tool.bright", "tool.dark", "tool.crooked"]
+ 135.1  · noise(StudioCore.FloorWorld.Noise.put, at: nil)
+ 135.8  cast.b (angry, 20): I know all about reporters, Walter.
+ 139.9  frank (neutral): Cut!
+ 140.8  · noise(StudioCore.FloorWorld.Noise.bells, at: Optional(SIMD3<Float>(2.5, 2.3, 11.45)))
+ 140.8  · noise(StudioCore.FloorWorld.Noise.breaker, at: Optional(SIMD3<Float>(7.1000004, 0.8, 10.75)))
+ 140.8  sheet 100 by mina: You have seen everything. So nobody has to shoot this again tomorrow.
+          What you have seen 1.00 19 of 19 faults found
+          How soon 1.00 After 0.4 seconds
+          The right word 1.00 No false alarm
+ 140.8  title: What Mina thinks
+ 140.8  mina (warm): You have seen everything. So nobody has to shoot this again tomorrow.
+ 141.1  [choose(0)]  ["keep", "again.next"]
+ 141.2  title: How do you copy it?
+ 141.6  [choose(0)]  ["copy.right", "copy.one", "copy.move"]
+ 141.7  title: Both copies are running
+ 144.8  title: Nora wants the card
+ 145.2  [choose(0)]  ["rush.right", "rush.give", "rush.format"]
+ 145.2  title: Both copies are running
+ 145.2  nora (warm): You are right. Mina, a fresh card, please!
+ 146.0  mina (determined): Here is the card. Everything that we have shot is on it, and nowhere else.
+ 150.6  title: Compare the numbers
+ 151.0  mina (warm): Yes. A checksum is like a fingerprint: if a single bit is different, it is another one.
+ 151.0  [choose(0)]  ["check.whole", "check.again"]
+ 151.0  title: 
+ 157.3  mina (warm): All the same. Green tape on it: now it may be formatted.
+ 161.6  VERDICT 100 by mina: You have seen everything. So nobody has to shoot this again tomorrow.
+          What you have seen 1.00 19 of 19 faults found
+          How soon 1.00 After 0.4 seconds
+          The right word 1.00 No false alarm
+          The card 1.00 Copied twice, and compared
+strays: 
+ring1: 0.122 ms for a moment of the day
